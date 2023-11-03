@@ -20,11 +20,6 @@
     <script>
       (function($) {
         $(document)
-          .on("page:load", function() {
-            // insert Yotpo module into DOM
-            const yotpoNode = document.getElementsByClassName('order-summary__section order-summary__section--discount');
-            yotpoNode && yotpoNode[0].insertAdjacentHTML('afterend', '<div class="yotpo-widget-instance" data-yotpo-instance-id="512779"></div>');
-          })
           .on("page:change", function() {
             {% assign discount_codes = checkout.discount_applications  | map: 'title' | json %}
 
