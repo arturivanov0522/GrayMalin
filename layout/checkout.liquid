@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="{{ locale }}" dir="{{ direction }}" class="{{ checkout_html_classes }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, height=device-height, minimum-scale=1.0, user-scalable=0">
+    <meta name="referrer" content="origin">
+
+    <title>{{ page_title }}</title>
+
+    {{ content_for_header }}
+
+    {% assign is_wholesale_user = checkout.attributes['checkout-wholesale'] == "true" %}
+    {{ checkout_stylesheets }}
+    {{ checkout_scripts }}
+    
+   
+    
+    <script>
+      (function($) {
+        $(document).on("page:change", function() {
+          {% assign discount_codes = checkout.discount_applications  | map: 'title' | json %}
+          
+          var PROMO_CODE_TIERS = ['FRIENDS', 'FRIENDS-2', 'FRIENDS-3']
+          
+          var checkoutDiv = document.getElementById('checkoutId')
+          var appliedCodes = document.getElementsByClassName('reduction-code__text')
+          var checkoutId = checkoutDiv.dataset.checkoutId
+          var multiTierPromoCode = ""
+          var multiTierPromoPresent = false     
+          
+          console.log(checkoutId)
+          
+          for (code of appliedCodes) {
+            if (PROMO_CODE_TIERS.includes(code.innerText)) {
+                multiTierPromoCode = code.innerText
+                multiTierPromoPresent = true
+                break
+              }
+          }
+          
+          console.log(multiTierPromoPresent)
+          
+          if (multiTierPromoPresent){ 
+            console.log('promo present')
+            fetch('https://shopify-production.graymalin.com/api/multi-tiered-promos', {
+              method: 'POST',
+              body: JSON.stringify({
+                code: multiTierPromoCode,
+                checkoutId: checkoutId,
+              }),
+            }).then(function(response) { return response.json()})
+              .then(function(data) {
+              var checkout = data.response.checkoutDiscountCodeApplyV2.checkout
+              
+              if (checkout) {
+                
+                var appliedPromo = checkout.discountApplications.edges.find(function(edge) { 
+                  return PROMO_CODE_TIERS.includes(multiTierPromoCode) && edge.node.applicable
+                }).node.code
+                if (multiTierPromoCode !== appliedPromo) return location.reload();
+              }
+			})
+          }          
+      
+        
+        });
+      })(Checkout.$);
+    </script>
+            
+  </head>
+  {% assign discount_codes = checkout.discount_applications  | map: 'title' | json %}
+  <div style="display: none" id="checkoutId" data-checkout-id={{checkout.attributes.checkout-id}} 
+       data-discount-codes={{ discount_codes }}></div>
+  <body>
+    {{ skip_to_content_link }}
+
+    <header class="banner" data-header role="banner">
+      <div class="wrap">
+        {{ content_for_logo }}
+      </div>
+    </header>
+
+    {{ order_summary_toggle }}
+    <div class="content" data-content>
+      <div class="wrap">
+        <div class="main">
+          <header class="main__header" role="banner">
+            {{ content_for_logo }}
+            {{ breadcrumb }}
+            {% comment %}
+              Intuitive cannot handle wholesale scenarios when quick pay is used. If wholesale, hide quick pay options.
+            {% endcomment %}
+            {% unless is_wholesale_user %}
+              {{ alternative_payment_methods }}
+            {% endunless %}
+          </header>
+          <a href="https://graymalin.com/cart" style="margin-bottom:24px"><span style="font-size:18px">&#8249;</span> Back to store</a>
+          <main class="main__content" role="main">
+            {{ content_for_layout }}
+          </main>
+          <footer class="main__footer" role="contentinfo">
+            {{ content_for_footer }}
+          </footer>
+        </div>
+        <aside class="sidebar" role="complementary">
+          <div class="sidebar__header">
+            {{ content_for_logo }}
+          </div>
+          <div class="sidebar__content">  
+            {{ content_for_order_summary }}
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    {{ tracking_code }}
+  </body>
+</html>
