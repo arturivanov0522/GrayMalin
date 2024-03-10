@@ -17,24 +17,6 @@
     {%- if settings.favicon != blank -%}
       <link rel="shortcut icon" href="{{ settings.favicon | img_url: '32x32' }}" type="image/png">
     {%- endif -%}
-
-    <!-- Redirect users to the headless website -->
-    <script>
-      var passlist = [
-        'account', // account-related routes (login, register, manage)
-        'challenge', // Shopify's integrated google recaptcha
-        'tools/recurring', // recharge-related routes
-      ]
-      
-      var loc = window.location
-      var bypass = passlist.some(function(str) {
-        return loc.pathname.indexOf(str) > -1
-      })
-      
-      if (!bypass) {
-        loc.host = 'graymalin.com'
-      }
-    </script>
   
     {{ content_for_header }}
   </head>
