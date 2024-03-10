@@ -206,6 +206,43 @@
           "show_locale_selector": true,
           "show_currency_selector": true
         }
+      },
+      "slideshow_pqqz4i": {
+        "type": "slideshow",
+        "blocks": {
+          "image_BR6pCm": {
+            "type": "image",
+            "settings": {
+              "alignment": "center center",
+              "slide_title": "Coucou",
+              "subheading": "C'est la vie",
+              "button_label": "merci",
+              "button_link": "shopify:\/\/collections\/hotdog"
+            }
+          },
+          "image_cyRWG4": {
+            "type": "image",
+            "settings": {
+              "alignment": "center center",
+              "slide_title": "Hola!",
+              "subheading": "No entiendo",
+              "button_label": "Tu eres muy guapo",
+              "button_link": "shopify:\/\/collections\/italy-europe-places"
+            }
+          }
+        },
+        "block_order": [
+          "image_BR6pCm",
+          "image_cyRWG4"
+        ],
+        "settings": {
+          "slideshow_height": "adapt",
+          "text_size": "medium",
+          "text_alignment": "center center",
+          "show_overlay": true,
+          "autorotate": false,
+          "autorotate_speed": 5
+        }
       }
     },
     "content_for_index": [
@@ -215,7 +252,8 @@
       "collection",
       "hero-2",
       "quotes",
-      "image-bar"
+      "image-bar",
+      "slideshow_pqqz4i"
     ]
   },
   "presets": {
