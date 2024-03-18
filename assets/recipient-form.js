@@ -11,6 +11,7 @@ if (!customElements.get('recipient-form')) {
         this.hiddenControlField.disabled = true;
         this.emailInput = this.querySelector(`#Recipient-email-${this.dataset.sectionId}`);
         this.nameInput = this.querySelector(`#Recipient-name-${this.dataset.sectionId}`);
+        this.senderNameInput = this.querySelector(`#Sender-name-${this.dataset.sectionId}`);
         this.messageInput = this.querySelector(`#Recipient-message-${this.dataset.sectionId}`);
         this.sendonInput = this.querySelector(`#Recipient-send-on-${this.dataset.sectionId}`);
         this.offsetProperty = this.querySelector(`#Recipient-timezone-offset-${this.dataset.sectionId}`);
@@ -76,7 +77,7 @@ if (!customElements.get('recipient-form')) {
       }
 
       inputFields() {
-        return [this.emailInput, this.nameInput, this.messageInput, this.sendonInput];
+        return [this.emailInput, this.nameInput, this.senderNameInput, this.messageInput, this.sendonInput];
       }
 
       disableableFields() {
@@ -147,7 +148,7 @@ if (!customElements.get('recipient-form')) {
           if (textField) textField.innerText = '';
         });
 
-        [this.emailInput, this.messageInput, this.nameInput, this.sendonInput].forEach((inputElement) => {
+        [this.emailInput, this.messageInput, this.nameInput, this.senderNameInput, this.sendonInput].forEach((inputElement) => {
           inputElement.setAttribute('aria-invalid', false);
           inputElement.removeAttribute('aria-describedby');
         });
