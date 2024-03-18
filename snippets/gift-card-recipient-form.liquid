@@ -81,6 +81,41 @@
     ></p>
     <div class="recipient-fields">
       <hr>
+
+      <div class="recipient-fields__field">
+        <div class="field">
+          <input
+            class="field__input"
+            autocomplete="name"
+            type="text"
+            id="Sender-name-{{ section.id }}"
+            name="properties[Sender name]"
+            placeholder="Sender Name"
+            value="{{ form.name }}"
+            {% if form.errors contains 'name' %}
+              aria-invalid="true"
+              aria-describedby="RecipientForm-sender-name-error-{{ section.id }}"
+            {% endif %}
+          >
+          <label class="field__label" for="Recipient-sender-name-{{ section.id }}">
+            {{- 'recipient.form.sender_name_label' | t -}}
+          </label>
+        </div>
+
+        <div
+          id="RecipientForm-sender-name-error-{{ section.id }}"
+          class="form__message{% unless form.errors contains 'name' %} hidden{% endunless %}"
+        >
+          {% render 'icon-error' %}
+          <span class="error-message">
+            {%- if form.errors contains 'name' -%}
+              {{ form.errors.messages.name }}.
+            {%- endif -%}
+          </span>
+        </div>
+      </div>
+
+
       <div class="recipient-fields__field">
         <div class="field">
           <input
