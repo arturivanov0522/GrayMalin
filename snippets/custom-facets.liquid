@@ -129,7 +129,15 @@
               {% case filter.type %}
                 {% when 'boolean', 'list' %}
                   {%- for filter_value in filter.values -%}
-                    {% if filter_value.label == 'Colors' or filter_value.label == 'Format' or filter_value.label == 'Themes' %}
+                    {% if filter_value.label == 'Colors' or 
+                      filter_value.label == 'Photography' or 
+                      filter_value.label == 'Photography Formats' or 
+                      filter_value.label == 'Places' or 
+                      filter_value.label == 'Products' or 
+                      filter_value.label == 'Sale' or 
+                      filter_value.label == 'Wholesale Products' or 
+                      filter_value.label == 'Territories' or 
+                      filter_value.label == 'Themes' %}
                     <details
                       id="Details-{{ forloop.index }}-{{ section.id }}"
                       class="{% if filter_type == 'horizontal' %}disclosure-has-popup facets__disclosure{% else %} facets__disclosure-vertical{% endif %} js-filter"
@@ -183,7 +191,7 @@
                           </div>
                         {%- endif -%}
                         <fieldset class="facets-wrap parent-wrap {% if filter_type == 'vertical' %} facets-wrap-vertical{% endif %}">
-                          <legend class="visually-hidden">{{ filter.label | escape }}</legend>
+                          <legend class="visually-hidden">{{ filter_value.label | escape }}</legend>
                           <ul
                             class="{{ visual_layout_class }}{% if filter_type == 'vertical' %} facets__list--vertical{% else %} facets__list{% endif %} list-unstyled no-js-hidden"
                             role="list"
@@ -204,7 +212,7 @@
                                   assign is_disabled = true
                                 endif
                               %}
-                              {%- if filter_value.label == 'Colors' and value.label contains '| Colors' -%}
+                              {%- if filter_value.label == 'Colors' and value.label contains '| Colors'%}
                                 <li class="list-menu__item facets__item{% if forloop.index > show_more_number and filter_type == 'vertical' %} show-more-item hidden{% endif %}">
                                   <label
                                     for="Filter-{{ filter.param_name | escape }}-{{ forloop.index }}"
@@ -215,53 +223,24 @@
                                       name="{{ value.param_name }}"
                                       value="{{ value.value }}"
                                       id="Filter-{{ filter.param_name | escape }}-{{ forloop.index }}"
-                                      {% if value.active %}
-                                        checked
-                                      {% endif %}
-                                      {% if is_disabled %}
-                                        disabled
-                                      {% endif %}
+                                      {% if value.active %}checked{% endif %}
+                                      {% if is_disabled %}disabled{% endif %}
                                     >
-
+                            
                                     {% if has_visual_display %}
                                       <div class="facets__visual-display-wrapper">
-                                        {% render 'visual-display',
-                                          type: value.display.type,
-                                          value: value.display.value,
-                                          presentation: filter.presentation
-                                        %}
+                                        {% render 'visual-display', type: value.display.type, value: value.display.value, presentation: filter.presentation %}
                                       </div>
                                     {% else %}
-                                      <svg
-                                        width="1.6rem"
-                                        height="1.6rem"
-                                        viewBox="0 0 16 16"
-                                        aria-hidden="true"
-                                        focusable="false"
-                                      >
+                                      <svg width="1.6rem" height="1.6rem" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
                                         <rect width="16" height="16" stroke="currentColor" fill="none" stroke-width="1"></rect>
                                       </svg>
-
-                                      <svg
-                                        aria-hidden="true"
-                                        class="icon icon-checkmark"
-                                        width="1.1rem"
-                                        height="0.7rem"
-                                        viewBox="0 0 11 7"
-                                        fill="none"
-                                        xmlns="http://www.w3.org/2000/svg"
-                                      >
-                                        <path d="M1.5 3.5L2.83333 4.75L4.16667 6L9.5 1"
-                                          stroke="currentColor"
-                                          stroke-width="1.75"
-                                          stroke-linecap="round"
-                                          stroke-linejoin="round" />
+                                      <svg aria-hidden="true" class="icon icon-checkmark" width="1.1rem" height="0.7rem" viewBox="0 0 11 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M1.5 3.5L2.83333 4.75L4.16667 6L9.5 1" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
                                       </svg>
                                     {% endif %}
-
-                                    <span class="facet-checkbox__text" aria-hidden="true">
-                                      {{- value.label | escape }} ({{ value.count }})</span
-                                    >
+                            
+                                    <span class="facet-checkbox__text" aria-hidden="true">{{- value.label | escape }} ({{ value.count }})</span>
                                     <span class="visually-hidden">
                                       {{- value.label | escape }} (
                                       {%- if value.count == 1 -%}
@@ -269,12 +248,11 @@
                                       {%- else -%}
                                         {{- 'products.facets.product_count_simple.other' | t: count: value.count -}}
                                       {%- endif -%}
-                                      )</span
-                                    >
+                                      )</span>
                                   </label>
                                 </li>
-                              {%-  endif -%}
-                              {%- if filter_value.label == 'Themes' and value.label contains '| Themes' -%}
+                              {%- endif -%}
+                              {%- if filter_value.label == 'Photography' and value.label contains '| Photography'%}
                                 <li class="list-menu__item facets__item{% if forloop.index > show_more_number and filter_type == 'vertical' %} show-more-item hidden{% endif %}">
                                   <label
                                     for="Filter-{{ filter.param_name | escape }}-{{ forloop.index }}"
@@ -285,53 +263,24 @@
                                       name="{{ value.param_name }}"
                                       value="{{ value.value }}"
                                       id="Filter-{{ filter.param_name | escape }}-{{ forloop.index }}"
-                                      {% if value.active %}
-                                        checked
-                                      {% endif %}
-                                      {% if is_disabled %}
-                                        disabled
-                                      {% endif %}
+                                      {% if value.active %}checked{% endif %}
+                                      {% if is_disabled %}disabled{% endif %}
                                     >
-
+                            
                                     {% if has_visual_display %}
                                       <div class="facets__visual-display-wrapper">
-                                        {% render 'visual-display',
-                                          type: value.display.type,
-                                          value: value.display.value,
-                                          presentation: filter.presentation
-                                        %}
+                                        {% render 'visual-display', type: value.display.type, value: value.display.value, presentation: filter.presentation %}
                                       </div>
                                     {% else %}
-                                      <svg
-                                        width="1.6rem"
-                                        height="1.6rem"
-                                        viewBox="0 0 16 16"
-                                        aria-hidden="true"
-                                        focusable="false"
-                                      >
+                                      <svg width="1.6rem" height="1.6rem" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
                                         <rect width="16" height="16" stroke="currentColor" fill="none" stroke-width="1"></rect>
                                       </svg>
-
-                                      <svg
-                                        aria-hidden="true"
-                                        class="icon icon-checkmark"
-                                        width="1.1rem"
-                                        height="0.7rem"
-                                        viewBox="0 0 11 7"
-                                        fill="none"
-                                        xmlns="http://www.w3.org/2000/svg"
-                                      >
-                                        <path d="M1.5 3.5L2.83333 4.75L4.16667 6L9.5 1"
-                                          stroke="currentColor"
-                                          stroke-width="1.75"
-                                          stroke-linecap="round"
-                                          stroke-linejoin="round" />
+                                      <svg aria-hidden="true" class="icon icon-checkmark" width="1.1rem" height="0.7rem" viewBox="0 0 11 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M1.5 3.5L2.83333 4.75L4.16667 6L9.5 1" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
                                       </svg>
                                     {% endif %}
-
-                                    <span class="facet-checkbox__text" aria-hidden="true">
-                                      {{- value.label | escape }} ({{ value.count }})</span
-                                    >
+                            
+                                    <span class="facet-checkbox__text" aria-hidden="true">{{- value.label | escape }} ({{ value.count }})</span>
                                     <span class="visually-hidden">
                                       {{- value.label | escape }} (
                                       {%- if value.count == 1 -%}
@@ -339,12 +288,11 @@
                                       {%- else -%}
                                         {{- 'products.facets.product_count_simple.other' | t: count: value.count -}}
                                       {%- endif -%}
-                                      )</span
-                                    >
+                                      )</span>
                                   </label>
                                 </li>
-                              {%-  endif -%}
-                              {%- if filter_value.label == 'Format' and value.label contains '| Format' -%}
+                              {%- endif -%}
+                              {%- if filter_value.label == 'Photography Formats' and value.label contains '| Photography Formats'%}
                                 <li class="list-menu__item facets__item{% if forloop.index > show_more_number and filter_type == 'vertical' %} show-more-item hidden{% endif %}">
                                   <label
                                     for="Filter-{{ filter.param_name | escape }}-{{ forloop.index }}"
@@ -355,53 +303,24 @@
                                       name="{{ value.param_name }}"
                                       value="{{ value.value }}"
                                       id="Filter-{{ filter.param_name | escape }}-{{ forloop.index }}"
-                                      {% if value.active %}
-                                        checked
-                                      {% endif %}
-                                      {% if is_disabled %}
-                                        disabled
-                                      {% endif %}
+                                      {% if value.active %}checked{% endif %}
+                                      {% if is_disabled %}disabled{% endif %}
                                     >
-
+                            
                                     {% if has_visual_display %}
                                       <div class="facets__visual-display-wrapper">
-                                        {% render 'visual-display',
-                                          type: value.display.type,
-                                          value: value.display.value,
-                                          presentation: filter.presentation
-                                        %}
+                                        {% render 'visual-display', type: value.display.type, value: value.display.value, presentation: filter.presentation %}
                                       </div>
                                     {% else %}
-                                      <svg
-                                        width="1.6rem"
-                                        height="1.6rem"
-                                        viewBox="0 0 16 16"
-                                        aria-hidden="true"
-                                        focusable="false"
-                                      >
+                                      <svg width="1.6rem" height="1.6rem" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
                                         <rect width="16" height="16" stroke="currentColor" fill="none" stroke-width="1"></rect>
                                       </svg>
-
-                                      <svg
-                                        aria-hidden="true"
-                                        class="icon icon-checkmark"
-                                        width="1.1rem"
-                                        height="0.7rem"
-                                        viewBox="0 0 11 7"
-                                        fill="none"
-                                        xmlns="http://www.w3.org/2000/svg"
-                                      >
-                                        <path d="M1.5 3.5L2.83333 4.75L4.16667 6L9.5 1"
-                                          stroke="currentColor"
-                                          stroke-width="1.75"
-                                          stroke-linecap="round"
-                                          stroke-linejoin="round" />
+                                      <svg aria-hidden="true" class="icon icon-checkmark" width="1.1rem" height="0.7rem" viewBox="0 0 11 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M1.5 3.5L2.83333 4.75L4.16667 6L9.5 1" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
                                       </svg>
                                     {% endif %}
-
-                                    <span class="facet-checkbox__text" aria-hidden="true">
-                                      {{- value.label | escape }} ({{ value.count }})</span
-                                    >
+                            
+                                    <span class="facet-checkbox__text" aria-hidden="true">{{- value.label | escape }} ({{ value.count }})</span>
                                     <span class="visually-hidden">
                                       {{- value.label | escape }} (
                                       {%- if value.count == 1 -%}
@@ -409,11 +328,250 @@
                                       {%- else -%}
                                         {{- 'products.facets.product_count_simple.other' | t: count: value.count -}}
                                       {%- endif -%}
-                                      )</span
-                                    >
+                                      )</span>
                                   </label>
                                 </li>
-                              {%-  endif -%}
+                              {%- endif -%}
+                              {%- if filter_value.label == 'Places' and value.label contains '| Places'%}
+                                <li class="list-menu__item facets__item{% if forloop.index > show_more_number and filter_type == 'vertical' %} show-more-item hidden{% endif %}">
+                                  <label
+                                    for="Filter-{{ filter.param_name | escape }}-{{ forloop.index }}"
+                                    class="facets__label facet-checkbox{% if is_disabled %} facet-checkbox--disabled disabled{% endif %}{% if has_visual_display %} visual-display-parent visual-display-parent--{{ filter.presentation }}{% endif %}{% if value.active %} active{% endif %}"
+                                  >
+                                    <input
+                                      type="checkbox"
+                                      name="{{ value.param_name }}"
+                                      value="{{ value.value }}"
+                                      id="Filter-{{ filter.param_name | escape }}-{{ forloop.index }}"
+                                      {% if value.active %}checked{% endif %}
+                                      {% if is_disabled %}disabled{% endif %}
+                                    >
+                            
+                                    {% if has_visual_display %}
+                                      <div class="facets__visual-display-wrapper">
+                                        {% render 'visual-display', type: value.display.type, value: value.display.value, presentation: filter.presentation %}
+                                      </div>
+                                    {% else %}
+                                      <svg width="1.6rem" height="1.6rem" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                                        <rect width="16" height="16" stroke="currentColor" fill="none" stroke-width="1"></rect>
+                                      </svg>
+                                      <svg aria-hidden="true" class="icon icon-checkmark" width="1.1rem" height="0.7rem" viewBox="0 0 11 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M1.5 3.5L2.83333 4.75L4.16667 6L9.5 1" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                                      </svg>
+                                    {% endif %}
+                            
+                                    <span class="facet-checkbox__text" aria-hidden="true">{{- value.label | escape }} ({{ value.count }})</span>
+                                    <span class="visually-hidden">
+                                      {{- value.label | escape }} (
+                                      {%- if value.count == 1 -%}
+                                        {{- 'products.facets.product_count_simple.one' | t: count: value.count -}}
+                                      {%- else -%}
+                                        {{- 'products.facets.product_count_simple.other' | t: count: value.count -}}
+                                      {%- endif -%}
+                                      )</span>
+                                  </label>
+                                </li>
+                              {%- endif -%}
+                              {%- if filter_value.label == 'Products' and value.label contains '| Products'%}
+                                <li class="list-menu__item facets__item{% if forloop.index > show_more_number and filter_type == 'vertical' %} show-more-item hidden{% endif %}">
+                                  <label
+                                    for="Filter-{{ filter.param_name | escape }}-{{ forloop.index }}"
+                                    class="facets__label facet-checkbox{% if is_disabled %} facet-checkbox--disabled disabled{% endif %}{% if has_visual_display %} visual-display-parent visual-display-parent--{{ filter.presentation }}{% endif %}{% if value.active %} active{% endif %}"
+                                  >
+                                    <input
+                                      type="checkbox"
+                                      name="{{ value.param_name }}"
+                                      value="{{ value.value }}"
+                                      id="Filter-{{ filter.param_name | escape }}-{{ forloop.index }}"
+                                      {% if value.active %}checked{% endif %}
+                                      {% if is_disabled %}disabled{% endif %}
+                                    >
+                            
+                                    {% if has_visual_display %}
+                                      <div class="facets__visual-display-wrapper">
+                                        {% render 'visual-display', type: value.display.type, value: value.display.value, presentation: filter.presentation %}
+                                      </div>
+                                    {% else %}
+                                      <svg width="1.6rem" height="1.6rem" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                                        <rect width="16" height="16" stroke="currentColor" fill="none" stroke-width="1"></rect>
+                                      </svg>
+                                      <svg aria-hidden="true" class="icon icon-checkmark" width="1.1rem" height="0.7rem" viewBox="0 0 11 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M1.5 3.5L2.83333 4.75L4.16667 6L9.5 1" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                                      </svg>
+                                    {% endif %}
+                            
+                                    <span class="facet-checkbox__text" aria-hidden="true">{{- value.label | escape }} ({{ value.count }})</span>
+                                    <span class="visually-hidden">
+                                      {{- value.label | escape }} (
+                                      {%- if value.count == 1 -%}
+                                        {{- 'products.facets.product_count_simple.one' | t: count: value.count -}}
+                                      {%- else -%}
+                                        {{- 'products.facets.product_count_simple.other' | t: count: value.count -}}
+                                      {%- endif -%}
+                                      )</span>
+                                  </label>
+                                </li>
+                              {%- endif -%}
+                              {%- if filter_value.label == 'Sale' and value.label contains '| Sale'%}
+                                <li class="list-menu__item facets__item{% if forloop.index > show_more_number and filter_type == 'vertical' %} show-more-item hidden{% endif %}">
+                                  <label
+                                    for="Filter-{{ filter.param_name | escape }}-{{ forloop.index }}"
+                                    class="facets__label facet-checkbox{% if is_disabled %} facet-checkbox--disabled disabled{% endif %}{% if has_visual_display %} visual-display-parent visual-display-parent--{{ filter.presentation }}{% endif %}{% if value.active %} active{% endif %}"
+                                  >
+                                    <input
+                                      type="checkbox"
+                                      name="{{ value.param_name }}"
+                                      value="{{ value.value }}"
+                                      id="Filter-{{ filter.param_name | escape }}-{{ forloop.index }}"
+                                      {% if value.active %}checked{% endif %}
+                                      {% if is_disabled %}disabled{% endif %}
+                                    >
+                            
+                                    {% if has_visual_display %}
+                                      <div class="facets__visual-display-wrapper">
+                                        {% render 'visual-display', type: value.display.type, value: value.display.value, presentation: filter.presentation %}
+                                      </div>
+                                    {% else %}
+                                      <svg width="1.6rem" height="1.6rem" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                                        <rect width="16" height="16" stroke="currentColor" fill="none" stroke-width="1"></rect>
+                                      </svg>
+                                      <svg aria-hidden="true" class="icon icon-checkmark" width="1.1rem" height="0.7rem" viewBox="0 0 11 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M1.5 3.5L2.83333 4.75L4.16667 6L9.5 1" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                                      </svg>
+                                    {% endif %}
+                            
+                                    <span class="facet-checkbox__text" aria-hidden="true">{{- value.label | escape }} ({{ value.count }})</span>
+                                    <span class="visually-hidden">
+                                      {{- value.label | escape }} (
+                                      {%- if value.count == 1 -%}
+                                        {{- 'products.facets.product_count_simple.one' | t: count: value.count -}}
+                                      {%- else -%}
+                                        {{- 'products.facets.product_count_simple.other' | t: count: value.count -}}
+                                      {%- endif -%}
+                                      )</span>
+                                  </label>
+                                </li>
+                              {%- endif -%}
+                              {%- if filter_value.label == 'Wholesale Products' and value.label contains '| Wholesale Products'%}
+                                <li class="list-menu__item facets__item{% if forloop.index > show_more_number and filter_type == 'vertical' %} show-more-item hidden{% endif %}">
+                                  <label
+                                    for="Filter-{{ filter.param_name | escape }}-{{ forloop.index }}"
+                                    class="facets__label facet-checkbox{% if is_disabled %} facet-checkbox--disabled disabled{% endif %}{% if has_visual_display %} visual-display-parent visual-display-parent--{{ filter.presentation }}{% endif %}{% if value.active %} active{% endif %}"
+                                  >
+                                    <input
+                                      type="checkbox"
+                                      name="{{ value.param_name }}"
+                                      value="{{ value.value }}"
+                                      id="Filter-{{ filter.param_name | escape }}-{{ forloop.index }}"
+                                      {% if value.active %}checked{% endif %}
+                                      {% if is_disabled %}disabled{% endif %}
+                                    >
+                            
+                                    {% if has_visual_display %}
+                                      <div class="facets__visual-display-wrapper">
+                                        {% render 'visual-display', type: value.display.type, value: value.display.value, presentation: filter.presentation %}
+                                      </div>
+                                    {% else %}
+                                      <svg width="1.6rem" height="1.6rem" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                                        <rect width="16" height="16" stroke="currentColor" fill="none" stroke-width="1"></rect>
+                                      </svg>
+                                      <svg aria-hidden="true" class="icon icon-checkmark" width="1.1rem" height="0.7rem" viewBox="0 0 11 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M1.5 3.5L2.83333 4.75L4.16667 6L9.5 1" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                                      </svg>
+                                    {% endif %}
+                            
+                                    <span class="facet-checkbox__text" aria-hidden="true">{{- value.label | escape }} ({{ value.count }})</span>
+                                    <span class="visually-hidden">
+                                      {{- value.label | escape }} (
+                                      {%- if value.count == 1 -%}
+                                        {{- 'products.facets.product_count_simple.one' | t: count: value.count -}}
+                                      {%- else -%}
+                                        {{- 'products.facets.product_count_simple.other' | t: count: value.count -}}
+                                      {%- endif -%}
+                                      )</span>
+                                  </label>
+                                </li>
+                              {%- endif -%}
+                              {%- if filter_value.label == 'Territories' and value.label contains '| Territories'%}
+                                <li class="list-menu__item facets__item{% if forloop.index > show_more_number and filter_type == 'vertical' %} show-more-item hidden{% endif %}">
+                                  <label
+                                    for="Filter-{{ filter.param_name | escape }}-{{ forloop.index }}"
+                                    class="facets__label facet-checkbox{% if is_disabled %} facet-checkbox--disabled disabled{% endif %}{% if has_visual_display %} visual-display-parent visual-display-parent--{{ filter.presentation }}{% endif %}{% if value.active %} active{% endif %}"
+                                  >
+                                    <input
+                                      type="checkbox"
+                                      name="{{ value.param_name }}"
+                                      value="{{ value.value }}"
+                                      id="Filter-{{ filter.param_name | escape }}-{{ forloop.index }}"
+                                      {% if value.active %}checked{% endif %}
+                                      {% if is_disabled %}disabled{% endif %}
+                                    >
+                            
+                                    {% if has_visual_display %}
+                                      <div class="facets__visual-display-wrapper">
+                                        {% render 'visual-display', type: value.display.type, value: value.display.value, presentation: filter.presentation %}
+                                      </div>
+                                    {% else %}
+                                      <svg width="1.6rem" height="1.6rem" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                                        <rect width="16" height="16" stroke="currentColor" fill="none" stroke-width="1"></rect>
+                                      </svg>
+                                      <svg aria-hidden="true" class="icon icon-checkmark" width="1.1rem" height="0.7rem" viewBox="0 0 11 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M1.5 3.5L2.83333 4.75L4.16667 6L9.5 1" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                                      </svg>
+                                    {% endif %}
+                            
+                                    <span class="facet-checkbox__text" aria-hidden="true">{{- value.label | escape }} ({{ value.count }})</span>
+                                    <span class="visually-hidden">
+                                      {{- value.label | escape }} (
+                                      {%- if value.count == 1 -%}
+                                        {{- 'products.facets.product_count_simple.one' | t: count: value.count -}}
+                                      {%- else -%}
+                                        {{- 'products.facets.product_count_simple.other' | t: count: value.count -}}
+                                      {%- endif -%}
+                                      )</span>
+                                  </label>
+                                </li>
+                              {%- endif -%}
+                              {%- if filter_value.label == 'Themes' and value.label contains '| Themes'%}
+                                <li class="list-menu__item facets__item{% if forloop.index > show_more_number and filter_type == 'vertical' %} show-more-item hidden{% endif %}">
+                                  <label
+                                    for="Filter-{{ filter.param_name | escape }}-{{ forloop.index }}"
+                                    class="facets__label facet-checkbox{% if is_disabled %} facet-checkbox--disabled disabled{% endif %}{% if has_visual_display %} visual-display-parent visual-display-parent--{{ filter.presentation }}{% endif %}{% if value.active %} active{% endif %}"
+                                  >
+                                    <input
+                                      type="checkbox"
+                                      name="{{ value.param_name }}"
+                                      value="{{ value.value }}"
+                                      id="Filter-{{ filter.param_name | escape }}-{{ forloop.index }}"
+                                      {% if value.active %}checked{% endif %}
+                                      {% if is_disabled %}disabled{% endif %}
+                                    >
+                            
+                                    {% if has_visual_display %}
+                                      <div class="facets__visual-display-wrapper">
+                                        {% render 'visual-display', type: value.display.type, value: value.display.value, presentation: filter.presentation %}
+                                      </div>
+                                    {% else %}
+                                      <svg width="1.6rem" height="1.6rem" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                                        <rect width="16" height="16" stroke="currentColor" fill="none" stroke-width="1"></rect>
+                                      </svg>
+                                      <svg aria-hidden="true" class="icon icon-checkmark" width="1.1rem" height="0.7rem" viewBox="0 0 11 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M1.5 3.5L2.83333 4.75L4.16667 6L9.5 1" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                                      </svg>
+                                    {% endif %}
+                            
+                                    <span class="facet-checkbox__text" aria-hidden="true">{{- value.label | escape }} ({{ value.count }})</span>
+                                    <span class="visually-hidden">
+                                      {{- value.label | escape }} (
+                                      {%- if value.count == 1 -%}
+                                        {{- 'products.facets.product_count_simple.one' | t: count: value.count -}}
+                                      {%- else -%}
+                                        {{- 'products.facets.product_count_simple.other' | t: count: value.count -}}
+                                      {%- endif -%}
+                                      )</span>
+                                  </label>
+                                </li>
+                              {%- endif -%}
                             {%- endfor -%}
                           </ul>
                           {% comment %} No show more for no JS {% endcomment %}
@@ -661,7 +819,7 @@
 
         {%- if filter_type == 'horizontal' -%}
           {% comment %} Sorting and product count are the last elements when filter type is horizontal {% endcomment %}
-          {%- if enable_sorting -%}
+          {% comment %} {%- if enable_sorting -%}
             <div class="facet-filters sorting caption">
               <div class="facet-filters__field">
                 <h2 class="facet-filters__label caption-large text-body">
@@ -696,8 +854,8 @@
                 </button>
               </noscript>
             </div>
-          {%- endif -%}
-          <div class="product-count light" role="status">
+          {%- endif -%} {% endcomment %}
+          {% comment %} <div class="product-count light" role="status">
             <h2 class="product-count__text text-body">
               <span id="ProductCountDesktop">
                 {%- if results.results_count -%}
@@ -713,7 +871,7 @@
               </span>
             </h2>
             {%- render 'loading-spinner' -%}
-          </div>
+          </div> {% endcomment %}
         {%- endif -%}
       </form>
     </facet-filters-form>
