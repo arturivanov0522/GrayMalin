@@ -1,0 +1,155 @@
+{% comment %}
+  "Callout"
+{% endcomment %}
+
+<div class="callout-section">
+    <!-- Your UI implementation goes here. Use the settings below to display the content dynamically. -->
+</div>
+  
+{% schema %}
+{
+    "name": "Callout",
+    "tag": "section",
+    "class": "section",
+    "settings": [
+        {
+            "type": "text",
+            "id": "name",
+            "label": "Name",
+            "default": "Default Name"
+        },
+        {
+            "type": "select",
+            "id": "type",
+            "label": "Type",
+            "options": [
+                {
+                    "value": "General",
+                    "label": "General"
+                },
+                {
+                    "value": "Lifestyle",
+                    "label": "Lifestyle"
+                },
+                {
+                    "value": "Section Header",
+                    "label": "Section Header"
+                },
+                {
+                    "value": "Blog",
+                    "label": "Blog"
+                }
+            ]
+        },
+        {
+            "type": "select",
+            "id": "style",
+            "label": "Style",
+            "options": [
+                {
+                    "value": "Button Center",
+                    "label": "Button Center"
+                },
+                {
+                    "value": "Title Center",
+                    "label": "Title Center"
+                }
+            ]
+        },
+        {
+            "type": "text",
+            "id": "title",
+            "label": "Title"
+        },
+        {
+            "type": "richtext",
+            "id": "markdown_title",
+            "label": "Markdown Title",
+            "default": "<p>Default Markdown Title</p>"
+        },
+        {
+            "type": "text",
+            "id": "eyebrow",
+            "label": "Eyebrow"
+        },
+        {
+            "type": "color",
+            "id": "text_color",
+            "label": "Text Color",
+            "default": "#000000"
+        },
+        {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Image"
+        },
+        {
+            "type": "image_picker",
+            "id": "mobile_image",
+            "label": "Mobile Image"
+        },
+        {
+            "type": "checkbox",
+            "id": "display_mobile_image",
+            "label": "Display Mobile Image",
+            "default": false
+        },
+        {
+            "type": "select",
+            "id": "shape",
+            "label": "Shape",
+            "options": [
+                {
+                    "value": "Square",
+                    "label": "Square"
+                },
+                {
+                    "value": "Rectangle",
+                    "label": "Rectangle"
+                }
+            ]
+        },
+        {
+            "type": "text",
+            "id": "description",
+            "label": "Description"
+        },
+        {
+            "type": "text",
+            "id": "button_text",
+            "label": "Button Text"
+        },
+        {
+            "type": "url",
+            "id": "button_url",
+            "label": "Button URL"
+        },
+        {
+            "type": "color",
+            "id": "button_color",
+            "label": "Button Color",
+            "default": "#000000"
+        },
+        {
+            "type": "checkbox",
+            "id": "use_transparent_fill",
+            "label": "Use Transparent Fill",
+            "default": false
+        },
+        {
+            "type": "checkbox",
+            "id": "line",
+            "label": "Line",
+            "default": false
+        }
+    ],
+    "presets": [
+        {
+            "name": "Callout",
+            "category": "Custom"
+        }
+    ]
+}
+
+{% endschema %}
+  

@@ -1,0 +1,57 @@
+{% comment %}
+  "Text Callout"
+{% endcomment %}
+
+{% comment %} Adjust according to your specific needs. {% endcomment %}
+<div class="text-callout">
+  {% if section.settings.title %}
+    <h2>{{ section.settings.title }}</h2>
+  {% endif %}
+  
+  {% if section.settings.body %}
+    <p>{{ section.settings.body | newline_to_br }}</p>
+  {% endif %}
+  
+  {% if section.settings.button_text and section.settings.button_url %}
+    <a href="{{ section.settings.button_url }}" class="btn">{{ section.settings.button_text }}</a>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Text Callout",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Title"
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Body",
+      "default": "<p>Body Text.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Click Here"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Text Callout",
+      "category": "Text"
+    }
+  ]
+}
+{% endschema %}
