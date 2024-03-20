@@ -1,0 +1,151 @@
+{% comment %}
+  "Section Banner"
+{% endcomment %}
+
+{% comment %} Adjust according to your specific needs. {% endcomment %}
+<div class="section-banner" style="background-image: url({% if section.settings.display_mobile_image and section.settings.mobile_image %}{{ section.settings.mobile_image | img_url: 'master' }}{% else %}{{ section.settings.image | img_url: 'master' }}{% endif %}); text-align: {{ section.settings.alignment }}; color: {{ section.settings.default_font_color }};">
+  {% if section.settings.box_overlay %}
+    <div class="box-overlay"></div>
+  {% endif %}
+  {% if section.settings.eyebrow %}
+    <p class="eyebrow" style="color: {{ section.settings.default_font_color }}">{{ section.settings.eyebrow }}</p>
+  {% endif %}
+  {% if section.settings.heading %}
+    <h2 style="color: {{ section.settings.heading_color }}; font-size: {{ section.settings.font_size }}">{{ section.settings.heading }}</h2>
+  {% endif %}
+  {% if section.settings.description %}
+    <p>{{ section.settings.description }}</p>
+  {% endif %}
+  {% if section.settings.button_text %}
+    <a href="{{ section.settings.button_url }}" class="btn" style="background-color: {{ section.settings.button_color }}; color: {{ section.settings.default_font_color }}">{{ section.settings.button_text }}</a>
+  {% endif %}
+</div>
+  
+{% schema %}
+{
+  "name": "Section Banner",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Title"
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "<p>Heading</p>"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Learn More"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "default_font_color",
+      "label": "Default Font Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile Image"
+    },
+    {
+      "type": "checkbox",
+      "id": "display_mobile_image",
+      "label": "Display Mobile Image",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        {"value": "left", "label": "Left"},
+        {"value": "center", "label": "Center"},
+        {"value": "right", "label": "Right"}
+      ]
+    },
+    {
+      "type": "select",
+      "id": "vertical_alignment",
+      "label": "Vertical Alignment",
+      "options": [
+        {"value": "up", "label": "Up"},
+        {"value": "middle", "label": "Middle"},
+        {"value": "down", "label": "Down"}
+      ]
+    },
+    {
+      "type": "select",
+      "id": "font_size",
+      "label": "Font Size",
+      "options": [
+        {"value": "extra-small", "label": "Extra Small"},
+        {"value": "small", "label": "Small"},
+        {"value": "medium", "label": "Medium"},
+        {"value": "large", "label": "Large"},
+        {"value": "extra-large", "label": "Extra Large"}
+      ]
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Description",
+      "default": "Description"
+    },
+    {
+      "type": "checkbox",
+      "id": "transparent_fill",
+      "label": "Transparent Fill",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "box_overlay",
+      "label": "Box Overlay",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Section Banner",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}
