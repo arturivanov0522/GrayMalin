@@ -1419,6 +1419,38 @@
     ]
   },
   {
+    "name": "t:settings_schema.wholesale_rules.name",
+    "settings": [
+      {
+        "type": "header",
+        "content": "t:settings_schema.currency_format.settings.content"
+      },
+      {
+        "type": "text",
+        "id": "wholesale_tag",
+        "label": "t:settings_schema.wholesale_rules.settings.user_tag"
+      },
+      {
+        "type": "number",
+        "id": "gpd",
+        "label": "t:settings_schema.wholesale_rules.settings.general_product_discount",
+        "default": 50
+      },
+      {
+        "type": "number",
+        "id": "nepd",
+        "label": "t:settings_schema.wholesale_rules.settings.non_editioned_photography_discount",
+        "default": 50
+      },
+      {
+        "type": "number",
+        "id": "epd",
+        "label": "t:settings_schema.wholesale_rules.settings.editioned_photography_discount",
+        "default": 50
+      }
+    ]
+  },
+  {
     "name": "t:settings_schema.cart.name",
     "settings": [
       {
