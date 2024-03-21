@@ -228,6 +228,53 @@
   },
   "settings": [
     {
+      "type": "checkbox",
+      "id": "announcement_bar_enable",
+      "label": "t:sections.announcement-bar.enable",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "announcement_bar_type",
+      "label": "t:sections.announcement-bar.type",
+      "options": [
+        {
+          "label": "General",
+          "value": "general"
+        },
+        {
+          "label": "Blog",
+          "value": "blog"
+        },
+        {
+          "label": "Wholesale",
+          "value": "wholesale"
+        }
+      ],
+      "default": "general"
+    },
+    {
+      "type": "select",
+      "id": "announcement_bar_background",
+      "label": "t:sections.announcement-bar.background_property",
+      "options": [
+        {
+          "label": "Color",
+          "value": "color"
+        },
+        {
+          "label": "Image",
+          "value": "image"
+        }
+      ],
+      "default": "color" 
+    },
+    {
+      "type": "image_picker",
+      "id": "announcement_bar_image",
+      "label": "t:sections.announcement-bar.image"
+    },
+    {
       "type": "color_scheme",
       "id": "color_scheme",
       "label": "t:sections.all.colors.label",
