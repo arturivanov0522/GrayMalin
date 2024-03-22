@@ -1,0 +1,148 @@
+{% comment %}
+  "Carousel"
+{% endcomment %}
+
+<div class="{% if section.settings.hide %}hide{% endif %} carousel {% if section.settings.add_overlay %}overlay{% endif %}" data-autoplay="{{ section.settings.autoplay }}">
+  {% if section.settings.title or section.settings.description %}
+    <div class="carousel-header">
+      {% if section.settings.carousel_header_text %}
+        <h2>{{ section.settings.carousel_header_text }}</h2>
+      {% endif %}
+      {% if section.settings.carousel_sub_header_text %}
+        <h3>{{ section.settings.carousel_sub_header_text }}</h3>
+      {% endif %}
+      {% if section.settings.description %}
+        <p>{{ section.settings.description }}</p>
+      {% endif %}
+      {% if section.settings.carousel_button_text %}
+        <a href="{{ section.settings.carousel_button_url }}" class="carousel-button">{{ section.settings.carousel_button_text }}</a>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  <div class="carousel-slides">
+    {%- for block in section.blocks -%}
+      <div class="carousel-slide">
+        <img src="{{ block.settings.slide_image | img_url: 'master' }}" alt="{{ block.settings.slide_title }}">
+        {% if block.settings.slide_title %}
+          <h4>{{ block.settings.slide_title }}</h4>
+        {% endif %}
+        {% if block.settings.slide_description %}
+          <p>{{ block.settings.slide_description }}</p>
+        {% endif %}
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+  
+{% schema %}
+{
+    "name": "Carousel",
+    "tag": "section",
+    "class": "section",
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title",
+        "default": "Title"
+      },
+      {
+        "type": "richtext",
+        "id": "description",
+        "label": "Description",
+        "default": "<p>Description</p>"
+      },
+      {
+        "type": "select",
+        "id": "type",
+        "label": "Type",
+        "options": [
+          {"value": "Main", "label": "Main"},
+          {"value": "Product", "label": "Product"},
+          {"value": "Curated Shop", "label": "Curated Shop"},
+          {"value": "Blog", "label": "Blog"}
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "hide",
+        "label": "Hide",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "autoplay",
+        "label": "Autoplay",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "add_overlay",
+        "label": "Add Overlay",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "publish_on",
+        "label": "Publish On",
+        "info": "Enter the date in YYYY-MM-DD format."
+      },
+      {
+        "type": "text",
+        "id": "carousel_header_text",
+        "label": "Carousel Header Text",
+        "default": "Carousel Header Text"
+      },
+      {
+        "type": "text",
+        "id": "carousel_sub_header_text",
+        "label": "Carousel Sub Header Text",
+        "default": "Carousel Sub Header Text"
+      },
+      {
+        "type": "text",
+        "id": "carousel_button_text",
+        "label": "Carousel Button Text",
+        "default": "Carousel Button Text"
+      },
+      {
+        "type": "url",
+        "id": "carousel_button_url",
+        "label": "Carousel Button URL"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "slide",
+        "name": "Slide",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "slide_image",
+            "label": "Slide Image"
+          },
+          {
+            "type": "text",
+            "id": "slide_title",
+            "label": "Slide Title",
+            "default": "Slide Title"
+          },
+          {
+            "type": "text",
+            "id": "slide_description",
+            "label": "Slide Description",
+            "default": "Slide Description"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Carousel",
+        "category": "Custom"
+      }
+    ]
+  }
+  
+{% endschema %}

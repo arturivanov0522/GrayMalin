@@ -1,0 +1,80 @@
+{% comment %}
+  "Callout Row Container"
+{% endcomment %}
+
+<div class="callout-row-container">
+    <!-- Your UI implementation goes here. Use the settings below to display the content dynamically. -->
+</div>
+  
+  {% schema %}
+  {
+    "name": "Callout Row Container",
+    "class": "section",
+    "tag": "section",
+    "settings": [
+      {
+        "type": "text",
+        "id": "name",
+        "label": "Name",
+        "default": "Default Name"
+      },
+      {
+        "type": "select",
+        "id": "style",
+        "label": "Style",
+        "options": [
+          {
+            "value": "Two Callouts",
+            "label": "Two Callouts"
+          },
+          {
+            "value": "Three Callouts",
+            "label": "Three Callouts"
+          }
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "type": "callout",
+        "name": "Callout",
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title",
+            "default": "Callout Title"
+          },
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Image"
+          },
+          {
+            "type": "text",
+            "id": "description",
+            "label": "Description",
+            "default": "Callout Description"
+          },
+          {
+            "type": "text",
+            "id": "button_text",
+            "label": "Button Text"
+          },
+          {
+            "type": "url",
+            "id": "button_url",
+            "label": "Button URL"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Callout Row Container",
+        "category": "Custom"
+      }
+    ]
+  }
+  {% endschema %}
+  
