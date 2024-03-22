@@ -2,38 +2,146 @@
   "Carousel"
 {% endcomment %}
 
-<div class="{% if section.settings.hide %}hide{% endif %} carousel {% if section.settings.add_overlay %}overlay{% endif %}" data-autoplay="{{ section.settings.autoplay }}">
-  {% if section.settings.title or section.settings.description %}
-    <div class="carousel-header">
-      {% if section.settings.carousel_header_text %}
-        <h2>{{ section.settings.carousel_header_text }}</h2>
-      {% endif %}
-      {% if section.settings.carousel_sub_header_text %}
-        <h3>{{ section.settings.carousel_sub_header_text }}</h3>
-      {% endif %}
-      {% if section.settings.description %}
-        <p>{{ section.settings.description }}</p>
-      {% endif %}
-      {% if section.settings.carousel_button_text %}
-        <a href="{{ section.settings.carousel_button_url }}" class="carousel-button">{{ section.settings.carousel_button_text }}</a>
-      {% endif %}
-    </div>
-  {% endif %}
+{%- if section.settings.title != blank -%}
+  {{ section.settings.title }}
+{%- endif -%}
 
-  <div class="carousel-slides">
-    {%- for block in section.blocks -%}
-      <div class="carousel-slide">
-        <img src="{{ block.settings.slide_image | img_url: 'master' }}" alt="{{ block.settings.slide_title }}">
-        {% if block.settings.slide_title %}
-          <h4>{{ block.settings.slide_title }}</h4>
-        {% endif %}
-        {% if block.settings.slide_description %}
-          <p>{{ block.settings.slide_description }}</p>
-        {% endif %}
-      </div>
-    {%- endfor -%}
-  </div>
-</div>
+{%- if section.settings.description != blank -%}
+  {{ section.settings.description }}
+{%- endif -%}
+
+{%- if section.settings.type -%}
+  {{ section.settings.type }}
+{%- endif -%}
+
+{%- if section.settings.hide -%}
+  {{ section.settings.hide }}
+{%- endif -%}
+
+{%- if section.settings.autoplay -%}
+  {{ section.settings.autoplay }}
+{%- endif -%}
+
+{%- if section.settings.add_overlay -%}
+  {{ section.settings.add_overaly }}
+{%- endif -%}
+
+{%- if section.settings.published_on != blank -%}
+  {{ section.settings.published_on }}
+{%- endif -%}
+
+{%- if section.settings.carousel_header_text != blank -%}
+  {{ section.settings.carousel_header_text }}
+{%- endif -%}
+
+{%- if section.settings.carousel_sub_header_text != blank -%}
+  {{ section.settings.carousel_sub_header_text }}
+{%- endif -%}
+
+{%- if section.settings.carousel_button_text != blank -%}
+  {{ section.settings.carousel_button_text }}
+{%- endif -%}
+
+{%- if section.settings.carousel_button_url != blank-%}
+  {{ section.settings.carousel_button_url }}
+{%- endif -%}
+
+{%- for block in section.blocks -%}
+
+  {%- if block.settings.image -%}
+    {{ block.settings.image | img_url: 'master' }}"
+  {%- endif -%}
+
+  {%- if block.settings.title != blank -%}
+    {{ block.settings.title }}
+  {%- endif -%}
+    
+  {%- if block.settings.type -%}
+    {{ block.settings.type }}
+  {%- endif -%}
+
+  {%- if block.settings.heading != blank -%}
+    {{ block.settings.heading }}
+  {%- endif -%}
+
+  {%- if block.settings.heading_color -%}
+    {{ block.settings.heading_color }}
+  {%- endif -%}
+
+  {%- if block.settings.button_text != blank -%}
+    {{ block.settings.button_text }}
+  {%- endif -%}
+
+  {%- if block.settings.button_url != blank -%}
+    {{ block.settings.button_url }}
+  {%- endif -%}
+
+  {%- if block.settings.button_color -%}
+    {{ block.settings.button_color }}
+  {%- endif -%}
+
+  {%- if block.settings.default_font_color -%}
+    {{ block.settings.default_font_color }}
+  {%- endif -%}  
+
+  {%- if block.settings.video -%}
+    {{ block.settings.video }}
+  {%- endif -%}
+
+  {%- if block.settings.video_path != blank -%}
+    {{ block.settings.video_path }}
+  {%- endif -%}  
+
+  {%- if block.settings.mobile_image -%}
+    {{ block.settings.mobile_image }}
+  {%- endif -%}
+
+  {%- if block.settings.display_mobile_image -%}
+    {{ block.settings.display_mobile_image }}
+  {%- endif -%}
+
+  {%- if block.settings.alignment -%}
+    {{ block.settings.alignment }}
+  {%- endif -%}
+
+  {%- if block.settings.vertical_alignment -%}
+    {{ block.settings.vertical_alignment }}
+  {%- endif -%}
+
+  {%- if block.settings.font_size -%}
+    {{ block.settings.font_size }}
+  {%- endif -%}
+
+  {%- if block.settings.eyebrow != blank -%}
+    {{ block.settings.eyebrow }}
+  {%- endif -%}
+
+  {%- if block.settings.description != blank -%}
+    {{ block.settings.description }}
+  {%- endif -%}
+
+  {%- if block.settings.position != blank -%}
+    {{ block.settings.position }}
+  {%- endif -%}
+
+  {%- if block.settings.transparent_fill -%}
+    {{ block.settings.transparent_fill }}
+  {%- endif -%}
+
+  {%- if block.settings.box_overlay -%}
+    {{ block.settings.box_overlay }}
+  {%- endif -%}
+
+  {%- if block.settings.category_title != blank -%}
+    {{ block.settings.category_title }}
+  {%- endif -%}
+
+  {%- if block.settings.category_url != blank -%}
+    {{ block.settings.category_url }}
+  {%- endif -%}
+  
+{%- endfor -%}
+  
   
 {% schema %}
 {
@@ -44,24 +152,22 @@
       {
         "type": "text",
         "id": "title",
-        "label": "Title",
-        "default": "Title"
+        "label": "Title"
       },
       {
         "type": "richtext",
         "id": "description",
-        "label": "Description",
-        "default": "<p>Description</p>"
+        "label": "Description"
       },
       {
         "type": "select",
         "id": "type",
         "label": "Type",
         "options": [
-          {"value": "Main", "label": "Main"},
-          {"value": "Product", "label": "Product"},
-          {"value": "Curated Shop", "label": "Curated Shop"},
-          {"value": "Blog", "label": "Blog"}
+          {"value": "main-type", "label": "Main"},
+          {"value": "product-type", "label": "Product"},
+          {"value": "curated-shop-type", "label": "Curated Shop"},
+          {"value": "blog-type", "label": "Blog"}
         ]
       },
       {
@@ -91,20 +197,17 @@
       {
         "type": "text",
         "id": "carousel_header_text",
-        "label": "Carousel Header Text",
-        "default": "Carousel Header Text"
+        "label": "Carousel Header Text"
       },
       {
         "type": "text",
         "id": "carousel_sub_header_text",
-        "label": "Carousel Sub Header Text",
-        "default": "Carousel Sub Header Text"
+        "label": "Carousel Sub Header Text"
       },
       {
         "type": "text",
         "id": "carousel_button_text",
-        "label": "Carousel Button Text",
-        "default": "Carousel Button Text"
+        "label": "Carousel Button Text"
       },
       {
         "type": "url",
@@ -118,21 +221,145 @@
         "name": "Slide",
         "settings": [
           {
+            "type": "text",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "select",
+            "id": "type",
+            "label": "Type",
+            "options": [
+              {"value": "main-slide", "label": "Main"},
+              {"value": "curated-shop-slide", "label": "Curated Shop"},
+              {"value": "product-carousel-slide", "label": "Product Carousel"},
+              {"value": "blog-carousel-slide", "label": "Blog Carousel"}
+            ]
+          },
+          {
+            "type": "text",
+            "id": "heading",
+            "label": "Heading"
+          },
+          {
+            "type": "color",
+            "id": "heading_color",
+            "label": "Heading Color",
+            "default": "#000000"
+          },
+          {
+            "type": "text",
+            "id": "button_text",
+            "label": "Button Text"
+          },
+          {
+            "type": "url",
+            "id": "button_url",
+            "label": "Button URL"
+          },
+          {
+            "type": "color",
+            "id": "button_color",
+            "label": "Button Color",
+            "default": "#000000"
+          },
+          {
+            "type": "color",
+            "id": "default_font_color",
+            "label": "Default Font Color",
+            "default": "#000000"
+          },
+          {
             "type": "image_picker",
-            "id": "slide_image",
-            "label": "Slide Image"
+            "id": "image",
+            "label": "Image"
+          },
+          {
+            "type": "checkbox",
+            "id": "video",
+            "label": "Video?"
           },
           {
             "type": "text",
-            "id": "slide_title",
-            "label": "Slide Title",
-            "default": "Slide Title"
+            "id": "video_file",
+            "label": "Video path"
+          },
+          {
+            "type": "image_picker",
+            "id": "mobile_image",
+            "label": "Mobile Image"
+          },
+          {
+            "type": "checkbox",
+            "id": "display_mobile_image",
+            "label": "Display mobile image?"
+          },
+          {
+            "type": "select",
+            "id": "alignment",
+            "label": "Alignment",
+            "options": [
+              {"value": "left", "label": "Left"},
+              {"value": "center", "label": "Center"},
+              {"value": "right", "label": "Right"}
+            ]
+          },
+          {
+            "type": "select",
+            "id": "vertical_alignment",
+            "label": "Vertical alignment",
+            "options": [
+              {"value": "up", "label": "Up"},
+              {"value": "middle", "label": "Middle"},
+              {"value": "down", "label": "Down"}
+            ]
+          },
+          {
+            "type": "select",
+            "id": "font_size",
+            "label": "Font Size",
+            "options": [
+              {"value": "extra-small", "label": "Extra Small"},
+              {"value": "small", "label": "Small"},
+              {"value": "medium", "label": "Medium"},
+              {"value": "large", "label": "Large"},
+              {"value": "extra-large", "label": "Extra Large"}
+            ]
           },
           {
             "type": "text",
-            "id": "slide_description",
-            "label": "Slide Description",
-            "default": "Slide Description"
+            "id": "eyebrow",
+            "label": "Eyebrow"
+          },
+          {
+            "type": "text",
+            "id": "description",
+            "label": "Description"
+          },
+          {
+            "type": "text",
+            "id": "position",
+            "label": "Position"
+          },
+          {
+            "type": "checkbox",
+            "id": "transparent_fill",
+            "label": "Transparent fill?"
+          },
+          {
+            "type": "checkbox",
+            "id": "box_overlay",
+            "label": "Box overlay?"
+          },
+          {
+            "type": "text",
+            "id": "category_title",
+            "label": "Category Title"
+          },
+          {
+            "type": "url",
+            "id": "category_url",
+            "label": "Category URL"
           }
         ]
       }

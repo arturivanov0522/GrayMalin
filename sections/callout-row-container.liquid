@@ -2,10 +2,86 @@
   "Callout Row Container"
 {% endcomment %}
 
-<div class="callout-row-container">
-    <!-- Your UI implementation goes here. Use the settings below to display the content dynamically. -->
-</div>
-  
+<!-- Your UI implementation goes here. Use the settings below to display the content dynamically. -->
+{%- if section.settings.name != blank -%}
+  {{ section.settings.name }}
+{%- endif -%}
+
+{%- if section.settings.style != blank -%}
+  {{ section.settings.style }}
+{%- endif -%}
+
+{%- for block in section.blocks -%}
+  {%- if block.settings.name != blank -%}
+    {{ block.settings.name }}
+  {%- endif -%}
+
+  {%- if block.settings.type -%}
+    {{ block.settings.type }}
+  {%- endif -%}
+
+  {%- if block.settings.style -%}
+    {{ block.settings.style }}
+  {%- endif -%}  
+
+  {%- if block.settings.title != blank -%}
+    {{ block.settings.title }}
+  {%- endif -%}
+
+  {%- if block.settings.markdown_title != blank -%}
+    {{ block.settings.markdown_title }}
+  {%- endif -%}
+
+  {%- if block.settings.eyebrow != blank -%}
+    {{ block.settings.eyebrow }}
+  {%- endif -%}
+
+  {%- if block.settings.text_color != blank -%}
+    {{ block.settings.text_color }}
+  {%- endif -%}
+
+  {%- if block.settings.image -%}
+    {{ block.settings.image }}
+  {%- endif -%}
+
+  {%- if block.settings.mobile_image -%}
+    {{ block.settings.mobile_image }}
+  {%- endif -%}
+
+  {%- if block.settings.display_mobile_image -%}
+    {{ block.settings.display_mobile_image }}
+  {%- endif -%}
+
+  {%- if block.settings.shape -%}
+    {{ block.settings.shape }}
+  {%- endif -%}
+
+  {%- if block.settings.description != blank -%}
+    {{ block.settings.description }}
+  {%- endif -%}
+
+  {%- if block.settings.button_text != blank -%}
+    {{ block.settings.button_text }}
+  {%- endif -%}
+
+  {%- if block.settings.button_url != blank -%}
+    {{ block.settings.button_url }}
+  {%- endif -%}
+
+  {%- if block.settings.button_color -%}
+    {{ block.settings.button_color }}
+  {%- endif -%}
+
+  {%- if block.settings.use_transparent_fill -%}
+    {{ block.settings.use_transparent_fill }}
+  {%- endif -%}
+
+  {%- if block.settings.line -%}
+    {{ block.settings.line }}
+  {%- endif -%}
+
+{%- endfor -%}
+
   {% schema %}
   {
     "name": "Callout Row Container",
@@ -15,8 +91,7 @@
       {
         "type": "text",
         "id": "name",
-        "label": "Name",
-        "default": "Default Name"
+        "label": "Name"
       },
       {
         "type": "select",
@@ -41,9 +116,55 @@
         "settings": [
           {
             "type": "text",
+            "id": "name",
+            "label": "Name"
+          },
+          {
+            "type": "select",
+            "id": "type",
+            "label": "Type",
+            "options": [
+              {"value": "general", "label": "General"},
+              {"value": "lifestyle", "label": "Lifestyle"},
+              {"value": "section-header", "label": "Section Header"},
+              {"value": "Blog", "label": "Blog"}
+            ]
+          },
+          {
+            "type": "select",
+            "id": "style",
+            "label": "Style",
+            "options": [
+              {"value": "button-center", "label": "Button Center"},
+              {"value": "title-center", "label": "Title Center"},
+              {"value": "bottom-link", "label": "Bottom Link"},
+              {"value": "box-overlay", "label": "Box Overlay"},
+              {"value": "no-image", "label": "No Image"},
+              {"value": "box-box-link", "label": "Bottom Box Link"},
+              {"value": "simple", "label": "Simple"},
+              {"value": "split", "label": "Split"}
+            ]
+          },
+          {
+            "type": "text",
             "id": "title",
-            "label": "Title",
-            "default": "Callout Title"
+            "label": "Title"
+          },
+          {
+            "type": "text",
+            "id": "markdown_title",
+            "label": "Markdown Title"
+          },
+          {
+            "type": "text",
+            "id": "eyebrow",
+            "label": "Eyebrow"
+          },
+          {
+            "type": "color",
+            "id": "text_color",
+            "label": "Text Color",
+            "default": "#000000"
           },
           {
             "type": "image_picker",
@@ -51,10 +172,28 @@
             "label": "Image"
           },
           {
+            "type": "image_picker",
+            "id": "mobile_image",
+            "label": "Mobile Image"
+          },
+          {
+            "type": "checkbox",
+            "id": "display_mobile_image",
+            "label": "Display mobile image?"
+          },
+          {
+            "type": "select",
+            "id": "shape",
+            "label": "Shape",
+            "options": [
+              {"value": "square", "label": "Square"},
+              {"value": "rectangle", "label": "Rectangle"}
+            ]
+          },
+          {
             "type": "text",
             "id": "description",
-            "label": "Description",
-            "default": "Callout Description"
+            "label": "Description"
           },
           {
             "type": "text",
@@ -65,8 +204,24 @@
             "type": "url",
             "id": "button_url",
             "label": "Button URL"
+          },
+          {
+            "type": "color",
+            "id": "button_color",
+            "label": "Button Color",
+            "default": "#000000"
+          },
+          {
+            "type": "checkbox",
+            "id": "use_transparent_fill",
+            "label": "Use Transparent Fill?"
+          },
+          {
+            "type": "checkbox",
+            "id": "line",
+            "label": "Line?"
           }
-        ]
+        ] 
       }
     ],
     "presets": [
