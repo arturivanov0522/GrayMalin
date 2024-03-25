@@ -3,27 +3,37 @@
 {% endcomment %}
 
 {% comment %} Adjust according to your specific needs. {% endcomment %}
-<div class="two-column-callout" {% if section.settings.icon %}style="background-image: url('{{ section.settings.icon | img_url: '' }}');"{% endif %}>
-  <div class="{% if section.settings.picture_alignment %}image-right{% else %}image-left{% endif %}">
-    {% if section.settings.icon %}
-      <img src="{{ section.settings.icon | img_url: '' }}" alt="{{ section.settings.title }}">
-    {% endif %}
-  </div>
-  <div class="content">
-    {% if section.settings.eyebrow %}
-      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
-    {% endif %}
-    {% if section.settings.header %}
-      <h2>{{ section.settings.header }}</h2>
-    {% endif %}
-    {% if section.settings.body %}
-      <p>{{ section.settings.body | newline_to_br }}</p>
-    {% endif %}
-    {% if section.settings.button_text and section.settings.button_url %}
-      <a href="{{ section.settings.button_url }}" class="btn">{{ section.settings.button_text }}</a>
-    {% endif %}
-  </div>
-</div>
+{%- if section.settings.title != blank -%}
+  {{ section.settings.title }}
+{%- endif -%}
+
+{%- if section.settings.eyebrow != blank -%}
+  {{ section.settings.eyebrow }}
+{%- endif -%}
+
+{%- if section.settings.header != blank -%}
+  {{ section.settings.header }}
+{%- endif -%}
+
+{%- if section.settings.icon -%}
+  {{ section.settings.icon }}
+{%- endif -%}
+
+{%- if section.settings.picture_alignment != blank -%}
+  {{ section.settings.picture_alignment }}
+{%- endif -%}
+
+{%- if section.settings.body != blank -%}
+  {{ section.settings.body }}
+{%- endif -%}
+
+{%- if section.settings.button_text != blank -%}
+  {{ section.settings.button_text }}
+{%- endif -%}
+
+{%- if section.settings.button_url != blank -%}
+  {{ section.settings.button_url }}
+{%- endif -%}
 
 {% schema %}
 {
@@ -34,20 +44,17 @@
     {
       "type": "text",
       "id": "title",
-      "label": "Title",
-      "default": "Title"
+      "label": "Title"
     },
     {
       "type": "text",
       "id": "eyebrow",
-      "label": "Eyebrow",
-      "default": "Eyebrow"
+      "label": "Eyebrow"
     },
     {
       "type": "richtext",
       "id": "header",
-      "label": "Header",
-      "default": "<p>Header</p>"
+      "label": "Header"
     },
     {
       "type": "image_picker",
@@ -63,14 +70,12 @@
     {
       "type": "richtext",
       "id": "body",
-      "label": "Body",
-      "default": "<p>Body Text</p>"
+      "label": "Body"
     },
     {
       "type": "text",
       "id": "button_text",
-      "label": "Button Text",
-      "default": "Click Here"
+      "label": "Button Text"
     },
     {
       "type": "url",
