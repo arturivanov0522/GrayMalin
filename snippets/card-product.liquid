@@ -118,6 +118,10 @@
                 {{ card_product.title | escape }}
               </a>
             </h3>
+            {%- if card_product.metafields["Series Data"]["Series Name"] != blank -%}
+              {%- assign sn = card_product.metafields["Series Data"]["Series Name"] | split: '|' -%}
+              {{ sn[0] }}
+            {%- endif -%}
           </div>
           <div class="card__badge {{ settings.badge_position }}">
             {%- if card_product.available == false -%}
@@ -155,6 +159,10 @@
               {{ card_product.title | escape }}
             </a>
           </h3>
+          {%- if card_product.metafields["Series Data"]["Series Name"] != blank -%}
+            {%- assign sn = card_product.metafields["Series Data"]["Series Name"] | split: '|' -%}
+            {{ sn[0] }}
+          {%- endif -%}
           <div class="card-information">
             {%- if show_vendor -%}
               <span class="visually-hidden">{{ 'accessibility.vendor' | t }}</span>
