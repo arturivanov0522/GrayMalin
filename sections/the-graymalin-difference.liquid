@@ -1,0 +1,78 @@
+{% comment %}
+  "The Gray Malin Difference"
+{% endcomment %}
+
+{%- if section.settings.headline != blank -%}
+  {{ section.settings.headline }}
+{%- endif -%}
+
+{%- if section.settings.image -%}
+  {{ section.settings.image }}
+{%- endif -%}
+
+{%- if section.settings.description != blank -%}
+  {{ section.settings.description }}
+{%- endif -%}
+
+{%- for block in section.blocks -%}
+
+  {%- if block.settings.title != blank -%}
+    {{ block.settings.title }}
+  {%- endif -%}
+
+  {%- if block.settings.image -%}
+    {{ block.settings.image }}
+  {%- endif -%}
+  
+{%- endfor -%}
+
+{% schema %}
+{
+    "name": "The Gray Malin Difference",
+    "tag": "section",
+    "class": "section",
+    "settings": [
+      {
+        "type": "text",
+        "id": "headline",
+        "label": "Headline",
+        "default": "The GrayMalin Difference"
+      },
+      {
+        "type": "image_picker",
+        "id": "image",
+        "label": "Logo"
+      },
+      {
+        "type": "text",
+        "id": "description",
+        "label": "Description"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "item",
+        "name": "Item",
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Icon"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "The Gray Malin Difference",
+        "category": "Custom"
+      }
+    ]
+  }
+  
+{% endschema %}
