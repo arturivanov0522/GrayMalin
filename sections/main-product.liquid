@@ -124,6 +124,16 @@
                   {{ form | payment_terms }}
                 {%- endform -%}
               </div>
+
+              {%- for pdp_announcement in shop.metaobjects.pdp_announcements.values -%}
+                {%- for pa_tag in pdp_announcement.tag.value -%}
+                  {%- if product.tags contains pa_tag -%}
+                    {% render 'pdp-announcement' announcement: pdp_announcement %}
+                    {% break %}
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- endfor -%}
+
             {%- when 'inventory' -%}
               <p
                 class="product__inventory no-js-hidden{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}{% if product.selected_or_first_available_variant.inventory_management != 'shopify' %} visibility-hidden{% endif %}"
