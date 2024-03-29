@@ -14,6 +14,18 @@
   {{ section.settings.description }}
 {%- endif -%}
 
+{%- if section.settings.footer_text != blank -%}
+  {{ section.settings.footer_text }}
+{%- endif -%}
+
+{%- if section.settings.footer_link != blank -%}
+  {{ section.settings.footer_link }}
+{%- endif -%}
+
+{%- if section.settings.footer_link_url != blank -%}
+  {{ section.settings.footer_link_url }}
+{%- endif -%}
+
 {%- for block in section.blocks -%}
 
   {%- if block.settings.title != blank -%}
@@ -21,7 +33,7 @@
   {%- endif -%}
 
   {%- if block.settings.image -%}
-    {{ block.settings.image }}
+    {{ block.settings.image | img_tag }}
   {%- endif -%}
   
 {%- endfor -%}
@@ -47,6 +59,21 @@
         "type": "text",
         "id": "description",
         "label": "Description"
+      },
+      {
+        "type": "text",
+        "id": "footer_text",
+        "label": "Footer text"
+      },
+      {
+        "type": "text",
+        "id": "footer_link",
+        "label": "Link text"
+      },
+      {
+        "type": "url",
+        "id": "footer_link_url",
+        "label": "URL"
       }
     ],
     "blocks": [
