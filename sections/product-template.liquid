@@ -35,7 +35,6 @@
       {%- assign enable_image_zoom = false -%}
   {% endcase %}
 
-  <script type="text/javascript" src="https://form.jotform.com/jsform/221153309658153"></script>
   <div class="grid product-single{% if section.settings.enable_payment_button %} product-single--{{ section.settings.media_size }}-media{% endif %}">
     <div class="grid__item product-single__media-group {{ product_media_width }}{% if section.settings.media_size == 'full' %} product-single__media-group--full{% endif %}" data-product-single-media-group>
       {%- assign featured_media = product.selected_or_first_available_variant.featured_media | default: product.featured_media -%}
@@ -70,6 +69,7 @@
           {%- assign enable_thumbnail_slides = true -%}
         {% endif %}
 
+        <script type="text/javascript" src="https://form.jotform.com/jsform/221153309658153"></script>
         <div data-thumbnail-slider>
           <div class="thumbnails-wrapper{% if enable_thumbnail_slides == true %} slider-active{% endif %}" data-slider>
             {% if enable_thumbnail_slides == true %}
