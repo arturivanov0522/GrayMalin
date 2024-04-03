@@ -1,0 +1,11 @@
+{% layout none %}
+
+ {% capture output %}
+  {
+    "image": "{{ collection.featured_image | img_url: '1024x' | format: 'pjpg' | replace: '\\', '\\\\' | replace: '"', '\\"' | replace:  '/','\\/' }}"
+  }
+{% endcapture %}
+
+{% comment %} Output the json object {% endcomment %}
+{"collection":{{ output | strip_newlines }}}
+
