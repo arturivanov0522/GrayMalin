@@ -1,0 +1,30 @@
+<div>
+  {%- if name != blank -%}
+    {{ name }}
+  {%- endif -%}
+  {%- if style != blank -%}
+    {{ style }}
+  {%- endif -%}
+  {%- for callout in callouts.value -%}
+    {%
+      render 'callout'
+      name: callout.name,
+      type: callout.type,
+      style: callout.style,
+      title: callout.title,
+      markdown_title: callout.markdown_title,
+      eyebrow: callout.eyebrow,
+      text_color: callout.text_color,
+      image: callout.image,
+      mobile_image: callout.mobile_image,
+      display_mobile_image: callout.display_mobile_image,
+      shape: callout.shape,
+      description: callout.description,
+      button_text: callout.button_text,
+      button_url: callout.button_url,
+      button_color: callout.button_color,
+      use_transparent_fill: callout.use_transparent_fill,
+      line: callout.line
+    %}
+  {%- endfor -%}
+</div>

@@ -2,85 +2,58 @@
   "Callout Row Container"
 {% endcomment %}
 
+{%- assign use_existing_crc = false -%}
+{%- if section.settings.metaobject_crc != blank -%}
+  {%- assign metaobject_crc_handle = section.settings.metaobject_crc | handleize -%}
+  {%- assign metaobject_crc_element = shop.metaobjects['callout_row_container'][metaobject_crc_handle] -%}
+  {%- assign use_existing_crc = true -%}
+{%- endif -%}
+
 <!-- Your UI implementation goes here. Use the settings below to display the content dynamically. -->
-{%- if section.settings.name != blank -%}
-  {{ section.settings.name }}
+
+{%- if use_existing_crc -%}
+
+  {%
+    render 'callout-row-container'
+    name: metaobject_crc_element.name
+    style: metaobject_crc_element.style
+    callouts: metaobject_crc_element.callout
+  %}
+
+{%- else -%}
+
+  {%- if section.settings.name != blank -%}
+    {{ section.settings.name }}
+  {%- endif -%}
+
+  {%- if section.settings.style != blank -%}
+    {{ section.settings.style }}
+  {%- endif -%}
+
+  {%- for block in section.blocks -%}
+    {%
+      render 'callout'
+      name: block.settings.name,
+      type: block.settings.type,
+      style: block.settings.style,
+      title: block.settings.title,
+      markdown_title: block.settings.markdown_title,
+      eyebrow: block.settings.eyebrow,
+      text_color: block.settings.text_color,
+      image: block.settings.image,
+      mobile_image: block.settings.mobile_image,
+      display_mobile_image: block.settings.display_mobile_image,
+      shape: block.settings.shape,
+      description: block.settings.description,
+      button_text: block.settings.button_text,
+      button_url: block.settings.button_url,
+      button_color: block.settings.button_color,
+      use_transparent_fill: block.settings.use_transparent_fill,
+      line: block.settings.line
+    %}
+  {%- endfor -%}
+
 {%- endif -%}
-
-{%- if section.settings.style != blank -%}
-  {{ section.settings.style }}
-{%- endif -%}
-
-{%- for block in section.blocks -%}
-  {%- if block.settings.name != blank -%}
-    {{ block.settings.name }}
-  {%- endif -%}
-
-  {%- if block.settings.type -%}
-    {{ block.settings.type }}
-  {%- endif -%}
-
-  {%- if block.settings.style -%}
-    {{ block.settings.style }}
-  {%- endif -%}  
-
-  {%- if block.settings.title != blank -%}
-    {{ block.settings.title }}
-  {%- endif -%}
-
-  {%- if block.settings.markdown_title != blank -%}
-    {{ block.settings.markdown_title }}
-  {%- endif -%}
-
-  {%- if block.settings.eyebrow != blank -%}
-    {{ block.settings.eyebrow }}
-  {%- endif -%}
-
-  {%- if block.settings.text_color != blank -%}
-    {{ block.settings.text_color }}
-  {%- endif -%}
-
-  {%- if block.settings.image -%}
-    {{ block.settings.image }}
-  {%- endif -%}
-
-  {%- if block.settings.mobile_image -%}
-    {{ block.settings.mobile_image }}
-  {%- endif -%}
-
-  {%- if block.settings.display_mobile_image -%}
-    {{ block.settings.display_mobile_image }}
-  {%- endif -%}
-
-  {%- if block.settings.shape -%}
-    {{ block.settings.shape }}
-  {%- endif -%}
-
-  {%- if block.settings.description != blank -%}
-    {{ block.settings.description }}
-  {%- endif -%}
-
-  {%- if block.settings.button_text != blank -%}
-    {{ block.settings.button_text }}
-  {%- endif -%}
-
-  {%- if block.settings.button_url != blank -%}
-    {{ block.settings.button_url }}
-  {%- endif -%}
-
-  {%- if block.settings.button_color -%}
-    {{ block.settings.button_color }}
-  {%- endif -%}
-
-  {%- if block.settings.use_transparent_fill -%}
-    {{ block.settings.use_transparent_fill }}
-  {%- endif -%}
-
-  {%- if block.settings.line -%}
-    {{ block.settings.line }}
-  {%- endif -%}
-
-{%- endfor -%}
 
   {% schema %}
   {
@@ -88,6 +61,20 @@
     "class": "section",
     "tag": "section",
     "settings": [
+      {
+        "type": "header",
+        "content": "Existing CRC"
+      },
+      {
+        "type": "text",
+        "id": "metaobject_crc",
+        "label": "CRC handle",
+        "info": "Add handle of a CRC"
+      },
+      {
+        "type": "header",
+        "content": "New CRC"
+      },
       {
         "type": "text",
         "id": "name",
@@ -109,6 +96,7 @@
         ]
       }
     ],
+    "max_blocks": 3,
     "blocks": [
       {
         "type": "callout",
@@ -118,6 +106,12 @@
             "type": "text",
             "id": "name",
             "label": "Name"
+          },
+          {
+            "type": "text",
+            "id": "metaobject_callout",
+            "label": "Existing Callout",
+            "info": "Add callout title to use existing"
           },
           {
             "type": "select",
