@@ -1,0 +1,142 @@
+{%- if title != blank -%}
+  title: {{ title }}
+{%- endif -%}
+
+{%- if description != blank -%}
+  desc: {{ description }}
+{%- endif -%}
+
+{%- if type -%}
+  type: {{ type }}
+{%- endif -%}
+
+{%- if hide -%}
+  hide: {{ hide }}
+{%- endif -%}
+
+{%- if autoplay -%}
+  autoplay: {{ autoplay }}
+{%- endif -%}
+
+{%- if add_overlay -%}
+  add overlay: {{ add_overaly }}
+{%- endif -%}
+
+{%- if published_on != blank -%}
+  published: {{ published_on }}
+{%- endif -%}
+
+{%- if carousel_header_text != blank -%}
+  header: {{ carousel_header_text }}
+{%- endif -%}
+
+{%- if carousel_sub_header_text != blank -%}
+  sub: {{ carousel_sub_header_text }}
+{%- endif -%}
+
+{%- if carousel_button_text != blank -%}
+  button: {{ carousel_button_text }}
+{%- endif -%}
+
+{%- if carousel_button_url != blank-%}
+  url: {{ carousel_button_url }}
+{%- endif -%}
+
+{{ slides }}
+
+
+{%- for slide in slides -%}
+  hi
+  {%- if slide.image -%}
+    {{ slide.image | img_url: 'master' }}"
+  {%- endif -%}
+
+  {%- if slide.title != blank -%}
+    {{ slide.title }}
+  {%- endif -%}
+    
+  {%- if slide.type -%}
+    {{ slide.type }}
+  {%- endif -%}
+
+  {%- if slide.heading != blank -%}
+    {{ slide.heading }}
+  {%- endif -%}
+
+  {%- if slide.heading_color -%}
+    {{ slide.heading_color }}
+  {%- endif -%}
+
+  {%- if slide.button_text != blank -%}
+    {{ slide.button_text }}
+  {%- endif -%}
+
+  {%- if slide.button_url != blank -%}
+    {{ slide.button_url }}
+  {%- endif -%}
+
+  {%- if slide.button_color -%}
+    {{ slide.button_color }}
+  {%- endif -%}
+
+  {%- if slide.default_font_color -%}
+    {{ slide.default_font_color }}
+  {%- endif -%}  
+
+  {%- if slide.video -%}
+    {{ slide.video }}
+  {%- endif -%}
+
+  {%- if slide.video_path != blank -%}
+    {{ slide.video_path }}
+  {%- endif -%}  
+
+  {%- if slide.mobile_image -%}
+    {{ slide.mobile_image }}
+  {%- endif -%}
+
+  {%- if slide.display_mobile_image -%}
+    {{ slide.display_mobile_image }}
+  {%- endif -%}
+
+  {%- if slide.alignment -%}
+    {{ slide.alignment }}
+  {%- endif -%}
+
+  {%- if slide.vertical_alignment -%}
+    {{ slide.vertical_alignment }}
+  {%- endif -%}
+
+  {%- if slide.font_size -%}
+    {{ slide.font_size }}
+  {%- endif -%}
+
+  {%- if slide.eyebrow != blank -%}
+    {{ slide.eyebrow }}
+  {%- endif -%}
+
+  {%- if slide.description != blank -%}
+    {{ slide.description }}
+  {%- endif -%}
+
+  {%- if slide.position != blank -%}
+    {{ slide.position }}
+  {%- endif -%}
+
+  {%- if slide.transparent_fill -%}
+    {{ slide.transparent_fill }}
+  {%- endif -%}
+
+  {%- if slide.box_overlay -%}
+    {{ slide.box_overlay }}
+  {%- endif -%}
+
+  {%- if slide.category_title != blank -%}
+    {{ slide.category_title }}
+  {%- endif -%}
+
+  {%- if slide.category_url != blank -%}
+    {{ slide.category_url }}
+  {%- endif -%}
+
+{%- endfor -%}
