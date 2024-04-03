@@ -2,74 +2,57 @@
   "Callout"
 {% endcomment %}
 
+{%- assign use_existing_callout = false -%}
+{%- if section.settings.metaobject_callout != blank -%}
+  {%- assign metaobject_callout_handle = section.settings.metaobject_callout | handleize -%}
+  {%- assign metaobject_callout_element = shop.metaobjects['callout'][metaobject_callout_handle] -%}
+  {%- assign use_existing_callout = true -%}
+{%- endif -%}
+
 <!-- Your UI implementation goes here. Use the settings below to display the content dynamically. -->
-{%- if section.settings.name != blank -%}
-  {{ section.settings.name }}
-{%- endif -%}
-
-{%- if section.settings.type -%}
-  {{ section.settings.type }}
-{%- endif -%}
-
-{%- if section.settings.style -%}
-  {{ section.settings.style }}
-{%- endif -%}  
-
-{%- if section.settings.title != blank -%}
-  {{ section.settings.title }}
-{%- endif -%}
-
-{%- if section.settings.markdown_title != blank -%}
-  {{ section.settings.markdown_title }}
-{%- endif -%}
-
-{%- if section.settings.eyebrow != blank -%}
-  {{ section.settings.eyebrow }}
-{%- endif -%}
-
-{%- if section.settings.text_color != blank -%}
-  {{ section.settings.text_color }}
-{%- endif -%}
-
-{%- if section.settings.image -%}
-  {{ section.settings.image }}
-{%- endif -%}
-
-{%- if section.settings.mobile_image -%}
-  {{ section.settings.mobile_image }}
-{%- endif -%}
-
-{%- if section.settings.display_mobile_image -%}
-  {{ section.settings.display_mobile_image }}
-{%- endif -%}
-
-{%- if section.settings.shape -%}
-  {{ section.settings.shape }}
-{%- endif -%}
-
-{%- if section.settings.description != blank -%}
-  {{ section.settings.description }}
-{%- endif -%}
-
-{%- if section.settings.button_text != blank -%}
-  {{ section.settings.button_text }}
-{%- endif -%}
-
-{%- if section.settings.button_url != blank -%}
-  {{ section.settings.button_url }}
-{%- endif -%}
-
-{%- if section.settings.button_color -%}
-  {{ section.settings.button_color }}
-{%- endif -%}
-
-{%- if section.settings.use_transparent_fill -%}
-  {{ section.settings.use_transparent_fill }}
-{%- endif -%}
-
-{%- if section.settings.line -%}
-  {{ section.settings.line }}
-{%- endif -%}
+  {%- if use_existing_callout -%}
+    {%
+      render 'callout'
+      name: metaobject_callout_element.name,
+      type: metaobject_callout_element.type,
+      style: metaobject_callout_element.style,
+      title: metaobject_callout_element.title,
+      markdown_title: metaobject_callout_element.markdown_title,
+      eyebrow: metaobject_callout_element.eyebrow,
+      text_color: metaobject_callout_element.text_color,
+      image: metaobject_callout_element.image,
+      mobile_image: metaobject_callout_element.mobile_image,
+      display_mobile_image: metaobject_callout_element.display_mobile_image,
+      shape: metaobject_callout_element.shape,
+      description: metaobject_callout_element.description,
+      button_text: metaobject_callout_element.button_text,
+      button_url: metaobject_callout_element.button_url,
+      button_color: metaobject_callout_element.button_color,
+      use_transparent_fill: metaobject_callout_element.use_transparent_fill,
+      line: metaobject_callout_element.line
+    %}
+  {%- else -%}
+    {%
+      render 'callout'
+      name: section.settings.name,
+      type: section.settings.type,
+      style: section.settings.style,
+      title: section.settings.title,
+      markdown_title: section.settings.markdown_title,
+      eyebrow: section.settings.eyebrow,
+      text_color: section.settings.text_color,
+      image: section.settings.image,
+      mobile_image: section.settings.mobile_image,
+      display_mobile_image: section.settings.display_mobile_image,
+      shape: section.settings.shape,
+      description: section.settings.description,
+      button_text: section.settings.button_text,
+      button_url: section.settings.button_url,
+      button_color: section.settings.button_color,
+      use_transparent_fill: section.settings.use_transparent_fill,
+      line: section.settings.line
+    %}
+  {%- endif -%}
   
 {% schema %}
 {
@@ -77,11 +60,16 @@
     "tag": "section",
     "class": "section",
     "settings": [
-
           {
             "type": "text",
             "id": "name",
             "label": "Name"
+          },
+          {
+            "type": "text",
+            "id": "metaobject_callout",
+            "label": "Existing Callout",
+            "info": "Add handle of a Callout"
           },
           {
             "type": "select",

@@ -2,153 +2,68 @@
   "Carousel"
 {% endcomment %}
 
-{%- if section.settings.title != blank -%}
-  {{ section.settings.title }}
+{%- assign use_existing_carousel = false -%}
+{%- if section.settings.metaobject_carousel != blank -%}
+  {%- assign metaobject_carousel_handle = section.settings.metaobject_carousel | handleize -%}
+  {%- assign metaobject_carousel_element = shop.metaobjects['carousel'][metaobject_carousel_handle] -%}
+  {%- assign use_existing_carousel = true -%}
 {%- endif -%}
 
-{%- if section.settings.description != blank -%}
-  {{ section.settings.description }}
+{%- if use_existing_carousel -%} 
+
+{%- else -%}
+  hello
+  {%- assign ss = section.settings -%}
+  {%- for block in section.blocks -%}
+    {% 
+      render: 'slide'
+      image: block.settings.image,
+      title: block.settings.title,
+      type: block.settings.type,
+      heading: block.settings.heading,
+      heading_color: block.settings.heading_color,
+      button_text: block.settings.button_text,
+      button_color: block.settings.button_color,
+      default_font_color: block.settings.default_font_color,
+      video: block.settings.video,
+      video_path: block.settings.video_path,
+      mobile_image: block.settings.mobile_image,
+      display_mobile_image: block.settings.display_mobile_image,
+      alignment: block.settings.alignment,
+      vertical_alignment: block.settings.vertical_alignment,
+      font_size: block.settings.font_size,
+      eyebrow: block.settings.eyebrow,
+      description: block.settings.description,
+      position: block.settings.position,
+      transparent_fill: block.settings.transparent_fill,
+      box_overlay: block.settings.box_overlay,
+      category_title: block.settings.category_title,
+      category_url: block.settings.category_url
+    %}
+  {%- endfor -%}
+
 {%- endif -%}
 
-{%- if section.settings.type -%}
-  {{ section.settings.type }}
-{%- endif -%}
-
-{%- if section.settings.hide -%}
-  {{ section.settings.hide }}
-{%- endif -%}
-
-{%- if section.settings.autoplay -%}
-  {{ section.settings.autoplay }}
-{%- endif -%}
-
-{%- if section.settings.add_overlay -%}
-  {{ section.settings.add_overaly }}
-{%- endif -%}
-
-{%- if section.settings.published_on != blank -%}
-  {{ section.settings.published_on }}
-{%- endif -%}
-
-{%- if section.settings.carousel_header_text != blank -%}
-  {{ section.settings.carousel_header_text }}
-{%- endif -%}
-
-{%- if section.settings.carousel_sub_header_text != blank -%}
-  {{ section.settings.carousel_sub_header_text }}
-{%- endif -%}
-
-{%- if section.settings.carousel_button_text != blank -%}
-  {{ section.settings.carousel_button_text }}
-{%- endif -%}
-
-{%- if section.settings.carousel_button_url != blank-%}
-  {{ section.settings.carousel_button_url }}
-{%- endif -%}
-
-{%- for block in section.blocks -%}
-
-  {%- if block.settings.image -%}
-    {{ block.settings.image | img_url: 'master' }}"
-  {%- endif -%}
-
-  {%- if block.settings.title != blank -%}
-    {{ block.settings.title }}
-  {%- endif -%}
-    
-  {%- if block.settings.type -%}
-    {{ block.settings.type }}
-  {%- endif -%}
-
-  {%- if block.settings.heading != blank -%}
-    {{ block.settings.heading }}
-  {%- endif -%}
-
-  {%- if block.settings.heading_color -%}
-    {{ block.settings.heading_color }}
-  {%- endif -%}
-
-  {%- if block.settings.button_text != blank -%}
-    {{ block.settings.button_text }}
-  {%- endif -%}
-
-  {%- if block.settings.button_url != blank -%}
-    {{ block.settings.button_url }}
-  {%- endif -%}
-
-  {%- if block.settings.button_color -%}
-    {{ block.settings.button_color }}
-  {%- endif -%}
-
-  {%- if block.settings.default_font_color -%}
-    {{ block.settings.default_font_color }}
-  {%- endif -%}  
-
-  {%- if block.settings.video -%}
-    {{ block.settings.video }}
-  {%- endif -%}
-
-  {%- if block.settings.video_path != blank -%}
-    {{ block.settings.video_path }}
-  {%- endif -%}  
-
-  {%- if block.settings.mobile_image -%}
-    {{ block.settings.mobile_image }}
-  {%- endif -%}
-
-  {%- if block.settings.display_mobile_image -%}
-    {{ block.settings.display_mobile_image }}
-  {%- endif -%}
-
-  {%- if block.settings.alignment -%}
-    {{ block.settings.alignment }}
-  {%- endif -%}
-
-  {%- if block.settings.vertical_alignment -%}
-    {{ block.settings.vertical_alignment }}
-  {%- endif -%}
-
-  {%- if block.settings.font_size -%}
-    {{ block.settings.font_size }}
-  {%- endif -%}
-
-  {%- if block.settings.eyebrow != blank -%}
-    {{ block.settings.eyebrow }}
-  {%- endif -%}
-
-  {%- if block.settings.description != blank -%}
-    {{ block.settings.description }}
-  {%- endif -%}
-
-  {%- if block.settings.position != blank -%}
-    {{ block.settings.position }}
-  {%- endif -%}
-
-  {%- if block.settings.transparent_fill -%}
-    {{ block.settings.transparent_fill }}
-  {%- endif -%}
-
-  {%- if block.settings.box_overlay -%}
-    {{ block.settings.box_overlay }}
-  {%- endif -%}
-
-  {%- if block.settings.category_title != blank -%}
-    {{ block.settings.category_title }}
-  {%- endif -%}
-
-  {%- if block.settings.category_url != blank -%}
-    {{ block.settings.category_url }}
-  {%- endif -%}
-  
-{%- endfor -%}
-  
-  
 {% schema %}
 {
     "name": "Carousel",
     "tag": "section",
     "class": "section",
     "settings": [
+      {
+        "type": "header",
+        "content": "Existing Carousel"
+      },
+      {
+        "type": "text",
+        "id": "metaobject_carousel",
+        "label": "Carousel Handle",
+        "info": "Add handle of Carousel Metaobject"
+      },
+      {
+        "type": "header",
+        "content": "New Carousel"
+      },
       {
         "type": "text",
         "id": "title",
