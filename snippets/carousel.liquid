@@ -42,101 +42,62 @@
   url: {{ carousel_button_url }}
 {%- endif -%}
 
-{{ slides }}
-
-
-{%- for slide in slides -%}
-  hi
-  {%- if slide.image -%}
-    {{ slide.image | img_url: 'master' }}"
-  {%- endif -%}
-
-  {%- if slide.title != blank -%}
-    {{ slide.title }}
-  {%- endif -%}
-    
-  {%- if slide.type -%}
-    {{ slide.type }}
-  {%- endif -%}
-
-  {%- if slide.heading != blank -%}
-    {{ slide.heading }}
-  {%- endif -%}
-
-  {%- if slide.heading_color -%}
-    {{ slide.heading_color }}
-  {%- endif -%}
-
-  {%- if slide.button_text != blank -%}
-    {{ slide.button_text }}
-  {%- endif -%}
-
-  {%- if slide.button_url != blank -%}
-    {{ slide.button_url }}
-  {%- endif -%}
-
-  {%- if slide.button_color -%}
-    {{ slide.button_color }}
-  {%- endif -%}
-
-  {%- if slide.default_font_color -%}
-    {{ slide.default_font_color }}
-  {%- endif -%}  
-
-  {%- if slide.video -%}
-    {{ slide.video }}
-  {%- endif -%}
-
-  {%- if slide.video_path != blank -%}
-    {{ slide.video_path }}
-  {%- endif -%}  
-
-  {%- if slide.mobile_image -%}
-    {{ slide.mobile_image }}
-  {%- endif -%}
-
-  {%- if slide.display_mobile_image -%}
-    {{ slide.display_mobile_image }}
-  {%- endif -%}
-
-  {%- if slide.alignment -%}
-    {{ slide.alignment }}
-  {%- endif -%}
-
-  {%- if slide.vertical_alignment -%}
-    {{ slide.vertical_alignment }}
-  {%- endif -%}
-
-  {%- if slide.font_size -%}
-    {{ slide.font_size }}
-  {%- endif -%}
-
-  {%- if slide.eyebrow != blank -%}
-    {{ slide.eyebrow }}
-  {%- endif -%}
-
-  {%- if slide.description != blank -%}
-    {{ slide.description }}
-  {%- endif -%}
-
-  {%- if slide.position != blank -%}
-    {{ slide.position }}
-  {%- endif -%}
-
-  {%- if slide.transparent_fill -%}
-    {{ slide.transparent_fill }}
-  {%- endif -%}
-
-  {%- if slide.box_overlay -%}
-    {{ slide.box_overlay }}
-  {%- endif -%}
-
-  {%- if slide.category_title != blank -%}
-    {{ slide.category_title }}
-  {%- endif -%}
-
-  {%- if slide.category_url != blank -%}
-    {{ slide.category_url }}
-  {%- endif -%}
-
-{%- endfor -%}
+{%- if source == 'section' -%}
+  {%- for slide in slides -%}
+    {%-
+      render 'slide'
+      image: slide.settings.image,
+      title: slide.settings.title,
+      type: slide.settings.type,
+      heading: slide.settings.heading,
+      heading_color: slide.settings.heading_color,
+      button_text: slide.settings.button_text,
+      button_url: slide.settings.button_url,
+      button_color: slide.settings.button_color,
+      default_font_color: slide.settings.default_font_color,
+      video: slide.settings.video,
+      video_path: slide.settings.video_path,
+      mobile_image: slide.settings.mobile_image,
+      display_mobile_image: slide.settings.display_mobile_image,
+      alignment: slide.settings.alignment,
+      vertical_alignment: slide.settings.vertical_alignment,
+      font_size: slide.settings.font_size,
+      eyebrow: slide.settings.eyebrow,
+      description: slide.settings.description,
+      position: slide.settings.position,
+      transparent_fill: slide.settings.transparent_fill,
+      box_overlay: slide.settings.box_overlay,
+      category_title: slide.settings.category_title,
+      category_url: slide.settings.category_url
+    -%}
+  {%- endfor -%}
+{%- else -%}
+  {%- for slide in slides.value -%}
+    {%-
+      render 'slide'
+      image: slide.image,
+      title: slide.title,
+      type: slide.type,
+      heading: slide.heading,
+      heading_color: slide.heading_color,
+      button_text: slide.button_text,
+      button_url: slide.button_url,
+      button_color: slide.button_color,
+      default_font_color: slide.default_font_color,
+      video: slide.video,
+      video_path: slide.video_path,
+      mobile_image: slide.mobile_image,
+      display_mobile_image: slide.display_mobile_image,
+      alignment: slide.alignment,
+      vertical_alignment: slide.vertical_alignment,
+      font_size: slide.font_size,
+      eyebrow: slide.eyebrow,
+      description: slide.description,
+      position: slide.position,
+      transparent_fill: slide.transparent_fill,
+      box_overlay: slide.box_overlay,
+      category_title: slide.category_title,
+      category_url: slide.category_url
+    -%}
+  {%- endfor -%}
+{%- endif -%}
