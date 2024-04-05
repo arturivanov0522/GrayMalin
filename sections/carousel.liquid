@@ -11,36 +11,42 @@
 
 {%- if use_existing_carousel -%} 
 
+  {%-
+    render 'carousel'
+    title: metaobject_carousel_element.title,
+    description: metaobject_carousel_element.description,
+    type: metaobject_carousel_element.type,
+    hide: metaobject_carousel_element.hide,
+    autoplay: metaobject_carousel_element.autoplay,
+    add_overlay: metaobject_carousel_element.add_overlay,
+    publish_on: metaobject_carousel_element.publish_on,
+    carousel_header_text: metaobject_carousel_element.carousel_header_text,
+    carousel_sub_header_text: metaobject_carousel_element.carousel_sub_header_text,
+    carousel_button_text: metaobject_carousel_element.carousel_button_text,
+    carousel_button_url: metaobject_carousel_element.carousel_button_url,
+    slides: metaobject_carousel_element.slides,
+    source: 'metaobject'
+  -%}
+
 {%- else -%}
-  hello
+
   {%- assign ss = section.settings -%}
-  {%- for block in section.blocks -%}
-    {% 
-      render: 'slide'
-      image: block.settings.image,
-      title: block.settings.title,
-      type: block.settings.type,
-      heading: block.settings.heading,
-      heading_color: block.settings.heading_color,
-      button_text: block.settings.button_text,
-      button_color: block.settings.button_color,
-      default_font_color: block.settings.default_font_color,
-      video: block.settings.video,
-      video_path: block.settings.video_path,
-      mobile_image: block.settings.mobile_image,
-      display_mobile_image: block.settings.display_mobile_image,
-      alignment: block.settings.alignment,
-      vertical_alignment: block.settings.vertical_alignment,
-      font_size: block.settings.font_size,
-      eyebrow: block.settings.eyebrow,
-      description: block.settings.description,
-      position: block.settings.position,
-      transparent_fill: block.settings.transparent_fill,
-      box_overlay: block.settings.box_overlay,
-      category_title: block.settings.category_title,
-      category_url: block.settings.category_url
-    %}
-  {%- endfor -%}
+  {%-
+    render 'carousel'
+    title: ss.title,
+    description: ss.description,
+    type: ss.type,
+    hide: ss.hide,
+    autoplay: ss.autoplay,
+    add_overlay: ss.add_overlay,
+    publish_on: ss.publish_on,
+    carousel_header_text: ss.carousel_header_text,
+    carousel_sub_header_text: ss.carousel_sub_header_text,
+    carousel_button_text: ss.carousel_button_text,
+    carousel_button_url: ss.carousel_button_url,
+    slides: section.blocks,
+    source: 'section'
+  -%}
 
 {%- endif -%}
 
