@@ -31,6 +31,7 @@
   {%- endif -%}
 
   {%- for block in section.blocks -%}
+
     {%
       render 'callout'
       name: block.settings.name,
@@ -51,6 +52,7 @@
       use_transparent_fill: block.settings.use_transparent_fill,
       line: block.settings.line
     %}
+  
   {%- endfor -%}
 
 {%- endif -%}
@@ -86,14 +88,15 @@
         "label": "Style",
         "options": [
           {
-            "value": "Two Callouts",
+            "value": "two-callouts",
             "label": "Two Callouts"
           },
           {
-            "value": "Three Callouts",
+            "value": "three-callouts",
             "label": "Three Callouts"
           }
-        ]
+        ],
+        "default": "two-callouts"
       }
     ],
     "max_blocks": 3,
@@ -116,7 +119,8 @@
               {"value": "lifestyle", "label": "Lifestyle"},
               {"value": "section-header", "label": "Section Header"},
               {"value": "Blog", "label": "Blog"}
-            ]
+            ],
+            "default": "general"
           },
           {
             "type": "select",
@@ -131,7 +135,8 @@
               {"value": "box-box-link", "label": "Bottom Box Link"},
               {"value": "simple", "label": "Simple"},
               {"value": "split", "label": "Split"}
-            ]
+            ],
+            "default": "button-center"
           },
           {
             "type": "text",
@@ -176,7 +181,8 @@
             "options": [
               {"value": "square", "label": "Square"},
               {"value": "rectangle", "label": "Rectangle"}
-            ]
+            ],
+            "default": "square"
           },
           {
             "type": "text",
