@@ -2,15 +2,11 @@
   "Klaviyo Embed"
 {% endcomment %}
 
-<div class="klaviyo-embed-container">
-  {% if section.settings.klaviyo_id %}
-    <!-- The Klaviyo embed script will go here. Adjust according to your specific needs. -->
-    <div class="klaviyo-form-{{ section.settings.klaviyo_id }}"></div>
-    <script async src="https://static.klaviyo.com/onsite/js/klaviyo.js?company_id={{ section.settings.klaviyo_id }}"></script>
-  {% else %}
-    <p>Please configure your Klaviyo ID to display the form.</p>
-  {% endif %}
-</div>
+{% if section.settings.klaviyo_id != blank %}
+  <!-- The Klaviyo embed script will go here. Adjust according to your specific needs. -->
+  <div class="klaviyo-form-{{ section.settings.klaviyo_id }}"></div>
+  <script async src="https://static.klaviyo.com/onsite/js/klaviyo.js?company_id=companyIDGoesHere"></script>
+{% endif %}
 
 {% schema %}
 {
@@ -21,9 +17,8 @@
     {
       "type": "text",
       "id": "klaviyo_id",
-      "label": "Klaviyo ID (entry title)",
-      "default": "Klaviyo ID",
-      "info": "Enter your Klaviyo public API key (Site ID) here."
+      "label": "Klaviyo ID",
+      "info": "Enter your Klaviyo embed form ID here."
     }
   ],
   "presets": [
