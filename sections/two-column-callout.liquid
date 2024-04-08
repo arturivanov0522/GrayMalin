@@ -2,37 +2,44 @@
   "Two Column Callout"
 {% endcomment %}
 
+{%- assign use_existing_tcc = false -%}
+{%- if section.settings.metaobject_tcc != blank -%}
+  {%- assign metaobject_tcc_handle = section.settings.metaobject_tcc | handleize -%}
+  {%- assign metaobject_tcc_element = shop.metaobjects['two_column_callout'][metaobject_tcc_handle] -%}
+  {%- assign use_existing_tcc = true -%}
+{%- endif -%}
+
 {% comment %} Adjust according to your specific needs. {% endcomment %}
-{%- if section.settings.title != blank -%}
-  {{ section.settings.title }}
-{%- endif -%}
+{%- if use_existing_tcc -%}
 
-{%- if section.settings.eyebrow != blank -%}
-  {{ section.settings.eyebrow }}
-{%- endif -%}
+  {%-
+    render 'two-column-callout'
+    title: metaobject_tcc_element.title,
+    eyebrow: metaobject_tcc_element.eyebrow,
+    header: metaobject_tcc_element.header,
+    icon: metaobject_tcc_element.icon,
+    image: metaobject_tcc_element.image,
+    picture_alignment: metaobject_tcc_element.picture_alignment,
+    body: metaobject_tcc_element.body,
+    button_text: metaobject_tcc_element.button_text,
+    button_url: metaobject_tcc_element.button_url
+  -%}
 
-{%- if section.settings.header != blank -%}
-  {{ section.settings.header }}
-{%- endif -%}
+{%- else -%}
 
-{%- if section.settings.icon -%}
-  {{ section.settings.icon }}
-{%- endif -%}
+  {%-
+    render 'two-column-callout'
+    title: section.settings.title,
+    eyebrow: section.settings.eyebrow,
+    header: section.settings.header,
+    icon: section.settings.icon,
+    image: section.settings.image,
+    picture_alignment: section.settings.picture_alignment,
+    body: section.settings.body,
+    button_text: section.settings.button_text,
+    button_url: section.settings.button_url
+  -%}
 
-{%- if section.settings.picture_alignment != blank -%}
-  {{ section.settings.picture_alignment }}
-{%- endif -%}
-
-{%- if section.settings.body != blank -%}
-  {{ section.settings.body }}
-{%- endif -%}
-
-{%- if section.settings.button_text != blank -%}
-  {{ section.settings.button_text }}
-{%- endif -%}
-
-{%- if section.settings.button_url != blank -%}
-  {{ section.settings.button_url }}
 {%- endif -%}
 
 {% schema %}
@@ -41,6 +48,20 @@
   "tag": "section",
   "class": "section",
   "settings": [
+    {
+      "type": "header",
+      "content": "Existing Two Column Callout"
+    },
+    {
+      "type": "text",
+      "id": "metaobject_tcc",
+      "label": "Two Column Callout handle",
+      "info": "Add handle of a TCC"
+    },
+    {
+      "type": "header",
+      "content": "New Two Column Callout"
+    },
     {
       "type": "text",
       "id": "title",
@@ -60,6 +81,11 @@
       "type": "image_picker",
       "id": "icon",
       "label": "Icon"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
     },
     {
       "type": "checkbox",
