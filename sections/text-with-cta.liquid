@@ -2,58 +2,79 @@
   "Text with CTA"
 {% endcomment %}
 
+{%- assign use_existing_twc = false -%}
+{%- if section.settings.metaobject_twc != blank -%}
+  {%- assign metaobject_twc_handle = section.settings.metaobject_twc | handleize -%}
+  {%- assign metaobject_twc_element = shop.metaobjects['text_with_cta'][metaobject_twc_handle] -%}
+  {%- assign use_existing_twc = true -%}
+{%- endif -%}
+
 {% comment %} Adjust according to your specific needs. {% endcomment %}
-  <style>
-    .text-with-cta {
-      color: {{ section.settings.text_color }};
-    }
-    
-    .text-with-cta .btn {
-      background-color: {{ section.settings.button_color }};
-      color: #FFFFFF; /* Consider making this customizable if needed */
-    }
-  </style>
-  
-{% comment %} Adjust according to your specific needs. {% endcomment %}
-  <div class="text-with-cta">
-    {% if section.settings.body %}
-      <p>{{ section.settings.body | newline_to_br }}</p>
-    {% endif %}
-    
-    {% if section.settings.button_text and section.settings.button_url %}
-      <a href="{{ section.settings.button_url }}" class="btn">{{ section.settings.button_text }}</a>
-    {% endif %}
-  </div>
-  
+{%- if use_existing_twc -%}
+
+  {%-
+    render 'text-with-cta'
+    internal_label: metaobject_twc_element.internal_label,
+    body: metaobject_twc_element.body,
+    text_color: metaobject_twc_element.text_color,
+    button_text: metaobject_twc_element.button_text,
+    button_url: metaobject_twc_element.button_url,
+    button_color: metaobject_twc_element.button_color
+  -%}
+
+{%- else -%}
+
+  {%-
+    render 'text-with-cta'
+    internal_label: section.settings.internal_label,
+    body: section.settings.body,
+    text_color: section.settings.text_color,
+    button_text: section.settings.button_text,
+    button_url: section.settings.button_url,
+    button_color: section.settings.button_color
+  -%}
+
+{%- endif -%}
+
   {% schema %}
   {
     "name": "Text with CTA",
     "tag": "section",
     "class": "section",
     "settings": [
+    {
+      "type": "header",
+      "content": "Existing Text with CTA"
+    },
+    {
+      "type": "text",
+      "id": "metaobject_twc",
+      "label": "Text with CTA handle",
+      "info": "Add handle of a Text with CTA"
+    },
+    {
+      "type": "header",
+      "content": "New Text with CTA"
+    },      
       {
         "type": "text",
         "id": "internal_label",
-        "label": "Internal Label (entry title)",
-        "default": "Label"
+        "label": "Internal Label"
       },
       {
         "type": "richtext",
         "id": "body",
-        "label": "Body",
-        "default": "<p>Body Text</p>"
+        "label": "Body"
       },
       {
         "type": "color",
         "id": "text_color",
-        "label": "Text Color",
-        "default": "#000000"
+        "label": "Text Color"
       },
       {
         "type": "text",
         "id": "button_text",
-        "label": "Button Text",
-        "default": "Click Here"
+        "label": "Button Text"
       },
       {
         "type": "url",
@@ -63,8 +84,7 @@
       {
         "type": "color",
         "id": "button_color",
-        "label": "Button Color",
-        "default": "#FF0000"
+        "label": "Button Color"
       }
     ],
     "presets": [

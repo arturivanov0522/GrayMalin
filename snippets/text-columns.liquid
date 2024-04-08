@@ -1,0 +1,29 @@
+  {%- if internal_label != blank -%}
+    {{ internal_label }}
+  {%- endif -%}
+
+{%- if source == 'section' -%}
+
+  {%- for column in columns -%}
+    {%-
+      render 'text-column'
+      title: column.settings.title,
+      icon: column.settings.icon,
+      body: column.settings.body,
+      text_color: column.settings.text_color
+    -%}
+  {%- endfor -%}
+
+{%- else -%}
+
+  {%- for column in columns.value -%}
+    {%-
+      render 'text-column'
+      title: column.title,
+      icon: column.icon,
+      body: column.body,
+      text_color: column.text_color
+    -%}
+  {%- endfor -%}
+
+{%- endif -%}
