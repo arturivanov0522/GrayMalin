@@ -1,0 +1,76 @@
+<li
+  class="{{ classes }}{%- if animate -%} scroll-trigger animate--slide-in{% endif %}"
+  {% if settings.animations_reveal_on_scroll %}
+    data-cascade
+    style="--animation-order: {{ forloop.index }};"
+  {% endif %}
+>
+
+  {%- if grid_callout.title != blank -%}
+    {{ title }}
+  {%- endif -%}
+
+  {%- if grid_callout.grid_position != blank -%}
+    {{ grid_callout.grid_position }}
+  {%- endif -%}
+
+  {%- if grid_callout.type != blank -%}
+    {{ grid_callout.type }}
+  {%- endif -%}
+
+  {%- if grid_callout.copy != blank -%}
+    {{ grid_callout.copy }}
+  {%- endif -%}
+
+  {%- if grid_callout.eyebrow != blank -%}
+    {{ grid_callout.eyebrow }}
+  {%- endif -%}
+
+  {%- if grid_callout.button_text != blank -%}
+    {{ grid_callout.button_text }}
+  {%- endif -%}
+
+  {%- if grid_callout.button_url != blank -%}
+    {{ grid_callout.button_url }}
+  {%- endif -%}
+
+  {%- if grid_callout.image != blank -%}
+    
+    {% comment %}
+      Adjust these settings. They're way larger than necessary for use in the PLP grid.
+    {% endcomment %}
+    <img
+      srcset="
+        {%- if grid_callout.image >= 165 -%}{{ grid_callout.image | image_url: width: 165 }} 165w,{%- endif -%}
+        {%- if grid_callout.image >= 360 -%}{{ grid_callout.image | image_url: width: 360 }} 360w,{%- endif -%}
+        {%- if grid_callout.image >= 535 -%}{{ grid_callout.image | image_url: width: 535 }} 535w,{%- endif -%}
+        {%- if grid_callout.image >= 750 -%}{{ grid_callout.image | image_url: width: 750 }} 750w,{%- endif -%}
+        {%- if grid_callout.image >= 1070 -%}{{ grid_callout.image | image_url: width: 1070 }} 1070w,{%- endif -%}
+        {%- if grid_callout.image >= 1500 -%}{{ grid_callout.image | image_url: width: 1500 }} 1500w,{%- endif -%}
+        {{ grid_callout.image | image_url }} {{ grid_callout.image }}w
+      "
+      src="{{ grid_callout.image | image_url: width: 750 }}"
+      sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | divided_by: 2 }}px, (min-width: 750px) calc(50vw - 130px), calc(50vw - 55px)"
+      alt=""
+      width="{{ grid_callout.image }}"
+      height="{{ grid_callout.height }}"
+    >
+
+  {%- endif -%}
+
+  {%- if grid_callout.video_url != blank -%}
+    {{ grid_callout.video_url }} 
+  {%- endif -%}
+
+  {%- if grid_callout.style != blank -%}
+    {{ grid_callout.style }}
+  {%- endif -%}
+
+  {%- if grid_callout.tags != blank -%}
+    {{ grid_callout.tags }}
+  {%- endif -%}
+
+</li>
+
+
+
