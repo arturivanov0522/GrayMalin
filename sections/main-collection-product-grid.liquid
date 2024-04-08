@@ -159,28 +159,13 @@
                 {% endcomment %}
                 {%- for gc in metafields_gmalin.grid_callouts.value -%}
                   {% if product_loop_index == gc.grid_position %}
-                    <li
-                      class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
-                      {% if settings.animations_reveal_on_scroll %}
-                        data-cascade
-                        style="--animation-order: {{ forloop.index }};"
-                      {% endif %}
-                    >
-                      {%- if gc.title != blank -%}
-                        {{ gc.title }}
-                      {%- endif -%}
-                      {% comment %} {{ gc.grid_position }}
-                      {{ gc.title }}
-                      {{ gc.type }}
-                      {{ gc.copy }}
-                      {{ gc.eyebrow }}
-                      {{ gc.button_text }}
-                      {{ gc.button_url }}
-                      {{ gc.image }}
-                      {{ gc.video_url }} 
-                      {{ gc.style }}
-                      {{ gc.tags }} {% endcomment %}
-                    </li>
+                    {%-
+                      render 'collection-grid-callout',
+                      grid_callout: gc,
+                      classes: 'grid__item'
+                      animate: true,
+                      reveal: data-cascade style="--animation-order: {{ forloop.index }};"
+                    -%}
                     {% break %}
                   {% endif %}
                 {%- endfor -%}
