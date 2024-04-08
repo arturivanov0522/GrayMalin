@@ -2,24 +2,61 @@
   "Section Banner"
 {% endcomment %}
 
+{%- assign use_existing_sb = false -%}
+{%- if section.settings.metaobject_sb != blank -%}
+  {%- assign metaobject_sb_handle = section.settings.metaobject_sb | handleize -%}
+  {%- assign metaobject_sb_element = shop.metaobjects['section_banner'][metaobject_sb_handle] -%}
+  {%- assign use_existing_sb = true -%}
+{%- endif -%}
+
 {% comment %} Adjust according to your specific needs. {% endcomment %}
-<div class="section-banner" style="background-image: url({% if section.settings.display_mobile_image and section.settings.mobile_image %}{{ section.settings.mobile_image | img_url: 'master' }}{% else %}{{ section.settings.image | img_url: 'master' }}{% endif %}); text-align: {{ section.settings.alignment }}; color: {{ section.settings.default_font_color }};">
-  {% if section.settings.box_overlay %}
-    <div class="box-overlay"></div>
-  {% endif %}
-  {% if section.settings.eyebrow %}
-    <p class="eyebrow" style="color: {{ section.settings.default_font_color }}">{{ section.settings.eyebrow }}</p>
-  {% endif %}
-  {% if section.settings.heading %}
-    <h2 style="color: {{ section.settings.heading_color }}; font-size: {{ section.settings.font_size }}">{{ section.settings.heading }}</h2>
-  {% endif %}
-  {% if section.settings.description %}
-    <p>{{ section.settings.description }}</p>
-  {% endif %}
-  {% if section.settings.button_text %}
-    <a href="{{ section.settings.button_url }}" class="btn" style="background-color: {{ section.settings.button_color }}; color: {{ section.settings.default_font_color }}">{{ section.settings.button_text }}</a>
-  {% endif %}
-</div>
+{%- if use_existing_sb -%}
+
+  {%-
+    render 'section-banner'
+    title: metaobject_sb_element.title,
+    heading: metaobject_sb_element.heading,
+    heading_color: metaobject_sb_element.heading_color,
+    button_text: metaobject_sb_element.button_text,
+    button_url: metaobject_sb_element.button_url,
+    button_color: metaobject_sb_element.button_color,
+    default_font_color: metaobject_sb_element.default_font_color,
+    image: metaobject_sb_element.image,
+    mobile_image: metaobject_sb_element.mobile_image,
+    display_mobile_image: metaobject_sb_element.display_mobile_image,
+    alignment: metaobject_sb_element.alignment,
+    vertical_alignment: metaobject_sb_element.vertical_alignment,
+    font_size: metaobject_sb_element.font_size,
+    eyebrow: metaobject_sb_element.eyebrow,
+    description: metaobject_sb_element.description,
+    transparent_fill: metaobject_sb_element.transparent_fill,
+    box_overlay: metaobject_sb_element.box_overlay
+  -%}
+
+{%- else -%}
+
+  {%-
+    render 'section-banner'
+    title: section.settings.title,
+    heading: section.settings.heading,
+    heading_color: section.settings.heading_color,
+    button_text: section.settings.button_text,
+    button_url: section.settings.button_url,
+    button_color: section.settings.button_color,
+    default_font_color: section.settings.default_font_color,
+    image: section.settings.image,
+    mobile_image: section.settings.mobile_image,
+    display_mobile_image: section.settings.display_mobile_image,
+    alignment: section.settings.alignment,
+    vertical_alignment: section.settings.vertical_alignment,
+    font_size: section.settings.font_size,
+    eyebrow: section.settings.eyebrow,
+    description: section.settings.description,
+    transparent_fill: section.settings.transparent_fill,
+    box_overlay: section.settings.box_overlay
+  -%}
+
+{%- endif -%}
   
 {% schema %}
 {
@@ -37,10 +74,10 @@
       "label": "Section Banner handle",
       "info": "Add handle of a SB"
     },
-      {
-        "type": "header",
-        "content": "New Section Banner"
-      },    
+    {
+      "type": "header",
+      "content": "New Section Banner"
+    },
     {
       "type": "text",
       "id": "title",
@@ -50,8 +87,7 @@
     {
       "type": "richtext",
       "id": "heading",
-      "label": "Heading",
-      "default": "<p>Heading</p>"
+      "label": "Heading"
     },
     {
       "type": "color",
@@ -62,8 +98,7 @@
     {
       "type": "text",
       "id": "button_text",
-      "label": "Button Text",
-      "default": "Learn More"
+      "label": "Button Text"
     },
     {
       "type": "url",
