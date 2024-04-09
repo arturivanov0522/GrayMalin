@@ -4,33 +4,35 @@
 {%- assign tabs_shipping_delivery = pdp_tabs['shipping-delivery'] -%}
 
 <div>
+
   <div>
     {%- if product.description != blank -%}
-      <button>Description</button>
+      <button aria-controls="" aria-expanded="true">Description</button>
     {%- endif -%}
     {%- if product.type == 'photography' and tabs_framing_sizing.button != blank -%}
-      <button>{{ tabs_framing_sizing.button }}</button>
+      <button aria-controls="" aria-expanded="false">{{ tabs_framing_sizing.button }}</button>
     {%- elsif tabs_dimensions_care.button != blank -%}
-      <button>{{ tabs_dimensions_care.button }}</button>
+      <button aria-controls="" aria-expanded="false">{{ tabs_dimensions_care.button }}</button>
     {%- endif -%}
     {%- if tabs_shipping_delivery.button != blank -%}
-      <button>{{ tabs_shipping_delivery.button }}</button>
+      <button aria-controls="" aria-expanded="false">{{ tabs_shipping_delivery.button }}</button>
     {%- endif -%}    
   </div>
+
   <div>
     {%- if product.description != blank -%}
-      <div>{{ product.description }}</div>
+      <div id="" aria-hidden="false">{{ product.description }}</div>
     {%- endif -%}
     {%- if product.type == 'photography' and tabs_framing_sizing.content != blank -%}
-      <div>
-        {{ tabs_framing_sizing.content | metafield_tag }}
+      <div id="" aria-hidden="true">{{ tabs_framing_sizing.content | metafield_tag }}</div>
     {%- elsif tabs_dimensions_care.content != blank -%}
-      <div>{{ tabs_dimensions_care.content | metafield_tag }}</div>
+      <div id="" aria-hidden="true">{{ tabs_dimensions_care.content | metafield_tag }}</div>
     {%- endif -%}
     {%- if tabs_shipping_delivery.content != blank -%}
-      <div>{{ tabs_shipping_delivery.content | metafield_tag }}</div>
+      <div id="" aria-hidden="true">{{ tabs_shipping_delivery.content | metafield_tag }}</div>
     {%- endif -%}
   </div>
+
 </div>
 
 {% schema %}
