@@ -1,6 +1,90 @@
 {{ 'section-blog-post.css' | asset_url | stylesheet_tag }}
 
 <article class="article-template" itemscope itemtype="http://schema.org/BlogPosting">
+
+  {% comment %}
+    All of this needs to be moved to main-article-travel-guide section
+  {% endcomment %}
+  {%- assign metafields = article.metafields.gmalin -%}
+
+  <div>
+    <div>Filter by:</div>
+    <button onClick="travelGuideOverview(this)">Overview</button>
+    {%- if metafields.where_to_stay -%}
+      {%-
+        render 'travel-guide-button'
+        template: "where-to-stay",
+        label: "Where to stay"
+      -%}
+    {%- endif -%}
+    {%- if metafields.where_to_eat -%}
+      {%-
+        render 'travel-guide-button'
+        template: "where-to-eat",
+        label: "Where to eat"
+      -%}      
+    {%- endif -%}
+    {%- if metafields.where_to_drink -%}
+      {%-
+        render 'travel-guide-button'
+        template: "where-to-drink",
+        label: "Where to drink"
+      -%}      
+    {%- endif -%}
+    {%- if metafields.where_to_shop -%}
+      {%-
+        render 'travel-guide-button'
+        template: "where-to-shop",
+        label: "Where to shop"
+      -%}      
+    {%- endif -%}
+    {%- if metafields.what_to_do -%}
+      {%-
+        render 'travel-guide-button'
+        template: "what-to-do",
+        label: "What to do"
+      -%}      
+    {%- endif -%}   
+    {%- if metafields.culture -%}
+      {%-
+        render 'travel-guide-button'
+        template: "cultuer",
+        label: "Culture"
+      -%}      
+    {%- endif -%}
+    <button>Artwork</button>
+  </div>
+
+  <div id="travel-guide-handlebar-template"></div>
+  <div id="travel-guide-overview">
+    Grey's guide to
+    {{ article.title }}
+    {{ article.content }}
+    <img src="{{article.image | img_url: '1024x' }}" alt="" />
+  </div>
+
+<script>
+  const handlebarTemplate = document.getElementById('travel-guide-template').innerHTML;
+  const template = Handlebars.compile(handlebarTemplate);
+
+  function getTravelGuideItems(e){
+    const url = e.getAttribute('data-url');
+    const json_template = e.getAttribute('data-template')
+    fetch(url+'?view='+json_template+'.json')
+      .then(response => response.json())
+      .then(data => {
+        const UItemplate = template({ items: data.article.travel_guide_items });
+        document.getElementById('travel-guide-handlebar-template').innerHTML = UItemplate;
+        document.getElementById('travel-guide-overview').style.display = 'none';
+      })
+  }
+
+  function travelGuideOverview(e){
+    document.getElementById('travel-guide-handlebar-template').innerHTML = '';
+    document.getElementById('travel-guide-overview').style.display = 'block';
+  }
+</script>  
+
   {%- for block in section.blocks -%}
     {%- case block.type -%}
       {%- when '@app' -%}

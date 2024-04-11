@@ -1,0 +1,81 @@
+{% raw %}
+  <script id="travel-guide-template" type="text/x-handlebars-template">
+    <div style="display:grid;grid-template-columns: repeat(3, 1fr);grid-gap:50px;">
+      {{#each items}}
+
+        <div>
+          {{#if name}}
+            <h3>{{name}}</h3>
+          {{/if}}
+
+          {{#if description}}
+            {{description}}
+          {{/if}}
+            
+          {{#if image}}
+            <img src="{{image}}" alt="{{name}}" style="max-width:100%;display:block;width:100%;"/>
+          {{/if}}
+
+          See More
+
+          {{#if category}}
+            {{category}}
+          {{/if}}
+
+          {{#if neighborhood}}
+            {{neighborhood}}
+          {{/if}}
+
+          {{#if price}}
+            {{price}}
+          {{/if}}
+
+          {{#if line_one}}
+            {{line_one}}
+          {{/if}}
+
+          {{#if line_two}}
+            {{line_two}}
+          {{/if}}
+
+          {{#if city}}
+            {{city}}
+          {{/if}}  
+
+          {{#if state}}
+            {{state}}
+          {{/if}} 
+
+          {{#if country}}
+            {{state}}
+          {{/if}} 
+
+          {{#if zip_code}}
+            {{state}}
+          {{/if}}
+
+          {{#if latitude}}
+            {{latitude}}
+          {{/if}}
+
+          {{#if longitude}}
+            {{longitude}}
+          {{/if}}
+
+          {{#if website_url}}
+            {{website_url}}
+          {{/if}}
+
+          {{#if continent}}
+            {{continent}}
+          {{/if}}
+
+          {{#if phone}}
+            {{phone}}
+          {{/if}}
+        </div>
+
+      {{/each}}
+    </div>
+  </script>
+{% endraw %}
