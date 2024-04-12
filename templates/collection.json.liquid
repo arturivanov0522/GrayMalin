@@ -2,7 +2,14 @@
 
  {% capture output %}
   {
-    "image": "{{ collection.featured_image | img_url: '1024x' | format: 'pjpg' | replace: '\\', '\\\\' | replace: '"', '\\"' | replace:  '/','\\/' }}"
+    "image": "{{ collection.featured_image | img_url: '1024x' | format: 'pjpg' | replace: '\\', '\\\\' | replace: '"', '\\"' | replace:  '/','\\/' }}",
+    "products": [
+      {%- for product in collection.products -%}
+        {
+          "title": "{{product.title | replace: '\\', '\\\\' | replace: '"', '\\"' | replace:  '/','\\/' }}"
+        }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}      
+    ]
   }
 {% endcapture %}
 
