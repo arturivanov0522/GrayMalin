@@ -17,7 +17,6 @@
         {{ item.image | img_url: '1024x' | img_tag }}
       {%- endif -%}
 
-      See More
       <button onClick="getTravelGuideItems(this)" data-url="{{ url }}" data-template="" data-index="{{forloop.index}}">See More</button>
 
       {% comment %} {%- if item.category -%}
