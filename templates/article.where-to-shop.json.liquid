@@ -22,7 +22,9 @@
           "longitude": {{ item.longitude | json }},
           "website_url": "{{ item.website_url }}",
           "continent": {{ item.continent | json }},
-          "phone": {{ item.phone_number | json }}
+          "phone": {{ item.phone_number | json }},
+          "template": "where-to-shop",
+          "url": {{ article.url | json }}          
         }
       {% unless forloop.last %},{% endunless %}
       {%- endfor -%}
