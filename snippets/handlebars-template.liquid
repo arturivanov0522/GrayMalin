@@ -17,7 +17,7 @@
             <img src="{{image}}" alt="{{name}}" style="max-width:100%;display:block;width:100%;"/>
           {{/if}}
 
-          <button onClick="getTravelGuideItems(this)" data-url="{{ url }}" data-template="{{template}}" data-index="{{@index}}">See More</button>
+          <button onClick="getTravelGuideItems(this)" data-url="{{ url }}" data-template="{{template}}" data-index="{{@index}}" aria-controls="travel-guide-detail-handlebar-template">See More</button>
 
           {{#if category}}
             {{category}}
@@ -155,13 +155,11 @@
   <script id="travel-guide-artwork-template" type="text/x-handlebars-template">
     <div style="display:grid;grid-template-columns: repeat(4, 1fr);grid-gap:50px;">
       {{#each items}}
-
         <div>
           {{#if title}}
             <h3>{{title}}</h3>
           {{/if}}  
         </div>
-
       {{/each}}
     </div>
   </script>  

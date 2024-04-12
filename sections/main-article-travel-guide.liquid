@@ -1,6 +1,136 @@
+{%- assign metafields = article.metafields.gmalin -%}
 {{ 'section-blog-post.css' | asset_url | stylesheet_tag }}
 
 <article class="article-template" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <div id="travel-guide-categories">
+    <div>Filter by:</div>
+    <button onClick="travelGuideOverview(this)" aria-controls="travel-guide-overview" aria-expanded="true">Overview</button>
+    {%- if metafields.where_to_stay -%}
+      {%-
+        render 'travel-guide-button'
+        template: "where-to-stay",
+        label: "Where to stay"
+      -%}
+    {%- endif -%}
+    {%- if metafields.where_to_eat -%}
+      {%-
+        render 'travel-guide-button'
+        template: "where-to-eat",
+        label: "Where to eat"
+      -%}      
+    {%- endif -%}
+    {%- if metafields.where_to_drink -%}
+      {%-
+        render 'travel-guide-button'
+        template: "where-to-drink",
+        label: "Where to drink"
+      -%}      
+    {%- endif -%}
+    {%- if metafields.where_to_shop -%}
+      {%-
+        render 'travel-guide-button'
+        template: "where-to-shop",
+        label: "Where to shop"
+      -%}      
+    {%- endif -%}
+    {%- if metafields.what_to_do -%}
+      {%-
+        render 'travel-guide-button'
+        template: "what-to-do",
+        label: "What to do"
+      -%}      
+    {%- endif -%}   
+    {%- if metafields.culture -%}
+      {%-
+        render 'travel-guide-button'
+        template: "culture",
+        label: "Culture"
+      -%}      
+    {%- endif -%}
+    <button onClick="getArtwork(this)" data-url="{{collections[metafields.artwork].url}}" aria-controls="travel-guide-artwork-handlebar-template" aria-expanded="false">Artwork</button>
+  </div>
+
+  <div id="travel-guide-overview" aria-hidden="false">
+    Grey's guide to
+    {{ article.title }}
+    {{ article.content }}
+    <img src="{{article.image | img_url: '1024x' }}" alt="" />
+  </div>
+  <div id="travel-guide-grid-handlebar-template" aria-hidden="true"></div>
+  <div id="travel-guide-detail-handlebar-template" aria-hidden="true"></div>
+  <div id="travel-guide-artwork-handlebar-template" aria-hidden="true"></div>
+
+  <script>
+    // Get the Handlebars templates (grid, detail, artwork view)
+    const gridHandlebarTemplate = document.getElementById('travel-guide-grid-template').innerHTML;
+    const detailHandlebarTemplate = document.getElementById('travel-guide-detail-template').innerHTML;
+    const artworkHandlebarTemplate = document.getElementById('travel-guide-artwork-template').innerHTML;
+
+    // Compile the Handlebars templates (grid, detail, artwork view)
+    const gridTemplate = Handlebars.compile(gridHandlebarTemplate);
+    const detailTemplate = Handlebars.compile(detailHandlebarTemplate);
+    const artworkTemplate = Handlebars.compile(artworkHandlebarTemplate);
+
+    // Get the injection points and other UI elements
+    const travelGuideCategories = document.getElementById('travel-guide-categories');
+    const overviewUI = document.getElementById('travel-guide-overview');
+    const gridUI = document.getElementById('travel-guide-grid-handlebar-template');
+    const detailUI = document.getElementById('travel-guide-detail-handlebar-template');
+    const artworkUI = document.getElementById('travel-guide-artwork-handlebar-template');
+
+    function getTravelGuideItems(e){
+      const url = e.getAttribute('data-url');
+      const json_template = e.getAttribute('data-template');
+      const guideIndex = e.getAttribute('data-index') ? e.getAttribute('data-index') : false;
+      fetch(url+'?view='+json_template+'.json')
+        .then(response => response.json())
+        .then(data => {
+          // Pass the retrieved data to the Handlebars templates
+          const gridUItemplate = gridTemplate({ items: data.article.travel_guide_items });
+          const detailUItemplate = detailTemplate(data.article.travel_guide_items[Number(guideIndex)]);
+          // Update the UI (both the grid and detail)
+          gridUI.innerHTML = gridUItemplate;
+          detailUI.innerHTML = detailUItemplate;
+          overviewUI.style.display = 'none';
+          artworkUI.style.display = 'none';
+          // Get travel guide detail view or grid view?
+          if(guideIndex){
+            travelGuideCategories.style.display = 'none';
+            gridUI.style.display = 'none';
+            detailUI.style.display = 'block';
+          } else {
+            gridUI.style.display = 'block';
+            detailUI.style.display = 'none';
+          }
+        })
+    }
+
+    function travelGuideOverview(e){
+      gridUI.innerHTML = '';
+      detailUI.innerHTML = '';
+      artworkUI.innerHTML = '';
+      overviewUI.style.display = 'block';
+    }
+
+    function getArtwork(e){
+      const url = e.getAttribute('data-url');
+      
+      fetch(url+'?view=json')
+        .then(response => response.json())
+        .then(data => {
+          // Pass the retrieved data to the Handlebars template
+          const gridArtworktemplate = artworkTemplate({ items: data.collection.products });
+          // Update the UI
+          artworkUI.innerHTML = gridArtworktemplate;
+          detailUI.style.display = 'none';
+          gridUI.style.display = 'none';
+          overviewUI.style.display = 'none';
+          artworkUI.style.display = 'block';
+        })
+    }
+  </script>
+
   {%- for block in section.blocks -%}
     {%- case block.type -%}
       {%- when '@app' -%}
