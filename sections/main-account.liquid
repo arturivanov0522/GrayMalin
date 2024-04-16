@@ -12,21 +12,68 @@
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
   }
+
+  .customer.account {
+    display: flex;
+    flex-direction: row;
+    gap: 50px;
+  }
+  .customer hr {
+    margin: 2rem 0;
+  }
+  .account-body {
+    display: flex;
+    flex-direction: column;
+  }
+  .account-item {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
 {%- endstyle -%}
 
 <div class="customer account section-{{ section.id }}-padding">
-  <div>
-    <h1 class="customer__title">{{ 'customer.account.title' | t }}</h1>
-    <a href="{{ routes.account_logout_url }}">
-      <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="none" viewBox="0 0 18 19">
-        <path fill-rule="evenodd" clip-rule="evenodd" d="M6 4.5a3 3 0 116 0 3 3 0 01-6 0zm3-4a4 4 0 100 8 4 4 0 000-8zm5.58 12.15c1.12.82 1.83 2.24 1.91 4.85H1.51c.08-2.6.79-4.03 1.9-4.85C4.66 11.75 6.5 11.5 9 11.5s4.35.26 5.58 1.15zM9 10.5c-2.5 0-4.65.24-6.17 1.35C1.27 12.98.5 14.93.5 18v.5h17V18c0-3.07-.77-5.02-2.33-6.15-1.52-1.1-3.67-1.35-6.17-1.35z" fill="currentColor">
-      </svg>
-      {{ 'customer.log_out' | t }}
-    </a>
+  {% render 'account-menu' %}
+  {{ request.params }}
+  <div class="account-body" id="account-descript">
+    <div class="account-item">
+      <h2>Hi!</h2>
+      <hr/>
+      <p class="landing-info">{{ 'customer.account.introduction' | t }}</p>
+    </div>
+
+    <div class="account-item">
+      <h2>{{ 'customer.account_menu.account_info' | t }}</h2>
+      <hr/>
+      <p class="landing-info">{{ 'customer.account.information' | t }}</p>
+    </div>
+
+    <div class="account-item">
+      <h2>{{ 'customer.account_menu.address_book' | t }}</h2>
+      <hr/>
+      <p class="landing-info">{{ 'customer.account.address_book' | t }}</p>
+    </div>
+
+    <div class="account-item">
+      <h2>{{ 'customer.account_menu.orders' | t }}</h2>
+      <hr/>
+      <p class="landing-info">{{ 'customer.account.orders' | t }}</p>
+    </div>
+
+    <div class="account-item">
+      <h2>{{ 'customer.account_menu.newsletter' | t }}</h2>
+      <hr/>
+      <p class="landing-info">{{ 'customer.account.newsletter' | t }}</p>
+    </div>
+
+    <div class="account-item">
+      <h2>{{ 'customer.account_menu.app' | t }}</h2>
+      <hr/>
+      <p class="landing-info">{{ 'customer.account.app_description' | t }}</p>
+    </div>
   </div>
 
   <div>
-    <div>
+    <div id="orders">
       <h2>{{ 'customer.orders.title' | t }}</h2>
 
       {% paginate customer.orders by 20 %}
@@ -138,7 +185,7 @@
       {% endpaginate %}
     </div>
 
-    <div>
+    <div id="account_info">
       <h2>{{ 'customer.account.details' | t }}</h2>
 
       {{ customer.default_address | format_address }}
@@ -149,6 +196,28 @@
     </div>
   </div>
 </div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+  // Function to get URL parameters
+  function getQueryParam(param) {
+    var queryParams = new URLSearchParams(window.location.search);
+    return queryParams.get(param);
+  }
+
+  var sectionToShow = getQueryParam('section');
+  document.getElementById('account-descript').style.display = 'none';
+  document.getElementById("account_info").style.display = 'none';
+  document.getElementById("orders").style.display = 'none'
+
+  if (sectionToShow && document.getElementById(sectionToShow)) {
+    document.getElementById(sectionToShow).style.display = 'block';
+  } else {
+    document.getElementById('account-descript').style.display = 'block';
+  }
+});
+
+</script>
 
 {% schema %}
 {
