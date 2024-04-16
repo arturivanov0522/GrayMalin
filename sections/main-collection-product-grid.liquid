@@ -1,4 +1,7 @@
-{%- assign metafields_gmalin = collection.metafields.gmalin -%}
+{%- assign metafields_gmalin = collection.metafields.graymalin -%}
+{%- if shop.permanent_domain contains 'develop' -%}
+  {%- assign metafields_gmalin = collection.metafields.gmalin -%}
+{%- endif -%}
 {%- assign metafields_cd = collection.metafields["Collection Data"] -%}
 
 {{ 'template-collection.css' | asset_url | stylesheet_tag }}
