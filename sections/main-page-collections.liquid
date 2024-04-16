@@ -19,11 +19,14 @@
   render 'page-header',
   image: metafields.page_header_image,
   title: page.title,
-  subheader: false
+  subheader: false 
 -%}
 
 {%- for collection in metafields.collections_list.value -%}
-  {{ collection.title }}
+  <div>
+    {{ collection.title }}
+    {{ collection.url }}
+  </div>
 {%- endfor -%}
 
 {% schema %}
