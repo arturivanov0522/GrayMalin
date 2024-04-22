@@ -6,10 +6,7 @@
     All of this needs to be moved to main-article-travel-guide section
   {% endcomment %}
   {%- assign metafields = article.metafields.graymalin -%}
-  {%- if shop.permanent_domain contains 'develop' -%}
-    {%- assign metafields = article.metafields.gmalin -%}
-  {%- endif -%}  
-
+ 
   <div id="travel-guide-categories">
     <div>Filter by:</div>
     <button onClick="travelGuideOverview(this)" aria-controls="travel-guide-overview" aria-expanded="true">Overview</button>
