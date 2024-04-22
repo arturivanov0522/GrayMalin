@@ -1,8 +1,4 @@
 {%- assign metafields = article.metafields.graymalin -%}
-{%- if shop.permanent_domain contains 'develop' -%}
-  {%- assign metafields = article.metafields.gmalin -%}
-{%- endif -%}
-
 {{ 'section-blog-post.css' | asset_url | stylesheet_tag }}
 
 <article class="article-template" itemscope itemtype="http://schema.org/BlogPosting">

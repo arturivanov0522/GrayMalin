@@ -1,7 +1,4 @@
 {%- assign metafields = page.metafields.graymalin -%}
-{%- if shop.permanent_domain contains 'develop' -%}
-  {%- assign metafields = page.metafields.gmalin -%}
-{%- endif -%}
 
 {{ 'section-main-page.css' | asset_url | stylesheet_tag }}
 
