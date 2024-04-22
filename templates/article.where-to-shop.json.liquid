@@ -1,9 +1,6 @@
 {% layout none %}
 
 {%- assign metafields = article.metafields.graymalin -%}
-{%- if shop.permanent_domain contains 'develop' -%}
-  {%- assign metafields = article.metafields.gmalin -%}
-{%- endif -%}
 
 {% capture output %}
   {
