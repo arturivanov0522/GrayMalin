@@ -35,7 +35,7 @@
       assign ratio = 1
     endif
   -%}
-  <div class="card-wrapper product-card-wrapper underline-links-hover">
+  <div class="card-wrapper cb-product-card product-card-wrapper underline-links-hover">
     <div
       class="
         card card--{{ settings.card_style }}
@@ -109,19 +109,21 @@
                 id="title-{{ section_id }}-{{ card_product.id }}"
               {% endif %}
             >
-              <a
+              {% comment %} <a
                 href="{{ card_product.url }}"
                 id="StandardCardNoMediaLink-{{ section_id }}-{{ card_product.id }}"
                 class="full-unstyled-link"
                 aria-labelledby="StandardCardNoMediaLink-{{ section_id }}-{{ card_product.id }} NoMediaStandardBadge-{{ section_id }}-{{ card_product.id }}"
               >
                 {{ card_product.title | escape }}
-              </a>
+              </a> {% endcomment %}
             </h3>
-            {%- if card_product.metafields["Series Data"]["Series Name"] != blank -%}
+
+            {% comment %} {%- if card_product.metafields["Series Data"]["Series Name"] != blank -%}
               {%- assign sn = card_product.metafields["Series Data"]["Series Name"] | split: '|' -%}
               {{ sn[0] }}
-            {%- endif -%}
+            {%- endif -%} {% endcomment %}
+
           </div>
           <div class="card__badge {{ settings.badge_position }}">
             {%- if card_product.available == false -%}
@@ -150,14 +152,14 @@
               id="title-{{ section_id }}-{{ card_product.id }}"
             {% endif %}
           >
-            <a
+            {% comment %} <a
               href="{{ card_product.url }}"
               id="CardLink-{{ section_id }}-{{ card_product.id }}"
               class="full-unstyled-link"
               aria-labelledby="CardLink-{{ section_id }}-{{ card_product.id }} Badge-{{ section_id }}-{{ card_product.id }}"
             >
               {{ card_product.title | escape }}
-            </a>
+            </a> {% endcomment %}
           </h3>
           {%- if card_product.metafields["Series Data"]["Series Name"] != blank -%}
             {%- assign sn = card_product.metafields["Series Data"]["Series Name"] | split: '|' -%}
@@ -216,7 +218,15 @@
           </div>
           
           {%- if card_product.options contains 'Framing' -%}
-            Output Framing Color Swatch Images here
+
+
+            <div class="cb-swatches-container">
+              <button class="cb-swatch-item no-frame"  data-url="{{ 'no-frame-hor-v1.webp' |  asset_url }}"></button>
+              <button class="cb-swatch-item black-frame"  data-url="{{ 'black-hor-v1.webp' | asset_url }}"></button>
+              <button class="cb-swatch-item natural-frame"  data-url="{{ 'natural-hor-v1.webp' | asset_url }}"></button>
+              <button class="cb-swatch-item blue-frame"  data-url="{{ 'blue-hor-v1.webp' | asset_url}}"></button>
+              <button class="cb-swatch-item white-frame"  data-url="{{ 'white-hor-v1.webp' | asset_url }}"></button>
+            </div>
           {%- endif -%}
 
         </div>
@@ -364,9 +374,9 @@
       <div class="card__content">
         <div class="card__information">
           <h3 class="card__heading card__heading--placeholder{% if settings.card_style == 'standard' %} h5{% endif %}">
-            <a role="link" aria-disabled="true" class="full-unstyled-link">
+            {% comment %} <a role="link" aria-disabled="true" class="full-unstyled-link">
               {{ 'onboarding.product_title' | t }}
-            </a>
+            </a> {% endcomment %}
           </h3>
           <div class="card-information">
             {%- if show_vendor -%}
