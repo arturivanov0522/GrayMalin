@@ -6,63 +6,50 @@
 {%- if section.settings.metaobject_crc != blank -%}
   {%- assign metaobject_crc_handle = section.settings.metaobject_crc | handleize -%}
   {%- assign metaobject_crc_element = shop.metaobjects['callout_row_container'][metaobject_crc_handle] -%}
-  {%- assign use_existing_crc = true -%}
-{%- endif -%}
 
-<!-- Your UI implementation goes here. Use the settings below to display the content dynamically. -->
+  {%- if metaobject_crc_element != blank -%}
+    {%- assign use_existing_crc = true -%}
+  {%- endif -%}
+{%- endif -%}
 
 {%- if use_existing_crc -%}
 
   {%
-    render 'callout-row-container'
-    name: metaobject_crc_element.name
-    style: metaobject_crc_element.style
-    callouts: metaobject_crc_element.callout
+    render 'callout-row-container',
+    full_width: section.settings.full_width,
+    name: metaobject_crc_element.name,
+    style: metaobject_crc_element.style,
+    callouts: metaobject_crc_element.callout,
+    callouts_size: metaobject_crc_element.callout.value.size,
+    source: 'metaobject'
   %}
 
 {%- else -%}
 
-  {%- if section.settings.name != blank -%}
-    {{ section.settings.name }}
-  {%- endif -%}
-
-  {%- if section.settings.style != blank -%}
-    {{ section.settings.style }}
-  {%- endif -%}
-
-  {%- for block in section.blocks -%}
-
-    {%
-      render 'callout'
-      name: block.settings.name,
-      type: block.settings.type,
-      style: block.settings.style,
-      title: block.settings.title,
-      markdown_title: block.settings.markdown_title,
-      eyebrow: block.settings.eyebrow,
-      text_color: block.settings.text_color,
-      image: block.settings.image,
-      mobile_image: block.settings.mobile_image,
-      display_mobile_image: block.settings.display_mobile_image,
-      shape: block.settings.shape,
-      description: block.settings.description,
-      button_text: block.settings.button_text,
-      button_url: block.settings.button_url,
-      button_color: block.settings.button_color,
-      use_transparent_fill: block.settings.use_transparent_fill,
-      line: block.settings.line
-    %}
-  
-  {%- endfor -%}
+  {%
+    render 'callout-row-container',
+    full_width: section.settings.full_width,
+    name: section.settings.name,
+    style: section.settings.style,
+    callouts: section.blocks,
+    callouts_size: section.blocks.size,
+    source: 'section'
+  %}
 
 {%- endif -%}
 
-  {% schema %}
+{% schema %}
   {
     "name": "Callout Row Container",
     "class": "section",
     "tag": "section",
     "settings": [
+      {
+        "type": "checkbox",
+        "id": "full_width",
+        "default": false,
+        "label": "Full width container"
+      },
       {
         "type": "header",
         "content": "Existing CRC"
@@ -108,12 +95,12 @@
           {
             "type": "text",
             "id": "name",
-            "label": "Name"
+            "label": "Name [NU]"
           },
           {
             "type": "select",
             "id": "type",
-            "label": "Type",
+            "label": "Type [NU]",
             "options": [
               {"value": "general", "label": "General"},
               {"value": "lifestyle", "label": "Lifestyle"},
@@ -125,7 +112,7 @@
           {
             "type": "select",
             "id": "style",
-            "label": "Style",
+            "label": "Style [NU]",
             "options": [
               {"value": "button-center", "label": "Button Center"},
               {"value": "title-center", "label": "Title Center"},
@@ -146,17 +133,17 @@
           {
             "type": "text",
             "id": "markdown_title",
-            "label": "Markdown Title"
+            "label": "Markdown Title [NU]"
           },
           {
             "type": "text",
             "id": "eyebrow",
-            "label": "Eyebrow"
+            "label": "Eyebrow [NU]"
           },
           {
             "type": "color",
             "id": "text_color",
-            "label": "Text Color",
+            "label": "Text Color [NU]",
             "default": "#000000"
           },
           {
@@ -177,7 +164,7 @@
           {
             "type": "select",
             "id": "shape",
-            "label": "Shape",
+            "label": "Shape [NU]",
             "options": [
               {"value": "square", "label": "Square"},
               {"value": "rectangle", "label": "Rectangle"}
@@ -202,18 +189,18 @@
           {
             "type": "color",
             "id": "button_color",
-            "label": "Button Color",
+            "label": "Button Color [NU]",
             "default": "#000000"
           },
           {
             "type": "checkbox",
             "id": "use_transparent_fill",
-            "label": "Use Transparent Fill?"
+            "label": "Use Transparent Fill? [NU]"
           },
           {
             "type": "checkbox",
             "id": "line",
-            "label": "Line?"
+            "label": "Line? [NU]"
           }
         ] 
       }
@@ -225,5 +212,5 @@
       }
     ]
   }
-  {% endschema %}
+{% endschema %}
   
