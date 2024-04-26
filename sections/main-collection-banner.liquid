@@ -1,4 +1,4 @@
-{%- assign metafields_gmalin = collection.metafields.gmalin -%}
+{%- assign metafields_graymalin = collection.metafields.graymalin -%}
 {%- assign metafields_cd = collection.metafields["Collection Data"] -%}
 
 {% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
@@ -12,7 +12,7 @@
         render 'page-header',
         image: collection.image,
         title: collection.title,
-        subheader: metafields_gmalin.sub_header
+        subheader: metafields_graymalin.sub_header
       -%}
     {%- endif -%}
 

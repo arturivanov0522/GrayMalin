@@ -1,4 +1,4 @@
-{%- assign metafields_gmalin = collection.metafields.gmalin -%}
+{%- assign metafields_graymalin = collection.metafields.graymalin -%}
 {%- assign metafields_cd = collection.metafields["Collection Data"] -%}
 
 {{ 'template-collection.css' | asset_url | stylesheet_tag }}
@@ -175,7 +175,7 @@
                   Logic for collection page callouts goes here.
                   Compare the current loop index and the callout's grid_position field
                 {% endcomment %}
-                {%- for gc in metafields_gmalin.grid_callouts.value -%}
+                {%- for gc in metafields_graymalin.grid_callouts.value -%}
                   {% if product_loop_index == gc.grid_position %}
                     {%-
                       render 'collection-grid-callout',
