@@ -7,7 +7,7 @@
   role="region"
   aria-roledescription="{{ 'sections.slideshow.carousel' | t }}"
 >
-  {%- if autoplay and slides.size > 1 -%}
+  {%- if autoplay and slides_size > 1 -%}
     <div class="slideshow__controls slideshow__controls--top slider-buttons no-js-hidden slideshow__controls--border-radius-mobile">
       <button
         type="button"
@@ -70,7 +70,7 @@
   {%- endif -%}
 
   <div
-    class="slideshow banner banner--medium grid grid--1-col slider slider--everywhere banner--mobile-bottom{% if slides.first.settings.image == blank %} slideshow--placeholder{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+    class="slideshow banner banner--medium grid grid--1-col slider slider--everywhere banner--mobile-bottom{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
     id="Slider-{{ section.id }}"
     aria-live="polite"
     aria-atomic="true"
@@ -118,7 +118,7 @@
       {%- endif -%}
   </div>
 
-  {%- if slides.size > 1 and autoplay == false -%}
+  {%- if slides_size > 1 and autoplay == false -%}
     <div class="slideshow__controls slider-buttons no-js-hidden slideshow__controls--border-radius-mobile">
       <button
         type="button"
