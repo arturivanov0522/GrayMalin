@@ -7,13 +7,16 @@
 {%- if section.settings.metaobject_carousel != blank -%}
   {%- assign metaobject_carousel_handle = section.settings.metaobject_carousel | handleize -%}
   {%- assign metaobject_carousel_element = shop.metaobjects['carousel'][metaobject_carousel_handle] -%}
-  {%- assign use_existing_carousel = true -%}
+
+  {%- if metaobject_carousel_element != blank -%}
+    {%- assign use_existing_carousel = true -%}
+  {%- endif -%}
 {%- endif -%}
 
 {%- if use_existing_carousel -%} 
 
   {%-
-    render 'carousel'
+    render 'carousel',
     title: metaobject_carousel_element.title,
     description: metaobject_carousel_element.description,
     type: metaobject_carousel_element.type,
@@ -26,6 +29,7 @@
     carousel_button_text: metaobject_carousel_element.carousel_button_text,
     carousel_button_url: metaobject_carousel_element.carousel_button_url,
     slides: metaobject_carousel_element.slides,
+    slides_size: metaobject_carousel_element.slides.value.size,
     source: 'metaobject'
   -%}
 
@@ -33,7 +37,7 @@
 
   {%- assign ss = section.settings -%}
   {%-
-    render 'carousel'
+    render 'carousel',
     title: ss.title,
     description: ss.description,
     type: ss.type,
@@ -46,6 +50,7 @@
     carousel_button_text: ss.carousel_button_text,
     carousel_button_url: ss.carousel_button_url,
     slides: section.blocks,
+    slides_size: section.blocks.size,
     source: 'section'
   -%}
 
@@ -53,6 +58,10 @@
 {%-
   render 'carousel'
 -%}
+{%- if request.design_mode -%}
+  <script src="{{ 'theme-editor.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
 {%- if request.design_mode -%}
   <script src="{{ 'theme-editor.js' | asset_url }}" defer="defer"></script>
 {%- endif -%}
@@ -406,17 +415,17 @@
       {
         "type": "text",
         "id": "title",
-        "label": "Title"
+        "label": "Title [NU]"
       },
       {
         "type": "richtext",
         "id": "description",
-        "label": "Description"
+        "label": "Description [NU]"
       },
       {
         "type": "select",
         "id": "type",
-        "label": "Type",
+        "label": "Type [NU]",
         "options": [
           {"value": "main-type", "label": "Main"},
           {"value": "product-type", "label": "Product"},
@@ -446,28 +455,28 @@
       {
         "type": "text",
         "id": "publish_on",
-        "label": "Publish On",
+        "label": "Publish On [NU]",
         "info": "Enter the date in YYYY-MM-DD format."
       },
       {
         "type": "text",
         "id": "carousel_header_text",
-        "label": "Carousel Header Text"
+        "label": "Carousel Header Text [NU]"
       },
       {
         "type": "text",
         "id": "carousel_sub_header_text",
-        "label": "Carousel Sub Header Text"
+        "label": "Carousel Sub Header Text [NU]"
       },
       {
         "type": "text",
         "id": "carousel_button_text",
-        "label": "Carousel Button Text"
+        "label": "Carousel Button Text [NU]"
       },
       {
         "type": "url",
         "id": "carousel_button_url",
-        "label": "Carousel Button URL"
+        "label": "Carousel Button URL [NU]"
       }
     ],
     "blocks": [
@@ -478,12 +487,12 @@
           {
             "type": "text",
             "id": "title",
-            "label": "Title"
+            "label": "Title [NU]"
           },
           {
             "type": "select",
             "id": "type",
-            "label": "Type",
+            "label": "Type [NU]",
             "options": [
               {"value": "main-slide", "label": "Main"},
               {"value": "curated-shop-slide", "label": "Curated Shop"},
@@ -500,7 +509,7 @@
           {
             "type": "color",
             "id": "heading_color",
-            "label": "Heading Color",
+            "label": "Heading Color [NU]",
             "default": "#000000"
           },
           {
@@ -516,13 +525,13 @@
           {
             "type": "color",
             "id": "button_color",
-            "label": "Button Color",
+            "label": "Button Color [NU]",
             "default": "#000000"
           },
           {
             "type": "color",
             "id": "default_font_color",
-            "label": "Default Font Color",
+            "label": "Default Font Color [NU]",
             "default": "#000000"
           },
           {
@@ -533,12 +542,12 @@
           {
             "type": "checkbox",
             "id": "video",
-            "label": "Video?"
+            "label": "Video? [NU]"
           },
           {
             "type": "text",
             "id": "video_file",
-            "label": "Video path"
+            "label": "Video path [NU]"
           },
           {
             "type": "image_picker",
@@ -575,7 +584,7 @@
           {
             "type": "select",
             "id": "font_size",
-            "label": "Font Size",
+            "label": "Font Size [NU]",
             "options": [
               {"value": "extra-small", "label": "Extra Small"},
               {"value": "small", "label": "Small"},
@@ -597,27 +606,28 @@
           {
             "type": "text",
             "id": "position",
-            "label": "Position"
+            "label": "Position [NU]"
           },
           {
             "type": "checkbox",
             "id": "transparent_fill",
-            "label": "Transparent fill?"
+            "label": "Transparent fill? [NU]"
           },
           {
             "type": "checkbox",
             "id": "box_overlay",
-            "label": "Box overlay?"
+            "label": "Box overlay?",
+            "default": false
           },
           {
             "type": "text",
             "id": "category_title",
-            "label": "Category Title"
+            "label": "Category Title [NU]"
           },
           {
             "type": "url",
             "id": "category_url",
-            "label": "Category URL"
+            "label": "Category URL [NU]"
           }
         ]
       }
@@ -629,6 +639,4 @@
       }
     ]
   }
-  
 {% endschema %}
-{% endcomment %}
