@@ -6,18 +6,18 @@
 {%- if section.settings.metaobject_tcc != blank -%}
   {%- assign metaobject_tcc_handle = section.settings.metaobject_tcc | handleize -%}
   {%- assign metaobject_tcc_element = shop.metaobjects['two_column_callout'][metaobject_tcc_handle] -%}
-  {%- assign use_existing_tcc = true -%}
+
+  {%- if metaobject_tcc_element != blank -%}
+    {%- assign use_existing_tcc = true -%}
+  {%- endif -%}
 {%- endif -%}
 
-{% comment %} Adjust according to your specific needs. {% endcomment %}
 {%- if use_existing_tcc -%}
 
   {%-
-    render 'two-column-callout'
-    title: metaobject_tcc_element.title,
+    render 'two-column-callout',
     eyebrow: metaobject_tcc_element.eyebrow,
     header: metaobject_tcc_element.header,
-    icon: metaobject_tcc_element.icon,
     image: metaobject_tcc_element.image,
     picture_alignment: metaobject_tcc_element.picture_alignment,
     body: metaobject_tcc_element.body,
@@ -28,11 +28,9 @@
 {%- else -%}
 
   {%-
-    render 'two-column-callout'
-    title: section.settings.title,
+    render 'two-column-callout',
     eyebrow: section.settings.eyebrow,
     header: section.settings.header,
-    icon: section.settings.icon,
     image: section.settings.image,
     picture_alignment: section.settings.picture_alignment,
     body: section.settings.body,
@@ -65,7 +63,7 @@
     {
       "type": "text",
       "id": "title",
-      "label": "Title"
+      "label": "Title [NU]"
     },
     {
       "type": "text",
@@ -80,7 +78,7 @@
     {
       "type": "image_picker",
       "id": "icon",
-      "label": "Icon"
+      "label": "Icon [NU]"
     },
     {
       "type": "image_picker",

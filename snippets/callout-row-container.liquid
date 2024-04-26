@@ -21,7 +21,7 @@
 
 <div class="multicolumn color-background-1 gradient{% unless settings.text_boxes_border_thickness > 0 or settings.text_boxes_shadow_opacity > 0 %} background-none{% endunless %}{% if name == blank %} no-heading{% endif %}">
     <div
-        class="{% if full_width %} full-width {% else %} page-width {% endif %} section-{{ section.id }}-padding isolate{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+        class="{% if style == 'three-callouts' %} full-width {% else %} page-width {% endif %} section-{{ section.id }}-padding isolate{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
         {% if settings.animations_reveal_on_scroll %}
             data-cascade
         {% endif %}

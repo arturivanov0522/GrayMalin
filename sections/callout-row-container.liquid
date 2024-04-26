@@ -16,7 +16,6 @@
 
   {%
     render 'callout-row-container',
-    full_width: section.settings.full_width,
     name: metaobject_crc_element.name,
     style: metaobject_crc_element.style,
     callouts: metaobject_crc_element.callout,
@@ -28,7 +27,6 @@
 
   {%
     render 'callout-row-container',
-    full_width: section.settings.full_width,
     name: section.settings.name,
     style: section.settings.style,
     callouts: section.blocks,
@@ -44,12 +42,6 @@
     "class": "section",
     "tag": "section",
     "settings": [
-      {
-        "type": "checkbox",
-        "id": "full_width",
-        "default": false,
-        "label": "Full width container"
-      },
       {
         "type": "header",
         "content": "Existing CRC"
