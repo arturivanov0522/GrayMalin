@@ -1,145 +1,51 @@
-
-{% comment %} {%- if image -%}
-  {{ image | img_url: 'master' }}"
-{%- endif -%} 
-
-{%- if title != blank -%}
-  {{ title }}
-{%- endif -%}
-  
-{%- if type -%}
-  {{ type }}
-{%- endif -%}
-
-{%- if heading != blank -%}
-  {{ heading }}
-{%- endif -%}
-
-{%- if heading_color -%}
-  {{ heading_color }}
-{%- endif -%}
-
-{%- if button_text != blank -%}
-  {{ button_text }}
-{%- endif -%}
-
-{%- if button_url != blank -%}
-  {{ button_url }}
-{%- endif -%}
-
-{%- if button_color -%}
-  {{ button_color }}
-{%- endif -%}
-
-{%- if default_font_color -%}
-  {{ default_font_color }}
-{%- endif -%}  
-
-{%- if video -%}
-  {{ video }}
-{%- endif -%}
-
-{%- if video_path != blank -%}
-  {{ video_path }}
-{%- endif -%}  
-
-{%- if mobile_image -%}
-  {{ mobile_image }}
-{%- endif -%}
-
-{%- if display_mobile_image -%}
-  {{ display_mobile_image }}
-{%- endif -%}
-
-{%- if alignment -%}
-  {{ alignment }}
-{%- endif -%}
-
-{%- if vertical_alignment -%}
-  {{ vertical_alignment }}
-{%- endif -%}
-
-{%- if font_size -%}
-  {{ font_size }}
-{%- endif -%}
-
-{%- if eyebrow != blank -%}
-  {{ eyebrow }}
-{%- endif -%}
-
-{%- if description != blank -%}
-  {{ description }}
-{%- endif -%}
-
-{%- if position != blank -%}
-  {{ position }}
-{%- endif -%}
-
-{%- if transparent_fill -%}
-  {{ transparent_fill }}
-{%- endif -%}
-
 {%- if box_overlay -%}
-  {{ box_overlay }}
+    <style>
+      #Slide-{{ section.id }}-{{ index }} .banner__media::after {
+        opacity: 0.3;
+      }
+    </style>
 {%- endif -%}
 
-{%- if category_title != blank -%}
-  {{ category_title }}
+{%- if vertical_alignment == 'up' -%}
+    {%- assign vertical_alignment = 'top' -%}
+{%- elsif vertical_alignment == 'down' -%}
+    {%- assign vertical_alignment = 'bottom' -%}
 {%- endif -%}
 
-{%- if category_url != blank -%}
-  {{ category_url }}
-{%- endif -%} 
-{% endcomment %}
-
-
-
-{%- for block in section.blocks -%}
-<style>
-  #Slide-{{ section.id }}-{{ forloop.index }} .banner__media::after {
-    opacity: {{ block.settings.image_overlay_opacity | divided_by: 100.0 }};
-  }
-</style>
 <div
   class="slideshow__slide grid__item grid--1-col slider__slide"
-  id="Slide-{{ section.id }}-{{ forloop.index }}"
-  {{ block.shopify_attributes }}
+  id="Slide-{{ section.id }}-{{ index }}"
   role="group"
   aria-roledescription="{{ 'sections.slideshow.slide' | t }}"
-  aria-label="{{ forloop.index }} {{ 'general.slider.of' | t }} {{ forloop.length }}"
+  aria-label="{{ index }} {{ 'general.slider.of' | t }} {{ slides_length }}"
   tabindex="-1"
 >
-  <div class="slideshow__media banner__media media{% if block.settings.image == blank %} placeholder{% endif %}{% if section.settings.image_behavior != 'none' %} animate--{{ section.settings.image_behavior }}{% endif %}">
-    {%- if block.settings.image -%}
+  <div class="desktop-img-{{ image.id | handleize }} slideshow__media banner__media media{% if image == blank %} placeholder{% endif %}">
+    {%- if image -%}
       {%- liquid
-        assign height = block.settings.image.width | divided_by: block.settings.image.aspect_ratio | round
-        if section.settings.image_behavior == 'ambient'
-          assign sizes = '120vw'
-          assign widths = '450, 660, 900, 1320, 1800, 2136, 2400, 3600, 7680'
-        else
-          assign sizes = '100vw'
-          assign widths = '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
-        endif
+        assign height = image.width | divided_by: image.aspect_ratio | round
+        assign sizes = '100vw'
+        assign widths = '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
         assign fetch_priority = 'auto'
         if section.index == 1
           assign fetch_priority = 'high'
         endif
       -%}
-      {%- if forloop.first %}
+      {%- if forloop_first %}
         {{
-          block.settings.image
+          image
           | image_url: width: 3840
           | image_tag: height: height, sizes: sizes, widths: widths, fetchpriority: fetch_priority
         }}
       {%- else -%}
         {{
-          block.settings.image
+          image
           | image_url: width: 3840
           | image_tag: loading: 'lazy', height: height, sizes: sizes, widths: widths
         }}
       {%- endif -%}
     {%- else -%}
-      {%- assign placeholder_slide = forloop.index | modulo: 2 -%}
+      {%- assign placeholder_slide = index | modulo: 2 -%}
       {%- if placeholder_slide == 1 -%}
         {{ 'hero-apparel-2' | placeholder_svg_tag: 'placeholder-svg' }}
       {%- else -%}
@@ -147,35 +53,86 @@
       {%- endif -%}
     {%- endif -%}
   </div>
-  <div class="{% if section.settings.full_width %} full-width {% else %} page-width {% endif %} slideshow__text-wrapper banner__content banner__content--{{ block.settings.box_align }} {% if block.settings.show_text_box == false %} banner--desktop-transparent{% endif %}{% if settings.animations_reveal_on_scroll and forloop.index == 1 %} scroll-trigger animate--slide-in{% endif %}">
-    <div class="slideshow__text banner__box content-container content-container--full-width-mobile color-{{ block.settings.color_scheme }} gradient slideshow__text--{{ block.settings.text_alignment }} slideshow__text-mobile--{{ block.settings.text_alignment_mobile }}">
-      {%- if block.settings.subheading != blank -%}
-        <div class="banner__text rte" {{ block.shopify_attributes }}>
-          <p>{{ block.settings.subheading }}</p>
+  <style>
+      .desktop-img-{{ image.id | handleize }} {
+          display: block;
+      }
+      .mobile-img-{{ mobile_image.id | handleize }} {
+          display: none;
+      }
+  </style>
+
+  {%- if display_mobile_image and mobile_image -%}
+      <div class="mobile-img-{{ mobile_image.id | handleize }} slideshow__media banner__media media{% if mobile_image == blank %} placeholder{% endif %}">
+          {%- liquid
+              assign height = mobile_image.width | divided_by: mobile_image.aspect_ratio | round
+              assign sizes = '100vw'
+              assign widths = '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
+              assign fetch_priority = 'auto'
+              if section.index == 1
+                  assign fetch_priority = 'high'
+              endif
+          -%}
+          {%- if forloop_first %}
+              {{
+              mobile_image
+              | image_url: width: 3840
+              | image_tag: height: height, sizes: sizes, widths: widths, fetchpriority: fetch_priority
+              }}
+          {%- else -%}
+              {{
+              mobile_image
+              | image_url: width: 3840
+              | image_tag: loading: 'lazy', height: height, sizes: sizes, widths: widths
+              }}
+          {%- endif -%}
+      </div>
+      <style>
+          @media screen and (max-width: 768px) {
+              .desktop-img-{{ image.id | handleize }} {
+                  display: none;
+              }
+              .mobile-img-{{ mobile_image.id | handleize }} {
+                  display: block;
+              }
+          }
+      </style>
+  {%- endif -%}
+
+  <div class="full-width slideshow__text-wrapper banner__content banner__content--{{ vertical_alignment | append: '-' | append: alignment }} banner--desktop-transparent{% if settings.animations_reveal_on_scroll and index == 1 %} scroll-trigger animate--slide-in{% endif %}">
+    <div class="slideshow__text banner__box content-container content-container--full-width-mobile color-background-1 gradient slideshow__text--{{ alignment }} slideshow__text-mobile--alignment">
+      {%- if eyebrow != blank -%}
+        <div class="banner__text rte">
+          <p>{{ eyebrow }}</p>
         </div>
       {%- endif -%}
       
-      {%- if block.settings.heading != blank -%}
-        <h2 class="banner__heading inline-richtext {{ block.settings.heading_size }}">
-          {{ block.settings.heading }}
+      {%- if heading != blank -%}
+        <h2 class="banner__heading inline-richtext h0">
+          {{ heading }}
         </h2>
       {%- endif -%}
+
+      {%- if description != blank -%}
+          <div class="inline-richtext">
+              {{ description }}
+          </div>
+      {%- endif -%}
       
-      {%- if block.settings.button_label != blank -%}
+      {%- if button_text != blank -%}
         <div class="banner__buttons">
           <a
-            {% if block.settings.link %}
-              href="{{ block.settings.link }}"
+            {% if button_url %}
+              href="{{ button_url }}"
             {% else %}
               role="link" aria-disabled="true"
             {% endif %}
-            class="button {% if block.settings.button_style_secondary %}button--secondary{% else %}button--primary{% endif %}"
+            class="button button--primary"
           >
-            {{- block.settings.button_label | escape -}}
+            {{- button_text | escape -}}
           </a>
         </div>
       {%- endif -%}
     </div>
   </div>
 </div>
-{% endfor %}
