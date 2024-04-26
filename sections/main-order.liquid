@@ -12,10 +12,17 @@
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
   }
+
+  .customer.order {
+    display: flex;
+    flex-direction: row;
+    gap: 50px;
+    justify-content: center;
+  }
 {%- endstyle -%}
 
 <div class="customer order section-{{ section.id }}-padding">
-  <svg style="display:none">
+  {% comment %} <svg style="display:none">
     <symbol id="icon-discount" viewBox="0 0 12 12">
       <path fill-rule="evenodd" clip-rule="evenodd" d="M7 0h3a2 2 0 012 2v3a1 1 0 01-.3.7l-6 6a1 1 0 01-1.4 0l-4-4a1 1 0 010-1.4l6-6A1 1 0 017 0zm2 2a1 1 0 102 0 1 1 0 00-2 0z" fill="currentColor">
     </symbol>
@@ -23,8 +30,8 @@
   <div>
     <h1 class="customer__title">{{ 'customer.account.title' | t }}</h1>
     <a href="{{ routes.account_url }}">{{ 'customer.account.return' | t }}</a>
-  </div>
-
+  </div> {% endcomment %}
+  {% render 'account-menu' %}
   <div>
     <div>
       <h2>{{ 'customer.order.title' | t: name: order.name }}</h2>

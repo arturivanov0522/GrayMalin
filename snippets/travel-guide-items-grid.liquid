@@ -1,0 +1,80 @@
+<div style="display:grid;grid-template-columns: repeat(4, 1fr);grid-gap:50px;">
+  <style>
+    img {max-width:100%;display:block:width:100%;}
+  </style>
+  {%- for item in items -%}
+    <div>
+
+      {%- if item.name != blank -%}
+        <h3>{{ item.name }}</h3>
+      {%- endif -%}
+
+      {%- if item.description != blank -%}
+        {{ item.description }}
+      {%- endif -%}
+
+      {%- if item.image -%}
+        {{ item.image | img_url: '1024x' | img_tag }}
+      {%- endif -%}
+
+      <button onClick="getTravelGuideItems(this)" data-url="{{ url }}" data-template="" data-index="{{forloop.index}}">See More</button>
+
+      {% comment %} {%- if item.category -%}
+        {{ item.category }}
+      {%- endif -%}
+      
+      {%- if item.neighborhood != blank -%}
+        {{ item.neighborhood }}
+      {%- endif -%}
+
+      {%- if item.price != blank -%}
+        {{ item.price }}
+      {%- endif -%}
+
+      {%- if item.line_one != blank -%}
+        {{ item.line_one }}
+      {%- endif -%}
+
+      {%- if item.line_two != blank -%}
+        {{ item.line_two }}
+      {%- endif -%}
+
+      {%- if item.city != blank -%}
+        {{ item.city }}
+      {%- endif -%}
+
+      {%- if item.state != blank -%}
+        {{ item.state }}
+      {%- endif -%}
+
+      {%- if item.country -%}
+        {{ item.country }}
+      {%- endif -%}
+
+      {%- if item.zip_code != blank -%}
+        {{ item.zip_code }}
+      {%- endif -%}
+
+      {%- if item.latitude != blank -%}
+        {{ item.latitude }}
+      {%- endif -%}
+
+      {%- if item.longitude != blank -%}
+        {{ item.longitude }}
+      {%- endif -%}
+
+      {%- if item.website_url != blank -%}
+        {{ item.website_url }}
+      {%- endif -%}
+
+      {%- if item.continent -%}
+        {{ item.continent }}
+      {%- endif -%}
+
+      {%- if item.phone != blank -%}
+        {{ item.phone }}
+      {%- endif -%} {% endcomment %}
+
+    </div>
+  {%- endfor -%}
+</div>
