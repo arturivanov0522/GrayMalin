@@ -1,30 +1,100 @@
-<div>
-  {%- if name != blank -%}
-    {{ name }}
-  {%- endif -%}
-  {%- if style != blank -%}
-    {{ style }}
-  {%- endif -%}
-  {%- for callout in callouts.value -%}
-    {%
-      render 'callout'
-      name: callout.name,
-      type: callout.type,
-      style: callout.style,
-      title: callout.title,
-      markdown_title: callout.markdown_title,
-      eyebrow: callout.eyebrow,
-      text_color: callout.text_color,
-      image: callout.image,
-      mobile_image: callout.mobile_image,
-      display_mobile_image: callout.display_mobile_image,
-      shape: callout.shape,
-      description: callout.description,
-      button_text: callout.button_text,
-      button_url: callout.button_url,
-      button_color: callout.button_color,
-      use_transparent_fill: callout.use_transparent_fill,
-      line: callout.line
-    %}
-  {%- endfor -%}
+{{ 'section-multicolumn.css' | asset_url | stylesheet_tag }}
+{{ 'component-slider.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+    .section-{{ section.id }}-padding {
+        padding-top: {{ 36 | times: 0.75 | round: 0 }}px;
+        padding-bottom: {{ 36 | times: 0.75 | round: 0 }}px;
+    }
+
+    @media screen and (min-width: 750px) {
+        .section-{{ section.id }}-padding {
+            padding-top: 36px;
+            padding-bottom: 36px;
+        }
+    }
+{%- endstyle -%}
+
+{%- liquid
+    assign columns_mobile_int = 1
+-%}
+
+<div class="multicolumn color-background-1 gradient{% unless settings.text_boxes_border_thickness > 0 or settings.text_boxes_shadow_opacity > 0 %} background-none{% endunless %}{% if name == blank %} no-heading{% endif %}">
+    <div
+        class="{% if style == 'three-callouts' %} full-width {% else %} page-width {% endif %} section-{{ section.id }}-padding isolate{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+        {% if settings.animations_reveal_on_scroll %}
+            data-cascade
+        {% endif %}
+    >
+        {%- unless name == blank -%}
+            <div class="title-wrapper-with-link title-wrapper--self-padded-mobile title-wrapper--no-top-margin">
+                <h2 class="title inline-richtext h1">
+                    {{ name }}
+                </h2>
+            </div>
+        {%- endunless -%}
+        <slider-component class="slider-mobile-gutter">
+            {%- assign columns_desktop = 2 -%}
+            {%- if style == 'three-callouts' -%}
+                {%- assign columns_desktop = 3 -%}
+            {%- endif -%}
+            <ul
+                class="multicolumn-list contains-content-container grid grid--1-col-tablet-down grid--{{ columns_desktop }}-col-desktop"
+                id="Slider-{{ section.id }}"
+                role="list"
+            >
+
+                {%- if source == 'section' -%}
+                    {%- liquid
+                        assign highest_ratio = 0
+                        for callout in callouts
+                            if callout.settings.image.aspect_ratio > highest_ratio
+                                assign highest_ratio = callout.settings.image.aspect_ratio
+                            endif
+                        endfor
+                    -%}
+                    {%- for callout in callouts -%}
+                        {%
+                            render 'callout',
+                            index: forloop.index,
+                            highest_ratio: highest_ratio,
+                            columns_desktop: columns_desktop,
+                            title: callout.settings.title,
+                            image: callout.settings.image,
+                            mobile_image: callout.settings.mobile_image,
+                            display_mobile_image: callout.settings.display_mobile_image,
+                            description: callout.settings.description,
+                            button_text: callout.settings.button_text,
+                            button_url: callout.settings.button_url
+                        %}
+                    {%- endfor -%}
+                {%- else -%}
+                    {%- liquid
+                        assign highest_ratio = 0
+                        for callout in callouts.value
+                            if callout.image.aspect_ratio > highest_ratio
+                                assign highest_ratio = callout.image.aspect_ratio
+                            endif
+                        endfor
+                    -%}
+                    {%- for callout in callouts.value -%}
+                        {%
+                            render 'callout',
+                            index: forloop.index,
+                            highest_ratio: highest_ratio,
+                            columns_desktop: columns_desktop,
+                            title: callout.title,
+                            image: callout.image,
+                            mobile_image: callout.mobile_image,
+                            display_mobile_image: callout.display_mobile_image,
+                            description: callout.description,
+                            button_text: callout.button_text,
+                            button_url: callout.button_url
+                        %}
+                    {%- endfor -%}
+                {%- endif -%}
+
+            </ul>
+        </slider-component>
+    </div>
 </div>

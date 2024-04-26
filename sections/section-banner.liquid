@@ -6,53 +6,41 @@
 {%- if section.settings.metaobject_sb != blank -%}
   {%- assign metaobject_sb_handle = section.settings.metaobject_sb | handleize -%}
   {%- assign metaobject_sb_element = shop.metaobjects['section_banner'][metaobject_sb_handle] -%}
-  {%- assign use_existing_sb = true -%}
+
+  {%- if metaobject_sb_element != blank -%}
+    {%- assign use_existing_sb = true -%}
+  {%- endif -%}
 {%- endif -%}
 
-{% comment %} Adjust according to your specific needs. {% endcomment %}
 {%- if use_existing_sb -%}
 
   {%-
-    render 'section-banner'
-    title: metaobject_sb_element.title,
+    render 'section-banner',
     heading: metaobject_sb_element.heading,
-    heading_color: metaobject_sb_element.heading_color,
     button_text: metaobject_sb_element.button_text,
     button_url: metaobject_sb_element.button_url,
-    button_color: metaobject_sb_element.button_color,
-    default_font_color: metaobject_sb_element.default_font_color,
     image: metaobject_sb_element.image,
     mobile_image: metaobject_sb_element.mobile_image,
     display_mobile_image: metaobject_sb_element.display_mobile_image,
     alignment: metaobject_sb_element.alignment,
     vertical_alignment: metaobject_sb_element.vertical_alignment,
-    font_size: metaobject_sb_element.font_size,
-    eyebrow: metaobject_sb_element.eyebrow,
     description: metaobject_sb_element.description,
-    transparent_fill: metaobject_sb_element.transparent_fill,
     box_overlay: metaobject_sb_element.box_overlay
   -%}
 
 {%- else -%}
 
   {%-
-    render 'section-banner'
-    title: section.settings.title,
+    render 'section-banner',
     heading: section.settings.heading,
-    heading_color: section.settings.heading_color,
     button_text: section.settings.button_text,
     button_url: section.settings.button_url,
-    button_color: section.settings.button_color,
-    default_font_color: section.settings.default_font_color,
     image: section.settings.image,
     mobile_image: section.settings.mobile_image,
     display_mobile_image: section.settings.display_mobile_image,
     alignment: section.settings.alignment,
     vertical_alignment: section.settings.vertical_alignment,
-    font_size: section.settings.font_size,
-    eyebrow: section.settings.eyebrow,
     description: section.settings.description,
-    transparent_fill: section.settings.transparent_fill,
     box_overlay: section.settings.box_overlay
   -%}
 
@@ -81,7 +69,7 @@
     {
       "type": "text",
       "id": "title",
-      "label": "Title",
+      "label": "Title [NU]",
       "default": "Title"
     },
     {
@@ -92,7 +80,7 @@
     {
       "type": "color",
       "id": "heading_color",
-      "label": "Heading Color",
+      "label": "Heading Color [NU]",
       "default": "#FFFFFF"
     },
     {
@@ -108,13 +96,13 @@
     {
       "type": "color",
       "id": "button_color",
-      "label": "Button Color",
+      "label": "Button Color [NU]",
       "default": "#000000"
     },
     {
       "type": "color",
       "id": "default_font_color",
-      "label": "Default Font Color",
+      "label": "Default Font Color [NU]",
       "default": "#FFFFFF"
     },
     {
@@ -158,7 +146,7 @@
     {
       "type": "select",
       "id": "font_size",
-      "label": "Font Size",
+      "label": "Font Size [NU]",
       "options": [
         {"value": "extra-small", "label": "Extra Small"},
         {"value": "small", "label": "Small"},
@@ -171,7 +159,7 @@
     {
       "type": "text",
       "id": "eyebrow",
-      "label": "Eyebrow",
+      "label": "Eyebrow [NU]",
       "default": "Eyebrow"
     },
     {
@@ -183,7 +171,7 @@
     {
       "type": "checkbox",
       "id": "transparent_fill",
-      "label": "Transparent Fill",
+      "label": "Transparent Fill [NU]",
       "default": false
     },
     {
