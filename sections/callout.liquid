@@ -1,0 +1,197 @@
+{% comment %}
+  "Callout"
+{% endcomment %}
+
+{%- assign use_existing_callout = false -%}
+{%- if section.settings.metaobject_callout != blank -%}
+  {%- assign metaobject_callout_handle = section.settings.metaobject_callout | handleize -%}
+  {%- assign metaobject_callout_element = shop.metaobjects['callout'][metaobject_callout_handle] -%}
+  {%- assign use_existing_callout = true -%}
+{%- endif -%}
+
+<!-- Your UI implementation goes here. Use the settings below to display the content dynamically. -->
+  {%- if use_existing_callout -%}
+    {%
+      render 'callout'
+      name: metaobject_callout_element.name,
+      type: metaobject_callout_element.type,
+      style: metaobject_callout_element.style,
+      title: metaobject_callout_element.title,
+      markdown_title: metaobject_callout_element.markdown_title,
+      eyebrow: metaobject_callout_element.eyebrow,
+      text_color: metaobject_callout_element.text_color,
+      image: metaobject_callout_element.image,
+      mobile_image: metaobject_callout_element.mobile_image,
+      display_mobile_image: metaobject_callout_element.display_mobile_image,
+      shape: metaobject_callout_element.shape,
+      description: metaobject_callout_element.description,
+      button_text: metaobject_callout_element.button_text,
+      button_url: metaobject_callout_element.button_url,
+      button_color: metaobject_callout_element.button_color,
+      use_transparent_fill: metaobject_callout_element.use_transparent_fill,
+      line: metaobject_callout_element.line
+    %}
+  {%- else -%}
+    {%
+      render 'callout'
+      name: section.settings.name,
+      type: section.settings.type,
+      style: section.settings.style,
+      title: section.settings.title,
+      markdown_title: section.settings.markdown_title,
+      eyebrow: section.settings.eyebrow,
+      text_color: section.settings.text_color,
+      image: section.settings.image,
+      mobile_image: section.settings.mobile_image,
+      display_mobile_image: section.settings.display_mobile_image,
+      shape: section.settings.shape,
+      description: section.settings.description,
+      button_text: section.settings.button_text,
+      button_url: section.settings.button_url,
+      button_color: section.settings.button_color,
+      use_transparent_fill: section.settings.use_transparent_fill,
+      line: section.settings.line
+    %}
+  {%- endif -%}
+  
+{% schema %}
+{
+    "name": "Callout",
+    "tag": "section",
+    "class": "section",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Existing Callout"
+      },
+      {
+        "type": "text",
+        "id": "metaobject_callout",
+        "label": "Callout handle",
+        "info": "Add handle of a Callout"
+      },
+      {
+        "type": "header",
+        "content": "New CRC"
+      },
+      {
+        "type": "text",
+        "id": "name",
+        "label": "Name"
+      },
+      {
+        "type": "select",
+        "id": "type",
+        "label": "Type",
+        "options": [
+          {"value": "general", "label": "General"},
+          {"value": "lifestyle", "label": "Lifestyle"},
+          {"value": "section-header", "label": "Section Header"},
+          {"value": "Blog", "label": "Blog"}
+        ],
+        "default": "general"
+      },
+      {
+        "type": "select",
+        "id": "style",
+        "label": "Style",
+        "options": [
+          {"value": "button-center", "label": "Button Center"},
+          {"value": "title-center", "label": "Title Center"},
+          {"value": "bottom-link", "label": "Bottom Link"},
+          {"value": "box-overlay", "label": "Box Overlay"},
+          {"value": "no-image", "label": "No Image"},
+          {"value": "box-box-link", "label": "Bottom Box Link"},
+          {"value": "simple", "label": "Simple"},
+          {"value": "split", "label": "Split"}
+        ],
+        "default": "button-center"
+      },
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title"
+      },
+      {
+        "type": "text",
+        "id": "markdown_title",
+        "label": "Markdown Title"
+      },
+      {
+        "type": "text",
+        "id": "eyebrow",
+        "label": "Eyebrow"
+      },
+      {
+        "type": "color",
+        "id": "text_color",
+        "label": "Text Color",
+        "default": "#000000"
+      },
+      {
+        "type": "image_picker",
+        "id": "image",
+        "label": "Image"
+      },
+      {
+        "type": "image_picker",
+        "id": "mobile_image",
+        "label": "Mobile Image"
+      },
+      {
+        "type": "checkbox",
+        "id": "display_mobile_image",
+        "label": "Display mobile image?"
+      },
+      {
+        "type": "select",
+        "id": "shape",
+        "label": "Shape",
+        "options": [
+          {"value": "square", "label": "Square"},
+          {"value": "rectangle", "label": "Rectangle"}
+        ],
+        "default": "square"
+      },
+      {
+        "type": "text",
+        "id": "description",
+        "label": "Description"
+      },
+      {
+        "type": "text",
+        "id": "button_text",
+        "label": "Button Text"
+      },
+      {
+        "type": "url",
+        "id": "button_url",
+        "label": "Button URL"
+      },
+      {
+        "type": "color",
+        "id": "button_color",
+        "label": "Button Color",
+        "default": "#000000"
+      },
+      {
+        "type": "checkbox",
+        "id": "use_transparent_fill",
+        "label": "Use Transparent Fill?"
+      },
+      {
+        "type": "checkbox",
+        "id": "line",
+        "label": "Line?"
+      } 
+    ],
+    "presets": [
+      {
+        "name": "Callout",
+        "category": "Custom"
+      }
+    ]
+}
+
+{% endschema %}
+  

@@ -1,0 +1,98 @@
+{% comment %}
+  "Text Columns"
+{% endcomment %}
+
+{%- assign use_existing_tcs = false -%}
+{%- if section.settings.metaobject_tcs != blank -%}
+  {%- assign metaobject_tcs_handle = section.settings.metaobject_tcs | handleize -%}
+  {%- assign metaobject_tcs_element = shop.metaobjects['text_columns'][metaobject_tcs_handle] -%}
+  {%- assign use_existing_tcs = true -%}
+{%- endif -%}
+
+<!-- Your UI implementation goes here. Use the settings below to display the content dynamically. -->
+
+{%- if use_existing_tcs -%}
+
+  {%
+    render 'text-columns'
+    internal_label: metaobject_tcs_element.internal_label,
+    columns: metaobject_tcs_element.columns,
+    source: 'metaobject'
+  %}
+
+{%- else -%}
+
+  {%
+    render 'text-columns'
+    internal_label: section.settings.internal_label,
+    columns: section.blocks,
+    source: 'section'
+  %}
+
+{%- endif -%}
+
+  {% schema %}
+  {
+    "name": "Text Columns",
+    "class": "section",
+    "tag": "section",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Existing Two Columns"
+      },
+      {
+        "type": "text",
+        "id": "metaobject_tcs",
+        "label": "Two Columns handle",
+        "info": "Add handle of a TC instance"
+      },
+      {
+        "type": "header",
+        "content": "New Text Columns"
+      },
+      {
+        "type": "text",
+        "id": "internal_label",
+        "label": "Internal Label"
+      }
+    ],
+    "max_blocks": 3,
+    "blocks": [
+      {
+        "type": "column",
+        "name": "Column",
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "image_picker",
+            "id": "icon",
+            "label": "Icon"
+          },
+          {
+            "type": "textarea",
+            "id": "body",
+            "label": "Body"
+          },
+          {
+            "type": "color",
+            "id": "text_color",
+            "label": "Text Color",
+            "default": "#000000"
+          }
+        ] 
+      }
+    ],
+    "presets": [
+      {
+        "name": "Text Columns",
+        "category": "Custom"
+      }
+    ]
+  }
+  {% endschema %}
+  

@@ -1,0 +1,63 @@
+{% raw %}
+
+  <script id="travel-guide-grid-template" type="text/x-handlebars-template">
+    <div style="display:grid;grid-template-columns: repeat(4, 1fr);grid-gap:50px;">
+      {{#each items}}
+
+        <div>
+          {{#if name}}
+            <h3>{{name}}</h3>
+          {{/if}}
+
+          {{#if description}}
+            {{description}}
+          {{/if}}
+            
+          {{#if image}}
+            <img src="{{image}}" alt="{{name}}" style="max-width:100%;display:block;width:100%;"/>
+          {{/if}}
+
+          <button onClick="getTravelGuideItems(this)" data-url="{{ url }}" data-template="{{template}}" data-index="{{@index}}" aria-controls="travel-guide-detail-handlebar-template">See More</button>
+
+          {{#if website_url}}
+            {{website_url}}
+          {{/if}}
+        </div>
+
+      {{/each}}
+    </div>
+  </script>
+
+  <script id="travel-guide-detail-template" type="text/x-handlebars-template">
+    <div>
+      {{#if name}}
+        <h3>{{name}}</h3>
+      {{/if}}
+
+      {{#if description}}
+        {{description}}
+      {{/if}}
+        
+      {{#if image}}
+        <img src="{{image}}" alt="{{name}}" style="max-width:100%;display:block;width:100%;"/>
+      {{/if}}
+
+      {{#if website_url}}
+        {{website_url}}
+      {{/if}}
+    </div>
+  </script>
+
+  <script id="travel-guide-artwork-template" type="text/x-handlebars-template">
+    <div style="display:grid;grid-template-columns: repeat(4, 1fr);grid-gap:50px;">
+      {{#each items}}
+        <div>
+          {{#if title}}
+            <h3>{{title}}</h3>
+          {{/if}}  
+        </div>
+      {{/each}}
+    </div>
+  </script>  
+
+{% endraw %}

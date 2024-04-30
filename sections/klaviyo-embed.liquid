@@ -1,0 +1,31 @@
+{% comment %}
+  "Klaviyo Embed"
+{% endcomment %}
+
+{% if section.settings.klaviyo_id != blank %}
+  <!-- The Klaviyo embed script will go here. Adjust according to your specific needs. -->
+  <div class="klaviyo-form-{{ section.settings.klaviyo_id }}"></div>
+  <script async src="https://static.klaviyo.com/onsite/js/klaviyo.js?company_id=companyIDGoesHere"></script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Klaviyo Embed",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "klaviyo_id",
+      "label": "Klaviyo ID",
+      "info": "Enter your Klaviyo embed form ID here."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Klaviyo Embed",
+      "category": "Marketing"
+    }
+  ]
+}
+{% endschema %}
