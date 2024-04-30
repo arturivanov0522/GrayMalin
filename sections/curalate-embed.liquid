@@ -1,0 +1,34 @@
+{% comment %}
+  "Curalate Embed"
+{% endcomment %}
+
+{% comment %} Adjust according to your specific needs. {% endcomment %}
+{%- if section.settings.curalate_id != blank -%}
+  <script type="text/javascript">
+    (function() {
+      var curalateID = '{{ section.settings.curalate_id }}';
+      // Insert code here to use the curalateID in the widget's initialization script
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Curalate Embed",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "curalate_id",
+      "label": "Curalate ID"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Curalate Embed",
+      "category": "Custom Content"
+    }
+  ]
+}
+{% endschema %}

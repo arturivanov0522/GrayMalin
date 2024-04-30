@@ -1,0 +1,138 @@
+{%- if box_overlay -%}
+    <style>
+      #Slide-{{ section.id }}-{{ index }} .banner__media::after {
+        opacity: 0.3;
+      }
+    </style>
+{%- endif -%}
+
+{%- if vertical_alignment == 'up' -%}
+    {%- assign vertical_alignment = 'top' -%}
+{%- elsif vertical_alignment == 'down' -%}
+    {%- assign vertical_alignment = 'bottom' -%}
+{%- endif -%}
+
+<div
+  class="slideshow__slide grid__item grid--1-col slider__slide"
+  id="Slide-{{ section.id }}-{{ index }}"
+  role="group"
+  aria-roledescription="{{ 'sections.slideshow.slide' | t }}"
+  aria-label="{{ index }} {{ 'general.slider.of' | t }} {{ slides_length }}"
+  tabindex="-1"
+>
+  <div class="desktop-img-{{ image.id | handleize }} slideshow__media banner__media media{% if image == blank %} placeholder{% endif %}">
+    {%- if image -%}
+      {%- liquid
+        assign height = image.width | divided_by: image.aspect_ratio | round
+        assign sizes = '100vw'
+        assign widths = '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
+        assign fetch_priority = 'auto'
+        if section.index == 1
+          assign fetch_priority = 'high'
+        endif
+      -%}
+      {%- if forloop_first %}
+        {{
+          image
+          | image_url: width: 3840
+          | image_tag: height: height, sizes: sizes, widths: widths, fetchpriority: fetch_priority
+        }}
+      {%- else -%}
+        {{
+          image
+          | image_url: width: 3840
+          | image_tag: loading: 'lazy', height: height, sizes: sizes, widths: widths
+        }}
+      {%- endif -%}
+    {%- else -%}
+      {%- assign placeholder_slide = index | modulo: 2 -%}
+      {%- if placeholder_slide == 1 -%}
+        {{ 'hero-apparel-2' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- else -%}
+        {{ 'hero-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+  <style>
+      .desktop-img-{{ image.id | handleize }} {
+          display: block;
+      }
+      .mobile-img-{{ mobile_image.id | handleize }} {
+          display: none;
+      }
+  </style>
+
+  {%- if display_mobile_image and mobile_image -%}
+      <div class="mobile-img-{{ mobile_image.id | handleize }} slideshow__media banner__media media{% if mobile_image == blank %} placeholder{% endif %}">
+          {%- liquid
+              assign height = mobile_image.width | divided_by: mobile_image.aspect_ratio | round
+              assign sizes = '100vw'
+              assign widths = '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
+              assign fetch_priority = 'auto'
+              if section.index == 1
+                  assign fetch_priority = 'high'
+              endif
+          -%}
+          {%- if forloop_first %}
+              {{
+              mobile_image
+              | image_url: width: 3840
+              | image_tag: height: height, sizes: sizes, widths: widths, fetchpriority: fetch_priority
+              }}
+          {%- else -%}
+              {{
+              mobile_image
+              | image_url: width: 3840
+              | image_tag: loading: 'lazy', height: height, sizes: sizes, widths: widths
+              }}
+          {%- endif -%}
+      </div>
+      <style>
+          @media screen and (max-width: 768px) {
+              .desktop-img-{{ image.id | handleize }} {
+                  display: none;
+              }
+              .mobile-img-{{ mobile_image.id | handleize }} {
+                  display: block;
+              }
+          }
+      </style>
+  {%- endif -%}
+
+  <div class="full-width slideshow__text-wrapper banner__content banner__content--{{ vertical_alignment | append: '-' | append: alignment }} banner--desktop-transparent{% if settings.animations_reveal_on_scroll and index == 1 %} scroll-trigger animate--slide-in{% endif %}">
+    <div class="slideshow__text banner__box content-container content-container--full-width-mobile color-background-1 gradient slideshow__text--{{ alignment }} slideshow__text-mobile--alignment">
+      {%- if eyebrow != blank -%}
+        <div class="banner__text rte">
+          <p>{{ eyebrow }}</p>
+        </div>
+      {%- endif -%}
+      
+      {%- if heading != blank -%}
+        <h2 class="banner__heading inline-richtext h0">
+          {{ heading }}
+        </h2>
+      {%- endif -%}
+
+      {%- if description != blank -%}
+          <div class="inline-richtext">
+              {{ description }}
+          </div>
+      {%- endif -%}
+      
+      {%- if button_text != blank -%}
+        <div class="banner__buttons">
+          <a
+            {% if button_url %}
+              href="{{ button_url }}"
+            {% else %}
+              role="link" aria-disabled="true"
+            {% endif %}
+            class="button button--primary"
+          >
+            {{- button_text | escape -}}
+          </a>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>

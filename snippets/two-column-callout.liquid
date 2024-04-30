@@ -1,0 +1,95 @@
+{{ 'component-image-with-text.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+    .section-{{ section.id }}-padding {
+        padding-top: {{ 36 | times: 0.75 | round: 0 }}px;
+        padding-bottom: {{ 36 | times: 0.75 | round: 0 }}px;
+    }
+
+    @media screen and (min-width: 750px) {
+        .section-{{ section.id }}-padding {
+            padding-top: 36px;
+            padding-bottom: 36px;
+        }
+    }
+{%- endstyle -%}
+
+{%- liquid
+    assign fetch_priority = 'auto'
+    if section.index == 1
+        assign fetch_priority = 'high'
+    endif
+    assign remove_color_classes = true
+-%}
+
+<div class="section-{{ section.id }}-padding gradient color-background-1">
+    <div class="page-width">
+        <div class="image-with-text image-with-text--no-overlap isolate{% if settings.text_boxes_border_thickness > 0 and settings.text_boxes_border_opacity > 0 and settings.media_border_thickness > 0 and settings.media_border_opacity > 0 %} collapse-borders{% endif %}{% unless settings.media_border_thickness > 0 and settings.text_boxes_shadow_opacity == 0 and settings.text_boxes_border_thickness == 0 or settings.text_boxes_border_opacity == 0 %} collapse-corners{% endunless %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+            <div class="image-with-text__grid grid grid--gapless grid--1-col grid--3-col-tablet{% if picture_alignment %} image-with-text__grid--reverse{% endif %}">
+                <div class="image-with-text__media-item image-with-text__media-item--large image-with-text__media-item--middle grid__item">
+                    <div
+                        class="image-with-text__media image-with-text__media--adapt global-media-settings{% unless remove_color_classes %} gradient color-background-1{% else %} background-transparent{% endunless %}{% if image != blank %} media{% else %} image-with-text__media--placeholder placeholder{% endif %}"
+                        {% if image != blank %}
+                            style="padding-bottom: {{ 1 | divided_by: image.aspect_ratio | times: 100 }}%;"
+                        {% endif %}
+                    >
+                        {%- if image != blank -%}
+                            {%- assign widths = '165, 360, 535, 750, 1070, 1500' -%}
+                            {%- capture sizes -%}
+                                (min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | divided_by: 2 }}px,
+                                (min-width: 750px) calc((100vw - 130px) / 2), calc((100vw - 50px) / 2)
+                            {%- endcapture -%}
+                            {{
+                                image
+                                | image_url: width: 1500
+                                | image_tag: sizes: sizes, widths: widths, fetchpriority: fetch_priority
+                            }}
+                        {%- else -%}
+                            {{ 'detailed-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                        {%- endif -%}
+                    </div>
+                </div>
+                <div class="image-with-text__text-item grid__item">
+                    <div
+                        id="ImageWithText--{{ section.id }}"
+                        class="image-with-text__content image-with-text__content--middle image-with-text__content--desktop-left image-with-text__content--mobile-left image-with-text__content--adapt content-container{% unless remove_color_classes %} gradient color-background-1{% else %} background-transparent{% endunless %}"
+                    >
+                        {%- if eyebrow != blank -%}
+                            <p
+                                class="image-with-text__text image-with-text__text--caption caption-with-letter-spacing caption-with-letter-spacing--medium caption-with-letter-spacing"
+                            >
+                                {{ eyebrow | escape }}
+                            </p>
+                        {%- endif -%}
+
+                        {%- if header != blank -%}
+                            <h2 class="image-with-text__heading inline-richtext h0">
+                                {{ header | strip_html }}
+                            </h2>
+                        {%- endif -%}
+
+                        {%- if body != blank -%}
+                            <div class="image-with-text__text rte body">
+                                {{ body }}
+                            </div>
+                        {%- endif -%}
+
+                        {%- if button_text != blank -%}
+                            <a
+                                {% if button_url == blank %}
+                                    role="link" aria-disabled="true"
+                                {% else %}
+                                    href="{{ button_url }}"
+                                {% endif %}
+                                class="button button--primary"
+                            >
+                                {{ button_text | escape }}
+                            </a>
+                        {%- endif -%}
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

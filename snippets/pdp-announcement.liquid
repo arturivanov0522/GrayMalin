@@ -1,0 +1,6 @@
+
+{%- if announcement.text != blank -%}
+  <div class="{{ announcement.appearance | handleize }}" style="background-color: {{ announcement.background_color }};color: {{ announcement.text_color }};">
+    {{ announcement.text | metafield_tag }}
+  </div>
+{%- endif -%}
