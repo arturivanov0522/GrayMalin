@@ -1,0 +1,184 @@
+{{ 'section-image-banner.css' | asset_url | stylesheet_tag }}
+{{ 'component-slider.css' | asset_url | stylesheet_tag }}
+{{ 'component-slideshow.css' | asset_url | stylesheet_tag }}
+
+<slideshow-component
+  class="slider-mobile-gutter full-width mobile-text-below"
+  role="region"
+  aria-roledescription="{{ 'sections.slideshow.carousel' | t }}"
+>
+  {%- if autoplay and slides_size > 1 -%}
+    <div class="slideshow__controls slideshow__controls--top slider-buttons no-js-hidden slideshow__controls--border-radius-mobile">
+      <button
+        type="button"
+        class="slider-button slider-button--prev"
+        name="previous"
+        aria-label="{{ 'sections.slideshow.previous_slideshow' | t }}"
+        aria-controls="Slider-{{ section.id }}"
+      >
+        {% render 'icon-caret' %}
+      </button>
+      <div class="slider-counter slider-counter--dots">
+          <div class="slideshow__control-wrapper">
+            {%- for slide in slides -%}
+              <button
+                class="slider-counter__link slider-counter__link--dots link"
+                aria-label="{{ 'sections.slideshow.load_slide' | t }} {{ forloop.index }} {{ 'general.slider.of' | t }} {{ forloop.length }}"
+                aria-controls="Slider-{{ section.id }}"
+              >
+                <span class="dot"></span>
+              </button>
+            {%- endfor -%}
+          </div>
+      </div>
+      <button
+        type="button"
+        class="slider-button slider-button--next"
+        name="next"
+        aria-label="{{ 'sections.slideshow.next_slideshow' | t }}"
+        aria-controls="Slider-{{ section.id }}"
+      >
+        {% render 'icon-caret' %}
+      </button>
+
+      {% comment %} {%- if autoplay -%}
+        <button
+          type="button"
+          class="slideshow__autoplay slider-button no-js-hidden{% if autoplay == false %} slideshow__autoplay--paused{% endif %}"
+          aria-label="{{ 'sections.slideshow.pause_slideshow' | t }}"
+        >
+          {%- render 'icon-pause' -%}
+          {%- render 'icon-play' -%}
+        </button>
+      {%- endif -%} {% endcomment %}
+    </div>
+    {% comment %} <noscript>
+      <div class="slider-buttons">
+        <div class="slider-counter">
+          {%- for slide in slides -%}
+            <a
+              href="#Slide-{{ section.id }}-{{ forloop.index }}"
+              class="slider-counter__link link"
+              aria-label="{{ 'sections.slideshow.load_slide' | t }} {{ forloop.index }} {{ 'general.slider.of' | t }} {{ forloop.length }}"
+            >
+              {{ forloop.index }}
+            </a>
+          {%- endfor -%}
+        </div>
+      </div>
+    </noscript> {% endcomment %}
+  {%- endif -%}
+
+  <div
+    class="slideshow banner banner--medium grid grid--1-col slider slider--everywhere banner--mobile-bottom{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+    id="Slider-{{ section.id }}"
+    aria-live="polite"
+    aria-atomic="true"
+    data-autoplay="{{ autoplay }}"
+    data-speed="5"
+  >
+      {%- if source == 'section' -%}
+          {%- for slide in slides -%}
+              {%- render 'slide',
+                  index: forloop.index,
+                  forloop_first: forloop.first,
+                  slides_length: forloop.length,
+                  box_overlay: slide.settings.box_overlay,
+                  image: slide.settings.image,
+                  alignment: slide.settings.alignment,
+                  vertical_alignment: slide.settings.vertical_alignment,
+                  eyebrow: slide.settings.eyebrow,
+                  heading: slide.settings.heading,
+                  button_text: slide.settings.button_text,
+                  button_url: slide.settings.button_url,
+                  description: slide.settings.description,
+                  display_mobile_image: slide.settings.display_mobile_image,
+                  mobile_image: slide.settings.mobile_image
+              -%}
+          {%- endfor -%}
+      {%- else -%}
+          {%- for slide in slides.value -%}
+              {%- render 'slide',
+                  index: forloop.index,
+                  forloop_first: forloop.first,
+                  slides_length: forloop.length,
+                  box_overlay: slide.box_overlay,
+                  image: slide.image,
+                  alignment: slide.alignment,
+                  vertical_alignment: slide.vertical_alignment,
+                  eyebrow: slide.eyebrow,
+                  heading: slide.heading,
+                  button_text: slide.button_text,
+                  button_url: slide.button_url,
+                  description: slide.description,
+                  display_mobile_image: slide.display_mobile_image,
+                  mobile_image: slide.mobile_image
+              -%}
+          {%- endfor -%}
+      {%- endif -%}
+  </div>
+
+  {%- if slides_size > 1 and autoplay == false -%}
+    <div class="slideshow__controls slider-buttons no-js-hidden slideshow__controls--border-radius-mobile">
+      <button
+        type="button"
+        class="slider-button slider-button--prev"
+        name="previous"
+        aria-label="{{ 'sections.slideshow.previous_slideshow' | t }}"
+        aria-controls="Slider-{{ section.id }}"
+      >
+        {% render 'icon-caret' %}
+      </button>
+      <div class="slider-counter slider-counter--dots">
+          <div class="slideshow__control-wrapper">
+            {%- for slide in slides -%}
+              <button
+                class="slider-counter__link slider-counter__link--dots link"
+                aria-label="{{ 'sections.slideshow.load_slide' | t }} {{ forloop.index }} {{ 'general.slider.of' | t }} {{ forloop.length }}"
+                aria-controls="Slider-{{ section.id }}"
+              >
+                <span class="dot"></span>
+              </button>
+            {%- endfor -%}
+          </div>
+      </div>
+      <button
+        type="button"
+        class="slider-button slider-button--next"
+        name="next"
+        aria-label="{{ 'sections.slideshow.next_slideshow' | t }}"
+        aria-controls="Slider-{{ section.id }}"
+      >
+        {% render 'icon-caret' %}
+      </button>
+
+      {%- if autoplay -%}
+        <button
+          type="button"
+          class="slideshow__autoplay slider-button no-js-hidden{% if autoplay == false %} slideshow__autoplay--paused{% endif %}"
+          aria-label="{{ 'sections.slideshow.pause_slideshow' | t }}"
+        >
+          {%- render 'icon-pause' -%}
+          {%- render 'icon-play' -%}
+        </button>
+      {%- endif -%}
+    </div>
+    <noscript>
+      <div class="slider-buttons">
+        <div class="slider-counter">
+          {%- for slide in slides -%}
+            <a
+              href="#Slide-{{ section.id }}-{{ forloop.index }}"
+              class="slider-counter__link link"
+              aria-label="{{ 'sections.slideshow.load_slide' | t }} {{ forloop.index }} {{ 'general.slider.of' | t }} {{ forloop.length }}"
+            >
+              {{ forloop.index }}
+            </a>
+          {%- endfor -%}
+        </div>
+      </div>
+    </noscript>
+  {%- endif -%}
+</slideshow-component>
+
+
