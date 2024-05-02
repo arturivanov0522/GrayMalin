@@ -98,14 +98,14 @@
         {%- if section.settings.eyebrow  != blank -%}
             <p
 
-                class="image-with-text__text image-with-text__text--caption  {{ section.settings.text_style }}">
+                class="caption-heading  {{ section.settings.text_style }}">
                 {{ section.settings.eyebrow }}
             </p>
         {% endif %}
 
         {%- if heading != blank -%}
             <h2 class="banner__heading inline-richtext h1">
-                {{ heading | strip_html }}
+                {{ heading  }}
             </h2>
         {%- endif -%}
 

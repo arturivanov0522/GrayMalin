@@ -157,6 +157,15 @@
             id="ImageWithText--{{ section.id }}"
             class="image-with-text__content image-with-text__content--{{ section.settings.desktop_content_position }} image-with-text__content--desktop-{{ section.settings.desktop_content_alignment }} image-with-text__content--mobile-{{ section.settings.mobile_content_alignment }} image-with-text__content--{{ section.settings.height }} content-container{% unless remove_color_classes %} gradient color-{{ section.settings.color_scheme }}{% else %} background-transparent{% endunless %}"
           >
+                {% if section.settings.caption != blank %}
+                  <p
+                      class="image-with-text__text image-with-text__text--caption {{ section.settings.text_style }} {{ section.settings.text_style }}--{{ section.settings.text_size }} {{ section.settings.text_style }}"
+                      {{ section.shopify_attributes }}
+                  >
+                      {{ section.settings.caption | escape }}
+                  </p>
+                {% endif %}
+
                 {% if section.settings.heading != blank %}
                   <h2
                     class="image-with-text__heading inline-richtext {{ section.settings.heading_size }}"
@@ -165,17 +174,10 @@
                     {{ section.settings.heading }}
                   </h2>
                 {% endif %}
-                  {% if section.settings.caption != blank %}
-                    <p
-                        class="image-with-text__text image-with-text__text--caption {{ section.settings.text_style }} {{ section.settings.text_style }}--{{ section.settings.text_size }} {{ section.settings.text_style }}"
-                        {{ section.shopify_attributes }}
-                    >
-                        {{ section.settings.caption | escape }}
-                    </p>
-                  {% endif %}
+                  
 
                   {% if section.settings.text != blank %}  
-                    <div class="image-with-text__text rte {{ section.settings.text_style }}" {{ section.shopify_attributes }}>
+                    <div class="inline-richtext rte" {{ section.shopify_attributes }}>
                         {{ section.settings.text }}
                     </div>
                  {% endif %}
@@ -204,7 +206,7 @@
 {% schema %}
 {
   "name": "Video with text",
-  "class": "section image-with-text-wide",
+  "class": "section image-with-text-wide video-with-text",
   "settings": [
     
     {
@@ -465,9 +467,15 @@
       "default": 36
     },
     {
-        "type": "inline_richtext",
+      "type": "text",
+      "id": "caption",
+      "default": "Add a tagline",
+      "label": "t:sections.image-with-text.blocks.caption.settings.text.label"
+    },
+    {
+        "type": "richtext",
         "id": "heading",
-        "default": "Image with text",
+        "default": "<p>Image with text</p>",
         "label": "t:sections.image-with-text.blocks.heading.settings.heading.label"
       },
       {
@@ -491,9 +499,9 @@
         "label": "t:sections.all.heading_size.label"
       },
       {
-        "type": "text",
-        "id": "caption",
-        "default": "Add a tagline",
+        "type": "richtext",
+        "id": "text",
+        "default": "<p>Text</p>",
         "label": "t:sections.image-with-text.blocks.caption.settings.text.label"
       },
       {
