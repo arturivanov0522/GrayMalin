@@ -59,13 +59,22 @@
             {%- endif -%}
           </div>
         </div>
-        <div class="image-with-text__text-item {% if section.settings.gray-heading == false %} blue-heading {% endif %} grid__item">
+        <div class="image-with-text__text-item {% if section.settings.blue %} blue-heading {% endif %} grid__item">
           <div
             id="ImageWithText--{{ section.id }}"
             class="image-with-text__content image-with-text__content--{{ section.settings.desktop_content_position }} image-with-text__content--desktop-{{ section.settings.desktop_content_alignment }} image-with-text__content--mobile-{{ section.settings.mobile_content_alignment }} image-with-text__content--{{ section.settings.height }} content-container{% unless remove_color_classes %} gradient color-{{ section.settings.color_scheme }}{% else %} background-transparent{% endunless %}"
           >
             {%- for block in section.blocks -%}
               {% case block.type %}
+                {%- when 'image' -%}
+                  <p
+                    class="image-with-text__heading inline-richtext"
+                    {{ block.shopify_attributes }}
+                  >
+                    <div class=" media--transparent media--adapt">
+                      <img src="{{ block.settings.image | img_url }}" height="90px" width="87px" alt="{{block.settings.image.alt}}"/>
+                    </div>
+                  </p>
                 {%- when 'heading' -%}
                   <h2
                     class="image-with-text__heading inline-richtext {{ block.settings.heading_size }}"
@@ -125,7 +134,7 @@
         "type": "checkbox",
         "id": "blue",
         "default": false,
-        "label": "Grey headings"
+        "label": "Blue headings"
     },
     {
       "type": "image_picker",
@@ -469,6 +478,18 @@
           "id": "button_style_secondary",
           "default": false,
           "label": "t:sections.image-with-text.blocks.button.settings.outline_button.label"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "name": "Image",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Additional image"
         }
       ]
     }
