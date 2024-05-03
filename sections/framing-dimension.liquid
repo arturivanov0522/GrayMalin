@@ -1,0 +1,484 @@
+{{ 'section-rich-text.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="isolate{% unless section.settings.full_width %} page-width{% endunless %}">
+  <div class="rich-text content-container color-{{ section.settings.color_scheme }} gradient{% if section.settings.full_width %} rich-text--full-width content-container--full-width{% endif %} section-{{ section.id }}-padding">
+    <div class="rich-text__wrapper rich-text__wrapper--{{ section.settings.desktop_content_position }}{% if section.settings.full_width %} page-width{% endif %}">
+      <div class="rich-text__blocks {{ section.settings.content_alignment }}">
+            {% if section.settings.heading != blank %}
+              <h2
+                class="rich-text__heading rte inline-richtext {{ section.settings.heading_size }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                {{ section.shopify_attributes }}
+                {% if settings.animations_reveal_on_scroll %}
+                  data-cascade
+                  style="--animation-order: 1;"
+                {% endif %}
+              >
+                {{ section.settings.heading }}
+              </h2>
+            {% endif %}
+            {% if section.settings.caption != blank %}
+              <p
+                class="rich-text__caption {{ section.settings.text_style }} {{ section.settings.text_style }}--{{ section.settings.text_size }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                {{ section.shopify_attributes }}
+                {% if settings.animations_reveal_on_scroll %}
+                  data-cascade
+                  style="--animation-order: 2;"
+                {% endif %}
+              >
+                {{ section.settings.caption | escape }}
+              </p>
+            {% endif %}
+            {% if section.settings.text != blank %}
+              <div
+                class="rich-text__text rte{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                {{ section.shopify_attributes }}
+                {% if settings.animations_reveal_on_scroll %}
+                  data-cascade
+                  style="--animation-order: 3;"
+                {% endif %}
+              >
+                {{ section.settings.text }}
+              </div>
+            {% endif %}
+            {% if section.settings.button_label != blank %}
+              <div
+                class="rich-text__buttons{% if section.settings.button_label != blank and section.settings.button_label_2 != blank %} rich-text__buttons--multiple{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                {{ section.shopify_attributes }}
+                {% if settings.animations_reveal_on_scroll %}
+                  data-cascade
+                  style="--animation-order: 4;"
+                {% endif %}
+              >
+                {%- if section.settings.button_label != blank -%}
+                  <a
+                    {% if section.settings.button_link == blank %}
+                      role="link" aria-disabled="true"
+                    {% else %}
+                      href="{{ section.settings.button_link }}"
+                    {% endif %}
+                    class="button{% if section.settings.button_style_secondary %} button--secondary{% else %} button--primary{% endif %}"
+                  >
+                    {{- section.settings.button_label | escape -}}
+                  </a>
+                {%- endif -%}
+                {%- if section.settings.button_label_2 != blank -%}
+                  <a
+                    {% if section.settings.button_link_2 == blank %}
+                      role="link" aria-disabled="true"
+                    {% else %}
+                      href="{{ section.settings.button_link_2 }}"
+                    {% endif %}
+                    class="button{% if section.settings.button_style_secondary_2 %} button--secondary{% else %} button--primary{% endif %}"
+                  >
+                    {{- section.settings.button_label_2 | escape -}}
+                  </a>
+                {%- endif -%}
+              </div>
+            {% endif %}
+
+
+            
+      </div>
+      
+     
+    </div>
+
+    <div class="framing-block center">
+      <div class="frame small ">
+        {% if  section.settings.image != blank %}
+        <div class=" media--transparent media--adapt">
+          <img src="{{ section.settings.image | img_url }}" height="50px" width="88px" alt="small"/>
+        </div>
+      {% endif %}
+        <div class="frame-text">
+          {% if section.settings.size != blank%}
+          <div class="frame-size">
+           {{ section.settings.size }}
+          </div>
+        {% endif %}
+        {% if section.settings.dimension != blank%}
+          <div class="frame-dimension">
+            {{ section.settings.dimension }}
+          </div>
+        {% endif %}
+      </div>
+      </div>
+
+      <div class="frame medium ">
+        {% if  section.settings.image2 != blank %}
+        <div class=" media--transparent media--adapt">
+          <img src="{{ section.settings.image2 | img_url }}" height="50px" width="88px" alt="MEDIUM"/>
+        </div>
+      {% endif %}
+        <div class="frame-text">
+          {% if section.settings.size2 != blank%}
+          <div class="frame-size">
+           {{ section.settings.size2 }}
+          </div>
+        {% endif %}
+        {% if section.settings.dimension2 != blank%}
+          <div class="frame-dimension">
+            {{ section.settings.dimension2 }}
+          </div>
+      {% endif %}
+      </div>
+    </div>
+
+      <div class="frame large ">
+        {% if  section.settings.image3 != blank %}
+        <div class=" media--transparent media--adapt">
+          <img src="{{ section.settings.image3 | img_url }}" height="50px" width="88px" alt="large"/>
+        </div>
+      {% endif %}
+        <div class="frame-text">
+          {% if section.settings.size3 != blank%}
+          <div class="frame-size">
+           {{ section.settings.size3 }}
+          </div>
+        {% endif %}
+        {% if section.settings.dimension3 != blank%}
+          <div class="frame-dimension">
+            {{ section.settings.dimension3 }}
+          </div>
+      {% endif %}
+      </div>
+    </div>
+
+      <div class="frame small xlarge">
+        {% if  section.settings.image4 != blank %}
+        <div class=" media--transparent media--adapt">
+          <img src="{{ section.settings.image4 | img_url }}" height="50px" width="88px" alt="xlarge"/>
+        </div>
+      {% endif %}
+        <div class="frame-text">
+          {% if section.settings.size4 != blank%}
+          <div class="frame-size">
+           {{ section.settings.size4 }}
+          </div>
+        {% endif %}
+        {% if section.settings.dimension4 != blank%}
+          <div class="frame-dimension">
+            {{ section.settings.dimension4 }}
+          </div>
+      {% endif %}
+      </div>
+    </div>
+
+      <div class="frame oversized ">
+        {% if  section.settings.image5 != blank %}
+        <div class=" media--transparent media--adapt">
+          <img src="{{ section.settings.image5 | img_url }}" height="50px" width="88px" alt="oversized"/>
+        </div>
+      {% endif %}
+        <div class="frame-text">
+          {% if section.settings.size5 != blank%}
+          <div class="frame-size">
+           {{ section.settings.size5 }}
+          </div>
+        {% endif %}
+        {% if section.settings.dimension5 != blank%}
+          <div class="frame-dimension">
+            {{ section.settings.dimension5 }}
+          </div>
+      {% endif %}
+      </div>
+    </div>
+
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Framing Dimensions",
+  "tag": "section",
+  "class": "section frame-dimension",
+  "settings": [
+    {
+      "type": "select",
+      "id": "desktop_content_position",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.rich-text.settings.desktop_content_position.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.rich-text.settings.desktop_content_position.options__2.label"
+        },
+        {
+          "value": "right",
+          "label": "t:sections.rich-text.settings.desktop_content_position.options__3.label"
+        }
+      ],
+      "default": "center",
+      "label": "t:sections.rich-text.settings.desktop_content_position.label",
+      "info": "t:sections.rich-text.settings.desktop_content_position.info"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.rich-text.settings.content_alignment.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.rich-text.settings.content_alignment.options__2.label"
+        },
+        {
+          "value": "right",
+          "label": "t:sections.rich-text.settings.content_alignment.options__3.label"
+        }
+      ],
+      "default": "center",
+      "label": "t:sections.rich-text.settings.content_alignment.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "background-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "default": true,
+      "label": "t:sections.rich-text.settings.full_width.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 52
+    },
+    {
+        "type": "text",
+        "id": "caption",
+        "default": "Add a tagline",
+        "label": "t:sections.rich-text.blocks.caption.settings.text.label"
+      },
+      {
+        "type": "select",
+        "id": "text_style",
+        "options": [
+          {
+            "value": "subtitle",
+            "label": "t:sections.rich-text.blocks.caption.settings.text_style.options__1.label"
+          },
+          {
+            "value": "caption-with-letter-spacing",
+            "label": "t:sections.rich-text.blocks.caption.settings.text_style.options__2.label"
+          }
+        ],
+        "default": "caption-with-letter-spacing",
+        "label": "t:sections.rich-text.blocks.caption.settings.text_style.label"
+      },
+      {
+        "type": "select",
+        "id": "text_size",
+        "options": [
+          {
+            "value": "small",
+            "label": "t:sections.rich-text.blocks.caption.settings.caption_size.options__1.label"
+          },
+          {
+            "value": "medium",
+            "label": "t:sections.rich-text.blocks.caption.settings.caption_size.options__2.label"
+          },
+          {
+            "value": "large",
+            "label": "t:sections.rich-text.blocks.caption.settings.caption_size.options__3.label"
+          }
+        ],
+        "default": "medium",
+        "label": "t:sections.rich-text.blocks.caption.settings.caption_size.label"
+      },
+      {
+        "type": "inline_richtext",
+        "id": "heading",
+        "default": "Talk about your brand",
+        "label": "t:sections.rich-text.blocks.heading.settings.heading.label"
+      },
+      {
+        "type": "select",
+        "id": "heading_size",
+        "options": [
+          {
+            "value": "h2",
+            "label": "t:sections.all.heading_size.options__1.label"
+          },
+          {
+            "value": "h1",
+            "label": "t:sections.all.heading_size.options__2.label"
+          },
+          {
+            "value": "h0",
+            "label": "t:sections.all.heading_size.options__3.label"
+          },
+          {
+            "value": "hxl",
+            "label": "t:sections.all.heading_size.options__4.label"
+          }
+        ],
+        "default": "h1",
+        "label": "t:sections.all.heading_size.label"
+      },
+    {
+        "type": "richtext",
+        "id": "text",
+        "default": "<p>Share information about your brand with your customers. Describe a product, make announcements, or welcome customers to your store.</p>",
+        "label": "t:sections.rich-text.blocks.text.settings.text.label"
+    },
+    {
+        "type": "text",
+        "id": "button_label",
+        "default": "Button label",
+        "label": "t:sections.rich-text.blocks.buttons.settings.button_label_1.label",
+        "info": "t:sections.rich-text.blocks.buttons.settings.button_label_1.info"
+      },
+      {
+        "type": "url",
+        "id": "button_link",
+        "label": "t:sections.rich-text.blocks.buttons.settings.button_link_1.label"
+      },
+      {
+        "type": "checkbox",
+        "id": "button_style_secondary",
+        "default": false,
+        "label": "t:sections.rich-text.blocks.buttons.settings.button_style_secondary_1.label"
+      },
+      {
+        "type": "text",
+        "id": "button_label_2",
+        "label": "t:sections.rich-text.blocks.buttons.settings.button_label_2.label",
+        "info": "t:sections.rich-text.blocks.buttons.settings.button_label_2.info"
+      },
+      {
+        "type": "url",
+        "id": "button_link_2",
+        "label": "t:sections.rich-text.blocks.buttons.settings.button_link_2.label"
+      },
+      {
+        "type": "checkbox",
+        "id": "button_style_secondary_2",
+        "default": false,
+        "label": "t:sections.rich-text.blocks.buttons.settings.button_style_secondary_2.label"
+      },
+      {
+        "type": "image_picker",
+        "id": "image",
+        "label": "Frame image"
+      },
+      {
+        "type": "text",
+        "id": "size",
+        "label": "Size"
+      },
+      {
+        "type": "text",
+        "id": "dimension",
+        "label": "Dimension"
+      },
+      {
+        "type": "image_picker",
+        "id": "image2",
+        "label": "Frame image 2"
+      },
+      {
+        "type": "text",
+        "id": "size2",
+        "label": "Size 2"
+      },
+      {
+        "type": "text",
+        "id": "dimension2",
+        "label": "Dimension 2"
+      },
+      {
+        "type": "image_picker",
+        "id": "image3",
+        "label": "Frame image 3"
+      },
+      {
+        "type": "text",
+        "id": "size3",
+        "label": "Size 3"
+      },
+      {
+        "type": "text",
+        "id": "dimension3",
+        "label": "Dimension 3"
+      },
+      {
+        "type": "image_picker",
+        "id": "image4",
+        "label": "Frame image 4"
+      },
+      {
+        "type": "text",
+        "id": "size4",
+        "label": "Size 4"
+      },
+      {
+        "type": "text",
+        "id": "dimension4",
+        "label": "Dimension 4"
+      },
+      {
+        "type": "image_picker",
+        "id": "image5",
+        "label": "Frame image 5"
+      },
+      {
+        "type": "text",
+        "id": "size5",
+        "label": "Size 5"
+      },
+      {
+        "type": "text",
+        "id": "dimension5",
+        "label": "Dimension 5"
+      }
+  ],
+  "presets": [
+    {
+      "name": "Framing Dimensions"
+    }
+  ]
+}
+{% endschema %}

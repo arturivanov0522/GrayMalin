@@ -1,0 +1,238 @@
+{% comment %}
+  "Hero Banner"
+{% endcomment %}
+
+{%- assign use_existing_sb = false -%}
+{%- if section.settings.metaobject_sb != blank -%}
+  {%- assign metaobject_sb_handle = section.settings.metaobject_sb | handleize -%}
+  {%- assign metaobject_sb_element = shop.metaobjects['section_banner'][metaobject_sb_handle] -%}
+
+  {%- if metaobject_sb_element != blank -%}
+    {%- assign use_existing_sb = true -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- if use_existing_sb -%}
+
+  {%-
+    render 'hero-banner',
+    heading: metaobject_sb_element.heading,
+    button_text: metaobject_sb_element.button_text,
+    button_url: metaobject_sb_element.button_url,
+    image: metaobject_sb_element.image,
+    mobile_image: metaobject_sb_element.mobile_image,
+    display_mobile_image: metaobject_sb_element.display_mobile_image,
+    alignment: metaobject_sb_element.alignment,
+    vertical_alignment: metaobject_sb_element.vertical_alignment,
+    description: metaobject_sb_element.description,
+    box_overlay: metaobject_sb_element.box_overlay
+  -%}
+
+{%- else -%}
+
+  {%-
+    render 'hero-banner',
+    heading: section.settings.heading,
+    button_text: section.settings.button_text,
+    button_url: section.settings.button_url,
+    image: section.settings.image,
+    mobile_image: section.settings.mobile_image,
+    display_mobile_image: section.settings.display_mobile_image,
+    alignment: section.settings.alignment,
+    vertical_alignment: section.settings.vertical_alignment,
+    description: section.settings.description,
+    box_overlay: section.settings.box_overlay
+  -%}
+
+{%- endif -%}
+  
+{% schema %}
+{
+  "name": "Hero Banner",
+  "tag": "section",
+  "class": "section hero-banner",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Existing Section Banner"
+    },
+    {
+      "type": "text",
+      "id": "metaobject_sb",
+      "label": "Section Banner handle",
+      "info": "Add handle of a Section Banner"
+    },
+    {
+      "type": "header",
+      "content": "New Section Banner"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title [NU]",
+      "default": "Title"
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+        "type": "checkbox",
+        "id": "show_text_box",
+        "default": true,
+        "label": "t:sections.image-banner.settings.show_text_box.label"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color [NU]",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button Color [NU]",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "default_font_color",
+      "label": "Default Font Color [NU]",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile Image"
+    },
+    {
+      "type": "checkbox",
+      "id": "display_mobile_image",
+      "label": "Display Mobile Image",
+      "default": false
+    },
+    {
+        "type": "select",
+        "id": "image_height",
+        "options": [
+          {
+            "value": "adapt",
+            "label": "t:sections.image-banner.settings.image_height.options__1.label"
+          },
+          {
+            "value": "small",
+            "label": "t:sections.image-banner.settings.image_height.options__2.label"
+          },
+          {
+            "value": "medium",
+            "label": "t:sections.image-banner.settings.image_height.options__3.label"
+          },
+          {
+            "value": "large",
+            "label": "t:sections.image-banner.settings.image_height.options__4.label"
+          }
+        ],
+        "default": "medium",
+        "label": "t:sections.image-banner.settings.image_height.label",
+        "info": "t:sections.image-banner.settings.image_height.info"
+      },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        {"value": "left", "label": "Left"},
+        {"value": "center", "label": "Center"},
+        {"value": "right", "label": "Right"}
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "vertical_alignment",
+      "label": "Vertical Alignment",
+      "options": [
+        {"value": "up", "label": "Up"},
+        {"value": "middle", "label": "Middle"},
+        {"value": "down", "label": "Down"}
+      ],
+      "default": "middle"
+    },
+    {
+      "type": "select",
+      "id": "font_size",
+      "label": "Font Size [NU]",
+      "options": [
+        {"value": "extra-small", "label": "Extra Small"},
+        {"value": "small", "label": "Small"},
+        {"value": "medium", "label": "Medium"},
+        {"value": "large", "label": "Large"},
+        {"value": "extra-large", "label": "Extra Large"}
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow [NU]",
+      "default": "Eyebrow"
+    },
+    {
+        "type": "select",
+        "id": "text_style",
+        "options": [
+          {
+            "value": "subtitle",
+            "label": "t:sections.image-with-text.blocks.caption.settings.text_style.options__1.label"
+          },
+          {
+            "value": "caption-with-letter-spacing",
+            "label": "t:sections.image-with-text.blocks.caption.settings.text_style.options__2.label"
+          }
+        ],
+        "default": "caption-with-letter-spacing",
+        "label": "t:sections.image-with-text.blocks.caption.settings.text_style.label"
+      },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Description",
+      "default": "Description"
+    },
+    {
+      "type": "checkbox",
+      "id": "transparent_fill",
+      "label": "Transparent Fill [NU]",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "box_overlay",
+      "label": "Box Overlay",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

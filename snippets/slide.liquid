@@ -102,13 +102,13 @@
   <div class="full-width slideshow__text-wrapper banner__content banner__content--{{ vertical_alignment | append: '-' | append: alignment }} banner--desktop-transparent{% if settings.animations_reveal_on_scroll and index == 1 %} scroll-trigger animate--slide-in{% endif %}">
     <div class="slideshow__text banner__box content-container content-container--full-width-mobile color-background-1 gradient slideshow__text--{{ alignment }} slideshow__text-mobile--alignment">
       {%- if eyebrow != blank -%}
-        <div class="banner__text rte">
+        <div class="banner__text rte caption-heading ">
           <p>{{ eyebrow }}</p>
         </div>
       {%- endif -%}
       
       {%- if heading != blank -%}
-        <h2 class="banner__heading inline-richtext h0">
+        <h2 class="banner__heading inline-richtext h1">
           {{ heading }}
         </h2>
       {%- endif -%}
