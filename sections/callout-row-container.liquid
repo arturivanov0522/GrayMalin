@@ -57,9 +57,30 @@
         "content": "New CRC"
       },
       {
-        "type": "text",
+        "type": "richtext",
         "id": "name",
-        "label": "Name"
+        "label": "Section Heading (Name)",
+        "default":"<p>Some goes here</p>"
+      },
+      {
+        "type": "select",
+        "id": "heading_size",
+        "options": [
+          {
+            "value": "h2",
+            "label": "t:sections.all.heading_size.options__1.label"
+          },
+          {
+            "value": "h1",
+            "label": "t:sections.all.heading_size.options__2.label"
+          },
+          {
+            "value": "h0",
+            "label": "t:sections.all.heading_size.options__3.label"
+          }
+        ],
+        "default": "h1",
+        "label": "t:sections.all.heading_size.label"
       },
       {
         "type": "select",
