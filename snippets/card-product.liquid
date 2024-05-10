@@ -52,7 +52,7 @@
       style="--ratio-percent: {{ 1 | divided_by: ratio | times: 100 }}%;"
     >
       <div
-        class="card__inner {% if settings.card_style == 'standard' %}color-{{ settings.card_color_scheme }} gradient{% endif %}{% if card_product.featured_media or settings.card_style == 'standard' %} ratio{% endif %}"
+        class="card__inner {% if settings.card_style == 'standard' %}color-{{ settings.card_color_scheme }} gradient{% endif %}{% if card_product.featured_media or settings.card_style == 'standard' %} sratio{% endif %}"
         style="--ratio-percent: {{ 1 | divided_by: ratio | times: 100 }}%;"
       >
         {%- if card_product.featured_media and diptrip == 'single' -%}
@@ -290,14 +290,14 @@
               id="title-{{ section_id }}-{{ card_product.id }}"
             {% endif %}
           >
-            {% comment %} <a
+             {% comment %} <a
               href="{{ card_product.url }}"
               id="CardLink-{{ section_id }}-{{ card_product.id }}"
               class="full-unstyled-link"
               aria-labelledby="CardLink-{{ section_id }}-{{ card_product.id }} Badge-{{ section_id }}-{{ card_product.id }}"
             >
               {{ card_product.title | escape }}
-            </a> {% endcomment %}
+            </a>  {% endcomment %}
           </h3>
           {%- if card_product.metafields["Series Data"]["Series Name"] != blank -%}
             {%- assign sn = card_product.metafields["Series Data"]["Series Name"] | split: '|' -%}
