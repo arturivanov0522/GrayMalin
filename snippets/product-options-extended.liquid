@@ -96,16 +96,17 @@
         form="{{ product_form_id }}"
         {% if option.selected_value == value %}
           checked
+         
         {% endif %}
         {% if option_disabled %}
           class="disabled"
         {% endif %}
       >
-      <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}" data-value="{{ value }}">
+      <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}" data-value="{{ value }}"  class=" natural-frame">
         
-        <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
+        
       </label>
-      
+      <span class="option-title">{{ value }}</span>
     {% endif %}
     
     {%- endif -%}
