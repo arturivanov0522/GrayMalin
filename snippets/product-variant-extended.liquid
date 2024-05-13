@@ -35,6 +35,16 @@
     {%- endif -%}
   {%- endunless -%}
   
+  <div class="option-glare">
+    <div class="input-block">
+      <input type="checkbox" id="anti-glare" name="anti-glare">
+      <label for="anti-glare"> </label>
+    </div>
+    <div class="glare-price">
+    + $200
+    </div>
+  </div>
+
   <noscript class="product-form__noscript-wrapper-{{ section.id }}">
     <div class="product-form__input{% if product.has_only_default_variant %} hidden{% endif %}">
       <label class="form__label" for="Variants-{{ section.id }}">
