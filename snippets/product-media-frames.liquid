@@ -56,8 +56,9 @@
     aria-label="{{ 'products.product.media.gallery_viewer' | t }}"
     data-desktop-layout="{{ section.settings.gallery_layout }}"
   >
-<!-- Main slider -->
-    <div class="main-product-gallery  ">
+    <!-- Main slider -->
+    <div class="main-product-gallery cb-product-card product-vertical  vertical-type-diptych ">
+       <!-- Main  slide -->
         <div class="main-view slide-main "  id="Slider-Gallery-{{ section.id }}{{ id_append }}">
             <div class="card card--standard card--media">
                     <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;"><div class="card__media" style="background-image: url(&quot;//develop-graymalin.myshopify.com/cdn/shop/t/11/assets/natural-vert-ns-v1.webp?v=183472014241653554451715094955&quot;);">
@@ -78,9 +79,11 @@
                 </div> 
             </div>   
         </div>
+         <!-- wall/table preview  slide -->
         <div class="slide-wall-preview card card--standard card--media">
             <div class="card card--standard card--media">
-                <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;"><div class="card__media" style="background-image: url(&quot;//develop-graymalin.myshopify.com/cdn/shop/t/11/assets/natural-vert-ns-v1.webp?v=183472014241653554451715094955&quot;);">
+                <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
+                  <div class="card__media" style="background-image: url(&quot;//develop-graymalin.myshopify.com/cdn/shop/t/11/assets/natural-vert-ns-v1.webp?v=183472014241653554451715094955&quot;);">
                     <div class="media media--transparent media--hover-effect">
                     
                     <img data-action="zoom" srcset="//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-left_eefd48be-b008-44ba-b069-c5aa261bdfae.jpg?v=1649866840&amp;width=165 165w,//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-left_eefd48be-b008-44ba-b069-c5aa261bdfae.jpg?v=1649866840&amp;width=360 360w,//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-left_eefd48be-b008-44ba-b069-c5aa261bdfae.jpg?v=1649866840&amp;width=533 533w,//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-left_eefd48be-b008-44ba-b069-c5aa261bdfae.jpg?v=1649866840&amp;width=720 720w,//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-left_eefd48be-b008-44ba-b069-c5aa261bdfae.jpg?v=1649866840&amp;width=940 940w,//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-left_eefd48be-b008-44ba-b069-c5aa261bdfae.jpg?v=1649866840 1000w
@@ -97,32 +100,100 @@
                 </div>
             </div> 
           </div>
+          <div class="table-legend">
+            <div class="table-legend-text">
+              60" WIDE
+            </div>
+          </div>
         </div>
+        <!-- Other/additional product images -->
         <div class="other">
-            <div class="media media--transparent media--hover-effect">
-                    
-                <img srcset="//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-left_eefd48be-b008-44ba-b069-c5aa261bdfae.jpg?v=1649866840&amp;width=165 165w,//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-left_eefd48be-b008-44ba-b069-c5aa261bdfae.jpg?v=1649866840&amp;width=360 360w,//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-left_eefd48be-b008-44ba-b069-c5aa261bdfae.jpg?v=1649866840&amp;width=533 533w,//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-left_eefd48be-b008-44ba-b069-c5aa261bdfae.jpg?v=1649866840&amp;width=720 720w,//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-left_eefd48be-b008-44ba-b069-c5aa261bdfae.jpg?v=1649866840&amp;width=940 940w,//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-left_eefd48be-b008-44ba-b069-c5aa261bdfae.jpg?v=1649866840 1000w
-                    " src="//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-left_eefd48be-b008-44ba-b069-c5aa261bdfae.jpg?v=1649866840&amp;width=533" sizes="(min-width: 1400px) 317px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)" alt="Aqua Glam Heart Diptych" class="motion-reduce" loading="lazy" width="1000" height="1499">
+
+            <div class="card card--standard card--media">
+              <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
+                <div class="card__media">
+                  <div class="media media--transparent">
+                          
+                      <img srcset="//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-left_eefd48be-b008-44ba-b069-c5aa261bdfae.jpg?v=1649866840&amp;width=165 165w,//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-left_eefd48be-b008-44ba-b069-c5aa261bdfae.jpg?v=1649866840&amp;width=360 360w,//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-left_eefd48be-b008-44ba-b069-c5aa261bdfae.jpg?v=1649866840&amp;width=533 533w,//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-left_eefd48be-b008-44ba-b069-c5aa261bdfae.jpg?v=1649866840&amp;width=720 720w,//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-left_eefd48be-b008-44ba-b069-c5aa261bdfae.jpg?v=1649866840&amp;width=940 940w,//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-left_eefd48be-b008-44ba-b069-c5aa261bdfae.jpg?v=1649866840 1000w
+                          " src="//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-left_eefd48be-b008-44ba-b069-c5aa261bdfae.jpg?v=1649866840&amp;width=533" sizes="(min-width: 1400px) 317px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)" alt="Aqua Glam Heart Diptych" class="motion-reduce" loading="lazy" width="1000" height="1499">
+                  </div>
                 </div>
-           
+            </div>
+          </div>
+
         </div>
 
     </div>
 
     <!-- thumbnails -->
     <div class="main-thubnails">
+       <!-- Main  thumbnail -->
         <div class="slide-main">
-          Thumbnail 1
+          <div class="card card--standard card--media">
+                  <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
+                    <div class="card__media" >
+                        <div class="media media--transparent media--hover-effect">
+                        
+                          <img srcset="//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-left_eefd48be-b008-44ba-b069-c5aa261bdfae.jpg?v=1649866840&amp;width=165 165w,//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-left_eefd48be-b008-44ba-b069-c5aa261bdfae.jpg?v=1649866840&amp;width=360 360w,//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-left_eefd48be-b008-44ba-b069-c5aa261bdfae.jpg?v=1649866840&amp;width=533 533w,//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-left_eefd48be-b008-44ba-b069-c5aa261bdfae.jpg?v=1649866840&amp;width=720 720w,//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-left_eefd48be-b008-44ba-b069-c5aa261bdfae.jpg?v=1649866840&amp;width=940 940w,//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-left_eefd48be-b008-44ba-b069-c5aa261bdfae.jpg?v=1649866840 1000w
+                            " src="//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-left_eefd48be-b008-44ba-b069-c5aa261bdfae.jpg?v=1649866840&amp;width=533" sizes="(min-width: 1400px) 317px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)" alt="Aqua Glam Heart Diptych" class="motion-reduce" loading="lazy" width="1000" height="1499">
+                        </div>
+                    </div>
+                    <div class="card__media">
+                        <div class="media media--transparent media--hover-effect">
+                        
+                          <img srcset="//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-right_821ebde0-70a6-48a9-8e41-ebdaf1a830dc.jpg?v=1649866840&amp;width=165 165w,//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-right_821ebde0-70a6-48a9-8e41-ebdaf1a830dc.jpg?v=1649866840&amp;width=360 360w,//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-right_821ebde0-70a6-48a9-8e41-ebdaf1a830dc.jpg?v=1649866840&amp;width=533 533w,//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-right_821ebde0-70a6-48a9-8e41-ebdaf1a830dc.jpg?v=1649866840&amp;width=720 720w,//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-right_821ebde0-70a6-48a9-8e41-ebdaf1a830dc.jpg?v=1649866840&amp;width=940 940w,//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-right_821ebde0-70a6-48a9-8e41-ebdaf1a830dc.jpg?v=1649866840 1000w
+                            " src="//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-right_821ebde0-70a6-48a9-8e41-ebdaf1a830dc.jpg?v=1649866840&amp;width=533" sizes="(min-width: 1400px) 317px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)" alt="" class="motion-reduce" loading="lazy" width="1000" height="1498">
+                        
+                        </div>
+                    </div>
+                  </div> 
+              </div>
         </div>
+
+        <!-- wall/table preview  thumbnail -->
         <div class="slide-wall-preview">
             <div class="wall-images">
-             
-                Thumbnail2
-              
+            
+              <div class="card card--standard card--media">
+                  <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
+                    <div class="card__media" >
+                        <div class="media media--transparent media--hover-effect">
+                        
+                          <img srcset="//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-left_eefd48be-b008-44ba-b069-c5aa261bdfae.jpg?v=1649866840&amp;width=165 165w,//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-left_eefd48be-b008-44ba-b069-c5aa261bdfae.jpg?v=1649866840&amp;width=360 360w,//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-left_eefd48be-b008-44ba-b069-c5aa261bdfae.jpg?v=1649866840&amp;width=533 533w,//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-left_eefd48be-b008-44ba-b069-c5aa261bdfae.jpg?v=1649866840&amp;width=720 720w,//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-left_eefd48be-b008-44ba-b069-c5aa261bdfae.jpg?v=1649866840&amp;width=940 940w,//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-left_eefd48be-b008-44ba-b069-c5aa261bdfae.jpg?v=1649866840 1000w
+                            " src="//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-left_eefd48be-b008-44ba-b069-c5aa261bdfae.jpg?v=1649866840&amp;width=533" sizes="(min-width: 1400px) 317px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)" alt="Aqua Glam Heart Diptych" class="motion-reduce" loading="lazy" width="1000" height="1499">
+                        </div>
+                    </div>
+                    <div class="card__media">
+                        <div class="media media--transparent media--hover-effect">
+                        
+                          <img srcset="//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-right_821ebde0-70a6-48a9-8e41-ebdaf1a830dc.jpg?v=1649866840&amp;width=165 165w,//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-right_821ebde0-70a6-48a9-8e41-ebdaf1a830dc.jpg?v=1649866840&amp;width=360 360w,//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-right_821ebde0-70a6-48a9-8e41-ebdaf1a830dc.jpg?v=1649866840&amp;width=533 533w,//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-right_821ebde0-70a6-48a9-8e41-ebdaf1a830dc.jpg?v=1649866840&amp;width=720 720w,//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-right_821ebde0-70a6-48a9-8e41-ebdaf1a830dc.jpg?v=1649866840&amp;width=940 940w,//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-right_821ebde0-70a6-48a9-8e41-ebdaf1a830dc.jpg?v=1649866840 1000w
+                            " src="//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-right_821ebde0-70a6-48a9-8e41-ebdaf1a830dc.jpg?v=1649866840&amp;width=533" sizes="(min-width: 1400px) 317px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)" alt="" class="motion-reduce" loading="lazy" width="1000" height="1498">
+                        
+                        </div>
+                    </div>
+                  </div> 
+              </div>
+      
+            </div>
+            <div class="table-legend">
+              <div class="table-legend-text">
+                60" WIDE
+              </div>
             </div>
         </div>
+         <!-- Other/additional product images -->
         <div  class="slides-other">
-            Thumbnail 3
+            <div class="card card--standard card--media">
+              <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
+                <div class="card__media">
+                  <div class="media media--transparent">
+                          
+                      <img srcset="//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-left_eefd48be-b008-44ba-b069-c5aa261bdfae.jpg?v=1649866840&amp;width=165 165w,//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-left_eefd48be-b008-44ba-b069-c5aa261bdfae.jpg?v=1649866840&amp;width=360 360w,//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-left_eefd48be-b008-44ba-b069-c5aa261bdfae.jpg?v=1649866840&amp;width=533 533w,//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-left_eefd48be-b008-44ba-b069-c5aa261bdfae.jpg?v=1649866840&amp;width=720 720w,//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-left_eefd48be-b008-44ba-b069-c5aa261bdfae.jpg?v=1649866840&amp;width=940 940w,//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-left_eefd48be-b008-44ba-b069-c5aa261bdfae.jpg?v=1649866840 1000w
+                          " src="//develop-graymalin.myshopify.com/cdn/shop/products/aqua-glam-heart-diptych-left_eefd48be-b008-44ba-b069-c5aa261bdfae.jpg?v=1649866840&amp;width=533" sizes="(min-width: 1400px) 317px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)" alt="Aqua Glam Heart Diptych" class="motion-reduce" loading="lazy" width="1000" height="1499">
+                  </div>
+                </div>
+            </div>
+           </div>
         </div>
       
     </div>
