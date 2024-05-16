@@ -71,7 +71,7 @@
         {%- endif -%}
       </div>
     {%- endunless -%}
-    <slider-component class="slider-mobile-gutter">
+    {% comment %} <slider-component class="slider-mobile-gutter"> {% endcomment %}
       <ul
         class="grid-lines multicolumn-list contains-content-container grid grid--{{ section.settings.columns_mobile }}-col-tablet-down grid--{{ section.settings.columns_desktop }}-col-desktop{% if show_mobile_slider %} slider slider--mobile grid--peek{% endif %}"
         id="Slider-{{ section.id }}"
@@ -233,7 +233,7 @@
                 
                 <li
                     id="Slide-{{ section.id }}-{{ forloop.index }}"
-                    class="multicolumn-list__item grid__item {% if section.settings.swipe_on_mobile %} slider__slide{% endif %}{% if section.settings.column_alignment == 'center' %} center{% endif %}{{ empty_column }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                    class="multicolumn-list__item cb-image-overlay grid__item {% if section.settings.swipe_on_mobile %} slider__slide{% endif %}{% if section.settings.column_alignment == 'center' %} center{% endif %}{{ empty_column }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
                     {{ block.shopify_attributes }}
                     {% if settings.animations_reveal_on_scroll %}
                       data-cascade
@@ -293,7 +293,7 @@
                 {% if block.settings.show_text_box %}
                     <div class="banner__content banner__content--{{ block.settings.desktop_content_position }} page-width{% if block.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
                       <div class="banner__box content-container content-container--full-width-mobile color-{{ block.settings.color_scheme }} gradient">
-                        
+                            <div class="banner-box-content">
                             {% if  block.settings.caption != blank %}
                             <div class="banner__text rte {{ block.settings.text_style }}">
                                 <p>{{ block.settings.caption }}</p>
@@ -327,6 +327,7 @@
                                   </a>
                               </div>
                             {%  endif %}
+                          </div>
 
                       </div>
                   
@@ -343,7 +344,7 @@
         {%- endfor -%}
       </ul>
 
-      {%- if show_mobile_slider -%}
+      {% comment %} {%- if show_mobile_slider -%}
         <div class="slider-buttons no-js-hidden medium-hide">
           <button
             type="button"
@@ -368,9 +369,9 @@
             {% render 'icon-caret' %}
           </button>
         </div>
-      {%- endif -%}
-    </slider-component>
-    <div class="center{% if show_mobile_slider %} small-hide medium-hide{% endif %}">
+      {%- endif -%} {% endcomment %}
+    {% comment %} </slider-component> {% endcomment %}
+    {% comment %} <div class="center{% if show_mobile_slider %} small-hide medium-hide{% endif %}">
       {%- if section.settings.button_label != blank -%}
         <a
           class="button button--primary"
@@ -383,7 +384,7 @@
           {{ section.settings.button_label | escape }}
         </a>
       {%- endif -%}
-    </div>
+    </div> {% endcomment %}
   </div>
 </div>
 

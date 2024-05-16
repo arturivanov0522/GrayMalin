@@ -50,7 +50,16 @@
     {%- if block.settings.picker_type == 'button' -%}
 
     {% if option.name == 'Print Size' %}
+      {% comment %} 
+        sizes CSS value:
+          size-small
+          size-medium
+          size-large
+          size-x-large
+          size-oversized
+    {% endcomment %}
       <input
+        data-frame-size="size-large"
         type="radio"
         id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
         name="{{ option.name }}"
@@ -89,6 +98,7 @@
     {% else %}
 
     <input
+        data-url="{{ 'black-vert-v1.webp' | asset_url }}"
         type="radio"
         id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
         name="{{ option.name }}"
