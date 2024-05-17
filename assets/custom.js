@@ -112,40 +112,85 @@ $( document ).ready(function() {
        
           
 
-    //Product page main slider
-    $('.main-product-gallery').slick({
-        slidesToShow: 1,
-        slidesToScroll: 1,
-        arrows: false,
-        fade: false,
-        asNavFor: '.main-thubnails',
+  
+    if ($('.main-product-gallery').length) {
+        //Product page main slider
+        $('.main-product-gallery').slick({
+          slidesToShow: 1,
+          slidesToScroll: 1,
+          arrows: false,
+          fade: false,
+          asNavFor: '.main-thubnails',
+          responsive: [
+            {
+              breakpoint: 767,
+              settings: {
+                slidesToShow: 1,
+                dots: true
+              }
+            }
+          ]
+        });
+        //Product page main slider thumbnails
+        $('.main-thubnails').slick({
+          slidesToShow: 3,
+          slidesToScroll: 1,
+          asNavFor: '.main-product-gallery',
+          dots: false,
+          centerMode: false,
+          focusOnSelect: true
+        });
+        if (window.matchMedia("(max-width: 767px)").matches) {
+          $('.main-thubnails').slick('unslick');
+        }
+    }
+    //Favorite products slider
+    if ($('.favorite-products').length) {
+      $('.favorite-products .collection-list').slick({
+        slidesToShow: 4,
+        // slidesToScroll: 1,
+        dots: false,
+        infinite:true,
+        centerMode:false,
+        arrows: true,
+        prevArrow: $('.slider-button--prev'),
+        nextArrow: $('.slider-button--next'),
         responsive: [
           {
             breakpoint: 767,
             settings: {
-              slidesToShow: 1,
-              dots: true
+              slidesToShow: 1
             }
           }
         ]
       });
-      //Product page main slider thumbnails
-      $('.main-thubnails').slick({
-        slidesToShow: 3,
-        slidesToScroll: 1,
-        asNavFor: '.main-product-gallery',
-        dots: false,
-        centerMode: false,
-        focusOnSelect: true
-      });
+    }
       
-      if (window.matchMedia("(max-width: 767px)").matches) {
-        $('.main-thubnails').slick('unslick');
-      }
     //   $('.main-product-gallery .slide-wall-preview img').on('click',function(){
     //     $(this).insertAfter('body');
     //     $(this).data('action','zoom');
     //     $(this).trigger('click');
     //  })
+
+    //Destination search 
+
+    $('[data-search]').on('keyup', function() {
+      var searchVal = $(this).val();
+      var filterItems = $('[data-filter-item]');
+    
+      if ( searchVal != '' ) {
+        filterItems.addClass('hidden');
+        $('[data-filter-item][data-filter-name*="' + searchVal.toLowerCase() + '"]').removeClass('hidden');
+      } else {
+        filterItems.removeClass('hidden');
+      }
+    });
+
+    // $('#list li').each(function(){
+    //   var itemName = $(this).find('a').text().toLowerCase();
+    //     $(this).attr('data-filter-name',itemName)
+
+    // })
+
 });
 })(jQuery)

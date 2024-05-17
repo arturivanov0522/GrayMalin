@@ -265,7 +265,7 @@
             {% endif %}
                 <div
                 id="Banner-{{ block.id }}"
-                class="banner banner--content-align-center banner--content-align-mobile-center banner--{{ block.settings.image_height }}{% if block.settings.image_height == 'adapt' and block.settings.image != blank %} banner--adapt{% endif %}{% if block.settings.show_text_box == false %} banner--desktop-transparent{% endif %} scroll-trigger animate--fade-in"
+                class="banner banner--content-align-center {% if block.settings.box_hover%} box-by-hover {% endif %} banner--content-align-mobile-center banner--{{ block.settings.image_height }}{% if block.settings.image_height == 'adapt' and block.settings.image != blank %} banner--adapt{% endif %}{% if block.settings.show_text_box == false %} banner--desktop-transparent{% endif %} scroll-trigger animate--fade-in"
                 >
                 {%- if block.settings.image != blank -%}
                     <div class="banner__media media{% if block.settings.image == blank %} placeholder{% endif %}{% if block.settings.image_behavior != 'none' %} animate--{{ block.settings.image_behavior }}{% endif %}scroll-trigger animate--fade-in">
@@ -334,7 +334,11 @@
                     </div>
                 {% endif %}
                   </div>
-          
+                  {% if block.settings.below_card %}
+                    <div class="heading-below-banner">
+                      {{ block.settings.heading }}
+                    </div>
+                  {% endif %}
 
             </li>
 
@@ -883,7 +887,18 @@
                 "default": true,
                 "label": "t:sections.image-banner.settings.show_text_box.label"
               },
-            
+              {
+                "type": "checkbox",
+                "id": "box_hover",
+                "default": false,
+                "label": "Show the box on mouseover"
+              },
+              {
+                "type": "checkbox",
+                "id": "below_card",
+                "default": false,
+                "label": "Show the card title below the image"
+              },
               {
                 "type": "inline_richtext",
                 "id": "caption",
