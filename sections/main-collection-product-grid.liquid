@@ -154,65 +154,92 @@
             </div>
           </div>
         {%- else -%}
-          <div class="collection{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}">
-            <div class="loading-overlay gradient"></div>
-            <ul
-              id="product-grid"
-              data-id="{{ section.id }}"
-              class="
-                grid product-grid grid--{{ section.settings.columns_mobile }}-col-tablet-down
-                grid--{{ section.settings.columns_desktop }}-col-desktop
-              "
+          <div class="multicolumn grid-block color-{{ section.settings.color_scheme }} gradient background-1 no-heading">
+            <div
+              class="collection full-width section-{{ section.id }}-padding isolate{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+              {% if settings.animations_reveal_on_scroll %}
+                data-cascade
+              {% endif %}
             >
-              {%- for product in collection.products -%}
-                {% assign product_loop_index = forloop.index %}
-                {% assign lazy_load = false %}
-                {%- if forloop.index > 2 -%}
-                  {%- assign lazy_load = true -%}
-                {%- endif -%}
+              <div class="loading-overlay gradient"></div>
+              <ul
+                class="grid-lines multicolumn-list contains-content-container grid grid--{{ section.settings.columns_mobile }}-col-tablet-down grid--{{ section.settings.columns_desktop }}-col-desktop"
+                id="product-grid"
+                data-id="{{ section.id }}"
+                role="list"
+              >
+                {%- for product in collection.products -%}
+                  {% assign product_loop_index = forloop.index %}
+                  {% assign lazy_load = false %}
+                  {%- if forloop.index > 2 -%}
+                    {%- assign lazy_load = true -%}
+                  {%- endif -%}
 
-                {% comment %}
-                  Logic for collection page callouts goes here.
-                  Compare the current loop index and the callout's grid_position field
-                {% endcomment %}
-                {%- for gc in metafields_graymalin.grid_callouts.value -%}
-                  {% if product_loop_index == gc.grid_position %}
-                    {%-
-                      render 'collection-grid-callout',
-                      grid_callout: gc,
-                      classes: 'grid__item'
-                      animate: true,
-                      reveal: data-cascade style="--animation-order: {{ forloop.index }};"
-                    -%}
-                    {% break %}
-                  {% endif %}
+                  {% comment %}
+                    Logic for collection page callouts goes here.
+                    Compare the current loop index and the callout's grid_position field
+                  {% endcomment %}
+                  {%- for gc in metafields_graymalin.grid_callouts.value -%}
+                    {% if product_loop_index == gc.grid_position %}
+                      {%-
+                        render 'collection-grid-callout',
+                        grid_callout: gc,
+                        classes: 'grid__item'
+                        animate: true,
+                        reveal: data-cascade style="--animation-order: {{ forloop.index }};"
+                      -%}
+                      {% break %}
+                    {% endif %}
+                  {%- endfor -%}
+
+                  <li
+                    id="Slide-{{ section.id }}-{{ forloop.index }}"
+                    class="multicolumn-list__item product-block grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                    {% if settings.animations_reveal_on_scroll %}
+                      data-cascade
+                      style="--animation-order: {{ forloop.index }};"
+                    {% endif %}
+                  >
+                    <div
+                      class="scroll-trigger animate--slide-in"
+                      data-cascade
+                      style="--animation-order: {{ forloop.index }};"
+                    >
+                      {%- liquid
+                        assign is_vertical = false
+                        if product.metafields['Photography Data']['Orientation']
+                          if product.metafields['Photography Data']['Orientation'] == 'vertical'
+                            assign is_vertical = true
+                          endif
+                        endif
+
+                        assign arrangement = 'default'
+                        if product.metafields['Photography Data']['Panel Arrangement']
+                          assign arrangement = product.metafields['Photography Data']['Panel Arrangement']
+                        endif
+                      -%}
+                      {% render 'card-product',
+                        card_product: product,
+                        media_aspect_ratio: section.settings.image_ratio,
+                        image_shape: section.settings.image_shape,
+                        show_secondary_image: section.settings.show_secondary_image,
+                        show_vendor: section.settings.show_vendor,
+                        show_rating: section.settings.show_rating,
+                        lazy_load: lazy_load,
+                        show_quick_add: section.settings.enable_quick_add,
+                        section_id: section.id,
+                        vertical_image: is_vertical,
+                        arrangement: arrangement
+                      %}
+                    </div>
+                  </li>
                 {%- endfor -%}
+              </ul>
 
-                <li
-                  class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
-                  {% if settings.animations_reveal_on_scroll %}
-                    data-cascade
-                    style="--animation-order: {{ forloop.index }};"
-                  {% endif %}
-                >
-                  {% render 'card-product',
-                    card_product: product,
-                    media_aspect_ratio: section.settings.image_ratio,
-                    image_shape: section.settings.image_shape,
-                    show_secondary_image: section.settings.show_secondary_image,
-                    show_vendor: section.settings.show_vendor,
-                    show_rating: section.settings.show_rating,
-                    lazy_load: lazy_load,
-                    show_quick_add: section.settings.enable_quick_add,
-                    section_id: section.id
-                  %}
-                </li>
-              {%- endfor -%}
-            </ul>
-
-            {%- if paginate.pages > 1 -%}
-              {% render 'pagination', paginate: paginate, anchor: '' %}
-            {%- endif -%}
+              {%- if paginate.pages > 1 -%}
+                {% render 'pagination', paginate: paginate, anchor: '' %}
+              {%- endif -%}
+            </div>
           </div>
         {%- endif -%}
       </div>
@@ -272,9 +299,13 @@
         {
           "value": "square",
           "label": "t:sections.main-collection-product-grid.settings.image_ratio.options__3.label"
+        },
+        {
+          "value": "natural",
+          "label": "Natural"
         }
       ],
-      "default": "adapt",
+      "default": "natural",
       "label": "t:sections.main-collection-product-grid.settings.image_ratio.label"
     },
     {

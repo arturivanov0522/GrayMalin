@@ -13,93 +13,95 @@
 <div class="flag-sale">
   25% OFF WITH CODE <strong>SUMMER</strong>
 </div>
+
 {%- unless product.has_only_default_variant -%}
-    {%- if block.settings.picker_type == 'button' -%}
-      <variant-radios
-        id="variant-radios-{{ section.id }}"
-        class="no-js-hidden"
-        data-section="{{ section.id }}"
-        data-url="{{ product.url }}"
-        {% if update_url == false %}
-          data-update-url="false"
-        {% endif %}
-        {{ block.shopify_attributes }}
-      >
-        {%- for option in product.options_with_values -%}
-          <fieldset class="js product-form__input option-container option-{{ option.name | replace: " ", "-" | downcase }}">
-            <legend class="form__label">Step 1: {{ option.name }}</legend>
-            <p class="design-tip"><em>Design Tip: Small is perfect for a bathroom or gallery wall</em></p>
-            {% render 'product-options-extended', product: product, option: option, block: block %}
-          </fieldset>
-        {%- endfor -%}
-        <script type="application/json">
-          {{ product.variants | json }}
-        </script>
-      </variant-radios>
-    {%- endif -%}
-  {%- endunless -%}
+  <variant-radios
+    id="variant-radios-{{ section.id }}"
+    class="no-js-hidden"
+    data-section="{{ section.id }}"
+    data-url="{{ product.url }}"
+    {% if update_url == false %}
+      data-update-url="false"
+    {% endif %}
+    {{ block.shopify_attributes }}
+  >
+    {%- for option in product.options_with_values -%}
+      <fieldset class="js product-form__input option-container option-{{ option.name | replace: " ", "-" | downcase }}">
+        <legend class="form__label">Step {{ forloop.index }}: {{ option.name }}</legend>
+        {%- assign option_downcased = option.name | downcase -%}
+        {%- if option_downcased contains 'print size' -%}
+          <p class="design-tip"><em>Design Tip: Small is perfect for a bathroom or gallery wall</em></p>
+        {%- endif -%}
+        {% render 'product-options-extended', product: product, option: option, block: block %}
+      </fieldset>
+    {%- endfor -%}
+    <script type="application/json">
+      {{ product.variants | json }}
+    </script>
+  </variant-radios>
+{%- endunless -%}
   
-  <!-- option GLare -->
-  <div class="option-glare">
-    <div class="input-block">
-      <input type="checkbox" id="anti-glare" name="anti-glare">
-      <label for="anti-glare"> </label>
-    </div>
-    <div class="glare-price">
-    + $200
+<!-- option GLare -->
+<div class="option-glare">
+  <div class="input-block">
+    <input type="checkbox" id="anti-glare" name="anti-glare">
+    <label for="anti-glare"> </label>
+  </div>
+  <div class="glare-price">
+  + $200
+  </div>
+</div>
+
+<noscript class="product-form__noscript-wrapper-{{ section.id }}">
+  <div class="product-form__input{% if product.has_only_default_variant %} hidden{% endif %}">
+    <label class="form__label" for="Variants-{{ section.id }}">
+      {{- 'products.product.product_variants' | t -}}
+    </label>
+    <div class="select">
+      <select
+        name="id"
+        id="Variants-{{ section.id }}"
+        class="select__select"
+        form="{{ product_form_id }}"
+      >
+        {%- for variant in product.variants -%}
+          <option
+            {% if variant == product.selected_or_first_available_variant %}
+              selected="selected"
+            {% endif %}
+            {% if variant.available == false %}
+              disabled
+            {% endif %}
+            value="{{ variant.id }}"
+          >
+            {%- liquid
+              echo variant.title
+              echo variant.price | money | strip_html | prepend: ' - '
+              if variant.available == false
+                echo 'products.product.sold_out' | t | prepend: ' - '
+              endif
+              if variant.quantity_rule.increment > 1
+                echo 'products.product.quantity.multiples_of' | t: quantity: variant.quantity_rule.increment | prepend: ' - '
+              endif
+              if variant.quantity_rule.min > 1
+                echo 'products.product.quantity.minimum_of' | t: quantity: variant.quantity_rule.min | prepend: ' - '
+              endif
+              if variant.quantity_rule.max != null
+                echo 'products.product.quantity.maximum_of' | t: quantity: variant.quantity_rule.max | prepend: ' - '
+              endif
+              # TODO: enable theme-check once `item_count_for_variant` is accepted as valid filter
+              # theme-check-disable
+              assign cart_quantity = cart | item_count_for_variant: variant.id
+              # theme-check-enable
+              if cart_quantity > 0
+                echo 'products.product.quantity.in_cart_html' | t: quantity: cart_quantity | prepend: ' - '
+              endif
+            -%}
+          </option>
+        {%- endfor -%}
+      </select>
+      {% render 'icon-caret' %}
     </div>
   </div>
-
-  <noscript class="product-form__noscript-wrapper-{{ section.id }}">
-    <div class="product-form__input{% if product.has_only_default_variant %} hidden{% endif %}">
-      <label class="form__label" for="Variants-{{ section.id }}">
-        {{- 'products.product.product_variants' | t -}}
-      </label>
-      <div class="select">
-        <select
-          name="id"
-          id="Variants-{{ section.id }}"
-          class="select__select"
-          form="{{ product_form_id }}"
-        >
-          {%- for variant in product.variants -%}
-            <option
-              {% if variant == product.selected_or_first_available_variant %}
-                selected="selected"
-              {% endif %}
-              {% if variant.available == false %}
-                disabled
-              {% endif %}
-              value="{{ variant.id }}"
-            >
-              {%- liquid
-                echo variant.title
-                echo variant.price | money | strip_html | prepend: ' - '
-                if variant.available == false
-                  echo 'products.product.sold_out' | t | prepend: ' - '
-                endif
-                if variant.quantity_rule.increment > 1
-                  echo 'products.product.quantity.multiples_of' | t: quantity: variant.quantity_rule.increment | prepend: ' - '
-                endif
-                if variant.quantity_rule.min > 1
-                  echo 'products.product.quantity.minimum_of' | t: quantity: variant.quantity_rule.min | prepend: ' - '
-                endif
-                if variant.quantity_rule.max != null
-                  echo 'products.product.quantity.maximum_of' | t: quantity: variant.quantity_rule.max | prepend: ' - '
-                endif
-                # TODO: enable theme-check once `item_count_for_variant` is accepted as valid filter
-                # theme-check-disable
-                assign cart_quantity = cart | item_count_for_variant: variant.id
-                # theme-check-enable
-                if cart_quantity > 0
-                  echo 'products.product.quantity.in_cart_html' | t: quantity: cart_quantity | prepend: ' - '
-                endif
-              -%}
-            </option>
-          {%- endfor -%}
-        </select>
-        {% render 'icon-caret' %}
-      </div>
-    </div>
-  </noscript>
+</noscript>
   
