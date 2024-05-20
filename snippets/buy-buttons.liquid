@@ -92,7 +92,7 @@
                 {{ 'products.product.add_to_cart' | t }}
               {%- endif -%}
             </span>
-            <span class="cb-current-price">$ 4340</span>
+            <span class="cb-current-price">{{ product.selected_or_first_available_variant.price | money_with_currency }}</span>
             {%- render 'loading-spinner' -%}
           </button>
           {%- if show_dynamic_checkout -%}
