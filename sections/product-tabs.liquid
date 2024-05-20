@@ -3,7 +3,60 @@
 {%- assign tabs_dimensions_care = pdp_tabs['dimensions-care'] -%}
 {%- assign tabs_shipping_delivery = pdp_tabs['shipping-delivery'] -%}
 
-<div>
+<div class="product-tabs-section">
+  <div class="product-tabs-container">
+    <div class="tabs-buttons-block">
+    {%- if product.description != blank -%}
+      <div class="tab-button" aria-controls="tab-description" aria-expanded="true">
+        <span>Description</span>
+        <div><span>-</span></div>
+      </div>
+    {%- endif -%}
+
+    {%- if product.type == 'photography' and tabs_framing_sizing.button != blank -%}
+      <div class="tab-button" aria-controls="tab-framing-sizing" aria-expanded="false">
+        <span>{{ tabs_framing_sizing.button }}</span>
+        <div><span>+</span></div>
+      </div>
+    {%- elsif tabs_dimensions_care.button != blank -%}
+      <div class="tab-button" aria-controls="tab-dimensions-care" aria-expanded="false">
+        <span>{{ tabs_dimensions_care.button }}</span>
+        <div><span>+</span></div>
+      </div>
+    {%- endif -%}
+
+    {%- if tabs_shipping_delivery.button != blank -%}
+      <div class="tab-button" aria-controls="tab-shipping-delivery" aria-expanded="false">
+        <span>{{ tabs_shipping_delivery.button }}</span>
+        <div><span>+</span></div>
+      </div>
+    {%- endif -%}  
+    </div>
+    <div class="tabs-content-block">
+
+      {%- if product.description != blank -%}
+        <div id="tab-description" class="tab-content" aria-hidden="false">{{ product.description }}</div>
+      {%- endif -%}
+      {%- if product.type == 'photography' and tabs_framing_sizing.button != blank -%}
+        <div class="tab-content" id="tab-framing-sizing" aria-hidden="true">{{ tabs_framing_sizing.content | metafield_tag }}</div>
+      {%- elsif tabs_dimensions_care.button != blank -%}
+        <div class="tab-content" id="tab-dimensions-care" aria-hidden="true">{{ tabs_dimensions_care.content | metafield_tag }}</div>
+      {%- endif -%}
+
+      {%- if tabs_shipping_delivery.button != blank -%}
+        <div class="tab-content" id="tab-shipping-delivery" aria-hidden="true">{{ tabs_shipping_delivery.content | metafield_tag }}</div>
+      {%- endif -%}  
+    </div>
+  </div>
+
+  <div>
+ 
+  </div>
+</div>
+
+
+
+{% comment %} <div>
   <div>
     {%- if product.description != blank -%}
       <button aria-controls="tab-description" aria-expanded="true">Description</button>
@@ -35,7 +88,8 @@
       <div id="tab-shipping-delivery" aria-hidden="true">{{ tabs_shipping_delivery.content | metafield_tag }}</div>
     {%- endif -%}
   </div>
-</div>
+</div> {% endcomment %}
+
 
 {% schema %}
 {
