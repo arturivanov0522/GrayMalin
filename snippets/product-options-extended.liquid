@@ -15,20 +15,20 @@
   %}
 {% endcomment %}
 
-
 {%- liquid
     assign variants_available_arr = product.variants | map: 'available'
     assign variants_option1_arr = product.variants | map: 'option1'
     assign variants_option2_arr = product.variants | map: 'option2'
     assign variants_option3_arr = product.variants | map: 'option3'
-  
+
     assign product_form_id = 'product-form-' | append: section.id
-  -%}
-  
-  {%- for value in option.values -%}
+-%}
+
+{%- for value in option.values -%}
     {%- liquid
+      assign value_downcased = value | downcase
       assign option_disabled = true
-  
+
       for option1_name in variants_option1_arr
         case option.position
           when 1
@@ -46,79 +46,136 @@
         endcase
       endfor
     -%}
-  
-    {%- if block.settings.picker_type == 'button' -%}
 
-    {% if option.name == 'Print Size' %}
-      {% comment %} 
-        sizes CSS value:
-          size-small
-          size-medium
-          size-large
-          size-x-large
-          size-oversized
-    {% endcomment %}
-      <input
-        data-frame-size="size-large"
-        type="radio"
-        id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
-        name="{{ option.name }}"
-        value="{{ value | escape }}"
-        form="{{ product_form_id }}"
-        {% if option.selected_value == value %}
-          checked
-        {% endif %}
-        {% if option_disabled %}
-          class="disabled"
-        {% endif %}
-      >
-      <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}" class="frame-option">
-        <div class="option-name">
-            <div class="name">
-                SMALL
-            </div>
-            <div class="value">
-                {{ value -}}
-            </div>
-        </div>
-        <div class="edition">
-            <span>Edition of </span><span>20</span>
-             <div class="hint-block">
-                <div class="hint" data-hint="some-option-id-01">?</div>
+    {%- assign option_downcased = option.name | downcase -%}
+    {% if option_downcased == 'print size' %}
+        {%- assign size_class = 'size-large' -%}
+        {%- assign size_title = '' -%}
+        {%- case value -%}
+            {%- when '11.5" x 17" (x2)' -%}
+                {%- assign size_class = 'size-small' -%}
+                {%- assign size_title = 'small' -%}
+            {%- when '18" x 27" (x2)' -%}
+                {%- assign size_class = 'size-medium' -%}
+            {%- assign size_title = 'medium' -%}
+            {%- when '24" x 36" (x2)' -%}
+                {%- assign size_class = 'size-large' -%}
+            {%- assign size_title = 'large' -%}
+            {%- when '30" x 45" (x2)' -%}
+                {%- assign size_class = 'size-x-large' -%}
+            {%- assign size_title = 'x-large' -%}
+            {%- when '36" x 54" (x2)' -%}
+                {%- assign size_class = 'size-oversized' -%}
+            {%- assign size_title = 'oversized' -%}
+        {%- endcase -%}
+
+        <input
+          data-frame-size="{{ size_class }}"
+          type="radio"
+          id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+          name="{{ option.name }}"
+          value="{{ value | escape }}"
+          form="{{ product_form_id }}"
+          {% if option.selected_value == value %}
+            checked
+          {% endif %}
+          {% if option_disabled %}
+            class="disabled"
+          {% endif %}
+        >
+        <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}" class="frame-option">
+          <div class="option-name">
+              <div class="name">
+                  {{ size_title | capitalize }}
               </div>
-              <div class="hint-description" data-hint-desc="some-option-id-01">
-                This print's first edition is sold out. For a limited time, you can purchase a second edition of this print, which includes the signature of Gray Malin.
+              <div class="value">
+                  {{ value -}}
               </div>
-        </div>
-        <div class="option-price">
-            $1899.00
-        </div>
-        <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
-      </label>
+          </div>
+          <div class="edition">
+              <span>Edition of </span><span>20</span>
+               <div class="hint-block">
+                  <div class="hint" data-hint="some-option-id-01">?</div>
+                </div>
+                <div class="hint-description" data-hint-desc="some-option-id-01">
+                  This print's first edition is sold out. For a limited time, you can purchase a second edition of this print, which includes the signature of Gray Malin.
+                </div>
+          </div>
+          <div class="option-price">
+              $1899.00
+          </div>
+          <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
+        </label>
+    {% elsif option_downcased == 'framing' %}
+        {%- if value_downcased contains 'anti-glare'-%}
+            {%- continue -%}
+        {%- endif -%}
+        {%- liquid
+            assign value_downcased = value | downcase
+            if value_downcased == 'print only'
+                assign value_downcased = 'no'
+            endif
+
+            assign swatch_class = value_downcased | append: '-frame'
+            assign url = value_downcased | append: '-vert-v1.webp'
+            assign url_ns = value_downcased | append: '-vert-ns-v1.webp'
+
+            if value_downcased == 'no'
+                assign url = value_downcased | append: '-frame-vert-v1.webp'
+                assign url_ns = value_downcased | append: '-frame-vert-ns-v1.webp'
+            endif
+        -%}
+        <input
+            data-url="{{ url | asset_url }}"
+            data-url-ns="{{ url_ns |  asset_url }}"
+            type="radio"
+            id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+            name="{{ option.name }}"
+            value="{{ value | escape }}"
+            form="{{ product_form_id }}"
+            {% if option.selected_value == value %}
+                checked
+            {% endif %}
+            {% if option_disabled %}
+                class="disabled"
+            {% endif %}
+        >
+        <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}" data-value="{{ value }}"  class="{{ swatch_class }}"></label>
+        <span class="option-title">{{ value }}</span>
     {% else %}
-
-    <input
-        data-url="{{ 'black-vert-v1.webp' | asset_url }}"
-        type="radio"
-        id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
-        name="{{ option.name }}"
-        value="{{ value | escape }}"
-        form="{{ product_form_id }}"
-        {% if option.selected_value == value %}
-          checked
-         
-        {% endif %}
-        {% if option_disabled %}
-          class="disabled"
-        {% endif %}
-      >
-      <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}" data-value="{{ value }}"  class=" natural-frame">
-        
-        
-      </label>
-      <span class="option-title">{{ value }}</span>
+        {%- if block.settings.picker_type == 'button' -%}
+            <input
+                type="radio"
+                id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+                name="{{ option.name }}"
+                value="{{ value | escape }}"
+                form="{{ product_form_id }}"
+                {% if option.selected_value == value %}
+                    checked
+                {% endif %}
+                {% if option_disabled %}
+                    class="disabled"
+                {% endif %}
+            >
+            <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}">
+                {{ value -}}
+                <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
+            </label>
+        {%- elsif block.settings.picker_type == 'dropdown' -%}
+            <option
+                value="{{ value | escape }}"
+                {% if option.selected_value == value %}
+                    selected="selected"
+                {% endif %}
+            >
+                {% if option_disabled -%}
+                    {{- 'products.product.value_unavailable' | t: option_value: value -}}
+                {%- else -%}
+                    {{- value -}}
+                {%- endif %}
+            </option>
+        {%- endif -%}
     {% endif %}
-    
-    {%- endif -%}
-  {%- endfor -%}
+
+{%- endfor -%}
   
