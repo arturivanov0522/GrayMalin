@@ -192,9 +192,16 @@
                     {% endif %}
                   {%- endfor -%}
 
+                  
+                  {%- liquid
+                    assign is_framing = false
+                    if product.metafields['Photography Data']['Orientation']
+                      assign is_framing = true
+                    endif
+                  -%}
                   <li
                     id="Slide-{{ section.id }}-{{ forloop.index }}"
-                    class="multicolumn-list__item product-block grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                    class="multicolumn-list__item {% if is_framing %} frame-product {% else %} default-product {% endif %}  product-block grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
                     {% if settings.animations_reveal_on_scroll %}
                       data-cascade
                       style="--animation-order: {{ forloop.index }};"
