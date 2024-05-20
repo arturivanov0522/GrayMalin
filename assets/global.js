@@ -1130,8 +1130,10 @@ class VariantSelects extends HTMLElement {
         }
 
         const price = document.getElementById(`price-${this.dataset.section}`);
-
         if (price) price.classList.remove('hidden');
+
+        const priceVal = document.getElementById(`price-${this.dataset.section}`).querySelector('.price__regular .price-item').innerHTML;
+        if (priceVal) document.querySelector('.cb-current-price').innerHTML = priceVal;
 
         if (inventoryDestination) inventoryDestination.classList.toggle('hidden', inventorySource.innerText === '');
 
