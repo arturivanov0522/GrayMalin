@@ -1,20 +1,6 @@
 {{ 'section-multicolumn.css' | asset_url | stylesheet_tag }}
 {{ 'component-slider.css' | asset_url | stylesheet_tag }}
 
-<!-- product block -->
-{% comment %} {{ 'section-main-product.css' | asset_url | stylesheet_tag }}
-{{ 'section-featured-product.css' | asset_url | stylesheet_tag }}
-{{ 'component-accordion.css' | asset_url | stylesheet_tag }}
-{{ 'component-price.css' | asset_url | stylesheet_tag }}
-{{ 'component-deferred-media.css' | asset_url | stylesheet_tag }}
-{{ 'component-rating.css' | asset_url | stylesheet_tag }}
-{{ 'component-volume-pricing.css' | asset_url | stylesheet_tag }}
-
-<script src="{{ 'product-info.js' | asset_url }}" defer="defer"></script>
-<script src="{{ 'show-more.js' | asset_url }}" defer="defer"></script>
-<script src="{{ 'price-per-item.js' | asset_url }}" defer="defer"></script>
-<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script> {% endcomment %}
-
 {{ 'template-collection.css' | asset_url | stylesheet_tag }}
 {{ 'component-card.css' | asset_url | stylesheet_tag }}
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
@@ -22,9 +8,6 @@
 {{ 'quick-add.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
-<!-- end product block-->
-
-
 
 <!-- image banner -->
 {{ 'section-image-banner.css' | asset_url | stylesheet_tag }}
@@ -71,324 +54,275 @@
         {%- endif -%}
       </div>
     {%- endunless -%}
-    {% comment %} <slider-component class="slider-mobile-gutter"> {% endcomment %}
-      <ul
-        class="grid-lines multicolumn-list contains-content-container grid grid--{{ section.settings.columns_mobile }}-col-tablet-down grid--{{ section.settings.columns_desktop }}-col-desktop{% if show_mobile_slider %} slider slider--mobile grid--peek{% endif %}"
-        id="Slider-{{ section.id }}"
-        role="list"
-      >
-        {%- liquid
-          assign highest_ratio = 0
-          for block in section.blocks
-            if block.settings.image.aspect_ratio > highest_ratio
-              assign highest_ratio = block.settings.image.aspect_ratio
-            endif
-          endfor
-        -%}
-        {%- for block in section.blocks -%}
-          {%- assign empty_column = '' -%}
-          {%- if block.settings.image == blank
-            and block.settings.title == blank
-            and block.settings.text == blank
-            and block.settings.link_label == blank
-          -%}
-            {%- assign empty_column = ' multicolumn-list__item--empty' -%}
-          {%- endif -%}
-          {% case block.type %}
-            <!-- =============== COLUMN default =============== -->
-            {% when 'column' %}
 
+    <ul
+      class="grid-lines multicolumn-list contains-content-container grid grid--{{ section.settings.columns_mobile }}-col-tablet-down grid--{{ section.settings.columns_desktop }}-col-desktop{% if show_mobile_slider %} slider slider--mobile grid--peek{% endif %}"
+      id="Slider-{{ section.id }}"
+      role="list"
+    >
+      {%- liquid
+        assign highest_ratio = 0
+        for block in section.blocks
+          if block.settings.image.aspect_ratio > highest_ratio
+            assign highest_ratio = block.settings.image.aspect_ratio
+          endif
+        endfor
+      -%}
+
+      {%- for block in section.blocks -%}
+        {%- assign empty_column = '' -%}
+        {%- if block.settings.image == blank
+          and block.settings.title == blank
+          and block.settings.text == blank
+          and block.settings.link_label == blank
+        -%}
+          {%- assign empty_column = ' multicolumn-list__item--empty' -%}
+        {%- endif -%}
+
+        {% case block.type %}
+          <!-- =============== COLUMN default =============== -->
+          {% when 'column' %}
+
+          <li
+              id="Slide-{{ section.id }}-{{ forloop.index }}"
+              class="multicolumn-list__item grid__item{% if section.settings.swipe_on_mobile %} slider__slide{% endif %}{% if section.settings.column_alignment == 'center' %} center{% endif %}{{ empty_column }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+              {{ block.shopify_attributes }}
+              {% if settings.animations_reveal_on_scroll %}
+                data-cascade
+                style="--animation-order: {{ forloop.index }};"
+              {% endif %}
+            >
+              <div class="multicolumn-card content-container">
+                {%- if block.settings.image != blank -%}
+                  {% if section.settings.image_ratio == 'adapt' or section.settings.image_ratio == 'circle' %}
+                    {% assign spaced_image = true %}
+                  {% endif %}
+                  <div class="multicolumn-card__image-wrapper multicolumn-card__image-wrapper--{{ section.settings.image_width }}-width{% if section.settings.image_width != 'full' or spaced_image %} multicolumn-card-spacing{% endif %}">
+                    <div
+                      class="media media--transparent media--{{ section.settings.image_ratio }}"
+                      {% if section.settings.image_ratio == 'adapt' %}
+                        style="padding-bottom: {{ 1 | divided_by: highest_ratio | times: 100 }}%;"
+                      {% endif %}
+                    >
+                      {%- liquid
+                        assign number_of_columns = section.settings.columns_desktop
+                        assign number_of_columns_mobile = section.settings.columns_mobile
+                        assign grid_space_desktop = number_of_columns | minus: 1 | times: settings.spacing_grid_horizontal | plus: 100 | append: 'px'
+                        assign grid_space_tablet = number_of_columns_mobile | minus: 1 | times: settings.spacing_grid_horizontal | plus: 100 | append: 'px'
+                        assign grid_space_mobile = number_of_columns_mobile | minus: 1 | times: settings.spacing_grid_horizontal | divided_by: 2 | plus: 30 | append: 'px'
+                        if section.settings.image_width == 'half'
+                          assign image_width = 0.5
+                        elsif section.settings.image_width == 'third'
+                          assign image_width = 0.33
+                        else
+                          assign image_width = 1
+                        endif
+                      -%}
+                      {% capture sizes %}
+                        (min-width: {{ settings.page_width }}px) calc(({{ settings.page_width }}px - {{ grid_space_desktop }}) * {{ image_width }} /  {{ number_of_columns }}),
+                        (min-width: 990px) calc((100vw - {{ grid_space_desktop }}) * {{ image_width }} / {{ number_of_columns }}),
+                        (min-width: 750px) calc((100vw - {{ grid_space_tablet }}) * {{ image_width }} / {{ number_of_columns_mobile }}),
+                        calc((100vw - {{ grid_space_mobile }}) * {{ image_width }} / {{ number_of_columns_mobile }})
+                      {% endcapture %}
+                      {{
+                        block.settings.image
+                        | image_url: width: 3200
+                        | image_tag:
+                          widths: '50, 75, 100, 150, 200, 300, 400, 500, 750, 1000, 1250, 1500, 1750, 2000, 2250, 2500, 2750, 3000, 3200',
+                          sizes: sizes,
+                          class: 'multicolumn-card__image'
+                      }}
+                    </div>
+                  </div>
+                {%- endif -%}
+
+                <div class="multicolumn-card__info">
+                  {%- if block.settings.link_label != blank -%}
+                    <a
+                      class="link animate-arrow"
+                      {% if block.settings.link == blank %}
+                        role="link" aria-disabled="true"
+                      {% else %}
+                        href="{{ block.settings.link }}"
+                      {% endif %}
+                    >
+                      {{- block.settings.link_label | escape -}}
+                      <span class="icon-wrap">&nbsp;{% render 'icon-arrow' %}</span></a
+                    >
+                  {%- endif -%}
+                  {%- if block.settings.title != blank -%}
+                    <h3 class="inline-richtext">{{ block.settings.title }}</h3>
+                  {%- endif -%}
+                  {%- if block.settings.text != blank -%}
+                    <div class="rte">{{ block.settings.text }}</div>
+                  {%- endif -%}
+
+                </div>
+              </div>
+            </li>
+          <!-- =============== Product =============== -->
+          {% when  'product' %}
             <li
-                id="Slide-{{ section.id }}-{{ forloop.index }}"
-                class="multicolumn-list__item grid__item{% if section.settings.swipe_on_mobile %} slider__slide{% endif %}{% if section.settings.column_alignment == 'center' %} center{% endif %}{{ empty_column }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
-                {{ block.shopify_attributes }}
-                {% if settings.animations_reveal_on_scroll %}
+              id="Slide-{{ section.id }}-{{ forloop.index }}"
+              class="multicolumn-list__item product-block grid__item{% if section.settings.swipe_on_mobile %} slider__slide{% endif %}{% if section.settings.column_alignment == 'center' %} center{% endif %}{{ empty_column }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+              {{ block.shopify_attributes }}
+              {% if settings.animations_reveal_on_scroll %}
                   data-cascade
                   style="--animation-order: {{ forloop.index }};"
-                {% endif %}
+              {% endif %}
+            >
+              {%- assign product_form_id = 'product-form-' | append: block.id -%}
+              {%- liquid
+                assign product = block.settings.product
+
+                if block.settings.media_size == 'large'
+                  assign media_width = 0.65
+                elsif block.settings.media_size == 'medium'
+                  assign media_width = 0.55
+                elsif block.settings.media_size == 'small'
+                  assign media_width = 0.45
+                endif
+              -%}
+
+              <div
+                class="scroll-trigger animate--slide-in"
+                data-cascade
+                style="--animation-order: {{ forloop.index }};"
               >
-                <div class="multicolumn-card content-container">
-                  {%- if block.settings.image != blank -%}
-                    {% if section.settings.image_ratio == 'adapt' or section.settings.image_ratio == 'circle' %}
-                      {% assign spaced_image = true %}
-                    {% endif %}
-                    <div class="multicolumn-card__image-wrapper multicolumn-card__image-wrapper--{{ section.settings.image_width }}-width{% if section.settings.image_width != 'full' or spaced_image %} multicolumn-card-spacing{% endif %}">
-                      <div
-                        class="media media--transparent media--{{ section.settings.image_ratio }}"
-                        {% if section.settings.image_ratio == 'adapt' %}
-                          style="padding-bottom: {{ 1 | divided_by: highest_ratio | times: 100 }}%;"
-                        {% endif %}
-                      >
-                        {%- liquid
-                          assign number_of_columns = section.settings.columns_desktop
-                          assign number_of_columns_mobile = section.settings.columns_mobile
-                          assign grid_space_desktop = number_of_columns | minus: 1 | times: settings.spacing_grid_horizontal | plus: 100 | append: 'px'
-                          assign grid_space_tablet = number_of_columns_mobile | minus: 1 | times: settings.spacing_grid_horizontal | plus: 100 | append: 'px'
-                          assign grid_space_mobile = number_of_columns_mobile | minus: 1 | times: settings.spacing_grid_horizontal | divided_by: 2 | plus: 30 | append: 'px'
-                          if section.settings.image_width == 'half'
-                            assign image_width = 0.5
-                          elsif section.settings.image_width == 'third'
-                            assign image_width = 0.33
-                          else
-                            assign image_width = 1
-                          endif
-                        -%}
-                        {% capture sizes %}
-                          (min-width: {{ settings.page_width }}px) calc(({{ settings.page_width }}px - {{ grid_space_desktop }}) * {{ image_width }} /  {{ number_of_columns }}),
-                          (min-width: 990px) calc((100vw - {{ grid_space_desktop }}) * {{ image_width }} / {{ number_of_columns }}),
-                          (min-width: 750px) calc((100vw - {{ grid_space_tablet }}) * {{ image_width }} / {{ number_of_columns_mobile }}),
-                          calc((100vw - {{ grid_space_mobile }}) * {{ image_width }} / {{ number_of_columns_mobile }})
-                        {% endcapture %}
-                        {{
-                          block.settings.image
-                          | image_url: width: 3200
-                          | image_tag:
-                            widths: '50, 75, 100, 150, 200, 300, 400, 500, 750, 1000, 1250, 1500, 1750, 2000, 2250, 2500, 2750, 3000, 3200',
-                            sizes: sizes,
-                            class: 'multicolumn-card__image'
-                        }}
-                      </div>
-                    </div>
-                  {%- endif -%}
-                  
-                  <div class="multicolumn-card__info">
-                    {%- if block.settings.link_label != blank -%}
-                      <a
-                        class="link animate-arrow"
-                        {% if block.settings.link == blank %}
-                          role="link" aria-disabled="true"
-                        {% else %}
-                          href="{{ block.settings.link }}"
-                        {% endif %}
-                      >
-                        {{- block.settings.link_label | escape -}}
-                        <span class="icon-wrap">&nbsp;{% render 'icon-arrow' %}</span></a
-                      >
-                    {%- endif -%}
-                    {%- if block.settings.title != blank -%}
-                      <h3 class="inline-richtext">{{ block.settings.title }}</h3>
-                    {%- endif -%}
-                    {%- if block.settings.text != blank -%}
-                      <div class="rte">{{ block.settings.text }}</div>
-                    {%- endif -%}
-                  
-                  </div>
-                </div>
-              </li>
-            <!-- =============== Product =============== -->
-            {% when  'product' %}
-                
-                <li
-                    id="Slide-{{ section.id }}-{{ forloop.index }}"
-                    class="multicolumn-list__item product-block grid__item{% if section.settings.swipe_on_mobile %} slider__slide{% endif %}{% if section.settings.column_alignment == 'center' %} center{% endif %}{{ empty_column }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
-                    {{ block.shopify_attributes }}
-                    {% if settings.animations_reveal_on_scroll %}
-                        data-cascade
-                        style="--animation-order: {{ forloop.index }};"
-                    {% endif %}
-                    
-                    >
-                        {%- assign product_form_id = 'product-form-' | append: block.id -%}
-                        {%- liquid
-                            assign product = block.settings.product
-                        
-                            if block.settings.media_size == 'large'
-                            assign media_width = 0.65
-                            elsif block.settings.media_size == 'medium'
-                            assign media_width = 0.55
-                            elsif block.settings.media_size == 'small'
-                            assign media_width = 0.45
-                            endif
-                        -%}
-                        
-                        
-                        <div
-                            class="scroll-trigger animate--slide-in"
-                            
-                            data-cascade
-                            style="--animation-order: {{ forloop.index }};"
-            
-                        >
-                            {% render 'card-product',
-                            card_product: block.settings.product,
-                            media_aspect_ratio: 'natural',
-                            image_shape: 'default',
-                            show_secondary_image: false,
-                            show_vendor: true,
-                            lazy_load: true,
-                            show_quick_add: true,
-                            section_id: block.id,
-                            vertical_image: block.settings.vertical,
-                            diptrip: block.settings.diptrip
-                            %}
-                        </div>
-
-                    </li>
-
-
-
-
-            <!-- =============== Image Overay =============== -->
-            {% when 'image-overlay' %}
-                
-                <li
-                    id="Slide-{{ section.id }}-{{ forloop.index }}"
-                    class="multicolumn-list__item cb-image-overlay grid__item {% if section.settings.swipe_on_mobile %} slider__slide{% endif %}{% if section.settings.column_alignment == 'center' %} center{% endif %}{{ empty_column }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
-                    {{ block.shopify_attributes }}
-                    {% if settings.animations_reveal_on_scroll %}
-                      data-cascade
-                      style="--animation-order: {{ forloop.index }};"
-                    {% endif %}
-                  >
-            
-                  
-                  {%- style -%}
-                    #Banner-{{ block.id }}::after {
-                      opacity: {{ block.settings.image_overlay_opacity | divided_by: 100.0 }};
-                    }
-                  {%- endstyle -%}
-                  
-                  {%- liquid
-                    assign full_width = '100vw'
-                    assign widths = '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
-                  
-
-                    assign fetch_priority = 'auto'
-                    if block.index == 1
-                      assign fetch_priority = 'high'
+                {%- liquid
+                  assign is_vertical = false
+                  if block.settings.product.metafields['Photography Data']['Orientation']
+                    if block.settings.product.metafields['Photography Data']['Orientation'] == 'vertical'
+                      assign is_vertical = true
                     endif
-                  -%}
-                  
+                  endif
 
-            {% if block.settings.button_link_1 != blank %}
-                <a class="hidden_url" href="{{ block.settings.button_link_1  }}"></a>
-            {% endif %}
-                <div
-                id="Banner-{{ block.id }}"
-                class="banner banner--content-align-center {% if block.settings.box_hover%} box-by-hover {% endif %} banner--content-align-mobile-center banner--{{ block.settings.image_height }}{% if block.settings.image_height == 'adapt' and block.settings.image != blank %} banner--adapt{% endif %}{% if block.settings.show_text_box == false %} banner--desktop-transparent{% endif %} scroll-trigger animate--fade-in"
-                >
-                {%- if block.settings.image != blank -%}
-                    <div class="banner__media media{% if block.settings.image == blank %} placeholder{% endif %}{% if block.settings.image_behavior != 'none' %} animate--{{ block.settings.image_behavior }}{% endif %}scroll-trigger animate--fade-in">
-                    {%- liquid
-                        assign image_height = block.settings.image.width | divided_by: block.settings.image.aspect_ratio
-                        assign image_class = 'banner__media-image-full'
-
-                        assign sizes = full_width
-
-                    -%}
-                    {{
-                        block.settings.image
-                        | image_url: width: 1500
-                        | image_tag:
-                        width: section.settings.image.width,
-                        height: image_height,
-                        class: image_class,
-                        sizes: sizes,
-                        widths: widths,
-                        fetchpriority: fetch_priority
-                    }}
-                    </div>
-            
-                {%- endif -%}
-                {% if block.settings.show_text_box %}
-                    <div class="banner__content banner__content--{{ block.settings.desktop_content_position }} page-width{% if block.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
-                      <div class="banner__box content-container content-container--full-width-mobile color-{{ block.settings.color_scheme }} gradient">
-                            <div class="banner-box-content">
-                            {% if  block.settings.caption != blank %}
-                            <div class="banner__text rte {{ block.settings.text_style }}">
-                                <p>{{ block.settings.caption }}</p>
-                            </div>
-                            {% endif %}
-                            {% if  block.settings.heading != blank %}
-                              <h2
-                                class="banner__heading inline-richtext {{ block.settings.heading_size }}"
-                              >
-                                {{ block.settings.heading }}
-                              </h2>
-                            {% endif %}
-                              {% if  block.settings.text != blank %}
-                              <div class="banner__text rte" >
-                                <p>{{ block.settings.text }}</p>
-                              </div>
-                              {%  endif %}
-                              {% if block.settings.button_label_1 != blank %}
-                              <div
-                                class="banner__buttons{% if block.settings.button_label_1 != blank %} banner__buttons--multiple{% endif %}"
-                              >
-                                  <a
-                                    {% if block.settings.button_link_1 == blank %}
-                                      role="link" aria-disabled="true"
-                                    {% else %}
-                                      href="{{ block.settings.button_link_1 }}"
-                                    {% endif %}
-                                    class="button{% if block.settings.button_style_secondary_1 %} button--secondary{% else %} button--primary{% endif %}"
-                                  >
-                                    {{- block.settings.button_label_1 | escape -}}
-                                  </a>
-                              </div>
-                            {%  endif %}
-                          </div>
-
-                      </div>
-                  
-                    </div>
-                {% endif %}
-                  </div>
-                  {% if block.settings.below_card %}
-                    <div class="heading-below-banner">
-                      {{ block.settings.heading }}
-                    </div>
-                  {% endif %}
-
+                  assign arrangement = 'default'
+                  if block.settings.product.metafields['Photography Data']['Panel Arrangement']
+                    assign arrangement = block.settings.product.metafields['Photography Data']['Panel Arrangement']
+                  endif
+                -%}
+                {% render 'card-product',
+                  card_product: block.settings.product,
+                  media_aspect_ratio: 'natural',
+                  image_shape: 'default',
+                  show_secondary_image: false,
+                  show_vendor: true,
+                  lazy_load: true,
+                  show_quick_add: true,
+                  section_id: block.id,
+                  vertical_image: is_vertical,
+                  arrangement: arrangement
+                %}
+              </div>
             </li>
 
-            {% endcase %}
+          <!-- =============== Image Overay =============== -->
+          {% when 'image-overlay' %}
+            <li
+              id="Slide-{{ section.id }}-{{ forloop.index }}"
+              class="multicolumn-list__item cb-image-overlay grid__item {% if section.settings.swipe_on_mobile %} slider__slide{% endif %}{% if section.settings.column_alignment == 'center' %} center{% endif %}{{ empty_column }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+              {{ block.shopify_attributes }}
+              {% if settings.animations_reveal_on_scroll %}
+                data-cascade
+                style="--animation-order: {{ forloop.index }};"
+              {% endif %}
+            >
+              {%- style -%}
+                #Banner-{{ block.id }}::after {
+                  opacity: {{ block.settings.image_overlay_opacity | divided_by: 100.0 }};
+                }
+              {%- endstyle -%}
 
-          
-        {%- endfor -%}
-      </ul>
+              {%- liquid
+                assign full_width = '100vw'
+                assign widths = '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
 
-      {% comment %} {%- if show_mobile_slider -%}
-        <div class="slider-buttons no-js-hidden medium-hide">
-          <button
-            type="button"
-            class="slider-button slider-button--prev"
-            name="previous"
-            aria-label="{{ 'general.slider.previous_slide' | t }}"
-          >
-            {% render 'icon-caret' %}
-          </button>
-          <div class="slider-counter caption">
-            <span class="slider-counter--current">1</span>
-            <span aria-hidden="true"> / </span>
-            <span class="visually-hidden">{{ 'general.slider.of' | t }}</span>
-            <span class="slider-counter--total">{{ section.blocks.size }}</span>
-          </div>
-          <button
-            type="button"
-            class="slider-button slider-button--next"
-            name="next"
-            aria-label="{{ 'general.slider.next_slide' | t }}"
-          >
-            {% render 'icon-caret' %}
-          </button>
-        </div>
-      {%- endif -%} {% endcomment %}
-    {% comment %} </slider-component> {% endcomment %}
-    {% comment %} <div class="center{% if show_mobile_slider %} small-hide medium-hide{% endif %}">
-      {%- if section.settings.button_label != blank -%}
-        <a
-          class="button button--primary"
-          {% if section.settings.button_link == blank %}
-            role="link" aria-disabled="true"
-          {% else %}
-            href="{{ section.settings.button_link }}"
-          {% endif %}
-        >
-          {{ section.settings.button_label | escape }}
-        </a>
-      {%- endif -%}
-    </div> {% endcomment %}
+                assign fetch_priority = 'auto'
+                if block.index == 1
+                  assign fetch_priority = 'high'
+                endif
+              -%}
+
+              {% if block.settings.button_link_1 != blank %}
+                  <a class="hidden_url" href="{{ block.settings.button_link_1  }}"></a>
+              {% endif %}
+
+              <div
+                id="Banner-{{ block.id }}"
+                class="banner banner--content-align-center {% if block.settings.box_hover%} box-by-hover {% endif %} banner--content-align-mobile-center banner--{{ block.settings.image_height }}{% if block.settings.image_height == 'adapt' and block.settings.image != blank %} banner--adapt{% endif %}{% if block.settings.show_text_box == false %} banner--desktop-transparent{% endif %} scroll-trigger animate--fade-in"
+              >
+                {%- if block.settings.image != blank -%}
+                  <div class="banner__media media{% if block.settings.image == blank %} placeholder{% endif %}{% if block.settings.image_behavior != 'none' %} animate--{{ block.settings.image_behavior }}{% endif %}scroll-trigger animate--fade-in">
+                    {%- liquid
+                      assign image_height = block.settings.image.width | divided_by: block.settings.image.aspect_ratio
+                      assign image_class = 'banner__media-image-full'
+                      assign sizes = full_width
+                    -%}
+                    {{
+                      block.settings.image
+                      | image_url: width: 1500
+                      | image_tag:
+                      width: section.settings.image.width,
+                      height: image_height,
+                      class: image_class,
+                      sizes: sizes,
+                      widths: widths,
+                      fetchpriority: fetch_priority
+                    }}
+                  </div>
+                {%- endif -%}
+
+                {% if block.settings.show_text_box %}
+                  <div class="banner__content banner__content--{{ block.settings.desktop_content_position }} page-width{% if block.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+                    <div class="banner__box content-container content-container--full-width-mobile color-{{ block.settings.color_scheme }} gradient">
+                      <div class="banner-box-content">
+                        {% if  block.settings.caption != blank %}
+                        <div class="banner__text rte {{ block.settings.text_style }}">
+                            <p>{{ block.settings.caption }}</p>
+                        </div>
+                        {% endif %}
+                        {% if  block.settings.heading != blank %}
+                          <h2
+                            class="banner__heading inline-richtext {{ block.settings.heading_size }}"
+                          >
+                            {{ block.settings.heading }}
+                          </h2>
+                        {% endif %}
+                          {% if  block.settings.text != blank %}
+                          <div class="banner__text rte" >
+                            <p>{{ block.settings.text }}</p>
+                          </div>
+                          {%  endif %}
+                          {% if block.settings.button_label_1 != blank %}
+                          <div class="banner__buttons{% if block.settings.button_label_1 != blank %} banner__buttons--multiple{% endif %}">
+                            <a
+                              {% if block.settings.button_link_1 == blank %}
+                                role="link" aria-disabled="true"
+                              {% else %}
+                                href="{{ block.settings.button_link_1 }}"
+                              {% endif %}
+                              class="button{% if block.settings.button_style_secondary_1 %} button--secondary{% else %} button--primary{% endif %}"
+                            >
+                              {{- block.settings.button_label_1 | escape -}}
+                            </a>
+                          </div>
+                        {% endif %}
+                      </div>
+                    </div>
+                  </div>
+                {% endif %}
+              </div>
+
+              {% if block.settings.below_card %}
+                <div class="heading-below-banner">
+                  {{ block.settings.heading }}
+                </div>
+              {% endif %}
+          </li>
+        {% endcase %}
+      {%- endfor -%}
+    </ul>
   </div>
 </div>
 
@@ -453,7 +387,6 @@
       "default": "full",
       "label": "t:sections.multicolumn.settings.image_width.label"
     },
-    
     {
       "type": "select",
       "id": "image_ratio",
@@ -638,33 +571,6 @@
               },
               {
                 "type": "checkbox",
-                "id": "vertical",
-                "default": false,
-                "label": "Vertical image"
-              },
-              
-              {
-                "type": "select",
-                "id": "diptrip",
-                "options": [
-                  {
-                    "value": "single",
-                    "label": "Single"
-                  },
-                  {
-                    "value": "diptych",
-                    "label": "Diptych"
-                  },
-                  {
-                    "value": "triptych",
-                    "label": "Triptych"
-                  }
-                ],
-                "default": "single",
-                "label": "Count of images to show"
-              },
-              {
-                "type": "checkbox",
                 "id": "secondary_background",
                 "default": false,
                 "label": "t:sections.featured-product.settings.secondary_background.label"
@@ -794,217 +700,217 @@
         ]
     },
     {
-        "type": "image-overlay",
-        "name": "Image",
-        "settings": [
+      "type": "image-overlay",
+      "name": "Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.image-banner.settings.image.label"
+        },
+        {
+          "type": "range",
+          "id": "image_overlay_opacity",
+          "min": 0,
+          "max": 100,
+          "step": 10,
+          "unit": "%",
+          "label": "t:sections.image-banner.settings.image_overlay_opacity.label",
+          "default": 0
+        },
+        {
+          "type": "select",
+          "id": "image_height",
+          "options": [
             {
-                "type": "image_picker",
-                "id": "image",
-                "label": "t:sections.image-banner.settings.image.label"
-              },
-              {
-                "type": "range",
-                "id": "image_overlay_opacity",
-                "min": 0,
-                "max": 100,
-                "step": 10,
-                "unit": "%",
-                "label": "t:sections.image-banner.settings.image_overlay_opacity.label",
-                "default": 0
-              },
-              {
-                "type": "select",
-                "id": "image_height",
-                "options": [
-                  {
-                    "value": "adapt",
-                    "label": "t:sections.image-banner.settings.image_height.options__1.label"
-                  },
-                  {
-                    "value": "small",
-                    "label": "t:sections.image-banner.settings.image_height.options__2.label"
-                  },
-                  {
-                    "value": "medium",
-                    "label": "t:sections.image-banner.settings.image_height.options__3.label"
-                  },
-                  {
-                    "value": "large",
-                    "label": "t:sections.image-banner.settings.image_height.options__4.label"
-                  }
-                ],
-                "default": "medium",
-                "label": "t:sections.image-banner.settings.image_height.label",
-                "info": "t:sections.image-banner.settings.image_height.info"
-              },
-              {
-                "type": "select",
-                "id": "desktop_content_position",
-                "options": [
-                  {
-                    "value": "top-left",
-                    "label": "t:sections.image-banner.settings.desktop_content_position.options__1.label"
-                  },
-                  {
-                    "value": "top-center",
-                    "label": "t:sections.image-banner.settings.desktop_content_position.options__2.label"
-                  },
-                  {
-                    "value": "top-right",
-                    "label": "t:sections.image-banner.settings.desktop_content_position.options__3.label"
-                  },
-                  {
-                    "value": "middle-left",
-                    "label": "t:sections.image-banner.settings.desktop_content_position.options__4.label"
-                  },
-                  {
-                    "value": "middle-center",
-                    "label": "t:sections.image-banner.settings.desktop_content_position.options__5.label"
-                  },
-                  {
-                    "value": "middle-right",
-                    "label": "t:sections.image-banner.settings.desktop_content_position.options__6.label"
-                  },
-                  {
-                    "value": "bottom-left",
-                    "label": "t:sections.image-banner.settings.desktop_content_position.options__7.label"
-                  },
-                  {
-                    "value": "bottom-center",
-                    "label": "t:sections.image-banner.settings.desktop_content_position.options__8.label"
-                  },
-                  {
-                    "value": "bottom-right",
-                    "label": "t:sections.image-banner.settings.desktop_content_position.options__9.label"
-                  }
-                ],
-                "default": "middle-center",
-                "label": "t:sections.image-banner.settings.desktop_content_position.label"
-              },
-              {
-                "type": "checkbox",
-                "id": "show_text_box",
-                "default": true,
-                "label": "t:sections.image-banner.settings.show_text_box.label"
-              },
-              {
-                "type": "checkbox",
-                "id": "box_hover",
-                "default": false,
-                "label": "Show the box on mouseover"
-              },
-              {
-                "type": "checkbox",
-                "id": "below_card",
-                "default": false,
-                "label": "Show the card title below the image"
-              },
-              {
-                "type": "inline_richtext",
-                "id": "caption",
-                "default": "Text",
-                "label": "Caption"
-              },
-              {
-                "type": "inline_richtext",
-                "id": "heading",
-                "default": "Image banner",
-                "label": "t:sections.image-banner.blocks.heading.settings.heading.label"
-              },
-              {
-                "type": "inline_richtext",
-                "id": "text",
-                "default": "Give customers details about the banner image(s) or content on the template.",
-                "label": "t:sections.image-banner.blocks.text.settings.text.label"
-              },
-              {
-                "type": "text",
-                "id": "button_label_1",
-                "default": "Button label",
-                "label": "t:sections.image-banner.blocks.buttons.settings.button_label_1.label",
-                "info": "t:sections.image-banner.blocks.buttons.settings.button_label_1.info"
-              },
-              {
-                "type": "url",
-                "id": "button_link_1",
-                "label": "t:sections.image-banner.blocks.buttons.settings.button_link_1.label"
-              },
-              {
-                "type": "select",
-                "id": "desktop_content_alignment",
-                "options": [
-                  {
-                    "value": "left",
-                    "label": "t:sections.image-banner.settings.desktop_content_alignment.options__1.label"
-                  },
-                  {
-                    "value": "center",
-                    "label": "t:sections.image-banner.settings.desktop_content_alignment.options__2.label"
-                  },
-                  {
-                    "value": "right",
-                    "label": "t:sections.image-banner.settings.desktop_content_alignment.options__3.label"
-                  }
-                ],
-                "default": "center",
-                "label": "t:sections.image-banner.settings.desktop_content_alignment.label"
-              },
-              {
-                "type": "color_scheme",
-                "id": "color_scheme",
-                "label": "t:sections.all.colors.label",
-                "default": "background-1"
-              },
-              {
-                "type": "header",
-                "content": "t:sections.all.animation.content"
-              },
-        
-              {
-                "type": "header",
-                "content": "t:sections.image-banner.settings.mobile.content"
-              },
-              {
-                "type": "select",
-                "id": "text_style",
-                "options": [
-                  {
-                    "value": "body",
-                    "label": "t:sections.image-banner.blocks.text.settings.text_style.options__1.label"
-                  },
-                  {
-                    "value": "subtitle",
-                    "label": "t:sections.image-banner.blocks.text.settings.text_style.options__2.label"
-                  },
-                  {
-                    "value": "caption-with-letter-spacing",
-                    "label": "t:sections.image-banner.blocks.text.settings.text_style.options__3.label"
-                  }
-                ],
-                "default": "subtitle",
-                "label": "Caption style"
-              },
-              {
-                "type": "select",
-                "id": "mobile_content_alignment",
-                "options": [
-                  {
-                    "value": "left",
-                    "label": "t:sections.image-banner.settings.mobile_content_alignment.options__1.label"
-                  },
-                  {
-                    "value": "center",
-                    "label": "t:sections.image-banner.settings.mobile_content_alignment.options__2.label"
-                  },
-                  {
-                    "value": "right",
-                    "label": "t:sections.image-banner.settings.mobile_content_alignment.options__3.label"
-                  }
-                ],
-                "default": "center",
-                "label": "t:sections.image-banner.settings.mobile_content_alignment.label"
-              }
-        ]
+              "value": "adapt",
+              "label": "t:sections.image-banner.settings.image_height.options__1.label"
+            },
+            {
+              "value": "small",
+              "label": "t:sections.image-banner.settings.image_height.options__2.label"
+            },
+            {
+              "value": "medium",
+              "label": "t:sections.image-banner.settings.image_height.options__3.label"
+            },
+            {
+              "value": "large",
+              "label": "t:sections.image-banner.settings.image_height.options__4.label"
+            }
+          ],
+          "default": "medium",
+          "label": "t:sections.image-banner.settings.image_height.label",
+          "info": "t:sections.image-banner.settings.image_height.info"
+        },
+        {
+          "type": "select",
+          "id": "desktop_content_position",
+          "options": [
+            {
+              "value": "top-left",
+              "label": "t:sections.image-banner.settings.desktop_content_position.options__1.label"
+            },
+            {
+              "value": "top-center",
+              "label": "t:sections.image-banner.settings.desktop_content_position.options__2.label"
+            },
+            {
+              "value": "top-right",
+              "label": "t:sections.image-banner.settings.desktop_content_position.options__3.label"
+            },
+            {
+              "value": "middle-left",
+              "label": "t:sections.image-banner.settings.desktop_content_position.options__4.label"
+            },
+            {
+              "value": "middle-center",
+              "label": "t:sections.image-banner.settings.desktop_content_position.options__5.label"
+            },
+            {
+              "value": "middle-right",
+              "label": "t:sections.image-banner.settings.desktop_content_position.options__6.label"
+            },
+            {
+              "value": "bottom-left",
+              "label": "t:sections.image-banner.settings.desktop_content_position.options__7.label"
+            },
+            {
+              "value": "bottom-center",
+              "label": "t:sections.image-banner.settings.desktop_content_position.options__8.label"
+            },
+            {
+              "value": "bottom-right",
+              "label": "t:sections.image-banner.settings.desktop_content_position.options__9.label"
+            }
+          ],
+          "default": "middle-center",
+          "label": "t:sections.image-banner.settings.desktop_content_position.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_text_box",
+          "default": true,
+          "label": "t:sections.image-banner.settings.show_text_box.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "box_hover",
+          "default": false,
+          "label": "Show the box on mouseover"
+        },
+        {
+          "type": "checkbox",
+          "id": "below_card",
+          "default": false,
+          "label": "Show the card title below the image"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "caption",
+          "default": "Text",
+          "label": "Caption"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "default": "Image banner",
+          "label": "t:sections.image-banner.blocks.heading.settings.heading.label"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "default": "Give customers details about the banner image(s) or content on the template.",
+          "label": "t:sections.image-banner.blocks.text.settings.text.label"
+        },
+        {
+          "type": "text",
+          "id": "button_label_1",
+          "default": "Button label",
+          "label": "t:sections.image-banner.blocks.buttons.settings.button_label_1.label",
+          "info": "t:sections.image-banner.blocks.buttons.settings.button_label_1.info"
+        },
+        {
+          "type": "url",
+          "id": "button_link_1",
+          "label": "t:sections.image-banner.blocks.buttons.settings.button_link_1.label"
+        },
+        {
+          "type": "select",
+          "id": "desktop_content_alignment",
+          "options": [
+            {
+              "value": "left",
+              "label": "t:sections.image-banner.settings.desktop_content_alignment.options__1.label"
+            },
+            {
+              "value": "center",
+              "label": "t:sections.image-banner.settings.desktop_content_alignment.options__2.label"
+            },
+            {
+              "value": "right",
+              "label": "t:sections.image-banner.settings.desktop_content_alignment.options__3.label"
+            }
+          ],
+          "default": "center",
+          "label": "t:sections.image-banner.settings.desktop_content_alignment.label"
+        },
+        {
+          "type": "color_scheme",
+          "id": "color_scheme",
+          "label": "t:sections.all.colors.label",
+          "default": "background-1"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.all.animation.content"
+        },
+
+        {
+          "type": "header",
+          "content": "t:sections.image-banner.settings.mobile.content"
+        },
+        {
+          "type": "select",
+          "id": "text_style",
+          "options": [
+            {
+              "value": "body",
+              "label": "t:sections.image-banner.blocks.text.settings.text_style.options__1.label"
+            },
+            {
+              "value": "subtitle",
+              "label": "t:sections.image-banner.blocks.text.settings.text_style.options__2.label"
+            },
+            {
+              "value": "caption-with-letter-spacing",
+              "label": "t:sections.image-banner.blocks.text.settings.text_style.options__3.label"
+            }
+          ],
+          "default": "subtitle",
+          "label": "Caption style"
+        },
+        {
+          "type": "select",
+          "id": "mobile_content_alignment",
+          "options": [
+            {
+              "value": "left",
+              "label": "t:sections.image-banner.settings.mobile_content_alignment.options__1.label"
+            },
+            {
+              "value": "center",
+              "label": "t:sections.image-banner.settings.mobile_content_alignment.options__2.label"
+            },
+            {
+              "value": "right",
+              "label": "t:sections.image-banner.settings.mobile_content_alignment.options__3.label"
+            }
+          ],
+          "default": "center",
+          "label": "t:sections.image-banner.settings.mobile_content_alignment.label"
+        }
+      ]
     }
   ],
   "presets": [
