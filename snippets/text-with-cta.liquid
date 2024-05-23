@@ -1,23 +1,40 @@
-{%- if internal_label != blank -%}
-  {{ internal_label }}
-{%- endif -%}
+<div class="txt-with-cta">
+  <div class="cta-container text-center bunner__content">
+    {%- if internal_label != blank -%}
+    <h2 class="banner__heading inline-richtext h1"
+      style="color: {{ text_color }};"
+    >
+      {{ internal_label }}
+    </h2>
+  {%- endif -%}
 
-{%- if body != blank -%}
-  {{ body }}
-{%- endif -%}
+  {%- if body != blank -%}
+    <div class="banner__text rte body">
+      <p style="color: {{ text_color }};">
+        {{ body }}
+      </p>
+  </div>
+  {%- endif -%}
 
-{%- if text_color -%}
-  {{ text_color }}
-{%- endif -%}
+  {%- if button_text != blank -%}
+    <div class="banner__buttons">
+      <a
+          {% if button_url == blank %}
+              role="link" aria-disabled="true"
+          {% else %}
+              href="{{ button_url }}"
+          {% endif %}
+          class="button button--dark button--outline"
+      >
+          {{- button_text | escape -}}
+      </a>
+  </div>
+  {% endif %}
 
-{%- if button_text != blank -%}
-  {{ button_text }}
-{% endif %}
+{% comment %} 
+  {%- if button_color -%}
+    {{ button_color }}
+  {%- endif -%} {% endcomment %}
 
-{%- if button_url != blank -%}
-  {{ button_url }}
-{%- endif -%}
-
-{%- if button_color -%}
-  {{ button_color }}
-{%- endif -%}
+  </div>
+</div>
