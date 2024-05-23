@@ -92,12 +92,22 @@
     {%- elsif vertical_alignment == 'down' -%}
         {%- assign vertical_alignment = 'bottom' -%}
     {%- endif -%}
-  <div class="banner__content banner__content--{{ vertical_alignment }}-{{ alignment }} page-width{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
-    <div class="banner__box content-container content-container--full-width-mobile color-background-1 gradient">
-
+  <div class="banner__content banner__content--{{ vertical_alignment }}-{{ alignment }} {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+    <div class="banner__box content-container content-container--full-width-mobile {% if transparent_fill != true %} color-background-1 gradient {% endif %}"
+    style="color: {{ heading_color }}">
+          {%- if eyebrow != blank -%}
+            <p
+                class="image-with-text__text image-with-text__text--caption caption-with-letter-spacing caption-with-letter-spacing--medium caption-with-letter-spacing"
+                style="font-size: {{ eyebrow_size | divided_by: 10.0  }}rem"
+            >
+                {{ eyebrow | escape }}
+            </p>
+        {%- endif -%}
         {%- if heading != blank -%}
-            <h2 class="banner__heading inline-richtext h1">
-                {{ heading | strip_html }}
+            <h2 class="banner__heading inline-richtext h1"
+              style="font-size: {{ heading_size | divided_by: 10.0  }}rem; color: {{ heading_color }};"
+            >
+                {{ heading }}
             </h2>
         {%- endif -%}
 

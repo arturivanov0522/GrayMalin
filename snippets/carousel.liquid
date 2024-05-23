@@ -93,7 +93,9 @@
                   button_url: slide.settings.button_url,
                   description: slide.settings.description,
                   display_mobile_image: slide.settings.display_mobile_image,
-                  mobile_image: slide.settings.mobile_image
+                  mobile_image: slide.settings.mobile_image,
+                  heading_size: slide.settings.heading_size,
+                  eyebrow_size: slide.settings.eyebrow_size
               -%}
           {%- endfor -%}
       {%- else -%}
@@ -112,7 +114,8 @@
                   button_url: slide.button_url,
                   description: slide.description,
                   display_mobile_image: slide.display_mobile_image,
-                  mobile_image: slide.mobile_image
+                  mobile_image: slide.mobile_image,
+                  
               -%}
           {%- endfor -%}
       {%- endif -%}
