@@ -101,9 +101,9 @@
                     </div>
                 </div>
                 <!-- Other/additional product images -->
-                <div class="other">
-                    {%- for image in product.images -%}
-                        {%- unless image.position == 1 -%}
+                {%- for image in product.images -%}
+                    {%- unless image.position == 1 -%}
+                        <div class="other">
                             <div class="card card--standard card--media">
                                 <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
                                     <div class="card__media">
@@ -128,9 +128,10 @@
                                     </div>
                                 </div>
                             </div>
-                        {%- endunless -%}
-                    {%- endfor -%}
-                </div>
+                        </div>
+                    {%- endunless -%}
+                {%- endfor -%}
+
             {%- else -%}
                 {%- assign limit = 1 -%}
                 {%- case arrangement -%}
@@ -205,9 +206,9 @@
                     </div>
                 </div>
                 <!-- Other/additional product images -->
-                <div class="other">
-                    {%- for image in product.images -%}
-                        {%- if image.position > limit -%}
+                {%- for image in product.images -%}
+                    {%- if image.position > limit -%}
+                        <div class="other">
                             <div class="card card--standard card--media">
                                 <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
                                     <div class="card__media">
@@ -232,9 +233,10 @@
                                     </div>
                                 </div>
                             </div>
-                        {%- endif -%}
-                    {%- endfor -%}
-                </div>
+                        </div>
+                    {%- endif -%}
+                {%- endfor -%}
+
             {%- endunless -%}
         {%- endif -%}
 
@@ -272,9 +274,9 @@
                     </div>
                 </div>
                 <!-- Other/additional product images -->
-                <div class="slides-other">
-                    {%- for image in product.images -%}
-                        {%- unless image.position == 1 -%}
+                {%- for image in product.images -%}
+                    {%- unless image.position == 1 -%}
+                        <div class="slides-other">
                             <div class="card card--standard card--media">
                                 <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
                                     <div class="card__media">
@@ -299,9 +301,10 @@
                                     </div>
                                 </div>
                             </div>
-                        {%- endunless -%}
-                    {%- endfor -%}
-                </div>
+                        </div>
+                    {%- endunless -%}
+                {%- endfor -%}
+
             {%- else -%}
                 {%- assign limit = 1 -%}
                 {%- case arrangement -%}
@@ -378,9 +381,9 @@
                     </div>
                 </div>
                 <!-- Other/additional product images -->
-                <div  class="slides-other">
-                    {%- for image in product.images -%}
-                        {%- if image.position > limit -%}
+                {%- for image in product.images -%}
+                    {%- if image.position > limit -%}
+                        <div  class="slides-other">
                             <div class="card card--standard card--media">
                                 <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
                                     <div class="card__media">
@@ -405,9 +408,10 @@
                                     </div>
                                 </div>
                             </div>
-                        {%- endif -%}
-                    {%- endfor -%}
-                </div>
+                        </div>
+                    {%- endif -%}
+                {%- endfor -%}
+
             {%- endunless -%}
         {%- endif -%}
     </div>
