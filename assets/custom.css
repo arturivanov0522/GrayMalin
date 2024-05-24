@@ -193,6 +193,7 @@
   border:1px solid #000;
   overflow:hidden;
   padding:0;
+  cursor: pointer;
 }
 .cb-swatches-container .cb-swatch-item.no-frame, .product-form__input input[type=radio]:checked+label.no-frame  {
   background-color:#fff;
@@ -511,7 +512,7 @@ body {
 .framing-block .frame.large img {
   width:166px;
 }
-.framing-block .frame.xlarge img {
+.framing-block .frame.x-large img {
   width:203px;
 }
 .framing-block .frame.oversized img {
@@ -1485,4 +1486,18 @@ img.zoom-img {
     width:90%;
     margin: 0 auto;
   }
+}
+
+.pseudo-checked-swatch:after {
+  border-radius: 1000px;
+  display: block;
+  content: "";
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  top: -5px;
+  left: -5px;
+  border: 1px solid;
+  border-color: #56678b;
+  opacity: 1 !important;
 }
