@@ -1,15 +1,27 @@
-{%- if title != blank -%}
-  {{ title }}
-{%- endif -%}
+<div class="text-column-item"
+  {%- if text_color -%}
+    style="color: {{ text_color }};"
+  {%- endif -%}
+>
+
 
 {%- if icon -%}
-  {{ icon }}
+  <div class="column-icon">
+    {{ icon | img_tag}}
+  </div>  
+{%- endif -%}
+
+{%- if title != blank -%}
+  <div class="column-title">
+    {{ title }}
+  </div>
 {%- endif -%}
 
 {%- if body != blank -%}
-  {{ body }}
+  <div class="banner__text rte body">
+    {{ body }}
+  </div>
 {%- endif -%}
 
-{%- if text_color -%}
-  {{ text_color }}
-{%- endif -%}
+
+</div>

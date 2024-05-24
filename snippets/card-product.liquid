@@ -37,9 +37,18 @@
     if vertical_image 
       assign vertical_image = true
     endif
+
+    assign is_private = false
+
+    for module_metafield in product.metafields['Product Module Data']
+        assign module_value = module_metafield.last | downcase
+        if module_value contains 'private'
+            assign is_private = true
+        endif
+    endfor
   -%}
 
-  <div class="card-wrapper cb-product-card product-card-wrapper underline-links-hover {% if vertical_image %}product-vertical vertical-type-{{ arrangement }} {% else %}horizontal-type-{{ arrangement }} {% endif %} ">
+  <div class="card-wrapper cb-product-card product-card-wrapper underline-links-hover {% if is_private %} private {% endif %} {% if vertical_image %}product-vertical vertical-type-{{ arrangement }} {% else %}horizontal-type-{{ arrangement }} {% endif %} ">
     <div
       class="
         card card--{{ settings.card_style }}
@@ -274,6 +283,11 @@
                             assign url = option_value_downcase | append: '-frame-vert-v1.webp'
                             assign url_ns = option_value_downcase | append: '-frame-vert-ns-v1.webp'
                           endif
+
+                          if is_private
+                              assign url = 'private-' | append: url
+                              assign url_ns = 'private-' | append: url_ns
+                          endif
                         -%}
                         <button class="cb-swatch-item {{ option_value_downcase }}-frame" data-url="{{ url |  asset_url }}" data-url-ns="{{ url_ns |  asset_url }}"></button>
                       {%- endfor -%}
@@ -293,6 +307,10 @@
                           assign url = option_value_downcase | append: '-hor-v1.webp'
                           if option_value_downcase == 'no'
                             assign url = option_value_downcase | append: '-frame-hor-v1.webp'
+                          endif
+
+                          if is_private
+                              assign url = 'private-' | append: url
                           endif
                         -%}
                         <button class="cb-swatch-item {{ option_value_downcase }}-frame"  data-url="{{ url |  asset_url }}"></button>

@@ -23,6 +23,9 @@
 -%}
 
 <div class="section-{{ section.id }}-padding gradient color-background-1">
+    {% if button_url != blank %}
+        <a class="total-link">
+    {% endif %}
     <div class="page-width">
         <div class="image-with-text image-with-text--no-overlap isolate{% if settings.text_boxes_border_thickness > 0 and settings.text_boxes_border_opacity > 0 and settings.media_border_thickness > 0 and settings.media_border_opacity > 0 %} collapse-borders{% endif %}{% unless settings.media_border_thickness > 0 and settings.text_boxes_shadow_opacity == 0 and settings.text_boxes_border_thickness == 0 or settings.text_boxes_border_opacity == 0 %} collapse-corners{% endunless %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
             <div class="image-with-text__grid grid grid--gapless grid--1-col grid--3-col-tablet{% if picture_alignment %} image-with-text__grid--reverse{% endif %}">
@@ -54,19 +57,31 @@
                         id="ImageWithText--{{ section.id }}"
                         class="image-with-text__content image-with-text__content--middle image-with-text__content--desktop-left image-with-text__content--mobile-left image-with-text__content--adapt content-container{% unless remove_color_classes %} gradient color-background-1{% else %} background-transparent{% endunless %}"
                     >
+
+                        <div class="{% if additional_image != blank %} image-beside-title {% endif %}" >
+                            <div class="title-caption">
                         {%- if eyebrow != blank -%}
                             <p
                                 class="image-with-text__text image-with-text__text--caption caption-with-letter-spacing caption-with-letter-spacing--medium caption-with-letter-spacing"
+                                style="font-size: {{ eyebrow_size | divided_by: 10.0  }}rem"
                             >
                                 {{ eyebrow | escape }}
                             </p>
                         {%- endif -%}
 
                         {%- if header != blank -%}
-                            <h2 class="image-with-text__heading inline-richtext h0">
-                                {{ header | strip_html }}
+                            <h2 class="image-with-text__heading inline-richtext h0" style="font-size: {{ heading_size | divided_by: 10.0  }}rem">
+                               {{ header }}
                             </h2>
                         {%- endif -%}
+
+                            </div>
+                            {% if additional_image != blank %} 
+                                <div class="additional_image">
+                                   <img src="{{ additional_image | image_url: width: 250 }}" width="" height="">
+                                </div>
+                            {% endif %}
+                        </div>
 
                         {%- if body != blank -%}
                             <div class="image-with-text__text rte body">
@@ -75,7 +90,7 @@
                         {%- endif -%}
 
                         {%- if button_text != blank -%}
-                            <a
+                            <button
                                 {% if button_url == blank %}
                                     role="link" aria-disabled="true"
                                 {% else %}
@@ -84,7 +99,7 @@
                                 class="button button--primary"
                             >
                                 {{ button_text | escape }}
-                            </a>
+                            </button>
                         {%- endif -%}
 
                     </div>
@@ -92,4 +107,7 @@
             </div>
         </div>
     </div>
+{% if button_url != blank %}
+    </a>
+{% endif %}
 </div>

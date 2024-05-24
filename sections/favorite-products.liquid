@@ -24,7 +24,7 @@
   endif
 -%}
 
-<div class="color-{{ section.settings.color_scheme }} gradient">
+<div class="cb-section-{{ section.id }} cb-favorite-slider color-{{ section.settings.color_scheme }} gradient">
   <div class="collection-list-wrapper full-width page-width isolate{% if show_mobile_slider %} page-width-desktop{% endif %}{% if section.settings.title == blank %} no-heading{% endif %}{% if section.settings.show_view_all == false or section.blocks.size > collections.size %} no-mobile-link{% endif %} section-{{ section.id }}-padding">
     {%- unless section.settings.title == blank -%}
       <div class="title-wrapper-with-link{% if show_mobile_slider %} title-wrapper--self-padded-tablet-down{% else %} title-wrapper--self-padded-mobile{% endif %} title-wrapper--no-top-margin">
@@ -34,7 +34,6 @@
         >
           {{ section.settings.title }}
         </h2>
-
         {%- if section.settings.show_view_all and show_mobile_slider -%}
           <a
             href="{{ routes.collections_url }}"
@@ -74,45 +73,6 @@
             {%- assign placeholder_image = 'collection-apparel-' | append: placeholder_image_index -%}
 
             {% if block.settings.image or block.settings.title %}
-
-              {% comment %} <div class="card-wrapper animate-arrow collection-card-wrapper">
-                <div class="
-                    card
-                    card--standard
-                     card--media
-       
-                  " style="--ratio-percent: 125.0%;">
-                  <div class="card__inner color-background-2 gradient ratio" style="--ratio-percent: 125.0%;">
-                    <div class="card__media">
-                        <div class="media media--transparent media--hover-effect">
-                          {% comment %} <img srcset="//develop-graymalin.myshopify.com/cdn/shop/collections/844A2727.jpg?v=1634575105&amp;width=165 165w,//develop-graymalin.myshopify.com/cdn/shop/collections/844A2727.jpg?v=1634575105&amp;width=330 330w,//develop-graymalin.myshopify.com/cdn/shop/collections/844A2727.jpg?v=1634575105&amp;width=535 535w,//develop-graymalin.myshopify.com/cdn/shop/collections/844A2727.jpg?v=1634575105&amp;width=750 750w,//develop-graymalin.myshopify.com/cdn/shop/collections/844A2727.jpg?v=1634575105&amp;width=1000 1000w,//develop-graymalin.myshopify.com/cdn/shop/collections/844A2727.jpg?v=1634575105 1400w
-                            " src="//develop-graymalin.myshopify.com/cdn/shop/collections/844A2727.jpg?v=1634575105&amp;width=1500" sizes="
-                              (min-width: 1400px) 433px,
-                              (min-width: 750px) calc((100vw - 10rem) / 2),
-                              calc(100vw - 3rem)
-                            " alt="" height="933" width="1400" loading="lazy" class="motion-reduce"> {% endcomment %}
-                            {{ block.settings.image | img_tag | size: 1500}}
-                        </div>
-
-                      </div>
-                     
-                    </div>
-                      
-                  </div>
-                  <div class="card__content">
-                    <div class="card__information">
-                      <h3 class="card__heading">
-                        <a href="{{ block.settings.collection.url }}" class="button button--primary">
-                          {{ block.settings.title }}
-                        </a>
-                      </h3>
-                    </div>
-                  </div>
-              </div> {% endcomment %}
-
-
-
-
 
               {%- liquid
                 assign custom_image = block.settings.image
