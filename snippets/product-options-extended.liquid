@@ -50,6 +50,16 @@
         endif
     endfor
 
+    for module_metafield in product.metafields['Series Data']
+        assign module_value = module_metafield.last | downcase
+        if module_value contains 'private'
+            assign is_private = true
+        endif
+        if module_value contains 'art of living'
+            assign is_art_of_living = true
+        endif
+    endfor
+
     if is_private and is_art_of_living
         assign is_private_gallery = true
     endif
