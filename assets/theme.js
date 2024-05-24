@@ -815,7 +815,6 @@ slate.Variants = (function() {
       ) {
         return;
       }
-      console.log('sdfsdfsdf');
 
       this.container.dispatchEvent(
         new CustomEvent('variantPriceChange', {
@@ -9024,10 +9023,6 @@ theme.Product = (function() {
       var unitPrice = this.priceContainer.querySelector(
         this.selectors.unitPrice
       );
-
-      console.log('32313212331');
-      console.log(this.addToCart.querySelector('.cb-current-price'));
-      formatRegularPrice(this.addToCart.querySelector('.cb-current-price'), variant.price);
 
       var formatRegularPrice = function(regularPriceElement, price) {
         regularPriceElement.innerHTML = theme.Currency.formatMoney(

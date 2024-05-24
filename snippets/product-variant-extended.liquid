@@ -25,13 +25,10 @@
     {% endif %}
     {{ block.shopify_attributes }}
   >
+    {%- assign product_options_reversed = product.options_with_values | reverse -%}
     {%- for option in product.options_with_values -%}
       <fieldset class="js product-form__input option-container option-{{ option.name | replace: " ", "-" | downcase }}">
         <legend class="form__label">Step {{ forloop.index }}: {{ option.name }}</legend>
-        {%- assign option_downcased = option.name | downcase -%}
-        {%- if option_downcased contains 'print size' -%}
-          <p class="design-tip"><em>Design Tip: Small is perfect for a bathroom or gallery wall</em></p>
-        {%- endif -%}
         {% render 'product-options-extended', product: product, option: option, block: block %}
       </fieldset>
     {%- endfor -%}
@@ -42,13 +39,81 @@
 {%- endunless -%}
   
 <!-- option GLare -->
+{%- liquid
+  assign framing_option_position = false
+  for option_det in product.options_with_values
+    assign option_det_name = option_det.name | downcase
+    if option_det_name == 'framing'
+      assign framing_option_position = forloop.index
+    endif
+  endfor
+
+  assign current_variant = product.selected_or_first_available_variant
+  assign current_is_anti_glare = false
+  assign anti_glare_variant = false
+  assign glare_variant = false
+
+  for variant in product.variants
+    assign option_val1 = current_variant.option1
+    assign option_val2 = current_variant.option2
+    assign option_val3 = current_variant.option3
+
+    case framing_option_position
+      when 1
+        assign option_val1 = current_variant.option1 | append: ' Anti-Glare'
+      when 2
+        assign option_val2 = current_variant.option2 | append: ' Anti-Glare'
+      when 3
+        assign option_val3 = current_variant.option3 | append: ' Anti-Glare'
+    endcase
+
+    if variant.option1 == option_val1 and variant.option2 == option_val2 and variant.option3 == option_val3
+      assign anti_glare_variant = variant
+      break
+    endif
+  endfor
+
+  if current_variant.option1 contains ' Anti-Glare' or current_variant.option2 contains ' Anti-Glare' or current_variant.option3 contains ' Anti-Glare'
+    assign current_is_anti_glare = true
+    assign anti_glare_variant = current_variant
+  endif
+
+  unless anti_glare_variant == false
+    for variant in product.variants
+      assign option_val1 = anti_glare_variant.option1
+      assign option_val2 = anti_glare_variant.option2
+      assign option_val3 = anti_glare_variant.option3
+
+      case framing_option_position
+        when 1
+          assign option_val1 = anti_glare_variant.option1 | replace: ' Anti-Glare', ''
+        when 2
+          assign option_val2 = anti_glare_variant.option2 | replace: ' Anti-Glare', ''
+        when 3
+          assign option_val3 = anti_glare_variant.option3 | replace: ' Anti-Glare', ''
+      endcase
+
+      if variant.option1 == option_val1 and variant.option2 == option_val2 and variant.option3 == option_val3
+        assign glare_variant = variant
+        break
+      endif
+    endfor
+  endunless
+
+-%}
+
 <div class="option-glare">
   <div class="input-block">
-    <input type="checkbox" id="anti-glare" name="anti-glare">
+    <input type="checkbox" id="anti-glare" name="anti-glare" {% if current_is_anti_glare %}checked {% else %}{% unless anti_glare_variant %}disabled{% endunless %}{% endif %}>
     <label for="anti-glare"> </label>
   </div>
-  <div class="glare-price">
-  + $200
+  <div id="glare-price-{{ section.id }}" class="glare-price">
+    {% unless glare_variant == false %}
+      {% if anti_glare_variant.price > glare_variant.price %}
+        {% assign diff_price = anti_glare_variant.price | minus: glare_variant.price %}
+        + {{ diff_price | money }}
+      {% endif %}
+    {% endunless %}
   </div>
 </div>
 
