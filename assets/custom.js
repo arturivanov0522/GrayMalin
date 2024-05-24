@@ -59,9 +59,9 @@ $( document ).ready(function() {
                 $(this).parents('.cb-product-card').find('.card__media').css('background-image', "url("+ imgUrl +")" )
             }
         })
-        // .on('mouseout',function(){
-        //     $(this).parents('.cb-product-card').find('.card__media').style('background-image', "-" )
-        // })
+      //  .on('mouseout',function(){
+      //       $(this).parents('.cb-product-card').find('.card__media').css('background-image', "" )
+      //   })
     })
 
     //Product page option frames changer
