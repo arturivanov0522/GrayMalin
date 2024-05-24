@@ -40,7 +40,14 @@
 
     assign is_private = false
 
-    for module_metafield in product.metafields['Product Module Data']
+    for module_metafield in card_product.metafields['Product Module Data']
+        assign module_value = module_metafield.last | downcase
+        if module_value contains 'private'
+            assign is_private = true
+        endif
+    endfor
+
+    for module_metafield in card_product.metafields['Series Data']
         assign module_value = module_metafield.last | downcase
         if module_value contains 'private'
             assign is_private = true
@@ -293,7 +300,7 @@
                       {%- endfor -%}
                     </div>
                   {%- else -%}
-                    <div class="cb-swatches-container">
+                    <div class="cb-swatches-container horizontal-images horizontal-images-ns">
                       {%- for option_value in option.values -%}
                         {%- if option_value contains 'Anti-Glare' -%}
                           {%- continue -%}
