@@ -143,6 +143,13 @@
         endif
     endfor
 
+    assign is_vertical = false
+    if product.metafields['Photography Data']['Orientation']
+        if product.metafields['Photography Data']['Orientation'] == 'vertical'
+            assign is_vertical = true
+        endif
+    endif
+
 -%}
 
 {%- unless framing_option_position == false -%}
@@ -549,12 +556,33 @@
             assign value_downcased = value_downcased | replace: ' anti-glare', ''
 
             assign swatch_class = value_downcased | append: '-frame'
-            assign url = value_downcased | append: '-vert-v1.webp'
-            assign url_ns = value_downcased | append: '-vert-ns-v1.webp'
 
-            if value_downcased == 'no'
-                assign url = value_downcased | append: '-frame-vert-v1.webp'
-                assign url_ns = value_downcased | append: '-frame-vert-ns-v1.webp'
+            if is_vertical
+                assign url = value_downcased | append: '-vert-v1.webp'
+                assign url_ns = value_downcased | append: '-vert-ns-v1.webp'
+
+                if value_downcased == 'no'
+                    assign url = value_downcased | append: '-frame-vert-v1.webp'
+                    assign url_ns = value_downcased | append: '-frame-vert-ns-v1.webp'
+                endif
+
+                if is_private
+                    assign url = 'private-' | append: url
+                    assign url_ns = 'private-' | append: url_ns
+                endif
+            else
+                assign url = value_downcased | append: '-hor-v1.webp'
+                assign url_ns = value_downcased | append: '-hor-ns-v1.webp'
+
+                if value_downcased == 'no'
+                    assign url = value_downcased | append: '-frame-hor-v1.webp'
+                    assign url_ns = value_downcased | append: '-frame-hor-ns-v1.webp'
+                endif
+
+                if is_private
+                    assign url = 'private-' | append: url
+                    assign url_ns = 'private-' | append: url_ns
+                endif
             endif
 
             assign has_anti_glare = false
