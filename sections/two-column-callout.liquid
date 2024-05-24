@@ -22,7 +22,10 @@
     picture_alignment: metaobject_tcc_element.picture_alignment,
     body: metaobject_tcc_element.body,
     button_text: metaobject_tcc_element.button_text,
-    button_url: metaobject_tcc_element.button_url
+    button_url: metaobject_tcc_element.button_url,
+    heading_size: section.settings.heading_size,
+    eyebrow_size: section.settings.eyebrow_size,
+    additional_image: section.settings.additional_image
   -%}
 
 {%- else -%}
@@ -35,7 +38,10 @@
     picture_alignment: section.settings.picture_alignment,
     body: section.settings.body,
     button_text: section.settings.button_text,
-    button_url: section.settings.button_url
+    button_url: section.settings.button_url,
+    heading_size: section.settings.heading_size,
+    eyebrow_size: section.settings.eyebrow_size,
+    additional_image: section.settings.additional_image
   -%}
 
 {%- endif -%}
@@ -44,7 +50,7 @@
 {
   "name": "Two Column Callout",
   "tag": "section",
-  "class": "section",
+  "class": "section two-column-callout",
   "settings": [
     {
       "type": "header",
@@ -71,9 +77,29 @@
       "label": "Eyebrow"
     },
     {
+      "type": "range",
+      "id": "eyebrow_size",
+      "min": 8,
+      "max": 108,
+      "step": 1,
+      "unit": "px",
+      "label": "Eyebrow font size",
+      "default": 14
+    },
+    {
       "type": "richtext",
       "id": "header",
       "label": "Header"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 8,
+      "max": 108,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading font size",
+      "default": 35
     },
     {
       "type": "image_picker",
@@ -105,6 +131,12 @@
       "type": "url",
       "id": "button_url",
       "label": "Button URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "additional_image",
+      "label": "Additional image",
+      "info": "image beside section title"
     }
   ],
   "presets": [

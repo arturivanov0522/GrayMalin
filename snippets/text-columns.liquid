@@ -1,6 +1,11 @@
   {%- if internal_label != blank -%}
-    {{ internal_label }}
+    <h2 class="banner__heading inline-richtext h1 text-center">
+      {{ internal_label }}
+    </h2>
   {%- endif -%}
+  
+
+<div class="text-columns-items text-center">
 
 {%- if source == 'section' -%}
 
@@ -27,3 +32,4 @@
   {%- endfor -%}
 
 {%- endif -%}
+</div>

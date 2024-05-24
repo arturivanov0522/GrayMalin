@@ -146,8 +146,8 @@ $( document ).ready(function() {
         }
     }
     //Favorite products slider
-    if ($('.favorite-products').length) {
-      $('.favorite-products .collection-list').slick({
+    if ($('.favorite-products .cb-favorite-slider').length) {
+      $('.cb-favorite-slider .collection-list').slick({
         slidesToShow: 4,
         // slidesToScroll: 1,
         dots: false,
@@ -166,6 +166,45 @@ $( document ).ready(function() {
         ]
       });
     }
+
+    if ($('.cb-on-sale-slider').length) {
+      $('.cb-on-sale-slider .collection-list').slick({
+      slidesToShow: 4,
+      slidesToScroll: 1,
+      dots: true,
+      infinite:true,
+      arrows: true,
+      prevArrow: $('.slider-button--prev'),
+      nextArrow: $('.slider-button--next'),
+      centerMode:false,
+      responsive: [
+        {
+          breakpoint: 0,
+          settings: {
+            slidesToShow: 1
+          }
+        },
+        {
+          breakpoint: 600,
+          settings: {
+            slidesToShow: 1
+          }
+        },
+        {
+          breakpoint: 1080,
+          settings: {
+            slidesToShow: 2
+            }
+        },
+        {
+          breakpoint: 1380,
+          settings: {
+            slidesToShow: 3
+          }
+        }
+      ]
+    });
+  }
       
     //   $('.main-product-gallery .slide-wall-preview img').on('click',function(){
     //     $(this).insertAfter('body');
