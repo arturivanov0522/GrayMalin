@@ -40,6 +40,8 @@
 
     {{ content_for_header }}
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"  defer="defer" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="{{ 'slick.min.js' | asset_url }}" defer="defer"></script>
+    {{ 'slick.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'custom.js' | asset_url }}" defer="defer"></script>
     {%- liquid
       assign body_font_bold = settings.type_body_font | font_modify: 'weight', 'bold'
@@ -107,7 +109,7 @@
 
         --font-heading-family: 'Sainte Colombe', {{ settings.type_header_font.fallback_families }};
         --font-heading-style: {{ settings.type_header_font.style }};
-        --font-heading-weight: {{ settings.type_header_font.weight }};
+        --font-heading-weight: 200;
 
         --font-body-scale: {{ settings.body_scale | divided_by: 100.0 }};
         --font-heading-scale: {{ settings.heading_scale | times: 1.0 | divided_by: settings.body_scale }};
@@ -220,6 +222,15 @@
         --variant-pills-shadow-horizontal-offset: {{ settings.variant_pills_shadow_horizontal_offset }}px;
         --variant-pills-shadow-vertical-offset: {{ settings.variant_pills_shadow_vertical_offset }}px;
         --variant-pills-shadow-blur-radius: {{ settings.variant_pills_shadow_blur }}px;
+
+        --dark-gray: #3e4856;
+        --dark-blue: #2e5c7c;
+        --brand-blue: #7394ab;
+        --light-blue: #e8eef0;
+        --light-gray: #f5f8f8;
+        --white: #fff;
+
+        --root-font-size: calc(var(--font-body-scale) * 62.5%);
       }
 
       *,

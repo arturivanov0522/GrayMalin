@@ -15,6 +15,10 @@
         style="--animation-order: {{ index }};"
     {% endif %}
 >
+    {% if button_url != blank %}
+        <a class="hidden_url" href="{{ button_url }}"></a>
+    {% endif %}
+    
     <div class="multicolumn-card content-container">
         {%- if image != blank -%}
             {% assign spaced_image = true %}

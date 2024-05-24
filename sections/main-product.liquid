@@ -28,8 +28,8 @@
   <script src="{{ 'product-info.js' | asset_url }}" defer="defer"></script>
   <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
   <!-- cartblender scripts-->
-  <script src="{{ 'slick.min.js' | asset_url }}" defer="defer"></script>
-  {{ 'slick.css' | asset_url | stylesheet_tag }}
+  {% comment %} <script src="{{ 'slick.min.js' | asset_url }}" defer="defer"></script>
+  {{ 'slick.css' | asset_url | stylesheet_tag }} {% endcomment %}
   <script src="{{ 'transitions.js' | asset_url }}" defer="defer"></script>
   <script src="{{ 'zoom.js' | asset_url }}" defer="defer"></script>
   <!-- end cartblender scripts-->

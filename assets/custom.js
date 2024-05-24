@@ -146,8 +146,8 @@ $( document ).ready(function() {
         }
     }
     //Favorite products slider
-    if ($('.favorite-products').length) {
-      $('.favorite-products .collection-list').slick({
+    if ($('.favorite-products .cb-favorite-slider').length) {
+      $('.cb-favorite-slider .collection-list').slick({
         slidesToShow: 4,
         // slidesToScroll: 1,
         dots: false,
@@ -166,6 +166,45 @@ $( document ).ready(function() {
         ]
       });
     }
+
+    if ($('.cb-on-sale-slider').length) {
+      $('.cb-on-sale-slider .collection-list').slick({
+      slidesToShow: 4,
+      slidesToScroll: 1,
+      dots: true,
+      infinite:true,
+      arrows: true,
+      prevArrow: $('.slider-button--prev'),
+      nextArrow: $('.slider-button--next'),
+      centerMode:false,
+      responsive: [
+        {
+          breakpoint: 0,
+          settings: {
+            slidesToShow: 1
+          }
+        },
+        {
+          breakpoint: 600,
+          settings: {
+            slidesToShow: 1
+          }
+        },
+        {
+          breakpoint: 1080,
+          settings: {
+            slidesToShow: 2
+            }
+        },
+        {
+          breakpoint: 1380,
+          settings: {
+            slidesToShow: 3
+          }
+        }
+      ]
+    });
+  }
       
     //   $('.main-product-gallery .slide-wall-preview img').on('click',function(){
     //     $(this).insertAfter('body');
@@ -193,5 +232,54 @@ $( document ).ready(function() {
 
     // })
 
+
+    $('#anti-glare').change(function() {
+        $('.js-cb-framing-swatch-container label').removeClass('pseudo-checked-swatch');
+
+        if (this.checked) {
+            $('#anti-glare').attr('checked', "true");
+            $('#anti-glare').prop('checked', true);
+
+            let selectedFramingSwatch = $('input[type="radio"][name="Framing"]:checked');
+            if (selectedFramingSwatch.length === 1) {
+                let framingContainer = $(selectedFramingSwatch).parents('.js-cb-framing-swatch-container');
+
+                if (framingContainer.length === 1) {
+                    let framingHandle = $(framingContainer).data('framing_swatch');
+
+                    let antiGlareFramingContainer = $('.js-cb-framing-swatch-container[data-framing_swatch="' + framingHandle + ' Anti-Glare' + '"]');
+                    if (antiGlareFramingContainer.length === 1) {
+                        $(selectedFramingSwatch).removeAttr('checked');
+                        $(selectedFramingSwatch).prop('checked', false);
+
+                        $(antiGlareFramingContainer).find('label').click();
+                        $(framingContainer).find('label').addClass('pseudo-checked-swatch');
+                    }
+                }
+            }
+        } else {
+            document.getElementById(`anti-glare`).removeAttribute('checked');
+            $('#anti-glare').removeAttr('checked');
+            $('#anti-glare').prop('checked', false);
+
+            let selectedFramingSwatch = $('input[type="radio"][name="Framing"]:checked');
+            if (selectedFramingSwatch.length === 1) {
+                let framingContainer = $(selectedFramingSwatch).parents('.js-cb-framing-swatch-container');
+
+                if (framingContainer.length === 1) {
+                    let framingHandle = $(framingContainer).data('framing_swatch');
+
+                    let antiGlareFramingContainer = $('.js-cb-framing-swatch-container[data-framing_swatch="' + framingHandle.replace(' Anti-Glare', '') + '"]');
+
+                    if (antiGlareFramingContainer.length === 1) {
+                        $(selectedFramingSwatch).removeAttr('checked');
+                        $(selectedFramingSwatch).prop('checked', false);
+
+                        $(antiGlareFramingContainer).find('label').click();
+                    }
+                }
+            }
+        }
+    });
 });
 })(jQuery)
