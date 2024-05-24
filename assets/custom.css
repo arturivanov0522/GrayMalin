@@ -226,12 +226,20 @@
   left: 50%;
 }
 .grid-block .frame-product .cb-product-card .card__media .media img {
-  width:74.5%;
+  width:80%;
+}
+.grid-block .frame-product .cb-product-card.private.horizontal-type-default .card__media .media img {
+  width:60%;
 }
 .cb-product-card .card__media .media img, .grid-block  .cb-product-card.product-vertical .card__media .media img {
   width: 72%;
 }
-
+.cb-product-card.horizontal-type-default.private .card__media .media img {
+  width:55%;
+}
+.cb-product-card.product-vertical .card__media .media img {
+  width:72%;
+}
 .grid-lines.multicolumn-list {
   border-top:1px solid rgb(242,242,242);
   border-left:1px solid  rgb(242,242,242);
@@ -275,15 +283,15 @@
   padding:0;
   cursor: pointer;
 }
-.cb-swatches-container .cb-swatch-item.no-frame, .product-form__input input[type=radio]:checked+label.no-frame  {
-  background-color:#fff;
+.cb-swatches-container .cb-swatch-item.no-frame, .product-form__input input[type=radio]+label.no-frame  {
+  background-color:#fff!important;
 }
-.product-form__input input[type=radio]:checked+label.no-frame  {
+.product-form__input input[type=radio] + label.no-frame  {
   position: relative;
   /* overflow: hidden; */
 }
 
-.cb-swatches-container .cb-swatch-item.no-frame:before, .product-form__input input[type=radio]:checked+label.no-frame:before  {
+.cb-swatches-container .cb-swatch-item.no-frame:before,.product-form__input input[type=radio] + label.no-frame::before {
   content:'';
   width:107%;
   height:1px;
@@ -291,10 +299,19 @@
   border-top:1px solid #000;
   transform: rotate(45deg);
 }
-.product-form__input input[type=radio]:checked+label.no-frame:before {
-  display: block !important;
-  content:''!important;
+/* .product-form__input input[type=radio] + label.no-frame::before {
+  content:'';
+  width:107%;
+  height:1px;
+  display:block;
+  border-top:1px solid #000;
+  transform: rotate(45deg);
+} */
+.product-form__input input[type=radio] + label.no-frame::before {
+  display: block;
+  content:'';
   top: 50%;
+  width:107%;
   left: 50%;
   border-top: 1px solid #ccc;
   transform: translate(-50%, -50%) rotate(45deg);
@@ -377,9 +394,8 @@
 .cb-product-card.product-vertical:not(.vertical-type-single) .card .card__inner > div:not(:last-child) {
   /* margin-right:20px; */
 }
-.cb-product-card.vertical-type-single .card__media, .cb-product-card:not(.product-vertical) .card__media {
+.cb-product-card.vertical-type-single .card__media {
   width: 80%;
-  margin: 20px auto;
 }
 .cb-product-card:not(.product-vertical) .card__media {
   width: 100%;
@@ -422,11 +438,12 @@
   justify-content: space-between;
   align-items: center;
 }
-.card__information .card__heading {
+.cb-product-card .card__information .card__heading {
   font-size:14px;
   letter-spacing: 0.35px;
   font-family: Gotham, sans-serif;
-  color:#282925;
+  color:#3c3d38;
+  font-weight: 400;
 }
 .cb-product-card .card__heading a:after {
   display:none;
@@ -638,6 +655,7 @@ body, html {
   font-family: Gotham, sans-serif;
   letter-spacing: 0.55px;
   line-height: 100%;
+  font-weight:400;
 }
 .price__container span {
   font-size: 14px;
@@ -822,7 +840,7 @@ body, html {
   border-bottom: 1px solid #ccc;
 }
 .option-framing.product-form__input input[type=radio]+label::before  {
-  display:none!important;
+  /* display:none!important; */
 }
 .option-framing.product-form__input input[type=radio]+label  {
   width:40px;
@@ -896,9 +914,23 @@ body, html {
   vertical-align:middle;
   content:'';
 }
+.option-glare .input-block label,.option-glare .input-block input + label:before {
+  cursor:pointer;
+}
 .option-glare .input-block input + label:before {
   content:'Anti-glare';
   display:inline-block;
+ }
+ #anti-glare:disabled + label {
+  color:#b0b0b0;
+  cursor: not-allowed;
+ }
+
+ #anti-glare:disabled:hover + label,   #anti-glare:disabled:hover + label:before {
+  cursor: not-allowed;
+}
+ .option-glare .input-block  #anti-glare:disabled + label:after {
+  background-color:#f2f2f2;
  }
 .option-glare .input-block input:checked + label:after { 
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24'%3E %3Cpath d='M15.88 8.29L10 14.17l-1.88-1.88a.996.996 0 1 0-1.41 1.41l2.59 2.59c.39.39 1.02.39 1.41 0L17.3 9.7a.996.996 0 0 0 0-1.41c-.39-.39-1.03-.39-1.42 0z' fill='%23fff'/%3E %3C/svg%3E");    
