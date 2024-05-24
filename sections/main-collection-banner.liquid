@@ -8,10 +8,13 @@
   <div class="collection-hero__inner {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
 
     {%- if section.settings.show_collection_image and collection.image -%}
+
+      {%- assign title_parts = collection.title | split: '|' -%}
+      {%- assign title = title_parts.first | strip -%}
       {%-
         render 'page-header',
         image: collection.image,
-        title: collection.title,
+        title: title,
         subheader: metafields_graymalin.sub_header
       -%}
     {%- endif -%}
