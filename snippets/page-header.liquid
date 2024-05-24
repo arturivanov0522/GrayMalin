@@ -28,24 +28,27 @@
 
     <div class="banner__content banner__content--middle-center page-width scroll-trigger animate--slide-in">
       <div class="banner__box content-container content-container--full-width-mobile color-background-1 gradient">
-        <p class="caption-heading  caption-with-letter-spacing">
+       
           {%- if subheader != blank -%}
-            {{ subheader }}
+            <p class="caption-heading  caption-with-letter-spacing">
+              {{ subheader }}
+            </p>
           {%- endif -%}
-          </p>
-        <h2 class="banner__heading inline-richtext h1"></h2>
-        <h1>
-          <em>
+       
           {%- if title != blank -%}
-            {{- title | escape -}}
+            <h1>
+              <em>
+                {{- title | escape -}}
+              </em>
+            </h1>
           {%- endif -%}
-          </em>
-        </h1>
-        <p>
+
           {%- if description != blank -%}
-            {{ description }}
+            <p>
+              {{ description }}
+            </p>
           {%- endif -%}
-        </p>
+       
       </div>
     </div>
   </div>
