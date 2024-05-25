@@ -1827,6 +1827,134 @@ a.total-link:visited {
 .collection-hero h1 {
   font-weight:300;
 }
+/*Gift card*/
+.cb-gift-card .recipient-checkbox  {
+  display:none!important;
+}
+.cb-gift-card .recipient-form .recipient-fields  {
+  display:block!important;
+}
+
+.field__input, .field__input:not(:placeholder-shown), .select__select, .customer .field input, .customer select {
+  border:1px solid #b0b0b0;
+  font-size:14px!important;
+  font-weight:400!important;
+  letter-spacing: 1.4px!important;
+  color:#585953!important;
+  margin:0!important;
+  font-family: Gotham,sans-serif!important;
+  padding:0 14px!important;
+}
+
+.error .field__input, .select__select.error, .customer .field input.error, .customer select.error {
+  border:1px solid #fc7a65!important;
+  color:#fc7a65!important;
+  
+}
+.field .error {
+  display:none;
+}
+.field.error .error {
+  display:block;
+  font-size:12px;
+  letter-spacing: 0.3px;
+  margin-top:4px;
+}
+.error .error, .error label,.error .select__select + label, .customer .field .error input + label, .error select + label {
+  color: #fc7a65!important;
+}
+.customer .field {
+  display:block;
+}
+.field__label, .customer .field label {
+  font-size:11.008px;
+  text-transform: uppercase;
+  font-weight:400;
+  background-color:#fff;
+  padding:3px 5px;
+  letter-spacing:  0.33024px;
+  top: -10px;
+  z-index: 2;
+  left: 12px;
+  color:var(--dark-gray);
+  transition:all .3s ease;
+}
+.field__input:focus-visible, .select__select:focus-visible, .customer .field input:focus-visible, .customer select:focus-visible, .localization-form__select:focus-visible.localization-form__select:after {
+  box-shadow:none;
+  outline:0;
+}
+.field:hover:after, .field:after{
+  display:none!important;
+}
+.field__input:focus, .select__select:focus, .customer .field input:focus, .customer select:focus {
+  border-color:#647691;
+}
+.field__input:focus + label, .select__select:focus + label, .customer .field input:focus + label, .customer select:focus + label{
+  color:#647691;
+}
+.field:hover.field:after, .select:hover.select:after, .select__select:hover.select__select:after, .customer .field:hover.field:after, .customer select:hover.select:after, .localization-form__select:hover.localization-form__select:after {
+  box-shadow: none;
+  display:none!important;
+}
+.field__input:focus~.field__label, .field__input:not(:placeholder-shown)~.field__label, .field__input:-webkit-autofill~.field__label, .customer .field input:focus~label, .customer .field input:not(:placeholder-shown)~label, .customer .field input:-webkit-autofill~label {
+  font-size: 11.008px;
+  top: -10px;
+  left: 12px;
+  letter-spacing:  0.33024px;
+}
+input[type=date]::-webkit-calendar-picker-indicator {
+  color: transparent;
+  opacity: 1;
+  display: block;
+  background: url(calendar-icon.svg) no-repeat;
+  width: 20px;
+  height: 20px;
+  padding-right: 10px;
+  border-width: thin;
+}
+.recipient-fields__field {
+  margin-bottom:32px!important;
+}
+input[type=date].field__input {
+  padding-right:0!important;
+  color: var(--dark-gray)!important;
+  font-size:12px;
+}
+.recipient-fields__field input[type=date] {
+  text-align:center;
+}
+.suggestion-message {
+  /* display:none; */
+}
+.cb-gift-card .recipient-form {
+  max-width:100%;
+}
+
+/* Breadcrumbs */
+.breadcrumbs {
+  display:flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+.breadcrumbs span {
+  margin:0 10px;
+}
+.breadcrumbs .bread-item a{
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0.35px;
+  font-size:14px;
+  color: var(--dark-gray);
+  transition: all .3s ease;
+  text-decoration: none;
+}
+.breadcrumbs .bread-item:hover a {
+  color:rgb(246, 120, 100);
+}
+a:visited {
+  color:var(--dark-gray);
+}
 @media screen and (min-width:1406px) {
   .cb-on-sale-slider .full-width.collection-list-wrapper {
     padding-right:0;
@@ -1926,6 +2054,14 @@ a.total-link:visited {
   }
 }
 @media screen and (max-width:749px) {
+  .breadcrumbs {
+    padding:12px 20px;
+  }
+  .breadcrumbs .bread-item a{
+    font-size: 12px;
+  letter-spacing: 0.3px;
+  line-height: 16px;
+  }
   .slideshow .banner--mobile-bottom .slideshow__text-wrapper,
   .section-banner .banner--mobile-bottom .slideshow__text-wrapper {
     flex-grow: 0;
@@ -2115,6 +2251,9 @@ a.total-link:visited {
   }
 }
 @media screen and (min-width: 750px) {
+  .breadcrumbs {
+    padding:12px 52px;
+  }
   .on-mobile {
     display:none;
   }
