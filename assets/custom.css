@@ -204,19 +204,33 @@
   transform: scale(1.03);
 }
 
-/*product images */
-/* .grid-block .card__inner {
-  --ratio-percent: 70%!important;
-} */
 
-.cb-product-card.vertical-type-diptych .card__media .media img,
-.cb-product-card.vertical-type-triptych .card__media .media img { 
-  width: 73%;
-  height: 73%;
+
+/*==== Collection grid with product frames =====*/
+.grid-block .grid__item:hover {
+  background-color:#f9f9f9
 }
 
 
+.grid-block .frame-product.grid__item:hover .product-vertical .card__media {
+  background-image: url('no-frame-vert-ns-v1.webp');
+}
+.grid-block .frame-product.grid__item:hover .product-vertical .card__media:last-child {
+  background-image: url('no-frame-vert-v1.webp');
+}
+.grid-block .frame-product.grid__item:hover .card__media {
+  background-image: url('no-frame-hor-ns-v1.webp');
+}
+.grid-block .frame-product.grid__item:hover .card__media:last-child {
+  background-image: url('no-frame-hor-v1.webp');
+}
 
+.grid-block .frame-product.grid__item:hover .private.horizontal-type-default .card__media:last-child {
+  background-size:75%;
+}
+.grid-block .frame-product.grid__item:hover .private.product-vertical .card__media:last-child {
+  background-size:41%;
+}
 .cb-product-card .card__media .media img,.cb-product-card.product-vertical .card__media .media img {
   object-fit: contain;
   width: 80%;
@@ -225,21 +239,43 @@
   top: 50%;
   left: 50%;
 }
-.grid-block .frame-product .cb-product-card .card__media .media img {
-  width:80%;
-}
-.grid-block .frame-product .cb-product-card.private.horizontal-type-default .card__media .media img {
+
+/*Horizontal single private*/
+.cb-product-card.private.horizontal-type-default .card__media .media img {
   width:60%;
 }
-.cb-product-card .card__media .media img, .grid-block  .cb-product-card.product-vertical .card__media .media img {
-  width: 72%;
+/*Horizontal single*/
+.cb-product-card .card__media .media img {
+  width:80%;
 }
-.cb-product-card.horizontal-type-default.private .card__media .media img {
-  width:55%;
-}
+/*Vertical diptych*/
 .cb-product-card.product-vertical .card__media .media img {
-  width:72%;
+  width: 73%;
 }
+/*Vertical single private*/
+.cb-product-card.product-vertical.private .card__media .media img {
+  width:30%;
+}
+
+/*==== Product page with product frames =====*/
+
+/*Horizontal single private*/
+.product .cb-product-card.private.horizontal-type-default .card__media .media img {
+  width:60%;
+}
+/*Horizontal single*/
+.product .cb-product-card .card__media .media img {
+  width:80%;
+}
+/*Vertical diptych*/
+.product .cb-product-card.product-vertical .card__media .media img {
+  width: 73%;
+}
+/*Vertical single private*/
+.product .cb-product-card.product-vertical.private .card__media .media img {
+  width:27%;
+}
+
 .grid-lines.multicolumn-list {
   border-top:1px solid rgb(242,242,242);
   border-left:1px solid  rgb(242,242,242);
@@ -288,7 +324,6 @@
 }
 .product-form__input input[type=radio] + label.no-frame  {
   position: relative;
-  /* overflow: hidden; */
 }
 
 .cb-swatches-container .cb-swatch-item.no-frame:before,.product-form__input input[type=radio] + label.no-frame::before {
@@ -299,14 +334,7 @@
   border-top:1px solid #000;
   transform: rotate(45deg);
 }
-/* .product-form__input input[type=radio] + label.no-frame::before {
-  content:'';
-  width:107%;
-  height:1px;
-  display:block;
-  border-top:1px solid #000;
-  transform: rotate(45deg);
-} */
+
 .product-form__input input[type=radio] + label.no-frame::before {
   display: block;
   content:'';
@@ -377,9 +405,7 @@
   border:none;
   box-shadow:none;
 }
-/* .cb-product-card.product-vertical:not(.vertical-type-single) .card .card__inner {
-  aspect-ratio: 416 / 305;
-} */
+
 .cb-product-card .card .card__inner {
   aspect-ratio:  2 / 1.5;
 }
@@ -391,9 +417,7 @@
 .product-frame  .cb-product-card .card .card__inner {
   aspect-ratio: 3 / 2;
 }
-.cb-product-card.product-vertical:not(.vertical-type-single) .card .card__inner > div:not(:last-child) {
-  /* margin-right:20px; */
-}
+
 .cb-product-card.vertical-type-single .card__media {
   width: 80%;
 }
@@ -412,17 +436,16 @@
   background-repeat: no-repeat;
   background-position: center;
 }
-.cb-product-card.product-vertical .card__media, .cb-product-card.product-vertical  .card .media {
+.cb-product-card.product-vertical .card__media,
+.cb-product-card.product-vertical  .card .media,
+.cb-product-card.horizontal-type-diptych .card__media {
   position: static;
 }
-.cb-product-card.product-vertical  .card .media {
+.cb-product-card.product-vertical  .card .media,
+.cb-product-card.horizontal-type-diptych  .card .media {
   display: block;
   height: 100%;
   position: relative;
-}
-.card__information {
-
-
 }
 .cb-product-card .cb-swatches-container {
  flex:1;
@@ -738,15 +761,20 @@ body, html {
 .main-thubnails .slide-wall-preview .card__inner {
   position: absolute;
   width: 50%;
-  height: 100%;
+  /* height: 100%; */
   aspect-ratio: unset;
   top:50%;
   transform: translate(-50%, -60%);
   left:50%;
 }
-.main-product-gallery.cb-product-card.vertical-type-diptych .card__media .media img {
-  height:80%;
+/* .product-vertical.vertical-type-default .main-product-gallery .slide-wall-preview .card__inner, */
+.product-vertical.vertical-type-default .main-thubnails .slide-wall-preview .card__inner  {
+  width:50%;
 }
+
+/* .cb-product-card.vertical-type-diptych .main-product-gallery .card__media .media img {
+  height:80%;
+} */
 
 .main-product-gallery .slide-wall-preview[data-frame-size="size-oversized"] .card__inner {
   width:50%;
@@ -812,10 +840,6 @@ body, html {
 .zoom-img-wrap img[data-action="zoom-out"] {
   width: 100% !important;
   height: 100% !important;
-}
-
-.zoom-overlay-open {
-
 }
 
 .product__info-wrapper {
@@ -1257,15 +1281,6 @@ img.zoom-img {
   text-decoration:none;
 }
 
-.grid-block .grid__item:hover {
-  background-color:#f9f9f9
-}
-.grid-block .frame-product.grid__item:hover .product-vertical .card__media {
-  background-image: url('no-frame-vert-v1.webp');
-}
-.grid-block .frame-product.grid__item:hover .card__media {
-  background-image: url('no-frame-hor-v1.webp');
-}
 .cb-image-overlay .banner__content {
   padding:12%;
 }
