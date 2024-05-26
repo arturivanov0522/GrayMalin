@@ -9,7 +9,7 @@
   {% render 'gift-card-recipient-form', product: product, form: form, section: section %}
 {% endcomment %}
 
-<div class="customer">
+<div class="customer cb-gift-card">
   {%- assign gift_card_recipient_control_flag = 'properties[__shopify_send_gift_card_to_recipient]' -%}
   <script src="{{ 'recipient-form.js' | asset_url }}" defer="defer"></script>
   <recipient-form
@@ -21,7 +21,7 @@
       id="Recipient-checkbox-{{ section.id }}"
       type="checkbox"
       name="{{ gift_card_recipient_control_flag }}"
-      disabled
+      checked="checked"
     >
     <label class="recipient-checkbox" for="Recipient-checkbox-{{ section.id }}">
       <svg
@@ -80,8 +80,52 @@
       role="status"
     ></p>
     <div class="recipient-fields">
-      <hr>
+      
+      <div class="recipient-fields__field">
+        <div class="field">
+          <select
+            class="field__input"
+            autocomplete="amount"
+            type="text"
+            id="Recipient-amount-{{ section.id }}"
+            name="properties[Recipient amount]"
+            placeholder=""
+            value="{{ form.name }}"
+            {% if form.errors contains 'amount' %}
+              aria-invalid="true"
+              aria-describedby="RecipientForm-amount-error-{{ section.id }}"
+            {% endif %}
+          >
+            <option value="">Select Amount</option>
+            <option value="$50.00">$50.00</option>
+            <option value="100.00">100.00</option>
+            <option value="250.00">250.00</option>
+            <option value="500.00">500.00</option>
+            <option value="1000.00">1000.00</option>
+            <option value="2000.00">2000.00</option>
+            <option value="2500.00">2500.00</option>
+          </select>
+          <label class="field__label" for="Recipient-amount-{{ section.id }}">
+              Amount
+          </label>
+          <div class="error">
+            Amount Required
+          </div>
+        </div> 
 
+        <div
+          id="RecipientForm-name-error-{{ section.id }}"
+          class="form__message{% unless form.errors contains 'amount' %} hidden{% endunless %}"
+        >
+          {% render 'icon-error' %}
+          <span class="error-message">
+            {%- if form.errors contains 'amount' -%}
+              {{ form.errors.messages.amount }}.
+            {%- endif -%}
+          </span>
+        </div>
+      </div>
+      
       <div class="recipient-fields__field">
         <div class="field">
           <input
@@ -100,6 +144,9 @@
           <label class="field__label" for="Recipient-sender-name-{{ section.id }}">
             {{- 'recipient.form.sender_name_label' | t -}}
           </label>
+          <div class="error">
+            {{- 'recipient.form.sender_name_label' | t -}} Required
+          </div>
         </div>
 
         <div
@@ -110,42 +157,6 @@
           <span class="error-message">
             {%- if form.errors contains 'name' -%}
               {{ form.errors.messages.name }}.
-            {%- endif -%}
-          </span>
-        </div>
-      </div>
-
-
-      <div class="recipient-fields__field">
-        <div class="field">
-          <input
-            class="field__input"
-            id="Recipient-email-{{ section.id }}"
-            type="email"
-            placeholder="{{ 'recipient.form.email' | t }}"
-            name="properties[Recipient email]"
-            value="{{ form.email }}"
-            {% if form.errors contains 'email' %}
-              aria-invalid="true"
-              aria-describedby="RecipientForm-email-error-{{ section.id }}"
-            {% endif %}
-          >
-          <label class="field__label" for="Recipient-email-{{ section.id }}">
-            <span class="recipient-email-label required">{{ 'recipient.form.email_label' | t }}</span>
-            <span class="recipient-email-label optional">
-              {{- 'recipient.form.email_label_optional_for_no_js_behavior' | t -}}
-            </span>
-          </label>
-        </div>
-
-        <div
-          id="RecipientForm-email-error-{{ section.id }}"
-          class="form__message{% unless form.errors contains 'email' %} hidden{% endunless %}"
-        >
-          {% render 'icon-error' %}
-          <span class="error-message">
-            {%- if form.errors contains 'email' -%}
-              {{ form.errors.messages.email }}.
             {%- endif -%}
           </span>
         </div>
@@ -167,8 +178,11 @@
             {% endif %}
           >
           <label class="field__label" for="Recipient-name-{{ section.id }}">
-            {{- 'recipient.form.name_label' | t -}}
+              RECIPIENT NAME
           </label>
+          <div class="error">
+            {{ 'recipient.form.name' | t }} Required
+          </div>
         </div>
 
         <div
@@ -185,31 +199,73 @@
       </div>
 
       <div class="recipient-fields__field">
+        <div class="field">
+          <input
+            class="field__input"
+            id="Recipient-email-{{ section.id }}"
+            type="email"
+            placeholder="{{ 'recipient.form.email' | t }}"
+            name="properties[Recipient email]"
+            value="{{ form.email }}"
+            {% if form.errors contains 'email' %}
+              aria-invalid="true"
+              aria-describedby="RecipientForm-email-error-{{ section.id }}"
+            {% endif %}
+          >
+          <label class="field__label" for="Recipient-email-{{ section.id }}">
+            <span class="recipient-email-label required">{{ 'recipient.form.email_label' | t }}</span>
+            <span class="recipient-email-label optional">
+              {{- 'recipient.form.email_label_optional_for_no_js_behavior' | t -}}
+            </span>
+          </label>
+          <div class="error">
+            {{- 'recipient.form.email_label_optional_for_no_js_behavior' | t -}} Required
+          </div>
+        </div>
+
+        <div
+          id="RecipientForm-email-error-{{ section.id }}"
+          class="form__message{% unless form.errors contains 'email' %} hidden{% endunless %}"
+        >
+          {% render 'icon-error' %}
+          <span class="error-message">
+            {%- if form.errors contains 'email' -%}
+              {{ form.errors.messages.email }}.
+            {%- endif -%}
+          </span>
+        </div>
+      </div>
+
+      <div class="recipient-fields__field">
         {%- assign max_chars_message = 200 -%}
         {%- assign max_chars_message_rendered = 'recipient.form.max_characters' | t: max_chars: max_chars_message -%}
-        {%- assign message_label_rendered = 'recipient.form.message_label' | t -%}
-        <div class="field">
-          <textarea
+        {%- assign message_label_rendered = 'Message' -%}
+        <div class="field error">
+          <input
+            type="text"
             rows="10"
             id="Recipient-message-{{ section.id }}"
             class="text-area field__input"
             name="properties[Message]"
-            maxlength="{{ max_chars_message }}"
-            placeholder="{{ 'recipient.form.message' | t }}"
+
+
             aria-label="{{ message_label_rendered }} {{ max_chars_message_rendered }}"
             {% if form.errors contains 'message' %}
               aria-invalid="true"
               aria-describedby="RecipientForm-message-error-{{ section.id }}"
             {% endif %}
-          >{{ form.message }}</textarea>
+          >
           <label class="form__label field__label" for="Recipient-message-{{ section.id }}">
             {{ message_label_rendered }}
           </label>
+          <div class="error">
+            {{ message_label_rendered }} Required
+          </div>
         </div>
 
-        <label class="form__label recipient-form-field-label recipient-form-field-label--space-between">
+        {% comment %} <label class="form__label recipient-form-field-label recipient-form-field-label--space-between">
           <span>{{ max_chars_message_rendered }}</span>
-        </label>
+        </label> {% endcomment %}
 
         <div
           id="RecipientForm-message-error-{{ section.id }}"
@@ -241,8 +297,11 @@
             {% endif %}
           >
           <label class="form__label field__label" for="Recipient-send-on-{{ section.id }}">
-            {{ 'recipient.form.send_on_label' | t }}
+            Delivery Date
           </label>
+          <div class="error">
+            Delivery Date Required
+          </div>
         </div>
 
         <div
@@ -269,7 +328,12 @@
       name="properties[__shopify_offset]"
       value=""
       id="Recipient-timezone-offset-{{ section.id }}"
-      disabled
+      
     >
   </recipient-form>
+  <div class="cb-product-card">
+    <p class="suggestion-message vendor-block">
+      Please fill out all fields.
+    </p>
+  </div>
 </div>
