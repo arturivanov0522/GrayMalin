@@ -1,4 +1,5 @@
-<section
+ {% render 'breadcrumbs', current: product.title %}
+ <section
   id="MainProduct-{{ section.id }}"
   class="product-frame section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}"
   data-section="{{ section.id }}"
