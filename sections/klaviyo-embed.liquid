@@ -4,8 +4,59 @@
 
 {% if section.settings.klaviyo_id != blank %}
   <!-- The Klaviyo embed script will go here. Adjust according to your specific needs. -->
-  <div class="klaviyo-form-{{ section.settings.klaviyo_id }}"></div>
-  <script async src="https://static.klaviyo.com/onsite/js/klaviyo.js?company_id=companyIDGoesHere"></script>
+  {% comment %}<div class="klaviyo-form-{{ section.settings.klaviyo_id }}"></div>{% endcomment %}
+  {% comment %}<script async src="https://static.klaviyo.com/onsite/js/klaviyo.js?company_id=companyIDGoesHere"></script>{% endcomment %}
+
+  {%-
+    liquid
+    assign class = 'newsletter-form ' | append: js_class
+    assign namespace = namespace | default: ''
+    assign form_id = 'contact-form-' | append: namespace
+    assign submit_button_text_default = 'Subscribe'
+    assign submit_button_text = submit_button_text | default: submit_button_text_default
+    assign label = 'newsletter-form.email.label' | t
+    assign placeholder = 'Email'
+  -%}
+
+  <form id="email_signup"
+        class="signupform klaviyo_styling klaviyo_gdpr_embed_{{ section.settings.klaviyo_id }} email-capture__form"
+        action="//manage.kmail-lists.com/subscriptions/subscribe"
+        data-ajax-submit="//manage.kmail-lists.com/ajax/subscriptions/subscribe"
+        method="GET"
+        target="_blank" novalidate="novalidate">
+    <input type="hidden" name="g" value="{{ section.settings.klaviyo_id }}">
+    <input type="hidden" name="$fields" value="$consent">
+    <input type="hidden" name="$list_fields" value="$consent">
+
+    <div class="newsletter__controls">
+      <div class="field newsletter__field" data-input-wrapper="">
+
+        <label for="k_id_email" class="field__label visually-hidden sr-only email-capture__label">{{- label -}}</label>
+        <input type="email" id="k_id_email" class="field__input email-capture__input" required="" value="" name="email" placeholder="{{- placeholder -}}" pattern="^([a-zA-Z0-9_\-\+\.]+)@([a-zA-Z0-9_\-\.]+)\.([a-zA-Z]{2,9})$" aria-required="true" autocapitalize="off" autocomplete="email" />
+
+        <div class="klaviyo_messages">
+          <span class="success_message field__message" style="display:none;"></span>
+          <span class="error_message field__message" style="display:none;"></span>
+        </div>
+        <button type="submit" class="button button--auto button--filled newsletter__button">{{- submit_button_text -}}</button>
+      </div>
+    </div>
+  </form>
+
+  <script type="text/javascript" src="//www.klaviyo.com/media/js/public/klaviyo_subscribe.js"></script>
+
+  <script>
+    KlaviyoSubscribe.attachToForms('.signupform', {
+      hide_form_on_success: false,
+      success_message: 'Thanks for reaching us!',
+      extra_properties: {
+        $source: '$embed',
+        $method_type: "Klaviyo Form",
+        $method_id: 'embed',
+        $consent_version: 'Embed default text'
+      }
+    });
+  </script>
 {% endif %}
 
 {% schema %}
