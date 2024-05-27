@@ -24,11 +24,12 @@
       data-update-url="false"
     {% endif %}
     {{ block.shopify_attributes }}
+    style="display: flex;flex-flow: column-reverse;"
   >
     {%- assign product_options_reversed = product.options_with_values | reverse -%}
     {%- for option in product.options_with_values -%}
       <fieldset class="js product-form__input option-container option-{{ option.name | replace: " ", "-" | downcase }}">
-        <legend class="form__label">Step {{ forloop.index }}: {{ option.name }}</legend>
+        <legend class="form__label">Step {{ product.options.size | minus: forloop.index0 }}: {{ option.name }}</legend>
         {% render 'product-options-extended', product: product, option: option, block: block %}
       </fieldset>
     {%- endfor -%}

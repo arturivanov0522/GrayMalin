@@ -110,11 +110,9 @@ $( document ).ready(function() {
       })
      
     }
-       
-          
 
-  
-    if ($('.main-product-gallery').length) {
+
+    if ($('.main-product-gallery').length > 0) {
         //Product page main slider
         $('.main-product-gallery').slick({
           slidesToShow: 1,
@@ -145,6 +143,7 @@ $( document ).ready(function() {
           $('.main-thubnails').slick('unslick');
         }
     }
+
     //Favorite products slider
     if ($('.favorite-products .cb-favorite-slider').length) {
       $('.cb-favorite-slider .collection-list').slick({
