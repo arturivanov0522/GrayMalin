@@ -31,7 +31,7 @@
                 tabindex="-1"
               >
                 <ul
-                  class="mega-menu__list page-width{% if link.levels == 1 %} mega-menu__list--condensed{% endif %}"
+                  class="mega-menu__list {% if link.levels == 1 %} mega-menu__list--condensed{% endif %}"
                   role="list"
                 >
                   {%- for childlink in link.links -%}
@@ -67,6 +67,20 @@
                     </li>
                   {%- endfor -%}
                 </ul>
+              {%- for block in section.blocks -%}
+                {%- case block.type -%}
+                  {%- when 'column' -%}
+
+                    {% render 'header-dropdown-image',
+                        trend: block.settings.menu,
+                        image: block.settings.image,
+                        title: block.settings.title,
+                        link_label: block.settings.link_label,
+                        link: block.settings.link
+                      %}
+
+                    {%- endcase -%}
+              {%- endfor -%}
               </div>
             </details>
           </header-menu>
