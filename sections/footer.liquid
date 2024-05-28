@@ -48,7 +48,7 @@
     or section.settings.enable_follow_on_shop
   -%}
     {%- unless only_empty_brand -%}
-      <div class="footer__content-top page-width">
+      <div class="footer__content-top">
         {%- if section.blocks.size > 0 -%}
           {%- liquid
             if section.blocks.size == 9
@@ -67,7 +67,7 @@
           >
             {%- for block in section.blocks -%}
               <div
-                class="footer-block grid__item{% if block.type == 'link_list' %} footer-block--menu{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                class="footer-block grid__item {% if block.type == 'brand_information' %} brand-information {% endif %} {% if block.type == 'newsletter_column' %} footer-newsletter-container {% endif %}{% if block.type == 'link_list' %} footer-block--menu{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
                 {{ block.shopify_attributes }}
                 {% if settings.animations_reveal_on_scroll %}
                   data-cascade
@@ -100,6 +100,40 @@
                         {%- endfor -%}
                       </ul>
                     {%- endif -%}
+                  {%- when 'newsletter_column' -%}
+                    <div class="newsletter_column">
+                      {% if block.settings.title != blank %}
+                        <h2>{{ block.settings.title  }}</h2>
+                      {% endif %}
+                      {% if block.settings.subtext != blank %}
+                        <div class="newsletter-subheading">
+                          {{ block.settings.subtext  }}
+                        </div>
+                      {% endif %}
+                      <form class="newsletter-form-container">
+                        <div class="newsletter-group field footer-block__heading">
+                          <input type="email" class="field__input" placeholder="Email Address" name="contact[email]" value="">
+                          <button type="submit" class="button button--primary">Subscribe</button>
+                        </div>
+                        {% if block.settings.agree != blank %}
+                          <div class="option-glare">
+                          <span class="newsletter-agree-label input-block">
+                            
+                              <input id="confirm" name="confirm" type="checkbox" class="styled-checkbox" aria-describedby="confirm-button" value="false">
+                              <label for="confirm" class="">
+                                {{ block.settings.agree }}
+                              </label>
+                           
+                          </span>
+                        </div>
+                          {% if block.settings.tip != blank %}
+                            <div class="newsletter-tips">
+                                {{ block.settings.tip }}
+                            </div>
+                          {% endif %}
+                        {% endif %}
+                      </form>
+                    </div>
                   {%- when 'brand_information' -%}
                     <div class="footer-block__brand-info">
                       {%- if settings.brand_image != blank -%}
@@ -122,7 +156,7 @@
                         </div>
                       {%- endif -%}
                       {%- if settings.brand_headline != blank -%}
-                        <h2 class="footer-block__heading rte">{{ settings.brand_headline }}</h2>
+                        <div class="footer-block__heading rte">{{ settings.brand_headline }}</div>
                       {%- endif -%}
                       {%- if settings.brand_description != blank -%}
                         <div class="rte">{{ settings.brand_description }}</div>
@@ -434,6 +468,36 @@
           "id": "subtext",
           "default": "<p>Share contact information, store details, and brand content with your customers.</p>",
           "label": "t:sections.footer.blocks.text.settings.subtext.label"
+        }
+      ]
+    },
+    {
+      "type": "newsletter_column",
+      "name": "Newsletter footer column",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "title",
+          "default": "Stay in the know.",
+          "label": "t:sections.footer.blocks.text.settings.heading.label"
+        },
+        {
+          "type": "richtext",
+          "id": "subtext",
+          "default": "<p>Sign up to receive updates on new products and the latest news before anyone else.</p>",
+          "label": "t:sections.footer.blocks.text.settings.subtext.label"
+        },
+        {
+          "type": "text",
+          "id": "agree",
+          "default": "*By submitting this form, you consent to receive promotional emails related to your purchase history website browsing activity, and/or interaction with marketing materials",
+          "label": "Subscription agreement"
+        },
+        {
+          "type": "text",
+          "id": "tip",
+          "default": "Please accept the terms and conditions",
+          "label": "Tips"
         }
       ]
     },
