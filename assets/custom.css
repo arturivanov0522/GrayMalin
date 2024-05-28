@@ -1402,7 +1402,7 @@ img.zoom-img {
   justify-content: space-between;
   flex-wrap: wrap;
 }
-.dest-prarent-item {
+.dest-parent-item {
   color:#56678b;
   font-size:14px;
   text-transform: uppercase;
@@ -3013,4 +3013,15 @@ details[open] .modal-overlay:after  {
   border: 1px solid;
   border-color: #56678b;
   opacity: 1 !important;
+}
+
+.transition-all {
+  transition:all .3s ease;
+}
+
+.cb-opacity-0 {
+  opacity: 0;
+}
+.cb-opacity-1 {
+  opacity: 1;
 }
