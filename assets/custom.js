@@ -213,11 +213,11 @@ $( document ).ready(function() {
 
     //Destination search 
 
-    $('[data-search]').on('keyup', function() {
-      var searchVal = $(this).val();
-      var filterItems = $('[data-filter-item]');
+    $('#destination-search[data-search]').on('keyup', function() {
+      let searchVal = $(this).val();
+      let filterItems = $('[data-filter-item]');
     
-      if ( searchVal != '' ) {
+      if (searchVal !== '') {
         filterItems.addClass('hidden');
         $('[data-filter-item][data-filter-name*="' + searchVal.toLowerCase() + '"]').removeClass('hidden');
       } else {
