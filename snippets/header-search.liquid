@@ -43,6 +43,9 @@
         {%- endif -%}
         <form action="{{ routes.search_url }}" method="get" role="search" class="search search-modal__form">
           <div class="field">
+            <svg class="icon icon-search" aria-hidden="true" focusable="false">
+              <use href="#icon-search">
+            </svg>
             <input
               class="search__input field__input"
               id="{{ input_id }}"
@@ -74,18 +77,23 @@
                 <use xlink:href="#icon-reset">
               </svg>
             </button>
-            <button class="search__button field__button" aria-label="{{ 'general.search.search' | t }}">
-              <svg class="icon icon-search" aria-hidden="true" focusable="false">
-                <use href="#icon-search">
-              </svg>
+            <button class="search__button button button--outline button--blue" aria-label="{{ 'general.search.search' | t }}">
+              {{ 'general.search.search' | t }}
             </button>
           </div>
 
           {%- if settings.predictive_search_enabled -%}
-            <div class="predictive-search predictive-search--header" tabindex="-1" data-predictive-search>
+            <div class="predictive-search predictive-search--header " tabindex="-1" data-predictive-search>
               {%- render 'loading-spinner', class: 'predictive-search__loading-state' -%}
-            </div>
+               {% comment %}search default state {% endcomment %}
 
+                  <div class="predictive-search__results-groups-wrapper default-state">
+                    {% render 'predictive-search-default' %}
+                  </div>
+
+            </div>
+           
+             
             <span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>
           {%- endif -%}
         </form>
