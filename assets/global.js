@@ -1357,6 +1357,8 @@ class VariantRadios extends VariantSelects {
         } else {
           return checkVal;
         }
+      } else {
+        return checkVal;
       }
       // return Array.from(fieldset.querySelectorAll('input')).find((radio) => radio.checked).value;
     });
