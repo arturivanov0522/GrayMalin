@@ -41,20 +41,21 @@
               </ul>
         {% endif %}
     </div>
-    <div class="dropdown-image-block">
-        <div class="dropdown-image">
+    <div class="dropdown-image-block js-dropdown-image">
+        <div class="dropdown-image js-dropdown-image-block transition-all">
             {%- if image -%}
                 <img
-                  srcset="
-                    {%- if image.width >= 165 -%}{{ image | image_url: width: 165 }} 165w,{%- endif -%}
-                    {%- if image.width >= 360 -%}{{ image | image_url: width: 360 }} 360w,{%- endif -%}
-                    {%- if image.width >= 535 -%}{{ image | image_url: width: 535 }} 535w,{%- endif -%}
-                    {%- if image.width >= 750 -%}{{ image | image_url: width: 750 }} 750w,{%- endif -%}
-                    {%- if image.width >= 1070 -%}{{ image | image_url: width: 1070 }} 1070w,{%- endif -%}
-                    {%- if image.width >= 1500 -%}{{ image | image_url: width: 1500 }} 1500w,{%- endif -%}
-                    {{ image | image_url }} {{ image.width }}w
-                  "
+                  {% comment %}srcset="{% endcomment %}
+                    {% comment %}{%- if image.width >= 165 -%}{{ image | image_url: width: 165 }} 165w,{%- endif -%}{% endcomment %}
+                    {% comment %}{%- if image.width >= 360 -%}{{ image | image_url: width: 360 }} 360w,{%- endif -%}{% endcomment %}
+                    {% comment %}{%- if image.width >= 535 -%}{{ image | image_url: width: 535 }} 535w,{%- endif -%}{% endcomment %}
+                    {% comment %}{%- if image.width >= 750 -%}{{ image | image_url: width: 750 }} 750w,{%- endif -%}{% endcomment %}
+                    {% comment %}{%- if image.width >= 1070 -%}{{ image | image_url: width: 1070 }} 1070w,{%- endif -%}{% endcomment %}
+                    {% comment %}{%- if image.width >= 1500 -%}{{ image | image_url: width: 1500 }} 1500w,{%- endif -%}{% endcomment %}
+                    {% comment %}{{ image | image_url }} {{ image.width }}w{% endcomment %}
+                  {% comment %}"{% endcomment %}
                   src="{{ image | image_url: width: 750 }}"
+                  data-cb-src="{{ image | image_url: width: 750 }}"
                   sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | divided_by: 2 }}px, (min-width: 750px) calc(50vw - 130px), calc(50vw - 55px)"
                   alt=""
                   width="{{ image.width }}"
@@ -66,7 +67,7 @@
             {%- if title != blank -%}
               <div class=" image-title">{{ title }}</div>
             {%- endif -%}
-           
+
             {%- if link_label != blank -%}
                 <a
                     class="button button--outline button--blue" href="{{ link }}">
