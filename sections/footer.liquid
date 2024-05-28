@@ -110,27 +110,52 @@
                           {{ block.settings.subtext  }}
                         </div>
                       {% endif %}
-                      <form class="newsletter-form-container">
+                      {%-
+                        liquid
+                        assign class = 'newsletter-form ' | append: js_class
+                        assign namespace = namespace | default: ''
+                        assign form_id = 'contact-form-' | append: namespace
+                        assign submit_button_text_default = 'Subscribe'
+                        assign submit_button_text = submit_button_text | default: submit_button_text_default
+                        assign label = 'newsletter-form.email.label' | t
+                        assign placeholder = 'Email'
+                        assign klaviyo_id= 'Yz5baA'
+                      -%}
+                      <form id="email_signup"
+                        class="signupform klaviyo_gdpr_embed_{{ klaviyo_id }} email-capture__form newsletter-form-container"
+                        action="//manage.kmail-lists.com/subscriptions/subscribe"
+                        data-ajax-submit="//manage.kmail-lists.com/ajax/subscriptions/subscribe"
+                        method="GET"
+                        target="_blank" novalidate="novalidate"
+                      >
+                        <input type="hidden" name="g" value="{{ klaviyo_id }}">
+                        <input type="hidden" name="$fields" value="$consent">
+                        <input type="hidden" name="$list_fields" value="$consent">
+
                         <div class="newsletter-group field footer-block__heading">
-                          <input type="email" class="field__input" placeholder="Email Address" name="contact[email]" value="">
+                          <input type="email" id="k_id_email" class="field__input email-capture__input" placeholder="Email Address" required="" value="" name="email" pattern="^([a-zA-Z0-9_\-\+\.]+)@([a-zA-Z0-9_\-\.]+)\.([a-zA-Z]{2,9})$" aria-required="true" autocapitalize="off" autocomplete="email">
                           <button type="submit" class="button button--primary">Subscribe</button>
+                        </div>
+                        <div class="klaviyo_messages">
+                          <span class="success_message field__message" style="display:none;"></span>
+                          <span class="error_message field__message" style="display:none;"></span>
                         </div>
                         {% if block.settings.agree != blank %}
                           <div class="option-glare">
                           <span class="newsletter-agree-label input-block">
                             
-                              <input id="confirm" name="confirm" type="checkbox" class="styled-checkbox" aria-describedby="confirm-button" value="false">
+                              <input id="confirm" name="confirm" type="checkbox" required class="styled-checkbox" aria-describedby="confirm-button" value="false">
                               <label for="confirm" class="">
                                 {{ block.settings.agree }}
                               </label>
                            
                           </span>
                         </div>
-                          {% if block.settings.tip != blank %}
-                            <div class="newsletter-tips">
-                                {{ block.settings.tip }}
-                            </div>
-                          {% endif %}
+                        {% if block.settings.tip != blank %}
+                          <div class="newsletter-tips">
+                              {{ block.settings.tip }}
+                          </div>
+                        {% endif %}
                         {% endif %}
                       </form>
                     </div>
