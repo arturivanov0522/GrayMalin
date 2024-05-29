@@ -319,18 +319,119 @@
                   {{ block.settings.heading }}
                 </div>
               {% endif %}
-          </li>
+            </li>
+
+          <!-- =============== Collection =============== -->
+          {% when 'collection_callout' %}
+            {%- liquid
+              assign grid_callout = shop.metaobjects['collection_page_callout'][block.settings.reference]
+            -%}
+            {%- if grid_callout != blank -%}
+              {%-
+                render 'collection-grid-callout',
+                grid_callout: grid_callout,
+                color_scheme: section.settings.color_scheme
+              -%}
+            {%- endif -%}
+
+          <!-- =============== Collection =============== -->
+          {% when 'collection' %}
+            <li
+              id="Slide-{{ section.id }}-{{ forloop.index }}"
+              class="multicolumn-list__item cb-image-overlay grid__item {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+              {{ block.shopify_attributes }}
+              {% if settings.animations_reveal_on_scroll %}
+                data-cascade
+                style="--animation-order: {{ forloop.index }};"
+              {% endif %}
+            >
+              {%- liquid
+                assign full_width = '100vw'
+                assign widths = '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
+
+                assign fetch_priority = 'auto'
+                if block.index == 1
+                  assign fetch_priority = 'high'
+                endif
+              -%}
+
+              <div
+                id="Banner-{{ block.id }}"
+                style="aspect-ratio: 1 / 1;"
+                class="banner banner--content-align-center banner--content-align-mobile-center banner--medium scroll-trigger animate--fade-in"
+              >
+                {%- if block.settings.image != blank -%}
+                  <div class="banner__media media{% if block.settings.image == blank %} placeholder{% endif %}{% if block.settings.image_behavior != 'none' %} animate--{{ block.settings.image_behavior }}{% endif %}scroll-trigger animate--fade-in">
+                    {%- liquid
+                      assign image_height = block.settings.image.width | divided_by: block.settings.image.aspect_ratio
+                      assign image_class = 'banner__media-image-full'
+                      assign sizes = full_width
+                    -%}
+                    {{
+                      block.settings.image
+                      | image_url: width: 1500
+                      | image_tag:
+                      width: section.settings.image.width,
+                      height: image_height,
+                      class: image_class,
+                      sizes: sizes,
+                      widths: widths,
+                      fetchpriority: fetch_priority
+                    }}
+                  </div>
+                {%- elsif block.settings.collection.image != blank -%}
+                  <div class="banner__media media{% if block.settings.collection.image == blank %} placeholder{% endif %}{% if block.settings.image_behavior != 'none' %} animate--{{ block.settings.image_behavior }}{% endif %}scroll-trigger animate--fade-in">
+                    {%- liquid
+                      assign image_height = block.settings.collection.image.width | divided_by: block.settings.collection.image.aspect_ratio
+                      assign image_class = 'banner__media-image-full'
+                      assign sizes = full_width
+                    -%}
+                    {{
+                      block.settings.collection.image
+                      | image_url: width: 1500
+                      | image_tag:
+                      width: section.settings.image.width,
+                      height: image_height,
+                      class: image_class,
+                      sizes: sizes,
+                      widths: widths,
+                      fetchpriority: fetch_priority
+                    }}
+                  </div>
+                {%- else -%}
+                  <div class="banner__media media placeholder{% if block.settings.image_behavior != 'none' %} animate--{{ block.settings.image_behavior }}{% endif %}scroll-trigger animate--fade-in">
+                  </div>
+                {%- endif -%}
+              </div>
+
+              {% if block.settings.below_card and block.settings.collection != blank %}
+                <div class="heading-below-banner">
+                  {{ block.settings.collection.title }}
+                </div>
+              {% endif %}
+            </li>
+
         {% endcase %}
       {%- endfor -%}
     </ul>
   </div>
 </div>
 
+{% comment %} TODO Control via styles {% endcomment %}
+{%- if template == 'page.collections' -%}
+<style>
+  .grid-lines.grid--3-col-desktop .grid__item {
+    padding: 35px;
+  }
+</style>
+{%- endif -%}
+
 {% schema %}
 {
   "name": "Grid blocks",
   "class": "section",
   "tag": "section",
+  "max_blocks": 50,
   "disabled_on": {
     "groups": ["header", "footer"]
   },
@@ -551,6 +652,44 @@
           "type": "url",
           "id": "link",
           "label": "t:sections.multicolumn.blocks.column.settings.link.label"
+        }
+      ]
+    },
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Block Image"
+        },
+        {
+          "type": "text",
+          "id": "custom_title",
+          "label": "Custom title (optional)"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "checkbox",
+          "id": "below_card",
+          "default": true,
+          "label": "Show the card title below the image"
+        }
+      ]
+    },
+    {
+      "type": "collection_callout",
+      "name": "Collection Page Callout",
+      "settings": [
+        {
+          "type": "text",
+          "id": "reference",
+          "label": "Collection Page Callout Reference"
         }
       ]
     },

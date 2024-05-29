@@ -205,31 +205,19 @@
         });
       }
 
-        //   $('.main-product-gallery .slide-wall-preview img').on('click',function(){
-        //     $(this).insertAfter('body');
-        //     $(this).data('action','zoom');
-        //     $(this).trigger('click');
-        //  })
+      //Destination search
 
-        //Destination search
+      $('#destination-search[data-search]').on('keyup', function() {
+        let searchVal = $(this).val();
+        let filterItems = $('[data-filter-item]');
 
-        $('#destination-search[data-search]').on('keyup', function() {
-          let searchVal = $(this).val();
-          let filterItems = $('[data-filter-item]');
-
-          if (searchVal !== '') {
-            filterItems.addClass('hidden');
-            $('[data-filter-item][data-filter-name*="' + searchVal.toLowerCase() + '"]').removeClass('hidden');
-          } else {
-            filterItems.removeClass('hidden');
-          }
-        });
-
-        // $('#list li').each(function(){
-        //   var itemName = $(this).find('a').text().toLowerCase();
-        //     $(this).attr('data-filter-name',itemName)
-
-        // })
+        if (searchVal !== '') {
+          filterItems.addClass('hidden');
+          $('[data-filter-item][data-filter-name*="' + searchVal.toLowerCase() + '"]').removeClass('hidden');
+        } else {
+          filterItems.removeClass('hidden');
+        }
+      });
 
 
         $('#anti-glare').change(function() {
@@ -311,5 +299,52 @@
                 }
             }
         });
+
+        if (window.matchMedia("(min-width: 750px)").matches) {
+
+            $('.section-banner').each(function(){
+                const parent = $(this).find('.banner');
+                $(this).find('.desktop__banner img').prependTo(parent);
+            });
+        }
+
+        // page filters LIST
+        $('.page-filters-container .page-filters-list .page-filter-category').on('click', function(e) {
+            e.preventDefault();
+            let searchVal = $(this).data('filter_val');
+            let filterItems = $('[data-page-filter-item]');
+
+            if (searchVal !== '' && searchVal.toLowerCase() !== 'all') {
+                filterItems.addClass('hidden');
+                $(filterItems).each(function () {
+                    let full_filter_val = $(this).data('page-filters');
+
+                    if (full_filter_val.includes(searchVal.toLowerCase())) {
+                        $(this).removeClass('hidden');
+                    }
+                });
+            } else {
+                filterItems.removeClass('hidden');
+            }
+        });
+
+        // load more blogs
+        $('#blog-load-more').click(function (e) {
+            e.preventDefault();
+
+            let nextPageUrl = $(this).attr('href');
+            console.log(nextPageUrl);
+            $.ajax({
+                url: nextPageUrl,
+                type: 'GET',
+                beforeSend: function() {
+                    $('#blog-load-more').remove();
+                }
+            })
+            .done(function(data) {
+                $('.blog-articles').append($(data).find('.blog-articles').html());
+            });
+        });
+
     });
 })(jQuery)

@@ -121,7 +121,36 @@
           </h3>
           <div class="article-card__info caption-with-letter-spacing h5">
             {%- if show_date -%}
-              <span class="circle-divider">{{ article.published_at | time_tag: format: 'date' }}</span>
+              {% assign single_day = 86400 %}
+              {% assign today = 'now' | date: '%s' %}
+              {% assign published_at = article.published_at | date: '%s' %}
+              {% assign days_ago = today | minus: published_at | divided_by: single_day %}
+
+              {%- if days_ago == 0 -%}
+                {%- assign date_str = 'today' -%}
+              {%- elsif days_ago > 0 and days_ago < 30 -%}
+                {%- if days_ago == 1 -%}
+                  {%- assign date_str = 'a day ago' -%}
+                {%- else -%}
+                  {%- assign date_str = days_ago | append: ' days ago' -%}
+                {%- endif -%}
+              {%- elsif days_ago >= 30 and days_ago < 361 -%}
+                {%- assign months = days_ago | divided_by: 30 -%}
+                {%- if months == 1 -%}
+                  {%- assign date_str = 'a month ago' -%}
+                {%- else -%}
+                  {%- assign date_str = months | append: ' months ago' -%}
+                {%- endif -%}
+              {%- elsif days_ago >= 361 -%}
+                {%- assign years = days_ago | divided_by: 361 -%}
+                {%- if years == 1 -%}
+                  {%- assign date_str = 'a year ago' -%}
+                {%- else -%}
+                  {%- assign date_str = years | append: ' years ago' -%}
+                {%- endif -%}
+              {%- endif -%}
+              <span class="circle-divider">{{ date_str }}</span>
+              {% comment %}<span class="circle-divider">{{ article.published_at | time_tag: format: 'date' }}</span>{% endcomment %}
             {%- endif -%}
             {%- if show_author -%}
               <span>{{ article.author }}</span>
