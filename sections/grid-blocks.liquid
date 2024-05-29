@@ -322,6 +322,19 @@
             </li>
 
           <!-- =============== Collection =============== -->
+          {% when 'collection_callout' %}
+            {%- liquid
+              assign grid_callout = shop.metaobjects['collection_page_callout'][block.settings.reference]
+            -%}
+            {%- if grid_callout != blank -%}
+              {%-
+                render 'collection-grid-callout',
+                grid_callout: grid_callout,
+                color_scheme: section.settings.color_scheme
+              -%}
+            {%- endif -%}
+
+          <!-- =============== Collection =============== -->
           {% when 'collection' %}
             <li
               id="Slide-{{ section.id }}-{{ forloop.index }}"
@@ -666,6 +679,17 @@
           "id": "below_card",
           "default": true,
           "label": "Show the card title below the image"
+        }
+      ]
+    },
+    {
+      "type": "collection_callout",
+      "name": "Collection Page Callout",
+      "settings": [
+        {
+          "type": "text",
+          "id": "reference",
+          "label": "Collection Page Callout Reference"
         }
       ]
     },
