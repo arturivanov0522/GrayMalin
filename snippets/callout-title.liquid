@@ -1,0 +1,28 @@
+<div class="multicolumn color-background-1 gradient background-none text-center">
+    <div class="section-heading">
+        {%- if title != blank -%}
+            <h2 class="title inline-richtext h1">
+                {{ title }}
+            </h2>
+        {%- endif -%}
+    </div>
+
+    <div class="multicolumn-card__info">
+        {%- if description != blank -%}
+            <div class="rte">{{ description }}</div>
+        {%- endif -%}
+    </div>
+    {%- if button_text != blank -%}
+        <a
+            class="link animate-arrow"
+            {% if button_url == blank %}
+                role="link" aria-disabled="true"
+            {% else %}
+                href="{{ button_url }}"
+            {% endif %}
+        >
+            {{- button_text | escape -}}
+            <span class="icon-wrap">{% render 'icon-arrow' %}</span>
+        </a>
+    {%- endif -%}
+</div>

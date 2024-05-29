@@ -300,6 +300,14 @@
             }
         });
 
+        if (window.matchMedia("(min-width: 750px)").matches) {
+
+            $('.section-banner').each(function(){
+                const parent = $(this).find('.banner');
+                $(this).find('.desktop__banner img').prependTo(parent);
+            });
+        }
+
         // page filters LIST
         $('.page-filters-container .page-filters-list .page-filter-category').on('click', function(e) {
             e.preventDefault();
