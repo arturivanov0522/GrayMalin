@@ -311,5 +311,13 @@
                 }
             }
         });
+
+        if (window.matchMedia("(min-width: 750px)").matches) {
+            
+          $('.section-banner').each(function(){
+             const parent = $(this).find('.banner');
+            $(this).find('.desktop__banner img').prependTo(parent)
+          })
+        }
     });
 })(jQuery)

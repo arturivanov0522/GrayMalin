@@ -12,7 +12,7 @@
 <!-- Your UI implementation goes here. Use the settings below to display the content dynamically. -->
   {%- if use_existing_callout -%}
     {%
-      render 'callout'
+      render 'callout-title'
       name: metaobject_callout_element.name,
       type: metaobject_callout_element.type,
       style: metaobject_callout_element.style,
@@ -33,7 +33,7 @@
     %}
   {%- else -%}
     {%
-      render 'callout'
+      render 'callout-title'
       name: section.settings.name,
       type: section.settings.type,
       style: section.settings.style,
@@ -58,7 +58,7 @@
 {
     "name": "Callout",
     "tag": "section",
-    "class": "section",
+    "class": "section callout-section",
     "settings": [
       {
         "type": "header",
@@ -108,7 +108,7 @@
         "default": "button-center"
       },
       {
-        "type": "text",
+        "type": "richtext",
         "id": "title",
         "label": "Title"
       },
