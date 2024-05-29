@@ -319,5 +319,24 @@
                 filterItems.removeClass('hidden');
             }
         });
+
+        // load more blogs
+        $('#blog-load-more').click(function (e) {
+            e.preventDefault();
+
+            let nextPageUrl = $(this).attr('href');
+            console.log(nextPageUrl);
+            $.ajax({
+                url: nextPageUrl,
+                type: 'GET',
+                beforeSend: function() {
+                    $('#blog-load-more').remove();
+                }
+            })
+            .done(function(data) {
+                $('.blog-articles').append($(data).find('.blog-articles').html());
+            });
+        });
+
     });
 })(jQuery)
