@@ -108,7 +108,7 @@ class PredictiveSearch extends SearchForm {
   updateSearchForTerm(previousTerm, newTerm) {
     const searchForTextElement = this.querySelector('[data-predictive-search-search-for-text]');
     const currentButtonText = searchForTextElement?.innerText;
-    if (currentButtonText) {
+    if (currentButtonText && currentButtonText.match(new RegExp(previousTerm, 'g'))) {
       if (currentButtonText.match(new RegExp(previousTerm, 'g')).length > 1) {
         // The new term matches part of the button text and not just the search term, do not replace to avoid mistakes
         return;
