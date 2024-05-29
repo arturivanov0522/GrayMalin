@@ -16,11 +16,19 @@
   }
 {%- endstyle -%}
 
+{%- liquid
+  assign subheader = false
+
+  if page.metafields.custom.eyebrow
+    assign subheader = page.metafields.custom.eyebrow
+  endif
+-%}
+
 {%-
   render 'page-header',
   image: metafields.page_header_image,
   title: page.title,
-  subheader: false 
+  subheader: subheader
 -%}
 
 {%- for collection in metafields.collections_list.value -%}
