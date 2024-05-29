@@ -1,28 +1,15 @@
-<div class="multicolumn color-background-1 gradient background-none text-center">
-  <div class="">
-      {%- if title != blank -%}
-      <h2 class="title inline-richtext antia h1">
-          {{ title }}
-      </h2>
-  {%- endif -%}
-  </div>
+{%- if title != blank -%}
+  {{ title }}
+{%- endif -%}
 
-  <div class="multicolumn-card__info">
-  {%- if body != blank -%}
-      <div class="rte">{{ body }}</div>
-  {%- endif -%}
-  </div>
-  {%- if button_text != blank -%}
-      <a
-          class="link button--link button--long-arrow animate-arrow"
-          {% if button_url == blank %}
-              role="link" aria-disabled="true"
-          {% else %}
-              href="{{ button_url }}"
-          {% endif %}
-      >
-          {{- button_text -}}
-           <span class="icon-wrap">{% render 'icon-arrow-long' %}</span>
-      </a>
-  {%- endif -%}
-</div>  
+{%- if body != blank -%}
+  {{ body }}
+{%- endif -%}
+
+{%- if button_text != blank -%}
+  {{ button_text }}
+{% endif %}
+
+{%- if button_url != blank -%}
+  {{ button_url }}
+{%- endif -%}
