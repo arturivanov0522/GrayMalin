@@ -81,16 +81,16 @@
         }
 
         //Product page tabs
-        if($('.product-tabs-container').length ){
+        if($('.product-tabs-container').length ) {
 
           if (window.matchMedia("(max-width: 767px)").matches) {
             $('.product-tabs-container .tab-content').each(function(){
               var tabID = $(this).attr('id');
               $(this).insertAfter($(".product-tabs-container .tab-button[aria-controls='"+ tabID + "']"))
-            })
-        }
+            });
+          }
 
-          target = $('.product-tabs-container .tab-button');
+          let target = $('.product-tabs-container .tab-button');
           target.on('click', function(){
 
             $(this).parents('.product-tabs-container').find('.tab-content').hide();
@@ -106,9 +106,38 @@
                 } else {
                   $(this).hide();
                 }
-              })
-          })
+              });
+          });
+        }
 
+        // Page accordions
+        if($('.page-tabs-container').length > 0) {
+
+            if (window.matchMedia("(max-width: 767px)").matches) {
+                $('.page-tabs-container .tab-content').each(function(){
+                    var tabID = $(this).attr('id');
+                    $(this).insertAfter($(".page-tabs-container .tab-button[aria-controls='"+ tabID + "']"))
+                });
+            }
+
+            let target = $('.page-tabs-container .tab-button');
+            target.on('click', function(){
+
+                $(this).parents('.page-tabs-container').find('.tab-content').hide();
+                $(this).parents('.page-tabs-container').find('.tab-button div').html('+');
+                const controls = $(this).attr('aria-controls');
+                var that = this;
+
+                $('.page-tabs-container .tab-content').each(function(){
+                    if( controls == $(this).attr('id') ){
+                        $(this).show();
+                        $(that).find('div').html('-');
+
+                    } else {
+                        $(this).hide();
+                    }
+                });
+            });
         }
 
 
