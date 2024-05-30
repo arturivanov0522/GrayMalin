@@ -4,10 +4,11 @@
   Usage:
   {% render 'header-mega-menu' %}
 {% endcomment %}
-
+{% assign parent_name = ''%}
 <nav class="header__inline-menu">
   <ul class="list-menu list-menu--inline" role="list">
     {%- for link in section.settings.menu.links -%}
+      {% assign parent_name = link.title  %}
       <li>
         {%- if link.links != blank -%}
           <header-menu>
@@ -79,6 +80,8 @@
                   {%- when 'column' -%}
 
                     {% render 'header-dropdown-image',
+                        parent_name: parent_name,
+                        name: block.settings.menu_title
                         trend: block.settings.menu,
                         image: block.settings.image,
                         title: block.settings.title,
