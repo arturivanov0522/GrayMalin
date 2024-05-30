@@ -20,10 +20,11 @@
     assign fetch_priority = 'high'
   endif
 -%}
-
+<div class="collection-hero">
+    <div class="hero-banner">
 <div
   id="Banner-{{ section.id }}"
-  class="banner banner--content-align-center banner--content-align-mobile-center banner--{{ section.settings.image_height }} banner--mobile-bottom{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %} {% if section.settings.show_text_box == false %} banner--desktop-transparent{% endif %}"
+  class="banner banner--content-align-center banner--content-align-mobile-center banner--{{ section.settings.image_height }}  {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %} {% if section.settings.show_text_box == false %} banner--desktop-transparent{% endif %}"
 >
   {%- if image != blank -%}
     <div class="desktop-img-{{ image.id | handleize }} banner__media media{% if image == blank %} placeholder{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
@@ -132,4 +133,6 @@
 
     </div>
   </div>
+</div>
+</div>
 </div>
