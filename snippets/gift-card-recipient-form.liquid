@@ -81,52 +81,7 @@
       role="status"
     ></p>
     <div class="recipient-fields">
-      
-      {% comment %}<div class="recipient-fields__field">{% endcomment %}
-        {% comment %}<div class="field">{% endcomment %}
-          {% comment %}<select{% endcomment %}
-            {% comment %}class="field__input"{% endcomment %}
-            {% comment %}autocomplete="amount"{% endcomment %}
-            {% comment %}type="text"{% endcomment %}
-            {% comment %}id="Recipient-amount-{{ section.id }}"{% endcomment %}
-            {% comment %}name="properties[Recipient amount]"{% endcomment %}
-            {% comment %}placeholder=""{% endcomment %}
-            {% comment %}value="{{ form.name }}"{% endcomment %}
-            {% comment %}{% if form.errors contains 'amount' %}{% endcomment %}
-              {% comment %}aria-invalid="true"{% endcomment %}
-              {% comment %}aria-describedby="RecipientForm-amount-error-{{ section.id }}"{% endcomment %}
-            {% comment %}{% endif %}{% endcomment %}
-          {% comment %}>{% endcomment %}
-            {% comment %}<option value="">Select Amount</option>{% endcomment %}
-            {% comment %}<option value="$50.00">$50.00</option>{% endcomment %}
-            {% comment %}<option value="100.00">100.00</option>{% endcomment %}
-            {% comment %}<option value="250.00">250.00</option>{% endcomment %}
-            {% comment %}<option value="500.00">500.00</option>{% endcomment %}
-            {% comment %}<option value="1000.00">1000.00</option>{% endcomment %}
-            {% comment %}<option value="2000.00">2000.00</option>{% endcomment %}
-            {% comment %}<option value="2500.00">2500.00</option>{% endcomment %}
-          {% comment %}</select>{% endcomment %}
-          {% comment %}<label class="field__label" for="Recipient-amount-{{ section.id }}">{% endcomment %}
-              {% comment %}Amount{% endcomment %}
-          {% comment %}</label>{% endcomment %}
-          {% comment %}<div class="error">{% endcomment %}
-            {% comment %}Amount Required{% endcomment %}
-          {% comment %}</div>{% endcomment %}
-        {% comment %}</div> {% endcomment %}
-{% comment %}{% endcomment %}
-        {% comment %}<div{% endcomment %}
-          {% comment %}id="RecipientForm-name-error-{{ section.id }}"{% endcomment %}
-          {% comment %}class="form__message{% unless form.errors contains 'amount' %} hidden{% endunless %}"{% endcomment %}
-        {% comment %}>{% endcomment %}
-          {% comment %}{% render 'icon-error' %}{% endcomment %}
-          {% comment %}<span class="error-message">{% endcomment %}
-            {% comment %}{%- if form.errors contains 'amount' -%}{% endcomment %}
-              {% comment %}{{ form.errors.messages.amount }}.{% endcomment %}
-            {% comment %}{%- endif -%}{% endcomment %}
-          {% comment %}</span>{% endcomment %}
-        {% comment %}</div>{% endcomment %}
-      {% comment %}</div>{% endcomment %}
-      
+
       <div class="recipient-fields__field">
         <div class="field {% if form.errors contains 'name' %} error {% endif %}" id="RecipientForm-cb-name-error-{{ section.id }}">
           <input
@@ -150,17 +105,7 @@
           </div>
         </div>
 
-        {% comment %}<div{% endcomment %}
-          {% comment %}id="RecipientForm-sender-name-error-{{ section.id }}"{% endcomment %}
-          {% comment %}class="form__message{% unless form.errors contains 'name' %} hidden{% endunless %}"{% endcomment %}
-        {% comment %}>{% endcomment %}
-          {% comment %}{% render 'icon-error' %}{% endcomment %}
-          {% comment %}<span class="error-message">{% endcomment %}
-            {% comment %}{%- if form.errors contains 'name' -%}{% endcomment %}
-              {% comment %}{{ form.errors.messages.name }}.{% endcomment %}
-            {% comment %}{%- endif -%}{% endcomment %}
-          {% comment %}</span>{% endcomment %}
-        {% comment %}</div>{% endcomment %}
+
       </div>
 
       <div class="recipient-fields__field">
@@ -186,17 +131,6 @@
           </div>
         </div>
 
-        {% comment %}<div{% endcomment %}
-          {% comment %}id="RecipientForm-name-error-{{ section.id }}"{% endcomment %}
-          {% comment %}class="form__message{% unless form.errors contains 'name' %} hidden{% endunless %}"{% endcomment %}
-        {% comment %}>{% endcomment %}
-          {% comment %}{% render 'icon-error' %}{% endcomment %}
-          {% comment %}<span class="error-message">{% endcomment %}
-            {% comment %}{%- if form.errors contains 'name' -%}{% endcomment %}
-              {% comment %}{{ form.errors.messages.name }}.{% endcomment %}
-            {% comment %}{%- endif -%}{% endcomment %}
-          {% comment %}</span>{% endcomment %}
-        {% comment %}</div>{% endcomment %}
       </div>
 
       <div class="recipient-fields__field">
@@ -224,17 +158,6 @@
           </div>
         </div>
 
-        {% comment %}<div{% endcomment %}
-          {% comment %}id="RecipientForm-email-error-{{ section.id }}"{% endcomment %}
-          {% comment %}class="form__message{% unless form.errors contains 'email' %} hidden{% endunless %}"{% endcomment %}
-        {% comment %}>{% endcomment %}
-          {% comment %}{% render 'icon-error' %}{% endcomment %}
-          {% comment %}<span class="error-message">{% endcomment %}
-            {% comment %}{%- if form.errors contains 'email' -%}{% endcomment %}
-              {% comment %}{{ form.errors.messages.email }}.{% endcomment %}
-            {% comment %}{%- endif -%}{% endcomment %}
-          {% comment %}</span>{% endcomment %}
-        {% comment %}</div>{% endcomment %}
       </div>
 
       <div class="recipient-fields__field">
@@ -264,21 +187,6 @@
           </div>
         </div>
 
-        {% comment %} <label class="form__label recipient-form-field-label recipient-form-field-label--space-between">
-          <span>{{ max_chars_message_rendered }}</span>
-        </label> {% endcomment %}
-
-        {% comment %}<div{% endcomment %}
-          {% comment %}id="RecipientForm-message-error-{{ section.id }}"{% endcomment %}
-          {% comment %}class="form__message{% unless form.errors contains 'message' %} hidden{% endunless %}"{% endcomment %}
-        {% comment %}>{% endcomment %}
-          {% comment %}{% render 'icon-error' %}{% endcomment %}
-          {% comment %}<span class="error-message">{% endcomment %}
-            {% comment %}{%- if form.errors contains 'message' -%}{% endcomment %}
-              {% comment %}{{ form.errors.messages.message }}.{% endcomment %}
-            {% comment %}{%- endif -%}{% endcomment %}
-          {% comment %}</span>{% endcomment %}
-        {% comment %}</div>{% endcomment %}
       </div>
 
       <div class="recipient-fields__field">
@@ -305,17 +213,6 @@
           </div>
         </div>
 
-        {% comment %}<div{% endcomment %}
-          {% comment %}id="RecipientForm-send_on-error-{{ section.id }}"{% endcomment %}
-          {% comment %}class="form__message{% unless form.errors contains 'send_on' %} hidden{% endunless %}"{% endcomment %}
-        {% comment %}>{% endcomment %}
-          {% comment %}{% render 'icon-error' %}{% endcomment %}
-          {% comment %}<span class="error-message">{% endcomment %}
-            {% comment %}{%- if form.errors contains 'send_on' -%}{% endcomment %}
-              {% comment %}{{ form.errors.messages.send_on }}.{% endcomment %}
-            {% comment %}{%- endif -%}{% endcomment %}
-          {% comment %}</span>{% endcomment %}
-        {% comment %}</div>{% endcomment %}
       </div>
     </div>
     <input
