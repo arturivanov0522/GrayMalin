@@ -1,6 +1,8 @@
 {%- assign metafields = page.metafields.graymalin -%}
 
 {{ 'section-main-page.css' | asset_url | stylesheet_tag }}
+{{ 'component-accordion.css' | asset_url | stylesheet_tag }}
+{{ 'collapsible-content.css' | asset_url | stylesheet_tag }}
 
 {%- style -%}
   .section-{{ section.id }}-padding {
@@ -44,45 +46,44 @@
       {{ page.content }}
     </div>
   </div>
+
   <div class="page-accordions">
-    <div class="page-tabs-section">
-      <div class="page-tabs-container">
-        <div class="tabs-buttons-block">
-          {%- for accordion in metafields.accordion_items.value -%}
-            {%- if accordion.label != blank and accordion.content != blank -%}
-              {%- if forloop.first -%}
-                <div class="tab-button" aria-controls="tab-{{ accordion.label | handleize }}" aria-expanded="true">
-                  <span>{{ accordion.label }}</span>
-                  <div><span>-</span></div>
-                </div>
-              {%- else -%}
-                <div class="tab-button" aria-controls="tab-{{ accordion.label | handleize }}" aria-expanded="false">
-                  <span>{{ accordion.label }}</span>
-                  <div><span>+</span></div>
-                </div>
-              {%- endif -%}
-            {%- endif -%}
-          {%- endfor -%}
-        </div>
-        <div class="tabs-content-block">
-          {%- for accordion in metafields.accordion_items.value -%}
-            {%- if accordion.label != blank and accordion.content != blank -%}
-              {%- if forloop.first -%}
-                <div id="tab-{{ accordion.label | handleize }}" class="tab-content" aria-hidden="false">{{ accordion.content }}</div>
-                <style>
-                  #tab-{{ accordion.label | handleize }} {
-                    display: block;
-                  }
-                </style>
-              {%- else -%}
-                <div class="tab-content" id="tab-{{ accordion.label | handleize }}" aria-hidden="true">{{ accordion.content }}</div>
-              {%- endif -%}
-            {%- endif -%}
-          {%- endfor -%}
+
+    <div class="collapsible-content collapsible-none-layout isolate content-container content-container--full-width">
+      <div class="collapsible-content__wrapper section-{{ section.id }}-padding">
+        <div class="collapsible-content-wrapper-narrow">
+          <div class="grid grid--1-col grid--2-col-tablet collapsible-content__grid collapsible-content__grid--reverse scroll-trigger animate--slide-in">
+            <div class="grid__item">
+              {%- for accordion in metafields.accordion_items.value -%}
+                {%- if accordion.label != blank and accordion.content != blank -%}
+                  <div class="accordion">
+                    <details
+                      id="Details-{{ forloop.index }}-{{ section.id }}"
+                    >
+                      <summary id="Summary-{{ forloop.index }}-{{ section.id }}">
+                        <h3 class="accordion__title inline-richtext h4">
+                          {{ accordion.label }}
+                        </h3>
+                        {% render 'icon-caret' %}
+                      </summary>
+                      <div
+                        class="accordion__content rte"
+                        id="CollapsibleAccordion-{{ forloop.index }}-{{ section.id }}"
+                        role="region"
+                        aria-labelledby="Summary-{{ forloop.index }}-{{ section.id }}"
+                      >
+                        {{ accordion.content }}
+                      </div>
+                    </details>
+                  </div>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          </div>
         </div>
       </div>
-      <div></div>
     </div>
+
   </div>
 </div>
 
