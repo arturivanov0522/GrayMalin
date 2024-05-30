@@ -16,20 +16,74 @@
   }
 {%- endstyle -%}
 
-<div class="page-width page-width--narrow section-{{ section.id }}-padding">
-  {%-
-    render 'page-header',
-    image: metafields.page_header_image,
-    title: page.title,
-    subheader: false
-  -%}
+{%- liquid
+  assign subheader = false
 
-  {%- for accordion in metafields.accordion_items.value -%}
-    {%- if accordion.label != blank and accordion.content != blank -%}
-      {{ accordion.label }}
-      {{ accordion.content }}
-    {%- endif -%}
-  {%- endfor -%}
+  if page.metafields.custom.eyebrow
+    assign subheader = page.metafields.custom.eyebrow
+  endif
+-%}
+
+{%-
+  render 'page-header',
+  image: metafields.page_header_image,
+  title: page.title,
+  subheader: false
+-%}
+
+<div class="page-width page-width--narrow section-{{ section.id }}-padding">
+  <div class="page-sidebar">
+    <div class="sidebar-title">
+      {%- if page.metafields.custom.sidebar_title -%}
+        {{ page.metafields.custom.sidebar_title }}
+      {%- else -%}
+        Sidebar
+      {%- endif -%}
+    </div>
+    <div class="sidebar-content">
+      {{ page.content }}
+    </div>
+  </div>
+  <div class="page-accordions">
+    <div class="page-tabs-section">
+      <div class="page-tabs-container">
+        <div class="tabs-buttons-block">
+          {%- for accordion in metafields.accordion_items.value -%}
+            {%- if accordion.label != blank and accordion.content != blank -%}
+              {%- if forloop.first -%}
+                <div class="tab-button" aria-controls="tab-{{ accordion.label | handleize }}" aria-expanded="true">
+                  <span>{{ accordion.label }}</span>
+                  <div><span>-</span></div>
+                </div>
+              {%- else -%}
+                <div class="tab-button" aria-controls="tab-{{ accordion.label | handleize }}" aria-expanded="false">
+                  <span>{{ accordion.label }}</span>
+                  <div><span>+</span></div>
+                </div>
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+        <div class="tabs-content-block">
+          {%- for accordion in metafields.accordion_items.value -%}
+            {%- if accordion.label != blank and accordion.content != blank -%}
+              {%- if forloop.first -%}
+                <div id="tab-{{ accordion.label | handleize }}" class="tab-content" aria-hidden="false">{{ accordion.content }}</div>
+                <style>
+                  #tab-{{ accordion.label | handleize }} {
+                    display: block;
+                  }
+                </style>
+              {%- else -%}
+                <div class="tab-content" id="tab-{{ accordion.label | handleize }}" aria-hidden="true">{{ accordion.content }}</div>
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+      <div></div>
+    </div>
+  </div>
 </div>
 
 {% schema %}
