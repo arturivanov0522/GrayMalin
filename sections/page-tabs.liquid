@@ -1,0 +1,131 @@
+{%- style -%}
+.section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+    }
+
+    @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+}
+{%- endstyle -%}
+
+<div class="page-width page-width--narrow section-{{ section.id }}-padding">
+    <div class="page-tabs-section">
+        <div class="page-tabs-container">
+            <div class="tabs-buttons-block">
+                {%- for block in section.blocks -%}
+                    {%- if block.settings.heading != blank -%}
+                        {%- if forloop.first -%}
+                            <div class="tab-button" aria-controls="tab-{{ forloop.index }}" aria-expanded="true">
+                                <span>{{ block.settings.heading }}</span>
+                                <div><span>-</span></div>
+                            </div>
+                        {%- else -%}
+                            <div class="tab-button" aria-controls="tab-{{ forloop.index }}" aria-expanded="false">
+                                <span>{{ block.settings.heading }}</span>
+                                <div><span>+</span></div>
+                            </div>
+                        {%- endif -%}
+                    {%- endif -%}
+                {%- endfor -%}
+            </div>
+            <div class="tabs-content-block">
+                {%- for block in section.blocks -%}
+                    {%- if block.settings.row_content != blank -%}
+                        {%- if forloop.first -%}
+                            <div id="tab-{{ forloop.index }}" class="tab-content" aria-hidden="false">{{ block.settings.row_content }}</div>
+                            <style>
+                                #tab-{{ forloop.index }} {
+                                    display: block;
+                                }
+                            </style>
+                        {%- else -%}
+                            <div class="tab-content" id="tab-{{ forloop.index }}" aria-hidden="true">{{ block.settings.row_content }}</div>
+                        {%- endif -%}
+                    {%- endif -%}
+                {%- endfor -%}
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% schema %}
+{
+  "name": "Page Tabs",
+  "tag": "section",
+  "class": "section page-tabs-section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Page Tabs"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab_row",
+      "name": "Tab row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "default": "Tab row",
+          "label": "Tab row",
+          "info": "t:sections.collapsible_content.blocks.collapsible_row.settings.heading.info"
+        },
+        {
+          "type": "richtext",
+          "id": "row_content",
+          "default": "<p>Tab content</p>",
+          "label": "t:sections.collapsible_content.blocks.collapsible_row.settings.row_content.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Page Tabs",
+      "blocks": [
+        {
+          "type": "tab_row"
+        },
+        {
+          "type": "tab_row"
+        },
+        {
+          "type": "tab_row"
+        },
+        {
+          "type": "tab_row"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
