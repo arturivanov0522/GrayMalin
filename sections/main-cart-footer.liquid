@@ -54,27 +54,15 @@
                   <p class="totals__total-value">TBD</p>
                 </div>
                 <div class="totals">
-                  <h2 class="totals__total">{{ 'sections.cart.estimated_total' | t }}</h2>
-                  <p class="totals__total-value">{{ cart.total_price | money }}</p>
-                </div>
-                <div class="totals">
                   {%- for discount in cart.cart_level_discount_applications -%}
-                    <h2 class="totals__total">{{ discount.title }} Discount</h2>
+                    <h2 class="totals__total">{{ discount.title }} Discount:</h2>
                     <p class="totals__total-value">-{{ discount.total_allocated_amount | money }}</p>
                   {%- endfor -%}
                 </div>
-
-                {% comment %}<small class="tax-note caption-large rte">{% endcomment %}
-                  {% comment %}{%- if cart.taxes_included and shop.shipping_policy.body != blank -%}{% endcomment %}
-                    {% comment %}{{ 'sections.cart.taxes_included_and_shipping_policy_html' | t: link: shop.shipping_policy.url }}{% endcomment %}
-                  {% comment %}{%- elsif cart.taxes_included -%}{% endcomment %}
-                    {% comment %}{{ 'sections.cart.taxes_included_but_shipping_at_checkout' | t }}{% endcomment %}
-                  {% comment %}{%- elsif shop.shipping_policy.body != blank -%}{% endcomment %}
-                    {% comment %}{{ 'sections.cart.taxes_and_shipping_policy_at_checkout_html' | t: link: shop.shipping_policy.url }}{% endcomment %}
-                  {% comment %}{%- else -%}{% endcomment %}
-                    {% comment %}{{ 'sections.cart.taxes_and_shipping_at_checkout' | t }}{% endcomment %}
-                  {% comment %}{%- endif -%}{% endcomment %}
-                {% comment %}</small>{% endcomment %}
+                <div class="totals">
+                  <h2 class="totals__total">{{ 'sections.cart.estimated_total' | t }}:</h2>
+                  <p class="totals__total-value">{{ cart.total_price | money }}</p>
+                </div>
               </div>
 
             {%- when 'linklist' -%}
