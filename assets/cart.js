@@ -23,6 +23,25 @@ class CartItems extends HTMLElement {
     }, ON_CHANGE_DEBOUNCE_TIMER);
 
     this.addEventListener('change', debouncedOnChange.bind(this));
+
+    const _this = this;
+    const discountApplyBtn = document.getElementById('discount-code-apply');
+    if (discountApplyBtn !== null) {
+      discountApplyBtn.addEventListener('click', function () {
+        const discount_input = document.getElementById('discount-code-input').value;
+
+        if (discount_input !== '') {
+          _this.applyDiscountCode(discount_input);
+        }
+      });
+    }
+
+    const discountRemoveBtn = document.getElementById('discount-code-remove');
+    if (discountRemoveBtn !== null) {
+      discountRemoveBtn.addEventListener('click', function () {
+          _this.applyDiscountCode('remove');
+      });
+    }
   }
 
   cartUpdateUnsubscriber = undefined;
@@ -177,6 +196,45 @@ class CartItems extends HTMLElement {
       .finally(() => {
         this.disableLoading(line);
       });
+  }
+
+  applyDiscountCode(code) {
+    this.querySelectorAll('.loading__spinner').forEach((overlay) => overlay.classList.remove('hidden'));
+
+    fetch(`/discount/${code}?redirect=/cart`)
+        .then((response) => {
+          return response.text();
+        })
+        .then((responseText) => {
+          const html = new DOMParser().parseFromString(responseText, 'text/html');
+
+          this.getSectionsToRender().forEach((section) => {
+            let sources = html.getElementById(section.id).querySelectorAll(section.selector);
+            let destinations = document.getElementById(section.id).querySelectorAll(section.selector);
+
+            if (sources.length > 0 && destinations.length > 0 && (sources.length === destinations.length)) {
+              for (let i = 0; i < destinations.length; i++) {
+                destinations[i].innerHTML = sources[i].innerHTML;
+              }
+            }
+          });
+
+          const _this = this;
+          const discountRemoveBtn = document.getElementById('discount-code-remove');
+          if (discountRemoveBtn !== null) {
+            discountRemoveBtn.addEventListener('click', function () {
+              _this.applyDiscountCode('remove');
+            });
+          }
+        })
+        .catch(() => {
+          this.querySelectorAll('.loading__spinner').forEach((overlay) => overlay.classList.add('hidden'));
+          const errors = document.getElementById('cart-errors') || document.getElementById('CartDrawer-CartErrors');
+          errors.textContent = window.cartStrings.error;
+        })
+        .finally(() => {
+          this.querySelectorAll('.loading__spinner').forEach((overlay) => overlay.classList.add('hidden'));
+        });
   }
 
   updateLiveRegions(line, message) {
