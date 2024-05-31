@@ -2999,6 +2999,15 @@ details[open] .modal-overlay:after  {
 .text-callout .title p {
   margin-bottom:28px;
 }
+.back-video-container video {
+  aspect-ratio: 2.3132 / 1;
+  max-height: 830px;
+  height:100%;
+  width:100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
 @media screen and (max-width:1439px) {
   .video-with-text .image-with-text__media-item {
     width:100%!important;
@@ -3096,6 +3105,9 @@ details[open] .modal-overlay:after  {
     font-size:30px;
     line-height: 41.25px;
     letter-spacing: 1.89px;
+  }
+  .back-video-container video {
+    aspect-ratio: 1 / 1;
   }
 }
 @media (min-width:768px) and (max-width: 1279px) {
