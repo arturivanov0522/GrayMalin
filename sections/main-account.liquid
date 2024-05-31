@@ -194,6 +194,23 @@
         {{ 'customer.account.view_addresses' | t }} ({{ customer.addresses_count }})
       </a>
     </div>
+
+    <div class="gray-malin-app-container" id="gray-malin-app">
+      <div class="gray-malin-app-content">
+        {%- if shop.metafields['gray-malin-app']['image'] -%}
+          <img src="{{ shop.metafields['gray-malin-app']['image'].value | img_url: 'grande' }}">
+        {%- endif -%}
+        {%- if shop.metafields['gray-malin-app']['title'] -%}
+          <h2>{{ shop.metafields['gray-malin-app']['title'] }}</h2>
+        {%- endif -%}
+        {%- if shop.metafields['gray-malin-app']['content'] -%}
+          <div class="text-content">{{ shop.metafields['gray-malin-app']['content'] | metafield_tag }}</div>
+        {%- endif -%}
+        {%- if shop.metafields['gray-malin-app']['button_name'] and shop.metafields['gray-malin-app']['button_url'] -%}
+          <a class="button" href="{{ shop.metafields['gray-malin-app']['button_url'] }}">{{ shop.metafields['gray-malin-app']['button_name'] }}</a>
+        {%- endif -%}
+      </div>
+    </div>
   </div>
 </div>
 
@@ -209,6 +226,7 @@
   document.getElementById('account-descript').style.display = 'none';
   document.getElementById("account_info").style.display = 'none';
   document.getElementById("orders").style.display = 'none'
+  document.getElementById("gray-malin-app").style.display = 'none'
 
   if (sectionToShow && document.getElementById(sectionToShow)) {
     document.getElementById(sectionToShow).style.display = 'block';
