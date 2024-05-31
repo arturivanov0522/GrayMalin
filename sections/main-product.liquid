@@ -1,7 +1,7 @@
  {% render 'breadcrumbs' %}
  <section
   id="MainProduct-{{ section.id }}"
-  class="product-frame section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}"
+  class="product-frame section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }} {% if product.gift_card? %}pdp-gift-card{% endif %}"
   data-section="{{ section.id }}"
 >
   {{ 'section-main-product.css' | asset_url | stylesheet_tag }}
@@ -49,6 +49,58 @@
   {% assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' %}
   <div class="full-width">
     <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
+    
+    <div class="product__info-wrapper mobile-title">
+    <div class="product__info-container">
+    <div class="product__title" {{ block.shopify_attributes }}>
+      <h1>{{ product.title | escape }}</h1>
+      <a href="{{ product.url }}" class="product__title">
+        <h2 class="h1">
+          {{ product.title | escape }}
+        </h2>
+      </a>
+    </div>
+    <div class="no-js-hidden" id="price-{{ section.id }}" role="status" {{ block.shopify_attributes }}>
+      {%- render 'price',
+        product: product,
+        use_variant: true,
+        show_badges: true,
+        price_class: 'price--large'
+      -%}
+    </div>
+    {%- if product.quantity_price_breaks_configured? -%}
+      <div class="volume-pricing-note" id="Volume-Note-{{ section.id }}">
+        <span>{{ 'products.product.volume_pricing.note' | t }}</span>
+      </div>
+    {%- endif -%}
+      <div class="product__tax caption rte">
+        {%- if cart.taxes_included -%}
+          {{ 'products.product.include_taxes' | t }}
+        {%- endif -%}
+        {%- if shop.shipping_policy.body != blank -%}
+          {{ 'products.product.shipping_policy_html' | t: link: shop.shipping_policy.url }}
+        {%- endif -%}
+      </div>
+    <div {{ block.shopify_attributes }}>
+      {%- assign product_form_installment_id = 'product-form-installment-' | append: section.id -%}
+      {%- form 'product', product, id: product_form_installment_id, class: 'installment caption-large' -%}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        {{ form | payment_terms }}
+      {%- endform -%}
+    </div>
+    </div>
+    </div>
+
+    {%- for pdp_announcement in shop.metaobjects.pdp_announcements.values -%}
+      {%- for pa_tag in pdp_announcement.tag.value -%}
+        {%- if product.tags contains pa_tag -%}
+          {% render 'pdp-announcement' announcement: pdp_announcement %}
+          {% break %}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endfor -%}
+
+
     <div class="grid__item product__media-wrapper{% if section.settings.media_position == 'right' %} medium-hide large-up-hide{% endif %}">
         {% render 'product-media-frames', variant_images: variant_images %}
         {% comment %}{% render 'product-media-gallery', variant_images: variant_images %}{% endcomment %}
