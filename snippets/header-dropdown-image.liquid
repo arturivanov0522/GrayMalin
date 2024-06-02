@@ -1,7 +1,10 @@
+{% comment %} parent - {{  parent_name }} @ menu-tite - {{ menu_title }} {% endcomment %}
+{% if parent_name == name %}
 <div class="dropdown-image-container">
-    <div class="dropdown-image-menu">
+    
 
-        {% if trend != blank %}
+      {% if trend != blank %}
+          <div class="dropdown-image-menu">
             <ul
                 class="mega-menu__list"
                 role="list"
@@ -39,8 +42,9 @@
                   </li>
                 {%- endfor -%}
               </ul>
-        {% endif %}
-    </div>
+          </div>
+    {% endif %}
+   
     <div class="dropdown-image-block js-dropdown-image">
         <div class="dropdown-image js-dropdown-image-block transition-all">
             {%- if image -%}
@@ -77,3 +81,4 @@
           </div>
     </div>
 </div>
+{% endif %}

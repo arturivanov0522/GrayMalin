@@ -41,36 +41,12 @@
         {% render 'icon-caret' %}
       </button>
 
-      {% comment %} {%- if autoplay -%}
-        <button
-          type="button"
-          class="slideshow__autoplay slider-button no-js-hidden{% if autoplay == false %} slideshow__autoplay--paused{% endif %}"
-          aria-label="{{ 'sections.slideshow.pause_slideshow' | t }}"
-        >
-          {%- render 'icon-pause' -%}
-          {%- render 'icon-play' -%}
-        </button>
-      {%- endif -%} {% endcomment %}
     </div>
-    {% comment %} <noscript>
-      <div class="slider-buttons">
-        <div class="slider-counter">
-          {%- for slide in slides -%}
-            <a
-              href="#Slide-{{ section.id }}-{{ forloop.index }}"
-              class="slider-counter__link link"
-              aria-label="{{ 'sections.slideshow.load_slide' | t }} {{ forloop.index }} {{ 'general.slider.of' | t }} {{ forloop.length }}"
-            >
-              {{ forloop.index }}
-            </a>
-          {%- endfor -%}
-        </div>
-      </div>
-    </noscript> {% endcomment %}
+
   {%- endif -%}
 
   <div
-    class="slideshow banner banner--medium grid grid--1-col slider slider--everywhere banner--mobile-bottom{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+    class="slideshow banner grid grid--1-col slider slider--everywhere banner--mobile-bottom{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
     id="Slider-{{ section.id }}"
     aria-live="polite"
     aria-atomic="true"

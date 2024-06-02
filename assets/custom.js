@@ -43,14 +43,13 @@
         }
     });
 
-    /*Grid swatches*/
+    /*Grid swatches oh hover changing*/
         $('.cb-product-card').each(function(){
 
             // $(this).find('.cb-swatch-item').data('url')
             $(this).find('.cb-swatch-item').on('mouseenter', function(){
                 const imgUrl = $(this).data('url'),
                       imgUrlNoSign = $(this).data('url-ns');
-
 
                 if ($(this).parents('.cb-product-card').find('.card__media').length > 1) {
                     $(this).parents('.cb-product-card').find('.card__media').css('background-image', "url("+ imgUrlNoSign +")" )
@@ -66,10 +65,27 @@
 
         //Product page option frames changer
         $('.option-framing label').on('click',function(){
-            $('.main-product-gallery div:not(.other) .card__media').css('background-image', "url(" +  $('.option-framing #' + $(this).attr('for')).data('url') + ")");
+
+            if ($('.main-product-gallery div:not(.other) .card__media').length > 1 ){
+                $('.main-product-gallery div:not(.other) .card__media').css('background-image', "url(" +  $('.option-framing #' + $(this).attr('for')).data('url-ns') + ")");
+                $('.main-product-gallery div:not(.other) .card__media:last-child').css('background-image', "url(" +  $('.option-framing #' + $(this).attr('for')).data('url') + ")");
+            } else {
+                $('.main-product-gallery div:not(.other) .card__media').css('background-image', "url(" +  $('.option-framing #' + $(this).attr('for')).data('url') + ")");
+            }
+            
         });
+         //Product page option frames changer default without click
         if ($('.option-framing input:checked').length > 0) {
-            $('.main-product-gallery div:not(.other) .card__media').css('background-image', "url(" +  $('.option-framing input:checked').data('url') + ")");
+            
+              if ($('.main-product-gallery div:not(.other) .card__media').length > 1 ){
+                console.log('>1');
+                $('.main-product-gallery div:not(.other) .card__media').css('background-image', "url(" +  $('.option-framing input:checked').data('url-ns') + ")");
+                $('.main-product-gallery div:not(.other) .card__media:last-child').css('background-image', "url(" +  $('.option-framing input:checked').data('url') + ")");
+            } else {
+              console.log('<1');
+                $('.main-product-gallery div:not(.other) .card__media').css('background-image', "url(" +  $('.option-framing input:checked').data('url') + ")");
+            }
+          
         }
 
         //Product page option frames size wall preview
@@ -81,16 +97,16 @@
         }
 
         //Product page tabs
-        if($('.product-tabs-container').length ){
+        if($('.product-tabs-container').length ) {
 
           if (window.matchMedia("(max-width: 767px)").matches) {
             $('.product-tabs-container .tab-content').each(function(){
               var tabID = $(this).attr('id');
               $(this).insertAfter($(".product-tabs-container .tab-button[aria-controls='"+ tabID + "']"))
-            })
-        }
+            });
+          }
 
-          target = $('.product-tabs-container .tab-button');
+          let target = $('.product-tabs-container .tab-button');
           target.on('click', function(){
 
             $(this).parents('.product-tabs-container').find('.tab-content').hide();
@@ -106,9 +122,38 @@
                 } else {
                   $(this).hide();
                 }
-              })
-          })
+              });
+          });
+        }
 
+        // Page accordions
+        if($('.page-tabs-container').length > 0) {
+
+            if (window.matchMedia("(max-width: 767px)").matches) {
+                $('.page-tabs-container .tab-content').each(function(){
+                    var tabID = $(this).attr('id');
+                    $(this).insertAfter($(".page-tabs-container .tab-button[aria-controls='"+ tabID + "']"))
+                });
+            }
+
+            let target = $('.page-tabs-container .tab-button');
+            target.on('click', function(){
+
+                $(this).parents('.page-tabs-container').find('.tab-content').hide();
+                $(this).parents('.page-tabs-container').find('.tab-button div').html('+');
+                const controls = $(this).attr('aria-controls');
+                var that = this;
+
+                $('.page-tabs-container .tab-content').each(function(){
+                    if( controls == $(this).attr('id') ){
+                        $(this).show();
+                        $(that).find('div').html('-');
+
+                    } else {
+                        $(this).hide();
+                    }
+                });
+            });
         }
 
 
@@ -205,31 +250,19 @@
         });
       }
 
-        //   $('.main-product-gallery .slide-wall-preview img').on('click',function(){
-        //     $(this).insertAfter('body');
-        //     $(this).data('action','zoom');
-        //     $(this).trigger('click');
-        //  })
+      //Destination search
 
-        //Destination search
+      $('#destination-search[data-search]').on('keyup', function() {
+        let searchVal = $(this).val();
+        let filterItems = $('[data-filter-item]');
 
-        $('#destination-search[data-search]').on('keyup', function() {
-          let searchVal = $(this).val();
-          let filterItems = $('[data-filter-item]');
-
-          if (searchVal !== '') {
-            filterItems.addClass('hidden');
-            $('[data-filter-item][data-filter-name*="' + searchVal.toLowerCase() + '"]').removeClass('hidden');
-          } else {
-            filterItems.removeClass('hidden');
-          }
-        });
-
-        // $('#list li').each(function(){
-        //   var itemName = $(this).find('a').text().toLowerCase();
-        //     $(this).attr('data-filter-name',itemName)
-
-        // })
+        if (searchVal !== '') {
+          filterItems.addClass('hidden');
+          $('[data-filter-item][data-filter-name*="' + searchVal.toLowerCase() + '"]').removeClass('hidden');
+        } else {
+          filterItems.removeClass('hidden');
+        }
+      });
 
 
         $('#anti-glare').change(function() {
@@ -311,5 +344,58 @@
                 }
             }
         });
+
+        if (window.matchMedia("(min-width: 750px)").matches) {
+
+            $('.section-banner').each(function(){
+                const parent = $(this).find('.banner');
+                $(this).find('.desktop__banner img').prependTo(parent);
+            });
+        }
+
+        // page filters LIST
+        $('.page-filters-container .page-filters-list .page-filter-category').on('click', function(e) {
+            e.preventDefault();
+            let searchVal = $(this).data('filter_val');
+            let filterItems = $('[data-page-filter-item]');
+
+            if (searchVal !== '' && searchVal.toLowerCase() !== 'all') {
+                filterItems.addClass('hidden');
+                $(filterItems).each(function () {
+                    let full_filter_val = $(this).data('page-filters');
+
+                    if (full_filter_val.includes(searchVal.toLowerCase())) {
+                        $(this).removeClass('hidden');
+                    }
+                });
+            } else {
+                filterItems.removeClass('hidden');
+            }
+        });
+
+        // load more blogs
+        $('#blog-load-more').click(function (e) {
+            e.preventDefault();
+
+            let nextPageUrl = $(this).attr('href');
+            console.log(nextPageUrl);
+            $.ajax({
+                url: nextPageUrl,
+                type: 'GET',
+                beforeSend: function() {
+                    $('#blog-load-more').remove();
+                }
+            })
+            .done(function(data) {
+                $('.blog-articles').append($(data).find('.blog-articles').html());
+            });
+        });
+      
+      if (window.matchMedia("(min-width: 1280px)").matches) {
+        if($('.destination-section').length) {
+          $('.search-container').insertAfter('.hero-banner h1')
+        }
+       
+      }
     });
 })(jQuery)

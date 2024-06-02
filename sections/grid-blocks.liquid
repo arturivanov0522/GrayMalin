@@ -274,11 +274,11 @@
                 {%- endif -%}
 
                 {% if block.settings.show_text_box %}
-                  <div class="banner__content banner__content--{{ block.settings.desktop_content_position }} page-width{% if block.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
-                    <div class="banner__box content-container content-container--full-width-mobile color-{{ block.settings.color_scheme }} gradient">
+                  <div class="banner__content banner__content--middle-center {% if block.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+                    <div class="banner__box content-container content-container--full-width-mobile color-background-1 gradient">
                       <div class="banner-box-content">
                         {% if  block.settings.caption != blank %}
-                        <div class="banner__text rte {{ block.settings.text_style }}">
+                        <div class="banner__text rte subtitle">
                             <p>{{ block.settings.caption }}</p>
                         </div>
                         {% endif %}
@@ -295,7 +295,6 @@
                           </div>
                           {%  endif %}
                           {% if block.settings.button_label_1 != blank %}
-                          <div class="banner__buttons{% if block.settings.button_label_1 != blank %} banner__buttons--multiple{% endif %}">
                             <a
                               {% if block.settings.button_link_1 == blank %}
                                 role="link" aria-disabled="true"
@@ -306,7 +305,6 @@
                             >
                               {{- block.settings.button_label_1 | escape -}}
                             </a>
-                          </div>
                         {% endif %}
                       </div>
                     </div>
@@ -319,18 +317,119 @@
                   {{ block.settings.heading }}
                 </div>
               {% endif %}
-          </li>
+            </li>
+
+          <!-- =============== Collection =============== -->
+          {% when 'collection_callout' %}
+            {%- liquid
+              assign grid_callout = shop.metaobjects['collection_page_callout'][block.settings.reference]
+            -%}
+            {%- if grid_callout != blank -%}
+              {%-
+                render 'collection-grid-callout',
+                grid_callout: grid_callout,
+                color_scheme: section.settings.color_scheme
+              -%}
+            {%- endif -%}
+
+          <!-- =============== Collection =============== -->
+          {% when 'collection' %}
+            <li
+              id="Slide-{{ section.id }}-{{ forloop.index }}"
+              class="multicolumn-list__item cb-image-overlay grid__item {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+              {{ block.shopify_attributes }}
+              {% if settings.animations_reveal_on_scroll %}
+                data-cascade
+                style="--animation-order: {{ forloop.index }};"
+              {% endif %}
+            >
+              {%- liquid
+                assign full_width = '100vw'
+                assign widths = '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
+
+                assign fetch_priority = 'auto'
+                if block.index == 1
+                  assign fetch_priority = 'high'
+                endif
+              -%}
+
+              <div
+                id="Banner-{{ block.id }}"
+                style="aspect-ratio: 1 / 1;"
+                class="banner banner--content-align-center banner--content-align-mobile-center banner--medium scroll-trigger animate--fade-in"
+              >
+                {%- if block.settings.image != blank -%}
+                  <div class="banner__media media{% if block.settings.image == blank %} placeholder{% endif %}{% if block.settings.image_behavior != 'none' %} animate--{{ block.settings.image_behavior }}{% endif %}scroll-trigger animate--fade-in">
+                    {%- liquid
+                      assign image_height = block.settings.image.width | divided_by: block.settings.image.aspect_ratio
+                      assign image_class = 'banner__media-image-full'
+                      assign sizes = full_width
+                    -%}
+                    {{
+                      block.settings.image
+                      | image_url: width: 1500
+                      | image_tag:
+                      width: section.settings.image.width,
+                      height: image_height,
+                      class: image_class,
+                      sizes: sizes,
+                      widths: widths,
+                      fetchpriority: fetch_priority
+                    }}
+                  </div>
+                {%- elsif block.settings.collection.image != blank -%}
+                  <div class="banner__media media{% if block.settings.collection.image == blank %} placeholder{% endif %}{% if block.settings.image_behavior != 'none' %} animate--{{ block.settings.image_behavior }}{% endif %}scroll-trigger animate--fade-in">
+                    {%- liquid
+                      assign image_height = block.settings.collection.image.width | divided_by: block.settings.collection.image.aspect_ratio
+                      assign image_class = 'banner__media-image-full'
+                      assign sizes = full_width
+                    -%}
+                    {{
+                      block.settings.collection.image
+                      | image_url: width: 1500
+                      | image_tag:
+                      width: section.settings.image.width,
+                      height: image_height,
+                      class: image_class,
+                      sizes: sizes,
+                      widths: widths,
+                      fetchpriority: fetch_priority
+                    }}
+                  </div>
+                {%- else -%}
+                  <div class="banner__media media placeholder{% if block.settings.image_behavior != 'none' %} animate--{{ block.settings.image_behavior }}{% endif %}scroll-trigger animate--fade-in">
+                  </div>
+                {%- endif -%}
+              </div>
+
+              {% if block.settings.below_card and block.settings.collection != blank %}
+                <div class="heading-below-banner">
+                  {{ block.settings.collection.title }}
+                </div>
+              {% endif %}
+            </li>
+
         {% endcase %}
       {%- endfor -%}
     </ul>
   </div>
 </div>
 
+{% comment %} TODO Control via styles {% endcomment %}
+{%- if template == 'page.collections' -%}
+<style>
+  .grid-lines.grid--3-col-desktop .grid__item {
+    padding: 35px;
+  }
+</style>
+{%- endif -%}
+
 {% schema %}
 {
   "name": "Grid blocks",
   "class": "section",
   "tag": "section",
+  "max_blocks": 50,
   "disabled_on": {
     "groups": ["header", "footer"]
   },
@@ -338,7 +437,7 @@
     {
       "type": "checkbox",
       "id": "full_width",
-      "default": false,
+      "default": true,
       "label": "Full width container"
     },
     {
@@ -555,6 +654,44 @@
       ]
     },
     {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Block Image"
+        },
+        {
+          "type": "text",
+          "id": "custom_title",
+          "label": "Custom title (optional)"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "checkbox",
+          "id": "below_card",
+          "default": true,
+          "label": "Show the card title below the image"
+        }
+      ]
+    },
+    {
+      "type": "collection_callout",
+      "name": "Collection Page Callout",
+      "settings": [
+        {
+          "type": "text",
+          "id": "reference",
+          "label": "Collection Page Callout Reference"
+        }
+      ]
+    },
+    {
         "type": "product",
         "name": "Product",
         "settings": [
@@ -744,50 +881,6 @@
           "info": "t:sections.image-banner.settings.image_height.info"
         },
         {
-          "type": "select",
-          "id": "desktop_content_position",
-          "options": [
-            {
-              "value": "top-left",
-              "label": "t:sections.image-banner.settings.desktop_content_position.options__1.label"
-            },
-            {
-              "value": "top-center",
-              "label": "t:sections.image-banner.settings.desktop_content_position.options__2.label"
-            },
-            {
-              "value": "top-right",
-              "label": "t:sections.image-banner.settings.desktop_content_position.options__3.label"
-            },
-            {
-              "value": "middle-left",
-              "label": "t:sections.image-banner.settings.desktop_content_position.options__4.label"
-            },
-            {
-              "value": "middle-center",
-              "label": "t:sections.image-banner.settings.desktop_content_position.options__5.label"
-            },
-            {
-              "value": "middle-right",
-              "label": "t:sections.image-banner.settings.desktop_content_position.options__6.label"
-            },
-            {
-              "value": "bottom-left",
-              "label": "t:sections.image-banner.settings.desktop_content_position.options__7.label"
-            },
-            {
-              "value": "bottom-center",
-              "label": "t:sections.image-banner.settings.desktop_content_position.options__8.label"
-            },
-            {
-              "value": "bottom-right",
-              "label": "t:sections.image-banner.settings.desktop_content_position.options__9.label"
-            }
-          ],
-          "default": "middle-center",
-          "label": "t:sections.image-banner.settings.desktop_content_position.label"
-        },
-        {
           "type": "checkbox",
           "id": "show_text_box",
           "default": true,
@@ -820,13 +913,12 @@
         {
           "type": "inline_richtext",
           "id": "text",
-          "default": "Give customers details about the banner image(s) or content on the template.",
           "label": "t:sections.image-banner.blocks.text.settings.text.label"
         },
         {
           "type": "text",
           "id": "button_label_1",
-          "default": "Button label",
+          "default": "Explore Now",
           "label": "t:sections.image-banner.blocks.buttons.settings.button_label_1.label",
           "info": "t:sections.image-banner.blocks.buttons.settings.button_label_1.info"
         },
@@ -834,81 +926,6 @@
           "type": "url",
           "id": "button_link_1",
           "label": "t:sections.image-banner.blocks.buttons.settings.button_link_1.label"
-        },
-        {
-          "type": "select",
-          "id": "desktop_content_alignment",
-          "options": [
-            {
-              "value": "left",
-              "label": "t:sections.image-banner.settings.desktop_content_alignment.options__1.label"
-            },
-            {
-              "value": "center",
-              "label": "t:sections.image-banner.settings.desktop_content_alignment.options__2.label"
-            },
-            {
-              "value": "right",
-              "label": "t:sections.image-banner.settings.desktop_content_alignment.options__3.label"
-            }
-          ],
-          "default": "center",
-          "label": "t:sections.image-banner.settings.desktop_content_alignment.label"
-        },
-        {
-          "type": "color_scheme",
-          "id": "color_scheme",
-          "label": "t:sections.all.colors.label",
-          "default": "background-1"
-        },
-        {
-          "type": "header",
-          "content": "t:sections.all.animation.content"
-        },
-
-        {
-          "type": "header",
-          "content": "t:sections.image-banner.settings.mobile.content"
-        },
-        {
-          "type": "select",
-          "id": "text_style",
-          "options": [
-            {
-              "value": "body",
-              "label": "t:sections.image-banner.blocks.text.settings.text_style.options__1.label"
-            },
-            {
-              "value": "subtitle",
-              "label": "t:sections.image-banner.blocks.text.settings.text_style.options__2.label"
-            },
-            {
-              "value": "caption-with-letter-spacing",
-              "label": "t:sections.image-banner.blocks.text.settings.text_style.options__3.label"
-            }
-          ],
-          "default": "subtitle",
-          "label": "Caption style"
-        },
-        {
-          "type": "select",
-          "id": "mobile_content_alignment",
-          "options": [
-            {
-              "value": "left",
-              "label": "t:sections.image-banner.settings.mobile_content_alignment.options__1.label"
-            },
-            {
-              "value": "center",
-              "label": "t:sections.image-banner.settings.mobile_content_alignment.options__2.label"
-            },
-            {
-              "value": "right",
-              "label": "t:sections.image-banner.settings.mobile_content_alignment.options__3.label"
-            }
-          ],
-          "default": "center",
-          "label": "t:sections.image-banner.settings.mobile_content_alignment.label"
         }
       ]
     }
@@ -917,15 +934,7 @@
     {
       "name": "Grid blocks",
       "blocks": [
-        {
-          "type": "column"
-        },
-        {
-          "type": "column"
-        },
-        {
-          "type": "column"
-        }
+
       ]
     }
   ]

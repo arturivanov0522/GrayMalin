@@ -60,7 +60,7 @@
             endif
           -%}
           <div
-            class="footer__blocks-wrapper grid grid--1-col grid--2-col grid--4-col-tablet {{ footer_grid_class }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+            class="footer__blocks-wrapper grid  {{ footer_grid_class }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
             {% if settings.animations_reveal_on_scroll %}
               data-cascade
             {% endif %}
@@ -106,7 +106,7 @@
                         <h2>{{ block.settings.title  }}</h2>
                       {% endif %}
                       {% if block.settings.subtext != blank %}
-                        <div class="newsletter-subheading">
+                        <div class="newsletter-subheading antia">
                           {{ block.settings.subtext  }}
                         </div>
                       {% endif %}
@@ -167,17 +167,9 @@
                         -%}
                         <div
                           class="footer-block__image-wrapper"
-                          style="max-width: min(100%, {{ settings.brand_image_width }}px);"
+                          
                         >
-                          {{
-                            settings.brand_image
-                            | image_url: width: 1100
-                            | image_tag:
-                              loading: 'lazy',
-                              widths: '50, 100, 150, 200, 300, 400, 550, 800, 1100',
-                              height: brand_image_height,
-                              width: settings.brand_image_width
-                          }}
+                          <img src="{{ settings.brand_image | image_url }}">
                         </div>
                       {%- endif -%}
                       {%- if settings.brand_headline != blank -%}
