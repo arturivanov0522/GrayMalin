@@ -19,7 +19,7 @@
 
     <div
         id="Banner-{{ forloop.index }}"
-        class="banner banner--content-align-center banner--content-align-mobile-center banner--medium banner--desktop-transparent scroll-trigger animate--fade-in"
+        class="banner banner--content-align-center banner--content-align-mobile-center banner--medium scroll-trigger animate--fade-in"
     >
         {%- if grid_callout.image.value != blank -%}
             <div class="banner__media media{% if grid_callout.image.value == blank %} placeholder{% endif %} scroll-trigger animate--fade-in">
@@ -59,7 +59,6 @@
                             </h2>
                         {% endif %}
                         {% if grid_callout.button_text != blank %}
-                            <div class="banner__buttons{% if grid_callout.button_text != blank %} banner__buttons--multiple{% endif %}">
                                 <a
                                         {% if grid_callout.button_url == blank %}
                                             role="link" aria-disabled="true"
@@ -70,7 +69,6 @@
                                 >
                                     {{- grid_callout.button_text | escape -}}
                                 </a>
-                            </div>
                         {% endif %}
                     </div>
                 </div>
