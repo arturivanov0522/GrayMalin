@@ -229,6 +229,7 @@
         --light-blue: #e8eef0;
         --light-gray: #f5f8f8;
         --white: #fff;
+        --orange: #fc7a65;
 
         --root-font-size: calc(var(--font-body-scale) * 62.5%);
       }
@@ -300,7 +301,7 @@
 
   {%- render 'handlebars-template' -%}  
 
-  <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
+  <body class="type-{{ template | split: '.' | slice: 0 }} template-{{ template | split: '.' | slice: 1 }} gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
     <a class="skip-to-content-link button visually-hidden" href="#MainContent">
       {{ 'accessibility.skip_to_text' | t }}
     </a>
