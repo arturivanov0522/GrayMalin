@@ -26,7 +26,7 @@
   class="banner banner--content-align-center banner--content-align-mobile-center banner--medium banner--mobile-bottom{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
 >
   {%- if image != blank -%}
-    <div class="desktop-img-{{ image.id | handleize }} banner__media media{% if image == blank %} placeholder{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
+    <div class="desktop-img-{{ image.id | handleize }} desktop__banner banner__media media{% if image == blank %} placeholder{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
       {%- liquid
         assign image_height = image.width | divided_by: image.aspect_ratio
         assign sizes = full_width
@@ -53,7 +53,7 @@
     </style>
 
     {%- if display_mobile_image and mobile_image -%}
-        <div class="mobile-img-{{ mobile_image.id | handleize }} banner__media media{% if mobile_image == blank %} placeholder{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
+        <div class="mobile-img-{{ mobile_image.id | handleize }} mobile__banner banner__media media{% if mobile_image == blank %} placeholder{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
             {%- liquid
                 assign image_height = mobile_image.width | divided_by: mobile_image.aspect_ratio
                 assign sizes = full_width

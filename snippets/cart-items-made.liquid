@@ -1,0 +1,39 @@
+<table class="cart-items">
+    <caption>
+        {{ 'sections.cart.title_made' | t }}
+    </caption>
+    {{ note }}
+    {% comment %}tooltip{% endcomment %}
+    --{{ tooltip }}
+    <thead>
+    <tr>
+        <th class="caption-with-letter-spacing" colspan="2" scope="col">
+            {{ 'sections.cart.headings.product' | t }}
+        </th>
+        <th class="caption-with-letter-spacing" colspan="1" scope="col">
+            {{ 'sections.cart.headings.price' | t }}
+        </th>
+        <th
+            class="cart-items__heading--wide cart-items__heading--quantity small-hide caption-with-letter-spacing"
+            colspan="1"
+            scope="col"
+        >
+            {{ 'sections.cart.headings.quantity' | t }}
+        </th>
+        <th class="small-hide right caption-with-letter-spacing" colspan="1" scope="col">
+            {{ 'sections.cart.headings.total' | t }}
+        </th>
+    </tr>
+    </thead>
+
+    <tbody>
+    {%- for item in cart.items -%}
+        {%- assign ihandle = '|' | append: item.product.handle -%}
+        {%- unless block_products contains ihandle -%}
+            {%- continue -%}
+        {%- endunless -%}
+
+        {%- render 'cart-item-item', item: item, is_made: true -%}
+    {%- endfor -%}
+    </tbody>
+</table>

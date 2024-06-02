@@ -493,7 +493,7 @@
 {
   "name": "t:sections.header.name",
   "class": "section-header",
-  "max_blocks": 3,
+  "max_blocks": 10,
   "settings": [
     {
       "type": "select",
@@ -704,6 +704,12 @@
       "type": "column",
       "name": "Image with menu",
       "settings": [
+        {
+          "type": "text",
+          "id": "menu_title",
+          "label": "Parent Item title",
+          "info": "Enter the menu item title to show the image block inside it"
+        },
         {
           "type": "link_list",
           "id": "menu",
