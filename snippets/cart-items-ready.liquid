@@ -33,7 +33,7 @@
             {%- continue -%}
         {%- endunless -%}
 
-        {%- render 'cart-item-item', is_ready: true -%}
+        {%- render 'cart-item-item', item: item, is_ready: true -%}
     {%- endfor -%}
     </tbody>
 </table>
