@@ -1,19 +1,97 @@
 <tr class="cart-item" id="CartItem-{{ item.index | plus: 1 }}">
     <td class="cart-item__media">
-        {% if item.image %}
-            {% comment %} Leave empty space due to a:empty CSS display: none rule {% endcomment %}
-            <a href="{{ item.url }}" class="cart-item__link" aria-hidden="true" tabindex="-1"> </a>
-            <div class="cart-item__image-container gradient global-media-settings">
-                <img
-                    src="{{ item.image | image_url: width: 300 }}"
-                    class="cart-item__image"
-                    alt="{{ item.image.alt | escape }}"
-                    loading="lazy"
-                    width="150"
-                    height="{{ 150 | divided_by: item.image.aspect_ratio | ceil }}"
-                >
-            </div>
-        {% endif %}
+        {%- liquid
+            assign arrangement = 'default'
+            if item.product.metafields['Photography Data']['Panel Arrangement']
+                assign arrangement = item.product.metafields['Photography Data']['Panel Arrangement']
+            endif
+        -%}
+        {%- case arrangement -%}
+            {%- when 'default' -%}
+                {% if item.image %}
+                    {% comment %} Leave empty space due to a:empty CSS display: none rule {% endcomment %}
+                    <a href="{{ item.url }}" class="cart-item__link" aria-hidden="true" tabindex="-1"> </a>
+                    <div class="cart-item__image-container gradient global-media-settings">
+                        <img
+                            src="{{ item.image | image_url: width: 300 }}"
+                            class="cart-item__image"
+                            alt="{{ item.image.alt | escape }}"
+                            loading="lazy"
+                            width="150"
+                            height="{{ 150 | divided_by: item.image.aspect_ratio | ceil }}"
+                        >
+                    </div>
+                {% endif %}
+
+            {%- when 'diptych' -%}
+                {%- if item.product.images.size >= 2 -%}
+                    {% if item.image %}
+                        <a href="{{ item.url }}" class="cart-item__link" aria-hidden="true" tabindex="-1"> </a>
+                        <div class="cart-item__image-container gradient global-media-settings">
+                            {%- for image in item.product.images limit: 2 -%}
+                                <img
+                                        src="{{ image | image_url: width: 300 }}"
+                                        class="cart-item__image"
+                                        alt="{{ image.alt | escape }}"
+                                        loading="lazy"
+                                        width="150"
+                                        height="{{ 150 | divided_by: image.aspect_ratio | ceil }}"
+                                >
+                            {%- endfor -%}
+                        </div>
+                    {% endif %}
+                {%- else -%}
+                    {% if item.image %}
+                        {% comment %} Leave empty space due to a:empty CSS display: none rule {% endcomment %}
+                        <a href="{{ item.url }}" class="cart-item__link" aria-hidden="true" tabindex="-1"> </a>
+                        <div class="cart-item__image-container gradient global-media-settings">
+                            <img
+                                src="{{ item.image | image_url: width: 300 }}"
+                                class="cart-item__image"
+                                alt="{{ item.image.alt | escape }}"
+                                loading="lazy"
+                                width="150"
+                                height="{{ 150 | divided_by: item.image.aspect_ratio | ceil }}"
+                            >
+                        </div>
+                    {% endif %}
+                {%- endif -%}
+
+            {%- when 'triptych' -%}
+                {%- if item.product.images.size >= 3 -%}
+                    {% if item.image %}
+                        <a href="{{ item.url }}" class="cart-item__link" aria-hidden="true" tabindex="-1"> </a>
+                        <div class="cart-item__image-container gradient global-media-settings">
+                            {%- for image in item.product.images limit: 3 -%}
+                                <img
+                                    src="{{ image | image_url: width: 300 }}"
+                                    class="cart-item__image"
+                                    alt="{{ image.alt | escape }}"
+                                    loading="lazy"
+                                    width="150"
+                                    height="{{ 150 | divided_by: image.aspect_ratio | ceil }}"
+                                >
+                            {%- endfor -%}
+                        </div>
+                    {% endif %}
+                {%- else -%}
+                    {% if item.image %}
+                        {% comment %} Leave empty space due to a:empty CSS display: none rule {% endcomment %}
+                        <a href="{{ item.url }}" class="cart-item__link" aria-hidden="true" tabindex="-1"> </a>
+                        <div class="cart-item__image-container gradient global-media-settings">
+                            <img
+                                src="{{ item.image | image_url: width: 300 }}"
+                                class="cart-item__image"
+                                alt="{{ item.image.alt | escape }}"
+                                loading="lazy"
+                                width="150"
+                                height="{{ 150 | divided_by: item.image.aspect_ratio | ceil }}"
+                            >
+                        </div>
+                    {% endif %}
+                {%- endif -%}
+        {%- endcase -%}
+
     </td>
 
     <td class="cart-item__details">
@@ -88,16 +166,18 @@
                 </li>
             {%- endfor -%}
         </ul>
-        <div class="gift-note-item-container" data-item_key="{{ item.key }}" data-item_line="{{ item.index | plus: 1 }}" data-item_props='{{ item.properties | json }}' >
-            {%- assign gift_note = '' -%}
-            {%- for property in item.properties -%}
-                {%- if property.first == 'Gift Note' -%}
-                    {%- assign gift_note = property.last -%}
-                {%- endif -%}
-            {%- endfor -%}
-            <textarea id="gift-note-input-{{ item.key }}">{{ gift_note }}</textarea>
-            <a class="button" id="gift-note-apply-{{ item.key }}" href="#">Save Note</a>
-        </div>
+        {% unless item.product.gift_card? %}
+            <div class="gift-note-item-container" data-item_key="{{ item.key }}" data-item_line="{{ item.index | plus: 1 }}" data-item_props='{{ item.properties | json }}' >
+                {%- assign gift_note = '' -%}
+                {%- for property in item.properties -%}
+                    {%- if property.first == 'Gift Note' -%}
+                        {%- assign gift_note = property.last -%}
+                    {%- endif -%}
+                {%- endfor -%}
+                <textarea id="gift-note-input-{{ item.key }}">{{ gift_note }}</textarea>
+                <a class="button" id="gift-note-apply-{{ item.key }}" href="#">Save Note</a>
+            </div>
+        {% endunless %}
     </td>
 
     <td class="cart-item__totals">
@@ -182,67 +262,62 @@
                     </quantity-input>
                 </div>
 
-
-
-
-
-                <div class="quick-add no-js-hidden">
-                    {%- liquid
-                        assign product_form_id = 'quick-add-' | append: section_id | append: item.product.id
-                        assign qty_rules = false
-                        if item.variant.quantity_rule.min > 1 or item.variant.quantity_rule.max != null or item.variant.quantity_rule.increment > 1
-                            assign qty_rules = true
-                        endif
-                    -%}
-                    {%- if item.product.variants.size > 1 or qty_rules -%}
-                        <modal-opener data-modal="#QuickAdd-{{ item.product.id }}">
-                            <a
-                                id="{{ product_form_id }}-submit"
-                                type="submit"
-                                href="#"
-                                class="quick-add__submit button button--full-width button--secondary{% if horizontal_quick_add %} card--horizontal__quick-add animate-arrow{% endif %}"
-                                aria-haspopup="dialog"
-                                aria-labelledby="{{ product_form_id }}-submit title-{{ section_id }}-{{ item.product.id }}"
-                                data-product-url="{{ item.url }}"
-                            >
-                                Edit
-                                {%- if horizontal_quick_add -%}
-                                    <span class="icon-wrap">{% render 'icon-arrow' %}</span>
-                                {%- endif -%}
-                                {%- render 'loading-spinner' -%}
-                            </a>
-                        </modal-opener>
-                        <quick-add-modal id="QuickAdd-{{ item.product.id }}" class="quick-add-modal">
-                            <div
-                                role="dialog"
-                                aria-label="{{ 'products.product.choose_product_options' | t: product_name: item.product.title | escape }}"
-                                aria-modal="true"
-                                class="quick-add-modal__content global-settings-popup"
-                                tabindex="-1"
-                            >
+                {%- liquid
+                    assign is_framing = false
+                    if item.product.metafields['Photography Data']['Orientation']
+                        assign is_framing = true
+                    endif
+                -%}
+                {%- if is_framing -%}
+                    <div class="quick-add no-js-hidden">
+                        {%- liquid
+                            assign product_form_id = 'quick-add-' | append: section_id | append: item.product.id
+                            assign qty_rules = false
+                            if item.variant.quantity_rule.min > 1 or item.variant.quantity_rule.max != null or item.variant.quantity_rule.increment > 1
+                                assign qty_rules = true
+                            endif
+                        -%}
+                        {%- if item.product.variants.size > 1 or qty_rules -%}
+                            <modal-opener data-modal="#QuickAdd-{{ item.product.id }}">
                                 <a
-                                    id="ModalClose-{{ item.product.id }}"
-                                    type="button"
-                                    class="quick-add-modal__toggle"
+                                    id="{{ product_form_id }}-submit"
+                                    type="submit"
                                     href="#"
-                                    aria-label="{{ 'accessibility.close' | t }}"
+                                    class="quick-add__submit button button--full-width button--secondary{% if horizontal_quick_add %} card--horizontal__quick-add animate-arrow{% endif %}"
+                                    aria-haspopup="dialog"
+                                    aria-labelledby="{{ product_form_id }}-submit title-{{ section_id }}-{{ item.product.id }}"
+                                    data-product-url="{{ item.url }}"
                                 >
-                                    {% render 'icon-close' %}
+                                    Edit
+                                    {%- if horizontal_quick_add -%}
+                                        <span class="icon-wrap">{% render 'icon-arrow' %}</span>
+                                    {%- endif -%}
+                                    {%- render 'loading-spinner' -%}
                                 </a>
-                                <div id="QuickAddInfo-{{ item.product.id }}" class="product-frame quick-add-modal__content-info js-main-cart-edit" data-line_item="{{ item.index | plus: 1 }}" data-item_props='{{ item.properties | json }}' ></div>
-                            </div>
-                        </quick-add-modal>
-                    {%- endif -%}
-                </div>
-
-
-
-
-
-
-
-
-
+                            </modal-opener>
+                            <quick-add-modal id="QuickAdd-{{ item.product.id }}" class="quick-add-modal">
+                                <div
+                                    role="dialog"
+                                    aria-label="{{ 'products.product.choose_product_options' | t: product_name: item.product.title | escape }}"
+                                    aria-modal="true"
+                                    class="quick-add-modal__content global-settings-popup"
+                                    tabindex="-1"
+                                >
+                                    <a
+                                        id="ModalClose-{{ item.product.id }}"
+                                        type="button"
+                                        class="quick-add-modal__toggle"
+                                        href="#"
+                                        aria-label="{{ 'accessibility.close' | t }}"
+                                    >
+                                        {% render 'icon-close' %}
+                                    </a>
+                                    <div id="QuickAddInfo-{{ item.product.id }}" class="product-frame quick-add-modal__content-info js-main-cart-edit" data-line_item="{{ item.index | plus: 1 }}" data-item_props='{{ item.properties | json }}' ></div>
+                                </div>
+                            </quick-add-modal>
+                        {%- endif -%}
+                    </div>
+                {%- endif -%}
 
                 <cart-remove-button
                     id="Remove-{{ item.index | plus: 1 }}"

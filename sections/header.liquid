@@ -159,7 +159,17 @@
       endif
 
       if section.settings.logo_position == 'top-center' or section.settings.menu == blank
-        render 'header-search', input_id: 'Search-In-Modal-1'
+        assign search_ds_products = ''
+        assign search_ds_collections = ''
+        for block in section.blocks
+          if block.type == 'search_ds_products'
+            assign search_ds_products = block.settings.search_ds_products
+          elsif block.type == 'search_ds_collections'
+            assign search_ds_collections = block.settings.search_ds_collections
+          endif
+        endfor
+
+        render 'header-search', input_id: 'Search-In-Modal-1', search_ds_products: search_ds_products, search_ds_collections: search_ds_collections
       endif
     -%}
 
@@ -293,7 +303,18 @@
           </localization-form>
         {%- endif -%}
       </div>
-      {% render 'header-search', input_id: 'Search-In-Modal' %}
+      {%- liquid
+        assign search_ds_products = ''
+        assign search_ds_collections = ''
+        for block in section.blocks
+          if block.type == 'search_ds_products'
+            assign search_ds_products = block.settings.search_ds_products
+          elsif block.type == 'search_ds_collections'
+            assign search_ds_collections = block.settings.search_ds_collections
+          endif
+        endfor
+      -%}
+      {% render 'header-search', input_id: 'Search-In-Modal', search_ds_products: search_ds_products, search_ds_collections: search_ds_collections %}
 
       {%- if shop.customer_accounts_enabled -%}
         <a href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}" class="header__icon header__icon--account  focus-inset{% if section.settings.menu != blank %} small-hide{% endif %}">
@@ -739,13 +760,35 @@
       ]
     },
     {
-        "type": "menu",
-        "name": "Mobile additional menu",
-        "settings": [
+      "type": "menu",
+      "name": "Mobile additional menu",
+      "settings": [
         {
           "type": "link_list",
           "id": "mobile-drawer-bottom-menu",
           "label": "Mobile drawer bottom menu"
+        }
+      ]
+    },
+    {
+      "type": "search_ds_products",
+      "name": "Search Products",
+      "settings": [
+        {
+          "type": "link_list",
+          "id": "search_ds_products",
+          "label": "Default Products Menu"
+        }
+      ]
+    },
+    {
+      "type": "search_ds_collections",
+      "name": "Search Collections",
+      "settings": [
+        {
+          "type": "link_list",
+          "id": "search_ds_collections",
+          "label": "Default Collections Menu"
         }
       ]
     }
