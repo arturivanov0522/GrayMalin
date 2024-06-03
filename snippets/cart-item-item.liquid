@@ -103,9 +103,9 @@
     <td class="cart-item__totals">
         {%- render 'loading-spinner' -%}
         <div class="cart-item__price-wrapper">
-                    <span class="price price--end">
-                      {{ item.price | money }}
-                    </span>
+            <span class="price price--end">
+              {{ item.price | money }}
+            </span>
 
             {%- if item.variant.available and item.unit_price_measurement -%}
                 <div class="unit-price caption">
@@ -141,9 +141,9 @@
                 <div class="quantity-popover-container{% if has_qty_rules or has_vol_pricing %} quantity-popover-container--hover{% endif %}">
                     {%- if has_qty_rules or has_vol_pricing -%}
                         <button
-                                type="button"
-                                aria-expanded="false"
-                                class="quantity-popover__info-button quantity-popover__info-button--icon-only button button--tertiary small-hide no-js-hidden"
+                            type="button"
+                            aria-expanded="false"
+                            class="quantity-popover__info-button quantity-popover__info-button--icon-only button button--tertiary small-hide no-js-hidden"
                         >
                             {% render 'icon-info' %}
                         </button>
@@ -181,6 +181,66 @@
                         </button>
                     </quantity-input>
                 </div>
+
+
+
+
+
+                <div class="quick-add no-js-hidden">
+                    {%- liquid
+                        assign product_form_id = 'quick-add-' | append: section_id | append: item.product.id
+                        assign qty_rules = false
+                        if item.variant.quantity_rule.min > 1 or item.variant.quantity_rule.max != null or item.variant.quantity_rule.increment > 1
+                            assign qty_rules = true
+                        endif
+                    -%}
+                    {%- if item.product.variants.size > 1 or qty_rules -%}
+                        <modal-opener data-modal="#QuickAdd-{{ item.product.id }}">
+                            <a
+                                id="{{ product_form_id }}-submit"
+                                type="submit"
+                                href="#"
+                                class="quick-add__submit button button--full-width button--secondary{% if horizontal_quick_add %} card--horizontal__quick-add animate-arrow{% endif %}"
+                                aria-haspopup="dialog"
+                                aria-labelledby="{{ product_form_id }}-submit title-{{ section_id }}-{{ item.product.id }}"
+                                data-product-url="{{ item.url }}"
+                            >
+                                Edit
+                                {%- if horizontal_quick_add -%}
+                                    <span class="icon-wrap">{% render 'icon-arrow' %}</span>
+                                {%- endif -%}
+                                {%- render 'loading-spinner' -%}
+                            </a>
+                        </modal-opener>
+                        <quick-add-modal id="QuickAdd-{{ item.product.id }}" class="quick-add-modal">
+                            <div
+                                role="dialog"
+                                aria-label="{{ 'products.product.choose_product_options' | t: product_name: item.product.title | escape }}"
+                                aria-modal="true"
+                                class="quick-add-modal__content global-settings-popup"
+                                tabindex="-1"
+                            >
+                                <a
+                                    id="ModalClose-{{ item.product.id }}"
+                                    type="button"
+                                    class="quick-add-modal__toggle"
+                                    href="#"
+                                    aria-label="{{ 'accessibility.close' | t }}"
+                                >
+                                    {% render 'icon-close' %}
+                                </a>
+                                <div id="QuickAddInfo-{{ item.product.id }}" class="product-frame quick-add-modal__content-info js-main-cart-edit" data-line_item="{{ item.index | plus: 1 }}" data-item_props='{{ item.properties | json }}' ></div>
+                            </div>
+                        </quick-add-modal>
+                    {%- endif -%}
+                </div>
+
+
+
+
+
+
+
 
 
 
