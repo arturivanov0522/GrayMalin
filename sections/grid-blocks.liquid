@@ -56,7 +56,7 @@
     {%- endunless -%}
 
     <ul
-      class="grid-lines multicolumn-list contains-content-container grid grid--{{ section.settings.columns_mobile }}-col-tablet-down grid--{{ section.settings.columns_desktop }}-col-desktop{% if show_mobile_slider %} slider slider--mobile grid--peek{% endif %}"
+      class="{% if section.settings.grid_lines %} no-grid-lines {% else %} grid-lines {% endif %} multicolumn-list contains-content-container grid grid--{{ section.settings.columns_mobile }}-col-tablet-down grid--{{ section.settings.columns_desktop }}-col-desktop{% if show_mobile_slider %} slider slider--mobile grid--peek{% endif %}"
       id="Slider-{{ section.id }}"
       role="list"
     >
@@ -336,7 +336,7 @@
           {% when 'collection' %}
             <li
               id="Slide-{{ section.id }}-{{ forloop.index }}"
-              class="multicolumn-list__item cb-image-overlay grid__item {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+              class="multicolumn-list__item cb-image-overlay grid__item {% if block.settings.below_card %} title-below-block {% endif %} {% if block.settings.box_hover %} text-box-on-hover {% endif %} {% if block.settings.show_text_box == false %} box-hidden {% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
               {{ block.shopify_attributes }}
               {% if settings.animations_reveal_on_scroll %}
                 data-cascade
@@ -353,6 +353,9 @@
                 endif
               -%}
 
+              {% if block.settings.button_link_1 != blank %}
+                <a class="hidden_url" href="{{ block.settings.button_link_1  }}"></a>
+              {% endif %}
               <div
                 id="Banner-{{ block.id }}"
                 style="aspect-ratio: 1 / 1;"
@@ -400,11 +403,56 @@
                   <div class="banner__media media placeholder{% if block.settings.image_behavior != 'none' %} animate--{{ block.settings.image_behavior }}{% endif %}scroll-trigger animate--fade-in">
                   </div>
                 {%- endif -%}
+                {% if block.settings.show_text_box %}
+                  <div class="banner__content banner__content--middle-center {% if block.settings.no_border %} box-without-border {% endif %} {% if block.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+                    <div class="banner__box content-container content-container--full-width-mobile color-background-1 gradient">
+                      <div class="banner-box-content">
+                        {% if  block.settings.caption != blank %}
+                        <div class="banner__text rte subtitle">
+                            <p>{{ block.settings.caption }}</p>
+                        </div>
+                        {% endif %}
+                        {% if  block.settings.heading != blank %}
+                          <h2
+                            class="banner__heading inline-richtext {{ block.settings.heading_size }}"
+                          >
+                            {% if block.settings.collection != blank %}
+                              {%- assign title_parts = block.settings.collection.title | split: '|' -%}
+                              {{ title_parts.first | strip }}
+                            {% else %}
+                              {{ block.settings.heading }}
+                            {% endif %}
+                          </h2>
+                        {% endif %}
+                          {% if  block.settings.text != blank %}
+                          <div class="banner__text rte" >
+                            <p>{{ block.settings.text }}</p>
+                          </div>
+                          {%  endif %}
+                          {% if block.settings.button_label_1 != blank %}
+                            <a
+                              {% if block.settings.button_link_1 == blank %}
+                                role="link" aria-disabled="true"
+                              {% else %}
+                                href="{{ block.settings.button_link_1 }}"
+                              {% endif %}
+                              class="button{% if block.settings.button_style_secondary_1 %} button--secondary{% else %} button--primary{% endif %}"
+                            >
+                              {{- block.settings.button_label_1 | escape -}}
+                            </a>
+                        {% endif %}
+                      </div>
+                    </div>
+                  </div>
+                {% endif %}
               </div>
 
               {% if block.settings.below_card and block.settings.collection != blank %}
                 <div class="heading-below-banner">
-                  {{ block.settings.collection.title }}
+                  <span>
+                    {%- assign title_parts = block.settings.collection.title | split: '|' -%}
+                    {{ title_parts.first | strip }}
+                  </span>
                 </div>
               {% endif %}
             </li>
@@ -417,11 +465,11 @@
 
 {% comment %} TODO Control via styles {% endcomment %}
 {%- if template == 'page.collections' -%}
-<style>
+{% comment %} <style>
   .grid-lines.grid--3-col-desktop .grid__item {
     padding: 35px;
   }
-</style>
+</style> {% endcomment %}
 {%- endif -%}
 
 {% schema %}
@@ -439,6 +487,13 @@
       "id": "full_width",
       "default": true,
       "label": "Full width container"
+    },
+    {
+      "type": "checkbox",
+      "id": "grid_lines",
+      "default": false,
+      "label": "Remove grid borders",
+      "info": "Automatically will add gap between grid blocks"
     },
     {
       "type": "inline_richtext",
@@ -677,6 +732,53 @@
           "id": "below_card",
           "default": true,
           "label": "Show the card title below the image"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_text_box",
+          "default": true,
+          "label": "Show text box"
+        },
+        {
+          "type": "checkbox",
+          "id": "box_hover",
+          "default": false,
+          "label": "Show text box on mouseover only"
+        },
+        {
+          "type": "checkbox",
+          "id": "no_border",
+          "default": false,
+          "label": "Text box without border"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "caption",
+          "default": "Text",
+          "label": "Caption"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "default": "Image banner",
+          "label": "t:sections.image-banner.blocks.heading.settings.heading.label"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "t:sections.image-banner.blocks.text.settings.text.label"
+        },
+        {
+          "type": "text",
+          "id": "button_label_1",
+          "default": "Explore Now",
+          "label": "t:sections.image-banner.blocks.buttons.settings.button_label_1.label",
+          "info": "t:sections.image-banner.blocks.buttons.settings.button_label_1.info"
+        },
+        {
+          "type": "url",
+          "id": "button_link_1",
+          "label": "t:sections.image-banner.blocks.buttons.settings.button_link_1.label"
         }
       ]
     },

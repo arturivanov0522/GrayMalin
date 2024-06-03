@@ -31,9 +31,9 @@
         {%- when 'list' -%}
             <div class="page-filters-list">
                 <span>FILTER BY:</span>
-                <span class="page-filter-category" data-filter_val="all"><a href="#">All</a></span> |
+                <span class="page-filter-category active" data-filter_val="all"><a href="#">All</a></span>
                 {%- for filter_category in filter_categories -%}
-                    <span class="page-filter-category" data-filter_val="{{ filter_category }}"><a href="#">{{ filter_category }}</a></span> |
+                    <span class="page-filter-category" data-filter_val="{{ filter_category }}"><a href="#">{{ filter_category }}</a></span>
                 {%- endfor -%}
             </div>
     {%- endcase -%}
