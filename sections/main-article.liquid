@@ -53,61 +53,92 @@
 
       {%- when 'title' -%}
         <header
-          class="page-width page-width--narrow{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+          class="article-header "
           {{ block.shopify_attributes }}
         >
+          <div class="article-subtitle antia">
+            LATEST &amp; GREATEST
+          </div>
           <h1
-            class="article-template__title"
+            class="article-template__title article_title"
             itemprop="headline"
           >
             {{ article.title | escape }}
           </h1>
-          {%- if block.settings.blog_show_date -%}
-            <span class="circle-divider caption-with-letter-spacing" itemprop="dateCreated pubdate datePublished">
-              {%- liquid
-                assign single_day = 86400
-                assign today = 'now' | date: '%s'
-                assign published_at = article.published_at | date: '%s'
-                assign days_ago = today | minus: published_at | divided_by: single_day
+          <div class="article-card__footer">
+            <div class="article-bottom">
+              <div class="author">
+                {%- if block.settings.blog_show_author -%}
+                    by<a class="text-orange">{{ article.author }}</a>
+                {%- endif -%}
+              </div>
+              <span class="circle-divider">
+                {%- if block.settings.blog_show_date -%}
+                  <span class="circle-divider" itemprop="dateCreated pubdate datePublished">
+                    {%- liquid
+                      assign single_day = 86400
+                      assign today = 'now' | date: '%s'
+                      assign published_at = article.published_at | date: '%s'
+                      assign days_ago = today | minus: published_at | divided_by: single_day
+      
+                      if days_ago == 0
+                        assign date_str = 'today'
+                      elsif days_ago > 0 and days_ago < 30
+                        if days_ago == 1
+                          assign date_str = 'a day ago'
+                        else
+                          assign date_str = days_ago | append: ' days ago'
+                        endif
+                      elsif days_ago >= 30 and days_ago < 361
+                        assign months = days_ago | divided_by: 30
+                        if months == 1
+                          assign date_str = 'a month ago'
+                        else
+                          assign date_str = months | append: ' months ago'
+                        endif
+                      elsif days_ago >= 361
+                        assign years = days_ago | divided_by: 361
+                        if years == 1
+                          assign date_str = 'a year ago'
+                        else
+                          assign date_str = years | append: ' years ago'
+                        endif
+                      endif
+                    -%}
+                    {{- date_str -}}
+                  </span>
+                {%- endif -%}
+              </span>
+              
+            </div>
+          </div>
 
-                if days_ago == 0
-                  assign date_str = 'today'
-                elsif days_ago > 0 and days_ago < 30
-                  if days_ago == 1
-                    assign date_str = 'a day ago'
-                  else
-                    assign date_str = days_ago | append: ' days ago'
-                  endif
-                elsif days_ago >= 30 and days_ago < 361
-                  assign months = days_ago | divided_by: 30
-                  if months == 1
-                    assign date_str = 'a month ago'
-                  else
-                    assign date_str = months | append: ' months ago'
-                  endif
-                elsif days_ago >= 361
-                  assign years = days_ago | divided_by: 361
-                  if years == 1
-                    assign date_str = 'a year ago'
-                  else
-                    assign date_str = years | append: ' years ago'
-                  endif
-                endif
-              -%}
-              {{- date_str -}}
-              {% comment %}{{- article.published_at | time_tag: format: 'date' -}}{% endcomment %}
-            </span>
-          {%- endif -%}
-          {%- if block.settings.blog_show_author -%}
-            <span class="caption-with-letter-spacing" itemprop="author" itemscope itemtype="http://schema.org/Person">
-              <span itemprop="name">{{ article.author }}</span>
-            </span>
-          {%- endif -%}
+          <div class="social-share">
+            <ul class="list-unstyled list-social">
+              <li class="list-social__item">
+                <a href="https://www.facebook.com/sharer.php?u={{ article.url }}" class="link list-social__link">
+                  {%- render 'icon-facebook' -%}
+                </a>
+              </li>
+              <li class="list-social__item">
+                <a href="http://pinterest.com/pin/create/button/?url={{ article.url }}&amp;media={{ article.image.src | image_url: width: 1500 }}" class="link list-social__link">
+                  {%- render 'icon-pinterest' -%}
+                </a>
+              </li>
+              <li class="list-social__item">
+                <a href="mailto:?subject={{ article.title }}&amp;body={{ article.url }}%0A%0A{{ article.content | strip_html | truncatewords: 50 }}" class="link list-social__link">
+                  {%- render 'icon-mail' -%}
+                </a>
+              </li>
+
+            </ul>
+          </div>
+          
         </header>
 
       {%- when 'content' -%}
         <div
-          class="article-template__content page-width page-width--narrow rte{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+          class="article-template__content rte{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
           itemprop="articleBody"
           {{ block.shopify_attributes }}
         >
