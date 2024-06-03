@@ -502,6 +502,9 @@
 .product-frame .cb-product-card .card .card__inner {
   aspect-ratio: 3 / 2;
 }
+quick-add-modal .cb-product-card .card .card__inner {
+  aspect-ratio: 3 / 2 !important;
+}
 /* .cb-product-card.vertical-type-triptych .main-product-gallery .slide-wall-preview .card,
 .product-frame .cb-product-card.vertical-type-triptych .card .card__inner {
   aspect-ratio: 4 / 2;
@@ -3126,6 +3129,225 @@ details[open] .modal-overlay:after  {
 .page-filters-list > span.active {
   border-bottom:1px solid var(--dark-gray);
 }
+
+/* blog  */
+
+.cb-blog.cb-lifestyle {}
+
+.cb-lifestyle .blog-article {
+  display:flex;
+}
+
+.cb-article-container {
+
+}
+.cb-lifestyle .list-social {
+  justify-content: flex-start;
+}
+.text-orange {
+  color:var(--orange)!important;
+}
+.cb-lifestyle .article-card-wrapper {
+  width:100%;
+  height:560px;
+}
+
+.cb-lifestyle .blog-articles__article {
+  width:91.6%;
+  margin: 0 auto;
+  padding: 60px 0;
+}
+.cb-lifestyle .blog-articles__article .card {
+  flex-direction: row;
+
+}
+.cb-lifestyle .blog-articles__article .blog-image {
+  width:66.666667%;
+}
+.cb-lifestyle .blog-articles__article .post-content {
+  width:33.3333%;
+  padding-left:56px;
+  position:relative;
+}
+.article-subtitle {
+  text-transform: uppercase;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing: 3px;
+  line-height: 16px;
+  margin-bottom:32px;
+  padding-top:22px;
+  color:#b4b4b4;
+  position:relative;
+}
+.article-subtitle:before{
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 150px;
+  border-top: 2px solid;
+  border-color: var(--orange);
+}
+.article_title {
+  font-size:30px;
+  font-weight: 300;
+  line-height: 36px;
+  margin-bottom:28px;
+  color:#585953;
+  width:90%;
+}
+.article-card__excerpt {
+  color:#585953;
+  margin-bottom:28px;
+  line-height: 24px;
+  font-size: 14px;
+}
+.article-more a {
+  font-size:12px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  font-weight:500;
+  line-height:16px;
+  text-decoration: none;
+}
+.article-card__footer{
+  transition: all 0.3s ease;
+  opacity: 0;
+  position:absolute;
+  bottom:28px;
+  color:#b7b7b7;
+}
+
+.cb-lifestyle .article-card-wrapper:hover .article-card__footer {
+  opacity: 1;
+}
+.article-card__footer .author {
+  font-size:12px;
+  line-height:16px;
+  margin-bottom:4px;
+  font-weight: 400;
+}
+.article-card__footer .author a {
+  font-family: 'Sainte Colombe';
+  font-size:14px;
+  font-weight:300;
+  line-height: 16px;
+  text-decoration:none;
+}
+.article-card__footer .author a:hover {
+  color:#585953;
+}
+.article-bottom {
+  display:flex;
+  align-items:center;
+
+}
+.article-bottom .circle-divider {
+  font-size:10px;
+  letter-spacing: 0.5px;
+  font-weight:400;
+}
+.social-share .list-social__link {
+  color:#b7b7b7;
+  transition: all .3s ease;
+  padding: 5px;
+}
+.social-share .list-social__link:hover {
+  color:var(--orange);
+}
+.social-share .list-social__item .icon {
+  height: 18px;
+  width: 18px;
+}
+.cb-lifestyle .card__information {
+  padding:0!important;
+}
+
+.article-template .article-card__footer {
+  position:static;
+  opacity:1;
+}
+.article-template .article-bottom {
+  justify-content: space-between;
+  align-items: center;
+}
+
+.article-template .author a {
+  font-family: 'Gotham';
+  font-weight:400;
+  margin-left:5px;
+  letter-spacing:normal;
+}
+.article-template .author {
+  color:var(--orange);
+  font-size:14px;
+  letter-spacing:normal;
+}
+.article-template .article-bottom .circle-divider {
+  font-size:12px;
+  letter-spacing:0.6px;
+  color:#a0a0a0;
+}
+.article-template .article-subtitle {
+  font-weight:500;
+}
+.article-template .social-share .list-social__item .icon.mail {
+  height: 22px;
+  width: 22px;
+}
+.article-template__content a {
+  color:var(--orange);
+  font-size:16px;
+  letter-spacing: normal;
+  line-height:32px;
+  text-decoration: none;
+}
+.article-template__content p, .article-template__content {
+  font-size:16px;
+  letter-spacing: normal;
+  line-height:32px;
+}
+.article-template__content p {
+  margin-bottom:48px!important;
+}
+.article-template__content h2, .article-template__content h3 {
+  color:var(--dark-gray);
+  text-transform: none;
+  margin-bottom:36px;
+  font-size:20px;
+  line-height:28px;
+  padding-bottom:32px;
+  border-bottom:1px solid #f2f2f2
+}
+.article-template__content h3 {
+  font-size:17px;
+}
+.article-template__back {
+  display: none;
+}
+.article-template .cb-product-card {
+  border:1px solid rgb(229, 231, 235);
+  margin-bottom:40px;
+}
+.article-template .cb-product-card  > .card {
+  padding-left:18px;
+  padding-right:18px;
+}
+.article-template .cb-product-card .card__heading a {
+  color:#585953!important;
+  font-size:14px;
+  line-height:28px;
+}
+.article-template .cb-product-card .card__heading {
+  font-size: 14px;
+  margin-bottom:0;
+  padding:0;
+  border-bottom:0;
+}
+.article-template .cb-product-card .vendor-block {
+  margin-top:0;
+}
 @media (min-width: 1280px) and (max-width:1535px) {
   .grid-block .grid--4-col-desktop .grid__item {
     width: calc(33.33% - 24px * 2 / 3);
@@ -3151,6 +3373,53 @@ details[open] .modal-overlay:after  {
   }
 }
 @media screen and (max-width:767px) {
+  .article-subtitle {
+    margin-bottom: 20px;
+    padding-top: 10px;
+    letter-spacing: 0.3px;
+  }
+  .article-more {
+    display:none;
+  }
+  .cb-lifestyle .blog-articles__article .post-content {
+    padding-left: 18px;
+  }
+  .article_title {
+    font-size: 20px;
+    letter-spacing: .36px;
+    line-height: 28px;
+  }
+  .cb-lifestyle .article-card-wrapper {
+    height: 128px;
+  }
+  .article-template .article-subtitle:before {
+    display:none;
+  }
+  .article-template .article_title {
+    margin-bottom:16px!important;
+    line-height: 40px;
+    letter-spacing: normal;
+    font-size:24px;
+  }
+  .article-template__content p {
+    margin-bottom:14px;
+  }
+  .article-template__content h2,.article-template__content h3 {
+    color:var(--dark-gray);
+    text-transform: none;
+    margin-bottom:56px;
+    font-size:20px;
+    line-height:28px;
+    padding-bottom:7.5px;
+  }
+  .article-template__content h3 {
+    font-size:17px;
+  }
+  .article-template .article-header, .article-template__content {
+    padding-left:28px;
+    padding-right:28px;
+  }
+
   .page-filters-list {
     column-gap:20px;
   }
@@ -3273,6 +3542,49 @@ details[open] .modal-overlay:after  {
     padding-left:15px;
     padding-right:15px;
   }
+  .cb-lifestyle .article-card-wrapper {
+    height:228px;
+  }
+  .cb-lifestyle .blog-articles__article .post-content {
+    padding-left:28px;
+  }
+  .article_title {
+    font-size:24px;
+    letter-spacing: 0.36px;
+    line-height:32px;
+  }
+  .article-subtitle {
+    margin-bottom: 20px;
+    padding-top: 18px;
+  }
+  /* article */
+  .article-template .article-header {
+    position:relative;
+    padding: 22px 32px 4px;
+    margin: 0 auto 22px!important;
+  }
+  .article-template .article_title {
+    margin-bottom:24px!important;
+    line-height: 40px;
+    letter-spacing: normal;
+  }
+  .article-template .article-subtitle {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    line-height: 16px;
+    margin-bottom: 10px;
+    padding-top: 18px;
+    color: #b4b4b4;
+  }
+  .article-template__content {
+    width:100%!important;
+    max-width:100%!important;
+    padding-left:32px;
+    padding-right:32px;
+  }
+
+
 }
 @media (max-width: 650px) {
   .template-getaway-house .grid-block .full-width {
@@ -3330,13 +3642,6 @@ details[open] .modal-overlay:after  {
     flex-grow: unset;
   }
 
-  .footer-block--menu .footer-block__details-content {
-    /* grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: repeat(3, minmax(0, 1fr)); */
-
-    /* grid-auto-flow: column; */
-    /* column-count: 3; */
-  }
   .product--large:not(.product--no-media) .product__media-wrapper {
     max-width: 70%!important;
     width: calc(65% - var(--grid-desktop-horizontal-spacing) / 2);
@@ -3351,9 +3656,6 @@ details[open] .modal-overlay:after  {
   .product-frame {
     padding-top:0;
   }
-  /* .pdp-gift-card .product__title,.pdp-gift-card .product__info-container .price {
-    display:none;
-  } */
   
  .pdp-gift-card .product .product__info-wrapper .product__title,
  .pdp-gift-card .product .product__info-wrapper .price,
@@ -3396,9 +3698,130 @@ details[open] .modal-overlay:after  {
   .video-with-text .image-with-text__text-item {
     /* flex-grow:1!important; */
   }
+  .article-template .list-social {
+    position:absolute;
+    flex-direction: column;
+    left: 0;
+    top: 22px;
+  }
+  .article-template .list-social .link {
+    border-top:1px solid #f2f2f2;
+    padding: 17px 5px;
+  } 
+  .article-template__hero-container {
+    margin-top:128px!important;
+  }
+  .article-template {
+    width: 66.666667%;
+    margin-left:auto;
+    margin-right:auto;
+  } 
+  .article-template .article-template__content {
+    width:85%;
+    margin-left:auto;
+    margin-right:auto;
+  }
+  .article-header {
+    position:relative;
+    padding: 22px 72px 4px;
+    margin: 0 auto 48px!important;
+    border-bottom:1px solid #f2f2f2;
+  }
+  .article-template .article-template__title {
+    font-size:42px;
+    font-weight:300;
+    letter-spacing: -0.42px;
+    line-height: 40px;
+    margin-bottom:36px!important;
+
+  }
+  .article-template .article-card__footer {
+    margin-bottom:18px;
+  }
+  .article-template__hero-container {
+    margin-top:48px!important;
+  }
+  .article-template__content {
+    padding-bottom:104px;
+    border-bottom:1px solid #f2f2f2;
+  }
+  .article-template__hero-container {
+    margin-top: 128px !important;
+  }
 }
 
 @media screen and (max-width:1279px) {
+  .article-template .article-template__content {
+    width:100%;
+  }
+  .article-template__hero-container {
+    margin-top: 48px !important;
+  }
+  
+  .article-template__content {
+    padding-bottom:128px;
+    border-bottom:1px solid #f2f2f2;
+  }
+ .article-template .list-social {
+    justify-content: center;
+    border-top:1px solid #f2f2f2;
+    border-bottom:1px solid #f2f2f2;
+    margin-top:17px;
+    padding:10px 0;
+  }
+  .article-template .list-social > li {
+    width:33.3333%;
+    box-sizing: border-box;
+    border-right:1px solid #f2f2f2;
+    text-align:center; 
+  }
+  .article-template .list-social > li:last-child {
+    border:none
+  }
+  .article-template .list-social .link {
+    border:none;
+    justify-content: center;
+  }
+  .cb-lifestyle .blog-articles__article {
+    margin: 0 auto;
+    padding: 42px 0;
+    border-bottom:1px solid #f2f2f2;
+  }
+  .cb-lifestyle .blog-articles__article:last-child {
+    border-bottom:none;
+  }
+  .cb-lifestyle .blog-articles__article .blog-image {
+    width:50%;
+  }
+  .cb-lifestyle .blog-articles__article .post-content {
+    width:50%;
+  }
+  .article-card__excerpt,.cb-lifestyle .article-card__footer {
+    display:none;
+  }
+  .article-template .article-header {
+    position:relative;
+    padding: 22px 32px 4px;
+    margin: 0 auto 22px!important;
+  }
+  .article-template .article_title {
+    margin-bottom:24px!important;
+    line-height: 40px;
+    letter-spacing: normal;
+  }
+  .article-template .article-subtitle {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    line-height: 16px;
+    margin-bottom: 10px;
+    padding-top: 18px;
+    color: #b4b4b4;
+  }
+
+  .article-template__content {
+
+  }
   .grid-block .grid--1-col-tablet-down {
     gap:24px;
    }
@@ -3418,7 +3841,7 @@ details[open] .modal-overlay:after  {
     width:100%;
     max-width:100%;
   }
-  carousel-text-beside
+
    .image-with-text-wide .image-with-text__text-item  * {
     text-align:center!important;
     width:100%;
