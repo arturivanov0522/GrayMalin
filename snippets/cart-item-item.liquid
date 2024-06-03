@@ -56,6 +56,9 @@
                 {%- endif -%}
 
                 {%- for property in item.properties -%}
+                    {%- if property.first == 'Gift Note' -%}
+                        {%- continue -%}
+                    {%- endif -%}
                     {%- assign property_first_char = property.first | slice: 0 -%}
                     {%- if property.last != blank and property_first_char != '_' -%}
                         <div class="product-option">
@@ -85,6 +88,16 @@
                 </li>
             {%- endfor -%}
         </ul>
+        <div class="gift-note-item-container" data-item_key="{{ item.key }}" data-item_line="{{ item.index | plus: 1 }}" data-item_props='{{ item.properties | json }}' >
+            {%- assign gift_note = '' -%}
+            {%- for property in item.properties -%}
+                {%- if property.first == 'Gift Note' -%}
+                    {%- assign gift_note = property.last -%}
+                {%- endif -%}
+            {%- endfor -%}
+            <textarea id="gift-note-input-{{ item.key }}">{{ gift_note }}</textarea>
+            <a class="button" id="gift-note-apply-{{ item.key }}" href="#">Save Note</a>
+        </div>
     </td>
 
     <td class="cart-item__totals">
@@ -168,6 +181,9 @@
                         </button>
                     </quantity-input>
                 </div>
+
+
+
                 <cart-remove-button
                     id="Remove-{{ item.index | plus: 1 }}"
                     data-index="{{ item.index | plus: 1 }}"
