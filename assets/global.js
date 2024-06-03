@@ -574,7 +574,21 @@ class ModalOpener extends HTMLElement {
 
     const button = this.querySelector('button');
 
-    if (!button) return;
+    if (!button) {
+      const link = this.querySelector('a');
+      if (!link) {
+        return;
+      }
+
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const modal = document.querySelector(this.getAttribute('data-modal'));
+        if (modal) modal.show(link);
+      });
+
+      return;
+    }
+
     button.addEventListener('click', () => {
       const modal = document.querySelector(this.getAttribute('data-modal'));
       if (modal) modal.show(button);
@@ -1110,13 +1124,17 @@ class VariantSelects extends HTMLElement {
     )
       .then((response) => response.text())
       .then((responseText) => {
+
         // prevent unnecessary ui changes from abandoned selections
         if (this.currentVariant.id !== requestedVariantId) return;
 
         const html = new DOMParser().parseFromString(responseText, 'text/html');
-        const destination = document.getElementById(`price-${this.dataset.section}`);
+        const destination = document.getElementsByClassName(`price-${this.dataset.section}`);
+        // const source = html.getElementsByClassName(
+        //   `price-${this.dataset.section}`
+        // );
         const source = html.getElementById(
-          `price-${this.dataset.originalSection ? this.dataset.originalSection : this.dataset.section}`
+            `price-${this.dataset.originalSection ? this.dataset.originalSection : this.dataset.section}`
         );
         const skuSource = html.getElementById(
           `Sku-${this.dataset.originalSection ? this.dataset.originalSection : this.dataset.section}`
@@ -1144,7 +1162,12 @@ class VariantSelects extends HTMLElement {
         if (volumePricingDestination) volumePricingDestination.classList.remove('hidden');
         if (qtyRules) qtyRules.classList.remove('hidden');
 
-        if (source && destination) destination.innerHTML = source.innerHTML;
+        if (source && destination.length > 0) {
+          for (let i = 0; i < destination.length; i++) {
+            destination[i].innerHTML = source.innerHTML;
+          }
+        }
+
         if (inventorySource && inventoryDestination) inventoryDestination.innerHTML = inventorySource.innerHTML;
         if (skuSource && skuDestination) {
           skuDestination.innerHTML = skuSource.innerHTML;
@@ -1164,7 +1187,8 @@ class VariantSelects extends HTMLElement {
         if (price) price.classList.remove('hidden');
 
         const priceVal = document.getElementById(`price-${this.dataset.section}`).querySelector('.price__regular .price-item').innerHTML;
-        if (priceVal) document.querySelector('.cb-current-price').innerHTML = priceVal;
+        const priceValDestination = document.querySelector('.cb-current-price');
+        if (priceVal && priceValDestination) priceValDestination.innerHTML = priceVal;
 
         const designTipDestination = document.getElementById(`design-tip-${this.dataset.section}`);
         const designTipSource = html.getElementById(
@@ -1201,7 +1225,14 @@ class VariantSelects extends HTMLElement {
             $('#anti-glare').removeAttr('checked');
             $('#anti-glare').prop('checked', false);
           }
+        }
 
+        const cartUpdateBtnDestination = document.getElementsByClassName(`cart-update-product-btn`);
+        const cartUpdateBtnSource = html.getElementsByClassName(`cart-update-product-btn`);
+        if (cartUpdateBtnSource.length > 0 && cartUpdateBtnDestination.length > 0 && (cartUpdateBtnSource.length === cartUpdateBtnDestination.length)) {
+          for (let i = 0; i < cartUpdateBtnDestination.length; i++) {
+            cartUpdateBtnDestination[i].dataset.current_var_id = cartUpdateBtnSource[i].dataset.current_var_id;
+          }
         }
 
         const sizePricesDestination = document.getElementsByClassName(`frame-option`);
