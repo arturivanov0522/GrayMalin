@@ -143,15 +143,73 @@
                     class="predictive-search__item predictive-search__item--link-with-thumbnail link link--text"
                     tabindex="-1"
                   >
-                    {%- if product.featured_media != blank -%}
-                      <img
-                        class="predictive-search__image"
-                        src="{{ product.featured_media | image_url: width: 350 }}"
-                        alt="{{ product.featured_media.alt }}"
-                        width="300"
-                        height="{{ 50 | divided_by: product.featured_media.preview_image.aspect_ratio }}"
-                      >
-                    {%- endif -%}
+                      {%- liquid
+                          assign arrangement = 'default'
+                          if product.metafields['Photography Data']['Panel Arrangement']
+                              assign arrangement = product.metafields['Photography Data']['Panel Arrangement']
+                          endif
+                      -%}
+                      <div class="predictive-search-item-img">
+                          {%- case arrangement -%}
+                            {%- when 'default' -%}
+                                {%- if product.featured_media != blank -%}
+                                    <img
+                                        class="predictive-search__image"
+                                        src="{{ product.featured_media | image_url: width: 350 }}"
+                                        alt="{{ product.featured_media.alt }}"
+                                        width="300"
+                                        height="{{ 50 | divided_by: product.featured_media.preview_image.aspect_ratio }}"
+                                    >
+                                {%- endif -%}
+
+                            {%- when 'diptych' -%}
+                              {%- if product.images.size >= 2 -%}
+                                  {%- for img in product.images limit: 2 -%}
+                                      <img
+                                          class="predictive-search__image"
+                                          src="{{ img | image_url: width: 350 }}"
+                                          alt="{{ img.alt }}"
+                                          width="300"
+                                          height="{{ 50 | divided_by: img.preview_image.aspect_ratio }}"
+                                      >
+                                  {%- endfor -%}
+                              {%- else -%}
+                                  {%- if product.featured_media != blank -%}
+                                      <img
+                                          class="predictive-search__image"
+                                          src="{{ product.featured_media | image_url: width: 350 }}"
+                                          alt="{{ product.featured_media.alt }}"
+                                          width="300"
+                                          height="{{ 50 | divided_by: product.featured_media.preview_image.aspect_ratio }}"
+                                      >
+                                  {%- endif -%}
+                              {%- endif -%}
+
+                            {%- when 'triptych' -%}
+                              {%- if product.images.size >= 3 -%}
+                                  {%- for img in product.images limit: 3 -%}
+                                      <img
+                                          class="predictive-search__image"
+                                          src="{{ img | image_url: width: 350 }}"
+                                          alt="{{ img.alt }}"
+                                          width="300"
+                                          height="{{ 50 | divided_by: img.preview_image.aspect_ratio }}"
+                                      >
+                                  {%- endfor -%}
+                              {%- else -%}
+                                  {%- if product.featured_media != blank -%}
+                                      <img
+                                          class="predictive-search__image"
+                                          src="{{ product.featured_media | image_url: width: 350 }}"
+                                          alt="{{ product.featured_media.alt }}"
+                                          width="300"
+                                          height="{{ 50 | divided_by: product.featured_media.preview_image.aspect_ratio }}"
+                                      >
+                                  {%- endif -%}
+                              {%- endif -%}
+                          {%- endcase -%}
+                      </div>
+
                     <div class="predictive-search__item-content{% unless settings.predictive_search_show_vendor or settings.predictive_search_show_price %} predictive-search__item-content--centered{% endunless %}">
                       {%- if settings.predictive_search_show_vendor -%}
                         <span class="visually-hidden">{{ 'accessibility.vendor' | t }}</span>
