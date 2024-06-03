@@ -1130,8 +1130,11 @@ class VariantSelects extends HTMLElement {
 
         const html = new DOMParser().parseFromString(responseText, 'text/html');
         const destination = document.getElementsByClassName(`price-${this.dataset.section}`);
-        const source = html.getElementsByClassName(
-          `price-${this.dataset.section}`
+        // const source = html.getElementsByClassName(
+        //   `price-${this.dataset.section}`
+        // );
+        const source = html.getElementById(
+            `price-${this.dataset.originalSection ? this.dataset.originalSection : this.dataset.section}`
         );
         const skuSource = html.getElementById(
           `Sku-${this.dataset.originalSection ? this.dataset.originalSection : this.dataset.section}`
@@ -1159,9 +1162,9 @@ class VariantSelects extends HTMLElement {
         if (volumePricingDestination) volumePricingDestination.classList.remove('hidden');
         if (qtyRules) qtyRules.classList.remove('hidden');
 
-        if (source.length > 0 && destination.length > 0 && (source.length === destination.length)) {
+        if (source && destination.length > 0) {
           for (let i = 0; i < destination.length; i++) {
-            destination[i].innerHTML = source[i].innerHTML;
+            destination[i].innerHTML = source.innerHTML;
           }
         }
 
