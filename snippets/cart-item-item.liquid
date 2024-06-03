@@ -46,12 +46,12 @@
                         <a href="{{ item.url }}" class="cart-item__link" aria-hidden="true" tabindex="-1"> </a>
                         <div class="cart-item__image-container gradient global-media-settings">
                             <img
-                                    src="{{ item.image | image_url: width: 300 }}"
-                                    class="cart-item__image"
-                                    alt="{{ item.image.alt | escape }}"
-                                    loading="lazy"
-                                    width="150"
-                                    height="{{ 150 | divided_by: item.image.aspect_ratio | ceil }}"
+                                src="{{ item.image | image_url: width: 300 }}"
+                                class="cart-item__image"
+                                alt="{{ item.image.alt | escape }}"
+                                loading="lazy"
+                                width="150"
+                                height="{{ 150 | divided_by: item.image.aspect_ratio | ceil }}"
                             >
                         </div>
                     {% endif %}
@@ -166,16 +166,18 @@
                 </li>
             {%- endfor -%}
         </ul>
-        <div class="gift-note-item-container" data-item_key="{{ item.key }}" data-item_line="{{ item.index | plus: 1 }}" data-item_props='{{ item.properties | json }}' >
-            {%- assign gift_note = '' -%}
-            {%- for property in item.properties -%}
-                {%- if property.first == 'Gift Note' -%}
-                    {%- assign gift_note = property.last -%}
-                {%- endif -%}
-            {%- endfor -%}
-            <textarea id="gift-note-input-{{ item.key }}">{{ gift_note }}</textarea>
-            <a class="button" id="gift-note-apply-{{ item.key }}" href="#">Save Note</a>
-        </div>
+        {% unless item.product.gift_card? %}
+            <div class="gift-note-item-container" data-item_key="{{ item.key }}" data-item_line="{{ item.index | plus: 1 }}" data-item_props='{{ item.properties | json }}' >
+                {%- assign gift_note = '' -%}
+                {%- for property in item.properties -%}
+                    {%- if property.first == 'Gift Note' -%}
+                        {%- assign gift_note = property.last -%}
+                    {%- endif -%}
+                {%- endfor -%}
+                <textarea id="gift-note-input-{{ item.key }}">{{ gift_note }}</textarea>
+                <a class="button" id="gift-note-apply-{{ item.key }}" href="#">Save Note</a>
+            </div>
+        {% endunless %}
     </td>
 
     <td class="cart-item__totals">
