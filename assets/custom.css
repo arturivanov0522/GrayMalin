@@ -2158,6 +2158,15 @@ a.total-link:visited {
     line-height: 20px!important;
     letter-spacing: 1px!important;
   }
+  .page-faq .section-accordions .page-sidebar {
+    width: 100%!important;
+    max-width: 100%!important;
+  }
+  .page-faq .section-accordions  {
+    padding-left:24px;
+    padding-righT:24px;
+    padding-top:0!important;
+  }
 }
 /*Text columns*/
 .text-columns {
@@ -3348,6 +3357,119 @@ details[open] .modal-overlay:after  {
 .article-template .cb-product-card .vendor-block {
   margin-top:0;
 }
+/*page FAQs*/
+#MainContent .accordion summary {
+  padding:24px;
+}
+#MainContent .accordion summary:hover {
+  background-color: #fff;
+}
+#MainContent .accordion summary:hover .accordion__title {
+  text-decoration: none;
+}
+#MainContent .accordion summary .accordion__title {
+  font-size:18px;
+  font-weight:400;
+  font-family: 'Gotham';
+  letter-spacing: 0.72px;
+  line-height:28px;
+  color:var(--dark-gray)!important;
+}
+#MainContent .accordion__content {
+  margin-top:0;
+  margin-bottom:0;
+  padding: 0 24px 32px;
+  font-size:14px;
+  line-height:28px;
+  color:var(--dark-gray);
+  letter-spacing: 0.7px; 
+}
+#MainContent .accordion__content p {
+  margin-bottom:24px;
+}
+
+.faq-collapse-icon {
+  width:18px;
+  position:absolute;
+  height:18px;
+  right:20px;
+  top:29px;
+}
+
+.faq-collapse-icon > svg,.faq-collapse-icon span {
+  width:18px;
+  height:18px;
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%, -50%);
+}
+.faq-collapse-icon span svg {
+  width:18px;
+  height:18px;
+}
+.faq-collapse-icon span {
+  transform:rotate(90deg) translate(-50%, -50%);
+  display:block;
+  left:-9px;
+}
+.accordion details[open] .faq-collapse-icon span {
+  display:none;
+}
+.sidebar-content {
+  color:#5a5a5a!important;
+  padding:24px 24px 32px;
+}
+.sidebar-content strong {
+  font-size:14px;
+  letter-spacing: 3.5px;
+  font-weight: 600!important;
+  line-height:20px;
+  margin-top:34px;
+  display:block;
+}
+.sidebar-content p:first-child,.sidebar-content p:first-child strong {
+  margin-top:0;
+}
+.sidebar-content a {
+  color:#5a5a5a;
+  text-decoration: none;
+}
+.sidebar-content a:visited {
+  color:#5a5a5a;
+}
+.section-accordions .page-sidebar {
+  max-width:448px;
+  width:33.33333%;
+  border:1px solid #f2f2f2;
+}
+.page-faq .section-accordions .page-sidebar {
+  background-color:#f7f5f3;
+}
+.sidebar-title {
+  padding:16px;
+  line-height:28px;
+  font-size:18px;
+  letter-spacing: 0.72px;
+  font-weight:200;
+  color:var(--dark-gray);
+  border-bottom:1px solid #f2f2f2;
+}
+.section-accordions.customizer-accordions {
+  padding:0;
+}
+.section-accordions.customizer-accordions .gradient {
+  width:100%!important;
+}
+.section-accordions.customizer-accordions .page-accordions {
+  margin:0 auto;
+}
+#MainContent .section-accordions.customizer-accordions .accordion__content p {
+  font-weight:200;
+}
+#MainContent .section-accordions.customizer-accordions .accordion__content a {
+  text-decoration: none;
+}
 @media (min-width: 1280px) and (max-width:1535px) {
   .grid-block .grid--4-col-desktop .grid__item {
     width: calc(33.33% - 24px * 2 / 3);
@@ -3513,6 +3635,7 @@ details[open] .modal-overlay:after  {
     aspect-ratio: 1 / 1;
   }
 }
+
 @media (min-width:768px) and (max-width: 1279px) {
   .grid-block .grid--3-col-desktop .grid__item{
     width: 50%;
@@ -3608,7 +3731,20 @@ details[open] .modal-overlay:after  {
     font-weight:500;
   }
 }
+/* ============ min 1280 ========================== */
 @media (min-width: 1280px) {
+  .hidden-1280 {
+    display:none;
+  }
+  .section-accordions {
+    display:flex;
+    justify-content: space-between;
+    padding:52px 60px 60px;
+  }
+  .section-accordions .page-accordions {
+    width:66.666667%
+  }
+  
   .grid-block .grid--3-col-desktop .grid__item {
     width: 33.33%;
     max-width:33.33%;
@@ -3749,8 +3885,30 @@ details[open] .modal-overlay:after  {
     margin-top: 128px !important;
   }
 }
-
+/* ============ max 1279 ========================== */
 @media screen and (max-width:1279px) {
+  .page-faq .section-accordions .page-sidebar {
+    margin-top:20px;
+    margin-bottom:20px;
+  }
+  .page-faq .section-accordions .page-sidebar .sidebar-title {
+    display:none;
+  }
+  .page-faq .section-accordions {
+    align-items:center;
+  }
+  .page-design-trade .page-sidebar,
+  .guest-services .page-sidebar {
+      display:none;
+  }
+  .section-accordions {
+    flex-direction: column;
+    display:flex;
+  }
+  .section-accordions > div {
+    width:100%;
+    max-width:100%
+  }
   .article-template .article-template__content {
     width:100%;
   }
