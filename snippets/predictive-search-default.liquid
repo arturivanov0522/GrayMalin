@@ -1,112 +1,72 @@
   {% comment %} SEARCH DEFAULT STATE {% endcomment %}
 
-    <div class="predictive-search__result-group link-list">
+<div class="predictive-search__result-group link-list">
+    {%- if search_ds_collections != '' -%}
+        {%- liquid
+            assign search_ds_collections = linklists[search_ds_collections]
+        -%}
+
         <div>
             <h2 class="predictive-search__heading text-body caption-with-letter-spacing">
-                Collections
+                Best Sellers
             </h2>
             <ul class="predictive-search__results-list list-unstyled" role="group" aria-labelledby="predictive-search-queries">
-                <li id="predictive-search-option-query-1" class="predictive-search__list-item" role="option" aria-selected="false">
-                    <a href="/search?q=sunbathers&amp;_pos=1&amp;_psq=s&amp;_ss=e&amp;_v=1.0" class="predictive-search__item link link--text" tabindex="-1">
-                        <div class="predictive-search__item-content predictive-search__item-content--centered">
-                            <p class="predictive-search__item-heading predictive-search__item-query-result h5" aria-label="sunbathers">
-                                <span>best sellers</span>
-                            </p>
-                        </div>
-                    </a>
-                </li>
-                <li class="predictive-search__list-item" role="option" aria-selected="false">
-                    <a href="/search?q=st+barths&amp;_pos=2&amp;_psq=s&amp;_ss=e&amp;_v=1.0" class="predictive-search__item link link--text" tabindex="-1">
-                        <div class="predictive-search__item-content predictive-search__item-content--centered">
-                            <p class="predictive-search__item-heading predictive-search__item-query-result h5" aria-label="st barths">
-                              <span>destinations</span>
-                            </p>
-                        </div>
-                    </a>
-                </li>
-                <li class="predictive-search__list-item" role="option" aria-selected="false">
-                    <a href="/search?q=sydney&amp;_pos=3&amp;_psq=s&amp;_ss=e&amp;_v=1.0" class="predictive-search__item link link--text" tabindex="-1">
-                        <div class="predictive-search__item-content predictive-search__item-content--centered">
-                            <p class="predictive-search__item-heading predictive-search__item-query-result h5" aria-label="sydney">
-                                <span>series</span>
-                            </p>
-                        </div>
-                    </a>
-                </li>
-                <li class="predictive-search__list-item" role="option" aria-selected="false">
-                    <a href="/collections/summer-photo-sale-sale?_pos=1&amp;_psq=s&amp;_ss=e&amp;_v=1.0" class="predictive-search__item link link--text" tabindex="-1">
-                        <div class="predictive-search__item-content predictive-search__item-content--centered">
-                            <p class="predictive-search__item-heading h5">themes</p>
-                        </div>
-                    </a>
-                </li>
-            </ul>
-        </div>
-        <div class="predictive-search__pages-wrapper">
-            <h2 class="predictive-search__heading text-body caption-with-letter-spacing">
-              Explore Lifestyle
-            </h2>
-            <ul  class="predictive-search__results-list list-unstyled" role="group" aria-labelledby="predictive-search-pages-desktop">
-                <li  class="predictive-search__list-item" role="option" aria-selected="false">
-                    <a href="/pages/curated-shops?_pos=1&amp;_psq=s&amp;_ss=e&amp;_v=1.0" class="predictive-search__item link link--text" tabindex="-1">
-                        <div class="predictive-search__item-content predictive-search__item-content--centered">
-                            <p class="predictive-search__item-heading h5">travel guides</p>
-                        </div>
-                    </a>
-                </li>
-                <li  class="predictive-search__list-item" role="option" aria-selected="false">
-                  <a href="/pages/curated-shops?_pos=1&amp;_psq=s&amp;_ss=e&amp;_v=1.0" class="predictive-search__item link link--text" tabindex="-1">
-                      <div class="predictive-search__item-content predictive-search__item-content--centered">
-                          <p class="predictive-search__item-heading h5">blog posts</p>
-                      </div>
-                  </a>
-              </li>
-            </ul>
-        </div>
-    </div>
-    <div class="predictive-search__result-group">
-        <div>
-            <h2 class="predictive-search__heading text-body caption-with-letter-spacing">
-              Product Results
-            </h2>
-            <ul class="predictive-search__results-list list-unstyled" role="group" aria-labelledby="predictive-search-products">
-                <li class="predictive-search__list-item" role="option" aria-selected="false">
-                    <a href="/products/s-salvatore-positano?_pos=1&amp;_psq=s&amp;_ss=e&amp;_v=1.0" class="predictive-search__item predictive-search__item--link-with-thumbnail link link--text" tabindex="-1">
-                      <img class="predictive-search__image" src="//cdn.shopify.com/s/files/1/0594/0376/3920/products/s-salvatore-positano.jpg?v=1631741545&amp;width=300" alt="S. Salvatore, Positano" width="300" height="33.35">
-                        <div class="predictive-search__item-content predictive-search__item-content--centered">
-                            <p class="predictive-search__item-heading h5">S. Salvatore, Positano</p>
-                        </div>
-                    </a>
-                </li>
-                <li class="predictive-search__list-item" role="option" aria-selected="false">
-                    <a href="/products/apres-swim?_pos=2&amp;_psq=s&amp;_ss=e&amp;_v=1.0" class="predictive-search__item predictive-search__item--link-with-thumbnail link link--text" tabindex="-1">
-                      <img class="predictive-search__image" src="//cdn.shopify.com/s/files/1/0594/0376/3920/products/Apres_Swim__Coral_Casino_6152fe07-c9fc-4c44-b73c-8fd8eb38001c.jpg?v=1649866806&amp;width=300" alt="Apr√®s Swim" width="300" height="75.00000000000001">
-                        <div
-                        class="predictive-search__item-content predictive-search__item-content--centered">
-                            <p class="predictive-search__item-heading h5">Swim</p>
-                        </div>
-                      </a>
-                    </li>
+                {%- for ds_collection in search_ds_collections.links -%}
                     <li class="predictive-search__list-item" role="option" aria-selected="false">
-                        <a href="/products/apres-ski-aspen?_pos=3&amp;_psq=s&amp;_ss=e&amp;_v=1.0" class="predictive-search__item predictive-search__item--link-with-thumbnail link link--text" tabindex="-1">
-                          <img class="predictive-search__image" src="//cdn.shopify.com/s/files/1/0594/0376/3920/products/Apres_Ski__Aspenreupload_74d88345-1620-4e7c-be46-66b31b1c58f1.jpg?v=1649866775&amp;width=300" alt="Apr√®s Ski, Aspen" width="300" height="33.35">
-                            <div
-                            class="predictive-search__item-content predictive-search__item-content--centered">
-                                <p class="predictive-search__item-heading h5">Ski, Aspen</p>
+                        <a href="{{ ds_collection.url }}" class="predictive-search__item link link--text" tabindex="-1">
+                            <div class="predictive-search__item-content predictive-search__item-content--centered">
+                                <p class="predictive-search__item-heading predictive-search__item-query-result h5" aria-label="{{ ds_collection.title }}">
+                                    <span>{{ ds_collection.title }}</span>
+                                </p>
                             </div>
-                          </a>
-                      </li>
-                      <li class="predictive-search__list-item" role="option" aria-selected="false">
-                        <a href="/products/apres-ski-aspen?_pos=3&amp;_psq=s&amp;_ss=e&amp;_v=1.0" class="predictive-search__item predictive-search__item--link-with-thumbnail link link--text" tabindex="-1">
-                          <img class="predictive-search__image" src="//cdn.shopify.com/s/files/1/0594/0376/3920/products/Apres_Ski__Aspenreupload_74d88345-1620-4e7c-be46-66b31b1c58f1.jpg?v=1649866775&amp;width=300" alt="Apr√®s Ski, Aspen" width="300" height="33.35">
-                            <div
-                            class="predictive-search__item-content predictive-search__item-content--centered">
-                                <p class="predictive-search__item-heading h5">Ski, Aspen</p>
-                            </div>
-                          </a>
-                      </li>
-                </ul>
+                        </a>
+                    </li>
+                {%- endfor -%}
+            </ul>
+        </div>
+    {%- endif -%}
+    {% comment %}<div class="predictive-search__pages-wrapper">{% endcomment %}
+        {% comment %}<h2 class="predictive-search__heading text-body caption-with-letter-spacing">{% endcomment %}
+          {% comment %}Explore Lifestyle{% endcomment %}
+        {% comment %}</h2>{% endcomment %}
+        {% comment %}<ul  class="predictive-search__results-list list-unstyled" role="group" aria-labelledby="predictive-search-pages-desktop">{% endcomment %}
+            {% comment %}<li  class="predictive-search__list-item" role="option" aria-selected="false">{% endcomment %}
+                {% comment %}<a href="/pages/curated-shops?_pos=1&amp;_psq=s&amp;_ss=e&amp;_v=1.0" class="predictive-search__item link link--text" tabindex="-1">{% endcomment %}
+                    {% comment %}<div class="predictive-search__item-content predictive-search__item-content--centered">{% endcomment %}
+                        {% comment %}<p class="predictive-search__item-heading h5">travel guides</p>{% endcomment %}
+                    {% comment %}</div>{% endcomment %}
+                {% comment %}</a>{% endcomment %}
+            {% comment %}</li>{% endcomment %}
+            {% comment %}<li  class="predictive-search__list-item" role="option" aria-selected="false">{% endcomment %}
+              {% comment %}<a href="/pages/curated-shops?_pos=1&amp;_psq=s&amp;_ss=e&amp;_v=1.0" class="predictive-search__item link link--text" tabindex="-1">{% endcomment %}
+                  {% comment %}<div class="predictive-search__item-content predictive-search__item-content--centered">{% endcomment %}
+                      {% comment %}<p class="predictive-search__item-heading h5">blog posts</p>{% endcomment %}
+                  {% comment %}</div>{% endcomment %}
+              {% comment %}</a>{% endcomment %}
+          {% comment %}</li>{% endcomment %}
+        {% comment %}</ul>{% endcomment %}
+    {% comment %}</div>{% endcomment %}
 </div>
+<div class="predictive-search__result-group">
+    {%- if search_ds_products != '' -%}
+        {%- liquid
+            assign search_ds_products = linklists[search_ds_products]
+        -%}
+        <div>
+            <ul class="predictive-search__results-list list-unstyled" role="group" aria-labelledby="predictive-search-products">
+                {%- for ds_product in search_ds_products.links -%}
+                    <li class="predictive-search__list-item" role="option" aria-selected="false">
+                        <a href="{{ ds_product.url }}" class="predictive-search__item predictive-search__item--link-with-thumbnail link link--text" tabindex="-1">
+                            <img class="predictive-search__image" src="{{ ds_product.object.featured_image | img_url: 'grande' }}" alt="{{ ds_product.object.featured_image.alt }}" width="{{ ds_product.object.featured_image.width }}" height="{{ ds_product.object.featured_image.height }}">
+                            <div class="predictive-search__item-content predictive-search__item-content--centered">
+                                <p class="predictive-search__item-heading h5">{{ ds_product.title }}</p>
+                            </div>
+                        </a>
+                    </li>
+                {%- endfor -%}
+            </ul>
+        </div>
+    {%- endif -%}
 
 </div>
 
