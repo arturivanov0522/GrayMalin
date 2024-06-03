@@ -1129,8 +1129,8 @@ class VariantSelects extends HTMLElement {
         if (this.currentVariant.id !== requestedVariantId) return;
 
         const html = new DOMParser().parseFromString(responseText, 'text/html');
-        const destination = document.getElementById(`price-${this.dataset.section}`);
-        const source = html.getElementById(
+        const destination = document.getElementsByClassName(`price-${this.dataset.section}`);
+        const source = html.getElementsByClassName(
           `price-${this.dataset.section}`
         );
         const skuSource = html.getElementById(
@@ -1159,7 +1159,12 @@ class VariantSelects extends HTMLElement {
         if (volumePricingDestination) volumePricingDestination.classList.remove('hidden');
         if (qtyRules) qtyRules.classList.remove('hidden');
 
-        if (source && destination) destination.innerHTML = source.innerHTML;
+        if (source.length > 0 && destination.length > 0 && (source.length === destination.length)) {
+          for (let i = 0; i < destination.length; i++) {
+            destination[i].innerHTML = source[i].innerHTML;
+          }
+        }
+
         if (inventorySource && inventoryDestination) inventoryDestination.innerHTML = inventorySource.innerHTML;
         if (skuSource && skuDestination) {
           skuDestination.innerHTML = skuSource.innerHTML;
