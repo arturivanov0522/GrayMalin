@@ -354,6 +354,50 @@ class CartItems extends HTMLElement {
         });
   }
 
+  updateVariantId(line, variantId, itemProps) {
+    this.querySelectorAll('.loading__spinner').forEach((overlay) => overlay.classList.remove('hidden'));
+
+    const body = JSON.stringify({
+      line,
+      quantity: 0,
+      sections: this.getSectionsToRender().map((section) => section.section),
+      sections_url: window.location.pathname,
+    });
+
+    fetch(`${routes.cart_change_url}`, { ...fetchConfig(), ...{ body } })
+        .then((response) => {
+          let propsArr = itemProps;
+          let obj = '{';
+          for (let l = 0; l < propsArr.length; l++) {
+            obj = obj + '"' + propsArr[l][0] + '": ' + '"' + propsArr[l][1] + '",';
+          }
+          obj = obj.slice(0, -1);
+          obj = obj + '}';
+
+          const properties = JSON.parse(obj);
+
+          const body = JSON.stringify({
+            id: variantId,
+            properties,
+            sections: this.getSectionsToRender().map((section) => section.section),
+            sections_url: window.location.pathname,
+          });
+
+          fetch(`${routes.cart_add_url}`, { ...fetchConfig(), ...{ body } })
+              .then((response) => {
+                return response.text();
+              })
+              .then((responseText) => {
+                const html = new DOMParser().parseFromString(responseText, 'text/html');
+              })
+              .finally(() => {
+                window.location.reload();
+              });
+        });
+
+
+  }
+
   updateLiveRegions(line, message) {
     const lineItemError =
       document.getElementById(`Line-item-error-${line}`) || document.getElementById(`CartDrawer-LineItemError-${line}`);
