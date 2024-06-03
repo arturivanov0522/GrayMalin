@@ -358,7 +358,12 @@
             e.preventDefault();
             let searchVal = $(this).data('filter_val');
             let filterItems = $('[data-page-filter-item]');
+            $(this).removeClass('active');
 
+            $(this).parents('.page-filters-list').find('.page-filter-category').removeClass('active');
+            if (!$(this).hasClass('active')) {
+              $(this).addClass('active');
+            } 
             if (searchVal !== '' && searchVal.toLowerCase() !== 'all') {
                 filterItems.addClass('hidden');
                 $(filterItems).each(function () {
