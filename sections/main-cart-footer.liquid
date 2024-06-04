@@ -22,7 +22,7 @@
   id="main-cart-footer"
   data-id="{{ section.id }}"
 >
-  <div class="page-width">
+  <div class="">
     <div class="cart__footer isolate section-{{ section.id }}-padding">
       {%- if settings.show_cart_note -%}
         <cart-note class="cart__note field">
@@ -43,43 +43,80 @@
             {%- when '@app' -%}
               {% render block %}
             {%- when 'subtotal' -%}
-              <div class="js-contents" {{ block.shopify_attributes }}>
-                <h2>{{ 'sections.cart.summary' | t }}</h2>
+              <div class="js-contents subtotal-buttons" {{ block.shopify_attributes }}>
+                <div class="cart-font-accent ">{{ 'sections.cart.summary' | t }}</div>
+                <hr class="black"/>
                 <div class="totals">
-                  <h2 class="totals__total">{{ 'sections.cart.subtotal' | t }}</h2>
-                  <p class="totals__total-value">{{ cart.total_price | money }}</p>
+                  <div class="totals__total cart-font-accent">{{ 'sections.cart.subtotal' | t }}</div>
+                  <p class="totals__total-value cart-font-accent">{{ cart.total_price | money }}</p>
                 </div>
-                <div class="totals">
-                  <h2 class="totals__total">{{ 'sections.cart.shipping_taxes' | t }}</h2>
-                  <p class="totals__total-value">TBD</p>
+                
+                <div class="totals taxes-block">
+                  <div class="totals__total">{{ 'sections.cart.shipping_taxes' | t }}</div>
+                  <p class="">TBD</p>
                 </div>
                 <div class="totals">
                   {%- for discount in cart.cart_level_discount_applications -%}
-                    <h2 class="totals__total">{{ discount.title }} Discount:</h2>
-                    <p class="totals__total-value">-{{ discount.total_allocated_amount | money }}</p>
+                    <div class="totals__total discount-block cart-font-accent">{{ discount.title }} Discount:</div>
+                    <p class="totals__total-value discount-block cart-font-accent">-{{ discount.total_allocated_amount | money }}</p>
                   {%- endfor -%}
                 </div>
+                <hr class="black"/>
                 <div class="totals">
-                  <h2 class="totals__total">{{ 'sections.cart.estimated_total' | t }}:</h2>
-                  <p class="totals__total-value">{{ cart.total_price | money }}</p>
+                  <div class="totals__total cart-font-accent">{{ 'sections.cart.estimated_total' | t }}:</div>
+                  <p class="totals__total-value cart-font-accent">{{ cart.total_price | money }}</p>
+                </div>
+                <div class="check-button">
+                  <div class="cart__ctas" {{ block.shopify_attributes }}>
+                    <noscript>
+                      <button type="submit" class="cart__update-button button button--secondary" form="cart">
+                        {{ 'sections.cart.update' | t }}
+                      </button>
+                    </noscript>
+    
+                    <button
+                      type="submit"
+                      id="checkout"
+                      class="cart__checkout-button button"
+                      name="checkout"
+                      {% if cart == empty %}
+                        disabled
+                      {% endif %}
+                      form="cart"
+                    >
+                      {{ 'sections.cart.checkout' | t }}
+                    </button>
+                  </div>
+    
+                  {%- if additional_checkout_buttons -%}
+                    <div class="cart__dynamic-checkout-buttons additional-checkout-buttons">
+                      {{ content_for_additional_checkout_buttons }}
+                    </div>
+                  {%- endif -%}
                 </div>
               </div>
 
             {%- when 'linklist' -%}
               <div class="cart-menu js-contents">
-                <h2>{{ 'sections.cart.cart_menu_title' | t }}</h2>
+                <div class="cart-font-accent">{{ 'sections.cart.cart_menu_title' | t }}</div>
+                <hr class="black"/>
                 <div class="footer-menu-links">
                   {%- for menu_item in block.settings.menu.links -%}
-                    <div><a href="{{ menu_item.url }}">{{ menu_item.title }}</a></div>
+                    <div><a href="{{ menu_item.url }}">{{ menu_item.title }}</a>{% render 'icon-chevron-right' %}</div>
                   {%- endfor -%}
                 </div>
               </div>
 
             {%- when 'discount_code' -%}
               <div class="discount-code-container">
-                <h2>{{ 'sections.cart.discount_code_title' | t }}</h2>
-                <input type="text" id="discount-code-input">
-                <button id="discount-code-apply">{{ 'sections.cart.discount_code_btn' | t }}</button>
+                <div class="cart-font-accent">{{ 'sections.cart.discount_code_title' | t }}</div>
+                <hr class="black"/>
+                <div class="disconunt-form">
+                  <input placeholder="Promotion Code" type="text" id="discount-code-input">
+                  <button id="discount-code-apply" title="{{ 'sections.cart.discount_code_btn' | t }}">
+                    {% render 'icon-chevron-right' %}
+                  </button>
+                </div>
                 <div class="discount-code-applied js-contents">
                   {%- if cart.cart_level_discount_applications.size > 0 -%}
                     <ul class="discounts list-unstyled" role="list" aria-label="{{ 'customer.order.discount' | t }}">
@@ -93,34 +130,7 @@
                   {%- endif -%}
                 </div>
               </div>
-
-            {%- else -%}
-              <div class="cart__ctas" {{ block.shopify_attributes }}>
-                <noscript>
-                  <button type="submit" class="cart__update-button button button--secondary" form="cart">
-                    {{ 'sections.cart.update' | t }}
-                  </button>
-                </noscript>
-
-                <button
-                  type="submit"
-                  id="checkout"
-                  class="cart__checkout-button button"
-                  name="checkout"
-                  {% if cart == empty %}
-                    disabled
-                  {% endif %}
-                  form="cart"
-                >
-                  {{ 'sections.cart.checkout' | t }}
-                </button>
-              </div>
-
-              {%- if additional_checkout_buttons -%}
-                <div class="cart__dynamic-checkout-buttons additional-checkout-buttons">
-                  {{ content_for_additional_checkout_buttons }}
-                </div>
-              {%- endif -%}
+           
           {%- endcase -%}
         {% endfor %}
 

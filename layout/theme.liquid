@@ -326,10 +326,23 @@
 
     {% sections 'header-group' %}
 
+
+    {% if template == 'cart' %}
+      <div class="title-wrapper-with-link">
+        <h1 class="title title--primary">{{ 'sections.cart.title' | t }}{% if cart.items.size > 0 %} ({{ cart.item_count }}){% endif %}</h1>
+      </div>
+    {% endif %}
+
     <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
       {{ content_for_layout }}
     </main>
 
+    {% if template == 'cart' %}
+      <a href="{{ routes.all_products_collection_url }}" class="underlined-link back-to-shop cart-font-accent">
+        {% render 'icon-arrow'%} {{- 'general.continue_shopping' | t -}}
+      </a>
+    {% endif %}
+    
     {% sections 'footer-group' %}
 
     <ul hidden>
