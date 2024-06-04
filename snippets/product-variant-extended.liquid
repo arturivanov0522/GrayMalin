@@ -10,10 +10,6 @@
   {% render 'product-variant-picker', product: product, block: block, product_form_id: product_form_id %}
 {% endcomment %}
 
-<div class="flag-sale">
-  25% OFF WITH CODE <strong>SUMMER</strong>
-</div>
-
 {%- unless product.has_only_default_variant -%}
   <variant-radios
     id="variant-radios-{{ section.id }}"
