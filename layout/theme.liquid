@@ -43,19 +43,19 @@
     <script src="{{ 'slick.min.js' | asset_url }}" defer="defer"></script>
     {{ 'slick.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'custom.js' | asset_url }}" defer="defer"></script>
-    <script type="text/javascript" src="//www.klaviyo.com/media/js/public/klaviyo_subscribe.js"></script>
-    <script>
-      KlaviyoSubscribe.attachToForms('.signupform', {
-        hide_form_on_success: false,
-        success_message: 'Thanks for reaching us!',
-        extra_properties: {
-          $source: '$embed',
-          $method_type: "Klaviyo Form",
-          $method_id: 'embed',
-          $consent_version: 'Embed default text'
-        }
-      });
-    </script>
+    {% comment %}<script type="text/javascript" src="//www.klaviyo.com/media/js/public/klaviyo_subscribe.js"></script>{% endcomment %}
+    {% comment %}<script>{% endcomment %}
+      {% comment %}KlaviyoSubscribe.attachToForms('.signupform', {{% endcomment %}
+        {% comment %}hide_form_on_success: false,{% endcomment %}
+        {% comment %}success_message: 'Thanks for reaching us!',{% endcomment %}
+        {% comment %}extra_properties: {{% endcomment %}
+          {% comment %}$source: '$embed',{% endcomment %}
+          {% comment %}$method_type: "Klaviyo Form",{% endcomment %}
+          {% comment %}$method_id: 'embed',{% endcomment %}
+          {% comment %}$consent_version: 'Embed default text'{% endcomment %}
+        {% comment %}}{% endcomment %}
+      {% comment %}});{% endcomment %}
+    {% comment %}</script>{% endcomment %}
 
     {%- liquid
       assign body_font_bold = settings.type_body_font | font_modify: 'weight', 'bold'
