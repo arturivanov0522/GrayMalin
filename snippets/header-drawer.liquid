@@ -68,12 +68,12 @@
                                         <a
                                           id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
                                           href="{{ grandchildlink.url }}"
-                                          class="last-child-menu mega-menu__link link link--text list-menu__item focus-inset{% if grandchildlink.current %} menu-drawer__menu-item--active{% endif %} {% if grandchildlink.title == '[SEE MORE]' %} see-more{% endif %}"
+                                          class="last-child-menu mega-menu__link link link--text list-menu__item focus-inset{% if grandchildlink.current %} menu-drawer__menu-item--active{% endif %} {% if grandchildlink.title == '[SEE ALL]' %} see-more{% endif %}"
                                           {% if grandchildlink.current %}
                                             aria-current="page"
                                           {% endif %}
                                         >
-                                            {% if grandchildlink.title == '[SEE MORE]' %}SEE MORE{% else %}{{ grandchildlink.title | escape }}{% endif %}
+                                            {% if grandchildlink.title == '[SEE ALL]' %}SEE MORE{% else %}{{ grandchildlink.title | escape }}{% endif %}
                                         </a>
                                       </li>
                                     {%- endfor -%}
