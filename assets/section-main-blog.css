@@ -15,6 +15,9 @@
     column-gap: var(--grid-desktop-horizontal-spacing);
     row-gap: var(--grid-desktop-vertical-spacing);
   }
+  .travel-guide-section .blog-articles {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
 
   .blog-articles--collage > *:nth-child(3n + 1),
   .blog-articles--collage > *:nth-child(3n + 2):last-child {

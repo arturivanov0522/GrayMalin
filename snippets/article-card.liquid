@@ -73,13 +73,19 @@
       </div>
       <div class="post-content">
         <div class="card__information">
-          <div class="article-subtitle antia">
-            LATEST & GREATEST
-          </div>
+          {%- if article.metafields.graymalin.sub_category -%}
+            <div class="article-subtitle antia">
+              {{ article.metafields.graymalin.sub_category.value.title }}
+            </div>
+          {%- endif -%}
           <h3 class="article_title{% if show_excerpt %} h2{% endif %}">
             <a href="{{ article.url }}" class="full-unstyled-link">
               {% assign title_split = article.title | split: ':' %}
-              <em>{{ title_split.first }}</em>:{{ title_split.last | truncate: 50 | escape }}
+              {%- if title_split.size != 2 -%}
+                {{ article.title | escape }}
+              {%- else -%}
+                <em>{{ title_split.first }}</em>:{{ title_split.last | truncate: 50 | escape }}
+              {%- endif -%}
             </a>
           </h3>
           <div class="">
