@@ -312,15 +312,18 @@
                           endif
 
                           assign url = option_value_downcase | append: '-hor-v1.webp'
+                          assign url_ns = option_value_downcase | append: '-hor-ns-v1.webp'
                           if option_value_downcase == 'no'
                             assign url = option_value_downcase | append: '-frame-hor-v1.webp'
+                            assign url_ns = option_value_downcase | append: '-frame-hor-ns-v1.webp'
                           endif
 
                           if is_private
                               assign url = 'private-' | append: url
+                              assign url_ns = 'private-' | append: url_ns
                           endif
                         -%}
-                        <button class="cb-swatch-item {{ option_value_downcase }}-frame"  data-url="{{ url |  asset_url }}"></button>
+                        <button class="cb-swatch-item {{ option_value_downcase }}-frame"  data-url="{{ url |  asset_url }}" data-url-ns="{{ url_ns |  asset_url }}"></button>
                       {%- endfor -%}
                     </div>
                   {%- endif -%}
@@ -372,7 +375,7 @@
                       >
                         {% render 'icon-close' %}
                       </button>
-                      <div id="QuickAddInfo-{{ card_product.id }}" class="quick-add-modal__content-info"></div>
+                      <div id="QuickAddInfo-{{ card_product.id }}" class="product-frame quick-add-modal__content-info"></div>
                     </div>
                   </quick-add-modal>
                 {%- else -%}

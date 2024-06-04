@@ -2491,20 +2491,36 @@ header.header {
   padding-top:8px;
   padding-bottom:8px;
 }
-.mega-menu__list > li > ul > li:last-child a,.last-list-menu li:last-child a {
+/*.mega-menu__list > li > ul > li:last-child a,.last-list-menu li:last-child a {*/
+/*  text-transform: none;*/
+/*  text-decoration: underline;*/
+/*  font-weight:550;*/
+/*  font-size:12px;*/
+/*}*/
+.mega-menu__list li .see-more, .last-list-menu li .see-more {
   text-transform: none;
   text-decoration: underline;
   font-weight:550;
   font-size:12px;
 }
-.last-list-menu li:last-child a {
+/*.last-list-menu li:last-child a {*/
+/*  font-size:16px!important;*/
+/*}*/
+.last-list-menu li .see-more {
   font-size:16px!important;
 }
-.dropdown-image-container .mega-menu__list > li > ul > li:last-child a {
+/*.dropdown-image-container .mega-menu__list > li > ul > li:last-child a {*/
+/*  text-decoration: none;*/
+/*  font-weight:450;*/
+/*  text-transform: uppercase;*/
+/*}*/
+
+.dropdown-image-container .mega-menu__list li .see-more {
   text-decoration: none;
   font-weight:450;
   text-transform: uppercase;
 }
+
 .mega-menu__link.link:hover {
   text-decoration: none;
 }

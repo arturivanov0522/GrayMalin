@@ -396,13 +396,11 @@
             });
         });
       
-      if (window.matchMedia("(min-width: 1280px)").matches) {
-        if($('.destination-section').length) {
-          $('.search-container').insertAfter('.hero-banner h1')
+        if (window.matchMedia("(min-width: 1280px)").matches) {
+          if($('.destination-section').length) {
+            $('.search-container').insertAfter('.hero-banner h1:last-child');
+          }
         }
-       
-      }
-
 
 
       $('.gift-collapse').on('click', function(){
@@ -413,7 +411,7 @@
         } else {
           targetsParent.removeClass('collapse');
         }
-      })
+      });
 
 
         $('.gift-note-input').each(function(){
@@ -432,8 +430,41 @@
         }
       })
        
-        })
+        });
 
+        // gift card validation
+        $('.pdp-gift-card form[action="/cart/add"] button[type="submit"]').click(function (e) {
+            $('.cb-gc-required').removeClass('error');
+            $('.cb-product-card.err-msg').addClass('hidden');
+            $('.cb-gc-required').each(function () {
+                let val = $(this).find('input').val();
+                if (val === '') {
+                    e.preventDefault();
+                    $(this).addClass('error');
+                    $('.cb-product-card.err-msg').removeClass('hidden');
+                }
+            });
+        });
+        $('.cb-gc-required input').each(function () {
+            $(this).on("blur", function() {
+                $('.cb-product-card.err-msg').addClass('hidden');
+                $('.cb-gc-required').each(function () {
+                    let val = $(this).find('input').val();
+                    if (val === '') {
+                        $('.cb-product-card.err-msg').removeClass('hidden');
+                    }
+                });
+            });
+        });
+
+        // footer newsletter subscribe validation
+        $('.footer-block form#email_signup button[type="submit"]').click(function (e) {
+            $('.newsletter-tips').addClass('hidden');
+
+            if ($('.footer-block form#email_signup #confirm').prop('checked') === false) {
+                e.preventDefault();
+                $('.newsletter-tips').removeClass('hidden');
+            }
+        });
     });
-
 })(jQuery)

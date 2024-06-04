@@ -54,7 +54,7 @@
                               <a
                                 id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
                                 href="{{ grandchildlink.url }}"
-                                class="mega-menu__link link{% if grandchildlink.current %} mega-menu__link--active{% endif %}"
+                                class="mega-menu__link link{% if grandchildlink.current %} mega-menu__link--active{% endif %} {% if grandchildlink.title == '[SEE MORE]' %} see-more{% endif %}"
                                 {% if grandchildlink.current %}
                                   aria-current="page"
                                 {% endif %}
@@ -66,7 +66,7 @@
                                     {% endif %}
                                 {% endif %}
                               >
-                                {{ grandchildlink.title | escape }}
+                                  {% if grandchildlink.title == '[SEE MORE]' %}SEE MORE{% else %}{{ grandchildlink.title | escape }}{% endif %}
                               </a>
                             </li>
                           {%- endfor -%}
@@ -79,15 +79,17 @@
                 {%- case block.type -%}
                   {%- when 'column' -%}
 
-                    {% render 'header-dropdown-image',
-                        parent_name: parent_name,
-                        name: block.settings.menu_title
-                        trend: block.settings.menu,
-                        image: block.settings.image,
-                        title: block.settings.title,
-                        link_label: block.settings.link_label,
-                        link: block.settings.link
-                      %}
+                    {%- if link.title == block.settings.menu_title -%}
+                        {% render 'header-dropdown-image',
+                            parent_name: parent_name,
+                            name: block.settings.menu_title,
+                            trend: block.settings.menu,
+                            image: block.settings.image,
+                            title: block.settings.title,
+                            link_label: block.settings.link_label,
+                            link: block.settings.link
+                        %}
+                    {%- endif -%}
 
                     {%- endcase -%}
               {%- endfor -%}
