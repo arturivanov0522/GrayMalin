@@ -83,7 +83,7 @@
     <div class="recipient-fields">
 
       <div class="recipient-fields__field">
-        <div class="field {% if form.errors contains 'name' %} error {% endif %}" id="RecipientForm-cb-name-error-{{ section.id }}">
+        <div class="field {% if form.errors contains 'name' %} error {% endif %} cb-gc-required" id="RecipientForm-cb-name-error-{{ section.id }}">
           <input
             class="field__input"
             autocomplete="name"
@@ -92,6 +92,7 @@
             name="properties[Sender name]"
             placeholder="Sender Name"
             value="{{ form.name }}"
+            required="required"
             {% if form.errors contains 'name' %}
               aria-invalid="true"
               aria-describedby="RecipientForm-sender-name-error-{{ section.id }}"
@@ -101,15 +102,14 @@
             {{- 'recipient.form.sender_name_label' | t -}}
           </label>
           <div class="error">
-            {{- 'recipient.form.sender_name_label' | t -}} Required
+            {{ 'recipient.form.sender_name_label' | t }} Required
           </div>
         </div>
-
 
       </div>
 
       <div class="recipient-fields__field">
-        <div class="field {% if form.errors contains 'name' %} error {% endif %}" id="RecipientForm-cb-name-error-{{ section.id }}">
+        <div class="field {% if form.errors contains 'name' %} error {% endif %} cb-gc-required" id="RecipientForm-cb-name-error-{{ section.id }}">
           <input
             class="field__input"
             autocomplete="name"
@@ -118,6 +118,7 @@
             name="properties[Recipient name]"
             placeholder="{{ 'recipient.form.name' | t }}"
             value="{{ form.name }}"
+            required="required"
             {% if form.errors contains 'name' %}
               aria-invalid="true"
               aria-describedby="RecipientForm-name-error-{{ section.id }}"
@@ -134,7 +135,7 @@
       </div>
 
       <div class="recipient-fields__field">
-        <div class="field {% if form.errors contains 'email' %} error {% endif %}" id="RecipientForm-cb-email-error-{{ section.id }}">
+        <div class="field {% if form.errors contains 'email' %} error {% endif %} cb-gc-required" id="RecipientForm-cb-email-error-{{ section.id }}">
           <input
             class="field__input"
             id="Recipient-email-{{ section.id }}"
@@ -142,6 +143,7 @@
             placeholder="{{ 'recipient.form.email' | t }}"
             name="properties[Recipient email]"
             value="{{ form.email }}"
+            required="required"
             {% if form.errors contains 'email' %}
               aria-invalid="true"
               aria-describedby="RecipientForm-email-error-{{ section.id }}"
@@ -228,7 +230,7 @@
       id="Recipient-timezone-offset-{{ section.id }}"
       
     >
-    <div class="cb-product-card hidden">
+    <div class="cb-product-card err-msg hidden">
       <p class="suggestion-message vendor-block">
         Please fill out all fields.
       </p>

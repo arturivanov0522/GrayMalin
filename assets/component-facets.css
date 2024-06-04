@@ -664,7 +664,7 @@ a.active-facets__button.focused .active-facets__button-inner,
 .mobile-facets__inner {
   background-color: rgb(var(--color-background));
   width: calc(100% - 5rem);
-  margin-left: auto;
+  margin-right: auto;
   height: 100%;
   overflow-y: auto;
   pointer-events: all;
@@ -881,6 +881,15 @@ details.menu-opening .mobile-facets__close svg {
   flex-direction: column;
 }
 
+#main-collection-filters .mobile-facets__submenu {
+  position: relative;
+  top: unset;
+  bottom: unset;
+  left: unset;
+  z-index: 2;
+  transform: unset;
+}
+
 .js details[open] > .mobile-facets__submenu {
   transition: transform 0.4s cubic-bezier(0.29, 0.63, 0.44, 1), visibility 0.4s cubic-bezier(0.29, 0.63, 0.44, 1);
 }
@@ -896,6 +905,10 @@ details.menu-opening .mobile-facets__close svg {
 
 .js .mobile-facets .submenu-open {
   visibility: hidden; /* hide menus from screen readers when hidden by submenu */
+}
+
+#main-collection-filters .mobile-facets .submenu-open {
+  visibility: visible;
 }
 
 .mobile-facets__item {

@@ -110,9 +110,9 @@ if (!customElements.get('recipient-form')) {
             if (fieldSelectorCbElement !== null) {
                 fieldSelectorCbElement.classList.add('error');
             }
-              if (errCbElement !== null) {
-                  errCbElement.classList.remove('hidden');
-              }
+            if (errCbElement !== null) {
+                errCbElement.classList.remove('hidden');
+            }
             const message = `${value.join(', ')}`;
             const errorMessageElement = this.querySelector(`#${errorMessageId}`);
             const errorTextElement = errorMessageElement?.querySelector('.error-message');

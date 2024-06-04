@@ -55,7 +55,11 @@
                 {% render 'product-variant-options', product: product, option: option, block: block %}
               </select>
               <label class="field__label" for="Option-{{ section.id }}-{{ forloop.index0 }}">
-                {{ option.name }}
+                {% if option.name == 'Denominations' %}
+                  Amount
+                {% else %}
+                  {{ option.name }}
+                {% endif %}
               </label>
             </div>
           </div>

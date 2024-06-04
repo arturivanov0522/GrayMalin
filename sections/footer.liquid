@@ -152,7 +152,7 @@
                           </span>
                         </div>
                         {% if block.settings.tip != blank %}
-                          <div class="newsletter-tips">
+                          <div class="newsletter-tips hidden">
                               {{ block.settings.tip }}
                           </div>
                         {% endif %}
@@ -167,7 +167,6 @@
                         -%}
                         <div
                           class="footer-block__image-wrapper"
-                          
                         >
                           <img src="{{ settings.brand_image | image_url }}">
                         </div>

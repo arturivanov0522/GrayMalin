@@ -26,107 +26,117 @@
     <div class="product-tabs-container">
       <div class="tabs-buttons-block">
 
-        {%- if product.description != blank -%}
+          {%- liquid
+              assign has_product_information = false
+              assign has_shipping_policy = false
+              assign has_return_policy = false
+              assign has_frame_details = false
+              assign has_custom_framing = false
+              assign has_total_frame_size = false
+              assign has_matt_border_size = false
+              assign has_dimensions_care = false
+
+              if pdp_information_module.product_information != blank and pdp_information_module.product_information != ''
+                  assign has_product_information = true
+              endif
+              if pdp_information_module.shipping_policy != blank and pdp_information_module.shipping_policy != ''
+                  assign has_shipping_policy = true
+              endif
+              if pdp_information_module.return_policy != blank and pdp_information_module.return_policy != ''
+                  assign has_return_policy = true
+              endif
+              if pdp_information_module.frame_details != blank and pdp_information_module.frame_details != ''
+                  assign has_frame_details = true
+              endif
+              if pdp_information_module.custom_framing != blank and pdp_information_module.custom_framing != ''
+                  assign has_custom_framing = true
+              endif
+              if pdp_information_module.total_frame_size != blank and pdp_information_module.total_frame_size != ''
+                  assign has_total_frame_size = true
+              endif
+              if pdp_information_module.matt_border_size != blank and pdp_information_module.matt_border_size != ''
+                  assign has_matt_border_size = true
+              endif
+              if pdp_information_module.dimensions_care != blank and pdp_information_module.dimensions_care != ''
+                  assign has_dimensions_care = true
+              endif
+          -%}
+
+        {%- if product.description != blank or has_product_information == true -%}
           <div class="tab-button" aria-controls="tab-description" aria-expanded="true">
             <span>Description</span>
             <div><span>-</span></div>
           </div>
         {%- endif -%}
 
-        {%- if pdp_information_module.product_information != blank and pdp_information_module.product_information != '' -%}
-          <div class="tab-button" aria-controls="tab-product_information" aria-expanded="false">
-            <span>Product Information</span>
-            <div><span>+</span></div>
-          </div>
+        {%- if has_frame_details == true or has_total_frame_size == true or has_matt_border_size == true or has_custom_framing == true -%}
+            <div class="tab-button" aria-controls="tab-framing-sizing" aria-expanded="false">
+                <span>Framing & Sizing</span>
+                <div><span>+</span></div>
+            </div>
         {%- endif -%}
 
-        {%- if pdp_information_module.shipping_policy != blank and pdp_information_module.shipping_policy != '' -%}
-          <div class="tab-button" aria-controls="tab-shipping_policy" aria-expanded="false">
-            <span>Shipping Policy</span>
-            <div><span>+</span></div>
-          </div>
+        {%- if has_dimensions_care == true -%}
+            <div class="tab-button" aria-controls="tab-dimensions_care" aria-expanded="false">
+                <span>Dimensions & Care</span>
+                <div><span>+</span></div>
+            </div>
         {%- endif -%}
 
-        {%- if pdp_information_module.return_policy != blank and pdp_information_module.return_policy != '' -%}
-          <div class="tab-button" aria-controls="tab-return_policy" aria-expanded="false">
-            <span>Return Policy</span>
-            <div><span>+</span></div>
-          </div>
+        {%- if has_shipping_policy == true or has_return_policy == true -%}
+            <div class="tab-button" aria-controls="tab-shipping_delivery" aria-expanded="false">
+                <span>Shipping & Delivery</span>
+                <div><span>+</span></div>
+            </div>
         {%- endif -%}
 
-        {%- if pdp_information_module.frame_details != blank and pdp_information_module.frame_details != '' -%}
-          <div class="tab-button" aria-controls="tab-frame_details" aria-expanded="false">
-            <span>Frame Details</span>
-            <div><span>+</span></div>
-          </div>
-        {%- endif -%}
-
-        {%- if pdp_information_module.custom_framing != blank and pdp_information_module.custom_framing != '' -%}
-          <div class="tab-button" aria-controls="tab-custom_framing" aria-expanded="false">
-            <span>Custom Framing</span>
-            <div><span>+</span></div>
-          </div>
-        {%- endif -%}
-
-        {%- if pdp_information_module.total_frame_size != blank and pdp_information_module.total_frame_size != '' -%}
-          <div class="tab-button" aria-controls="tab-total_frame_size" aria-expanded="false">
-            <span>Total Frame Size</span>
-            <div><span>+</span></div>
-          </div>
-        {%- endif -%}
-
-        {%- if pdp_information_module.matt_border_size != blank and pdp_information_module.matt_border_size != '' -%}
-          <div class="tab-button" aria-controls="tab-matt_border_size" aria-expanded="false">
-            <span>Matt Border Size</span>
-            <div><span>+</span></div>
-          </div>
-        {%- endif -%}
-
-        {%- if pdp_information_module.dimensions_care != blank and pdp_information_module.dimensions_care != '' -%}
-          <div class="tab-button" aria-controls="tab-dimensions_care" aria-expanded="false">
-            <span>Dimensions & Care</span>
-            <div><span>+</span></div>
-          </div>
-        {%- endif -%}
       </div>
 
       <div class="tabs-content-block">
 
-        {%- if product.description != blank -%}
-          <div id="tab-description" class="tab-content" aria-hidden="false">{{ product.description }}</div>
+        {%- if product.description != blank or has_product_information == true -%}
+          <div id="tab-description" class="tab-content" aria-hidden="false">
+              {%- if product.description != blank -%}
+                  <p>{{ product.description }}</p>
+              {%- endif -%}
+              {%- if has_product_information == true -%}
+                  <p>{{ pdp_information_module.product_information | metafield_tag }}</p>
+              {%- endif -%}
+          </div>
         {%- endif -%}
 
-        {%- if pdp_information_module.product_information != blank and pdp_information_module.product_information != '' -%}
-          <div class="tab-content" id="tab-product_information" aria-hidden="true">{{ pdp_information_module.product_information | metafield_tag }}</div>
+        {%- if has_frame_details == true or has_total_frame_size == true or has_matt_border_size == true or has_custom_framing == true -%}
+            <div class="tab-content" id="tab-framing-sizing" aria-hidden="true">
+                {%- if has_frame_details == true -%}
+                    <p>{{ pdp_information_module.frame_details | metafield_tag }}</p>
+                {%- endif -%}
+                {%- if has_total_frame_size == true -%}
+                    <p>{{ pdp_information_module.total_frame_size | metafield_tag }}</p>
+                {%- endif -%}
+                {%- if has_matt_border_size == true -%}
+                    <p>{{ pdp_information_module.matt_border_size | metafield_tag }}</p>
+                {%- endif -%}
+                {%- if has_custom_framing == true -%}
+                    <p>{{ pdp_information_module.custom_framing | metafield_tag }}</p>
+                {%- endif -%}
+            </div>
         {%- endif -%}
 
-        {%- if pdp_information_module.shipping_policy != blank and pdp_information_module.shipping_policy != '' -%}
-          <div class="tab-content" id="tab-shipping_policy" aria-hidden="true">{{ pdp_information_module.shipping_policy | metafield_tag }}</div>
+        {%- if has_dimensions_care == true -%}
+            <div class="tab-content" id="tab-dimensions_care" aria-hidden="true">{{ pdp_information_module.dimensions_care | metafield_tag }}</div>
         {%- endif -%}
 
-        {%- if pdp_information_module.return_policy != blank and pdp_information_module.return_policy != '' -%}
-          <div class="tab-content" id="tab-return_policy" aria-hidden="true">{{ pdp_information_module.return_policy | metafield_tag }}</div>
+        {%- if has_shipping_policy == true or has_return_policy == true -%}
+            <div class="tab-content" id="tab-shipping_delivery" aria-hidden="true">
+                {%- if has_shipping_policy -%}
+                    <p>{{ pdp_information_module.shipping_policy | metafield_tag }}</p>
+                {%- endif -%}
+                {%- if has_return_policy -%}
+                    <p>{{ pdp_information_module.return_policy | metafield_tag }}</p>
+                {%- endif -%}
+            </div>
         {%- endif -%}
 
-        {%- if pdp_information_module.frame_details != blank and pdp_information_module.frame_details != '' -%}
-          <div class="tab-content" id="tab-frame_details" aria-hidden="true">{{ pdp_information_module.frame_details | metafield_tag }}</div>
-        {%- endif -%}
-
-        {%- if pdp_information_module.custom_framing != blank and pdp_information_module.custom_framing != '' -%}
-          <div class="tab-content" id="tab-custom_framing" aria-hidden="true">{{ pdp_information_module.custom_framing | metafield_tag }}</div>
-        {%- endif -%}
-
-        {%- if pdp_information_module.total_frame_size != blank and pdp_information_module.total_frame_size != '' -%}
-          <div class="tab-content" id="tab-total_frame_size" aria-hidden="true">{{ pdp_information_module.total_frame_size | metafield_tag }}</div>
-        {%- endif -%}
-
-        {%- if pdp_information_module.matt_border_size != blank and pdp_information_module.matt_border_size != '' -%}
-          <div class="tab-content" id="tab-matt_border_size" aria-hidden="true">{{ pdp_information_module.matt_border_size | metafield_tag }}</div>
-        {%- endif -%}
-
-        {%- if pdp_information_module.dimensions_care != blank and pdp_information_module.dimensions_care != '' -%}
-          <div class="tab-content" id="tab-dimensions_care" aria-hidden="true">{{ pdp_information_module.dimensions_care | metafield_tag }}</div>
-        {%- endif -%}
       </div>
     </div>
     <div></div>
