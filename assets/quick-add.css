@@ -139,9 +139,12 @@ quick-add-modal .product:not(.featured-product) .product__view-details {
   display: block;
 }
 quick-add-modal .product:not(.featured-product) .cart-update-product-btn {
-  display: block;
+  display: inline-flex;
 }
 .type-collection quick-add-modal .product:not(.featured-product) .cart-update-product-btn {
+  display: none;
+}
+.type-article quick-add-modal .product:not(.featured-product) .cart-update-product-btn {
   display: none;
 }
 
