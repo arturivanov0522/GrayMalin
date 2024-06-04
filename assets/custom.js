@@ -415,21 +415,19 @@
 
 
         $('.gift-note-input').each(function(){
-
-      $(this).keyup(function(){
-        var len = $(this).val().length;
-        if (len >= 500) {
-          $(this).val() = $(this).val().substring(0, 5000);
-        } else {
-          $(this).siblings('.char-counter').find('span').text(0 + len);
-        }
-        if ($(this).val() != '' || $(this).val()!= 0 ) {
-          $(this).siblings('.note-button').attr('disabled',false)
-        } else  {
-          $(this).siblings('.note-button').attr('disabled',true)
-        }
-      })
-       
+          $(this).keyup(function(){
+            var len = $(this).val().length;
+            if (len >= 500) {
+              $(this).val() = $(this).val().substring(0, 5000);
+            } else {
+              $(this).siblings('.char-counter').find('span').text(0 + len);
+            }
+            if ($(this).val() != '' || $(this).val()!= 0 ) {
+              $(this).siblings('.note-button').attr('disabled',false)
+            } else  {
+              $(this).siblings('.note-button').attr('disabled',true)
+            }
+          });
         });
 
         // gift card validation
