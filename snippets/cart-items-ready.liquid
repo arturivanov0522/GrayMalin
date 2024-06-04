@@ -1,26 +1,37 @@
-<table class="cart-items">
-    <caption>
+<div class="cart-item-header">
+    <h2 class="cart-item-title">
         {{ 'sections.cart.title_ready' | t }}
-    </caption>
-    {{ note }}
-    {% comment %}tooltip{% endcomment %}
-    --{{ tooltip }}
+    </h2>
+    <div class="rte">
+        <span>{{ note }}</span>
+        {% comment %}tooltip{% endcomment %}
+        <div class="hint-block">
+            <div class="hint" data-hint="cart-item-ready">?</div>
+        </div>
+        <div class="hint-description" data-hint-desc="cart-item-ready">
+            {{ tooltip }}
+        </div>
+    </div>
+</div>
+
+<table class="cart-items">
+
     <thead>
     <tr>
-        <th class="caption-with-letter-spacing" colspan="2" scope="col">
+        <th class="cart-font-accent" colspan="1" scope="col">
             {{ 'sections.cart.headings.product' | t }}
         </th>
-        <th class="caption-with-letter-spacing" colspan="1" scope="col">
+        <th class="cart-font-accent text-center  hidden-mobile" colspan="1" scope="col">
             {{ 'sections.cart.headings.price' | t }}
         </th>
         <th
-            class="cart-items__heading--wide cart-items__heading--quantity small-hide caption-with-letter-spacing"
+            class="cart-items__heading--wide text-center small-hide cart-font-accent"
             colspan="1"
             scope="col"
         >
             {{ 'sections.cart.headings.quantity' | t }}
         </th>
-        <th class="small-hide right caption-with-letter-spacing" colspan="1" scope="col">
+        <th class="small-hide right cart-font-accent total-price-head hidden-mobile" colspan="1" scope="col">
             {{ 'sections.cart.headings.total' | t }}
         </th>
     </tr>
