@@ -158,19 +158,6 @@
                         {% endif %}
                         {% endif %}
                       </form>
-                      <script type="text/javascript" src="//www.klaviyo.com/media/js/public/klaviyo_subscribe.js"></script>
-                      <script>
-                        KlaviyoSubscribe.attachToForms('.signupform', {
-                          hide_form_on_success: false,
-                          success_message: 'Thanks for reaching us!',
-                          extra_properties: {
-                            $source: '$embed',
-                            $method_type: "Klaviyo Form",
-                            $method_id: 'embed',
-                            $consent_version: 'Embed default text'
-                          }
-                        });
-                      </script>
                     </div>
                   {%- when 'brand_information' -%}
                     <div class="footer-block__brand-info">
