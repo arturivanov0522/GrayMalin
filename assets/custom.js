@@ -426,5 +426,15 @@
                 });
             });
         });
+
+        // footer newsletter subscribe validation
+        $('.footer-block form#email_signup button[type="submit"]').click(function (e) {
+            $('.newsletter-tips').addClass('hidden');
+
+            if ($('.footer-block form#email_signup #confirm').prop('checked') === false) {
+                e.preventDefault();
+                $('.newsletter-tips').removeClass('hidden');
+            }
+        });
     });
 })(jQuery)
