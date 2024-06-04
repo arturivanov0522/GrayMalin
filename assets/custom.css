@@ -3486,6 +3486,29 @@ details[open] .modal-overlay:after  {
 #MainContent .section-accordions.customizer-accordions .accordion__content a {
   text-decoration: none;
 }
+/* .cart-notification-wrapper {
+  position: fixed;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  top: 0;
+} */
+.cart-notification-wrapper:before {
+  content:'';
+  width:100%;
+  height:100%;
+  position:absolute;
+  top:0;
+  left:0;
+  background-color: #fff;
+  opacity: .4;
+}
+.cart-notification.active {
+  top: 50%;
+  left:50%;
+  transform: translate(-50%, -50%);
+}
 @media (min-width: 1280px) and (max-width:1535px) {
   .grid-block .grid--4-col-desktop .grid__item {
     width: calc(33.33% - 24px * 2 / 3);
