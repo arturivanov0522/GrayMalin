@@ -7,6 +7,7 @@
 
 {{ 'quick-add.css' | asset_url | stylesheet_tag }}
 {{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'custom-cart.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'quick-edit.js' | asset_url }}" defer="defer"></script>
 
 {%- style -%}
@@ -199,14 +200,9 @@
 
 <script src="{{ 'quantity-popover.js' | asset_url }}" defer="defer"></script>
 
+
 <cart-items class="gradient color-{{ section.settings.color_scheme }} isolate{% if cart == empty %} is-empty{% else %} section-{{ section.id }}-padding{% endif %}">
-  <div class="page-width">
-    <div class="title-wrapper-with-link">
-      <h1 class="title title--primary">{{ 'sections.cart.title' | t }}{% if cart.items.size > 0 %} ({{ cart.item_count }}){% endif %}</h1>
-      <a href="{{ routes.all_products_collection_url }}" class="underlined-link">
-        {{- 'general.continue_shopping' | t -}}
-      </a>
-    </div>
+  <div class="">
 
     <div class="cart__warnings">
       <h1 class="cart__empty-text">{{ 'sections.cart.empty' | t }}</h1>
@@ -251,9 +247,11 @@
   </div>
 </cart-items>
 
+
 {% schema %}
 {
   "name": "t:sections.main-cart-items.name",
+  "class": "cart-items-section",
   "settings": [
     {
       "type": "color_scheme",
