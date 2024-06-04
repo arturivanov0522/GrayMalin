@@ -1,9 +1,79 @@
 {
   "sections": {
+    "image_banner_GtFGMK": {
+      "type": "image-banner",
+      "blocks": {
+        "heading_FJHMC3": {
+          "type": "heading",
+          "settings": {
+            "heading": "California",
+            "heading_size": "h1"
+          }
+        },
+        "text_KxXya8": {
+          "type": "text",
+          "settings": {
+            "text": "From hotels and restaurants, to museums and activities, explore Gray's tips for navigating his favorite cities worldwide.",
+            "text_style": "body"
+          }
+        },
+        "buttons_VF346T": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Explore",
+            "button_link_1": "shopify:\/\/products\/17-mile-drive-private-golf-club-test",
+            "button_style_secondary_1": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_FJHMC3",
+        "text_KxXya8",
+        "buttons_VF346T"
+      ],
+      "settings": {
+        "image": "shopify:\/\/shop_images\/08050d3c63dfabaf5a08bf3f79789b74.png",
+        "image_overlay_opacity": 0,
+        "image_height": "medium",
+        "desktop_content_position": "middle-center",
+        "show_text_box": false,
+        "desktop_content_alignment": "right",
+        "color_scheme": "scheme-83f49eef-ed08-43cc-954f-39ff709c596b",
+        "image_behavior": "none",
+        "mobile_content_alignment": "center",
+        "stack_images_on_mobile": true,
+        "show_text_below": true
+      }
+    },
+    "rich_text_9qg9Cm": {
+      "type": "rich-text",
+      "blocks": {
+        "text_Ac8DxA": {
+          "type": "text",
+          "settings": {
+            "text": "<h2><em>From hotels and restaurants, to museums and activities, explore Gray's tips for navigating his favorite cities worldwide.<\/em><\/h2>"
+          }
+        }
+      },
+      "block_order": [
+        "text_Ac8DxA"
+      ],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
     "main": {
       "type": "main-travel-guide",
       "settings": {
-        "layout": "collage",
+        "layout": "grid",
         "show_image": true,
         "image_height": "medium",
         "show_date": true,
@@ -14,6 +84,8 @@
     }
   },
   "order": [
+    "image_banner_GtFGMK",
+    "rich_text_9qg9Cm",
     "main"
   ]
 }
