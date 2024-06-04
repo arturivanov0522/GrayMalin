@@ -8,8 +8,8 @@
         "announcement-bar-0": {
           "type": "announcement",
           "settings": {
-            "text": "Welcome to our store",
-            "link": ""
+            "text": "<p>TODAY: 25% OFF ALL PHOTOGRAPHY WITH CODE <strong>SUMMER<\/strong><\/p>",
+            "link": "https:\/\/www.graymalin.com\/most-popular"
           }
         }
       },
@@ -17,8 +17,12 @@
         "announcement-bar-0"
       ],
       "settings": {
-        "color_scheme": "background-1",
-        "show_line_separator": true,
+        "announcement_bar_enable": false,
+        "announcement_bar_type": "general",
+        "announcement_bar_background": "color",
+        "color": "#e8eef0",
+        "color_scheme": "scheme-83f49eef-ed08-43cc-954f-39ff709c596b",
+        "show_line_separator": false,
         "show_social": false,
         "auto_rotate": false,
         "change_slides_speed": 5,
@@ -28,20 +32,72 @@
     },
     "header": {
       "type": "header",
+      "blocks": {
+        "column_QKXayg": {
+          "type": "column",
+          "settings": {
+            "menu_title": "Photography",
+            "menu": "trending",
+            "image": "shopify:\/\/shop_images\/Rectangle_228.png",
+            "title": "DOGS OF ASPEN",
+            "link_label": "Shop Series",
+            "link": "shopify:\/\/collections\/dogs-of-aspen"
+          }
+        },
+        "column_KV4nwV": {
+          "type": "column",
+          "settings": {
+            "menu_title": "Best Sellers",
+            "menu": "",
+            "image": "shopify:\/\/shop_images\/consult-banner-v1.webp",
+            "title": "Column",
+            "link_label": "Explore more",
+            "link": ""
+          }
+        },
+        "menu_g9DLc8": {
+          "type": "menu",
+          "settings": {
+            "mobile-drawer-bottom-menu": "mobile-drawer-dottom-menu"
+          }
+        },
+        "search_ds_collections_JA3crY": {
+          "type": "search_ds_collections",
+          "settings": {
+            "search_ds_collections": "search-default-state-collections"
+          }
+        },
+        "search_ds_products_mHRDbp": {
+          "type": "search_ds_products",
+          "settings": {
+            "search_ds_products": "search-default-state-products"
+          }
+        }
+      },
+      "block_order": [
+        "column_QKXayg",
+        "column_KV4nwV",
+        "menu_g9DLc8",
+        "search_ds_collections_JA3crY",
+        "search_ds_products_mHRDbp"
+      ],
       "settings": {
         "logo_position": "middle-left",
+        "hide_subnavigation": false,
+        "is_wholesale": false,
+        "sublink_color": "#000000",
         "menu": "main-menu",
-        "menu_type_desktop": "dropdown",
-        "sticky_header_type": "on-scroll-up",
-        "show_line_separator": true,
+        "menu_type_desktop": "mega",
+        "sticky_header_type": "always",
+        "show_line_separator": false,
         "color_scheme": "background-1",
         "menu_color_scheme": "background-1",
-        "enable_country_selector": true,
-        "enable_language_selector": true,
+        "enable_country_selector": false,
+        "enable_language_selector": false,
         "mobile_logo_position": "center",
         "margin_bottom": 0,
-        "padding_top": 20,
-        "padding_bottom": 20
+        "padding_top": 0,
+        "padding_bottom": 0
       }
     }
   },

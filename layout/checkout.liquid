@@ -13,11 +13,64 @@
 
     {{ content_for_header }}
 
+    {% assign is_wholesale_user = checkout.attributes['checkout-wholesale'] == "true" %}
     {{ checkout_stylesheets }}
     {{ checkout_scripts }}
 
-  </head>
+    <script>
+      (function($) {
+        $(document)
+          .on("page:change", function() {
+            {% assign discount_codes = checkout.discount_applications  | map: 'title' | json %}
 
+            var PROMO_CODE_TIERS = ['FRIENDS', 'FRIENDS-2', 'FRIENDS-3']
+
+            var checkoutDiv = document.getElementById('checkoutId')
+            var appliedCodes = document.getElementsByClassName('reduction-code__text')
+            var checkoutId = checkoutDiv.dataset.checkoutId
+            var multiTierPromoCode = ""
+            var multiTierPromoPresent = false
+
+            for (code of appliedCodes) {
+              if (PROMO_CODE_TIERS.includes(code.innerText)) {
+                  multiTierPromoCode = code.innerText
+                  multiTierPromoPresent = true
+                  break
+                }
+            }
+
+            if (multiTierPromoPresent){
+              console.log('promo present')
+              fetch('https://shopify-production.graymalin.com/api/multi-tiered-promos', {
+                method: 'POST',
+                body: JSON.stringify({
+                  code: multiTierPromoCode,
+                  checkoutId: checkoutId,
+                }),
+              }).then(function(response) { return response.json()})
+                .then(function(data) {
+                var checkout = data.response.checkoutDiscountCodeApplyV2.checkout
+
+                if (checkout) {
+
+                  var appliedPromo = checkout.discountApplications.edges.find(function(edge) {
+                    return PROMO_CODE_TIERS.includes(multiTierPromoCode) && edge.node.applicable
+                  }).node.code
+                  if (multiTierPromoCode !== appliedPromo) return location.reload();
+                }
+              })
+            }
+          });
+      })(Checkout.$);
+    </script>
+  </head>
+  {% assign discount_codes = checkout.discount_applications | map: 'title' | json %}
+  <div
+    style="display: none"
+    id="checkoutId"
+    data-checkout-id="{{checkout.attributes.checkout-id}}"
+    data-discount-codes="{{ discount_codes }}"
+  ></div>
   <body>
     {{ skip_to_content_link }}
 
@@ -34,6 +87,12 @@
           <header class="main__header" role="banner">
             {{ content_for_logo }}
             {{ breadcrumb }}
+            {% comment %}
+              Intuitive cannot handle wholesale scenarios when quick pay is used. If wholesale, hide quick pay options.
+            {% endcomment %}
+            {% unless is_wholesale_user %}
+              {{ alternative_payment_methods }}
+            {% endunless %}
           </header>
           <a href="https://graymalin.com/cart" style="margin-bottom:24px"
             ><span style="font-size:18px">&#8249;</span> Back to store</a
@@ -58,5 +117,6 @@
 
     {{ tracking_code }}
 
+    <script src="https://cdn-widgetsrepository.yotpo.com/v1/loader/qmygiD215dwqWPxqp6re5g" async></script>
   </body>
 </html>
