@@ -139,13 +139,10 @@ quick-add-modal .product:not(.featured-product) .product__view-details {
   display: block;
 }
 quick-add-modal .product:not(.featured-product) .cart-update-product-btn {
+  display: none;
+}
+.type-cart quick-add-modal .product:not(.featured-product) .cart-update-product-btn {
   display: inline-flex;
-}
-.type-collection quick-add-modal .product:not(.featured-product) .cart-update-product-btn {
-  display: none;
-}
-.type-article quick-add-modal .product:not(.featured-product) .cart-update-product-btn {
-  display: none;
 }
 
 quick-add-modal .quick-add-hidden,
