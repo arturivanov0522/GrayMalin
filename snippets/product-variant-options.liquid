@@ -61,7 +61,12 @@
       {% endif %}
     >
     <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}">
-      {{ value -}}
+      {%- assign title_downcased = product.title | downcase -%}
+      {%- if title_downcased contains 'pillow' and option.name == 'Pillow Types' -%}
+        {{- value | remove: '(Poly Insert)' | remove: '(Feather Insert)' | remove: 'Outdoor' | remove: 'Indoor' -}}
+      {%- else -%}
+        {{ value -}}
+      {%- endif -%}
       <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
     </label>
   {%- elsif block.settings.picker_type == 'dropdown' -%}
