@@ -2635,7 +2635,20 @@ summary.list-menu__item {
   text-decoration: none!important;
 }
 
-@media screen and (min-width:1440px) {}
+@media screen and (min-width:1440px) {
+  .predictive-search-item-img .image-frame {
+    /* height:336px; */
+  }
+  .predictive-search-item-img .image-frame img {
+    width: 73%!important;
+  }
+  .predictive-search-item-img.search-horizontal .image-frame img {
+    width:74%!important;
+  } 
+  .predictive-search-item-img.search-horizontal.search-item-diptych .image-frame img {
+    width:80%!important;
+  }
+}
 
 @media screen and (max-width:1200px) {
   .menu-drawer__utility-links {
@@ -2957,18 +2970,66 @@ h2.predictive-search__heading {
 }
 .predictive-search__result-group:not(.link-list) .predictive-search__results-list {
   display: flex!important;
+  flex-wrap:wrap;
 }
 
 .predictive-search__result-group:not(.link-list) .predictive-search__results-list li.predictive-search__list-item {
   width:33.33333%;
 }
+
 .predictive-search__result-group:not(.link-list) .predictive-search__results-list li.predictive-search__list-item img{
-  width: 100%!important;
-  height: 100%!important;
-  max-height:336px;
+  /* max-height:222px; */
 }
+.predictive-search__results-list .predictive-search-item-img.search-item-diptych,
+.predictive-search__results-list .predictive-search-item-img.search-item-triptych {
+  display:flex;
+  gap:7px;
+}
+.predictive-search__results-list .predictive-search-item-img.search-item-diptych .image-frame {
+  width:calc(50% - 7px / 2);
+}
+.predictive-search__results-list .predictive-search-item-img.search-item-triptych .image-frame {
+  width:calc(33.33333% - 7px / 3);
+}
+.predictive-search__results-list .predictive-search-item-img {
+  aspect-ratio: 2 / 1.3555;
+}
+.predictive-search-item-img .image-frame {
+  background-size:contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  height:100%;
+  position:relative;
+  overflow:hidden;
+}
+.predictive-search-item-img .image-frame img {
+  width: 73% !important;
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform: translate(-50%, -50%);
+  height:auto;
+}
+.predictive-search-item-img.search-horizontal .image-frame img {
+  width:74%!important;
+} 
+.predictive-search-item-img.search-horizontal.search-item-diptych .image-frame img {
+  width:80%!important;
+} 
+.predictive-search-item-img.search-vertical .image-frame {
+  background-image: url('no-frame-vert-ns-v1.webp');
+}
+.predictive-search-item-img.search-vertical .image-frame:last-child {
+  background-image: url('no-frame-vert-v1.webp');
+}
+.predictive-search-item-img.search-horizontal .image-frame {
+  background-image: url('no-frame-hor-ns-v1.webp');
+}
+.predictive-search-item-img.search-horizontal .image-frame:last-child {
+  background-image: url('no-frame-hor-v1.webp');
+}
+
 .predictive-search__item--link-with-thumbnail {
-  gap: 2rem;
   display: flex!important;
   flex-direction: column;
 }
@@ -3835,6 +3896,12 @@ details[open] .modal-overlay:after  {
     width: 33.33%;
     max-width:33.33%;
   }
+  .grid-block .no-grid-lines.grid--3-col-desktop .grid__item {
+    width: calc(33.33% - 24px);
+  }
+  .grid-block .no-grid-lines.grid--4-col-desktop .grid__item {
+    width: calc(25% - 24px);
+  }
   .carousel-text-beside .slideshow.banner {
     height:455px;
   }
@@ -3970,6 +4037,11 @@ details[open] .modal-overlay:after  {
   .article-template__hero-container {
     margin-top: 128px !important;
   }
+
+  .page-guest-services .page-accordions .collapsible-content,
+  .page-design-trade .page-accordions .collapsible-content {
+    border-top: 1px solid #f0f1f2;
+  }
 }
 /* ============ max 1279 ========================== */
 @media screen and (max-width:1279px) {
@@ -4068,6 +4140,9 @@ details[open] .modal-overlay:after  {
   }
   .grid-block .grid--1-col-tablet-down {
     gap:24px;
+   }
+   .grid-block .grid-lines.grid--1-col-tablet-down {
+    gap:0;
    }
   .template-meet-the-brand .image-with-text-wide:not(.video-with-text) .image-with-text__text-item .rte {
     max-width:384px;
@@ -4548,6 +4623,18 @@ details[open] .modal-overlay:after  {
   .header__heading-logo {
     max-width:136px;
   }
+  .predictive-search-item-img .image-frame {
+    /* height:111px; */
+  }
+  .predictive-search-item-img .image-frame img {
+    width: 73% !important;
+  }
+  .predictive-search-item-img.search-horizontal .image-frame img {
+    width:74%!important;
+  } 
+  .predictive-search-item-img.search-horizontal.search-item-diptych .image-frame img {
+    width:80%!important;
+  } 
 }
 @media only screen and (max-width: 1249px) {
   .slideshow__text.banner__box .banner__heading {
