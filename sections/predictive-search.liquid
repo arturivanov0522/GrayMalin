@@ -148,33 +148,33 @@
                           if product.metafields['Photography Data']['Panel Arrangement']
                               assign arrangement = product.metafields['Photography Data']['Panel Arrangement']
                           endif
+
+                          assign is_framing = false
+                          assign is_vertical = false
+                          if product.metafields['Photography Data']['Orientation']
+                              assign is_framing = true
+                              if product.metafields['Photography Data']['Orientation'] == 'vertical'
+                                  assign is_vertical = true
+                              endif
+                          endif
                       -%}
-                      <div class="predictive-search-item-img">
+                      <div class="predictive-search-item-img 
+                        {% if is_framing == true %}
+                            {% if arrangement == 'diptych' %}
+                                search-item-diptych
+                            {% elsif arrangement == 'triptych' %}
+                                search-item-triptych
+                            {% endif %}
+                            {% if is_vertical == true %} 
+                              search-vertical
+                            {% else %}
+                              search-horizontal
+                            {% endif %}
+                        {% endif %}">
                           {%- case arrangement -%}
                             {%- when 'default' -%}
                                 {%- if product.featured_media != blank -%}
-                                    <img
-                                        class="predictive-search__image"
-                                        src="{{ product.featured_media | image_url: width: 350 }}"
-                                        alt="{{ product.featured_media.alt }}"
-                                        width="300"
-                                        height="{{ 50 | divided_by: product.featured_media.preview_image.aspect_ratio }}"
-                                    >
-                                {%- endif -%}
-
-                            {%- when 'diptych' -%}
-                              {%- if product.images.size >= 2 -%}
-                                  {%- for img in product.images limit: 2 -%}
-                                      <img
-                                          class="predictive-search__image"
-                                          src="{{ img | image_url: width: 350 }}"
-                                          alt="{{ img.alt }}"
-                                          width="300"
-                                          height="{{ 50 | divided_by: img.preview_image.aspect_ratio }}"
-                                      >
-                                  {%- endfor -%}
-                              {%- else -%}
-                                  {%- if product.featured_media != blank -%}
+                                  <div class="image-frame">
                                       <img
                                           class="predictive-search__image"
                                           src="{{ product.featured_media | image_url: width: 350 }}"
@@ -182,12 +182,40 @@
                                           width="300"
                                           height="{{ 50 | divided_by: product.featured_media.preview_image.aspect_ratio }}"
                                       >
+                                    </div>
+                                {%- endif -%}
+
+                            {%- when 'diptych' -%}
+                              {%- if product.images.size >= 2 -%}
+                                  {%- for img in product.images limit: 2 -%}
+                                    <div class="image-frame">
+                                        <img
+                                            class="predictive-search__image"
+                                            src="{{ img | image_url: width: 350 }}"
+                                            alt="{{ img.alt }}"
+                                            width="300"
+                                            height="{{ 50 | divided_by: img.preview_image.aspect_ratio }}"
+                                        >
+                                      </div>
+                                  {%- endfor -%}
+                              {%- else -%}
+                                  {%- if product.featured_media != blank -%}
+                                    <div class="image-frame">
+                                      <img
+                                          class="predictive-search__image"
+                                          src="{{ product.featured_media | image_url: width: 350 }}"
+                                          alt="{{ product.featured_media.alt }}"
+                                          width="300"
+                                          height="{{ 50 | divided_by: product.featured_media.preview_image.aspect_ratio }}"
+                                      >
+                                    </div>
                                   {%- endif -%}
                               {%- endif -%}
 
                             {%- when 'triptych' -%}
                               {%- if product.images.size >= 3 -%}
                                   {%- for img in product.images limit: 3 -%}
+                                    <div class="image-frame">
                                       <img
                                           class="predictive-search__image"
                                           src="{{ img | image_url: width: 350 }}"
@@ -195,9 +223,11 @@
                                           width="300"
                                           height="{{ 50 | divided_by: img.preview_image.aspect_ratio }}"
                                       >
+                                    </div>
                                   {%- endfor -%}
                               {%- else -%}
                                   {%- if product.featured_media != blank -%}
+                                    <div class="image-frame">
                                       <img
                                           class="predictive-search__image"
                                           src="{{ product.featured_media | image_url: width: 350 }}"
@@ -205,6 +235,7 @@
                                           width="300"
                                           height="{{ 50 | divided_by: product.featured_media.preview_image.aspect_ratio }}"
                                       >
+                                        </div>
                                   {%- endif -%}
                               {%- endif -%}
                           {%- endcase -%}
