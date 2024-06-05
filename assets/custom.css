@@ -3896,6 +3896,12 @@ details[open] .modal-overlay:after  {
     width: 33.33%;
     max-width:33.33%;
   }
+  .grid-block .no-grid-lines.grid--3-col-desktop .grid__item {
+    width: calc(33.33% - 24px);
+  }
+  .grid-block .no-grid-lines.grid--4-col-desktop .grid__item {
+    width: calc(25% - 24px);
+  }
   .carousel-text-beside .slideshow.banner {
     height:455px;
   }
