@@ -40,8 +40,10 @@
 
     {{ content_for_header }}
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"  defer="defer" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-    <script src="{{ 'slick.min.js' | asset_url }}" defer="defer"></script>
     {{ 'slick.css' | asset_url | stylesheet_tag }}
+    {{ 'flickity.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'slick.min.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'flickity.min.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'custom.js' | asset_url }}" defer="defer"></script>
 
     {%- liquid

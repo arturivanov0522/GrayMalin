@@ -202,52 +202,68 @@
             nextArrow: $('.slider-button--next'),
             responsive: [
               {
-                breakpoint: 767,
+                breakpoint: 600,
                 settings: {
-                  slidesToShow: 1
+                  slidesToShow: 1,
+                  centerMode:true,
+                }
+              },
+              {
+                breakpoint: 1079,
+                settings: {
+                  slidesToShow: 2
+                }
+              },
+              {
+                breakpoint: 1380,
+                settings: {
+                  slidesToShow: 3
                 }
               }
             ]
           });
         }
 
-        if ($('.cb-on-sale-slider').length) {
-          $('.cb-on-sale-slider .collection-list').slick({
-          slidesToShow: 4,
-          slidesToScroll: 1,
-          dots: true,
-          infinite:true,
-          arrows: true,
-          prevArrow: $('.slider-button--prev'),
-          nextArrow: $('.slider-button--next'),
-          centerMode:false,
-          responsive: [
-            {
-              breakpoint: 0,
-              settings: {
-                slidesToShow: 1
-              }
-            },
-            {
-              breakpoint: 600,
-              settings: {
-                slidesToShow: 1
-              }
-            },
-            {
-              breakpoint: 1080,
-              settings: {
-                slidesToShow: 2
-                }
-            },
-            {
-              breakpoint: 1380,
-              settings: {
-                slidesToShow: 3
-              }
-            }
-          ]
+
+        
+
+        if ($('.favorite-products:not(.best-potography) .cb-on-sale-slider').length) {
+          var onSaleCarouselTarget = $('.cb-on-sale-slider .collection-list');
+          onSaleCarouselTarget.flickity({
+            cellAlign: 'left',
+            contain: true,
+            wrapAround: true,
+            draggable: true,
+            prevNextButtons: false,
+            pageDots: true
+          });
+          $('.cb-on-sale-slider .slider-button--prev').on('click', function(){
+            onSaleCarouselTarget.flickity('previous');
+          })
+          $('.cb-on-sale-slider .slider-button--next').on('click', function(){
+            onSaleCarouselTarget.flickity('next');
+          })
+
+      }
+
+
+      if($('.favorite-products.best-potography').length) {
+        var onSaleCarouselTarget = $('.cb-on-sale-slider .collection-list');
+        onSaleCarouselTarget.flickity({
+          cellAlign: 'left',
+          contain: true,
+          wrapAround: true,
+          draggable: true,
+          prevNextButtons: false,
+          pageDots: false
         });
+        $('.cb-on-sale-slider .slider-button--prev').on('click', function(){
+          onSaleCarouselTarget.flickity('previous');
+        })
+        $('.cb-on-sale-slider .slider-button--next').on('click', function(){
+          onSaleCarouselTarget.flickity('next');
+        })
+
       }
 
       //Destination search
@@ -403,33 +419,6 @@
         }
 
 
-      // $('.gift-collapse').on('click', function(){
-      //   const targetsParent = $(this).parent('.gift-note-item-container');
-      //   // targetsParent.addClass('collapse');
-      //   if (!targetsParent.hasClass('collapse')) {
-      //     targetsParent.addClass('collapse');
-      //   } else {
-      //     targetsParent.removeClass('collapse');
-      //   }
-      // });
-      //
-      //
-      //   $('.gift-note-input').each(function(){
-      //     $(this).keyup(function(){
-      //       var len = $(this).val().length;
-      //       if (len >= 500) {
-      //         $(this).val() = $(this).val().substring(0, 5000);
-      //       } else {
-      //         $(this).siblings('.char-counter').find('span').text(0 + len);
-      //       }
-      //       if ($(this).val() != '' || $(this).val()!= 0 ) {
-      //         $(this).siblings('.note-button').attr('disabled',false)
-      //       } else  {
-      //         $(this).siblings('.note-button').attr('disabled',true)
-      //       }
-      //     });
-      //   });
-
         // gift card validation
         $('.pdp-gift-card form[action="/cart/add"] button[type="submit"]').click(function (e) {
             $('.cb-gc-required').removeClass('error');
@@ -464,5 +453,87 @@
                 $('.newsletter-tips').removeClass('hidden');
             }
         });
+
+
+        if ($('.travel-places-slider').length) {
+
+          //custom code
+          Flickity.createMethods.push('_createPrevNextCells')
+
+          Flickity.prototype._createPrevNextCells = function () {
+              this.on('select', this.setPrevNextCells)
+          }
+
+          Flickity.prototype.setPrevNextCells = function () {
+
+              changeSlideClasses(this.previousSlide, 'remove', 'is-previous')
+              changeSlideClasses(this.previousPrevSlide, 'remove', 'is-previous-previous')
+              changeSlideClasses(this.nextSlide, 'remove', 'is-next')
+              changeSlideClasses(this.nextNextSlide, 'remove', 'is-next-next')
+              
+              if (this.selectedIndex - 1 < 0) {
+                  this.previousSlide = this.slides[this.slides.length - 1]
+                  this.previousPrevSlide = this.slides[this.slides.length - 2]
+              } else {
+                  this.previousSlide = this.slides[this.selectedIndex - 1]
+                  this.previousPrevSlide = this.slides[this.selectedIndex - 2]
+              }
+
+              if (this.selectedIndex === 1) {
+                  this.previousPrevSlide = this.slides[this.slides.length - 1]
+              } else {}
+
+              if (this.selectedIndex + 1 === this.slides.length) {
+                  this.nextSlide = this.slides[0]
+                  this.nextNextSlide = this.slides[1]
+              } else {
+                  this.nextSlide = this.slides[this.selectedIndex + 1]
+                  this.nextNextSlide = this.slides[this.selectedIndex + 2]
+              }
+
+              if (this.selectedIndex + 2 === this.slides.length) {
+                  this.nextNextSlide = this.slides[0]
+              } else {}
+
+              changeSlideClasses(this.previousSlide, 'add', 'is-previous')
+              changeSlideClasses(this.previousPrevSlide, 'add', 'is-previous-previous')
+              changeSlideClasses(this.nextSlide, 'add', 'is-next')
+              changeSlideClasses(this.nextNextSlide, 'add', 'is-next-next')
+          }
+          function changeSlideClasses(slide, method, className) {
+              if (!slide) {
+                  return
+              }
+              slide.getCellElements().forEach(function (cellElem) {
+                  cellElem.classList[method](className)
+              })
+          }
+
+          var sl_options = {
+            cellAlign: 'left',
+            wrapAround: false,
+            draggable: true,
+            prevNextButtons: false,
+            pageDots: false
+          }
+
+          if (window.matchMedia("(min-width: 768px)").matches) {
+            sl_options.wrapAround = true;
+          }
+        $('.travel-places-slider').each(function(){
+          var travel = $(this);
+          travel.flickity(sl_options);
+
+          $(this).parents('.travel-items-container').find('.slider-button--prev').on('click', function(){
+            travel.flickity('previous');
+          })
+          $(this).parents('.travel-items-container').find('.slider-button--next').on('click', function(){
+            travel.flickity('next');
+          })
+          
+        })
+      }
+
+      
     });
 })(jQuery)
