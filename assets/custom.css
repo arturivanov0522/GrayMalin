@@ -1770,8 +1770,8 @@ img.zoom-img {
   justify-content: center;
 }
 .favorite-products .collection-list__item {
-  max-width:310px!important;
-  margin: 0 auto;
+  /* max-width:310px!important; */
+  /* margin: 0 auto; */
 }
 .favorite-products .card__content .button {
   border:1px solid #2e5c7c;
@@ -1958,21 +1958,31 @@ a.total-link:visited {
   background-color:#f5f8f8;
 }
 .favorite-products .cb-on-sale-slider .collection-list {
-  justify-content: flex-end;
+  /* justify-content: flex-end;
   flex-wrap: nowrap;
-  gap:0;
+  gap:0; */
   position:relative;
+  display:block;
+  padding:0!important;
+  margin-left:40px;
 }
-.favorite-products .cb-on-sale-slider .slick-list > div {
+/* .favorite-products .cb-on-sale-slider .slick-list > div {
   margin-left:0;
-}
+} */
 .favorite-products .cb-on-sale-slider .collection-list__item {
-  max-width:unset!important; 
+  max-width:400px!important; 
   margin:0;
   background-color:#fff;
   border-right:1px solid #f1f1f1;
-}
+  width:30%;
+  display:inline-block;
 
+}
+.cb-on-sale-slider .collection-list-wrapper .slider-section {
+  overflow: hidden;
+  position: relative;
+  padding-bottom:33px;
+}
 .cb-on-sale-slider .slick-track {
   margin-left: 0!important;
 
@@ -1988,28 +1998,31 @@ a.total-link:visited {
 .cb-on-sale-slider  .slider-button .icon svg {
   height:1.1rem
 }
-.cb-on-sale-slider .slick-dots li {
-  width:100%;
+.cb-on-sale-slider .flickity-page-dots {
+  width:93%;
   margin:0;
-
+  display:flex;
+  left: 50%;
+  transform: translateX(-50%);
 }
-.cb-on-sale-slider .slick-dots li button{
+.cb-on-sale-slider .flickity-page-dots li {
   width:100%;
   margin:0;
   height: 2px;
-  background-color: #e8eef0;
+  background: #e8eef0;
   padding:0;
+  border-radius: 0;
+  opacity:1;
 }
-.cb-on-sale-slider .slick-dots li.slick-active button {
-  background-color: #56678b;
+.cb-on-sale-slider .flickity-page-dots li.is-selected {
+  background: #56678b;
 }
-.cb-on-sale-slider .slick-dots li button:before {
-  content:'';
-}
-.cb-on-sale-slider .card__information .card__heading .link{
+
+.cb-on-sale-slider .card__information .card__heading .link {
   font-size: 12px;
   color:var(--dark-gray);
   font-weight:400;
+  font-family: 'Gotham';
 }
 .cb-on-sale-slider .card__information .card__heading {
   text-align: left;
@@ -2043,7 +2056,7 @@ a.total-link:visited {
   
 }
  .cb-on-sale-slider .slider-button.slider-button--prev {
-  left:-7px;
+  left:23px;
 }
  .cb-on-sale-slider .slider-button.slider-button--next{
   right:8px;
@@ -3602,20 +3615,308 @@ details[open] .modal-overlay:after  {
   justify-content: center;
   margin-right: 0;
 }
+.template-travel-guide .banner {
+  margin:32px;
+}
 .template-travel-guide .banner.banner--content-align-right .banner__content * {
   text-align:center;
 }
+.template-travel-guide .banner__content .banner__text  {
+  font-size:24px;
+  line-height:28px;
+  font-weight:200;
+  max-width:532px;
+  margin-top: 19px;
+  margin-bottom: 32px
+}
 .template-travel-guide .banner__content .banner__heading {
   font-size:64px;
-  font-weight:300;
-  
+  font-weight:200;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
-
-.template-travel-guide .card__inenr {
+.template-travel-guide .banner__content .banner__buttons {
+  width:100%;
+  justify-content: center;
+  margin-top:0;
+}
+.template-travel-guide .banner__content .banner__buttons .button {
+  max-width:286px;
+  width:100%;
+  border:1px solid #fff;
+  background-color: transparent;
+  font-weight:600;
+  font-size:16px;
+  letter-spacing: normal;
+}
+.template-travel-guide .banner__content .banner__buttons .button:hover {
+  background-color: #fff;
+}
+.template-travel-guide .card__inner {
   aspect-ratio: 4 / 2.5;
 }
+.template-travel-guide .main-blog.full-width {
+  padding:0 32px;
+}
+.template-travel-guide .blog-articles .card__information .article-subtitle {
+  display:none;
+}
+.template-travel-guide .blog-articles .card__information .article_title {
+  font-size:14px;
+  font-weight: 500;
+  text-transform: uppercase;
+  font-family: 'Gotham';
+  margin:16px auto 32px;
+  line-height:16.8px;
+  letter-spacing: 2px;
+  color:var(--dark-blue);
+  text-align:center;
+}
+.template-travel-guide .rich-text__blocks .rich-text__heading.h0 {
+  font-size:48px;
+  line-height:57.6px;
+  margin-top:16px;
+}
+.template-travel-guide .rich-text__blocks .rich-text__heading.h1 {
+  line-height: 48px;
+  letter-spacing: 2px;
+  font-weight: 100;
+}
+.template-travel-guide .blog-articles .card__information  {
+  padding:0;
+}
+.travel-guide-section .blog-articles {
+  column-gap:32px;
+}
+.template-travel-guide .rich-text__blocks {
+  max-width:100%!important;
+}
+.template-travel-guide .rich-text__wrapper.page-width {
+  max-width:1256px!important;
+  width:100%!important;
+}
+.travel-filter-container{
+  padding:16px;
+  padding-left:0;
+  display:flex;
+  gap: 32px;
+  position:absolute;
+  top:-66px;
+}
+.travel-filter-item {
+  text-decoration: none;
+  color:var(--dark-blue);
+  text-transform: uppercase;
+  font-weight: 300;
+  font-family: 'Gotham';
+  line-height: 19.2px;
+  letter-spacing: normal;
+}
+.travel-guide-filters {
+  margin:25px 32px 0;
+  position:relative;
+  border-bottom: 1px solid #f2f2f2;
+}
 
+.type-article .travel-guide-filters {
+  border:none;
+}
+.type-article .image-with-text__content {
+  max-width: 550px;
+  margin: 0 auto;
+  padding: 0;
+}
+.type-article .image-with-text__content .image-with-text__heading p {
+  margin:0;
+}
+.type-article .image-with-text__content .image-with-text__heading {
+  font-size:64px;
+  line-height: 64px;
+}
+.type-article .image-with-text__content .image-with-text__text {
+  margin-top:32px;
+  font-size:24px;
+  line-height: 28.8px;
+  font-weight: 300;
+}
 
+/*travel guide header */
+.travel-places-section {
+  display:flex;
+  align-items:center;
+  justify-content: flex-start;
+}
+
+.travel-places-section .travel-places-heading {
+  width:21%;
+  margin-left:32px;
+}
+
+.travel-places-section .travel-items-container {
+  width:79%;
+  padding-left:55px;
+  overflow:hidden;
+  position:relative;
+}
+.travel-places-heading h2 {
+  font-size:48px;
+  line-height: 57px;
+  margin-bottom:32px;
+}
+.travel-places-heading .rte {
+  font-size:24px;
+  line-height:28.8px;
+  font-weight: 300;
+  color:var(--dark-gray);
+}
+.travel-places-slider .travel-places-item {
+  width:30%;
+  margin:0 16px;
+  display:inline-block;
+}
+
+.place-text-content  {
+  margin-top:16px;
+}
+
+.place-text-content .place-tag, .place-text-content  .place-title{
+  margin-bottom:16px;
+}
+.place-text-content .place-tag {
+  font-weight: 500;
+  line-height: 14.4px;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--dark-blue);
+  -webkit-font-smoothing: antialiased;
+}
+.place-text-content .place-title {
+  font-weight: 500;
+  font-size:14px;
+  text-transform: uppercase;
+  line-height: 16.8px;
+  letter-spacing: 2px;
+  color:var(--dark-blue);
+}
+.place-description {
+  font-size:16px;
+  line-height: 19.2px;
+  font-weight: 300;
+  color:var(--dark-gray);
+}
+.travel-places-item .places-image {
+  overflow:hidden;
+  position: relative;
+  aspect-ratio: 4/3.7;
+}
+.travel-places-item .places-image img {
+  position: absolute;
+  left:0;
+  top:0;
+  width:100%;
+  height:100%;
+  object-fit: cover;
+}
+.template-travel-guide .article-template {
+  max-width:100%!important;
+  width:100%;
+}
+.slider-button.custom-slider-nav {
+  position:absolute;
+  top:35%;
+  transform:translateY(-50%);
+}
+.slider-button.custom-slider-nav svg {
+  height:1.1rem;
+}
+.slider-button.custom-slider-nav.slider-button--prev {
+  left:0
+}
+.slider-button.custom-slider-nav.slider-button--next  {
+  right:0
+}
+.collection-list-wrapper {
+  max-width:262px;
+}
+
+.best-potography.favorite-products .cb-on-sale-slider {
+  background-color:#E8EEF0;
+  margin-top:30px;
+}
+.best-potography .collection-list-title {
+  text-align: left;
+  padding-right:32px;
+  font-size:48px!important;
+  font-weight: 200!important;
+}
+.best-potography .title-wrapper-with-link p {
+  font-size:24px;
+  line-height:28.8px;
+  text-align:left!important;
+  margin:0;
+}
+.best-potography .title-wrapper-with-link .button {
+  font-size: 16px;
+  padding: 25px 24px;
+  letter-spacing: normal;
+  line-height: 19.2px;
+  min-width:100%;
+  margin-bottom:0;
+}
+.best-potography.favorite-products .cb-on-sale-slider .collection-list__item {
+  max-width:600px!important;
+  width:38%;
+}
+.best-potography .slider-section  {
+  padding-bottom:0!important;
+}
+.best-potography.favorite-products .cb-on-sale-slider .collection-list {
+  margin-left:0;
+}
+.best-potography .collection-list__item {
+  padding: 64px 78.5px 0;
+  border-right:none!important;
+}
+.best-potography .card__content {
+  margin-top:32px;
+  text-align:left;
+}
+.best-potography .card__content .card__heading {
+  font-weight:300;
+  color:var(--dark-gray);
+  line-height:19.2px;
+  padding-left:0;
+  padding-bottom:24px;
+  text-transform: none;
+}
+.best-potography .card__content .card__heading a {
+  font-size: 16px!important;
+}
+.best-potography .card__content .product-collection-name {
+  text-transform: uppercase;
+  line-height: 16.8px;
+  letter-spacing: 2px;
+  font-weight:500;
+  color:#7394AB;
+  margin-bottom:32px;
+}
+.best-potography .slider-button.custom-slider-nav {
+  top:50%;
+  transform:translateY(-50%);
+}
+.best-potography .slider-button.custom-slider-nav.slider-button--prev {
+  left:18px;
+}
+.best-potography .cb-on-sale-slider .full-width.collection-list-wrapper {
+  padding:96px 0 96px 20px!important;
+  justify-content: space-between;
+}
+
+.best-potography .cb-on-sale-slider .full-width.collection-list-wrapper .title-wrapper-with-link{
+  max-width:362px;
+  gap:32px;
+  margin-bottom:0;
+}
 
 @media (min-width: 1280px) and (max-width:1535px) {
   .grid-block .grid--4-col-desktop .grid__item {
@@ -3642,6 +3943,156 @@ details[open] .modal-overlay:after  {
   }
 }
 @media screen and (max-width:767px) {
+  .type-article .image-with-text__content {
+    padding:0 15px;
+  }
+  .type-article .image-with-text__content .image-with-text__heading {
+    font-size:48px;
+    line-height: 48px;
+    letter-spacing: -1px;
+    margin-top:64px!important;
+  }
+  .type-article .image-with-text__content .image-with-text__text {
+    margin-top:32px;
+    letter-spacing: -1px;
+  }
+  .template-travel-guide .banner__content .banner__buttons .button {
+    max-width:100%;
+  }
+  .template-travel-guide .banner {
+    justify-content: center;
+    align-items: center;
+    margin:0;
+  }
+  .template-travel-guide .banner.banner--content-align-right .banner__content {
+    max-width:100%;
+  }
+  .template-travel-guide .banner .banner__media {
+    height:600px!important;
+  }
+  .template-travel-guide .banner .banner__content {
+    position: absolute;
+    width: 100%;
+    max-width: 100%;
+    align-items: center;
+  }
+  .template-travel-guide .banner .banner__content .banner__box {
+    background-color: transparent;
+    padding:0 15px;
+  }
+  .template-travel-guide .banner__content .banner__text {
+    font-size:18px;
+    line-height:21px;
+    margin-top: 35px;
+  }
+  .template-travel-guide .banner__content .banner__heading {
+    font-size:40px;
+    line-height:48px;
+  }
+  .template-travel-guide .rich-text__blocks .rich-text__heading.h1 {
+    line-height: 36px;
+    letter-spacing: 1.6px;
+    font-weight: 100;
+    font-size:30px;
+  }
+  .template-travel-guide .rich-text__blocks .rich-text__heading.h0 {
+    font-size:40px;
+    line-height:48px;
+    margin-top:16px;
+  }
+  .template-travel-guide .main-blog.full-width {
+    padding: 0 16px;
+  }
+  .travel-guide-section .blog-articles {
+    column-gap: 0;
+    row-gap: 0;
+  }
+  .travel-filter-container {
+    gap: 58px;
+    position:static;
+    overflow-x: scroll;
+    overflow-y: hidden;
+    white-space:nowrap;
+    flex-wrap: no-wrap;
+  }
+  .travel-guide-filters {
+    margin: 16px 16px 16px;
+  }
+  .travel-filter-item  {
+    font-size:12px;
+    line-height: 14.4px;
+    letter-spacing: 2px;
+  }
+  .travel-filter-container {
+    -ms-overflow-style: none;  /* Internet Explorer 10+ */
+    scrollbar-width: none;  /* Firefox */
+  }
+  .travel-filter-container::-webkit-scrollbar { 
+      display: none;  /* Safari and Chrome */
+  }
+  .type-article .travel-guide-filters {
+    margin-bottom:0;
+  }
+
+ .travel-places-section {
+    flex-direction: column;
+  }
+  .travel-places-section .travel-places-heading {
+    width:100%;
+    margin:0;
+  }
+  .travel-places-section .travel-items-container {
+    width:100%; 
+    padding-left:0;
+  }
+  .travel-places-section .travel-places-slider {
+    overflow:unset;
+    width:90%;
+    margin:0 auto;
+
+  }
+  .travel-places-section .flickity-viewport {
+    overflow:unset;
+  }
+  .travel-places-section .travel-places-slider .travel-places-item {
+    width:100%;
+    /* margin:0 32px; */
+  }
+  .travel-places-slider .travel-places-item .places-image {
+    transition:all 0.3s ease;
+    /* transform: ; */
+    aspect-ratio: 5 / 3;
+  }
+  .travel-places-slider .travel-places-item.is-selected .places-image {
+    transform: scale(0.9);
+  }
+  .travel-places-section .custom-slider-nav {
+    display:none;
+  }
+  .travel-places-item.is-previous .places-image {
+    transform: translateX(80px) scale(0.7);
+  }
+  .travel-places-item.is-next .places-image {
+    transform: translateX(-80px) scale(0.7);
+  }
+  .travel-places-heading h2 {
+    font-size:40px;
+    line-height: 48px;
+    text-align:center;
+  }
+  .travel-places-heading .rte {
+    font-size:18px;
+    line-height:21.6px;
+    text-align:center;
+    margin-bottom:36px;
+    padding:0 15px;
+  }
+  .place-description {
+    text-align:left;
+  }
+  .place-text-content .place-title {
+    margin-bottom:32px;
+  }
   .article-subtitle {
     margin-bottom: 20px;
     padding-top: 10px;
@@ -3853,8 +4304,15 @@ details[open] .modal-overlay:after  {
     padding-left:32px;
     padding-right:32px;
   }
-
-
+  .travel-places-section .travel-places-heading {
+    width:25%;
+  }
+  .travel-places-section .travel-items-container {
+    width:75%;
+  }
+  .travel-places-section .travel-places-slider .travel-places-item {
+    width:40%;
+  }
 }
 @media (max-width: 650px) {
   .template-getaway-house .grid-block .full-width {
@@ -4045,6 +4503,11 @@ details[open] .modal-overlay:after  {
 
   .predictive-search__result-group-prds li:last-child, .predictive-search__results-list-prds li:last-child {
     display: none;
+  }
+  .cb-on-sale-slider .flickity-page-dots {
+    width: 93%;
+    margin-left: 30px;
+    transform: translate(calc(-50% - 11px));
   }
 }
 /* ============ max 1279 ========================== */
@@ -4289,6 +4752,71 @@ details[open] .modal-overlay:after  {
     line-height:30px;
     margin-bottom: 13px!important;
   }
+
+  .cb-on-sale-slider .flickity-page-dots {
+    width: 80%;
+  }
+  .cb-on-sale-slider .slider-button.slider-button--prev {
+    left: 0;
+  }
+  .cb-on-sale-slider .slider-button.slider-button--next {
+    right: 0;
+  }
+  .best-potography .cb-on-sale-slider .full-width.collection-list-wrapper .title-wrapper-with-link {
+    max-width:100%;
+    gap:11px;
+  }
+  .best-potography .cb-on-sale-slider .full-width.collection-list-wrapper {
+    padding:52px 0!important;
+  }
+  .best-potography.favorite-products .cb-on-sale-slider .collection-list__item {
+    width:100%;
+    padding:26px 23px 0!important;
+  }
+  .best-potography .title-wrapper-with-link .collection-list-title {
+    text-align: center;
+    padding-right: 0!important;
+    font-size: 40px !important;
+  }
+  .best-potography .title-wrapper-with-link p {
+    font-size:18px!important;
+    line-height:21.6px!important;
+    margin-bottom:29px!important;
+  }
+  .best-potography .collection-list-wrapper .on-mobile.button  {
+    display:block!important;
+    max-width:362px!important
+  }
+  .best-potography .slider-button.custom-slider-nav.slider-button--prev {
+    left:0;
+  }
+  .best-potography .slider-button.custom-slider-nav.slider-button--next {
+    right:0;
+  }
+  .best-potography .card__information .card__heading .link {
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size:12px!important;
+    line-height: 14.4px;
+    padding-bottom:0;
+  }
+  .best-potography .card__information .card__heading {
+    padding-bottom:15px;
+  }
+  .best-potography .collection-list-wrapper .button {
+    margin: 48px auto 0px;
+    letter-spacing: 2px;
+    font-weight: 600;
+  }
+  .best-potography.favorite-products .card-wrapper {
+    max-width: 100%!important
+  }
+  .best-potography.favorite-products .card-wrapper .card {
+    padding:20px 35px 0;
+  }
+  .travel-places-section {
+    margin-top:96px;
+  }
 }
 @media screen and (max-width:749px) {
   .footer__content-top {
@@ -4322,6 +4850,14 @@ details[open] .modal-overlay:after  {
   .template-framing .rich-text__text.rte {
     font-weight:400;
   }
+  .favorite-products .card-wrapper {
+    max-width: 242px;
+    margin: 0 auto;
+  }
+  .favorite-products .card-wrapper .button {
+    margin: 0;
+    max-width: 100%;
+  }
 }
 /*End footer styles*/
 @media screen and (min-width:1406px) {
@@ -4338,7 +4874,7 @@ details[open] .modal-overlay:after  {
     display:flex;
     align-items:center;
   }
-  .cb-on-sale-slider .collection-list-wrapper .slider-mobile-gutter  {
+  .cb-on-sale-slider .collection-list-wrapper .slider-section {
     width:76%;
   }
   .cb-on-sale-slider .collection-list-wrapper .title-wrapper-with-link {
@@ -4361,11 +4897,16 @@ details[open] .modal-overlay:after  {
     padding:32px 0;
   }
   .favorite-products .cb-on-sale-slider .collection-list {
-    padding:0!important;
+    margin-left:0!important;
+  }
+  .favorite-products .card-wrapper {
+    max-width: 304px;
+    margin: 0 auto;
   }
   .cb-on-sale-slider .slider-button {
-    bottom: -42px;
+    bottom: -12px;
   }
+  
 }
 
 @media (max-width:1265px) {
@@ -4745,6 +5286,28 @@ details[open] .modal-overlay:after  {
   }
 }
 
+
+/*on sale slider queries*/
+/* @media screen and (min-width:1381px) {
+  .favorite-products .cb-on-sale-slider .collection-list__item {
+    width:30%;
+  }
+} */
+@media (min-width:1081px) and (max-width:1380px) {
+  .favorite-products .cb-on-sale-slider .collection-list__item {
+    width:33.33333%;
+  }
+}
+@media (min-width:601px) and (max-width:1080px) {
+  .favorite-products .cb-on-sale-slider .collection-list__item {
+    width:50%;
+  }
+}
+@media screen and (max-width:600px) {
+  .favorite-products .cb-on-sale-slider .collection-list__item {
+    width:100%;
+  }
+}
 .pseudo-checked-swatch:after {
   border-radius: 1000px;
   display: block;
