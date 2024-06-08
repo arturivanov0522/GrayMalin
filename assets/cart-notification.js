@@ -14,6 +14,7 @@ class CartNotification extends HTMLElement {
 
   open() {
     this.notification.classList.add('animate', 'active');
+    this.classList.add('cart-modal-opened');
 
     this.notification.addEventListener(
       'transitionend',
@@ -29,6 +30,7 @@ class CartNotification extends HTMLElement {
 
   close() {
     this.notification.classList.remove('active');
+    this.classList.remove('cart-modal-opened');
     document.body.removeEventListener('click', this.onBodyClick);
 
     removeTrapFocus(this.activeElement);
