@@ -5,9 +5,7 @@
 {{ 'component-card.css' | asset_url | stylesheet_tag }}
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
 
-{% if section.settings.image_shape == 'blob' %}
-  {{ 'mask-blobs.css' | asset_url | stylesheet_tag }}
-{%- endif -%}
+{{  'custom-filters.css' | asset_url | stylesheet_tag }}
 
 {%- if section.settings.enable_quick_add -%}
   {{ 'quick-add.css' | asset_url | stylesheet_tag }}
@@ -34,7 +32,7 @@
   {%- paginate collection.products by section.settings.products_per_page -%}
     {% comment %} Sort is the first tabbable element when filter type is vertical {% endcomment %}
     {%- if section.settings.enable_sorting and section.settings.filter_type == 'vertical' -%}
-      <facet-filters-form class="facets facets-vertical-sort page-width small-hide no-js-hidden">
+      <facet-filters-form class="facets facets-vertical-sort full-width small-hide no-js-hidden">
         <form class="facets-vertical-form" id="FacetSortForm">
           <div class="facet-filters sorting caption">
             <div class="facet-filters__field">
@@ -99,6 +97,8 @@
       <script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
 
       {%- if collection.metafields.custom.filter_categories -%}
+
+
         <aside
           aria-labelledby="verticalTitle"
           class="facets-wrapper{% unless section.settings.enable_filtering %} facets-wrapper--no-filters{% endunless %}{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
@@ -130,6 +130,50 @@
             paginate: paginate
           %}
         </aside>
+
+
+        <details-modal class="collection-modal-block">
+          <details>
+            <summary
+              class="header__icon header__icon--search header__icon--summary focus-inset modal__toggle"
+              aria-haspopup="dialog"
+              aria-label="Filters"
+            >
+              <span>
+                {% comment %} <svg class="modal__toggle-open icon icon-search" aria-hidden="true" focusable="false">
+                  <use href="#icon-search">
+                </svg> {% endcomment %}
+                {% render 'icon-hamburger' %}
+                {% render 'icon-close' %}
+              </span>
+              <span class="search-icon-text">Filters</span>
+            </summary>
+            <div
+              class="modal__content gradient"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Filters"
+            >
+              <div class="modal-overlay"></div>
+
+              <div
+                class="collection-modal-content"
+                tabindex="-1"
+              >
+                
+                FILTERS GOES HERE NAHUI
+              
+              
+              </div>
+
+
+            </div>
+          </details>
+        </details-modal>
+
+
+
+
       {%- endif -%}
 
       <div
