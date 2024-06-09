@@ -47,6 +47,51 @@
     </form>
 </facet-filters-form>
 
+
+{% comment %} CUSTOM MENU HERE {% endcomment %}
+    <div class="filter-menu">
+      <ul
+          class=""
+        >
+      
+            <li>
+              <a
+                id=""
+                href="{{ childlink.url }}"
+                class="mega-menu__link mega-menu__link--level-2 link"
+              >
+                trending
+              </a>
+       
+                <ul class="list-unstyled" role="list">
+                    <li>
+                      <a id="" href="#" class="mega-menu__link link">
+                        new arrivals
+                      </a>
+                    </li>
+                    <li>
+                        <a id="" href="#" class="mega-menu__link link">
+                            popular destinations
+                        </a>
+                      </li>
+                      <li>
+                        <a id="" href="#" class="mega-menu__link link">
+                            best sellers
+                        </a>
+                      </li>
+                      <li>
+                        <a id="" href="#" class="mega-menu__link link">
+                            beach photography
+                        </a>
+                      </li>
+                </ul>
+ 
+            </li>
+
+        </ul>
+    </div>
+
+
 <div class="mobile-facets__main has-submenu gradient">
     {%- if enable_filtering -%}
         {%- for filter in results.filters -%}
