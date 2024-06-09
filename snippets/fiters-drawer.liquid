@@ -13,7 +13,7 @@
                         </a>
                     </facet-remove>
                 {%- endfor -%}
-
+                
                 {%- if filter.type == 'price_range' -%}
                     {%- if filter.min_value.value != null or filter.max_value.value != null -%}
                         <facet-remove>
@@ -142,7 +142,7 @@
                                             {% else %}
                                                 <span class="mobile-facets__highlight"></span>
 
-                                                <svg
+                                                {% comment %} <svg
                                                         width="1.6rem"
                                                         height="1.6rem"
                                                         viewBox="0 0 16 16"
@@ -150,7 +150,12 @@
                                                         focusable="false"
                                                 >
                                                     <rect width="16" height="16" stroke="currentColor" fill="none" stroke-width="1"></rect>
+                                                </svg> {% endcomment %}
+                                                <svg 
+                                                    width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M7.28516 14.126C6.31901 14.126 5.40983 13.9414 4.55762 13.5723C3.7054 13.2077 2.95345 12.6995 2.30176 12.0479C1.65462 11.3962 1.14648 10.6442 0.777344 9.79199C0.408203 8.93978 0.223633 8.0306 0.223633 7.06445C0.223633 6.09831 0.408203 5.18913 0.777344 4.33691C1.14648 3.4847 1.65462 2.73503 2.30176 2.08789C2.95345 1.4362 3.70312 0.925781 4.55078 0.556641C5.40299 0.1875 6.31217 0.00292969 7.27832 0.00292969C8.24902 0.00292969 9.16048 0.1875 10.0127 0.556641C10.8649 0.925781 11.6169 1.4362 12.2686 2.08789C12.9202 2.73503 13.4307 3.4847 13.7998 4.33691C14.1689 5.18913 14.3535 6.09831 14.3535 7.06445C14.3535 8.0306 14.1689 8.93978 13.7998 9.79199C13.4307 10.6442 12.9202 11.3962 12.2686 12.0479C11.6169 12.6995 10.8649 13.2077 10.0127 13.5723C9.16048 13.9414 8.2513 14.126 7.28516 14.126ZM7.28516 12.7314C8.07357 12.7314 8.80957 12.5856 9.49316 12.2939C10.1768 12.0023 10.7783 11.5967 11.2979 11.0771C11.8174 10.5576 12.223 9.95605 12.5146 9.27246C12.8063 8.58887 12.9521 7.85286 12.9521 7.06445C12.9521 6.2806 12.8063 5.54688 12.5146 4.86328C12.223 4.17513 11.8174 3.57129 11.2979 3.05176C10.7783 2.53223 10.1745 2.12663 9.48633 1.83496C8.80273 1.54329 8.06673 1.39746 7.27832 1.39746C6.49447 1.39746 5.75846 1.54329 5.07031 1.83496C4.38672 2.12663 3.78743 2.53223 3.27246 3.05176C2.75749 3.57129 2.35417 4.17513 2.0625 4.86328C1.77083 5.54688 1.625 6.2806 1.625 7.06445C1.625 7.85286 1.77083 8.58887 2.0625 9.27246C2.35417 9.95605 2.75749 10.5576 3.27246 11.0771C3.79199 11.5967 4.39355 12.0023 5.07715 12.2939C5.7653 12.5856 6.5013 12.7314 7.28516 12.7314Z" fill="#2E5C7C"/>
                                                 </svg>
+                                                    
 
                                                 <svg
                                                         aria-hidden="true"
@@ -191,13 +196,13 @@
                                     </facet-remove>
                                     <button
                                             type="button"
-                                            class="no-js-hidden button button--primary"
+                                            class="no-js-hidden button button--outline button--blue"
                                             onclick="this.closest('.mobile-facets__wrapper').querySelector('summary').click()"
                                     >
                                         {{ 'products.facets.apply' | t }}
                                     </button>
                                     <noscript
-                                    ><button class="button button--primary">
+                                    ><button class="button button--outline button--blue">
                                             {{ 'products.facets.apply' | t }}
                                         </button></noscript
                                     >
@@ -312,13 +317,13 @@
                                 </facet-remove>
                                 <button
                                         type="button"
-                                        class="no-js-hidden button button--primary"
+                                        class="no-js-hidden button button--outline button--blue"
                                         onclick="this.closest('.mobile-facets__wrapper').querySelector('summary').click()"
                                 >
                                     {{ 'products.facets.apply' | t }}
                                 </button>
                                 <noscript
-                                ><button class="button button--primary">
+                                ><button class="button button--outline button--blue">
                                         {{ 'products.facets.apply' | t }}
                                     </button></noscript
                                 >
@@ -329,7 +334,7 @@
         {%- endfor -%}
     {%- endif -%}
 
-    {%- if enable_sorting -%}
+    {% comment %} {%- if enable_sorting -%}
         <div
                 class="mobile-facets__details js-filter{% if filter_type == 'drawer' %} medium-hide large-up-hide{% endif %}"
                 data-index="mobile-{{ forloop.index }}"
@@ -360,9 +365,9 @@
                 </div>
             </div>
         </div>
-    {%- endif -%}
+    {%- endif -%} {% endcomment %}
 
-    <div class="mobile-facets__footer">
+    <div class="mobile-facets__footer fixed-button-footer">
         <facet-remove class="mobile-facets__clear-wrapper">
             <a href="{{ results_url }}" class="mobile-facets__clear underlined-link">
                 {{- 'products.facets.clear_all' | t -}}
@@ -370,13 +375,13 @@
         </facet-remove>
         <button
                 type="button"
-                class="no-js-hidden button button--primary"
+                class="no-js-hidden  button button--outline button--blue"
                 onclick="this.closest('.mobile-facets__wrapper').querySelector('summary').click()"
         >
             {{ 'products.facets.apply' | t }}
         </button>
         <noscript
-        ><button class="button button--primary">{{ 'products.facets.apply' | t }}</button></noscript
+        ><button class="button button--outline button--blue">{{ 'products.facets.apply' | t }}</button></noscript
         >
     </div>
 </div>
