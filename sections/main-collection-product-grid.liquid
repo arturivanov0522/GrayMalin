@@ -132,7 +132,7 @@
         </aside>
 
 
-        <details-modal class="collection-modal-block">
+        <details-modal class="collection-modal-block modal-filter">
           <details>
             <summary
               class="header__icon header__icon--search header__icon--summary focus-inset modal__toggle"
@@ -166,6 +166,47 @@
               
               </div>
 
+
+            </div>
+          </details>
+        </details-modal>
+
+
+
+
+
+        <details-modal class="collection-modal-block sort-modal">
+          <details>
+            <summary
+              class="header__icon header__icon--search header__icon--summary focus-inset modal__toggle"
+              aria-haspopup="dialog"
+              aria-label="Sort"
+            >
+              <span>
+                {% comment %} <svg class="modal__toggle-open icon icon-search" aria-hidden="true" focusable="false">
+                  <use href="#icon-search">
+                </svg> {% endcomment %}
+                {% render 'icon-hamburger' %}
+                {% render 'icon-close' %}
+              </span>
+              <span class="search-icon-text">Sort</span>
+            </summary>
+            <div
+              class="modal__content gradient"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Sort"
+            >
+              <div class="modal-overlay"></div>
+
+              <div
+                class="collection-modal-content"
+                tabindex="-1"
+              >
+                
+                SORT GOES HERE NAHUI
+              
+              </div>
 
             </div>
           </details>
