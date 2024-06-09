@@ -162,7 +162,7 @@
             $('.main-product-gallery').slick({
               slidesToShow: 1,
               slidesToScroll: 1,
-              arrows: false,
+              arrows: true,
               fade: false,
               asNavFor: '.main-thubnails',
               responsive: [
@@ -170,7 +170,8 @@
                   breakpoint: 767,
                   settings: {
                     slidesToShow: 1,
-                    dots: true
+                    dots: true,
+                    arrows: false
                   }
                 }
               ]
