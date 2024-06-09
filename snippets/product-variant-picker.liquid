@@ -14,13 +14,13 @@
     {%- assign title_downcased = product.title | downcase -%}
     {%- if title_downcased contains 'pillow' -%}
       {%- assign pillow_collection = collections['pillows-home-products'].products -%}
-      Select Pattern:
-      <div style="display:grid;row-gap:10px;column-gap:10px;grid-template-columns:repeat(5, minmax(0, 1fr));max-width:210px;">
-        {% assign styles = 'width:30px;height:30px;border-radius:30px;overflow:hidden;display:block;' %}
+      <legend class="form__label">Select Pattern:</legend>
+      <div class="product-image-swatches" style="display:grid;row-gap:10px;column-gap:10px;grid-template-columns:repeat(5, minmax(0, 1fr));max-width:210px;">
+        {% assign styles = 'width:30px;height:30px;border-radius:30px;display:block;' %}
         {% assign styles_img = 'object-fit:cover;width:100%;height:100%;' %}
         {%- for pillow_product in pillow_collection -%}
           {% if pillow_product.title == product.title %}
-            <span style="{{styles}}border:4px solid;">
+            <span style="{{styles}} " class="{% if pillow_product.handle == product.handle %} active {% endif %}">
               <img src="{{ pillow_product.images[4] | img_url: '512x' }}" alt="" style="{{styles_img}}" />
             </span>
           {% else %}
@@ -30,6 +30,7 @@
           {% endif %}
         {%- endfor -%}
       </div>
+      <div class="swatches-title">{{ product.title | remove: ' Pillow' }}</div>
     {%- endif -%}
 
     <variant-radios
