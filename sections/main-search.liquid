@@ -73,65 +73,65 @@
           {{- 'general.search.search' | t -}}
         {%- endif -%}
       </h1>
-      <div class="template-search__search">
-        {%- if settings.predictive_search_enabled -%}
-          <predictive-search data-loading-text="{{ 'accessibility.loading' | t }}">
-        {%- endif -%}
-        <main-search>
-          <form action="{{ routes.search_url }}" method="get" role="search" class="search">
-            <div class="field">
-              <input
-                class="search__input field__input"
-                id="Search-In-Template"
-                type="search"
-                name="q"
-                value="{{ search.terms | escape }}"
-                placeholder="{{ 'general.search.search' | t }}"
-                {%- if settings.predictive_search_enabled -%}
-                  role="combobox"
-                  aria-expanded="false"
-                  aria-owns="predictive-search-results"
-                  aria-controls="predictive-search-results"
-                  aria-haspopup="listbox"
-                  aria-autocomplete="list"
-                  autocorrect="off"
-                  autocomplete="off"
-                  autocapitalize="off"
-                  spellcheck="false"
-                {%- endif -%}
-              >
-              <label class="field__label" for="Search-In-Template">{{ 'general.search.search' | t }}</label>
-              <input name="options[prefix]" type="hidden" value="last">
-
-              {%- if settings.predictive_search_enabled -%}
-                <div class="predictive-search predictive-search--search-template" tabindex="-1" data-predictive-search>
-                  {%- render 'loading-spinner', class: 'predictive-search__loading-state' -%}
-                </div>
-
-                <span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>
-              {%- endif -%}
-
-              <button
-                type="reset"
-                class="reset__button field__button{% if search.terms == blank %} hidden{% endif %}"
-                aria-label="{{ 'general.search.reset' | t }}"
-              >
-                <svg class="icon icon-close" aria-hidden="true" focusable="false">
-                  <use xlink:href="#icon-reset">
-                </svg>
-              </button>
-              <button type="submit" class="search__button field__button" aria-label="{{ 'general.search.search' | t }}">
-                <svg class="icon icon-search" aria-hidden="true" focusable="false">
-                  <use xlink:href="#icon-search">
-                </svg>
-              </button>
-            </div>
-          </form>
-        </main-search>
-        {%- if settings.predictive_search_enabled -%}
-          </predictive-search>
-        {%- endif -%}
-      </div>
+      {% comment %}<div class="template-search__search">{% endcomment %}
+        {% comment %}{%- if settings.predictive_search_enabled -%}{% endcomment %}
+          {% comment %}<predictive-search data-loading-text="{{ 'accessibility.loading' | t }}">{% endcomment %}
+        {% comment %}{%- endif -%}{% endcomment %}
+        {% comment %}<main-search>{% endcomment %}
+          {% comment %}<form action="{{ routes.search_url }}" method="get" role="search" class="search">{% endcomment %}
+            {% comment %}<div class="field">{% endcomment %}
+              {% comment %}<input{% endcomment %}
+                {% comment %}class="search__input field__input"{% endcomment %}
+                {% comment %}id="Search-In-Template"{% endcomment %}
+                {% comment %}type="search"{% endcomment %}
+                {% comment %}name="q"{% endcomment %}
+                {% comment %}value="{{ search.terms | escape }}"{% endcomment %}
+                {% comment %}placeholder="{{ 'general.search.search' | t }}"{% endcomment %}
+                {% comment %}{%- if settings.predictive_search_enabled -%}{% endcomment %}
+                  {% comment %}role="combobox"{% endcomment %}
+                  {% comment %}aria-expanded="false"{% endcomment %}
+                  {% comment %}aria-owns="predictive-search-results"{% endcomment %}
+                  {% comment %}aria-controls="predictive-search-results"{% endcomment %}
+                  {% comment %}aria-haspopup="listbox"{% endcomment %}
+                  {% comment %}aria-autocomplete="list"{% endcomment %}
+                  {% comment %}autocorrect="off"{% endcomment %}
+                  {% comment %}autocomplete="off"{% endcomment %}
+                  {% comment %}autocapitalize="off"{% endcomment %}
+                  {% comment %}spellcheck="false"{% endcomment %}
+                {% comment %}{%- endif -%}{% endcomment %}
+              {% comment %}>{% endcomment %}
+              {% comment %}<label class="field__label" for="Search-In-Template">{{ 'general.search.search' | t }}</label>{% endcomment %}
+              {% comment %}<input name="options[prefix]" type="hidden" value="last">{% endcomment %}
+{% comment %}{% endcomment %}
+              {% comment %}{%- if settings.predictive_search_enabled -%}{% endcomment %}
+                {% comment %}<div class="predictive-search predictive-search--search-template" tabindex="-1" data-predictive-search>{% endcomment %}
+                  {% comment %}{%- render 'loading-spinner', class: 'predictive-search__loading-state' -%}{% endcomment %}
+                {% comment %}</div>{% endcomment %}
+{% comment %}{% endcomment %}
+                {% comment %}<span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>{% endcomment %}
+              {% comment %}{%- endif -%}{% endcomment %}
+{% comment %}{% endcomment %}
+              {% comment %}<button{% endcomment %}
+                {% comment %}type="reset"{% endcomment %}
+                {% comment %}class="reset__button field__button{% if search.terms == blank %} hidden{% endif %}"{% endcomment %}
+                {% comment %}aria-label="{{ 'general.search.reset' | t }}"{% endcomment %}
+              {% comment %}>{% endcomment %}
+                {% comment %}<svg class="icon icon-close" aria-hidden="true" focusable="false">{% endcomment %}
+                  {% comment %}<use xlink:href="#icon-reset">{% endcomment %}
+                {% comment %}</svg>{% endcomment %}
+              {% comment %}</button>{% endcomment %}
+              {% comment %}<button type="submit" class="search__button field__button" aria-label="{{ 'general.search.search' | t }}">{% endcomment %}
+                {% comment %}<svg class="icon icon-search" aria-hidden="true" focusable="false">{% endcomment %}
+                  {% comment %}<use xlink:href="#icon-search">{% endcomment %}
+                {% comment %}</svg>{% endcomment %}
+              {% comment %}</button>{% endcomment %}
+            {% comment %}</div>{% endcomment %}
+          {% comment %}</form>{% endcomment %}
+        {% comment %}</main-search>{% endcomment %}
+        {% comment %}{%- if settings.predictive_search_enabled -%}{% endcomment %}
+          {% comment %}</predictive-search>{% endcomment %}
+        {% comment %}{%- endif -%}{% endcomment %}
+      {% comment %}</div>{% endcomment %}
       {%- if search.performed -%}
         {%- unless section.settings.enable_filtering or section.settings.enable_sorting -%}
           {%- if search.results_count > 0 -%}
