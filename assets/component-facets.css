@@ -881,13 +881,18 @@ details.menu-opening .mobile-facets__close svg {
   flex-direction: column;
 }
 
-#main-collection-filters .mobile-facets__submenu {
+.collection-section-tpl .mobile-facets__submenu {
   position: relative;
   top: unset;
   bottom: unset;
   left: unset;
   z-index: 2;
   transform: unset;
+}
+
+.collection-section-tpl .collection-modal-block .mobile-facets__submenu {
+  position: absolute;
+  visibility: visible;
 }
 
 .js details[open] > .mobile-facets__submenu {
