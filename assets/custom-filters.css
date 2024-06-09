@@ -1,0 +1,35 @@
+.collection-modal-block {
+    position:relative;
+    width:100%;
+}
+.collection-modal-block .modal-overlay {
+    position:absolute;
+    width:100%;
+    top:0;
+    left:0;
+    height:100%;
+}
+.collection-modal-block .modal__content {
+    background-color: transparent;
+}
+.collection-modal-block {}
+
+.collection-modal-block .modal__content {
+    top: 44px;
+    padding:0
+}
+
+.collection-modal-content {
+    position: absolute;
+    top: 0px;
+    background-color: #fff;
+    padding: 10px;
+    width: 100%;
+    max-width: 364px;
+}
+.modal-filter .collection-modal-content {
+    left: 0;
+}
+.sort-modal .collection-modal-content {
+    right: 0;
+}

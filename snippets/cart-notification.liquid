@@ -20,9 +20,9 @@
       tabindex="-1"
     >
       <div class="cart-notification__header">
-        <h2 class="cart-notification__heading caption-large text-body">
-          {%- render 'icon-checkmark' -%}
-          {{ 'general.cart.item_added' | t }}
+        <h2 class="cart-notification__heading">
+          {% comment %} {{ 'general.cart.item_added' | t }} {% endcomment %}
+          Added to your bag...
         </h2>
         <button
           type="button"
@@ -33,22 +33,26 @@
             <use href="#icon-close">
           </svg>
         </button>
+
       </div>
+      
+
       <div id="cart-notification-product" class="cart-notification-product"></div>
       <div class="cart-notification__links">
         <a
           href="{{ routes.cart_url }}"
           id="cart-notification-button"
-          class="button button--secondary button--full-width"
+          class="button button--primary"
         >
-          {{- 'general.cart.view_empty_cart' | t -}}
+          {% comment %} {{- 'general.cart.view_empty_cart' | t -}} {% endcomment %}
+          View Bag
         </a>
-        <form action="{{ routes.cart_url }}" method="post" id="cart-notification-form">
+        {% comment %} <form action="{{ routes.cart_url }}" method="post" id="cart-notification-form">
           <button class="button button--primary button--full-width" name="checkout">
             {{ 'sections.cart.checkout' | t }}
           </button>
-        </form>
-        <button type="button" class="link button-label">{{ 'general.continue_shopping' | t }}</button>
+        </form> {% endcomment %}
+        <button type="button" class="link button-label">{{ 'general.continue_shopping' | t }} > </button>
       </div>
     </div>
   </div>
