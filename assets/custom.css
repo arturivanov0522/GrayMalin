@@ -1251,6 +1251,12 @@ body, html {
   content:'Anti-glare';
   display:inline-block;
  }
+.address-item .option-glare .input-block input + label:before {
+  content:'';
+}
+#AddAddress .option-glare .input-block input + label:before {
+  content:'';
+}
  #anti-glare:disabled + label {
   color:#b0b0b0;
   cursor: not-allowed;
