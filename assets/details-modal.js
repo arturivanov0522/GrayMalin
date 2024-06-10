@@ -6,7 +6,10 @@ class DetailsModal extends HTMLElement {
 
     this.detailsContainer.addEventListener('keyup', (event) => event.code.toUpperCase() === 'ESCAPE' && this.close());
     this.summaryToggle.addEventListener('click', this.onSummaryClick.bind(this));
-    this.querySelector('button[type="button"]').addEventListener('click', this.close.bind(this));
+
+    if (this.querySelector('button[type="button"]') !== null) {
+      this.querySelector('button[type="button"]').addEventListener('click', this.close.bind(this));
+    }
 
     this.summaryToggle.setAttribute('role', 'button');
   }
@@ -21,7 +24,15 @@ class DetailsModal extends HTMLElement {
   }
 
   onBodyClick(event) {
-    if (!this.contains(event.target) || event.target.classList.contains('modal-overlay')) this.close(false);
+    if (!event.target.classList.contains('mobile-facets__checkbox')) {
+      if (!this.contains(event.target) || event.target.classList.contains('modal-overlay')) this.close(false);
+    } else {
+      // let label = event.target.parentElement;
+      // let labelReal = document.querySelector('.js-collection-modal-content [for="'+ label.getAttribute('for') + '"]');
+      //
+      // labelReal.classList.add('active');
+      // labelReal.querySelector('input').setAttribute('checked', true);
+    }
   }
 
   open(event) {
@@ -29,6 +40,21 @@ class DetailsModal extends HTMLElement {
     event.target.closest('details').setAttribute('open', true);
     document.body.addEventListener('click', this.onBodyClickEvent);
     document.body.classList.add('overflow-hidden');
+
+    const isCollectionFilter = this.classList.contains('js-collection-modal-block');
+    if (isCollectionFilter) {
+      const filterBarEl = this.querySelector('.js-collection-modal-content');
+      const filterFooterEl = this.querySelector('.js-mobile-facets__footer');
+
+      if (filterBarEl !== null && filterFooterEl !== null) {
+        const filterBarElSizes = filterBarEl.getBoundingClientRect();
+        const filterFooterElSizes = filterFooterEl.getBoundingClientRect();
+
+        let diff = filterBarElSizes.top + filterFooterElSizes.height;
+
+        filterBarEl.style.setProperty('height', 'calc(100vh - ' + diff + 'px)');
+      }
+    }
 
     trapFocus(
       this.detailsContainer.querySelector('[tabindex="-1"]'),
