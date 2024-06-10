@@ -9,6 +9,10 @@ class PredictiveSearch extends SearchForm {
     this.searchTerm = '';
 
     this.setupEventListeners();
+
+    this.allPredictiveSearchInstances.forEach((predictiveSearchInstance) => {
+      predictiveSearchInstance.cachedResults[''] = document.querySelector('.js-default-state.hidden').innerHTML;
+    });
   }
 
   setupEventListeners() {
@@ -38,10 +42,10 @@ class PredictiveSearch extends SearchForm {
 
     this.searchTerm = newSearchTerm;
 
-    if (!this.searchTerm.length) {
-      this.close(true);
-      return;
-    }
+    // if (!this.searchTerm.length) {
+    //   this.close(true);
+    //   return;
+    // }
 
     this.getSearchResults(this.searchTerm);
   }
