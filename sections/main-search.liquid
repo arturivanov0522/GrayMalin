@@ -46,7 +46,17 @@
 {%- liquid
   assign sort_by = search.sort_by | default: search.default_sort_by
   assign terms = search.terms | escape
-  assign search_url = '?q=' | append: terms | append: '&options%5Bprefix%5D=last&sort_by=' | append: sort_by
+  assign search_url = '?q=' | append: terms | append: '&options%5Bprefix%5D=last&type=product&sort_by=' | append: sort_by
+  assign search_art_url = '?q=' | append: terms | append: '&options%5Bprefix%5D=last&type=article&sort_by=' | append: sort_by
+  assign is_product_search = false
+  assign is_article_search = false
+
+  if search.types contains 'product'
+    assign is_product_search = true
+  endif
+  if search.types contains 'article'
+    assign is_article_search = true
+  endif
 -%}
 
 {%- style -%}
@@ -61,77 +71,95 @@
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
   }
+
+  .cb-nav-items-container {
+    text-align: center;
+  }
+  .cb-search-nav-item {
+    font-size: 12px !important;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgb(102 106 104 / 1);
+    text-decoration: none;
+  }
+  .cb-nav-items-container .cb-search-nav-item:last-child {
+    margin-left: 30px;
+  }
+  .cb-search-nav-item.active {
+    text-decoration: underline;
+  }
 {%- endstyle -%}
+
+{%-
+  render 'page-header',
+  image: shop.metafields.global.search_img.value,
+  title: 'Search',
+  subheader: false
+-%}
 
 {% paginate search.results by 24 %}
   <div class="template-search{% unless search.performed and search.results_count > 0 %} template-search--empty{% endunless %} section-{{ section.id }}-padding">
     <div class="template-search__header page-width{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
-      <h1 class="h2 center">
-        {%- if search.performed -%}
-          {{- 'templates.search.title' | t -}}
-        {%- else -%}
-          {{- 'general.search.search' | t -}}
-        {%- endif -%}
-      </h1>
-      {% comment %}<div class="template-search__search">{% endcomment %}
-        {% comment %}{%- if settings.predictive_search_enabled -%}{% endcomment %}
-          {% comment %}<predictive-search data-loading-text="{{ 'accessibility.loading' | t }}">{% endcomment %}
-        {% comment %}{%- endif -%}{% endcomment %}
-        {% comment %}<main-search>{% endcomment %}
-          {% comment %}<form action="{{ routes.search_url }}" method="get" role="search" class="search">{% endcomment %}
-            {% comment %}<div class="field">{% endcomment %}
-              {% comment %}<input{% endcomment %}
-                {% comment %}class="search__input field__input"{% endcomment %}
-                {% comment %}id="Search-In-Template"{% endcomment %}
-                {% comment %}type="search"{% endcomment %}
-                {% comment %}name="q"{% endcomment %}
-                {% comment %}value="{{ search.terms | escape }}"{% endcomment %}
-                {% comment %}placeholder="{{ 'general.search.search' | t }}"{% endcomment %}
-                {% comment %}{%- if settings.predictive_search_enabled -%}{% endcomment %}
-                  {% comment %}role="combobox"{% endcomment %}
-                  {% comment %}aria-expanded="false"{% endcomment %}
-                  {% comment %}aria-owns="predictive-search-results"{% endcomment %}
-                  {% comment %}aria-controls="predictive-search-results"{% endcomment %}
-                  {% comment %}aria-haspopup="listbox"{% endcomment %}
-                  {% comment %}aria-autocomplete="list"{% endcomment %}
-                  {% comment %}autocorrect="off"{% endcomment %}
-                  {% comment %}autocomplete="off"{% endcomment %}
-                  {% comment %}autocapitalize="off"{% endcomment %}
-                  {% comment %}spellcheck="false"{% endcomment %}
-                {% comment %}{%- endif -%}{% endcomment %}
-              {% comment %}>{% endcomment %}
+
+      <div class="search-container">
+        <div class="search-field">
+          <form action="{{ routes.search_url }}" method="get" role="search" class="search">
+            <div class="field">
+              <input
+                class="search__input field__input"
+                id="Search-In-Template"
+                type="search"
+                name="q"
+                value="{{ search.terms | escape }}"
+                placeholder="{{ 'general.search.search' | t }}"
+                {%- if settings.predictive_search_enabled -%}
+                  role="combobox"
+                  aria-expanded="false"
+                  aria-owns="predictive-search-results"
+                  aria-controls="predictive-search-results"
+                  aria-haspopup="listbox"
+                  aria-autocomplete="list"
+                  autocorrect="off"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                {%- endif -%}
+              >
               {% comment %}<label class="field__label" for="Search-In-Template">{{ 'general.search.search' | t }}</label>{% endcomment %}
-              {% comment %}<input name="options[prefix]" type="hidden" value="last">{% endcomment %}
-{% comment %}{% endcomment %}
-              {% comment %}{%- if settings.predictive_search_enabled -%}{% endcomment %}
-                {% comment %}<div class="predictive-search predictive-search--search-template" tabindex="-1" data-predictive-search>{% endcomment %}
-                  {% comment %}{%- render 'loading-spinner', class: 'predictive-search__loading-state' -%}{% endcomment %}
-                {% comment %}</div>{% endcomment %}
-{% comment %}{% endcomment %}
-                {% comment %}<span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>{% endcomment %}
-              {% comment %}{%- endif -%}{% endcomment %}
-{% comment %}{% endcomment %}
-              {% comment %}<button{% endcomment %}
-                {% comment %}type="reset"{% endcomment %}
-                {% comment %}class="reset__button field__button{% if search.terms == blank %} hidden{% endif %}"{% endcomment %}
-                {% comment %}aria-label="{{ 'general.search.reset' | t }}"{% endcomment %}
-              {% comment %}>{% endcomment %}
-                {% comment %}<svg class="icon icon-close" aria-hidden="true" focusable="false">{% endcomment %}
-                  {% comment %}<use xlink:href="#icon-reset">{% endcomment %}
-                {% comment %}</svg>{% endcomment %}
-              {% comment %}</button>{% endcomment %}
-              {% comment %}<button type="submit" class="search__button field__button" aria-label="{{ 'general.search.search' | t }}">{% endcomment %}
-                {% comment %}<svg class="icon icon-search" aria-hidden="true" focusable="false">{% endcomment %}
-                  {% comment %}<use xlink:href="#icon-search">{% endcomment %}
-                {% comment %}</svg>{% endcomment %}
-              {% comment %}</button>{% endcomment %}
-            {% comment %}</div>{% endcomment %}
-          {% comment %}</form>{% endcomment %}
-        {% comment %}</main-search>{% endcomment %}
-        {% comment %}{%- if settings.predictive_search_enabled -%}{% endcomment %}
-          {% comment %}</predictive-search>{% endcomment %}
-        {% comment %}{%- endif -%}{% endcomment %}
-      {% comment %}</div>{% endcomment %}
+              <input name="options[prefix]" type="hidden" value="last">
+
+              {%- if is_product_search == true -%}
+                <input type="hidden" name="type" value="product">
+              {%- else -%}
+                <input type="hidden" name="type" value="article">
+              {%- endif -%}
+
+              <button
+                type="reset"
+                class="reset__button field__button{% if search.terms == blank %} hidden{% endif %}"
+                aria-label="{{ 'general.search.reset' | t }}"
+              >
+                <svg class="icon icon-close" aria-hidden="true" focusable="false">
+                  <use xlink:href="#icon-reset">
+                </svg>
+              </button>
+              <button type="submit" class="search__button field__button" aria-label="{{ 'general.search.search' | t }}">
+                <svg class="icon icon-search" aria-hidden="true" focusable="false">
+                  <use xlink:href="#icon-search">
+                </svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="cb-nav-items-container" >
+        <span><a class="link cb-search-nav-item{% if is_product_search %} active{% endif %}" href="{{ search_url }}" >Photography & Products</a></span>
+        <span><a class="link cb-search-nav-item{% if is_article_search %} active{% endif %}" href="{{ search_art_url }}">Lifestyle Content</a></span>
+      </div>
+
       {%- if search.performed -%}
         {%- unless section.settings.enable_filtering or section.settings.enable_sorting -%}
           {%- if search.results_count > 0 -%}
@@ -229,13 +257,16 @@
             </aside>
           {%- endif -%}
         {%- endif -%}
-        <div class="product-grid-container" id="ProductGridContainer">
+
+        <div
+          class="product-grid-container{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+          id="ProductGridContainer"
+          {% if settings.animations_reveal_on_scroll %}
+            data-cascade
+          {% endif %}
+        >
           {%- if search.results.size == 0 and search.filters != empty -%}
-            <div
-              class="template-search__results collection collection--empty{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
-              id="product-grid"
-              data-id="{{ section.id }}"
-            >
+            <div class="collection collection--empty page-width" id="product-grid" data-id="{{ section.id }}">
               <div class="loading-overlay gradient"></div>
               <div class="title-wrapper center">
                 <h2 class="title title--primary">
@@ -249,79 +280,92 @@
               </div>
             </div>
           {%- else -%}
-            <div
-              class="template-search__results collection{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
-              id="product-grid"
-              data-id="{{ section.id }}"
-            >
-              <div class="loading-overlay gradient"></div>
-              <ul
-                class="grid product-grid  grid--{{ section.settings.columns_mobile }}-col-tablet-down grid--{{ section.settings.columns_desktop }}-col-desktop"
-                role="list"
+            <div class="multicolumn grid-block gradient background-1 no-heading">
+              <div
+                class="collection full-width section-{{ section.id }}-padding isolate{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                {% if settings.animations_reveal_on_scroll %}
+                  data-cascade
+                {% endif %}
               >
-                {%- for item in search.results -%}
-                  {% assign lazy_load = false %}
-                  {%- if forloop.index > 2 -%}
-                    {%- assign lazy_load = true -%}
-                  {%- endif -%}
+                <div class="loading-overlay gradient"></div>
+                <ul
+                  class="grid-lines multicolumn-list contains-content-container grid grid--{{ section.settings.columns_mobile }}-col-tablet-down grid--{{ section.settings.columns_desktop }}-col-desktop"
+                  id="product-grid"
+                  data-id="{{ section.id }}"
+                  role="list"
+                >
+                  {%- for item in search.results -%}
+                    {% assign lazy_load = false %}
+                    {%- if forloop.index > 2 -%}
+                      {%- assign lazy_load = true -%}
+                    {%- endif -%}
 
-                  <li
-                    class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
-                    {% if settings.animations_reveal_on_scroll %}
-                      data-cascade
-                    {% endif %}
-                  >
-                    {%- case item.object_type -%}
-                      {%- when 'product' -%}
-                        {%- capture product_settings -%}{%- if section.settings.product_show_vendor -%}vendor,{%- endif -%}title,price{%- endcapture -%}
-                        {% render 'card-product',
-                          card_product: item,
-                          media_aspect_ratio: section.settings.image_ratio,
-                          image_shape: section.settings.image_shape,
-                          show_secondary_image: section.settings.show_secondary_image,
-                          show_vendor: section.settings.show_vendor,
-                          show_rating: section.settings.show_rating,
-                          lazy_load: lazy_load
-                        %}
-                      {%- when 'article' -%}
-                        {% render 'article-card',
-                          article: item,
-                          show_image: true,
-                          show_date: section.settings.article_show_date,
-                          show_author: section.settings.article_show_author,
-                          show_badge: true,
-                          media_aspect_ratio: 1,
-                          lazy_load: lazy_load
-                        %}
-                      {%- when 'page' -%}
-                        <div class="article-card-wrapper card-wrapper underline-links-hover">
-                          <div
-                            class="card card--card card--text ratio color-{{ settings.blog_card_color_scheme }}"
-                            style="--ratio-percent: 100%;"
-                          >
-                            <div class="card__content">
-                              <div class="card__information">
-                                <h3 class="card__heading">
-                                  <a href="{{ item.url }}" class="full-unstyled-link">
-                                    {{ item.title | truncate: 50 | escape }}
-                                  </a>
-                                </h3>
-                              </div>
-                              <div class="card__badge {{ settings.badge_position }}">
-                                <span class="badge color-{{ settings.color_schemes | first }}">
-                                  {{- 'templates.search.page' | t -}}
-                                </span>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                    {%- endcase -%}
-                  </li>
-                {%- endfor -%}
-              </ul>
-              {%- if paginate.pages > 1 -%}
-                {% render 'pagination', paginate: paginate %}
-              {%- endif -%}
+                    {%- liquid
+                      assign is_framing = false
+                      if item.metafields['Photography Data']['Orientation']
+                        assign is_framing = true
+                      endif
+                    -%}
+                    <li
+                      id="Slide-{{ section.id }}-{{ forloop.index }}"
+                      class="multicolumn-list__item {% if is_framing %} frame-product {% else %} default-product {% endif %}  product-block grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                      {% if settings.animations_reveal_on_scroll %}
+                        data-cascade
+                        style="--animation-order: {{ forloop.index }};"
+                      {% endif %}
+                    >
+                      <div
+                        class="scroll-trigger animate--slide-in"
+                        data-cascade
+                        style="--animation-order: {{ forloop.index }};"
+                      >
+                      {%- case item.object_type -%}
+                        {%- when 'product' -%}
+                          {%- liquid
+                            assign is_vertical = false
+                            if item.metafields['Photography Data']['Orientation']
+                              if item.metafields['Photography Data']['Orientation'] == 'vertical'
+                                assign is_vertical = true
+                              endif
+                            endif
+
+                            assign arrangement = 'default'
+                            if item.metafields['Photography Data']['Panel Arrangement']
+                              assign arrangement = item.metafields['Photography Data']['Panel Arrangement']
+                            endif
+                          -%}
+                          {% render 'card-product',
+                            card_product: item,
+                            media_aspect_ratio: section.settings.image_ratio,
+                            image_shape: section.settings.image_shape,
+                            show_secondary_image: section.settings.show_secondary_image,
+                            show_vendor: section.settings.show_vendor,
+                            show_rating: section.settings.show_rating,
+                            lazy_load: lazy_load,
+                            show_quick_add: section.settings.enable_quick_add,
+                            section_id: section.id,
+                            vertical_image: is_vertical,
+                            arrangement: arrangement
+                          %}
+                        {%- when 'article' -%}
+                          {% render 'article-card',
+                            article: item,
+                            show_image: true,
+                            show_date: section.settings.article_show_date,
+                            show_author: section.settings.article_show_author,
+                            show_badge: false,
+                            media_aspect_ratio: 1,
+                            lazy_load: lazy_load
+                          %}
+                      {%- endcase -%}
+                      </div>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+                {%- if paginate.pages > 1 -%}
+                  {% render 'pagination', paginate: paginate %}
+                {%- endif -%}
+              </div>
             </div>
           {%- endif -%}
         </div>
@@ -337,7 +381,7 @@
 {
   "name": "t:sections.main-search.name",
   "tag": "section",
-  "class": "section",
+  "class": "section js-search-section",
   "settings": [
     {
       "type": "range",
