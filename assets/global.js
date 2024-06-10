@@ -1235,6 +1235,14 @@ class VariantSelects extends HTMLElement {
           }
         }
 
+        const optionLabelsDestination = document.querySelectorAll(`legend.form__label`);
+        const optionLabelsSource = html.querySelectorAll(`legend.form__label`);
+        if (optionLabelsSource.length > 0 && optionLabelsDestination.length > 0 && (optionLabelsSource.length === optionLabelsDestination.length)) {
+          for (let i = 0; i < optionLabelsDestination.length; i++) {
+            optionLabelsDestination[i].innerHTML = optionLabelsSource[i].innerHTML;
+          }
+        }
+
         const sizePricesDestination = document.getElementsByClassName(`frame-option`);
         const sizePricesSource = html.getElementsByClassName(
             `frame-option`
