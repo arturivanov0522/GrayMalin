@@ -655,16 +655,24 @@
             </div>
             <div class="gift-note-form-container">
                 {%- assign gift_note = '' -%}
+                {%- assign gift_char_size = 0 -%}
                 {%- for property in item.properties -%}
                     {%- if property.first == 'Gift Note' -%}
                         {%- assign gift_note = property.last -%}
+                        {%- assign gift_char_size = gift_note.size -%}
                     {%- endif -%}
                 {%- endfor -%}
-                <div class="char-counter"><span>0</span>/5000</div>
+                <div class="char-counter"><span>{{ gift_char_size }}</span>/5000</div>
                 <textarea class="gift-note-input" id="gift-note-input-{{ item.key }}" maxlength="5000"  placeholder="Insert your note here">{{ gift_note }}</textarea>
                 <button class="note-button" id="gift-note-apply-{{ item.key }}" href="#" disabled>Save Note</button>
             </div>
         </div>
     {% endunless %}
+
+        {%- for property in item.properties -%}
+            {%- if property.first == 'Gift Note' -%}
+                <div class="gift-message-lbl">{{ property.last }}</div>
+            {%- endif -%}
+        {%- endfor -%}
     </td>
 </tr>
