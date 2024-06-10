@@ -162,6 +162,15 @@ class FacetFiltersForm extends HTMLElement {
       document.querySelector(selector).innerHTML = html.querySelector(selector).innerHTML;
     });
 
+    const facetPillsDestination = document.querySelectorAll(`.FacetFiltersPillsForm`);
+    const facetPillsSource = html.querySelectorAll(`.FacetFiltersPillsForm`);
+    if (facetPillsSource.length > 0 && facetPillsDestination.length > 0 && (facetPillsSource.length === facetPillsDestination.length)) {
+      for (let i = 0; i < facetPillsDestination.length; i++) {
+        facetPillsDestination[i].innerHTML = facetPillsSource[i].innerHTML;
+      }
+    }
+
+
     html.querySelectorAll('.facets__label').forEach(function (el) {
       if (!el.classList.contains('js-facets__label')) {
         let jsLabel = document.querySelector('.js-collection-modal-content label[for="' + el.getAttribute('for') + '"]');

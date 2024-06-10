@@ -134,7 +134,7 @@
 
         <div class="filter-sort-section">
           <div id="FacetFiltersFormMobile" class="filter-sort-container">
-            <details-modal class="collection-modal-block js-collection-modal-block modal-filter">
+            <details-modal class="collection-modal-block js-collection-modal-block modal-filter" style="display: flex;">
               <details>
                 <summary
                   class="header__icon header__icon--search header__icon--summary focus-inset modal__toggle"
@@ -188,6 +188,31 @@
 
                 </div>
               </details>
+              <span class="small-hide desktop-filter-pills">
+                  <form id="FacetFiltersPillsForm" class="facets__form FacetFiltersPillsForm FacetFiltersPillsForm-desktop">
+                    <div class="active-facets active-facets-desktop">
+                      {%- for filter in collection.filters -%}
+                        {%- for value in filter.active_values -%}
+                          <facet-remove>
+                            <a href="{{ value.url_to_remove }}" class="active-facets__button active-facets__button--light">
+                              <span class="active-facets__button-inner button button--tertiary">
+                                {{ filter.label }}: {{ value.label | escape }}
+                                {% render 'icon-close-small' %}
+                                <span class="visually-hidden">{{ 'products.facets.clear_filter' | t }}</span>
+                              </span>
+                            </a>
+                          </facet-remove>
+                        {%- endfor -%}
+
+                      {%- endfor -%}
+                      <facet-remove class="active-facets__button-wrapper">
+                        <a href="{{ collection.url }}" class="active-facets__button-remove underlined-link">
+                          <span>{{ 'products.facets.clear_all' | t }}</span>
+                        </a>
+                      </facet-remove>
+                    </div>
+                  </form>
+                </span>
             </details-modal>
 
             <details-modal class="collection-modal-block sort-modal">
