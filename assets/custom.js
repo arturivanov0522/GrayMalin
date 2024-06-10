@@ -541,5 +541,27 @@
       }
 
       
+      // if ($('.cb-auth').length) {
+      //   var hash = window.location.hash;
+      //   if(hash == '#recover') {
+      //     $('#create-account-column').hide();
+      //     $('body').addClass('hide-reg');
+      //   }else {
+      //     $('#create-account-column').show();
+      //     $('body').removeClass('hide-reg');
+      //   }
+      // }
+
+      // $('.zalupa_login').on('click',function(){
+      //   var hash = window.location.hash;
+      //   if(hash != '#recover') {
+      //     $('#create-account-column').hide();
+      //     $('body').addClass('hide-reg')
+      //   } else {
+      //     $('#create-account-column').show();
+      //     $('body').removeClass('hide-reg');
+      //   }
+      // })
+
     });
 })(jQuery)
