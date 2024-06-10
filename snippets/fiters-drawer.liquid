@@ -1,7 +1,7 @@
 <facet-filters-form class="facets facets-pill medium-hide large-up-hide">
     <form id="FacetFiltersPillsForm" class="facets__form FacetFiltersPillsForm">
         <div class="active-facets active-facets-desktop">
-            {%- for filter in collection.filters -%}
+            {%- for filter in results.filters -%}
                 {%- for value in filter.active_values -%}
                     <facet-remove>
                         <a href="{{ value.url_to_remove }}" class="active-facets__button active-facets__button--light">
@@ -16,7 +16,7 @@
 
             {%- endfor -%}
             <facet-remove class="active-facets__button-wrapper">
-                <a href="{{ collection.url }}" class="active-facets__button-remove underlined-link">
+                <a href="{{ results.url }}" class="active-facets__button-remove underlined-link">
                     <span>{{ 'products.facets.clear_all' | t }}</span>
                 </a>
             </facet-remove>
@@ -214,7 +214,7 @@
 
     <div class="mobile-facets__footer js-mobile-facets__footer fixed-button-footer">
         <facet-remove class="mobile-facets__clear-wrapper">
-            <a href="{{ collection.url }}" class="mobile-facets__clear underlined-link">
+            <a href="{{ results.url }}" class="mobile-facets__clear underlined-link">
                 {{- 'products.facets.clear_all' | t -}}
             </a>
         </facet-remove>

@@ -30,14 +30,6 @@
   </div>
 </div>
 
-{%- if metafields_cd["Series"] -%}
-  {%-
-    render 'series-header',
-    description: collection.description,
-    video: metafields_cd["Video URL"]
-  -%}
-{%- endif -%}
-
 {% schema %}
 {
   "name": "t:sections.main-collection-banner.name",
