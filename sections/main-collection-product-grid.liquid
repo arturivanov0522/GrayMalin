@@ -28,7 +28,7 @@
 {%- endstyle -%}
 
 
-<div class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}">
+<div class="section-{{ section.id }}-padding gradient ">
   {%- paginate collection.products by section.settings.products_per_page -%}
     {% comment %} Sort is the first tabbable element when filter type is vertical {% endcomment %}
     {%- if section.settings.enable_sorting and section.settings.filter_type == 'vertical' -%}
@@ -132,6 +132,8 @@
         </aside>
 
 
+    <div class="filter-sort-section">
+      <div class="filter-sort-container">
         <details-modal class="collection-modal-block modal-filter">
           <details>
             <summary
@@ -140,27 +142,26 @@
               aria-label="Filters"
             >
               <span>
-                {% comment %} <svg class="modal__toggle-open icon icon-search" aria-hidden="true" focusable="false">
-                  <use href="#icon-search">
-                </svg> {% endcomment %}
                 {% render 'icon-hamburger' %}
                 {% render 'icon-close' %}
               </span>
-              <span class="search-icon-text">Filters</span>
-              <h2 class="product-count__text text-body">
+              <span class="filter-title">Filters</span>
+              <div class="product-count__text text-body">
                 <span id="ProductCount">
+                  
                   {%- if collection.results_count -%}
-                    {{ 'templates.search.results_with_count' | t: terms: collection.terms, count: collection.results_count }}
+                    ({{ 'templates.search.results_with_count' | t: terms: collection.terms, count: collection.results_count }})
                   {%- elsif collection.products_count == collection.all_products_count -%}
-                    {{ 'products.facets.product_count_simple' | t: count: collection.products_count }}
+                    ({{ 'products.facets.product_count_simple' | t: count: collection.products_count }})
                   {%- else -%}
-                    {{
+                    ({{
                     'products.facets.product_count'
                     | t: product_count: collection.products_count, count: collection.all_products_count
-                    }}
+                    }})
                   {%- endif -%}
+                
                 </span>
-              </h2>
+              </div>
             </summary>
             <div
               class="modal__content gradient"
@@ -174,6 +175,7 @@
                 class="collection-modal-content"
                 tabindex="-1"
               >
+
                 {% render 'fiters-drawer',
                   results: collection,
                   enable_filtering: section.settings.enable_filtering,
@@ -188,25 +190,18 @@
           </details>
         </details-modal>
 
-
-
-
-
         <details-modal class="collection-modal-block sort-modal">
           <details>
             <summary
-              class="header__icon header__icon--search header__icon--summary focus-inset modal__toggle"
+              class="header__icon--search header__icon--summary focus-inset modal__toggle"
               aria-haspopup="dialog"
               aria-label="Sort"
             >
+              <span class="filter-title">Sort</span>
               <span>
-                {% comment %} <svg class="modal__toggle-open icon icon-search" aria-hidden="true" focusable="false">
-                  <use href="#icon-search">
-                </svg> {% endcomment %}
-                {% render 'icon-hamburger' %}
-                {% render 'icon-close' %}
+                {% render 'icon-arrow' %}
               </span>
-              <span class="search-icon-text">Sort</span>
+              
             </summary>
             <div
               class="modal__content gradient"
@@ -220,7 +215,7 @@
                 class="collection-modal-content"
                 tabindex="-1"
               >
-
+              <div class="sort-content">
                 {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
                 {%- for option in collection.sort_options -%}
                   <div
@@ -232,12 +227,14 @@
                     {{ option.name | escape }}
                   </div>
                 {%- endfor -%}
-              
+              </div>
               </div>
 
             </div>
           </details>
         </details-modal>
+      </div>
+    </div>
 
 
 
