@@ -562,6 +562,11 @@
       //     $('body').removeClass('hide-reg');
       //   }
       // })
+      
+      if ($('.announcement-bar-section').length && $('.shopify-section-header-sticky').length) {
+        $('.announcement-bar-section').prependTo('.shopify-section-header-sticky')
+      }
 
+      
     });
 })(jQuery)
