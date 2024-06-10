@@ -25,7 +25,17 @@
     {%- assign product_options_reversed = product.options_with_values | reverse -%}
     {%- for option in product.options_with_values -%}
       <fieldset class="js product-form__input option-container option-{{ option.name | replace: " ", "-" | downcase }}">
-        <legend class="form__label">Step {{ product.options.size | minus: forloop.index0 }}: {{ option.name }}</legend>
+        {%- assign opt_name = option.name -%}
+        {%- if option.name == 'Framing' -%}
+          {%- assign opt_name = 'Select a Frame or No Frame' -%}
+        {%- elsif option.name == 'Print Size' -%}
+          {%- if product.selected_or_first_available_variant.option1 == 'Print Only' or product.selected_or_first_available_variant.option2 == 'Print Only' or product.selected_or_first_available_variant.option3 == 'Print Only' -%}
+              {%- assign opt_name = 'Select Final Paper Sizes' -%}
+          {%- else -%}
+              {%- assign opt_name = 'Select Final Frame Sizes' -%}
+          {%- endif -%}
+        {% endif %}
+        <legend class="form__label">Step {{ product.options.size | minus: forloop.index0 }}: {{ opt_name }}</legend>
         {% render 'product-options-extended', product: product, option: option, block: block %}
       </fieldset>
     {%- endfor -%}
