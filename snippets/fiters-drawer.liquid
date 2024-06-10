@@ -1,5 +1,5 @@
-<facet-filters-form class="facets facets-pill">
-    <form id="FacetFiltersPillsForm" class="facets__form">
+<facet-filters-form class="facets facets-pill medium-hide large-up-hide">
+    <form id="FacetFiltersPillsForm" class="facets__form FacetFiltersPillsForm">
         <div class="active-facets active-facets-desktop">
             {%- for filter in collection.filters -%}
                 {%- for value in filter.active_values -%}
@@ -70,10 +70,22 @@
 
             {% case filter.type %}
                 {% when 'boolean', 'list' %}
+                    {%- liquid
+                        assign applied_curr_group = false
+
+                        for val in filter.values
+                            if val.active
+                                assign applied_curr_group = true
+                            endif
+                        endfor
+                    -%}
                     <details
                         id="Details-Mobile-{{ forloop.index }}-{{ section.id }}"
                         class="mobile-facets__details js-filter"
                         data-index="mobile-{{ forloop.index }}"
+                        {% if applied_curr_group == true %}
+                            open
+                        {% endif %}
                     >
                         <summary class="mobile-facets__summary focus-inset">
                             <div>

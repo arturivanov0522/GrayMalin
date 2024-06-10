@@ -27,11 +27,16 @@ class DetailsModal extends HTMLElement {
     if (!event.target.classList.contains('mobile-facets__checkbox')) {
       if (!this.contains(event.target) || event.target.classList.contains('modal-overlay')) this.close(false);
     } else {
-      // let label = event.target.parentElement;
-      // let labelReal = document.querySelector('.js-collection-modal-content [for="'+ label.getAttribute('for') + '"]');
-      //
-      // labelReal.classList.add('active');
-      // labelReal.querySelector('input').setAttribute('checked', true);
+      let label = event.target.parentElement;
+      let labelReal = document.querySelector('.js-collection-modal-content [for="'+ label.getAttribute('for') + '"]');
+
+      if (!labelReal.classList.contains('active')) {
+        labelReal.classList.add('active');
+        labelReal.querySelector('input').setAttribute('checked', true);
+      } else {
+        labelReal.classList.remove('active');
+        labelReal.querySelector('input').removeAttribute('checked');
+      }
     }
   }
 
