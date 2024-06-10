@@ -13,30 +13,7 @@
                         </a>
                     </facet-remove>
                 {%- endfor -%}
-                
-                {%- if filter.type == 'price_range' -%}
-                    {%- if filter.min_value.value != null or filter.max_value.value != null -%}
-                        <facet-remove>
-                            <a href="{{ filter.url_to_remove }}" class="active-facets__button active-facets__button--light">
-                    <span class="active-facets__button-inner button button--tertiary">
-                      {%- if filter.min_value.value -%}
-                          {{ filter.min_value.value | money }}
-                      {%- else -%}
-                          {{ 0 | money }}
-                      {%- endif -%}
-                      -
-                      {%- if filter.max_value.value -%}
-                          {{ filter.max_value.value | money }}
-                      {%- else -%}
-                          {{ filter.range_max | money }}
-                      {%- endif -%}
-                        {% render 'icon-close-small' %}
-                      <span class="visually-hidden">{{ 'products.facets.clear_filter' | t }}</span>
-                    </span>
-                            </a>
-                        </facet-remove>
-                    {%- endif -%}
-                {%- endif -%}
+
             {%- endfor -%}
             <facet-remove class="active-facets__button-wrapper">
                 <a href="{{ collection.url }}" class="active-facets__button-remove underlined-link">
@@ -53,37 +30,22 @@
       <ul
           class=""
         >
-      
             <li>
               <a
                 id=""
-                href="{{ childlink.url }}"
+                href="#"
                 class="mega-menu__link mega-menu__link--level-2 link"
               >
                 trending
               </a>
-       
                 <ul class="list-unstyled" role="list">
-                    <li>
-                      <a id="" href="#" class="mega-menu__link link">
-                        new arrivals
-                      </a>
-                    </li>
-                    <li>
-                        <a id="" href="#" class="mega-menu__link link">
-                            popular destinations
-                        </a>
-                      </li>
-                      <li>
-                        <a id="" href="#" class="mega-menu__link link">
-                            best sellers
-                        </a>
-                      </li>
-                      <li>
-                        <a id="" href="#" class="mega-menu__link link">
-                            beach photography
-                        </a>
-                      </li>
+                    {%- for m_item in linklists['filter-menu'].links -%}
+                        <li>
+                            <a id="" href="{{ m_item.url }}" class="mega-menu__link link">
+                                {{ m_item.title }}
+                            </a>
+                        </li>
+                    {%- endfor -%}
                 </ul>
  
             </li>
@@ -160,7 +122,7 @@
                                     <li class="mobile-facets__item list-menu__item">
                                         <label
                                                 for="Filter-{{ filter.param_name | escape }}-mobile-{{ forloop.index }}"
-                                                class="facets__label mobile-facets__label{% if is_disabled %} mobile-facets__label--disabled disabled{% endif %}{% if has_visual_display %} visual-display-parent visual-display-parent--{{ filter.presentation }}{% endif %}{% if value.active %} active{% endif %}"
+                                                class="facets__label js-facets__label mobile-facets__label{% if is_disabled %} mobile-facets__label--disabled disabled{% endif %}{% if has_visual_display %} visual-display-parent visual-display-parent--{{ filter.presentation }}{% endif %}{% if value.active %} active{% endif %}"
                                         >
                                             <input
                                                     class="mobile-facets__checkbox"
@@ -232,196 +194,22 @@
                                 {%- endfor -%}
                             </ul>
 
-                            {% unless filter_type == 'drawer' %}
-                                <div class="no-js-hidden mobile-facets__footer gradient">
-                                    <facet-remove class="mobile-facets__clear-wrapper">
-                                        <a href="{{ filter.url_to_remove }}" class="mobile-facets__clear underlined-link">
-                                            {{- 'products.facets.clear' | t -}}
-                                        </a>
-                                    </facet-remove>
-                                    <button
-                                            type="button"
-                                            class="no-js-hidden button button--outline button--blue"
-                                            onclick="this.closest('.mobile-facets__wrapper').querySelector('summary').click()"
-                                    >
-                                        {{ 'products.facets.apply' | t }}
-                                    </button>
-                                    <noscript
-                                    ><button class="button button--outline button--blue">
-                                            {{ 'products.facets.apply' | t }}
-                                        </button></noscript
-                                    >
-                                </div>
-                            {% endunless %}
-
-                        </div>
-                    </details>
-                {% when 'price_range' %}
-                    {% liquid
-                        assign currencies_using_comma_decimals = 'ANG,ARS,BRL,BYN,BYR,CLF,CLP,COP,CRC,CZK,DKK,EUR,HRK,HUF,IDR,ISK,MZN,NOK,PLN,RON,RUB,SEK,UYU,VES,VND' | split: ','
-                        assign uses_comma_decimals = false
-                        if currencies_using_comma_decimals contains cart.currency.iso_code
-                            assign uses_comma_decimals = true
-                        endif
-                    %}
-                    <details
-                            id="Details-Mobile-{{ forloop.index }}-{{ section.id }}"
-                            class="mobile-facets__details js-filter"
-                            data-index="mobile-{{ forloop.index }}"
-                    >
-                        <summary class="mobile-facets__summary focus-inset">
-                            <div>
-                                <span>{{ filter.label | escape }}</span>
-                                <span class="mobile-facets__arrow no-js-hidden">{% render 'icon-arrow' %}</span>
-                                <noscript>{% render 'icon-caret' %}</noscript>
-                            </div>
-                        </summary>
-                        <div
-                                id="FacetMobile-{{ forloop.index }}-{{ section.id }}"
-                                class="mobile-facets__submenu gradient"
-                        >
-                            {% unless filter_type == 'drawer' %}
-                                <button
-                                        class="mobile-facets__close-button link link--text focus-inset"
-                                        aria-expanded="true"
-                                        type="button"
-                                >
-                                    {% render 'icon-arrow' %}
-                                    {{ filter.label | escape }}
-                                </button>
-                            {% endunless %}
-
-                            {%- assign max_price_amount = filter.range_max | money | strip_html | escape -%}
-                            <p class="mobile-facets__info">
-                                {{ 'products.facets.max_price' | t: price: max_price_amount }}
-                            </p>
-
-                            <price-range class="facets__price">
-                                <span class="field-currency">{{ cart.currency.symbol }}</span>
-                                <div class="field">
-                                    <input
-                                            class="field__input"
-                                            name="{{ filter.min_value.param_name }}"
-                                            id="Mobile-Filter-{{ filter.label | escape }}-GTE"
-                                            {%- if filter.min_value.value -%}
-                                                {%- if uses_comma_decimals -%}
-                                                    value="{{ filter.min_value.value | money_without_currency | replace: '.', '' | replace: ',', '.' }}"
-                                                {%- else -%}
-                                                    value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}"
-                                                {%- endif %}
-                                            {%- endif -%}
-                                            type="number"
-                                            placeholder="0"
-                                            min="0"
-                                            inputmode="decimal"
-                                            {%- if uses_comma_decimals -%}
-                                                max="{{ filter.range_max | money_without_currency | replace: '.', '' | replace: ',', '.' }}"
-                                            {%- else -%}
-                                                max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
-                                            {% endif %}
-                                    >
-                                    <label class="field__label" for="Mobile-Filter-{{ filter.label | escape }}-GTE">
-                                        {{- 'products.facets.from' | t -}}
-                                    </label>
-                                </div>
-
-                                <span class="field-currency">{{ cart.currency.symbol }}</span>
-                                <div class="field">
-                                    <input
-                                            class="field__input"
-                                            name="{{ filter.max_value.param_name }}"
-                                            id="Mobile-Filter-{{ filter.label | escape }}-LTE"
-                                            {%- if filter.max_value.value -%}
-                                                {%- if uses_comma_decimals -%}
-                                                    value="{{ filter.max_value.value | money_without_currency | replace: '.', '' | replace: ',', '.' }}"
-                                                {%- else -%}
-                                                    value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}"
-                                                {%- endif %}
-                                            {%- endif -%}
-                                            type="number"
-                                            min="0"
-                                            inputmode="decimal"
-                                            {%- if uses_comma_decimals -%}
-                                                placeholder="{{ filter.range_max | money_without_currency | replace: '.', '' | replace: ',', '.' }}"
-                                                max="{{ filter.range_max | money_without_currency | replace: '.', '' | replace: ',', '.' }}"
-                                            {%- else -%}
-                                                placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
-                                                max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
-                                            {% endif %}
-                                    >
-                                    <label class="field__label" for="Mobile-Filter-{{ filter.label | escape }}-LTE">
-                                        {{- 'products.facets.to' | t -}}
-                                    </label>
-                                </div>
-                            </price-range>
-                            <div class="no-js-hidden mobile-facets__footer">
-                                <facet-remove class="mobile-facets__clear-wrapper">
-                                    <a href="{{ filter.url_to_remove }}" class="mobile-facets__clear underlined-link">
-                                        {{- 'products.facets.clear' | t -}}
-                                    </a>
-                                </facet-remove>
-                                <button
-                                        type="button"
-                                        class="no-js-hidden button button--outline button--blue"
-                                        onclick="this.closest('.mobile-facets__wrapper').querySelector('summary').click()"
-                                >
-                                    {{ 'products.facets.apply' | t }}
-                                </button>
-                                <noscript
-                                ><button class="button button--outline button--blue">
-                                        {{ 'products.facets.apply' | t }}
-                                    </button></noscript
-                                >
-                            </div>
                         </div>
                     </details>
             {% endcase %}
         {%- endfor -%}
     {%- endif -%}
 
-    {% comment %} {%- if enable_sorting -%}
-        <div
-                class="mobile-facets__details js-filter{% if filter_type == 'drawer' %} medium-hide large-up-hide{% endif %}"
-                data-index="mobile-{{ forloop.index }}"
-        >
-            <div class="mobile-facets__summary">
-                <div class="mobile-facets__sort">
-                    <label for="SortBy-mobile">{{ 'products.facets.sort_by_label' | t }}</label>
-                    <div class="select">
-                        <select
-                                name="sort_by"
-                                class="select__select"
-                                id="SortBy-mobile"
-                                aria-describedby="a11y-refresh-page-message"
-                        >
-                            {%- for option in results.sort_options -%}
-                                <option
-                                        value="{{ option.value | escape }}"
-                                        {% if option.value == sort_by %}
-                                            selected="selected"
-                                        {% endif %}
-                                >
-                                    {{ option.name | escape }}
-                                </option>
-                            {%- endfor -%}
-                        </select>
-                        {% render 'icon-caret' %}
-                    </div>
-                </div>
-            </div>
-        </div>
-    {%- endif -%} {% endcomment %}
-
-    <div class="mobile-facets__footer fixed-button-footer">
+    <div class="mobile-facets__footer js-mobile-facets__footer fixed-button-footer">
         <facet-remove class="mobile-facets__clear-wrapper">
-            <a href="{{ results_url }}" class="mobile-facets__clear underlined-link">
+            <a href="{{ collection.url }}" class="mobile-facets__clear underlined-link">
                 {{- 'products.facets.clear_all' | t -}}
             </a>
         </facet-remove>
         <button
                 type="button"
                 class="no-js-hidden  button button--outline button--blue"
-                onclick="this.closest('.mobile-facets__wrapper').querySelector('summary').click()"
+                onclick="this.closest('.collection-modal-block.modal-filter').querySelector('summary').click()"
         >
             {{ 'products.facets.apply' | t }}
         </button>
