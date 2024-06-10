@@ -881,7 +881,7 @@ details.menu-opening .mobile-facets__close svg {
   flex-direction: column;
 }
 
-.collection-section-tpl .mobile-facets__submenu {
+.collection-section-tpl .mobile-facets__submenu, .js-search-section .mobile-facets__submenu {
   position: relative;
   top: unset;
   bottom: unset;
@@ -890,7 +890,7 @@ details.menu-opening .mobile-facets__close svg {
   transform: unset;
 }
 
-.collection-section-tpl .collection-modal-block .mobile-facets__submenu {
+.collection-section-tpl .collection-modal-block .mobile-facets__submenu, .js-search-section .collection-modal-block .mobile-facets__submenu {
   position: absolute;
   visibility: visible;
 }
