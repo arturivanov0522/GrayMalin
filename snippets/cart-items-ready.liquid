@@ -39,8 +39,8 @@
 
     <tbody>
     {%- for item in cart.items -%}
-        {%- assign ihandle = '|' | append: item.product.handle -%}
-        {%- unless block_products contains ihandle -%}
+        {%- assign ikey = '|' | append: item.key -%}
+        {%- unless block_products contains ikey -%}
             {%- continue -%}
         {%- endunless -%}
 

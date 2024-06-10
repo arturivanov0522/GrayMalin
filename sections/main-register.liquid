@@ -14,8 +14,10 @@
   }
 {%- endstyle -%}
 
-<div class="customer register section-{{ section.id }}-padding" style="display:flex; justify-content:center; width:100%; max-width:unset;">
-  <div class="register-benefits" style="width:50%; padding:50px; display:flex; justify-content:center;">
+<div class="cb-auth customer register section-{{ section.id }}-padding">
+  
+  <div class="register-benefits" style="">
+    <div class="auth-wrapper">
     <div class="benefit-content" style="max-width: 40rem;">
       <h1>
         {{ 'customer.register_benefits.title' | t }}
@@ -29,7 +31,10 @@
       </ul>
     </div>
   </div>
-  <div class="register-form" style="width:50%; padding:50px;">
+  </div>
+
+  <div class="register-form">
+    <div class="auth-wrapper">
     <svg style="display: none">
       <symbol id="icon-error" viewBox="0 0 13 13">
         <circle cx="6.5" cy="6.50049" r="5.5" stroke="white" stroke-width="2"/>
@@ -150,10 +155,11 @@
           {{ form.errors.messages.password }}.
         </span>
       {%- endif -%}
-      <button>
+      <button class="button button--dark button--full-width">
         {{ 'customer.register.submit' | t }}
       </button>
     {%- endform -%}
+    </div>
   </div>
   
 </div>
