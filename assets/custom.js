@@ -418,6 +418,11 @@
             $('.search-container').insertAfter('.hero-banner h1:last-child');
           }
         }
+        if (window.matchMedia("(min-width: 1280px)").matches) {
+            if($('.js-search-section').length) {
+                $('.search-container').insertAfter('.hero-banner h1:last-child');
+            }
+        }
 
 
         // gift card validation
