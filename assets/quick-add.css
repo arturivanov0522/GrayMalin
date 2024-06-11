@@ -263,3 +263,14 @@ quick-add-modal .product-media-container.constrain-height {
     --constrained-min-height: 400px;
   }
 }
+
+@media screen and (max-width: 1279px) {
+  quick-add-modal .product:not(.product--no-media) {
+    flex-direction: column;
+  }
+  quick-add-modal .product:not(.product--no-media) .product__info-wrapper,
+  quick-add-modal .product:not(.product--no-media) .product__media-wrapper  {
+    max-width:100%!important;
+    width: 100% !important;
+  }
+}

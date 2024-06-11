@@ -1,6 +1,7 @@
 .filter-sort-section {
     position:relative;
     width:100%;    
+    padding-bottom:20px;
 }
 .filter-sort-section #ProductCount {
     text-transform: uppercase;
@@ -54,7 +55,7 @@ details-modal.collection-modal-block,
 .sort-modal .collection-modal-content,
 .modal-filter .collection-modal-content  {
     position: absolute;
-    top: 0px;
+    top: 10px;
     background-color: #fff;
     /* padding: 10px; */
     width: 100%;
@@ -195,14 +196,21 @@ details-modal.collection-modal-block,
     text-align:center;
     border:1px solid var(--dark-blue);
     /* margin-right: */
-    font-weight:400;
+    font-weight:500;
     padding:14px;
     letter-spacing: normal;
     text-align:left;
+    color:var(--dark-blue);
+    box-shadow:none;
+    padding-right: 36px;
+    letter-spacing: 0.4px;
 }
 .collection-modal-block .active-facets__button svg {
-    width:14px;
-    height:14px;
+    width: 19px;
+    height: 19px;
+    margin-top: -2px;
+    position: absolute;
+    right: 13px;
 }
 
 .collection-modal-block .active-facets__button svg path {
@@ -210,6 +218,9 @@ details-modal.collection-modal-block,
 }
 .sort-modal .sort-content {
     padding:16px 32px;
+}
+.sort-modal .sort-content a {
+    text-decoration:none;
 }
 .sort-modal .sort-content > div {
     text-align:right;
@@ -225,22 +236,77 @@ details-modal.collection-modal-block,
 .filter-menu li {
     font-size:16px;
 }
+.filter-menu .list-unstyled li {
+    display:flex;
+    align-items: center;
+    gap:6px;
+}
+.filter-menu li svg {
+    margin-bottom:2px;
+}
 .filter-menu li a {
     font-size:16px;
     padding:8px 0;
 }
+.section-header {
+    z-index:999
+}
+
+.show-more-button {
+    display:flex;
+    gap:5px;
+    padding:5px 29px;
+    position:absolute;
+    margin:0;
+    bottom:-6px;
+    background-color:#fff;
+    z-index:5;
+    width:100%;
+    cursor:pointer;
+}
+.show-more-button:before {
+    content:'';
+    width:18px;
+    height:18px;
+    background-image: url('show-more-plus.svg');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    margin-top:3px;
+}
+.submenu-collapsible ul {
+    height:306px;
+    position:relative;
+    overflow:hidden;
+}
+.submenu-collapsible.submenu-opened li:last-child {
+    margin-bottom:30px;
+}
+.submenu-collapsible.submenu-opened .show-more-button:before {
+    transform: rotate(45deg);
+}
+
 @media screen and (max-width:1279px) {
     #MainContent {
         position: relative;
     }
     .modal-filter details[open="true"] {
         position: fixed;
-        top: 54px;
+        top: 107px;
         z-index: 999;
         width: 100%;
         left: 0;
         background-color: #fff;
         padding-left:15px;
+    }
+    .modal-filter .collection-modal-content {
+        top:0;
+    }
+    .collection-modal-block .mobile-facets__label .icon-checkmark {
+        left: 17px;
+    }
+    .modal-filter .fixed-button-footer.mobile-facets__footer {
+        padding-bottom:4px;
     }
     .collection-modal-block.sort-modal {
         right: 0;
@@ -268,12 +334,38 @@ details-modal.collection-modal-block,
     .filter-sort-section {
         position:static;
     }
-    .filter-sort-container {
+    .filter-sort-container,
+    .filter-menu > ul,
+    .collection-modal-block .facets.facets-pill {
         padding:0 15px;
     }
     .collection-modal-block .mobile-facets__clear,
     .fixed-button-footer.mobile-facets__footer .button {
         letter-spacing: 2px;
     }
-    
+    .submenu-collapsible ul {
+        display:flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }    
+    .submenu-collapsible ul li {
+        width:50%;
+    }
+    .collection-modal-block span.active-facets__button-inner {
+        padding: 14px 31px 14px 14px;
+    }
+    .collection-modal-block .active-facets__button svg {
+        width: 13px;
+        height: 19px;
+    }
+    .show-more-button {
+        width:100%!important;
+    }
+    .filter-sort-section {
+        padding-bottom:0;
+    }
+    .collection-section-tpl > div  {
+        padding-top:0!important;
+    }
 }
