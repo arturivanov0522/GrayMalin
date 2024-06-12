@@ -1,7 +1,13 @@
  {% render 'breadcrumbs' %}
+ {%- liquid
+  assign is_framing = false
+  if product.metafields['Photography Data']['Orientation']
+    assign is_framing = true
+  endif
+-%}
  <section
   id="MainProduct-{{ section.id }}"
-  class="product-frame section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }} {% if product.gift_card? %}pdp-gift-card{% endif %}"
+  class="{% if is_framing == true %} product-frame{% endif%} product-section section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }} {% if product.gift_card? %}pdp-gift-card{% endif %}"
   data-section="{{ section.id }}"
 >
   {{ 'section-main-product.css' | asset_url | stylesheet_tag }}
@@ -462,13 +468,7 @@
               %}
 
             {%- when 'variant_picker' -%}
-              {%- liquid
-                assign is_framing = false
-                if product.metafields['Photography Data']['Orientation']
-                  assign is_framing = true
-                endif
-              -%}
-
+            
               {%- if product.metafields.custom.pdp_announcement_bar -%}
                 <div class="flag-sale">
                   {{ product.metafields.custom.pdp_announcement_bar.value.text_content }}

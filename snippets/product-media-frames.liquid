@@ -243,6 +243,7 @@
     </div>
 
     <!-- thumbnails -->
+    <div class="thumbnails-container">
     <div class="main-thubnails">
         {%- if product.images.size > 0 -%}
             {%- unless is_framing -%}
@@ -414,6 +415,23 @@
 
             {%- endunless -%}
         {%- endif -%}
+    </div>
+    <button
+        type="button"
+        class="slider-button custom-slider-nav slider-button--prev"
+        name="previous"
+        aria-label="{{ 'general.slider.previous_slide' | t }}"
+      >
+        {% render 'icon-caret' %}
+      </button>
+      <button
+        type="button"
+        class="slider-button custom-slider-nav slider-button--next"
+        name="next"
+        aria-label="{{ 'general.slider.next_slide' | t }}"
+      >
+        {% render 'icon-caret' %}
+      </button>
     </div>
 
 </media-gallery>
