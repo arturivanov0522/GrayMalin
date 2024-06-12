@@ -122,6 +122,8 @@
                   endfor
                 -%}
 
+                <a class="hidden_url" href="{{ product.url}}"></a>
+
                 <div class="card-wrapper cb-product-card collection-card-wrapper underline-links-hover {% if is_private %} private {% endif %} {% if is_vertical %}product-vertical vertical-type-{{ arrangement }} {% else %}horizontal-type-{{ arrangement }} {% endif %}">
                   <div
                     class="
