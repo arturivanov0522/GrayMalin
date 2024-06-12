@@ -129,17 +129,19 @@
                     </ul>
                   {%- endif -%}
                 </div>
+                <div class="discound-code-error" style="display:none">
+                  Discount code Unable to find a valid discount matching the code entered
+                </div>
               </div>
            
           {%- endcase -%}
         {% endfor %}
 
-        <div id="cart-errors"></div>
       </div>
     </div>
   </div>
 </div>
-
+<div id="cart-errors"></div>
 <script>
   document.addEventListener('DOMContentLoaded', function () {
     function isIE() {

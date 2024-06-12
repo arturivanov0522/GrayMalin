@@ -22,7 +22,7 @@
             {%- when 'default' -%}
                 {%- if item.image -%}
                     <img
-                        src="{{ item.image | image_url: width: 140 }}"
+                        src="{{ item.image | image_url: width: 500 }}"
                         alt="{{ item.image.alt | escape }}"
                         width="500"
                         height="{{ 70 | divided_by: item.image.aspect_ratio | ceil }}"
@@ -33,7 +33,7 @@
             {%- when 'diptych' -%}
                 {%- for img in item.product.images limit: 2 -%}
                     <img
-                        src="{{ img | image_url: width: 140 }}"
+                        src="{{ img | image_url: width: 500 }}"
                         alt="{{ img.alt | escape }}"
                         width="500"
                         height="{{ 70 | divided_by: img.aspect_ratio | ceil }}"
@@ -44,7 +44,7 @@
             {%- when 'triptych' -%}
                 {%- for img in item.product.images limit: 3 -%}
                     <img
-                        src="{{ img | image_url: width: 140 }}"
+                        src="{{ img | image_url: width: 500}}"
                         alt="{{ img.alt | escape }}"
                         width="500"
                         height="{{ 70 | divided_by: img.aspect_ratio | ceil }}"
