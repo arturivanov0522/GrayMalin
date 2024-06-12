@@ -341,13 +341,13 @@
   transition: 0.3s ease-in all;
 }
 .grid-block .multicolumn-list__item:hover .banner__media img {
-  transform: scale(1.03);
+  /* transform: scale(1.03); */
 }
 
 
 
 /*==== Collection grid with product frames =====*/
-.grid-block .grid__item:hover {
+.grid-block .product-block.grid__item:hover {
   background-color:#f9f9f9
 }
 
@@ -720,10 +720,12 @@ body, html {
 .image-with-text-wide .image-with-text__text.rte ul {
   padding:0;
 }
-
 .template-meet-the-brand .image-with-text-wide .image-with-text__text.rte {
   letter-spacing: normal;
   line-height:21px;
+  max-width:384px;
+  margin-left: auto;
+  margin-right:auto;
 }
 .frame-dimension {
   font-weight: 300;
@@ -735,9 +737,26 @@ body, html {
   font-size:42px;
   font-weight:300;
   line-height: 42px;
+  letter-spacing: normal;
 }
 .video-with-text .image-with-text__text-item .image-with-text__content {
-  padding: 36px 27px 40px;
+  padding: 36px 40px 40px;
+}
+
+.video-with-text .video-section__media,
+.video-with-text .image-with-text__media.video-section {
+  border:none;
+}
+.video-with-text .gradient {
+  background-color:#fafafa!important;
+}
+.video-with-text .inline-richtext.rte {
+  font-size:14px;
+  letter-spacing: normal;
+  line-height:22px;
+}
+.video-with-text .grid--3-col-tablet .grid__item {
+  width:33.33333%!important;
 }
 .carousel-text-beside .banner__media {
   position:relative!important;
@@ -751,6 +770,9 @@ body, html {
 .carousel-text-beside .slideshow__text-wrapper {
   flex-grow: 0;
   width: 33.3333%;
+}
+.template-meet-the-brand .carousel-text-beside .slideshow__text-wrapper {
+  background-color:#fafafa;
 }
 .carousel-text-beside .slider-counter__link {
   padding: 7px;
@@ -770,7 +792,7 @@ body, html {
   height:100%;
   top:0;
   bottom:0;
-  z-index:99;
+  z-index:2;
 }
 .carousel-text-beside .slider-button {
   position:absolute;
@@ -4118,7 +4140,7 @@ details[open] .modal-overlay:after  {
 }
 .best-potography.favorite-products .cb-on-sale-slider .collection-list__item {
   max-width:600px!important;
-  width:38%;
+  width:40.5%;
 }
 .best-potography .slider-section  {
   padding-bottom:0!important;
@@ -4169,6 +4191,12 @@ details[open] .modal-overlay:after  {
   max-width:362px;
   gap:32px;
   margin-bottom:0;
+}
+.best-potography.favorite-products .card-wrapper {
+  max-width:100%;
+}
+.best-potography.favorite-products .card-wrapper img {
+  width:100%;
 }
 /* cart notification */
 .cart-modal-opened {
@@ -4510,19 +4538,20 @@ details[open] .modal-overlay:after  {
     width:100%!important;
   }
   .video-with-text .image-with-text__media-item .video-section__poster, 
-  .video-with-text .image-with-text__media-item {
+  .video-with-text .image-with-text__media-item,
+  .video-with-text .image-with-text__media {
     height:100%!important;
   }
-  .video-with-text .image-with-text__text-item  {
-    width:100%;
+  .video-with-text .grid--3-col-tablet .grid__item {
+    width:100%!important;
   }
   .video-with-text .image-with-text__text-item .rte {
     max-width:512px;
     margin:20px auto 0;
-    max-width: 512px;
     letter-spacing: normal;
     padding:18px;
   }
+
 }
 @media screen and (max-width:767px) {
   .type-article .image-with-text__content {
@@ -5023,11 +5052,11 @@ details[open] .modal-overlay:after  {
     background-color: #fff;
   }
   .video-with-text .image-with-text__media-item {
-    width: 64.666%;
-    height:539px;
+    width: 66.66666%;
+    height:100%;
   }
   .video-with-text .image-with-text__media-item .video-section__poster {
-    height:539px;
+    height:100%;
   }
   .video-with-text .image-with-text__text-item {
     /* flex-grow:1!important; */
@@ -5114,6 +5143,10 @@ details[open] .modal-overlay:after  {
 }
 /* ============ max 1279 ========================== */
 @media screen and (max-width:1279px) {
+  .video-with-text .image-with-text__text-item .h1 {
+    font-size: 30px;
+    letter-spacing:normal;
+   }
   .default-page .page-width {
     padding: 15px 28px;
   }
@@ -5390,7 +5423,8 @@ details[open] .modal-overlay:after  {
   }
   .best-potography .collection-list-wrapper .on-mobile.button  {
     display:block!important;
-    max-width:362px!important
+    max-width:362px!important;
+    line-height:23px!important;
   }
   .best-potography .slider-button.custom-slider-nav.slider-button--prev {
     left:0;
@@ -6048,6 +6082,9 @@ details[open] .modal-overlay:after  {
   }
   .image-with-text-wide .image-with-text__media-item .image-with-text__media {
     height: 220px!important;
+  }
+  .video-with-text.image-with-text-wide .image-with-text__media-item .image-with-text__media {
+    height:100%!important;
   }
 }
 .pseudo-checked-swatch:after {
