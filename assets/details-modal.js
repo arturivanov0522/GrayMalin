@@ -61,6 +61,58 @@ class DetailsModal extends HTMLElement {
       }
     }
 
+
+    var showMore = $('<li/>',{
+      text: 'Show More',
+      class: 'show-more-button filter-title'
+    });
+
+    $(this).find('.mobile-facets__submenu').each(function(){
+        if ($(this).find('li').length > 9) {
+          var collapseHeight = 0;
+          var maxHeight = 'auto';
+          var elementsToShow = 11;
+          var isMobile = false;
+
+          if (window.matchMedia("(max-width: 1279px)").matches) {
+              elementsToShow = 6;
+              isMobile = true;
+              maxHeight = 0;
+          } else {
+              isMobile = false
+          }
+
+          $(this).find('li').each(function(i,k){
+            if (i < elementsToShow) {
+                collapseHeight = collapseHeight + $(this).innerHeight();
+            }
+            if (isMobile == true) {
+              maxHeight = maxHeight + $(this).innerHeight() / 2;
+            }
+          })
+          if (isMobile == true) {
+            maxHeight = maxHeight + 'px'
+          }
+          showMore.insertBefore($(this).find('li:first-child'));
+          $(this).addClass('submenu-collapsible');
+
+          $(this).find('.show-more-button').on('click',function(){
+            $(this).parents('.facets-layout-list').css('height', maxHeight);
+
+            if (!$(this).parents('.submenu-collapsible').hasClass('submenu-opened')) {
+              $(this).parents('.submenu-collapsible').addClass('submenu-opened')
+              $(this).parents('.facets-layout-list').css('height', maxHeight);
+              $(this).text('Show Less');
+            } else {
+              $(this).parents('.submenu-collapsible').removeClass('submenu-opened')
+              $(this).parents('ul').css('height',collapseHeight + 'px')
+              $(this).text('Show More');
+            }
+          })
+        }
+    })
+
+
     trapFocus(
       this.detailsContainer.querySelector('[tabindex="-1"]'),
       this.detailsContainer.querySelector('input:not([type="hidden"])')

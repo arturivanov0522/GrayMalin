@@ -162,7 +162,7 @@
             $('.main-product-gallery').slick({
               slidesToShow: 1,
               slidesToScroll: 1,
-              arrows: true,
+              arrows: false,
               fade: false,
               asNavFor: '.main-thubnails',
               responsive: [
@@ -182,12 +182,16 @@
               slidesToScroll: 1,
               asNavFor: '.main-product-gallery',
               dots: false,
-              centerMode: false,
+              arrows: true,
+              prevArrow: $('.slider-button--prev'),
+              nextArrow: $('.slider-button--next'),
               focusOnSelect: true
             });
+
             if (window.matchMedia("(max-width: 767px)").matches) {
               $('.main-thubnails').slick('unslick');
             }
+
         }
 
         //Favorite products slider
