@@ -503,11 +503,25 @@ a.edit.edit-bigger {
     color:#585953;
     margin:20px 0!important;
 }
+
 #gray-malin-app a.edit {
     font-weight:400;
 }
 #gray-malin-app .gray-malin-app-content img{
     max-width: 100%;
+}
+#gray-malin-app {
+    background-color:#f9f9f9;
+}
+@media screen and (min-width: 768px) {
+    #gray-malin-app {
+        padding:96px;
+    }
+}
+@media screen and (max-width: 767px) {
+    #gray-malin-app {
+        padding:20px 15px;
+    }
 }
 @media screen and (min-width: 1280px) {
     #cb-account {
