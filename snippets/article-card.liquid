@@ -58,7 +58,7 @@
                   {{ article.image.src | image_url }} {{ article.image.src.width }}w
                 "
                 src="{{ article.image.src | image_url: width: 533 }}"
-                sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | divided_by: 2 }}px, (min-width: 750px) calc((100vw - 130px) / 2), calc((100vw - 50px) / 2)"
+                sizes="100vw"
                 alt="{{ article.image.src.alt | escape }}"
                 class="motion-reduce"
                 {% unless lazy_load == false %}
@@ -159,12 +159,12 @@
                 <div class="social-share">
                   <ul class="list-unstyled list-social">
                     <li class="list-social__item">
-                      <a href="https://www.facebook.com/sharer.php?u={{ article.url }}" class="link list-social__link">
+                      <a href="//www.facebook.com/sharer.php?u={{ shop.url | append: article.url }}" class="link list-social__link">
                         {%- render 'icon-facebook' -%}
                       </a>
                     </li>
                     <li class="list-social__item">
-                      <a href="http://pinterest.com/pin/create/button/?url={{ article.url }}&amp;media={{ article.image.src | image_url: width: 1500 }}" class="link list-social__link">
+                      <a href="//pinterest.com/pin/create/button/?url={{ shop.url | append: article.url }}&amp;media={{ article.image | img_url: '1024x1024' }}&amp;description={{ article.title | url_param_escape }}" class="link list-social__link">
                         {%- render 'icon-pinterest' -%}
                       </a>
                     </li>
