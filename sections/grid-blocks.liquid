@@ -261,12 +261,11 @@
                     -%}
                     {{
                       block.settings.image
-                      | image_url: width: 1500
+                      | image_url: width: block.settings.image.width
                       | image_tag:
                       width: section.settings.image.width,
                       height: image_height,
                       class: image_class,
-                      sizes: sizes,
                       widths: widths,
                       fetchpriority: fetch_priority
                     }}
@@ -370,12 +369,11 @@
                     -%}
                     {{
                       block.settings.image
-                      | image_url: width: 1500
+                      | image_url: width: block.settings.image.width
                       | image_tag:
                       width: section.settings.image.width,
                       height: image_height,
                       class: image_class,
-                      sizes: sizes,
                       widths: widths,
                       fetchpriority: fetch_priority
                     }}
@@ -389,12 +387,11 @@
                     -%}
                     {{
                       block.settings.collection.image
-                      | image_url: width: 1500
+                      | image_url: width: block.settings.collection.image.width
                       | image_tag:
                       width: section.settings.image.width,
                       height: image_height,
                       class: image_class,
-                      sizes: sizes,
                       widths: widths,
                       fetchpriority: fetch_priority
                     }}
