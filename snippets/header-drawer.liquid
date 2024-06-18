@@ -162,34 +162,36 @@
         {%- endfor -%}
 
           <div class="menu-drawer__utility-links">
-            {%- if shop.customer_accounts_enabled -%}
-              <a
-                href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
-                class="mega-menu__link link"
-              >
-                {%- liquid  
-                    echo 'LOGIN'
-                -%}
-              </a>
-            {%- endif -%}
+            <div class="border-top">
+            
+              {%- if shop.customer_accounts_enabled -%}
+                <a
+                  href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+                  class="mega-menu__link link"
+                >
+                  {%- liquid  
+                      echo 'LOGIN'
+                  -%}
+                </a>
+              {%- endif -%}
 
-            {%- for block in section.blocks -%}
-              {%- case block.type -%}
-                {%- when 'menu' -%}
+              {%- for block in section.blocks -%}
+                {%- case block.type -%}
+                  {%- when 'menu' -%}
 
-                      {%- for link in block.settings.mobile-drawer-bottom-menu.links -%}
-                        {%- if link != blank -%}
-                          <a
-                            href="{{ link.url }}"
-                            class="mega-menu__link link"
-                          >
-                              {{ link.title }}
-                          </a>
-                        {%- endif -%}
-                    {%- endfor -%}
+                        {%- for link in block.settings.mobile-drawer-bottom-menu.links -%}
+                          {%- if link != blank -%}
+                            <a
+                              href="{{ link.url }}"
+                              class="mega-menu__link link"
+                            >
+                                {{ link.title }}
+                            </a>
+                          {%- endif -%}
+                      {%- endfor -%}
 
-                  {%- endcase -%}
-            {%- endfor -%}
+                    {%- endcase -%}
+              {%- endfor -%}
             
             
                           {% comment %} {%- if localization.available_countries or localization.available_languages -%}
@@ -356,6 +358,7 @@
                 </li>
               {%- endif -%}
             </ul> {% endcomment %}
+            </div>
           </div>
 
 
