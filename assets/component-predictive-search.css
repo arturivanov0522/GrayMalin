@@ -69,6 +69,16 @@ predictive-search[loading] .predictive-search {
   gap: 2rem;
 }
 
+.predictive-search__result-group.link-list .predictive-search__item {
+  padding: .7rem 2rem;
+}
+
+@media screen and (max-width: 749px) {
+  .predictive-search__result-group.link-list .predictive-search__item {
+    padding: .7rem 0;
+  }
+}
+
 .predictive-search__result-group:first-child .predictive-search__pages-wrapper {
   display: none;
 }
@@ -90,6 +100,16 @@ predictive-search[loading] .predictive-search {
   }
 }
 
+#predictive-search-products.predictive-search__heading {
+  padding-bottom: 1.5rem;
+}
+
+@media screen and (max-width: 749px) {
+  #predictive-search-products.predictive-search__heading {
+    padding-bottom: 3.5rem;
+  }
+}
+
 .predictive-search__heading {
   border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.08);
   margin: 0 2rem;
@@ -106,6 +126,9 @@ predictive-search .spinner {
 predictive-search:not([loading]) .predictive-search__loading-state,
 predictive-search:not([loading]) .predictive-search-status__loading {
   display: none;
+  position: absolute;
+  left: 66px;
+  top: 0;
 }
 
 predictive-search[loading] .predictive-search__loading-state {
@@ -126,13 +149,13 @@ predictive-search[loading] .predictive-search__results-groups-wrapper ~ .predict
   display: initial;
 }
 
-.predictive-search__list-item[aria-selected='true'] > *,
+/* .predictive-search__list-item[aria-selected='true'] > *,
 .predictive-search__list-item:hover > *,
 .predictive-search__item[aria-selected='true'],
 .predictive-search__item:hover {
   color: rgb(var(--color-foreground));
   background-color: rgba(var(--color-foreground), 0.04);
-}
+} */
 
 .predictive-search__list-item[aria-selected='true'] .predictive-search__item-heading,
 .predictive-search__list-item:hover .predictive-search__item-heading {
@@ -142,7 +165,6 @@ predictive-search[loading] .predictive-search__results-groups-wrapper ~ .predict
 
 .predictive-search__item {
   display: flex;
-  padding: 1rem 2rem;
   text-align: left;
   text-decoration: none;
   width: 100%;
