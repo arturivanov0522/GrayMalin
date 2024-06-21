@@ -22,7 +22,7 @@
     <div class="multicolumn-card content-container">
         {%- if image != blank -%}
             {% assign spaced_image = true %}
-            <div class="desktop-img-{{ image.id | handleize }} multicolumn-card__image-wrapper multicolumn-card__image-wrapper--full-width multicolumn-card-spacing">
+            <div class="{% if display_mobile_image and mobile_image %}desktop-img-{{ image.id | handleize }}{% endif %} multicolumn-card__image-wrapper multicolumn-card__image-wrapper--full-width multicolumn-card-spacing">
                 <div
                     class="media media--transparent media--adapt"
                     style="padding-bottom: {{ 1 | divided_by: highest_ratio | times: 100 }}%;"
@@ -51,15 +51,6 @@
                     }}
                 </div>
             </div>
-            <style>
-                .desktop-img-{{ image.id | handleize }} {
-                    display: block;
-                }
-                .mobile-img-{{ mobile_image.id | handleize }} {
-                    display: none;
-                }
-            </style>
-
             {%- if display_mobile_image and mobile_image -%}
                 <div class="mobile-img-{{ mobile_image.id | handleize }} multicolumn-card__image-wrapper multicolumn-card__image-wrapper--full-width multicolumn-card-spacing">
                     <div
@@ -90,16 +81,6 @@
                         }}
                     </div>
                 </div>
-                <style>
-                    @media screen and (max-width: 768px) {
-                        .desktop-img-{{ image.id | handleize }} {
-                            display: none;
-                        }
-                        .mobile-img-{{ mobile_image.id | handleize }} {
-                            display: block;
-                        }
-                    }
-                </style>
             {%- endif -%}
         {%- endif -%}
 
@@ -126,4 +107,23 @@
 
         </div>
     </div>
+
+    {%- if display_mobile_image and mobile_image -%}
+      <style>
+          .desktop-img-{{ image.id | handleize }} {
+              display: block;
+          }
+          .mobile-img-{{ mobile_image.id | handleize }} {
+              display: none;
+          }                
+          @media screen and (max-width: 768px) {
+              .desktop-img-{{ image.id | handleize }} {
+                  display: none;
+              }
+              .mobile-img-{{ mobile_image.id | handleize }} {
+                  display: block;
+              }
+          }
+      </style> 
+    {%- endif -%}
 </li>
