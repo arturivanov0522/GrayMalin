@@ -1,4 +1,7 @@
-{% render 'breadcrumbs' %}
+{% unless page.handle contains 'flagship' %}
+  {% render 'breadcrumbs' %}
+{% endunless %}
+
 <section class="collection-hero shopify-section section">
   {{ 'section-image-banner.css' | asset_url | stylesheet_tag }}
 
