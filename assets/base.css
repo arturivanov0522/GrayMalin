@@ -99,6 +99,12 @@ html.no-js .no-js-hidden {
   padding: 0 1.5rem;
 }
 
+.page-width-narrow {
+  max-width: calc(var(--page-width) - 160px);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
 body:has(.section-header .drawer-menu) .announcement-bar-section .page-width {
   max-width: 100%;
 }
