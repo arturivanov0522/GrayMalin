@@ -1,4 +1,4 @@
-{%- if box_overlay -%}
+{%- if transparent_fill -%}
     <style>
       #Slide-{{ section.id }}-{{ index }} .banner__media::after {
         opacity: 0.3;
@@ -20,7 +20,7 @@
   aria-label="{{ index }} {{ 'general.slider.of' | t }} {{ slides_length }}"
   tabindex="-1"
 >
-  <div class="desktop-img-{{ image.id | handleize }} slideshow__media banner__media media{% if image == blank %} placeholder{% endif %}">
+  <div class="{%- if display_mobile_image and mobile_image -%}desktop-img-{{ image.id | handleize }}{% endif %} slideshow__media banner__media media{% if image == blank %} placeholder{% endif %}">
     {%- if image -%}
       {%- liquid
         assign height = image.width | divided_by: image.aspect_ratio | round
@@ -53,14 +53,6 @@
       {%- endif -%}
     {%- endif -%}
   </div>
-  <style>
-      .desktop-img-{{ image.id | handleize }} {
-          display: block;
-      }
-      .mobile-img-{{ mobile_image.id | handleize }} {
-          display: none;
-      }
-  </style>
 
   {%- if display_mobile_image and mobile_image -%}
       <div class="mobile-img-{{ mobile_image.id | handleize }} slideshow__media banner__media media{% if mobile_image == blank %} placeholder{% endif %}">
@@ -87,17 +79,30 @@
               }}
           {%- endif -%}
       </div>
-      <style>
-          @media screen and (max-width: 768px) {
-              .desktop-img-{{ image.id | handleize }} {
-                  display: none;
-              }
-              .mobile-img-{{ mobile_image.id | handleize }} {
-                  display: block;
-              }
-          }
-      </style>
   {%- endif -%}
+
+  <style>
+    #Slide-{{ section.id }}-{{ index }},
+    #Slide-{{ section.id }}-{{ index }} p,
+    #Slide-{{ section.id }}-{{ index }} h2,
+    #Slide-{{ section.id }}-{{ index }} .inline-richtext {
+      color: {{ text_color }};
+    }
+    .desktop-img-{{ image.id | handleize }} {
+        display: block;
+    }
+    .mobile-img-{{ mobile_image.id | handleize }} {
+        display: none;
+    }  
+    @media screen and (max-width: 768px) {
+        .desktop-img-{{ image.id | handleize }} {
+            display: none;
+        }
+        .mobile-img-{{ mobile_image.id | handleize }} {
+            display: block;
+        }
+    }
+  </style>
 
   <div class="full-width slideshow__text-wrapper banner__content banner__content--{{ vertical_alignment | append: '-' | append: alignment }} banner--desktop-transparent{% if settings.animations_reveal_on_scroll and index == 1 %} scroll-trigger animate--slide-in{% endif %}">
     <div class="slideshow__text banner__box content-container content-container--full-width-mobile color-background-1 gradient slideshow__text--{{ alignment }} slideshow__text-mobile--alignment">
