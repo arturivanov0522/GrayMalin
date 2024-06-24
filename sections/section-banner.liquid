@@ -16,59 +16,24 @@
   }
 {%- endstyle -%}
 
-{%- assign use_existing_sb = false -%}
-{%- if section.settings.metaobject_sb != blank -%}
-  {%- assign metaobject_sb_handle = section.settings.metaobject_sb | handleize -%}
-  {%- assign metaobject_sb_element = shop.metaobjects['section_banner'][metaobject_sb_handle] -%}
-
-  {%- if metaobject_sb_element != blank -%}
-    {%- assign use_existing_sb = true -%}
-  {%- endif -%}
-{%- endif -%}
-
-{%- if use_existing_sb -%}
-
-  {%-
-    render 'section-banner',
-    heading: metaobject_sb_element.heading,
-    button_text: metaobject_sb_element.button_text,
-    button_url: metaobject_sb_element.button_url,
-    image: metaobject_sb_element.image,
-    mobile_image: metaobject_sb_element.mobile_image,
-    display_mobile_image: metaobject_sb_element.display_mobile_image,
-    alignment: metaobject_sb_element.alignment,
-    vertical_alignment: metaobject_sb_element.vertical_alignment,
-    description: metaobject_sb_element.description,
-    box_overlay: metaobject_sb_element.box_overlay,
-    eyebrow: metaobject_sb_element.eyebrow,
-    heading_size: section.settings.heading_size,
-    eyebrow_size: section.settings.eyebrow_size,
-    transparent_fill: section.settings.transparent_fill
-  -%}
-
-{%- else -%}
-
-  {%-
-    render 'section-banner',
-    heading: section.settings.heading,
-    button_text: section.settings.button_text,
-    button_url: section.settings.button_url,
-    image: section.settings.image,
-    mobile_image: section.settings.mobile_image,
-    display_mobile_image: section.settings.display_mobile_image,
-    alignment: section.settings.alignment,
-    vertical_alignment: section.settings.vertical_alignment,
-    description: section.settings.description,
-    eyebrow: section.settings.eyebrow,
-    box_overlay: section.settings.box_overlay,
-    heading_size: section.settings.heading_size,
-    eyebrow_size: section.settings.eyebrow_size,
-    transparent_fill: section.settings.transparent_fill,
-    heading_color: section.settings.heading_color
-
-  -%}
-
-{%- endif -%}
+{%-
+  render 'section-banner',
+  heading: section.settings.heading,
+  button_text: section.settings.button_text,
+  button_url: section.settings.button_url,
+  image: section.settings.image,
+  mobile_image: section.settings.mobile_image,
+  display_mobile_image: section.settings.display_mobile_image,
+  alignment: section.settings.alignment,
+  vertical_alignment: section.settings.vertical_alignment,
+  description: section.settings.description,
+  eyebrow: section.settings.eyebrow,
+  box_overlay: section.settings.box_overlay,
+  heading_size: section.settings.heading_size,
+  eyebrow_size: section.settings.eyebrow_size,
+  transparent_fill: section.settings.transparent_fill,
+  heading_color: section.settings.heading_color
+-%}
   
 {% schema %}
 {
@@ -76,6 +41,22 @@
   "tag": "section",
   "class": "section section-banner",
   "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Eyebrow"
+    },
+    {
+      "type": "range",
+      "id": "eyebrow_size",
+      "min": 8,
+      "max": 108,
+      "step": 1,
+      "unit": "px",
+      "label": "Eyebrow font size",
+      "default": 14
+    },
     {
       "type": "richtext",
       "id": "heading",
@@ -92,10 +73,17 @@
       "default": 35
     },
     {
+      "type": "text",
+      "id": "description",
+      "label": "Description",
+      "default": "Description"
+    },    
+    {
       "type": "color",
       "id": "heading_color",
       "label": "Text color",
-      "default": "#3e4856"
+      "default": "#3e4856",
+      "info": "Only applicable on desktop and no box overlay"
     },
     {
       "type": "text",
@@ -144,28 +132,6 @@
         {"value": "down", "label": "Down"}
       ],
       "default": "middle"
-    },
-    {
-      "type": "text",
-      "id": "eyebrow",
-      "label": "Eyebrow",
-      "default": "Eyebrow"
-    },
-    {
-      "type": "range",
-      "id": "eyebrow_size",
-      "min": 8,
-      "max": 108,
-      "step": 1,
-      "unit": "px",
-      "label": "Eyebrow font size",
-      "default": 14
-    },
-    {
-      "type": "text",
-      "id": "description",
-      "label": "Description",
-      "default": "Description"
     },
     {
       "type": "checkbox",

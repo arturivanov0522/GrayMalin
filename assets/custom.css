@@ -5829,7 +5829,8 @@ details[open] .modal-overlay:after  {
     justify-content: flex-start;
   }
   .section-banner .banner__box.content-container {
-    padding:12px 8px 8px;
+    padding:20px 15px;
+    color: #3e4856!important;
   }
   .callout-row-container .section-heading .title {
     font-size:24px;
@@ -5999,6 +6000,9 @@ details[open] .modal-overlay:after  {
     margin-top: 15px!important;
     margin-bottom: 5px!important;
   }
+  .section-banner .banner__text p {
+    color: #3e4856!important;
+  }
   .callout-row-container .grid--2-col-desktop li {
     max-width: 450px;
     margin-left: auto;
@@ -6070,6 +6074,16 @@ details[open] .modal-overlay:after  {
     position:relative;
     min-height:unset!important;
   }
+  .section-banner .banner.transparent-fill:after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255, .5);
+    opacity: 1;
+  }
   .section-banner .banner > img {
     position:static!important;
     width:100%!important;
@@ -6087,6 +6101,15 @@ details[open] .modal-overlay:after  {
     padding-left:0;
     padding-right:0;
   }
+  .section-banner .banner .banner__box.box-overlay {
+    padding: 30px;
+    background: rgba(255,255,255,.7);
+  }
+  .section-banner .banner .banner__box.box-overlay .banner__heading.inline-richtext,
+  .section-banner .banner .banner__box.box-overlay .banner__text p,
+  .section-banner .banner .banner__box.box-overlay .image-with-text__text {
+    color: #3e4856!important;
+  }  
   .section-banner .banner__box>*+.banner__buttons { 
     margin-top:25px;
   }
