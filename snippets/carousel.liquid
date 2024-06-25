@@ -105,6 +105,7 @@
                   index: forloop.index,
                   forloop_first: forloop.first,
                   slides_length: forloop.length,
+                  transparent_fill: slide.settings.transparent_fill,
                   box_overlay: slide.box_overlay,
                   image: slide.image,
                   alignment: slide.alignment,
@@ -116,6 +117,9 @@
                   description: slide.description,
                   display_mobile_image: slide.display_mobile_image,
                   mobile_image: slide.mobile_image,
+                  heading_size: slide.settings.heading_size,
+                  eyebrow_size: slide.settings.eyebrow_size,
+                  text_color: slide.settings.text_color                  
               -%}
           {%- endfor -%}
       {%- endif -%}
