@@ -176,7 +176,20 @@ quick-add-modal .product__column-sticky {
   top: 0;
   position: relative;
 }
-
+.type-article quick-add-modal .product__title > a h2 {
+  font-size:14px;
+  font-weight: 400;
+  letter-spacing: 0.55px;
+  line-height: 24px;
+  margin-bottom:12px;
+}
+.type-article quick-add-modal .price__container span {
+  font-weight: 700;
+  font-size:14px;
+}
+.type-article quick-add-modal .option-framing.product-form__input {
+  margin-top:20px;
+}
 @media screen and (min-width: 750px) {
   quick-add-modal .product:not(.product--no-media) {
     align-items:center;
