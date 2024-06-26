@@ -4,7 +4,7 @@
 {% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
 {{ 'component-collection-hero.css' | asset_url | stylesheet_tag }}
 
-{% render 'breadcrumbs' %}
+{% comment %} {% render 'breadcrumbs' %} {% endcomment %}
 
 <div class="collection-hero color-{{ section.settings.color_scheme }} gradient">
   <div class="{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
