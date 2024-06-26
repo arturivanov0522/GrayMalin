@@ -41,12 +41,12 @@
                         <div class="menu-drawer__inner-submenu">
                           <button class="menu-drawer__close-button link link--text focus-inset" aria-expanded="true">
                             {% render 'icon-arrow' %}
-                            {{ link.title | escape }}
+                            {% comment %} {{ link.title | escape }} {% endcomment %}
                           </button>
                           <ul class="menu-drawer__menu list-menu" role="list" tabindex="-1">
                             {%- for childlink in link.links -%}
                               <li>
-                                {%- if childlink.links == blank -%}
+                               
                                   <a
                                     id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}"
                                     href="{{ childlink.url }}"
@@ -55,9 +55,31 @@
                                       aria-current="page"
                                     {% endif %}
                                   >
-                                    {{ childlink.title | escape }}
+                                   {{ childlink.title | escape }}
                                   </a>
-                                {%- else -%}
+                                  {%- if childlink.links != blank -%}
+                                  <ul
+                                    class="menu-drawer__menu list-menu last-list-menu"
+                                    role="list"
+                                    tabindex="-1"
+                                  >
+                                    {%- for grandchildlink in childlink.links -%}
+                                      <li>
+                                        <a
+                                          id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
+                                          href="{{ grandchildlink.url }}"
+                                          class="last-child-menu mega-menu__link link link--text list-menu__item focus-inset{% if grandchildlink.current %} menu-drawer__menu-item--active{% endif %} {% if grandchildlink.title == 'See More' or grandchildlink.title == 'See All' %} see-more{% endif %}"
+                                          {% if grandchildlink.current %}
+                                            aria-current="page"
+                                          {% endif %}
+                                        >
+                                            {% if grandchildlink.title == 'See All' or grandchildlink.title == 'See All' %}See All{% else %}{{ grandchildlink.title | escape }}{% endif %}
+                                        </a>
+                                      </li>
+                                    {%- endfor -%}
+                                  </ul>
+                                {% endif %}
+                                {% comment %} {%- else -%}
                                   <details id="Details-menu-drawer-{{ link.handle }}-{{ childlink.handle }}">
                                     <summary
                                       id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}"
@@ -76,7 +98,7 @@
                                         aria-expanded="true"
                                       >
                                         {% render 'icon-arrow' %}
-                                        {{ childlink.title | escape }}
+                                        {% comment %} {{ childlink.title | escape }} {% endcomment %}
                                       </button>
                                       <ul
                                         class="menu-drawer__menu list-menu"
@@ -100,7 +122,7 @@
                                       </ul>
                                     </div>
                                   </details>
-                                {%- endif -%}
+                                {%- endif -%} {% endcomment %}
                               </li>
                             {%- endfor -%}
                           </ul>
@@ -123,23 +145,56 @@
               {%- endfor -%}
             </ul>
           </nav>
+
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'column' -%}
+
+              {% render 'header-dropdown-image',
+                  trend: block.settings.menu,
+                  image: block.settings.image,
+                  title: block.settings.title,
+                  link_label: block.settings.link_label,
+                  link: block.settings.link
+                %}
+
+              {%- endcase -%}
+        {%- endfor -%}
+
           <div class="menu-drawer__utility-links">
-            {%- if shop.customer_accounts_enabled -%}
-              <a
-                href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
-                class="menu-drawer__account link focus-inset h5 medium-hide large-up-hide"
-              >
-                {% render 'icon-account' %}
-                {%- liquid
-                  if customer
-                    echo 'customer.account_fallback' | t
-                  else
-                    echo 'customer.log_in' | t
-                  endif
-                -%}
-              </a>
-            {%- endif -%}
-            {%- if localization.available_countries or localization.available_languages -%}
+            <div class="border-top">
+            
+              {%- if shop.customer_accounts_enabled -%}
+                <a
+                  href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+                  class="mega-menu__link link"
+                >
+                  {%- liquid  
+                      echo 'LOGIN'
+                  -%}
+                </a>
+              {%- endif -%}
+
+              {%- for block in section.blocks -%}
+                {%- case block.type -%}
+                  {%- when 'menu' -%}
+
+                        {%- for link in block.settings.mobile-drawer-bottom-menu.links -%}
+                          {%- if link != blank -%}
+                            <a
+                              href="{{ link.url }}"
+                              class="mega-menu__link link"
+                            >
+                                {{ link.title }}
+                            </a>
+                          {%- endif -%}
+                      {%- endfor -%}
+
+                    {%- endcase -%}
+              {%- endfor -%}
+            
+            
+                          {% comment %} {%- if localization.available_countries or localization.available_languages -%}
               <div class="menu-drawer__localization header-localization">
                 {%- if localization.available_countries and localization.available_countries.size > 1 -%}
                   <noscript>
@@ -228,8 +283,8 @@
                   </localization-form>
                 {%- endif -%}
               </div>
-            {%- endif -%}
-            <ul class="list list-social list-unstyled" role="list">
+            {%- endif -%} {% endcomment %}
+            {% comment %} <ul class="list list-social list-unstyled" role="list">
               {%- if settings.social_twitter_link != blank -%}
                 <li class="list-social__item">
                   <a href="{{ settings.social_twitter_link }}" class="list-social__link link">
@@ -302,8 +357,11 @@
                   </a>
                 </li>
               {%- endif -%}
-            </ul>
+            </ul> {% endcomment %}
+            </div>
           </div>
+
+
         </div>
       </div>
     </div>

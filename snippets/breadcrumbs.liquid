@@ -1,0 +1,231 @@
+
+{%- case template.name -%}
+    {%- when 'product' -%}
+        {%- assign has_breadcrumbs = false -%}
+
+        {%- for prd_coll in product.collections -%}
+            {%- for menu_item1 in linklists['main-menu'].links -%}
+                {%- if menu_item1.links.size > 0 -%}
+                    {%- for menu_item2 in menu_item1.links -%}
+                        {%- if menu_item2.links.size > 0 -%}
+                            {%- for menu_item3 in menu_item2.links -%}
+                                {%- if menu_item3.handle == prd_coll.handle -%}
+                                    {%- if has_breadcrumbs == false -%}
+                                        <div class="breadcrumbs">
+                                            <div class="bread-item">
+                                                <a href="{{ routes.root_url }}">Home</a>
+                                            </div>
+                                            <span>|</span>
+                                            <div class="bread-item">
+                                                <a href="{{ menu_item1.url }}">{{ menu_item1.title }}</a>
+                                            </div>
+                                            <span>|</span>
+                                            <div class="bread-item">
+                                                <a href="{{ menu_item2.url }}">{{ menu_item2.title }}</a>
+                                            </div>
+                                            <span>|</span>
+                                            <div class="bread-item">
+                                                <a href="{{ menu_item3.url }}">{{ menu_item3.title }}</a>
+                                            </div>
+                                            <span>|</span>
+                                            <div class="bread-current">
+                                                <a>{{ product.title | truncate: 40 }}</a>
+                                            </div>
+                                        </div>
+                                        {%- assign has_breadcrumbs = true -%}
+                                    {%- endif -%}
+                                {%- endif -%}
+                            {%- endfor -%}
+                        {%- endif -%}
+                    {%- endfor -%}
+                {%- endif -%}
+            {%- endfor -%}
+        {%- endfor -%}
+
+        {%- if has_breadcrumbs == false -%}
+            {%- for prd_coll in product.collections -%}
+                {%- for menu_item1 in linklists['main-menu'].links -%}
+                    {%- if menu_item1.links.size > 0 -%}
+                        {%- for menu_item2 in menu_item1.links -%}
+                            {%- if menu_item2.handle == prd_coll.handle -%}
+                                {%- if has_breadcrumbs == false -%}
+                                    <div class="breadcrumbs">
+                                        <div class="bread-item">
+                                            <a href="{{ routes.root_url }}">Home</a>
+                                        </div>
+                                        <span>|</span>
+                                        <div class="bread-item">
+                                            <a href="{{ menu_item1.url }}">{{ menu_item1.title }}</a>
+                                        </div>
+                                        <span>|</span>
+                                        <div class="bread-item">
+                                            <a href="{{ menu_item2.url }}">{{ menu_item2.title }}</a>
+                                        </div>
+                                        <span>|</span>
+                                        <div class="bread-current">
+                                            <a>{{ product.title | truncate: 40 }}</a>
+                                        </div>
+                                    </div>
+                                    {%- assign has_breadcrumbs = true -%}
+                                {%- endif -%}
+                            {%- endif -%}
+                        {%- endfor -%}
+                    {%- endif -%}
+                {%- endfor -%}
+            {%- endfor -%}
+        {%- endif -%}
+
+        {%- if has_breadcrumbs == false -%}
+            {%- for prd_coll in product.collections -%}
+                {%- for menu_item1 in linklists['main-menu'].links -%}
+                    {%- if menu_item1.handle == prd_coll.handle -%}
+                        {%- if has_breadcrumbs == false -%}
+                            <div class="breadcrumbs">
+                                <div class="bread-item">
+                                    <a href="{{ routes.root_url }}">Home</a>
+                                </div>
+                                <span>|</span>
+                                <div class="bread-item">
+                                    <a href="{{ menu_item1.url }}">{{ menu_item1.title }}</a>
+                                </div>
+                                <span>|</span>
+                                <div class="bread-current">
+                                    <a>{{ product.title | truncate: 40 }}</a>
+                                </div>
+                            </div>
+                            {%- assign has_breadcrumbs = true -%}
+                        {%- endif -%}
+                    {%- endif -%}
+                {%- endfor -%}
+            {%- endfor -%}
+        {%- endif -%}
+
+        {%- if has_breadcrumbs == false -%}
+            <div class="breadcrumbs">
+                <div class="bread-item">
+                    <a href="{{ routes.root_url }}">Home</a>
+                </div>
+                <span>|</span>
+                {%- if collection -%}
+                    <div class="bread-item">
+                        <a href="{{ collection.url }}">{{ collection.title }}</a>
+                    </div>
+                {%- else -%}
+                    <div class="bread-item">
+                        <a href="{{ routes.all_products_collection_url }}">Products</a>
+                    </div>
+                {%- endif -%}
+                <span>|</span>
+                <div class="bread-current">
+                    <a>{{ product.title | truncate: 40 }}</a>
+                </div>
+            </div>
+            {%- assign has_breadcrumbs = true -%}
+        {%- endif -%}
+
+    {%- when 'collection' -%}
+        {%- assign has_breadcrumbs = false -%}
+
+        {%- for menu_item1 in linklists['main-menu'].links -%}
+            {%- if menu_item1.links.size > 0 -%}
+                {%- for menu_item2 in menu_item1.links -%}
+                    {%- if menu_item2.links.size > 0 -%}
+                        {%- for menu_item3 in menu_item2.links -%}
+                            {%- if menu_item3.handle == collection.handle -%}
+                                {%- if has_breadcrumbs == false -%}
+                                    <div class="breadcrumbs">
+                                        <div class="bread-item">
+                                            <a href="{{ routes.root_url }}">Home</a>
+                                        </div>
+                                        <span>|</span>
+                                        <div class="bread-item">
+                                            <a href="{{ menu_item1.url }}">{{ menu_item1.title }}</a>
+                                        </div>
+                                        <span>|</span>
+                                        <div class="bread-item">
+                                            <a href="{{ menu_item2.url }}">{{ menu_item2.title }}</a>
+                                        </div>
+                                        <span>|</span>
+                                        <div class="bread-item">
+                                            <a>
+                                                {%- if collection.handle == 'all' -%}
+                                                    Products
+                                                {%- else -%}
+                                                    {{- collection.title -}}
+                                                {%- endif -%}
+                                            </a>
+                                        </div>
+                                    </div>
+                                    {%- assign has_breadcrumbs = true -%}
+                                {%- endif -%}
+                            {%- endif -%}
+                        {%- endfor -%}
+                    {%- endif -%}
+                {%- endfor -%}
+            {%- endif -%}
+        {%- endfor -%}
+
+        {%- if has_breadcrumbs == false -%}
+            {%- for menu_item1 in linklists['main-menu'].links -%}
+                {%- if menu_item1.links.size > 0 -%}
+                    {%- for menu_item2 in menu_item1.links -%}
+                        {%- if menu_item2.handle == collection.handle -%}
+                            {%- if has_breadcrumbs == false -%}
+                                <div class="breadcrumbs">
+                                    <div class="bread-item">
+                                        <a href="{{ routes.root_url }}">Home</a>
+                                    </div>
+                                    <span>|</span>
+                                    <div class="bread-item">
+                                        <a href="{{ menu_item1.url }}">{{ menu_item1.title }}</a>
+                                    </div>
+                                    <span>|</span>
+                                    <div class="bread-item">
+                                        <a>
+                                            {%- if collection.handle == 'all' -%}
+                                                Products
+                                            {%- else -%}
+                                                {{- collection.title -}}
+                                            {%- endif -%}
+                                        </a>
+                                    </div>
+                                </div>
+                                {%- assign has_breadcrumbs = true -%}
+                            {%- endif -%}
+                        {%- endif -%}
+                    {%- endfor -%}
+                {%- endif -%}
+            {%- endfor -%}
+        {%- endif -%}
+
+        {%- if has_breadcrumbs == false -%}
+            <div class="breadcrumbs">
+                <div class="bread-item">
+                    <a href="{{ routes.root_url }}">Home</a>
+                </div>
+                <span>|</span>
+                <div class="bread-item">
+                    <a>
+                        {%- if collection.handle == 'all' -%}
+                            Products
+                        {%- else -%}
+                            {{- collection.title -}}
+                        {%- endif -%}
+                    </a>
+                </div>
+            </div>
+            {%- assign has_breadcrumbs = true -%}
+        {%- endif -%}
+
+    {%- when 'page' -%}
+        <div class="breadcrumbs">
+            <div class="bread-item">
+                <a href="{{ routes.root_url }}">Home</a>
+            </div>
+            <span>|</span>
+            <div class="bread-item">
+                <a>{{- page.title -}}</a>
+            </div>
+        </div>
+
+{%- endcase -%}

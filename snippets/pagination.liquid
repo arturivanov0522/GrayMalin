@@ -14,7 +14,7 @@
 {{ 'component-pagination.css' | asset_url | stylesheet_tag }}
 
 {%- if paginate.parts.size > 0 -%}
-  <div class="pagination-wrapper">
+  <div class="pagination-wrapper cb-pagination">
     <nav class="pagination" role="navigation" aria-label="{{ 'general.pagination.label' | t }}">
       <ul class="pagination__list list-unstyled" role="list">
         {%- if paginate.previous -%}
@@ -29,32 +29,99 @@
           </li>
         {%- endif -%}
 
+        {%- assign dots_size = 0 -%}
         {%- for part in paginate.parts -%}
-          <li>
+          {%- unless part.is_link -%}
+              {%- unless part.title == paginate.current_page -%}
+                  {%- assign dots_size = dots_size | plus: 1 -%}
+              {%- endunless -%}
+          {%- endunless -%}
+        {%- endfor -%}
+
+        {%- assign has_two_dots = false -%}
+        {%- assign has_dots = false -%}
+        {%- if dots_size == 2 -%}
+          {%- assign has_two_dots = true -%}
+        {%- endif -%}
+        {%- if dots_size > 0 -%}
+            {%- assign has_dots = true -%}
+        {%- endif -%}
+
+        {%- for part in paginate.parts -%}
             {%- if part.is_link -%}
-              <a
-                href="{{ part.url }}{{ anchor }}"
-                class="pagination__item link"
-                aria-label="{{ 'general.pagination.page' | t: number: part.title }}"
-              >
-                {{- part.title -}}
-              </a>
+                {%- liquid
+                    assign insert = true
+
+                    if has_two_dots and part.title == 1
+                        assign insert = false
+                    endif
+                    if has_dots and part.title == 1 and paginate.current_page == 4
+                        assign insert = false
+                    endif
+                    if has_dots and part.title == paginate.pages
+                        assign insert = false
+                    endif
+                -%}
+
+                {%- if insert -%}
+                    <li>
+                      <a
+                        href="{{ part.url }}{{ anchor }}"
+                        class="pagination__item link"
+                        aria-label="{{ 'general.pagination.page' | t: number: part.title }}"
+                      >
+                        {{- part.title -}}
+                      </a>
+                    </li>
+                    {%- if has_dots and part.title == 3 and paginate.current_page == 1 and paginate.pages > 5 -%}
+                        <li>
+                            <a
+                                href="{{ collection.url | append: '?page=4' }}"
+                                class="pagination__item link"
+                                aria-label="{{ 'general.pagination.page' | t: number: 4 }}"
+                            >4</a>
+                        </li>
+                        <li>
+                            <a
+                                href="{{ collection.url | append: '?page=5' }}"
+                                class="pagination__item link"
+                                aria-label="{{ 'general.pagination.page' | t: number: 5 }}"
+                            >5</a>
+                        </li>
+                    {%- endif -%}
+                    {%- if has_dots and part.title == 4 and paginate.current_page == 2 and paginate.pages > 5 -%}
+                        <li>
+                            <a
+                                href="{{ collection.url | append: '?page=5' }}"
+                                class="pagination__item link"
+                                aria-label="{{ 'general.pagination.page' | t: number: 5 }}"
+                            >5</a>
+                        </li>
+                    {%- endif -%}
+                {%- endif -%}
             {%- else -%}
               {%- if part.title == paginate.current_page -%}
-                <a
-                  role="link"
-                  aria-disabled="true"
-                  class="pagination__item pagination__item--current light"
-                  aria-current="page"
-                  aria-label="{{ 'general.pagination.page' | t: number: part.title }}"
-                >
-                  {{- part.title -}}
-                </a>
+                  <li>
+                    <a
+                      role="link"
+                      aria-disabled="true"
+                      class="pagination__item pagination__item--current"
+                      aria-current="page"
+                      aria-label="{{ 'general.pagination.page' | t: number: part.title }}"
+                    >
+                      {{- part.title -}}
+                    </a>
+                  </li>
               {%- else -%}
-                <span class="pagination__item">{{ part.title }}</span>
+                  {%- unless has_two_dots -%}
+                      <li>
+                          <span class="pagination__item pagination-dots">{{ part.title }}</span>
+                      </li>
+                  {%- else -%}
+                      {%- assign has_two_dots = false -%}
+                  {%- endunless -%}
               {%- endif -%}
             {%- endif -%}
-          </li>
         {%- endfor -%}
 
         {%- if paginate.next -%}

@@ -83,7 +83,7 @@
                   index: forloop.index,
                   forloop_first: forloop.first,
                   slides_length: forloop.length,
-                  box_overlay: slide.settings.box_overlay,
+                  transparent_fill: slide.settings.transparent_fill,
                   image: slide.settings.image,
                   alignment: slide.settings.alignment,
                   vertical_alignment: slide.settings.vertical_alignment,
@@ -93,7 +93,10 @@
                   button_url: slide.settings.button_url,
                   description: slide.settings.description,
                   display_mobile_image: slide.settings.display_mobile_image,
-                  mobile_image: slide.settings.mobile_image
+                  mobile_image: slide.settings.mobile_image,
+                  heading_size: slide.settings.heading_size,
+                  eyebrow_size: slide.settings.eyebrow_size,
+                  text_color: slide.settings.text_color
               -%}
           {%- endfor -%}
       {%- else -%}
@@ -102,6 +105,7 @@
                   index: forloop.index,
                   forloop_first: forloop.first,
                   slides_length: forloop.length,
+                  transparent_fill: slide.settings.transparent_fill,
                   box_overlay: slide.box_overlay,
                   image: slide.image,
                   alignment: slide.alignment,
@@ -112,7 +116,10 @@
                   button_url: slide.button_url,
                   description: slide.description,
                   display_mobile_image: slide.display_mobile_image,
-                  mobile_image: slide.mobile_image
+                  mobile_image: slide.mobile_image,
+                  heading_size: slide.settings.heading_size,
+                  eyebrow_size: slide.settings.eyebrow_size,
+                  text_color: slide.settings.text_color                  
               -%}
           {%- endfor -%}
       {%- endif -%}

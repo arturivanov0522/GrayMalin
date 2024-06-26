@@ -1,0 +1,179 @@
+{% comment %}
+  Renders product variant-picker
+
+  Accepts:
+  - product: {Object} product object.
+  - block: {Object} passing the block information.
+  - product_form_id: {String} Id of the product form to which the variant picker is associated.
+  - update_url: {Boolean} whether or not to update url when changing variants. If false, the url isn't updated. Default: true (optional).
+  Usage:
+  {% render 'product-variant-picker', product: product, block: block, product_form_id: product_form_id %}
+{% endcomment %}
+
+{%- unless product.has_only_default_variant -%}
+  <variant-radios
+    id="variant-radios-{{ section.id }}"
+    class="no-js-hidden"
+    data-section="{{ section.id }}"
+    data-url="{{ product.url }}"
+    {% if update_url == false %}
+      data-update-url="false"
+    {% endif %}
+    {{ block.shopify_attributes }}
+    style="display: flex;flex-flow: column-reverse;"
+  >
+    {%- assign product_options_reversed = product.options_with_values | reverse -%}
+    {%- for option in product.options_with_values -%}
+      <fieldset class="js product-form__input option-container option-{{ option.name | replace: " ", "-" | downcase }}">
+        {%- assign opt_name = option.name -%}
+        {%- if option.name == 'Framing' -%}
+          {%- assign opt_name = 'Select a Frame or No Frame' -%}
+        {%- elsif option.name == 'Print Size' -%}
+          {%- if product.selected_or_first_available_variant.option1 == 'Print Only' or product.selected_or_first_available_variant.option2 == 'Print Only' or product.selected_or_first_available_variant.option3 == 'Print Only' -%}
+              {%- assign opt_name = 'Select Final Paper Sizes' -%}
+          {%- else -%}
+              {%- assign opt_name = 'Select Final Frame Sizes' -%}
+          {%- endif -%}
+        {% endif %}
+        <legend class="form__label">Step {{ product.options.size | minus: forloop.index0 }}: {{ opt_name }}</legend>
+        {% render 'product-options-extended', product: product, option: option, block: block %}
+      </fieldset>
+    {%- endfor -%}
+    <script type="application/json">
+      {{ product.variants | json }}
+    </script>
+  </variant-radios>
+{%- endunless -%}
+  
+<!-- option GLare -->
+{%- liquid
+  assign framing_option_position = false
+  for option_det in product.options_with_values
+    assign option_det_name = option_det.name | downcase
+    if option_det_name == 'framing'
+      assign framing_option_position = forloop.index
+    endif
+  endfor
+
+  assign current_variant = product.selected_or_first_available_variant
+  assign current_is_anti_glare = false
+  assign anti_glare_variant = false
+  assign glare_variant = false
+
+  for variant in product.variants
+    assign option_val1 = current_variant.option1
+    assign option_val2 = current_variant.option2
+    assign option_val3 = current_variant.option3
+
+    case framing_option_position
+      when 1
+        assign option_val1 = current_variant.option1 | append: ' Anti-Glare'
+      when 2
+        assign option_val2 = current_variant.option2 | append: ' Anti-Glare'
+      when 3
+        assign option_val3 = current_variant.option3 | append: ' Anti-Glare'
+    endcase
+
+    if variant.option1 == option_val1 and variant.option2 == option_val2 and variant.option3 == option_val3
+      assign anti_glare_variant = variant
+      break
+    endif
+  endfor
+
+  if current_variant.option1 contains ' Anti-Glare' or current_variant.option2 contains ' Anti-Glare' or current_variant.option3 contains ' Anti-Glare'
+    assign current_is_anti_glare = true
+    assign anti_glare_variant = current_variant
+  endif
+
+  unless anti_glare_variant == false
+    for variant in product.variants
+      assign option_val1 = anti_glare_variant.option1
+      assign option_val2 = anti_glare_variant.option2
+      assign option_val3 = anti_glare_variant.option3
+
+      case framing_option_position
+        when 1
+          assign option_val1 = anti_glare_variant.option1 | replace: ' Anti-Glare', ''
+        when 2
+          assign option_val2 = anti_glare_variant.option2 | replace: ' Anti-Glare', ''
+        when 3
+          assign option_val3 = anti_glare_variant.option3 | replace: ' Anti-Glare', ''
+      endcase
+
+      if variant.option1 == option_val1 and variant.option2 == option_val2 and variant.option3 == option_val3
+        assign glare_variant = variant
+        break
+      endif
+    endfor
+  endunless
+
+-%}
+
+<div class="option-glare">
+  <div class="input-block">
+    <input type="checkbox" id="anti-glare" name="anti-glare" {% if current_is_anti_glare %}checked {% else %}{% unless anti_glare_variant %}disabled{% endunless %}{% endif %}>
+    <label for="anti-glare"> </label>
+  </div>
+  <div id="glare-price-{{ section.id }}" class="glare-price">
+    {% unless glare_variant == false %}
+      {% if anti_glare_variant.price > glare_variant.price %}
+        {% assign diff_price = anti_glare_variant.price | minus: glare_variant.price %}
+        + {{ diff_price | money }}
+      {% endif %}
+    {% endunless %}
+  </div>
+</div>
+
+<noscript class="product-form__noscript-wrapper-{{ section.id }}">
+  <div class="product-form__input{% if product.has_only_default_variant %} hidden{% endif %}">
+    <label class="form__label" for="Variants-{{ section.id }}">
+      {{- 'products.product.product_variants' | t -}}
+    </label>
+    <div class="select">
+      <select
+        name="id"
+        id="Variants-{{ section.id }}"
+        class="select__select"
+        form="{{ product_form_id }}"
+      >
+        {%- for variant in product.variants -%}
+          <option
+            {% if variant == product.selected_or_first_available_variant %}
+              selected="selected"
+            {% endif %}
+            {% if variant.available == false %}
+              disabled
+            {% endif %}
+            value="{{ variant.id }}"
+          >
+            {%- liquid
+              echo variant.title
+              echo variant.price | money | strip_html | prepend: ' - '
+              if variant.available == false
+                echo 'products.product.sold_out' | t | prepend: ' - '
+              endif
+              if variant.quantity_rule.increment > 1
+                echo 'products.product.quantity.multiples_of' | t: quantity: variant.quantity_rule.increment | prepend: ' - '
+              endif
+              if variant.quantity_rule.min > 1
+                echo 'products.product.quantity.minimum_of' | t: quantity: variant.quantity_rule.min | prepend: ' - '
+              endif
+              if variant.quantity_rule.max != null
+                echo 'products.product.quantity.maximum_of' | t: quantity: variant.quantity_rule.max | prepend: ' - '
+              endif
+              # TODO: enable theme-check once `item_count_for_variant` is accepted as valid filter
+              # theme-check-disable
+              assign cart_quantity = cart | item_count_for_variant: variant.id
+              # theme-check-enable
+              if cart_quantity > 0
+                echo 'products.product.quantity.in_cart_html' | t: quantity: cart_quantity | prepend: ' - '
+              endif
+            -%}
+          </option>
+        {%- endfor -%}
+      </select>
+      {% render 'icon-caret' %}
+    </div>
+  </div>
+</noscript>
+  

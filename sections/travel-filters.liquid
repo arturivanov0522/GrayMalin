@@ -1,0 +1,56 @@
+
+<div class="travel-guide-filters">
+    <div class="travel-filter-container">
+        {%- if template.name == 'blog' -%}
+            {%- for tag in blog.all_tags -%}
+                {%- assign tag_handle = tag | handleize -%}
+                <a href="{{ blog.url }}/tagged/{{ tag_handle }}" class="travel-filter-item link {% if request.path contains tag_handle %}active{% endif %}">
+                    {{ tag }}
+                </a>
+            {%- endfor -%}
+            {%- if request.path contains '/tagged/' -%}
+                <a href="{{ blog.url }}" class="travel-filter-item link">
+                    See All
+                </a>
+            {%- endif -%}
+        {%- elsif template.name == 'article' -%}
+            {%- if article.metafields.graymalin.stay -%}
+                <a href="#deflist-stay" class="travel-filter-item link">
+                    Stay
+                </a>
+            {%- endif -%}
+            {%- if article.metafields.graymalin.eat_drink -%}
+                <a href="#deflist-eat_drink" class="travel-filter-item link">
+                    Eat & Drink
+                </a>
+            {%- endif -%}
+            {%- if article.metafields.graymalin.what_to_do -%}
+                <a href="#deflist-what_to_do" class="travel-filter-item link">
+                    What To Do
+                </a>
+            {%- endif -%}
+            {%- if article.metafields.graymalin.culture -%}
+                <a href="#deflist-culture" class="travel-filter-item link">
+                    Culture
+                </a>
+            {%- endif -%}
+        {%- endif -%}
+    </div>
+</div>
+{% schema %}
+{
+    "name": "Travel filters",
+    "tag": "section",
+    "class": "section",
+    "disabled_on": {
+      "groups": ["header", "footer"]
+    },
+    "settings": [
+    ],
+    "presets": [
+        {
+          "name": "Travel filters"
+        }
+    ]
+}
+{% endschema %}

@@ -104,6 +104,15 @@ if (!customElements.get('recipient-form')) {
           return Object.entries(body).forEach(([key, value]) => {
             const errorMessageId = `RecipientForm-${key}-error-${this.dataset.sectionId}`;
             const fieldSelector = `#Recipient-${key}-${this.dataset.sectionId}`;
+            const fieldSelectorCb = `#RecipientForm-cb-${key}-error-${this.dataset.sectionId}`;
+            const fieldSelectorCbElement = this.querySelector(`${fieldSelectorCb}`);
+            const errCbElement = this.querySelector(`.cb-product-card`);
+            if (fieldSelectorCbElement !== null) {
+                fieldSelectorCbElement.classList.add('error');
+            }
+            if (errCbElement !== null) {
+                errCbElement.classList.remove('hidden');
+            }
             const message = `${value.join(', ')}`;
             const errorMessageElement = this.querySelector(`#${errorMessageId}`);
             const errorTextElement = errorMessageElement?.querySelector('.error-message');
@@ -141,6 +150,14 @@ if (!customElements.get('recipient-form')) {
         this.errorMessageWrapper.hidden = true;
 
         if (this.errorMessageList) this.errorMessageList.innerHTML = '';
+
+        this.querySelectorAll('.recipient-fields__field .field').forEach((field) => {
+            field.classList.remove('error');
+        });
+
+        this.querySelectorAll('.cb-product-card').forEach((field) => {
+            field.classList.add('hidden');
+        });
 
         this.querySelectorAll('.recipient-fields .form__message').forEach((field) => {
           field.classList.add('hidden');

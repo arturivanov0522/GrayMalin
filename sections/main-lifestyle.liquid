@@ -17,12 +17,9 @@
 {%- endstyle -%}
 
 {%- paginate blog.articles by 6 -%}
-  <div class="main-blog page-width section-{{ section.id }}-padding">
-    <h1 class="title--primary{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
-      {{ blog.title | escape }}
-    </h1>
+  <div class="main-blog cb-blog cb-lifestyle section-{{ section.id }}-padding">
 
-    <div class="blog-articles {% if section.settings.layout == 'collage' %}blog-articles--collage{% endif %}">
+    <div class="cb-blog-articles {% comment %}{% if section.settings.layout == 'collage' %}blog-articles--collage{% endif %} {% endcomment %}">
       {%- for article in blog.articles -%}
         <div
           class="blog-articles__article article{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
@@ -45,7 +42,10 @@
     </div>
 
     {%- if paginate.pages > 1 -%}
-      {%- render 'pagination', paginate: paginate -%}
+      {% comment %}{%- render 'pagination', paginate: paginate -%}{% endcomment %}
+      <div class="text-center laod-more-container">
+        <a id="blog-load-more" class="button button--outline button--dark" href="{{ paginate.next.url }}">See More Posts</a>
+      </div>
     {%- endif -%}
   </div>
 {%- endpaginate -%}

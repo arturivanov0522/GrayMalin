@@ -1,13 +1,5 @@
 {{ 'section-image-banner.css' | asset_url | stylesheet_tag }}
 
-{%- if box_overlay -%}
-  {%- style -%}
-    #Banner-{{ section.id }}::after {
-        opacity: {{ 30 | divided_by: 100.0 }};
-    }
-  {%- endstyle -%}
-{%- endif -%}
-
 {%- liquid
   assign full_width = '100vw'
   assign widths = '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
@@ -23,10 +15,10 @@
 
 <div
   id="Banner-{{ section.id }}"
-  class="banner banner--content-align-center banner--content-align-mobile-center banner--medium banner--mobile-bottom{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+  class="{% if transparent_fill %}transparent-fill{% endif %} banner banner--content-align-center banner--content-align-mobile-center banner--medium banner--mobile-bottom{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
 >
   {%- if image != blank -%}
-    <div class="desktop-img-{{ image.id | handleize }} banner__media media{% if image == blank %} placeholder{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
+    <div class="{% if display_mobile_image and mobile_image %}desktop-img-{{ image.id | handleize }}{% endif %} desktop__banner banner__media media{% if image == blank %} placeholder{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
       {%- liquid
         assign image_height = image.width | divided_by: image.aspect_ratio
         assign sizes = full_width
@@ -43,17 +35,9 @@
           fetchpriority: fetch_priority
       }}
     </div>
-    <style>
-        .desktop-img-{{ image.id | handleize }} {
-            display: block;
-        }
-        .mobile-img-{{ mobile_image.id | handleize }} {
-            display: none;
-        }
-    </style>
 
     {%- if display_mobile_image and mobile_image -%}
-        <div class="mobile-img-{{ mobile_image.id | handleize }} banner__media media{% if mobile_image == blank %} placeholder{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
+        <div class="mobile-img-{{ mobile_image.id | handleize }} mobile__banner banner__media media{% if mobile_image == blank %} placeholder{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
             {%- liquid
                 assign image_height = mobile_image.width | divided_by: mobile_image.aspect_ratio
                 assign sizes = full_width
@@ -70,58 +54,77 @@
                 fetchpriority: fetch_priority
             }}
         </div>
-        <style>
-            @media screen and (max-width: 768px) {
-                .desktop-img-{{ image.id | handleize }} {
-                    display: none;
-                }
-                .mobile-img-{{ mobile_image.id | handleize }} {
-                    display: block;
-                }
-            }
-        </style>
     {%- endif -%}
+
+    <style>
+      .desktop-img-{{ image.id | handleize }} {
+          display: block;
+      }
+      .mobile-img-{{ mobile_image.id | handleize }} {
+          display: none;
+      }    
+      @media screen and (max-width: 768px) {
+          .desktop-img-{{ image.id | handleize }} {
+              display: none;
+          }
+          .mobile-img-{{ mobile_image.id | handleize }} {
+              display: block;
+          }
+      }
+    </style>    
 
   {%- else -%}
     <div class="banner__media media placeholder{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
       {{ 'hero-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
     </div>
   {%- endif -%}
-    {%- if vertical_alignment == 'up' -%}
-        {%- assign vertical_alignment = 'top' -%}
-    {%- elsif vertical_alignment == 'down' -%}
-        {%- assign vertical_alignment = 'bottom' -%}
-    {%- endif -%}
-  <div class="banner__content banner__content--{{ vertical_alignment }}-{{ alignment }} page-width{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
-    <div class="banner__box content-container content-container--full-width-mobile color-background-1 gradient">
 
-        {%- if heading != blank -%}
-            <h2 class="banner__heading inline-richtext h1">
-                {{ heading | strip_html }}
-            </h2>
-        {%- endif -%}
+  {%- if vertical_alignment == 'up' -%}
+      {%- assign vertical_alignment = 'top' -%}
+  {%- elsif vertical_alignment == 'down' -%}
+      {%- assign vertical_alignment = 'bottom' -%}
+  {%- endif -%}
 
-        {%- if description != blank -%}
-            <div class="banner__text rte body">
-                <p>{{ description }}</p>
-            </div>
-        {%- endif -%}
+  <div class="banner__content banner__content--{{ vertical_alignment }}-{{ alignment }} {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
 
-        {%- if button_text != blank -%}
-            <div class="banner__buttons">
-                <a
-                    {% if button_url == blank %}
-                        role="link" aria-disabled="true"
-                    {% else %}
-                        href="{{ button_url }}"
-                    {% endif %}
-                    class="button button--primary"
-                >
-                    {{- button_text | escape -}}
-                </a>
-            </div>
-        {%- endif -%}
+    <div class="{% if box_overlay and transparent_fill == false %}box-overlay{% endif %} banner__box content-container content-container--full-width-mobile" style="color: {{ heading_color }}">
+      {%- if eyebrow != blank -%}
+          <p
+              class="image-with-text__text image-with-text__text--caption caption-with-letter-spacing caption-with-letter-spacing--medium caption-with-letter-spacing"
+              style="font-size: {{ eyebrow_size | divided_by: 10.0  }}rem"
+          >
+              {{ eyebrow | escape }}
+          </p>
+      {%- endif -%}
+      {%- if heading != blank -%}
+          <h2 class="banner__heading inline-richtext h1"
+            style="font-size: {{ heading_size | divided_by: 10.0  }}rem; color: {{ heading_color }};"
+          >
+              {{ heading }}
+          </h2>
+      {%- endif -%}
 
+      {%- if description != blank -%}
+          <div class="banner__text rte body">
+              <p>{{ description }}</p>
+          </div>
+      {%- endif -%}
+
+      {%- if button_text != blank -%}
+          <div class="banner__buttons">
+              <a
+                  {% if button_url == blank %}
+                      role="link" aria-disabled="true"
+                  {% else %}
+                      href="{{ button_url }}"
+                  {% endif %}
+                  class="button button--primary"
+              >
+                  {{- button_text | escape -}}
+              </a>
+          </div>
+      {%- endif -%}
     </div>
   </div>
+
 </div>

@@ -1,0 +1,661 @@
+{% comment %}
+  Renders product variant options
+
+  Accepts:
+  - product: {Object} product object.
+  - option: {Object} current product_option object.
+  - block: {Object} block object.
+
+
+  Usage:
+  {% render 'product-variant-options',
+    product: product,
+    option: option,
+    block: block
+  %}
+{% endcomment %}
+
+{%- liquid
+    assign variants_available_arr = product.variants | map: 'available'
+    assign variants_option1_arr = product.variants | map: 'option1'
+    assign variants_option2_arr = product.variants | map: 'option2'
+    assign variants_option3_arr = product.variants | map: 'option3'
+
+    assign product_form_id = 'product-form-' | append: section.id
+
+    assign current_variant = product.selected_or_first_available_variant
+    assign current_is_anti_glare = false
+    assign current_not_anti_glare_name = false
+    assign option_downcased = option.name | downcase
+
+    assign is_printonly = false
+    assign is_private = false
+    assign is_art_of_living = false
+    assign is_private_gallery = false
+
+    assign po_option1 = product.selected_or_first_available_variant.option1 | downcase
+    assign po_option2 = product.selected_or_first_available_variant.option2 | downcase
+    assign po_option3 = product.selected_or_first_available_variant.option3 | downcase
+    if po_option1 contains 'print only' or po_option2 contains 'print only' or po_option3 contains 'print only'
+        assign is_printonly = true
+    endif
+
+    for module_metafield in product.metafields['Product Module Data']
+        assign module_value = module_metafield.last | downcase
+        if module_value contains 'private'
+            assign is_private = true
+        endif
+        if module_value contains 'art of living'
+            assign is_art_of_living = true
+        endif
+    endfor
+
+    for module_metafield in product.metafields['Series Data']
+        assign module_value = module_metafield.last | downcase
+        if module_value contains 'private'
+            assign is_private = true
+        endif
+        if module_value contains 'art of living'
+            assign is_art_of_living = true
+        endif
+    endfor
+
+    if is_private and is_art_of_living
+        assign is_private_gallery = true
+    endif
+
+    assign size_tip = ''
+    comment
+        PRINT_SIZE_NAMES
+    endcomment
+    if option.selected_value contains '11.5" x 17"' or option.selected_value contains '13" x 19.5"'
+        assign size_tip = 'size-small'
+    elsif option.selected_value contains '18" x 27"' or option.selected_value contains '20" x 30"'
+        assign size_tip = 'size-medium'
+    elsif option.selected_value contains '24" x 36"' or option.selected_value contains '32" x 48"'
+        assign size_tip = 'size-large'
+    elsif option.selected_value contains '30" x 45"'
+        assign size_tip = 'size-x-large'
+    elsif option.selected_value contains '36" x 54"'
+        assign size_tip = 'size-oversized'
+    endif
+
+    if is_private
+        comment
+            PRIVATE_PRINT_SIZE_NAMES
+        endcomment
+        if option.selected_value contains '13" x 19.5"'
+            assign size_tip = 'size-small'
+        elsif option.selected_value contains '20" x 30"'
+            assign size_tip = 'size-medium'
+        elsif option.selected_value contains '32" x 48"'
+            assign size_tip = 'size-large'
+        endif
+    endif
+
+    if is_private_gallery
+        comment
+            PRIVATE_GALLERY_PRINT_SIZE_NAMES
+        endcomment
+        if option.selected_value contains '13" x 19.5"'
+            assign size_tip = 'size-small'
+        elsif option.selected_value contains '32" x 48"'
+            assign size_tip = 'size-medium'
+        elsif option.selected_value contains '42" x 63"'
+            assign size_tip = 'size-large'
+        endif
+    endif
+
+    assign size_tip_text = ''
+    case size_tip
+        when 'size-mini'
+            assign size_tip_text = 'Design Tip: Mini is perfect for a shelf or nightstand'
+        when 'size-small'
+            assign size_tip_text = 'Design Tip: Small is perfect for a bathroom or gallery wall'
+        when 'size-medium'
+            assign size_tip_text = 'Design Tip: Medium is perfect over a desk or bar cart'
+        when 'size-large'
+            assign size_tip_text = 'Design Tip: Large is perfect above a dresser or crib'
+        when 'size-x-large'
+            assign size_tip_text = 'Design Tip: X-Large is perfect above a bed or sofa'
+        when 'size-oversized'
+            assign size_tip_text = 'Design Tip: Oversized completes a dining or living room'
+    endcase
+
+    if is_private
+        case size_tip
+            when 'size-large'
+                assign size_tip_text = 'Design Tip: Large is perfect above a bed or sofa'
+        endcase
+    endif
+
+    if current_variant.option1 contains ' Anti-Glare' or current_variant.option2 contains ' Anti-Glare' or current_variant.option3 contains ' Anti-Glare'
+        assign current_is_anti_glare = true
+    endif
+
+    assign print_size_option_position = false
+    assign framing_option_position = false
+    for option_det in product.options_with_values
+        assign option_det_name = option_det.name | downcase
+        if option_det_name == 'print size'
+            assign print_size_option_position = forloop.index
+        endif
+        if option_det_name == 'framing'
+            assign framing_option_position = forloop.index
+
+            if current_is_anti_glare
+                for option_val_det_name in option_det.values
+                    if current_variant.option1 == option_val_det_name or current_variant.option2 == option_val_det_name or current_variant.option3 == option_val_det_name
+                        assign current_not_anti_glare_name = option_val_det_name | replace: ' Anti-Glare', ''
+                    endif
+                endfor
+            endif
+        endif
+    endfor
+
+    assign is_vertical = false
+    if product.metafields['Photography Data']['Orientation']
+        if product.metafields['Photography Data']['Orientation'] == 'vertical'
+            assign is_vertical = true
+        endif
+    endif
+
+-%}
+
+{%- unless framing_option_position == false -%}
+    <div id="cb-framing_option_position" style="display: none;" data-opt_pos="{{ framing_option_position }}"></div>
+{%- endunless -%}
+{%- if option_downcased == 'print size' -%}
+    <p id="design-tip-{{ section.id }}" class="design-tip"><em>{{ size_tip_text }}</em></p>
+{%- endif -%}
+
+{%- for value in option.values -%}
+    {%- liquid
+      assign value_downcased = value | downcase
+      assign option_disabled = true
+
+      for option1_name in variants_option1_arr
+        case option.position
+          when 1
+            if variants_option1_arr[forloop.index0] == value and variants_available_arr[forloop.index0]
+              assign option_disabled = false
+            endif
+          when 2
+            if option1_name == product.selected_or_first_available_variant.option1 and variants_option2_arr[forloop.index0] == value and variants_available_arr[forloop.index0]
+              assign option_disabled = false
+            endif
+          when 3
+            if option1_name == product.selected_or_first_available_variant.option1 and variants_option2_arr[forloop.index0] == product.selected_or_first_available_variant.option2 and variants_option3_arr[forloop.index0] == value and variants_available_arr[forloop.index0]
+              assign option_disabled = false
+            endif
+        endcase
+      endfor
+    -%}
+
+    {% if option_downcased == 'print size' %}
+        {%- liquid
+            assign size_class = 'size-large'
+            assign size_title = ''
+            assign size_value = value
+
+            if is_printonly
+                comment
+                    PRINT_ONLY_DIMENSIONS
+                endcomment
+                case value
+                    when '11.5" x 17"'
+                        assign size_value = '14.5” x 20”'
+                    when '11.5" x 17" (x2)'
+                        assign size_value = '14.5” x 20" (x2)'
+                    when '11.5" x 17" (x3)'
+                        assign size_value = '14.5” x 20" (x3)'
+                    when '12" x 15.2"'
+                        assign size_value = '15.5" x 21.5"'
+                    when '13" x 19.5"'
+                        assign size_value = '20” x 26.5”'
+                    when '13" x 19.5" (x2)'
+                        assign size_value = '16” x 22.5” (x2)'
+                    when '13" x 19.5" (x3)'
+                        assign size_value = '16” x 22.5” (x3)'
+                    when '18" x 27"'
+                        assign size_value = '21” x 30”'
+                    when '18" x 27" (x2)'
+                        assign size_value = '21” x 30” (x2)'
+                    when '18" x 27" (x3)'
+                        assign size_value = '21” x 30” (x3)'
+                    when '20" x 30"'
+                        assign size_value = '29” x 39”'
+                    when '20" x 30" (x2)'
+                        assign size_value = '24” x 34” (x2)'
+                    when '20" x 30" (x3)'
+                        assign size_value = '24” x 34” (x3)'
+                    when '24" x 36"'
+                        assign size_value = '28.5” x 40.5”'
+                    when '24" x 36" (x2)'
+                        assign size_value = '28.5” x 40.5” (x2)'
+                    when '24" x 36" (x3)'
+                        assign size_value = '28.5” x 40.5” (x3)'
+                    when '30" x 45"'
+                        assign size_value = '34.5”x 49.5”'
+                    when '30" x 45" (x2)'
+                        assign size_value = '34.5”x 49.5” (x2)'
+                    when '30" x 45" (x3)'
+                        assign size_value = '34.5”x 49.5” (x3)'
+                    when '32" x 48"'
+                        assign size_value = '40” x 56”'
+                    when '32" x 48" (x2)'
+                        assign size_value = '36” x 52” (x2)'
+                    when '32" x 48" (x3)'
+                        assign size_value = '36” x 52” (x3)'
+                    when '36" x 54"'
+                        assign size_value = '40” x 58”'
+                    when '36" x 54" (x2)'
+                        assign size_value = '40” x 58” (x2)'
+                    when '36" x 54" (x3)'
+                        assign size_value = '40” x 58” (x3)'
+                    when '42" x 63"'
+                        assign size_value = '42" x 58.5"'
+                    when '48" x 72"'
+                        assign size_value = '42" x 58.5'
+                    when '48" x 72" (x2)'
+                        assign size_value = '42" x 58.5" (x2)'
+                    when '48" x 72" (x3)'
+                        assign size_value = '42" x 58.5" (x3)'
+                endcase
+            else
+                comment
+                    FRAMED_DIMENSIONS
+                endcomment
+                case value
+                    when '11.5" x 17"'
+                        assign size_value = '15.5" x 21"'
+                    when '11.5" x 17" (x2)'
+                        assign size_value = '15.5" x 21" (x2)'
+                    when '11.5" x 17" (x3)'
+                        assign size_value = '15.5" x 21" (x3)'
+                    when '12" x 15.2"'
+                        assign size_value = '15.5" x 21"'
+                    when '13" x 19.5"'
+                        assign size_value = '21.5" x 28"'
+                    when '13" x 19.5" (x2)'
+                        assign size_value = '21.5" x 28" (x2)'
+                    when '13" x 19.5" (x3)'
+                        assign size_value = '21.5" x 28" (x3)'
+                    when '18" x 27"'
+                        assign size_value = '22" X 31"'
+                    when '18" x 27" (x2)'
+                        assign size_value = '27" x 36" (x2)'
+                    when '18" x 27" (x3)'
+                        assign size_value = '27" x 36" (x3)'
+                    when '20" x 30"'
+                        assign size_value = '30.75" x 40.75"'
+                    when '20" x 30" (x2)'
+                        assign size_value = '30.75" x 40.75" (x2)'
+                    when '20" x 30" (x3)'
+                        assign size_value = '30.75" x 40.75" (x3)'
+                    when '24" x 36"'
+                        assign size_value = '29.5" x 41.5"'
+                    when '24" x 36" (x2)'
+                        assign size_value = '29.5" x 41.5" (x2)'
+                    when '24" x 36" (x3)'
+                        assign size_value = '29.5" x 41.5" (x3)'
+                    when '30" x 45"'
+                        assign size_value = '36" x 51"'
+                    when '30" x 45" (x2)'
+                        assign size_value = '36" x 51" (x2)'
+                    when '30" x 45" (x3)'
+                        assign size_value = '36" x 51" (x3)'
+                    when '32" x 48"'
+                        assign size_value = '42" x 58.5"'
+                    when '32" x 48" (x2)'
+                        assign size_value = '42" x 58.5" (x2)'
+                    when '32" x 48" (x3)'
+                        assign size_value = '42" x 58.5" (x3)'
+                    when '36" x 54"'
+                        assign size_value = '43" x 61"'
+                    when '36" x 54" (x2)'
+                        assign size_value = '43" x 61" (x2)'
+                    when '36" x 54" (x3)'
+                        assign size_value = '43" x 61" (x3)'
+                    when '42" x 63"'
+                        assign size_value = '42" x 58.5"'
+                    when '48" x 72"'
+                        assign size_value = '42" x 58.5"'
+                    when '48" x 72" (x2)'
+                        assign size_value = '42" x 58.5" (x2)'
+                    when '48" x 72" (x3)'
+                        assign size_value = '42" x 58.5" (x3)'
+                endcase
+            endif
+
+            comment
+                PRIVATE_FRAMED_DIMENSIONS
+            endcomment
+            if is_private
+                case value
+                    when '13" x 19.5"'
+                        assign size_class = 'size-small'
+                        assign size_title = 'Small'
+                        assign size_value = '20” x 26.5”'
+                    when '13" x 19.5" (x2)'
+                        assign size_class = 'size-small'
+                        assign size_title = 'Small'
+                        assign size_value = '16” x 22.5” (x2)'
+                    when '13" x 19.5" (x3)'
+                        assign size_class = 'size-small'
+                        assign size_title = 'Small'
+                        assign size_value = '16” x 22.5” (x3)'
+                    when '20" x 30"'
+                        assign size_class = 'size-medium'
+                        assign size_title = 'Medium'
+                        assign size_value = '29” x 39”'
+                    when '20" x 30" (x2)'
+                        assign size_class = 'size-medium'
+                        assign size_title = 'Medium'
+                        assign size_value = '24” x 34” (x2)'
+                    when '20" x 30" (x3)'
+                        assign size_class = 'size-medium'
+                        assign size_title = 'Medium'
+                        assign size_value = '24” x 34” (x3)'
+                    when '32" x 48"'
+                        assign size_class = 'size-large'
+                        assign size_title = 'Large'
+                        assign size_value = '40” x 56”'
+                    when '32" x 48" (x2)'
+                        assign size_class = 'size-large'
+                        assign size_title = 'Large'
+                        assign size_value = '36” x 52” (x2)'
+                    when '32" x 48" (x3)'
+                        assign size_class = 'size-large'
+                        assign size_title = 'Large'
+                        assign size_value = '36” x 52” (x3)'
+                endcase
+            endif
+
+            comment
+                PRINT_SIZE_NAMES
+            endcomment
+            if value contains '11.5" x 17"' or value contains '13" x 19.5"'
+                assign size_class = 'size-small'
+                assign size_title = 'Small'
+            elsif value contains '18" x 27"' or value contains '20" x 30"'
+                assign size_class = 'size-medium'
+                assign size_title = 'Medium'
+            elsif value contains '24" x 36"' or value contains '32" x 48"'
+                assign size_class = 'size-large'
+                assign size_title = 'Large'
+            elsif value contains '30" x 45"'
+                assign size_class = 'size-x-large'
+                assign size_title = 'X-Large'
+            elsif value contains '36" x 54"'
+                assign size_class = 'size-oversized'
+                assign size_title = 'Oversized'
+            endif
+
+            if is_private
+                comment
+                    PRIVATE_PRINT_SIZE_NAMES
+                endcomment
+                if value contains '13" x 19.5"'
+                    assign size_class = 'size-small'
+                    assign size_title = 'Small'
+                elsif value contains '20" x 30"'
+                    assign size_class = 'size-medium'
+                    assign size_title = 'Medium'
+                elsif value contains '32" x 48"'
+                    assign size_class = 'size-large'
+                    assign size_title = 'Large'
+                endif
+            endif
+
+            if is_private_gallery
+                comment
+                    PRIVATE_GALLERY_PRINT_SIZE_NAMES
+                endcomment
+                if value contains '13" x 19.5"'
+                    assign size_class = 'size-small'
+                    assign size_title = 'Small'
+                elsif value contains '32" x 48"'
+                    assign size_class = 'size-medium'
+                    assign size_title = 'Medium'
+                elsif value contains '42" x 63"'
+                    assign size_class = 'size-large'
+                    assign size_title = 'Large'
+                endif
+            endif
+
+            assign current_variant_current_option = false
+            assign anti_glare_variant = false
+            assign glare_variant = false
+
+            for variant in product.variants
+                assign option_val1 = current_variant.option1
+                assign option_val2 = current_variant.option2
+                assign option_val3 = current_variant.option3
+
+                case print_size_option_position
+                    when 1
+                        assign option_val1 = value
+                    when 2
+                        assign option_val2 = value
+                    when 3
+                        assign option_val3 = value
+                endcase
+
+                if variant.option1 == option_val1 and variant.option2 == option_val2 and variant.option3 == option_val3
+                    assign current_variant_current_option = variant
+                    break
+                endif
+            endfor
+
+            unless current_variant_current_option == false
+                for variant in product.variants
+                    assign option_val1 = current_variant_current_option.option1
+                    assign option_val2 = current_variant_current_option.option2
+                    assign option_val3 = current_variant_current_option.option3
+
+                    case framing_option_position
+                        when 1
+                            assign option_val1 = current_variant_current_option.option1 | append: ' Anti-Glare'
+                        when 2
+                            assign option_val2 = current_variant_current_option.option2 | append: ' Anti-Glare'
+                        when 3
+                            assign option_val3 = current_variant_current_option.option3 | append: ' Anti-Glare'
+                    endcase
+
+                    if variant.option1 == option_val1 and variant.option2 == option_val2 and variant.option3 == option_val3
+                        assign anti_glare_variant = variant
+                        break
+                    endif
+                endfor
+
+                if current_variant_current_option.option1 contains ' Anti-Glare' or current_variant_current_option.option2 contains ' Anti-Glare' or current_variant_current_option.option3 contains ' Anti-Glare'
+                    assign anti_glare_variant = current_variant_current_option
+                endif
+
+                unless anti_glare_variant == false
+                    for variant in product.variants
+                        assign option_val1 = anti_glare_variant.option1
+                        assign option_val2 = anti_glare_variant.option2
+                        assign option_val3 = anti_glare_variant.option3
+
+                        case framing_option_position
+                            when 1
+                                assign option_val1 = anti_glare_variant.option1 | replace: ' Anti-Glare', ''
+                            when 2
+                                assign option_val2 = anti_glare_variant.option2 | replace: ' Anti-Glare', ''
+                            when 3
+                                assign option_val3 = anti_glare_variant.option3 | replace: ' Anti-Glare', ''
+                        endcase
+
+                        if variant.option1 == option_val1 and variant.option2 == option_val2 and variant.option3 == option_val3
+                            assign glare_variant = variant
+                            break
+                        endif
+                    endfor
+                endunless
+            endunless
+
+        -%}
+
+        <input
+          data-frame-size="{{ size_class }}"
+          type="radio"
+          id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+          name="{{ option.name }}"
+          value="{{ value | escape }}"
+          form="{{ product_form_id }}"
+          {% if option.selected_value == value %}
+            checked
+          {% endif %}
+          {% if option_disabled %}
+            class="disabled"
+          {% endif %}
+        >
+        <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}" class="frame-option">
+          <div class="option-name">
+              <div class="name">
+                  {{ size_title | capitalize }}
+              </div>
+              <div class="value">
+                  {{ size_value -}}
+              </div>
+          </div>
+          <div class="edition">
+              {% unless current_variant_current_option == false %}
+                  {% if current_variant_current_option.metafields['editions']['editionCount'] %}
+                      <span>Edition of </span><span>{{ current_variant_current_option.metafields['editions']['editionCount'] }}</span>
+
+                      {% if current_variant_current_option.metafields['editions']['editionCount'] and current_variant_current_option.metafields['editions']['editionCount'] != 'First' %}
+                          <div class="hint-block">
+                              <div class="hint" data-hint="some-option-id-01">?</div>
+                          </div>
+                          <div class="hint-description" data-hint-desc="some-option-id-01">
+                              This print's first edition is sold out. For a limited time, you can purchase a second edition of this print, which includes the signature of Gray Malin.
+                          </div>
+                      {% endif %}
+                  {% endif %}
+              {% endunless %}
+          </div>
+          <div class="option-price">
+            {% unless current_variant_current_option == false %}
+                {% unless glare_variant == false %}
+                    {{ glare_variant.price | money }}
+                {% else %}
+                    {{ current_variant_current_option.price | money }}
+                {% endunless %}
+            {% endunless %}
+          </div>
+          <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
+        </label>
+    {% elsif option_downcased == 'framing' %}
+        {%- assign is_anti_glare = false -%}
+        {%- if value_downcased contains 'anti-glare'-%}
+            {% comment %}{%- continue -%}{% endcomment %}
+            {%- assign is_anti_glare = true -%}
+        {%- endif -%}
+        {%- liquid
+            assign value_downcased = value | downcase
+            if value_downcased == 'print only'
+                assign value_downcased = 'no'
+            endif
+
+            assign value_downcased = value_downcased | replace: ' anti-glare', ''
+
+            assign swatch_class = value_downcased | append: '-frame'
+
+            if is_vertical
+                assign url = value_downcased | append: '-vert-v1.webp'
+                assign url_ns = value_downcased | append: '-vert-ns-v1.webp'
+
+                if value_downcased == 'no'
+                    assign url = value_downcased | append: '-frame-vert-v1.webp'
+                    assign url_ns = value_downcased | append: '-frame-vert-ns-v1.webp'
+                endif
+
+                if is_private
+                    assign url = 'private-' | append: url
+                    assign url_ns = 'private-' | append: url_ns
+                endif
+            else
+                assign url = value_downcased | append: '-hor-v1.webp'
+                assign url_ns = value_downcased | append: '-hor-ns-v1.webp'
+
+                if value_downcased == 'no'
+                    assign url = value_downcased | append: '-frame-hor-v1.webp'
+                    assign url_ns = value_downcased | append: '-frame-hor-ns-v1.webp'
+                endif
+
+                if is_private
+                    assign url = 'private-' | append: url
+                    assign url_ns = 'private-' | append: url_ns
+                endif
+            endif
+
+            assign has_anti_glare = false
+            for option_det in product.options_with_values
+                if framing_option_position == forloop.index
+                    for option_value_det in option.values
+                        assign option_value_det_ag = option.selected_value | append: ' Anti-Glare'
+
+                    endfor
+                endif
+            endfor
+        -%}
+        <span class="js-cb-framing-swatch-container" data-framing_swatch="cb-framing-{{ value }}">
+            <input
+                data-url="{{ url | asset_url }}"
+                data-url-ns="{{ url_ns |  asset_url }}"
+                type="radio"
+                id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+                name="{{ option.name }}"
+                value="{{ value | escape }}"
+                form="{{ product_form_id }}"
+                {% if option.selected_value == value %}
+                    checked
+                {% endif %}
+                {% if option_disabled %}
+                    class="disabled"
+                {% endif %}
+                {% if is_anti_glare %}style="display: none;"{% endif %}
+            >
+            <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}" data-value="{{ value }}"  class="{{ swatch_class }} {% unless current_not_anti_glare_name == false %}{% if current_not_anti_glare_name == value %}pseudo-checked-swatch{% endif %}{% endunless %}" {% if is_anti_glare %}style="display: none;"{% endif %}></label>
+            <span class="option-title">{{ value | replace: ' Anti-Glare', '' }}</span>
+        </span>
+    {% else %}
+        {%- if block.settings.picker_type == 'button' -%}
+            <input
+                type="radio"
+                id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+                name="{{ option.name }}"
+                value="{{ value | escape }}"
+                form="{{ product_form_id }}"
+                {% if option.selected_value == value %}
+                    checked
+                {% endif %}
+                {% if option_disabled %}
+                    class="disabled"
+                {% endif %}
+            >
+            <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}">
+                {{ value -}}
+                <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
+            </label>
+        {%- elsif block.settings.picker_type == 'dropdown' -%}
+            <option
+                value="{{ value | escape }}"
+                {% if option.selected_value == value %}
+                    selected="selected"
+                {% endif %}
+            >
+                {% if option_disabled -%}
+                    {{- 'products.product.value_unavailable' | t: option_value: value -}}
+                {%- else -%}
+                    {{- value -}}
+                {%- endif %}
+            </option>
+        {%- endif -%}
+    {% endif %}
+
+{%- endfor -%}
+  

@@ -1,0 +1,40 @@
+{%- liquid
+    assign filter_categories = false
+
+    for block in section.blocks
+        if block.type == 'collection'
+            if block.settings.collection
+                assign title_parts = block.settings.collection.title | split: '|'
+
+                if title_parts[1] != nil
+                    unless filter_categories == false
+                        assign filter_categories = filter_categories | append: '|' | append: title_parts[1]
+                    else
+                        assign filter_categories = title_parts[1]
+                    endunless
+                endif
+            endif
+        endif
+    endfor
+
+    unless filter_categories == false
+        assign filter_categories = filter_categories | split: '|'
+        assign filter_categories = filter_categories | uniq
+    endunless
+-%}
+<div class="page-filters-container">
+    {%- case type -%}
+        {%- when 'facet' -%}
+            <div class="page-filters-facet">
+
+            </div>
+        {%- when 'list' -%}
+            <div class="page-filters-list">
+                <span>FILTER BY:</span>
+                <span class="page-filter-category active" data-filter_val="all"><a href="#">All</a></span>
+                {%- for filter_category in filter_categories -%}
+                    <span class="page-filter-category" data-filter_val="{{ filter_category }}"><a href="#">{{ filter_category }}</a></span>
+                {%- endfor -%}
+            </div>
+    {%- endcase -%}
+</div>

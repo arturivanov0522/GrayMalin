@@ -86,7 +86,7 @@ class FacetFiltersForm extends HTMLElement {
       .getElementById('ProductGridContainer')
       .querySelectorAll('.scroll-trigger')
       .forEach((element) => {
-        element.classList.add('scroll-trigger--cancel');
+        // element.classList.add('scroll-trigger--cancel');
       });
   }
 
@@ -108,7 +108,7 @@ class FacetFiltersForm extends HTMLElement {
     const parsedHTML = new DOMParser().parseFromString(html, 'text/html');
 
     const facetDetailsElements = parsedHTML.querySelectorAll(
-      '#FacetFiltersForm .js-filter, #FacetFiltersFormMobile .js-filter, #FacetFiltersPillsForm .js-filter'
+      '#FacetFiltersForm .js-filter, #FacetFiltersFormMobile .js-filter, #FacetFiltersPillsForm .js-filter, .mobile-facets__main .js-filter'
     );
     const matchesIndex = (element) => {
       const jsFilter = event ? event.target.closest('.js-filter') : undefined;
@@ -155,11 +155,35 @@ class FacetFiltersForm extends HTMLElement {
   }
 
   static renderAdditionalElements(html) {
-    const mobileElementSelectors = ['.mobile-facets__open', '.mobile-facets__count', '.sorting'];
+    const mobileElementSelectors = ['.mobile-facets__open', '.mobile-facets__count', '.sorting', '.ProductCount', '.js-collection-modal-content .facets-layout-list.mobile-facets__list'];
 
     mobileElementSelectors.forEach((selector) => {
       if (!html.querySelector(selector)) return;
       document.querySelector(selector).innerHTML = html.querySelector(selector).innerHTML;
+    });
+
+    const facetPillsDestination = document.querySelectorAll(`.FacetFiltersPillsForm`);
+    const facetPillsSource = html.querySelectorAll(`.FacetFiltersPillsForm`);
+    if (facetPillsSource.length > 0 && facetPillsDestination.length > 0 && (facetPillsSource.length === facetPillsDestination.length)) {
+      for (let i = 0; i < facetPillsDestination.length; i++) {
+        facetPillsDestination[i].innerHTML = facetPillsSource[i].innerHTML;
+      }
+    }
+
+
+    html.querySelectorAll('.facets__label').forEach(function (el) {
+      if (!el.classList.contains('js-facets__label')) {
+        let jsLabel = document.querySelector('.js-collection-modal-content label[for="' + el.getAttribute('for') + '"]');
+
+        if (!el.classList.contains('active')) {
+          jsLabel.classList.remove('active');
+          jsLabel.querySelector('input').removeAttribute('checked');
+        } else {
+          jsLabel.classList.add('active');
+          jsLabel.querySelector('input').setAttribute('checked', true);
+        }
+
+      }
     });
 
     document.getElementById('FacetFiltersFormMobile').closest('menu-drawer').bindEvents();
@@ -270,13 +294,14 @@ FacetFiltersForm.setListeners();
 class PriceRange extends HTMLElement {
   constructor() {
     super();
+    console.log(this);
     this.querySelectorAll('input').forEach((element) =>
       element.addEventListener('change', this.onRangeChange.bind(this))
     );
     this.setMinAndMaxValues();
   }
 
-  onRangeChange(event) {
+  onRangeChange(event) {console.log('adss');
     this.adjustToValidValues(event.currentTarget);
     this.setMinAndMaxValues();
   }

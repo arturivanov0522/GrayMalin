@@ -99,6 +99,12 @@ html.no-js .no-js-hidden {
   padding: 0 1.5rem;
 }
 
+.page-width-narrow {
+  max-width: calc(var(--page-width) - 160px);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
 body:has(.section-header .drawer-menu) .announcement-bar-section .page-width {
   max-width: 100%;
 }
@@ -113,8 +119,8 @@ body:has(.section-header .drawer-menu) .announcement-bar-section .page-width {
 }
 
 .utility-bar__grid.page-width {
-  padding-left: 3rem;
-  padding-right: 3rem;
+  padding-left: 18px;
+  padding-right: 18px;
 }
 
 @media screen and (min-width: 750px) {
@@ -2101,18 +2107,13 @@ product-info .loading__spinner:not(.hidden) ~ *,
 }
 
 .cart-count-bubble {
-  position: absolute;
   background-color: rgb(var(--color-button));
   color: rgb(var(--color-button-text));
-  height: 1.7rem;
-  width: 1.7rem;
   border-radius: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
   font-size: 0.9rem;
-  bottom: 0.8rem;
-  left: 2.2rem;
   line-height: calc(1 + 0.1 / var(--font-body-scale));
 }
 
@@ -2260,7 +2261,7 @@ product-info .loading__spinner:not(.hidden) ~ *,
 }
 
 .announcement-bar__link:hover {
-  text-decoration: underline;
+  /*text-decoration: underline;*/
 }
 
 .announcement-bar__link .icon-arrow {
@@ -2273,10 +2274,16 @@ product-info .loading__spinner:not(.hidden) ~ *,
 
 .announcement-bar__message {
   text-align: center;
-  padding: 1rem 0;
+  padding: 1.4rem 0;
   margin: 0;
   letter-spacing: 0.1rem;
   min-height: 3.8rem;
+}
+
+@media (min-width: 1281px) {
+  .announcement-bar__message {
+    padding: 1rem 0;
+  }
 }
 
 .announcement-bar-slider--fade-in-next .announcement-bar__message,
@@ -2413,7 +2420,7 @@ product-info .loading__spinner:not(.hidden) ~ *,
   .header--middle-left {
     grid-template-areas: 'heading navigation icons';
     grid-template-columns: auto auto 1fr;
-    column-gap: 2rem;
+    column-gap: 0;
   }
 
   .header--middle-center:not(.drawer-menu) {
@@ -2468,6 +2475,12 @@ product-info .loading__spinner:not(.hidden) ~ *,
   word-break: break-word;
 }
 
+@media (min-width: 1281px) {
+  .header__heading-link {
+    padding-left: 0;
+  }
+}
+
 .header__heading-link:hover .h2 {
   color: rgb(var(--color-foreground));
 }
@@ -2477,15 +2490,24 @@ product-info .loading__spinner:not(.hidden) ~ *,
   color: rgba(var(--color-foreground), 0.75);
 }
 
+
 .header__heading-logo {
   height: auto;
-  max-width: 100%;
+  width: 100%;
 }
 
 .header__heading-logo-wrapper {
-  width: 100%;
+  max-width: 140px;
+  width: 140px;
   display: inline-block;
   transition: width 0.3s cubic-bezier(0.52, 0, 0.61, 0.99);
+}
+
+@media (min-width: 1281px) {
+  .header__heading-logo-wrapper {
+    max-width: 125px;
+    width: 125px;
+  }
 }
 
 @media screen and (max-width: 989px) {
@@ -2506,10 +2528,6 @@ product-info .loading__spinner:not(.hidden) ~ *,
 }
 
 @media screen and (min-width: 990px) {
-  .header--middle-left .header__heading-link,
-  .header--top-left .header__heading-link {
-    margin-left: -0.75rem;
-  }
 
   .header__heading,
   .header__heading-link {
@@ -2534,7 +2552,6 @@ product-info .loading__spinner:not(.hidden) ~ *,
   display: flex;
   grid-area: icons;
   justify-self: end;
-  padding-right: 0.8rem;
 }
 
 .header__icons .shopify-app-block {
@@ -2576,14 +2593,13 @@ product-info .loading__spinner:not(.hidden) ~ *,
 
 .header__icon,
 .header__icon--cart .icon {
-  height: 4.4rem;
+  height: 5rem;
   width: 4.4rem;
   padding: 0;
 }
 
 .header__icon--cart {
   position: relative;
-  margin-right: -1.2rem;
 }
 
 .header__icon--menu[aria-expanded='true']::before {
@@ -2807,10 +2823,29 @@ details[open] > .header__submenu {
 }
 
 .header__menu-item {
-  padding: 1.2rem;
+  padding: 1.2rem 1.2rem;
   text-decoration: none;
   color: rgba(var(--color-foreground), 0.75);
 }
+
+@media (min-width: 1281px) {
+  .header__menu-item {
+    padding: 1.2rem .5rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  .header__menu-item {
+    padding: 1.2rem 2rem;
+  }
+}
+
+@media (min-width: 1800px) {
+  .header__menu-item {
+    padding: 1.2rem 3.5rem;
+  }
+}
+
 
 .header__menu-item:hover {
   color: rgb(var(--color-foreground));

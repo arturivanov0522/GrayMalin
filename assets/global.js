@@ -574,7 +574,21 @@ class ModalOpener extends HTMLElement {
 
     const button = this.querySelector('button');
 
-    if (!button) return;
+    if (!button) {
+      const link = this.querySelector('a');
+      if (!link) {
+        return;
+      }
+
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const modal = document.querySelector(this.getAttribute('data-modal'));
+        if (modal) modal.show(link);
+      });
+
+      return;
+    }
+
     button.addEventListener('click', () => {
       const modal = document.querySelector(this.getAttribute('data-modal'));
       if (modal) modal.show(button);
@@ -985,6 +999,33 @@ class VariantSelects extends HTMLElement {
     });
   }
 
+  checkMasterId() {
+    const framingOptionPos = document.getElementById('cb-framing_option_position');
+    if (framingOptionPos !== null) {
+      this.currentVariant = this.getVariantData().find((variant) => {
+        return !variant.options
+            .map((option, index) => {
+              if (index+1 === parseInt(framingOptionPos.dataset.opt_pos)) {
+                return this.options[index] + ' Anti-Glare' === option;
+              } else {
+                return this.options[index] === option;
+              }
+            })
+            .includes(false);
+      });
+
+      if (this.currentVariant === undefined) {
+        this.currentVariant = this.getVariantData().find((variant) => {
+          return !variant.options
+              .map((option, index) => {
+                return this.options[index] === option;
+              })
+              .includes(false);
+        });
+      }
+    }
+  }
+
   updateMedia() {
     if (!this.currentVariant) return;
     if (!this.currentVariant.featured_media) return;
@@ -1072,6 +1113,10 @@ class VariantSelects extends HTMLElement {
     const requestedVariantId = this.currentVariant.id;
     const sectionId = this.dataset.originalSection ? this.dataset.originalSection : this.dataset.section;
 
+    document.querySelectorAll('.js-cb-framing-swatch-container label').forEach(function (el) {
+      el.classList.remove('pseudo-checked-swatch');
+    });
+
     fetch(
       `${this.dataset.url}?variant=${requestedVariantId}&section_id=${
         this.dataset.originalSection ? this.dataset.originalSection : this.dataset.section
@@ -1079,13 +1124,17 @@ class VariantSelects extends HTMLElement {
     )
       .then((response) => response.text())
       .then((responseText) => {
+
         // prevent unnecessary ui changes from abandoned selections
         if (this.currentVariant.id !== requestedVariantId) return;
 
         const html = new DOMParser().parseFromString(responseText, 'text/html');
-        const destination = document.getElementById(`price-${this.dataset.section}`);
+        const destination = document.getElementsByClassName(`price-${this.dataset.section}`);
+        // const source = html.getElementsByClassName(
+        //   `price-${this.dataset.section}`
+        // );
         const source = html.getElementById(
-          `price-${this.dataset.originalSection ? this.dataset.originalSection : this.dataset.section}`
+            `price-${this.dataset.originalSection ? this.dataset.originalSection : this.dataset.section}`
         );
         const skuSource = html.getElementById(
           `Sku-${this.dataset.originalSection ? this.dataset.originalSection : this.dataset.section}`
@@ -1113,7 +1162,12 @@ class VariantSelects extends HTMLElement {
         if (volumePricingDestination) volumePricingDestination.classList.remove('hidden');
         if (qtyRules) qtyRules.classList.remove('hidden');
 
-        if (source && destination) destination.innerHTML = source.innerHTML;
+        if (source && destination.length > 0) {
+          for (let i = 0; i < destination.length; i++) {
+            destination[i].innerHTML = source.innerHTML;
+          }
+        }
+
         if (inventorySource && inventoryDestination) inventoryDestination.innerHTML = inventorySource.innerHTML;
         if (skuSource && skuDestination) {
           skuDestination.innerHTML = skuSource.innerHTML;
@@ -1130,8 +1184,76 @@ class VariantSelects extends HTMLElement {
         }
 
         const price = document.getElementById(`price-${this.dataset.section}`);
-
         if (price) price.classList.remove('hidden');
+
+        const priceVal = document.getElementById(`price-${this.dataset.section}`).querySelector('.price__regular .price-item').innerHTML;
+        const priceValDestination = document.querySelector('.cb-current-price');
+        if (priceVal && priceValDestination) priceValDestination.innerHTML = priceVal;
+
+        const designTipDestination = document.getElementById(`design-tip-${this.dataset.section}`);
+        const designTipSource = html.getElementById(
+            `design-tip-${this.dataset.originalSection ? this.dataset.originalSection : this.dataset.section}`
+        );
+        if (designTipSource && designTipDestination) {
+          designTipDestination.innerHTML = designTipSource.innerHTML;
+          designTipDestination.classList.toggle('hidden', designTipSource.classList.contains('hidden'));
+        }
+
+        const glarePriceDestination = document.getElementById(`glare-price-${this.dataset.section}`);
+        const glarePriceSource = html.getElementById(
+            `glare-price-${this.dataset.originalSection ? this.dataset.originalSection : this.dataset.section}`
+        );
+        if (glarePriceSource && glarePriceDestination) {
+          glarePriceDestination.innerHTML = glarePriceSource.innerHTML;
+          glarePriceDestination.classList.toggle('hidden', glarePriceSource.classList.contains('hidden'));
+        }
+
+        const antiGlareDestination = document.getElementById(`anti-glare`);
+        const antiGlareSource = html.getElementById(`anti-glare`);
+        if (antiGlareSource && antiGlareDestination) {
+          if (antiGlareSource.hasAttribute('disabled'))
+            antiGlareDestination.setAttribute('disabled', "true");
+          else
+            antiGlareDestination.removeAttribute('disabled');
+
+          if (antiGlareSource.hasAttribute('checked')) {
+            antiGlareDestination.setAttribute('checked', "true");
+            $('#anti-glare').attr('checked', "true");
+            $('#anti-glare').prop('checked', true);
+          } else {
+            antiGlareDestination.removeAttribute('checked');
+            $('#anti-glare').removeAttr('checked');
+            $('#anti-glare').prop('checked', false);
+          }
+        }
+
+        const cartUpdateBtnDestination = document.getElementsByClassName(`cart-update-product-btn`);
+        const cartUpdateBtnSource = html.getElementsByClassName(`cart-update-product-btn`);
+        if (cartUpdateBtnSource.length > 0 && cartUpdateBtnDestination.length > 0 && (cartUpdateBtnSource.length === cartUpdateBtnDestination.length)) {
+          for (let i = 0; i < cartUpdateBtnDestination.length; i++) {
+            cartUpdateBtnDestination[i].dataset.current_var_id = cartUpdateBtnSource[i].dataset.current_var_id;
+          }
+        }
+
+        const optionLabelsDestination = document.querySelectorAll(`legend.form__label`);
+        const optionLabelsSource = html.querySelectorAll(`legend.form__label`);
+        if (optionLabelsSource.length > 0 && optionLabelsDestination.length > 0 && (optionLabelsSource.length === optionLabelsDestination.length)) {
+          for (let i = 0; i < optionLabelsDestination.length; i++) {
+            optionLabelsDestination[i].innerHTML = optionLabelsSource[i].innerHTML;
+          }
+        }
+
+        const sizePricesDestination = document.getElementsByClassName(`frame-option`);
+        const sizePricesSource = html.getElementsByClassName(
+            `frame-option`
+        );
+        if (sizePricesSource.length > 0 && sizePricesDestination.length > 0 && (sizePricesSource.length === sizePricesDestination.length)) {
+          for (let i = 0; i < sizePricesDestination.length; i++) {
+            sizePricesDestination[i].innerHTML = sizePricesSource[i].innerHTML;
+            sizePricesDestination[i].classList.toggle('hidden', sizePricesSource[i].classList.contains('hidden'));
+          }
+          this.reinitHints();
+        }
 
         if (inventoryDestination) inventoryDestination.classList.toggle('hidden', inventorySource.innerText === '');
 
@@ -1149,6 +1271,48 @@ class VariantSelects extends HTMLElement {
           },
         });
       });
+  }
+
+  reinitHints() {
+    $('.hint-description').appendTo('body');
+
+    $('.hint-block .hint').on({
+      mouseenter: function () {
+        var dataHint = $(this).data('hint');
+        var mouseX = 0, mouseY = 0;
+        var xp = 0, yp = 0;
+
+        $(this).mousemove(function(e){
+          mouseX = e.pageX ;
+          mouseY = e.pageY ;
+
+          $('.hint-description').each(function(){
+            if ($(this).data('hint-desc') == dataHint) {
+
+              $(this).addClass('hint-hovered');
+              if ($(this).hasClass('hint-hovered')) {
+
+
+                $(this).css({
+                  top: mouseY + 20 +'px',
+                  left: mouseX - $(this).outerWidth() + 30 + 'px'
+                })
+                var pos = $(this).position(),
+                    posX = pos.left;
+                if (posX < 0 || posX == 15 ) {
+                  $(this).css('left', '15px');
+                }
+              } else {
+                $(this).removeClass('hint-hovered');
+              }
+            }
+          })
+        });
+      },
+      mouseleave: function () {
+        $('.hint-description').removeClass('hint-hovered');
+      }
+    });
   }
 
   toggleAddButton(disable = true, text, modifyClass = true) {
@@ -1218,7 +1382,24 @@ class VariantRadios extends VariantSelects {
   updateOptions() {
     const fieldsets = Array.from(this.querySelectorAll('fieldset'));
     this.options = fieldsets.map((fieldset) => {
-      return Array.from(fieldset.querySelectorAll('input')).find((radio) => radio.checked).value;
+      const checkVal = Array.from(fieldset.querySelectorAll('input')).find((radio) => radio.checked).value;
+      const antiGlareDestination = document.getElementById(`anti-glare`);
+      if (antiGlareDestination) {
+        if (antiGlareDestination.hasAttribute('checked')) {
+          const checkValEl = document.querySelector('input[type="radio"][name="Framing"][value="' + checkVal.replace(/"/g, '\\"') + ' Anti-Glare' + '"]');
+
+          if (checkValEl !== null) {
+            return checkVal + ' Anti-Glare';
+          } else {
+            return checkVal;
+          }
+        } else {
+          return checkVal;
+        }
+      } else {
+        return checkVal;
+      }
+      // return Array.from(fieldset.querySelectorAll('input')).find((radio) => radio.checked).value;
     });
   }
 }

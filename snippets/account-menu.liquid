@@ -1,17 +1,8 @@
 <!-- Begin Sidebar Menu -->
-{%- style -%}
-  .menu {
-    width: 30%;
-  }
-  .menu-list {
-    text-align: left !important;
-  }
-{%- endstyle -%}
-
-<div class="menu">
+<div id="account-menu" class="menu">
   <ul class="menu-list">
-    <li class="menu-item">
-      <a href="/account">{{ 'customer.account_menu.account' | t }}</a>
+    <li class="menu-item main-acccount">
+      {% render 'icon-account' %}<a href="/account">{{ 'customer.account_menu.account' | t }}</a>
     </li>
     <li class="menu-item">
       <a href="/account?section=account_info">{{ 'customer.account_menu.account_info' | t }}</a>
@@ -24,11 +15,11 @@
     </li>
     {% if shop.customer_accounts_enabled %}
     <li class="menu-item">
-      <a href="/a/gray-malin-app">{{ 'customer.account_menu.app' | t }}</a>
+      <a href="/account?section=gray-malin-app">{{ 'customer.account_menu.app' | t }}</a>
     </li>
     {% endif %}
     <li class="menu-item">
-      <a href="/account/rewards">{{ 'customer.account_menu.rewards' | t }}</a>
+      <a href="/pages/jetset-rewards">{{ 'customer.account_menu.rewards' | t }}</a>
     </li>
   </ul>
 </div>

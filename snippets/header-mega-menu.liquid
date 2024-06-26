@@ -4,10 +4,11 @@
   Usage:
   {% render 'header-mega-menu' %}
 {% endcomment %}
-
+{% assign parent_name = ''%}
 <nav class="header__inline-menu">
   <ul class="list-menu list-menu--inline" role="list">
     {%- for link in section.settings.menu.links -%}
+      {% assign parent_name = link.title  %}
       <li>
         {%- if link.links != blank -%}
           <header-menu>
@@ -31,7 +32,7 @@
                 tabindex="-1"
               >
                 <ul
-                  class="mega-menu__list page-width{% if link.levels == 1 %} mega-menu__list--condensed{% endif %}"
+                  class="mega-menu__list {% if link.levels == 1 %} mega-menu__list--condensed{% endif %}"
                   role="list"
                 >
                   {%- for childlink in link.links -%}
@@ -53,12 +54,19 @@
                               <a
                                 id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
                                 href="{{ grandchildlink.url }}"
-                                class="mega-menu__link link{% if grandchildlink.current %} mega-menu__link--active{% endif %}"
+                                class="sub-link mega-menu__link link{% if grandchildlink.current %} mega-menu__link--active{% endif %} {% if grandchildlink.title == 'See More' or grandchildlink.title == 'See All' %} see-more{% endif %}"
                                 {% if grandchildlink.current %}
                                   aria-current="page"
                                 {% endif %}
+                                {% if grandchildlink.object %}
+                                    {% if grandchildlink.object.metafields.custom.mega_menu_image %}
+                                        data-bg-img="{{ grandchildlink.object.metafields.custom.mega_menu_image.value | img_url: 'grande' }}"
+                                    {% elsif grandchildlink.object.image %}
+                                        data-bg-img="{{ grandchildlink.object.image | img_url: 'grande' }}"
+                                    {% endif %}
+                                {% endif %}
                               >
-                                {{ grandchildlink.title | escape }}
+                                  {% if grandchildlink.title == 'See More' or grandchildlink.title == 'See All' %}<span style="text-transform:none;">See All</span>{% else %}{{ grandchildlink.title | escape }}{% endif %}
                               </a>
                             </li>
                           {%- endfor -%}
@@ -67,6 +75,24 @@
                     </li>
                   {%- endfor -%}
                 </ul>
+              {%- for block in section.blocks -%}
+                {%- case block.type -%}
+                  {%- when 'column' -%}
+
+                    {%- if link.title == block.settings.menu_title -%}
+                        {% render 'header-dropdown-image',
+                            parent_name: parent_name,
+                            name: block.settings.menu_title,
+                            trend: block.settings.menu,
+                            image: block.settings.image,
+                            title: block.settings.title,
+                            link_label: block.settings.link_label,
+                            link: block.settings.link
+                        %}
+                    {%- endif -%}
+
+                    {%- endcase -%}
+              {%- endfor -%}
               </div>
             </details>
           </header-menu>
