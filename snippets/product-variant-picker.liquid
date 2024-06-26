@@ -15,17 +15,20 @@
     {%- if title_downcased contains 'pillow' -%}
       {%- assign pillow_collection = collections['pillows-home-products'].products -%}
       <legend class="form__label">Select Pattern:</legend>
-      <div class="product-image-swatches" style="display:grid;row-gap:10px;column-gap:10px;grid-template-columns:repeat(5, minmax(0, 1fr));max-width:210px;">
+      <div
+        class="product-image-swatches"
+        style="display:grid;row-gap:10px;column-gap:10px;grid-template-columns:repeat(5, minmax(0, 1fr));max-width:210px;"
+      >
         {% assign styles = 'width:30px;height:30px;border-radius:30px;display:block;' %}
         {% assign styles_img = 'object-fit:cover;width:100%;height:100%;' %}
         {%- for pillow_product in pillow_collection -%}
           {% if pillow_product.title == product.title %}
             <span style="{{styles}} " class="{% if pillow_product.handle == product.handle %} active {% endif %}">
-              <img src="{{ pillow_product.images[4] | img_url: '512x' }}" alt="" style="{{styles_img}}" />
+              <img src="{{ pillow_product.images[4] | img_url: '512x' }}" alt="" style="{{styles_img}}">
             </span>
           {% else %}
             <a href="{{ pillow_product.url }}" style="{{styles}}">
-              <img src="{{ pillow_product.images[4] | img_url: '512x' }}" alt="" style="{{styles_img}}" />
+              <img src="{{ pillow_product.images[4] | img_url: '512x' }}" alt="" style="{{styles_img}}">
             </a>
           {% endif %}
         {%- endfor -%}
@@ -80,6 +83,10 @@
                 name="options[{{ option.name | escape }}]"
                 form="{{ product_form_id }}"
               >
+                {%- assign product_type = product.type | handleize -%}
+                {%- if product_type == 'gift-cards' -%}
+                  <option selected="selected" value="">Select Amount</option>
+                {%- endif -%}
                 {% render 'product-variant-options', product: product, option: option, block: block %}
               </select>
               <label class="field__label" for="Option-{{ section.id }}-{{ forloop.index0 }}">
