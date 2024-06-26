@@ -5102,9 +5102,13 @@ details[open] .modal-overlay:after  {
   .product--large:not(.product--no-media) .product__info-wrapper {
     max-width: 30%!important;
   }
+  .type-product .pdp-gift-card .product__media-wrapper {    
+    margin: 0 !important;
+  }
   .pdp-gift-card .product .product__info-wrapper {
     border-left:none;
-    padding-left:70px!important;
+    padding-left:60px!important;
+    margin: 0 !important;
   }
   .product-section  {
     padding-top:0;
@@ -5612,7 +5616,9 @@ details[open] .modal-overlay:after  {
     color:#5a5a5a;
     padding-top:25px;
   }
-
+  .pdp-gift-card .product-form__input {
+    max-width: 100%;
+  }
 }
 @media screen and (max-width:749px) {
   .footer__content-top {
