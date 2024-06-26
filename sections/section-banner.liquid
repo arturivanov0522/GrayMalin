@@ -2,75 +2,60 @@
   "Section Banner"
 {% endcomment %}
 
-{%- assign use_existing_sb = false -%}
-{%- if section.settings.metaobject_sb != blank -%}
-  {%- assign metaobject_sb_handle = section.settings.metaobject_sb | handleize -%}
-  {%- assign metaobject_sb_element = shop.metaobjects['section_banner'][metaobject_sb_handle] -%}
+{%- style -%}
+  #shopify-section-{{ section.id }}{
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
 
-  {%- if metaobject_sb_element != blank -%}
-    {%- assign use_existing_sb = true -%}
-  {%- endif -%}
-{%- endif -%}
+  @media screen and (min-width: 750px) {
+    #shopify-section-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
 
-{%- if use_existing_sb -%}
-
-  {%-
-    render 'section-banner',
-    heading: metaobject_sb_element.heading,
-    button_text: metaobject_sb_element.button_text,
-    button_url: metaobject_sb_element.button_url,
-    image: metaobject_sb_element.image,
-    mobile_image: metaobject_sb_element.mobile_image,
-    display_mobile_image: metaobject_sb_element.display_mobile_image,
-    alignment: metaobject_sb_element.alignment,
-    vertical_alignment: metaobject_sb_element.vertical_alignment,
-    description: metaobject_sb_element.description,
-    box_overlay: metaobject_sb_element.box_overlay
-  -%}
-
-{%- else -%}
-
-  {%-
-    render 'section-banner',
-    heading: section.settings.heading,
-    button_text: section.settings.button_text,
-    button_url: section.settings.button_url,
-    image: section.settings.image,
-    mobile_image: section.settings.mobile_image,
-    display_mobile_image: section.settings.display_mobile_image,
-    alignment: section.settings.alignment,
-    vertical_alignment: section.settings.vertical_alignment,
-    description: section.settings.description,
-    box_overlay: section.settings.box_overlay
-  -%}
-
-{%- endif -%}
+{%-
+  render 'section-banner',
+  heading: section.settings.heading,
+  button_text: section.settings.button_text,
+  button_url: section.settings.button_url,
+  image: section.settings.image,
+  mobile_image: section.settings.mobile_image,
+  display_mobile_image: section.settings.display_mobile_image,
+  alignment: section.settings.alignment,
+  vertical_alignment: section.settings.vertical_alignment,
+  description: section.settings.description,
+  eyebrow: section.settings.eyebrow,
+  box_overlay: section.settings.box_overlay,
+  heading_size: section.settings.heading_size,
+  eyebrow_size: section.settings.eyebrow_size,
+  transparent_fill: section.settings.transparent_fill,
+  heading_color: section.settings.heading_color
+-%}
   
 {% schema %}
 {
   "name": "Section Banner",
   "tag": "section",
-  "class": "section",
+  "class": "section section-banner",
   "settings": [
     {
-      "type": "header",
-      "content": "Existing Section Banner"
-    },
-    {
       "type": "text",
-      "id": "metaobject_sb",
-      "label": "Section Banner handle",
-      "info": "Add handle of a Section Banner"
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Eyebrow"
     },
     {
-      "type": "header",
-      "content": "New Section Banner"
-    },
-    {
-      "type": "text",
-      "id": "title",
-      "label": "Title [NU]",
-      "default": "Title"
+      "type": "range",
+      "id": "eyebrow_size",
+      "min": 8,
+      "max": 108,
+      "step": 1,
+      "unit": "px",
+      "label": "Eyebrow font size",
+      "default": 14
     },
     {
       "type": "richtext",
@@ -78,10 +63,27 @@
       "label": "Heading"
     },
     {
+      "type": "range",
+      "id": "heading_size",
+      "min": 8,
+      "max": 108,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading font size",
+      "default": 35
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Description",
+      "default": "Description"
+    },    
+    {
       "type": "color",
       "id": "heading_color",
-      "label": "Heading Color [NU]",
-      "default": "#FFFFFF"
+      "label": "Text color",
+      "default": "#3e4856",
+      "info": "Only applicable on desktop and no box overlay"
     },
     {
       "type": "text",
@@ -92,18 +94,6 @@
       "type": "url",
       "id": "button_url",
       "label": "Button URL"
-    },
-    {
-      "type": "color",
-      "id": "button_color",
-      "label": "Button Color [NU]",
-      "default": "#000000"
-    },
-    {
-      "type": "color",
-      "id": "default_font_color",
-      "label": "Default Font Color [NU]",
-      "default": "#FFFFFF"
     },
     {
       "type": "image_picker",
@@ -144,34 +134,9 @@
       "default": "middle"
     },
     {
-      "type": "select",
-      "id": "font_size",
-      "label": "Font Size [NU]",
-      "options": [
-        {"value": "extra-small", "label": "Extra Small"},
-        {"value": "small", "label": "Small"},
-        {"value": "medium", "label": "Medium"},
-        {"value": "large", "label": "Large"},
-        {"value": "extra-large", "label": "Extra Large"}
-      ],
-      "default": "medium"
-    },
-    {
-      "type": "text",
-      "id": "eyebrow",
-      "label": "Eyebrow [NU]",
-      "default": "Eyebrow"
-    },
-    {
-      "type": "text",
-      "id": "description",
-      "label": "Description",
-      "default": "Description"
-    },
-    {
       "type": "checkbox",
       "id": "transparent_fill",
-      "label": "Transparent Fill [NU]",
+      "label": "Transparent Fill",
       "default": false
     },
     {
@@ -179,6 +144,26 @@
       "id": "box_overlay",
       "label": "Box Overlay",
       "default": false
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
     }
   ],
   "presets": [

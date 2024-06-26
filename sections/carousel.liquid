@@ -1,59 +1,14 @@
 {% comment %}
   "Carousel"
 {% endcomment %}
-
-{%- assign use_existing_carousel = false -%}
-{%- if section.settings.metaobject_carousel != blank -%}
-  {%- assign metaobject_carousel_handle = section.settings.metaobject_carousel | handleize -%}
-  {%- assign metaobject_carousel_element = shop.metaobjects['carousel'][metaobject_carousel_handle] -%}
-
-  {%- if metaobject_carousel_element != blank -%}
-    {%- assign use_existing_carousel = true -%}
-  {%- endif -%}
-{%- endif -%}
-
-{%- if use_existing_carousel -%} 
-
-  {%-
-    render 'carousel',
-    title: metaobject_carousel_element.title,
-    description: metaobject_carousel_element.description,
-    type: metaobject_carousel_element.type,
-    hide: metaobject_carousel_element.hide,
-    autoplay: metaobject_carousel_element.autoplay,
-    add_overlay: metaobject_carousel_element.add_overlay,
-    publish_on: metaobject_carousel_element.publish_on,
-    carousel_header_text: metaobject_carousel_element.carousel_header_text,
-    carousel_sub_header_text: metaobject_carousel_element.carousel_sub_header_text,
-    carousel_button_text: metaobject_carousel_element.carousel_button_text,
-    carousel_button_url: metaobject_carousel_element.carousel_button_url,
-    slides: metaobject_carousel_element.slides,
-    slides_size: metaobject_carousel_element.slides.value.size,
-    source: 'metaobject'
-  -%}
-
-{%- else -%}
-
-  {%- assign ss = section.settings -%}
-  {%-
-    render 'carousel',
-    title: ss.title,
-    description: ss.description,
-    type: ss.type,
-    hide: ss.hide,
-    autoplay: ss.autoplay,
-    add_overlay: ss.add_overlay,
-    publish_on: ss.publish_on,
-    carousel_header_text: ss.carousel_header_text,
-    carousel_sub_header_text: ss.carousel_sub_header_text,
-    carousel_button_text: ss.carousel_button_text,
-    carousel_button_url: ss.carousel_button_url,
-    slides: section.blocks,
-    slides_size: section.blocks.size,
-    source: 'section'
-  -%}
-
-{%- endif -%}
+{%- assign ss = section.settings -%}
+{%-
+  render 'carousel',
+  autoplay: ss.autoplay,
+  slides: section.blocks,
+  slides_size: section.blocks.size,
+  source: 'section'
+-%}
 
 {%- if request.design_mode -%}
   <script src="{{ 'theme-editor.js' | asset_url }}" defer="defer"></script>
@@ -66,84 +21,10 @@
     "class": "section",
     "settings": [
       {
-        "type": "header",
-        "content": "Existing Carousel"
-      },
-      {
-        "type": "text",
-        "id": "metaobject_carousel",
-        "label": "Carousel Handle",
-        "info": "Add handle of Carousel Metaobject"
-      },
-      {
-        "type": "header",
-        "content": "New Carousel"
-      },
-      {
-        "type": "text",
-        "id": "title",
-        "label": "Title [NU]"
-      },
-      {
-        "type": "richtext",
-        "id": "description",
-        "label": "Description [NU]"
-      },
-      {
-        "type": "select",
-        "id": "type",
-        "label": "Type [NU]",
-        "options": [
-          {"value": "main-type", "label": "Main"},
-          {"value": "product-type", "label": "Product"},
-          {"value": "curated-shop-type", "label": "Curated Shop"},
-          {"value": "blog-type", "label": "Blog"}
-        ],
-        "default": "main-type"
-      },
-      {
-        "type": "checkbox",
-        "id": "hide",
-        "label": "Hide",
-        "default": false
-      },
-      {
         "type": "checkbox",
         "id": "autoplay",
         "label": "Autoplay",
         "default": false
-      },
-      {
-        "type": "checkbox",
-        "id": "add_overlay",
-        "label": "Add Overlay",
-        "default": false
-      },
-      {
-        "type": "text",
-        "id": "publish_on",
-        "label": "Publish On [NU]",
-        "info": "Enter the date in YYYY-MM-DD format."
-      },
-      {
-        "type": "text",
-        "id": "carousel_header_text",
-        "label": "Carousel Header Text [NU]"
-      },
-      {
-        "type": "text",
-        "id": "carousel_sub_header_text",
-        "label": "Carousel Sub Header Text [NU]"
-      },
-      {
-        "type": "text",
-        "id": "carousel_button_text",
-        "label": "Carousel Button Text [NU]"
-      },
-      {
-        "type": "url",
-        "id": "carousel_button_url",
-        "label": "Carousel Button URL [NU]"
       }
     ],
     "blocks": [
@@ -153,20 +34,18 @@
         "settings": [
           {
             "type": "text",
-            "id": "title",
-            "label": "Title [NU]"
+            "id": "eyebrow",
+            "label": "Eyebrow"
           },
           {
-            "type": "select",
-            "id": "type",
-            "label": "Type [NU]",
-            "options": [
-              {"value": "main-slide", "label": "Main"},
-              {"value": "curated-shop-slide", "label": "Curated Shop"},
-              {"value": "product-carousel-slide", "label": "Product Carousel"},
-              {"value": "blog-carousel-slide", "label": "Blog Carousel"}
-            ],
-            "default": "main-slide"
+            "type": "range",
+            "id": "eyebrow_size",
+            "min": 8,
+            "max": 108,
+            "step": 1,
+            "unit": "px",
+            "label": "Eyebrow font size",
+            "default": 14
           },
           {
             "type": "text",
@@ -174,11 +53,26 @@
             "label": "Heading"
           },
           {
+            "type": "range",
+            "id": "heading_size",
+            "min": 8,
+            "max": 108,
+            "step": 1,
+            "unit": "px",
+            "label": "Heading font size",
+            "default": 35
+          },
+          {
             "type": "color",
-            "id": "heading_color",
-            "label": "Heading Color [NU]",
+            "id": "text_color",
+            "label": "Text Color",
             "default": "#000000"
           },
+          {
+            "type": "text",
+            "id": "description",
+            "label": "Description"
+          },          
           {
             "type": "text",
             "id": "button_text",
@@ -190,31 +84,9 @@
             "label": "Button URL"
           },
           {
-            "type": "color",
-            "id": "button_color",
-            "label": "Button Color [NU]",
-            "default": "#000000"
-          },
-          {
-            "type": "color",
-            "id": "default_font_color",
-            "label": "Default Font Color [NU]",
-            "default": "#000000"
-          },
-          {
             "type": "image_picker",
             "id": "image",
             "label": "Image"
-          },
-          {
-            "type": "checkbox",
-            "id": "video",
-            "label": "Video? [NU]"
-          },
-          {
-            "type": "text",
-            "id": "video_file",
-            "label": "Video path [NU]"
           },
           {
             "type": "image_picker",
@@ -261,40 +133,9 @@
             ]
           },
           {
-            "type": "text",
-            "id": "eyebrow",
-            "label": "Eyebrow"
-          },
-          {
-            "type": "text",
-            "id": "description",
-            "label": "Description"
-          },
-          {
-            "type": "text",
-            "id": "position",
-            "label": "Position [NU]"
-          },
-          {
             "type": "checkbox",
             "id": "transparent_fill",
-            "label": "Transparent fill? [NU]"
-          },
-          {
-            "type": "checkbox",
-            "id": "box_overlay",
-            "label": "Box overlay?",
-            "default": false
-          },
-          {
-            "type": "text",
-            "id": "category_title",
-            "label": "Category Title [NU]"
-          },
-          {
-            "type": "url",
-            "id": "category_url",
-            "label": "Category URL [NU]"
+            "label": "Transparent fill?"
           }
         ]
       }

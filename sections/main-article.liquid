@@ -1,142 +1,14 @@
 {{ 'section-blog-post.css' | asset_url | stylesheet_tag }}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+
+{{ 'quick-add.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
 
 <article class="article-template" itemscope itemtype="http://schema.org/BlogPosting">
 
-  {% comment %}
-    All of this needs to be moved to main-article-travel-guide section
-  {% endcomment %}
   {%- assign metafields = article.metafields.graymalin -%}
- 
-  <div id="travel-guide-categories">
-    <div>Filter by:</div>
-    <button onClick="travelGuideOverview(this)" aria-controls="travel-guide-overview" aria-expanded="true">Overview</button>
-    {%- if metafields.where_to_stay -%}
-      {%-
-        render 'travel-guide-button'
-        template: "where-to-stay",
-        label: "Where to stay"
-      -%}
-    {%- endif -%}
-    {%- if metafields.where_to_eat -%}
-      {%-
-        render 'travel-guide-button'
-        template: "where-to-eat",
-        label: "Where to eat"
-      -%}      
-    {%- endif -%}
-    {%- if metafields.where_to_drink -%}
-      {%-
-        render 'travel-guide-button'
-        template: "where-to-drink",
-        label: "Where to drink"
-      -%}      
-    {%- endif -%}
-    {%- if metafields.where_to_shop -%}
-      {%-
-        render 'travel-guide-button'
-        template: "where-to-shop",
-        label: "Where to shop"
-      -%}      
-    {%- endif -%}
-    {%- if metafields.what_to_do -%}
-      {%-
-        render 'travel-guide-button'
-        template: "what-to-do",
-        label: "What to do"
-      -%}      
-    {%- endif -%}   
-    {%- if metafields.culture -%}
-      {%-
-        render 'travel-guide-button'
-        template: "culture",
-        label: "Culture"
-      -%}      
-    {%- endif -%}
-    <button onClick="getArtwork(this)" data-url="{{collections[metafields.artwork].url}}" aria-controls="travel-guide-artwork-handlebar-template" aria-expanded="false">Artwork</button>
-  </div>
-
-  <div id="travel-guide-overview" aria-hidden="false">
-    Grey's guide to
-    {{ article.title }}
-    {{ article.content }}
-    <img src="{{article.image | img_url: '1024x' }}" alt="" />
-  </div>
-  <div id="travel-guide-grid-handlebar-template" aria-hidden="true"></div>
-  <div id="travel-guide-detail-handlebar-template" aria-hidden="true"></div>
-  <div id="travel-guide-artwork-handlebar-template" aria-hidden="true"></div>
-
-  <script>
-    // Get the Handlebars templates (grid, detail, artwork view)
-    const gridHandlebarTemplate = document.getElementById('travel-guide-grid-template').innerHTML;
-    const detailHandlebarTemplate = document.getElementById('travel-guide-detail-template').innerHTML;
-    const artworkHandlebarTemplate = document.getElementById('travel-guide-artwork-template').innerHTML;
-
-    // Compile the Handlebars templates (grid, detail, artwork view)
-    const gridTemplate = Handlebars.compile(gridHandlebarTemplate);
-    const detailTemplate = Handlebars.compile(detailHandlebarTemplate);
-    const artworkTemplate = Handlebars.compile(artworkHandlebarTemplate);
-
-    // Get the injection points and other UI elements
-    const travelGuideCategories = document.getElementById('travel-guide-categories');
-    const overviewUI = document.getElementById('travel-guide-overview');
-    const gridUI = document.getElementById('travel-guide-grid-handlebar-template');
-    const detailUI = document.getElementById('travel-guide-detail-handlebar-template');
-    const artworkUI = document.getElementById('travel-guide-artwork-handlebar-template');
-
-    function getTravelGuideItems(e){
-      const url = e.getAttribute('data-url');
-      const json_template = e.getAttribute('data-template');
-      const guideIndex = e.getAttribute('data-index') ? e.getAttribute('data-index') : false;
-      fetch(url+'?view='+json_template+'.json')
-        .then(response => response.json())
-        .then(data => {
-          // Pass the retrieved data to the Handlebars templates
-          const gridUItemplate = gridTemplate({ items: data.article.travel_guide_items });
-          const detailUItemplate = detailTemplate(data.article.travel_guide_items[Number(guideIndex)]);
-          // Update the UI (both the grid and detail)
-          gridUI.innerHTML = gridUItemplate;
-          detailUI.innerHTML = detailUItemplate;
-          overviewUI.style.display = 'none';
-          artworkUI.style.display = 'none';
-          // Get travel guide detail view or grid view?
-          if(guideIndex){
-            travelGuideCategories.style.display = 'none';
-            gridUI.style.display = 'none';
-            detailUI.style.display = 'block';
-          } else {
-            gridUI.style.display = 'block';
-            detailUI.style.display = 'none';
-          }
-        })
-    }
-
-    function travelGuideOverview(e){
-      gridUI.innerHTML = '';
-      detailUI.innerHTML = '';
-      artworkUI.innerHTML = '';
-      overviewUI.style.display = 'block';
-    }
-
-    function getArtwork(e){
-      const url = e.getAttribute('data-url');
-      
-      fetch(url+'?view=json')
-        .then(response => response.json())
-        .then(data => {
-          // Pass the retrieved data to the Handlebars template
-          const gridArtworktemplate = artworkTemplate({ items: data.collection.products });
-          // Update the UI
-          artworkUI.innerHTML = gridArtworktemplate;
-          detailUI.style.display = 'none';
-          gridUI.style.display = 'none';
-          overviewUI.style.display = 'none';
-          artworkUI.style.display = 'block';
-        })
-    }
-  </script>
-  {% comment %}
-    All of the above needs to be moved to main-article-travel-guide section
-  {% endcomment %}
 
   {%- for block in section.blocks -%}
     {%- case block.type -%}
@@ -181,34 +53,151 @@
 
       {%- when 'title' -%}
         <header
-          class="page-width page-width--narrow{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+          class="article-header "
           {{ block.shopify_attributes }}
         >
+          {%- if article.metafields.graymalin.sub_category -%}
+            <div class="article-subtitle antia">
+              {{ article.metafields.graymalin.sub_category.value.title }}
+            </div>
+          {%- endif -%}
           <h1
-            class="article-template__title"
+            class="article-template__title article_title"
             itemprop="headline"
           >
             {{ article.title | escape }}
           </h1>
-          {%- if block.settings.blog_show_date -%}
-            <span class="circle-divider caption-with-letter-spacing" itemprop="dateCreated pubdate datePublished">
-              {{- article.published_at | time_tag: format: 'date' -}}
-            </span>
-          {%- endif -%}
-          {%- if block.settings.blog_show_author -%}
-            <span class="caption-with-letter-spacing" itemprop="author" itemscope itemtype="http://schema.org/Person">
-              <span itemprop="name">{{ article.author }}</span>
-            </span>
-          {%- endif -%}
+          <div class="article-card__footer">
+            <div class="article-bottom">
+              <div class="author">
+                {%- if block.settings.blog_show_author -%}
+                    by<a class="text-orange">{{ article.author }}</a>
+                {%- endif -%}
+              </div>
+              <span class="circle-divider">
+                {%- if block.settings.blog_show_date -%}
+                  <span class="circle-divider" itemprop="dateCreated pubdate datePublished">
+                    {%- liquid
+                      assign single_day = 86400
+                      assign today = 'now' | date: '%s'
+                      assign published_at = article.published_at | date: '%s'
+                      assign days_ago = today | minus: published_at | divided_by: single_day
+      
+                      if days_ago == 0
+                        assign date_str = 'today'
+                      elsif days_ago > 0 and days_ago < 30
+                        if days_ago == 1
+                          assign date_str = 'a day ago'
+                        else
+                          assign date_str = days_ago | append: ' days ago'
+                        endif
+                      elsif days_ago >= 30 and days_ago < 361
+                        assign months = days_ago | divided_by: 30
+                        if months == 1
+                          assign date_str = 'a month ago'
+                        else
+                          assign date_str = months | append: ' months ago'
+                        endif
+                      elsif days_ago >= 361
+                        assign years = days_ago | divided_by: 361
+                        if years == 1
+                          assign date_str = 'a year ago'
+                        else
+                          assign date_str = years | append: ' years ago'
+                        endif
+                      endif
+                    -%}
+                    {{- date_str -}}
+                  </span>
+                {%- endif -%}
+              </span>
+              
+            </div>
+          </div>
+
+          <div class="social-share">
+            <ul class="list-unstyled list-social">
+              <li class="list-social__item">
+                <a href="//www.facebook.com/sharer.php?u={{ shop.url | append: article.url }}" class="link list-social__link">
+                  {%- render 'icon-facebook' -%}
+                </a>
+              </li>
+              <li class="list-social__item">
+                <a href="//pinterest.com/pin/create/button/?url={{ shop.url | append: article.url }}&amp;media={{ article.image | img_url: '1024x1024' }}&amp;description={{ article.title | url_param_escape }}" class="link list-social__link">
+                  {%- render 'icon-pinterest' -%}
+                </a>
+              </li>
+              <li class="list-social__item">
+                <a href="mailto:?subject={{ article.title }}&amp;body={{ article.url }}%0A%0A{{ article.content | strip_html | truncatewords: 50 }}" class="link list-social__link">
+                  {%- render 'icon-mail' -%}
+                </a>
+              </li>
+
+            </ul>
+          </div>
+          
         </header>
 
       {%- when 'content' -%}
         <div
-          class="article-template__content page-width page-width--narrow rte{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+          class="article-template__content rte{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
           itemprop="articleBody"
           {{ block.shopify_attributes }}
         >
-          {{ article.content }}
+
+          {%- liquid
+            assign dynamic_content = article.content
+            assign product_blocks = ''
+            assign dynamic_content_parts = dynamic_content | split: '[[PRODUCT_BLOCK:'
+
+            if dynamic_content_parts.size > 1
+              for content_part in dynamic_content_parts
+
+                  assign handle_parts = content_part | split: ']]'
+
+                  if handle_parts.size > 1
+                    assign product_handle = handle_parts.first
+                    assign insert_product = all_products[product_handle]
+
+                    if forloop.index == 1
+                      assign asdasd = content_part
+                    endif
+
+                    if insert_product
+                      assign block_tag = '[[PRODUCT_BLOCK:' | append: product_handle | append: ']]'
+
+                      assign is_framing = false
+                      assign is_vertical = false
+                      if insert_product.metafields['Photography Data']['Orientation']
+                        assign is_framing = true
+                        if insert_product.metafields['Photography Data']['Orientation'] == 'vertical'
+                          assign is_vertical = true
+                        endif
+                      endif
+
+                      assign arrangement = 'default'
+                      if insert_product.metafields['Photography Data']['Panel Arrangement']
+                        assign arrangement = insert_product.metafields['Photography Data']['Panel Arrangement']
+                      endif
+
+                      assign show_secondary_image = false
+                      if is_framing == false
+                        assign show_secondary_image = true
+                      endif
+
+                      capture insert_product_content
+                        render 'card-product', card_product: insert_product, media_aspect_ratio: 'square', image_shape: 'default', show_secondary_image: show_secondary_image, show_vendor: false, show_rating: false, lazy_load: true, show_quick_add: true, section_id: section.id, vertical_image: is_vertical, arrangement: arrangement
+                      endcapture
+
+                      assign dynamic_content = dynamic_content | replace: block_tag, insert_product_content
+                    endif
+                  endif
+
+              endfor
+            endif
+          -%}
+
+          {{ dynamic_content }}
         </div>
 
       {%- when 'share' -%}

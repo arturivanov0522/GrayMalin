@@ -14,6 +14,7 @@
     block: block
   %}
 {% endcomment %}
+
 {%- liquid
   assign variants_available_arr = product.variants | map: 'available'
   assign variants_option1_arr = product.variants | map: 'option1'
@@ -60,13 +61,19 @@
       {% endif %}
     >
     <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}">
-      {{ value -}}
+      {%- assign title_downcased = product.title | downcase -%}
+      {%- if title_downcased contains 'pillow' and option.name == 'Pillow Types' -%}
+        {{- value | remove: '(Poly Insert)' | remove: '(Feather Insert)' | remove: 'Outdoor' | remove: 'Indoor' -}}
+      {%- else -%}
+        {{ value -}}
+      {%- endif -%}
       <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
     </label>
   {%- elsif block.settings.picker_type == 'dropdown' -%}
+    {%- assign product_type = product.type | handleize -%}
     <option
       value="{{ value | escape }}"
-      {% if option.selected_value == value %}
+      {% if option.selected_value == value and product_type != 'gift-cards' %}
         selected="selected"
       {% endif %}
     >

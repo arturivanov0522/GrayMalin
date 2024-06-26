@@ -38,7 +38,7 @@
   {%- endif -%}
 
   {%- if section.settings.menu_type_desktop != "drawer" -%}
-    @media screen and (min-width: 990px) {
+    @media screen and (min-width: 1281px) {
       header-drawer {
         display: none;
       }
@@ -58,10 +58,6 @@
   .list-menu--inline {
     display: inline-flex;
     flex-wrap: wrap;
-  }
-
-  summary.list-menu__item {
-    padding-right: 2.7rem;
   }
 
   .list-menu__item {
@@ -87,7 +83,7 @@
 
 {%- style -%}
   .header {
-    padding: {{ section.settings.padding_top | times: 0.5 | round: 0 }}px 3rem {{ section.settings.padding_bottom | times: 0.5 | round: 0 }}px 3rem;
+    padding: {{ section.settings.padding_top | times: 0.5 | round: 0 }}px 2.4rem {{ section.settings.padding_bottom | times: 0.5 | round: 0 }}px 2.4rem;
   }
 
   .section-header {
@@ -119,17 +115,15 @@
 
 <svg xmlns="http://www.w3.org/2000/svg" class="hidden">
   <symbol id="icon-search" viewbox="0 0 18 19" fill="none">
-    <path fill-rule="evenodd" clip-rule="evenodd" d="M11.03 11.68A5.784 5.784 0 112.85 3.5a5.784 5.784 0 018.18 8.18zm.26 1.12a6.78 6.78 0 11.72-.7l5.4 5.4a.5.5 0 11-.71.7l-5.41-5.4z" fill="currentColor"/>
+    <path class="header-search-icon" d="M0 7.01367C0 6.04688 0.181641 5.1416 0.544922 4.29785C0.908203 3.44824 1.41211 2.70117 2.05664 2.05664C2.70117 1.41211 3.44531 0.908199 4.28906 0.544919C5.13867 0.181641 6.04687 0 7.01367 0C7.98047 0 8.88574 0.181641 9.72949 0.544919C10.5791 0.908199 11.3262 1.41211 11.9707 2.05664C12.6152 2.70117 13.1191 3.44824 13.4824 4.29785C13.8457 5.1416 14.0274 6.04688 14.0274 7.01367C14.0274 7.81641 13.8984 8.57813 13.6406 9.29883C13.3887 10.0195 13.0371 10.6728 12.5859 11.2588L16.8838 15.583C16.9775 15.6767 17.0479 15.7851 17.0947 15.9082C17.1475 16.0312 17.1738 16.1631 17.1738 16.3037C17.1738 16.4971 17.1299 16.6728 17.042 16.831C16.96 16.9892 16.8428 17.1123 16.6904 17.2002C16.5381 17.2939 16.3623 17.3408 16.1631 17.3408C16.0225 17.3408 15.8877 17.3144 15.7588 17.2617C15.6357 17.2148 15.5215 17.1416 15.416 17.042L11.0918 12.709C10.5176 13.1191 9.88476 13.4414 9.19336 13.6758C8.50195 13.9101 7.77539 14.0273 7.01367 14.0273C6.04687 14.0273 5.13867 13.8457 4.28906 13.4824C3.44531 13.1191 2.70117 12.6152 2.05664 11.9707C1.41211 11.3262 0.908203 10.582 0.544922 9.73832C0.181641 8.88867 0 7.98047 0 7.01367ZM1.50293 7.01367C1.50293 7.77539 1.64355 8.49024 1.9248 9.1582C2.21191 9.82032 2.60742 10.4033 3.11133 10.9072C3.62109 11.4111 4.20703 11.8066 4.86914 12.0937C5.53711 12.3808 6.25195 12.5244 7.01367 12.5244C7.77539 12.5244 8.4873 12.3808 9.14941 12.0937C9.81738 11.8066 10.4033 11.4111 10.9072 10.9072C11.4111 10.4033 11.8066 9.82032 12.0938 9.1582C12.3809 8.49024 12.5244 7.77539 12.5244 7.01367C12.5244 6.25195 12.3809 5.54004 12.0938 4.87793C11.8066 4.20996 11.4111 3.62402 10.9072 3.12012C10.4033 2.61035 9.81738 2.21484 9.14941 1.9336C8.4873 1.64649 7.77539 1.50293 7.01367 1.50293C6.25195 1.50293 5.53711 1.64649 4.86914 1.9336C4.20703 2.21484 3.62109 2.61035 3.11133 3.12012C2.60742 3.62402 2.21191 4.20996 1.9248 4.87793C1.64355 5.54004 1.50293 6.25195 1.50293 7.01367Z" fill="#3E4856"/>
   </symbol>
 
   <symbol id="icon-reset" class="icon icon-close"  fill="none" viewBox="0 0 18 18" stroke="currentColor">
-    <circle r="8.5" cy="9" cx="9" stroke-opacity="0.2"/>
-    <path d="M6.82972 6.82915L1.17193 1.17097" stroke-linecap="round" stroke-linejoin="round" transform="translate(5 5)"/>
-    <path d="M1.22896 6.88502L6.77288 1.11523" stroke-linecap="round" stroke-linejoin="round" transform="translate(5 5)"/>
+    <path d="M0.87207 13.957C0.743164 13.834 0.658203 13.6875 0.617188 13.5176C0.576172 13.3477 0.576172 13.1777 0.617188 13.0078C0.664062 12.8379 0.749023 12.6943 0.87207 12.5771L6.26855 7.16309L0.87207 1.75781C0.749023 1.64063 0.666992 1.49707 0.625977 1.32715C0.584961 1.15723 0.584961 0.987305 0.625977 0.817383C0.666992 0.647461 0.749023 0.500977 0.87207 0.37793C1.00098 0.249023 1.15039 0.164063 1.32031 0.123047C1.49023 0.0820312 1.66016 0.0820312 1.83008 0.123047C2 0.164063 2.14648 0.246094 2.26953 0.369141L7.6748 5.77441L13.0713 0.369141C13.1943 0.240234 13.3408 0.158203 13.5107 0.123047C13.6807 0.0820312 13.8477 0.0820312 14.0117 0.123047C14.1816 0.164063 14.334 0.249023 14.4688 0.37793C14.5918 0.500977 14.6738 0.647461 14.7148 0.817383C14.7617 0.987305 14.7617 1.15723 14.7148 1.32715C14.6738 1.49121 14.5918 1.6377 14.4688 1.7666L9.07227 7.16309L14.4688 12.5684C14.5918 12.6973 14.6738 12.8467 14.7148 13.0166C14.7559 13.1807 14.7559 13.3477 14.7148 13.5176C14.6738 13.6875 14.5918 13.834 14.4688 13.957C14.3398 14.0859 14.1904 14.1709 14.0205 14.2119C13.8506 14.2529 13.6807 14.2529 13.5107 14.2119C13.3408 14.1709 13.1943 14.0889 13.0713 13.9658L7.6748 8.56055L2.26953 13.9658C2.14648 14.0889 2 14.1709 1.83008 14.2119C1.66602 14.2529 1.49609 14.2529 1.32031 14.2119C1.15039 14.1709 1.00098 14.0859 0.87207 13.957Z" fill="#3E4856"/>
   </symbol>
 
   <symbol id="icon-close" class="icon icon-close" fill="none" viewBox="0 0 18 17">
-    <path d="M.865 15.978a.5.5 0 00.707.707l7.433-7.431 7.579 7.282a.501.501 0 00.846-.37.5.5 0 00-.153-.351L9.712 8.546l7.417-7.416a.5.5 0 10-.707-.708L8.991 7.853 1.413.573a.5.5 0 10-.693.72l7.563 7.268-7.418 7.417z" fill="currentColor">
+    <path d="M.865 15.978a.5.5 0 00.707.707l7.433-7.431 7.579 7.282a.501.501 0 00.846-.37.5.5 0 00-.153-.351L9.712 8.546l7.417-7.416a.5.5 0 10-.707-.708L8.991 7.853 1.413.573a.5.5 0 10-.693.72l7.563 7.268-7.418 7.417z" fill="currentColor"/>
   </symbol>
 </svg>
 
@@ -140,8 +134,8 @@
     endif
   endfor
 -%}
-
-<{% if section.settings.sticky_header_type != 'none' %}sticky-header data-sticky-type="{{ section.settings.sticky_header_type }}"{% else %}div{% endif %} class="header-wrapper color-{{ section.settings.color_scheme }} gradient{% if section.settings.show_line_separator %} header-wrapper--border-bottom{% endif %}">
+{% # theme-check-disable %}
+<{% if section.settings.sticky_header_type == 'none' %}div{% else %}sticky-header{% endif %} {% if section.settings.sticky_header_type == 'none' %}data-sticky-type=""{% else %}data-sticky-type="{{ section.settings.sticky_header_type }}"{% endif %} class="header-wrapper color-{{ section.settings.color_scheme }} gradient{% if section.settings.show_line_separator %} header-wrapper--border-bottom{% endif %}">
   {%- liquid
     assign social_links = false
     assign localization_forms = false
@@ -154,20 +148,31 @@
       assign localization_forms = true
     endif
   -%}
-  <header class="header header--{{ section.settings.logo_position }} header--mobile-{{ section.settings.mobile_logo_position }} page-width{% if section.settings.menu_type_desktop == 'drawer' %} drawer-menu{% endif %}{% if section.settings.menu != blank %} header--has-menu{% endif %}{% if has_app_block %} header--has-app{% endif %}{% if social_links %} header--has-social{% endif %}{% if shop.customer_accounts_enabled %} header--has-account{% endif %}{% if localization_forms %} header--has-localizations{% endif %}">
+  <header class="section-header header header--{{ section.settings.logo_position }} header--mobile-{{ section.settings.mobile_logo_position }} full-width{% if section.settings.menu_type_desktop == 'drawer' %} drawer-menu{% endif %}{% if section.settings.menu != blank %} header--has-menu{% endif %}{% if has_app_block %} header--has-app{% endif %}{% if social_links %} header--has-social{% endif %}{% if shop.customer_accounts_enabled %} header--has-account{% endif %}{% if localization_forms %} header--has-localizations{% endif %}">
     {%- liquid
       if section.settings.menu != blank
         render 'header-drawer'
       endif
 
       if section.settings.logo_position == 'top-center' or section.settings.menu == blank
-        render 'header-search', input_id: 'Search-In-Modal-1'
+        assign search_ds_products = ''
+        assign search_ds_collections = ''
+        for block in section.blocks
+          if block.type == 'search_ds_products'
+            assign search_ds_products = block.settings.search_ds_products
+          elsif block.type == 'search_ds_collections'
+            assign search_ds_collections = block.settings.search_ds_collections
+          endif
+        endfor
+
+        render 'header-search', input_id: 'Search-In-Modal-1', search_ds_products: search_ds_products, search_ds_collections: search_ds_collections
       endif
     -%}
 
     {%- if section.settings.logo_position != 'middle-center' -%}
+    <div class="logo-wrap">
       {%- if request.page_type == 'index' -%}
-        <div>
+        
         <h1 class="header__heading">
       {%- endif -%}
           <a href="{{ routes.root_url }}" class="header__heading-link link link--text focus-inset">
@@ -193,8 +198,9 @@
           </a>
       {%- if request.page_type == 'index' -%}
         </h1>
-        </div>
+        
       {%- endif -%}
+      </div>
     {%- endif -%}
 
     {%- liquid
@@ -295,18 +301,27 @@
           </localization-form>
         {%- endif -%}
       </div>
-      {% render 'header-search', input_id: 'Search-In-Modal' %}
+      {%- liquid
+        assign search_ds_products = ''
+        assign search_ds_collections = ''
+        for block in section.blocks
+          if block.type == 'search_ds_products'
+            assign search_ds_products = block.settings.search_ds_products
+          elsif block.type == 'search_ds_collections'
+            assign search_ds_collections = block.settings.search_ds_collections
+          endif
+        endfor
+      -%}
+      {% render 'header-search', input_id: 'Search-In-Modal', search_ds_products: search_ds_products, search_ds_collections: search_ds_collections %}
 
       {%- if shop.customer_accounts_enabled -%}
-        <a href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}" class="header__icon header__icon--account link focus-inset{% if section.settings.menu != blank %} small-hide{% endif %}">
+        <a href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}" class="header__icon header__icon--account  focus-inset{% if section.settings.menu != blank %} small-hide{% endif %}">
           {% render 'icon-account' %}
-          <span class="visually-hidden">
+          <span class="">
             {%- liquid
-              if customer
+
                 echo 'customer.account_fallback' | t
-              else
-                echo 'customer.log_in' | t
-              endif
+
             -%}
           </span>
         </a>
@@ -319,27 +334,24 @@
         {%- endcase -%}
       {%- endfor -%}
 
-      <a href="{{ routes.cart_url }}" class="header__icon header__icon--cart link focus-inset" id="cart-icon-bubble">
+      <a href="{{ routes.cart_url }}" class="header__icon header__icon--cart focus-inset" id="cart-icon-bubble">
         {%- liquid
-          if cart == empty
-            render 'icon-cart-empty'
-          else
             render 'icon-cart'
-          endif
         -%}
         <span class="visually-hidden">{{ 'templates.cart.cart' | t }}</span>
-        {%- if cart != empty -%}
+        {% comment %} {%- if cart != empty -%} {% endcomment %}
           <div class="cart-count-bubble">
             {%- if cart.item_count < 100 -%}
-              <span aria-hidden="true">{{ cart.item_count }}</span>
+              (<span>{{ cart.item_count }}</span>)
             {%- endif -%}
             <span class="visually-hidden">{{ 'sections.header.cart_count' | t: count: cart.item_count }}</span>
           </div>
-        {%- endif -%}
+        {% comment %} {%- endif -%} {% endcomment %}
       </a>
     </div>
   </header>
-</{% if section.settings.sticky_header_type != 'none' %}sticky-header{% else %}div{% endif %}>
+</{% if section.settings.sticky_header_type == 'none' %}div{% else %}sticky-header{% endif %}>
+{% # theme-check-enable %}
 
 {%- if settings.cart_type == "notification" -%}
   {%- render 'cart-notification', color_scheme: section.settings.color_scheme, desktop_menu_type: section.settings.menu_type_desktop -%}
@@ -358,10 +370,11 @@
 
       this.setHeaderHeight();
 
-      window.matchMedia('(max-width: 990px)').addEventListener('change', this.setHeaderHeight.bind(this));
+      window.matchMedia('(max-width: 1281px)').addEventListener('change', this.setHeaderHeight.bind(this));
 
       if (this.headerIsAlwaysSticky) {
         this.header.classList.add('shopify-section-header-sticky');
+        
       };
 
       this.currentScrollTop = 0;
@@ -501,7 +514,7 @@
 {
   "name": "t:sections.header.name",
   "class": "section-header",
-  "max_blocks": 3,
+  "max_blocks": 10,
   "settings": [
     {
       "type": "select",
@@ -707,6 +720,77 @@
   "blocks": [
     {
       "type": "@app"
+    },
+    {
+      "type": "column",
+      "name": "Image with menu",
+      "settings": [
+        {
+          "type": "text",
+          "id": "menu_title",
+          "label": "Parent Item title",
+          "info": "Enter the menu item title to show the image block inside it"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Trending list"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.multicolumn.blocks.column.settings.image.label"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "title",
+          "default": "Column",
+          "label": "t:sections.multicolumn.blocks.column.settings.title.label"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "t:sections.multicolumn.blocks.column.settings.link_label.label"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.multicolumn.blocks.column.settings.link.label"
+        }
+      ]
+    },
+    {
+      "type": "menu",
+      "name": "Mobile additional menu",
+      "settings": [
+        {
+          "type": "link_list",
+          "id": "mobile-drawer-bottom-menu",
+          "label": "Mobile drawer bottom menu"
+        }
+      ]
+    },
+    {
+      "type": "search_ds_products",
+      "name": "Search Products",
+      "settings": [
+        {
+          "type": "link_list",
+          "id": "search_ds_products",
+          "label": "Default Products Menu"
+        }
+      ]
+    },
+    {
+      "type": "search_ds_collections",
+      "name": "Search Collections",
+      "settings": [
+        {
+          "type": "link_list",
+          "id": "search_ds_collections",
+          "label": "Default Collections Menu"
+        }
+      ]
     }
   ]
 }

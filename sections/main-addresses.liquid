@@ -1,50 +1,38 @@
 {{ 'customer.css' | asset_url | stylesheet_tag }}
-
+{{ 'custom-account.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'customer.js' | asset_url }}" defer></script>
 
-{%- style -%}
-  .section-{{ section.id }}-padding {
-    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
-    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
-  }
-
-  @media screen and (min-width: 750px) {
-    .section-{{ section.id }}-padding {
-      padding-top: {{ section.settings.padding_top }}px;
-      padding-bottom: {{ section.settings.padding_bottom }}px;
-    }
-  }
-
-  .customer.addresses {
-    display: flex;
-    flex-direction: row;
-    max-width: 120rem !important;
-    gap: 20px;
-    padding: 36px 5rem !important;
-  }
-{%- endstyle -%}
-
 {%- paginate customer.addresses by 5 -%}
-  <div class="customer addresses section-{{ section.id }}-padding" data-customer-addresses>
+  <div id="cb-account" class="customer addresses section-{{ section.id }}-padding" data-customer-addresses>
     {% render 'account-menu' %}
-    <div style="width: 100%;">
+    <div class="account-body">
       <svg style="display: none">
         <symbol id="icon-caret" viewBox="0 0 10 6">
           <path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z" fill="currentColor">
         </symbol>
       </svg>
-  
-      <div data-address>
-        <h1>{{ 'customer.addresses.title' | t }}</h1>
+      <div class="account-back">
+        {% render 'icon-chevron-left' %}
+       <a href="{{ routes.account_url }}">BACK</a>
+       </div>
+      <div  class="address-container" data-address>
+        <div class="account-header">
+          <h2>
+            {% comment %} {{ 'customer.addresses.title' | t }} {% endcomment %}
+            Address Book 
+          </h2>
+        </div>
         <button
+          class="new-address"
           type="button"
           aria-expanded="false"
           aria-controls="AddAddress"
         >
-          {{ 'customer.addresses.add_new' | t }}
+          + Add New
+          {% comment %} {{ 'customer.addresses.add_new' | t }} {% endcomment %}
         </button>
         <div id="AddAddress">
-          <h2 id="AddressNewHeading">{{ 'customer.addresses.add_new' | t }}</h2>
+          <div id="AddressNewHeading" class="address-form-heading">{{ 'customer.addresses.add_new' | t }}</div>
           {%- form 'customer_address', customer.new_address, aria-labelledBy: 'AddressNewHeading' -%}
             <div class="field">
               <input
@@ -71,17 +59,6 @@
             <div class="field">
               <input
                 type="text"
-                id="AddressCompanyNew"
-                name="address[company]"
-                value="{{ form.company }}"
-                autocomplete="organization"
-                placeholder="{{ 'customer.addresses.company' | t }}"
-              >
-              <label for="AddressCompanyNew">{{ 'customer.addresses.company' | t }}</label>
-            </div>
-            <div class="field">
-              <input
-                type="text"
                 id="AddressAddress1New"
                 name="address[address1]"
                 value="{{ form.address1 }}"
@@ -94,12 +71,12 @@
               <input
                 type="text"
                 id="AddressAddress2New"
-                name="address[address2]"
+                name="address[apt]"
                 value="{{ form.address2 }}"
                 autocomplete="address-line2"
                 placeholder="{{ 'customer.addresses.address2' | t }}"
               >
-              <label for="AddressAddress2New">{{ 'customer.addresses.address2' | t }}</label>
+              <label for="AddressAddress2New">APT/SUITE/FLOOR</label>
             </div>
             <div class="field">
               <input
@@ -112,23 +89,23 @@
               >
               <label for="AddressCityNew">{{ 'customer.addresses.city' | t }}</label>
             </div>
-            <div>
-              <label for="AddressCountryNew">{{ 'customer.addresses.country' | t }}</label>
-              <div class="select">
-                <select
-                  id="AddressCountryNew"
-                  name="address[country]"
-                  data-default="{{ form.country }}"
-                  autocomplete="country"
-                >
-                  {{ all_country_option_tags }}
-                </select>
-                <svg aria-hidden="true" focusable="false" viewBox="0 0 10 6">
-                  <use href="#icon-caret" />
-                </svg>
-              </div>
+
+            <div class="field">
+              <select
+                id="AddressCountryNew"
+                name="address[country]"
+                data-default="{{ form.country }}"
+                autocomplete="country"
+                class="select__select"
+              >
+                {{ all_country_option_tags }}
+              </select>
+              <label class="field__label" for="AddressCountryNew">{{ 'customer.addresses.country' | t }}</label>
             </div>
-            <div id="AddressProvinceContainerNew" style="display: none">
+
+            
+
+            <div id="AddressProvinceContainerNew" style="display:none;" >
               <label for="AddressProvinceNew">{{ 'customer.addresses.province' | t }}</label>
               <div class="select">
                 <select
@@ -137,9 +114,6 @@
                   data-default="{{ form.province }}"
                   autocomplete="address-level1"
                 ></select>
-                <svg aria-hidden="true" focusable="false" viewBox="0 0 10 6">
-                  <use href="#icon-caret" />
-                </svg>
               </div>
             </div>
             <div class="field">
@@ -154,6 +128,20 @@
               >
               <label for="AddressZipNew">{{ 'customer.addresses.zip' | t }}</label>
             </div>
+              
+            <div class="field">
+              <select
+                id="AddressState"
+                name="address[state]"
+                data-default="{{ form.country }}"
+                autocomplete="country"
+                class="select__select"
+              >
+                {% comment %} {{ all_country_option_tags }} {% endcomment %}
+                <option value="Alabama">Alabama</option><option value="Alaska">Alaska</option><option value="American Samoa">American Samoa</option><option value="Arizona">Arizona</option><option value="Arkansas">Arkansas</option><option value="Baker Island">Baker Island</option><option value="California">California</option><option value="Colorado">Colorado</option><option value="Connecticut">Connecticut</option><option value="Delaware">Delaware</option><option value="District of Columbia">District of Columbia</option><option value="Florida">Florida</option><option value="Georgia">Georgia</option><option value="Guam">Guam</option><option value="Hawaii">Hawaii</option><option value="Howland Island">Howland Island</option><option value="Idaho">Idaho</option><option value="Illinois">Illinois</option><option value="Indiana">Indiana</option><option value="Iowa">Iowa</option><option value="Jarvis Island">Jarvis Island</option><option value="Johnston Atoll">Johnston Atoll</option><option value="Kansas">Kansas</option><option value="Kentucky">Kentucky</option><option value="Kingman Reef">Kingman Reef</option><option value="Louisiana">Louisiana</option><option value="Maine">Maine</option><option value="Maryland">Maryland</option><option value="Massachusetts">Massachusetts</option><option value="Michigan">Michigan</option><option value="Midway Atoll">Midway Atoll</option><option value="Minnesota">Minnesota</option><option value="Mississippi">Mississippi</option><option value="Missouri">Missouri</option><option value="Montana">Montana</option><option value="Navassa Island">Navassa Island</option><option value="Nebraska">Nebraska</option><option value="Nevada">Nevada</option><option value="New Hampshire">New Hampshire</option><option value="New Jersey">New Jersey</option><option value="New Mexico">New Mexico</option><option value="New York">New York</option><option value="North Carolina">North Carolina</option><option value="North Dakota">North Dakota</option><option value="Northern Mariana Islands">Northern Mariana Islands</option><option value="Ohio">Ohio</option><option value="Oklahoma">Oklahoma</option><option value="Oregon">Oregon</option><option value="Palmyra Atoll">Palmyra Atoll</option><option value="Pennsylvania">Pennsylvania</option><option value="Puerto Rico">Puerto Rico</option><option value="Rhode Island">Rhode Island</option><option value="South Carolina">South Carolina</option><option value="South Dakota">South Dakota</option><option value="Tennessee">Tennessee</option><option value="Texas">Texas</option><option value="United States Minor Outlying Islands">United States Minor Outlying Islands</option><option value="United States Virgin Islands">United States Virgin Islands</option><option value="Utah">Utah</option><option value="Vermont">Vermont</option><option value="Virginia">Virginia</option><option value="Wake Island">Wake Island</option><option value="Washington">Washington</option><option value="West Virginia">West Virginia</option><option value="Wisconsin">Wisconsin</option><option value="Wyoming">Wyoming</option>
+              </select>
+              <label class="field__label" for="AddressState">State</label>
+            </div>
             <div class="field">
               <input
                 type="tel"
@@ -165,13 +153,17 @@
               >
               <label for="AddressPhoneNew">{{ 'customer.addresses.phone' | t }}</label>
             </div>
-            <div>
+            <div class="option-glare custom-checkbox">
+              <div class="input-block">
               {{ form.set_as_default_checkbox }}
               <label for="address_default_address_new">{{ 'customer.addresses.set_default' | t }}</label>
+              </div>
             </div>
-            <div>
-              <button>{{ 'customer.addresses.add' | t }}</button>
-              <button type="reset">{{ 'customer.addresses.cancel' | t }}</button>
+
+            <div class="form-button-row">
+            
+              <button class="edit" type="reset">{{ 'customer.addresses.cancel' | t }}</button>
+              <button class="button button--primary button--orange">{{ 'customer.addresses.add' | t }}</button>
             </div>
           {%- endform -%}
         </div>
@@ -179,13 +171,36 @@
   
       <ul role="list">
         {%- for address in customer.addresses -%}
-          <li data-address>
-            {%- if address == customer.default_address -%}
-              <h2>{{ 'customer.addresses.default' | t }}</h2>
-            {%- endif -%}
-            {{ address | format_address }}
+          <li class="address-item" data-address>
+            <div class="address-item-wrapper">
+              {%- if address == customer.default_address -%}
+                <div class="account-subtitle">
+                  {% comment %} {{ 'customer.addresses.default' | t }} {% endcomment %}
+                Default Address
+                </div>
+              {%- else -%}
+              <div class="account-subtitle">
+              Other Address
+              </div>
+              {% endif %}
+              <div class="address-info">
+                {{ address | format_address }}
+              </div>
+              
+              <button
+                type="button"
+                class="address-item-remove edit"
+                aria-label="{{ 'customer.addresses.delete' | t }} {{ forloop.index }}"
+                data-target="{{ address.url }}"
+                data-confirm-message="{{ 'customer.addresses.delete_confirm' | t }}"
+              >
+                x
+              </button>
+            </div>
+
             <button
               type="button"
+              class="address-item-edit edit"
               id="EditFormButton_{{ address.id }}"
               aria-label="{{ 'customer.addresses.edit_address' | t }} {{ forloop.index }}"
               aria-controls="EditAddress_{{ address.id }}"
@@ -194,16 +209,8 @@
             >
               {{ 'customer.addresses.edit' | t }}
             </button>
-            <button
-              type="button"
-              aria-label="{{ 'customer.addresses.delete' | t }} {{ forloop.index }}"
-              data-target="{{ address.url }}"
-              data-confirm-message="{{ 'customer.addresses.delete_confirm' | t }}"
-            >
-              {{ 'customer.addresses.delete' | t }}
-            </button>
             <div id="EditAddress_{{ address.id }}">
-              <h2>{{ 'customer.addresses.edit_address' | t }}</h2>
+              <div class="address-form-heading">{{ 'customer.addresses.edit_address' | t }}</div>
               {%- form 'customer_address', address -%}
                 <div class="field">
                   <input
@@ -230,17 +237,6 @@
                 <div class="field">
                   <input
                     type="text"
-                    id="AddressCompany_{{ form.id }}"
-                    name="address[company]"
-                    value="{{ form.company }}"
-                    autocomplete="organization"
-                    placeholder="{{ 'customer.addresses.company' | t }}"
-                  >
-                  <label for="AddressCompany_{{ form.id }}">{{ 'customer.addresses.company' | t }}</label>
-                </div>
-                <div class="field">
-                  <input
-                    type="text"
                     id="AddressAddress1_{{ form.id }}"
                     name="address[address1]"
                     value="{{ form.address1 }}"
@@ -253,12 +249,12 @@
                   <input
                     type="text"
                     id="AddressAddress2_{{ form.id }}"
-                    name="address[address2]"
+                    name="address[apt]"
                     value="{{ form.address2 }}"
                     autocomplete="address-line2"
                     placeholder="{{ 'customer.addresses.address2' | t }}"
                   >
-                  <label for="AddressAddress2_{{ form.id }}">{{ 'customer.addresses.address2' | t }}</label>
+                  <label for="AddressAddress2_{{ form.id }}">APT/SUITE/FLOOR</label>
                 </div>
                 <div class="field">
                   <input
@@ -271,11 +267,8 @@
                   >
                   <label for="AddressCity_{{ form.id }}">{{ 'customer.addresses.city' | t }}</label>
                 </div>
-                <div>
-                  <label for="AddressCountry_{{ form.id }}">
-                    {{ 'customer.addresses.country' | t }}
-                  </label>
-                  <div class="select">
+
+                  <div class="field">
                     <select
                       id="AddressCountry_{{ form.id }}"
                       name="address[country]"
@@ -283,13 +276,13 @@
                       data-default="{{ form.country }}"
                       data-form-id="{{ form.id }}"
                       autocomplete="country"
+                      class="select__select"
                     >
                       {{ all_country_option_tags }}
                     </select>
-                    <svg aria-hidden="true" focusable="false" viewBox="0 0 10 6">
-                      <use href="#icon-caret" />
-                    </svg>
-                  </div>
+                    <label for="AddressCountry_{{ form.id }}" class="field__label">
+                      {{ 'customer.addresses.country' | t }}
+                    </label>
                 </div>
                 <div id="AddressProvinceContainer_{{ form.id }}" style="display:none;">
                   <label for="AddressProvince_{{ form.id }}">
@@ -320,6 +313,19 @@
                   <label for="AddressZip_{{ form.id }}">{{ 'customer.addresses.zip' | t }}</label>
                 </div>
                 <div class="field">
+                  <select
+                    id="AddressState"
+                    name="address[state]"
+                    data-default="{{ form.country }}"
+                    autocomplete="country"
+                    class="select__select"
+                  >
+                    {% comment %} {{ all_country_option_tags }} {% endcomment %}
+                    <option value="Alabama">Alabama</option><option value="Alaska">Alaska</option><option value="American Samoa">American Samoa</option><option value="Arizona">Arizona</option><option value="Arkansas">Arkansas</option><option value="Baker Island">Baker Island</option><option value="California">California</option><option value="Colorado">Colorado</option><option value="Connecticut">Connecticut</option><option value="Delaware">Delaware</option><option value="District of Columbia">District of Columbia</option><option value="Florida">Florida</option><option value="Georgia">Georgia</option><option value="Guam">Guam</option><option value="Hawaii">Hawaii</option><option value="Howland Island">Howland Island</option><option value="Idaho">Idaho</option><option value="Illinois">Illinois</option><option value="Indiana">Indiana</option><option value="Iowa">Iowa</option><option value="Jarvis Island">Jarvis Island</option><option value="Johnston Atoll">Johnston Atoll</option><option value="Kansas">Kansas</option><option value="Kentucky">Kentucky</option><option value="Kingman Reef">Kingman Reef</option><option value="Louisiana">Louisiana</option><option value="Maine">Maine</option><option value="Maryland">Maryland</option><option value="Massachusetts">Massachusetts</option><option value="Michigan">Michigan</option><option value="Midway Atoll">Midway Atoll</option><option value="Minnesota">Minnesota</option><option value="Mississippi">Mississippi</option><option value="Missouri">Missouri</option><option value="Montana">Montana</option><option value="Navassa Island">Navassa Island</option><option value="Nebraska">Nebraska</option><option value="Nevada">Nevada</option><option value="New Hampshire">New Hampshire</option><option value="New Jersey">New Jersey</option><option value="New Mexico">New Mexico</option><option value="New York">New York</option><option value="North Carolina">North Carolina</option><option value="North Dakota">North Dakota</option><option value="Northern Mariana Islands">Northern Mariana Islands</option><option value="Ohio">Ohio</option><option value="Oklahoma">Oklahoma</option><option value="Oregon">Oregon</option><option value="Palmyra Atoll">Palmyra Atoll</option><option value="Pennsylvania">Pennsylvania</option><option value="Puerto Rico">Puerto Rico</option><option value="Rhode Island">Rhode Island</option><option value="South Carolina">South Carolina</option><option value="South Dakota">South Dakota</option><option value="Tennessee">Tennessee</option><option value="Texas">Texas</option><option value="United States Minor Outlying Islands">United States Minor Outlying Islands</option><option value="United States Virgin Islands">United States Virgin Islands</option><option value="Utah">Utah</option><option value="Vermont">Vermont</option><option value="Virginia">Virginia</option><option value="Wake Island">Wake Island</option><option value="Washington">Washington</option><option value="West Virginia">West Virginia</option><option value="Wisconsin">Wisconsin</option><option value="Wyoming">Wyoming</option>
+                  </select>
+                  <label class="field__label" for="AddressState">State</label>
+                </div>
+                <div class="field">
                   <input
                     type="tel"
                     id="AddressPhone_{{ form.id }}"
@@ -330,15 +336,19 @@
                   >
                   <label for="AddressPhone_{{ form.id }}">{{ 'customer.addresses.phone' | t }}</label>
                 </div>
-                <div>
-                  {{ form.set_as_default_checkbox }}
-                  <label for="address_default_address_{{ form.id }}">
-                    {{ 'customer.addresses.set_default' | t }}
-                  </label>
+                <div class="option-glare custom-checkbox">
+                  <div class="input-block">
+                      {{ form.set_as_default_checkbox }}
+                      <label for="address_default_address_{{ form.id }}">
+                        {{ 'customer.addresses.set_default' | t }}
+                      </label>
+                  </div>
                 </div>
-                <div>
-                  <button>{{ 'customer.addresses.update' | t }}</button>
-                  <button type="reset">{{ 'customer.addresses.cancel' | t }}</button>
+                <div  class="form-button-row">
+
+                  <button class="edit" type="reset">{{ 'customer.addresses.cancel' | t }}</button>
+                  <button class="button button--primary button--orange">{{ 'customer.addresses.update' | t }}</button>
+                 
                 </div>
               {%- endform -%}
             </div>

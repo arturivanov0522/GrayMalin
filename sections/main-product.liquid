@@ -1,12 +1,17 @@
-<section
+ {% render 'breadcrumbs' %}
+ {%- liquid
+  assign is_framing = false
+  if product.metafields['Photography Data']['Orientation']
+    assign is_framing = true
+  endif
+-%}
+ <section
   id="MainProduct-{{ section.id }}"
-  class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}"
+  class="{% if is_framing == true %} product-frame{% endif%} product-section section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }} {% if product.gift_card? %}pdp-gift-card{% endif %}"
   data-section="{{ section.id }}"
 >
   {{ 'section-main-product.css' | asset_url | stylesheet_tag }}
-  {{ 'component-accordion.css' | asset_url | stylesheet_tag }}
   {{ 'component-price.css' | asset_url | stylesheet_tag }}
-  {{ 'component-slider.css' | asset_url | stylesheet_tag }}
   {{ 'component-rating.css' | asset_url | stylesheet_tag }}
   {{ 'component-deferred-media.css' | asset_url | stylesheet_tag }}
   {%- if product.quantity_price_breaks_configured? -%}
@@ -29,6 +34,12 @@
 
   <script src="{{ 'product-info.js' | asset_url }}" defer="defer"></script>
   <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+  <!-- cartblender scripts-->
+  {% comment %} <script src="{{ 'slick.min.js' | asset_url }}" defer="defer"></script>
+  {{ 'slick.css' | asset_url | stylesheet_tag }} {% endcomment %}
+  <script src="{{ 'transitions.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'zoom.js' | asset_url }}" defer="defer"></script>
+  <!-- end cartblender scripts-->
   {%- if product.quantity_price_breaks_configured? -%}
     <script src="{{ 'show-more.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'price-per-item.js' | asset_url }}" defer="defer"></script>
@@ -41,30 +52,65 @@
     <script src="{{ 'theme-editor.js' | asset_url }}" defer="defer"></script>
   {%- endif -%}
 
-  {%- assign first_3d_model = product.media | where: 'media_type', 'model' | first -%}
-  {%- if first_3d_model -%}
-    {{ 'component-product-model.css' | asset_url | stylesheet_tag }}
-    <link
-      id="ModelViewerStyle"
-      rel="stylesheet"
-      href="https://cdn.shopify.com/shopifycloud/model-viewer-ui/assets/v1.0/model-viewer-ui.css"
-      media="print"
-      onload="this.media='all'"
-    >
-    <link
-      id="ModelViewerOverride"
-      rel="stylesheet"
-      href="{{ 'component-model-viewer-ui.css' | asset_url }}"
-      media="print"
-      onload="this.media='all'"
-    >
-  {%- endif -%}
-
   {% assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' %}
-  <div class="page-width">
+  <div class="full-width">
     <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
+    
+    <div class="product__info-wrapper mobile-title">
+    <div class="product__info-container">
+    <div class="product__title" {{ block.shopify_attributes }}>
+      <h1>{{ product.title | escape }}</h1>
+      <a href="{{ product.url }}" class="product__title">
+        <h2 class="h1">
+          {{ product.title | escape }}
+        </h2>
+      </a>
+    </div>
+    <div class="no-js-hidden price-{{ section.id }}" id="price-{{ section.id }}" role="status" {{ block.shopify_attributes }}>
+      {%- render 'price',
+        product: product,
+        use_variant: true,
+        show_badges: true,
+        price_class: 'price--large'
+      -%}
+    </div>
+    {%- if product.quantity_price_breaks_configured? -%}
+      <div class="volume-pricing-note" id="Volume-Note-{{ section.id }}">
+        <span>{{ 'products.product.volume_pricing.note' | t }}</span>
+      </div>
+    {%- endif -%}
+      <div class="product__tax caption rte">
+        {%- if cart.taxes_included -%}
+          {{ 'products.product.include_taxes' | t }}
+        {%- endif -%}
+        {%- if shop.shipping_policy.body != blank -%}
+          {{ 'products.product.shipping_policy_html' | t: link: shop.shipping_policy.url }}
+        {%- endif -%}
+      </div>
+    <div {{ block.shopify_attributes }}>
+      {%- assign product_form_installment_id = 'product-form-installment-' | append: section.id -%}
+      {%- form 'product', product, id: product_form_installment_id, class: 'installment caption-large' -%}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        {{ form | payment_terms }}
+      {%- endform -%}
+    </div>
+    </div>
+    </div>
+
+    {%- for pdp_announcement in shop.metaobjects.pdp_announcements.values -%}
+      {%- for pa_tag in pdp_announcement.tag.value -%}
+        {%- if product.tags contains pa_tag -%}
+          {% render 'pdp-announcement' announcement: pdp_announcement %}
+          {% break %}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endfor -%}
+
+
     <div class="grid__item product__media-wrapper{% if section.settings.media_position == 'right' %} medium-hide large-up-hide{% endif %}">
-      {% render 'product-media-gallery', variant_images: variant_images %}
+        {% render 'product-media-frames', variant_images: variant_images %}
+        {% comment %}{% render 'product-media-gallery', variant_images: variant_images %}{% endcomment %}
+
     </div>
     <div class="product__info-wrapper grid__item{% if settings.page_width > 1400 and section.settings.media_size == "small" %} product__info-wrapper--extra-padding{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
       <product-info
@@ -96,7 +142,7 @@
                 </a>
               </div>
             {%- when 'price' -%}
-              <div class="no-js-hidden" id="price-{{ section.id }}" role="status" {{ block.shopify_attributes }}>
+              <div class="no-js-hidden price-{{ section.id }}" id="price-{{ section.id }}" role="status" {{ block.shopify_attributes }}>
                 {%- render 'price',
                   product: product,
                   use_variant: true,
@@ -227,7 +273,10 @@
                 {%- assign cart_qty = cart | item_count_for_variant: product.selected_or_first_available_variant.id -%}
                 {% # theme-check-enable %}
                 <label class="quantity__label form__label" for="Quantity-{{ section.id }}">
-                  {{ 'products.product.quantity.label' | t }}
+               
+                    Qty:
+                   {% comment %} {{ 'products.product.quantity.label' | t }} {% endcomment %}
+
                   <span class="quantity__rules-cart no-js-hidden{% if cart_qty == 0 %} hidden{% endif %}">
                     {%- render 'loading-spinner' -%}
                     <span>({{- 'products.product.quantity.in_cart_html' | t: quantity: cart_qty -}})</span>
@@ -392,6 +441,7 @@
                   </volume-pricing>
                 {%- endif -%}
               </div>
+
             {%- when 'popup' -%}
               <modal-opener
                 class="product-popup-modal__opener no-js-hidden quick-add-hidden"
@@ -418,7 +468,25 @@
               %}
 
             {%- when 'variant_picker' -%}
-              {% render 'product-variant-picker', product: product, block: block, product_form_id: product_form_id %}
+            
+              {%- if product.metafields.custom.pdp_announcement_bar -%}
+                <div class="flag-sale">
+                  {{ product.metafields.custom.pdp_announcement_bar.value.text_content }}
+                </div>
+              {%- endif -%}
+
+              {%- if product.selected_or_first_available_variant.price < product.selected_or_first_available_variant.compare_at_price -%}
+                <div class="flag-sale">
+                  ON SALE
+                </div>
+              {%- endif -%}
+
+              {%- if is_framing -%}
+                {% render 'product-variant-extended', product: product, block: block, product_form_id: product_form_id %}
+              {%- else -%}
+                {% render 'product-variant-picker', product: product, block: block, product_form_id: product_form_id %}
+              {%- endif -%}
+
             {%- when 'buy_buttons' -%}
               {%- render 'buy-buttons', block: block, product: product, product_form_id: product_form_id, section_id: section.id, show_pickup_availability: true -%}
             {%- when 'rating' -%}
@@ -544,6 +612,9 @@
               %}
           {%- endcase -%}
         {%- endfor -%}
+        <a href="#" class="button cart-update-product-btn" data-current_var_id="{{ product.selected_or_first_available_variant.id }}">
+          Update
+        </a>
         <a href="{{ product.url }}" class="link product__view-details animate-arrow">
           {{ 'products.product.view_full_details' | t }}
           {% render 'icon-arrow' %}

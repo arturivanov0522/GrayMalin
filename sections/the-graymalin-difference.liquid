@@ -1,54 +1,88 @@
 {% comment %}
   "The Gray Malin Difference"
 {% endcomment %}
+<div class="malin-difference-container">
+  <div class="diff-header">
 
 {%- if section.settings.headline != blank -%}
+  <span>
   {{ section.settings.headline }}
+  </span>
 {%- endif -%}
+
 
 {%- if section.settings.image -%}
-  {{ section.settings.image }}
+  {{ section.settings.image | img_tag}}
 {%- endif -%}
+
+{%- if section.settings.headline2 != blank -%}
+  <span>
+  {{ section.settings.headline2 }}
+  </span>
+{%- endif -%}
+
+</div>
 
 {%- if section.settings.description != blank -%}
+  <div class="diff-desc">
   {{ section.settings.description }}
+  </div>
 {%- endif -%}
 
-{%- if section.settings.footer_text != blank -%}
-  {{ section.settings.footer_text }}
-{%- endif -%}
 
-{%- if section.settings.footer_link != blank -%}
-  {{ section.settings.footer_link }}
-{%- endif -%}
-
-{%- if section.settings.footer_link_url != blank -%}
-  {{ section.settings.footer_link_url }}
-{%- endif -%}
-
+<div class="malin-difference">
 {%- for block in section.blocks -%}
+<div class="difference-item {% if block.settings.show_mobile %} show_mobile {% endif %} ">
 
-  {%- if block.settings.title != blank -%}
-    {{ block.settings.title }}
-  {%- endif -%}
+    <div class="difference-number">
+     0{{ forloop.index }}
+    </div>
 
   {%- if block.settings.image -%}
     {{ block.settings.image | img_tag }}
   {%- endif -%}
-  
-{%- endfor -%}
 
+  {%- if block.settings.title != blank -%}
+    <div class="difference-title">
+     {{ block.settings.title }}
+    </div>
+  {%- endif -%}
+
+</div>
+{%- endfor -%}
+</div>
+
+<div class="diff-footer">
+{%- if section.settings.footer_text != blank -%}
+ <div class="footer-title"> {{ section.settings.footer_text }}</div>
+{%- endif -%}
+{%- if section.settings.footer_link != blank -%}
+  <a href="{%- if section.settings.footer_link_url != blank -%}  {{ section.settings.footer_link_url }} {%- endif -%}" >
+    {{ section.settings.footer_link }}
+  </a>
+{%- endif -%}
+</div>
+
+
+
+</div>
 {% schema %}
 {
     "name": "The Gray Malin Difference",
     "tag": "section",
-    "class": "section",
+    "class": "section section-difference",
     "settings": [
       {
         "type": "text",
         "id": "headline",
         "label": "Headline",
-        "default": "The GrayMalin Difference"
+        "default": "The"
+      },
+      {
+        "type": "text",
+        "id": "headline2",
+        "label": "Headline second part",
+        "default": "Difference"
       },
       {
         "type": "image_picker",
@@ -82,7 +116,7 @@
         "name": "Item",
         "settings": [
           {
-            "type": "text",
+            "type": "richtext",
             "id": "title",
             "label": "Title"
           },
@@ -90,6 +124,11 @@
             "type": "image_picker",
             "id": "image",
             "label": "Icon"
+          },
+          {
+            "type": "checkbox",
+            "id": "show_mobile",
+            "label": "Show on mobile"
           }
         ]
       }

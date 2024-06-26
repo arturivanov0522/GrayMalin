@@ -12,14 +12,48 @@
   }
 {%- endstyle -%}
 
-{%-
+{% comment %} {%-
   render 'page-header',
   image: metafields.page_header_image,
   title: page.title,
   subheader: false 
--%}
+-%} {% endcomment %}
 
-{%- assign destination_menu = section.settings.link_list -%}
+{%- assign destination_menu = section.settings.destinations_list -%}
+
+<div class="destination-section">
+  <div class="search-container">
+    <div class="search-field">
+      <input type="text" placeholder="Search all destinations" id="destination-search" data-search />
+      
+      <svg class="search-icon" width="14" height="16" viewBox="0 0 14 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10.3474 5.48619C10.3474 8.17095 8.17095 10.3474 5.48619 10.3474C2.80143 10.3474 0.625 8.17095 0.625 5.48619C0.625 2.80143 2.80143 0.625 5.48619 0.625C8.17095 0.625 10.3474 2.80143 10.3474 5.48619Z" stroke="#3E4856" stroke-width="1.25"></path><path d="M8.40625 9.51318L13.0006 14.8913" stroke="#3E4856" stroke-width="1.25"></path></svg>
+    </div>
+  </div>
+
+  {%- if destination_menu -%}
+    <div class="destination-lists">
+      <div class="cb-splitter">
+        {%- for link in destination_menu.links -%}
+          <div class="dest-list-block">
+            <a class="dest-parent-item" href="{{ link.url }}">{{ link.title }}</a>
+            <ul class="flex flex-col">
+              {%- for sub_link in link.links -%}
+                <li class="cursor-pointer" data-filter-item="" data-filter-name="{{ sub_link.title | downcase }}">
+                  <a class="leading-8 text-black-callout" href="{{ sub_link.url }}">{{ sub_link.title }}</a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+          {%- if forloop.index == 2 -%}
+            </div>
+            <div class="cb-splitter">
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+  
+</div>
 
 {% schema %}
 {
@@ -56,6 +90,11 @@
       "id": "destinations_list",
       "label": "Destinations Menu",
       "info": "Select navigation menu"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.main-page-destinations.name"
     }
   ]
 }

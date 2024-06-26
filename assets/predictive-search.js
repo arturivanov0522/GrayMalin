@@ -9,6 +9,10 @@ class PredictiveSearch extends SearchForm {
     this.searchTerm = '';
 
     this.setupEventListeners();
+
+    this.allPredictiveSearchInstances.forEach((predictiveSearchInstance) => {
+      predictiveSearchInstance.cachedResults[''] = document.querySelector('.js-default-state.hidden').innerHTML;
+    });
   }
 
   setupEventListeners() {
@@ -38,10 +42,10 @@ class PredictiveSearch extends SearchForm {
 
     this.searchTerm = newSearchTerm;
 
-    if (!this.searchTerm.length) {
-      this.close(true);
-      return;
-    }
+    // if (!this.searchTerm.length) {
+    //   this.close(true);
+    //   return;
+    // }
 
     this.getSearchResults(this.searchTerm);
   }
@@ -108,7 +112,7 @@ class PredictiveSearch extends SearchForm {
   updateSearchForTerm(previousTerm, newTerm) {
     const searchForTextElement = this.querySelector('[data-predictive-search-search-for-text]');
     const currentButtonText = searchForTextElement?.innerText;
-    if (currentButtonText) {
+    if (currentButtonText && currentButtonText.match(new RegExp(previousTerm, 'g'))) {
       if (currentButtonText.match(new RegExp(previousTerm, 'g')).length > 1) {
         // The new term matches part of the button text and not just the search term, do not replace to avoid mistakes
         return;

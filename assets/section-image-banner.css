@@ -337,7 +337,7 @@
 }
 
 .banner__box {
-  padding: 4rem 3.5rem;
+  padding: 4.5rem 3.5rem;
   position: relative;
   height: fit-content;
   align-items: center;
@@ -366,6 +366,9 @@
 }
 
 @media screen and (max-width: 749px) {
+  .banner__box {
+    padding: 2.5rem;
+  }  
   .banner--mobile-bottom::after,
   .banner--mobile-bottom .banner__media::after {
     display: none;
@@ -400,6 +403,7 @@
 
 .banner__box > *:first-child {
   margin-top: 0;
+  letter-spacing: 0;
 }
 
 @media screen and (max-width: 749px) {

@@ -1,30 +1,60 @@
-{%- if subheader != blank -%}
-  {{ subheader }}
-{%- endif -%}
+{% unless page.handle contains 'flagship' %}
+  {% comment %} {% render 'breadcrumbs' %} {% endcomment %}
+{% endunless %}
 
-{%- if title != blank -%}
-  {{- title | escape -}}
-{%- endif -%}
+<section class="collection-hero shopify-section section">
+  {{ 'section-image-banner.css' | asset_url | stylesheet_tag }}
 
-{%- if description != blank -%}
-  {{ description }}
-{%- endif -%}
+    <div class="hero-banner">
+        <div id="page-header" class="hero-banner banner banner--content-align-center banner--content-align-mobile-center banner--small banner--mobile-bottom scroll-trigger animate--fade-in  banner--desktop-transparent">
+            <div class="banner__media media scroll-trigger animate--fade-in">
 
-{%- if image -%}
-  <img
-    srcset="
-      {%- if image.width >= 165 -%}{{ image | image_url: width: 165 }} 165w,{%- endif -%}
-      {%- if image.width >= 360 -%}{{ image | image_url: width: 360 }} 360w,{%- endif -%}
-      {%- if image.width >= 535 -%}{{ image | image_url: width: 535 }} 535w,{%- endif -%}
-      {%- if image.width >= 750 -%}{{ image | image_url: width: 750 }} 750w,{%- endif -%}
-      {%- if image.width >= 1070 -%}{{ image | image_url: width: 1070 }} 1070w,{%- endif -%}
-      {%- if image.width >= 1500 -%}{{ image | image_url: width: 1500 }} 1500w,{%- endif -%}
-      {{ image | image_url }} {{ image.width }}w
-    "
-    src="{{ image | image_url: width: 750 }}"
-    sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | divided_by: 2 }}px, (min-width: 750px) calc(50vw - 130px), calc(50vw - 55px)"
-    alt=""
-    width="{{ image.width }}"
-    height="{{ image.height }}"
-  >
-{%- endif -%}
+              {%- if image -%}
+                <img
+                  srcset="
+                    {%- if image.width >= 165 -%}{{ image | image_url: width: 165 }} 165w,{%- endif -%}
+                    {%- if image.width >= 360 -%}{{ image | image_url: width: 360 }} 360w,{%- endif -%}
+                    {%- if image.width >= 535 -%}{{ image | image_url: width: 535 }} 535w,{%- endif -%}
+                    {%- if image.width >= 750 -%}{{ image | image_url: width: 750 }} 750w,{%- endif -%}
+                    {%- if image.width >= 1070 -%}{{ image | image_url: width: 1070 }} 1070w,{%- endif -%}
+                    {%- if image.width >= 1500 -%}{{ image | image_url: width: 1500 }} 1500w,{%- endif -%}
+                    {{ image | image_url }} {{ image.width }}w
+                  "
+                  src="{{ image | image_url: width: 750 }}"
+                  sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 }}px, (min-width: 750px) calc(50vw - 130px), calc(50vw - 55px)"
+                  alt=""
+                  width="{{ image.width }}"
+                  height="{{ image.height }}"
+                >
+              {%- endif -%}
+
+            </div>
+
+            <div class="banner__content banner__content--middle-center page-width scroll-trigger animate--slide-in">
+              <div class="banner__box content-container content-container--full-width-mobile color-background-1 gradient">
+
+                  {%- if subheader != blank -%}
+                    <p class="caption-heading antia caption-with-letter-spacing">
+                      {{ subheader }}
+                    </p>
+                  {%- endif -%}
+
+                  {%- if title != blank -%}
+                    <h1 class="antia page-h1">
+                      <em>
+                          {{- title | downcase | escape -}}
+                      </em>
+                    </h1>
+                  {%- endif -%}
+
+                  {%- if description != blank -%}
+                    <p>
+                      {{ description }}
+                    </p>
+                  {%- endif -%}
+
+              </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,3 +1,12 @@
+/*
+* ------------------------------------------------------------
+* IMPORTANT: The contents of this file are auto-generated.
+*
+* This file may be updated by the Shopify admin language editor
+* or related systems. Please exercise caution as any changes
+* made to this file may be overwritten.
+* ------------------------------------------------------------
+*/
 {
   "general": {
     "password_page": {
@@ -40,8 +49,8 @@
       "reset": "Clear search term"
     },
     "cart": {
-      "view": "View cart ({{ count }})",
-      "view_empty_cart": "View cart",
+      "view": "View bag",
+      "view_empty_cart": "View bag",
       "item_added": "Item added to your cart"
     },
     "share": {
@@ -106,7 +115,7 @@
   },
   "products": {
     "product": {
-      "add_to_cart": "Add to cart",
+      "add_to_cart": "Add to bag",
       "choose_options": "Choose options",
       "choose_product_options": "Choose options for {{ product_name }}",
       "description": "Description",
@@ -180,13 +189,13 @@
     },
     "facets": {
       "filter_and_operator_subtitle": "Match all",
-      "apply": "Apply",
-      "clear": "Clear",
-      "clear_all": "Remove all",
+      "apply": "Apply Filters",
+      "clear": "Clear all",
+      "clear_all": "Clear all",
       "from": "From",
       "filter_and_sort": "Filter and sort",
       "filter_by_label": "Filter:",
-      "filter_button": "Filter",
+      "filter_button": "Filters",
       "filters_selected": {
         "one": "{{ count }} selected",
         "other": "{{ count }} selected"
@@ -196,16 +205,16 @@
       "show_less": "Show less",
       "max_price": "The highest price is {{ price }}",
       "product_count": {
-        "one": "{{ product_count }} of {{ count }} product",
-        "other": "{{ product_count }} of {{ count }} products"
+        "one": "({{ product_count }} of {{ count }} product)",
+        "other": "({{ product_count }} of {{ count }} products)"
       },
       "product_count_simple": {
-        "one": "{{ count }} product",
-        "other": "{{ count }} products"
+        "one": "({{ count }} product)",
+        "other": "({{ count }} products)"
       },
       "reset": "Reset",
       "sort_button": "Sort",
-      "sort_by_label": "Sort by:",
+      "sort_by_label": "Sort",
       "to": "To",
       "clear_filter": "Remove filter"
     }
@@ -277,13 +286,22 @@
       }
     },
     "cart": {
-      "title": "Your cart",
+      "title": "Shopping Bag",
+      "title_ready": "Ready to ship products",
+      "title_made": "Made to order products",
+      "title_custom": "Custom made printed and framed photography",
       "caption": "Cart items",
       "remove_title": "Remove {{ title }}",
+      "discount_code_title": "PROMO CODE?",
+      "discount_code_btn": "Apply",
+      "cart_menu_title": "NEED HELP?",
+      "summary": "Summary",
+      "subtotal": "Subtotal:",
+      "shipping_taxes": "Shipping & Taxes:",
       "estimated_total": "Estimated total",
-      "new_estimated_total": "New estimated total",
+      "new_estimated_total": "New estimated total:",
       "note": "Order special instructions",
-      "checkout": "Check out",
+      "checkout": "Checkout Now",
       "empty": "Your cart is empty",
       "cart_error": "There was an error while updating your cart. Please try again.",
       "cart_quantity_error_html": "You can only add {{ quantity }} of this item to your cart.",
@@ -294,8 +312,8 @@
       "headings": {
         "product": "Product",
         "price": "Price",
-        "total": "Total",
-        "quantity": "Quantity",
+        "total": "TOTAL PRICE",
+        "quantity": "QTY",
         "image": "Product image"
       },
       "update": "Update",
@@ -494,12 +512,12 @@
       "success": "We've sent you an email with a link to update your password."
     },
     "register": {
-      "title": "Create account",
+      "title": "CREATE AN ACCOUNT:",
       "first_name": "First name",
       "last_name": "Last name",
       "email": "Email",
       "password": "Password",
-      "submit": "Create"
+      "submit": "Register now"
     },
     "reset_password": {
       "title": "Reset account password",

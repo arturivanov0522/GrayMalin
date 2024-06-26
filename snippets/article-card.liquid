@@ -23,32 +23,30 @@
       assign ratio = media_aspect_ratio
     endif
   -%}
-  <div class="article-card-wrapper card-wrapper underline-links-hover">
+  <div class="article-card-wrapper card-wrapper cb-article-container">
     {% comment %} <article aria-labelledby="Article-{{ article.id }}"> {% endcomment %}
     <div
       class="
         card article-card
-        card--{{ settings.blog_card_style }}
         {% if media_height and media_height != 'adapt' %} article-card__image--{{ media_height }}{% endif %}
         {% if article.image and show_image %} card--media{% else %} card--text{% endif %}
-        {% if settings.blog_card_style == 'card' %} color-{{ settings.blog_card_color_scheme }} gradient{% endif %}
-        {% if settings.blog_card_style == 'card' and media_height == nil and article.image == empty or show_image == false %} ratio{% endif %}
       "
       style="--ratio-percent: {{ 1 | divided_by: ratio | times: 100 }}%;"
     >
       <div
-        class="card__inner {% if settings.blog_card_style == 'standard' %} color-{{ settings.blog_card_color_scheme }} gradient{% endif %}{% if article.image and show_image or settings.blog_card_style == 'standard' %} ratio{% endif %}"
+        class="card__inner blog-image color-background-1 gradient {% if article.image and show_image or settings.blog_card_style == 'standard' %} ratio{% endif %}"
         style="--ratio-percent: {{ 1 | divided_by: ratio | times: 100 }}%;"
       >
         {%- if show_image == true and article.image -%}
           <div class="article-card__image-wrapper card__media">
             <div
-              class="article-card__image media media--hover-effect"
+              class="article-card__image media"
               {% if section.settings.media_height == 'adapt' %}
                 style="padding-bottom: {{ 1 | divided_by: article.image.aspect_ratio | times: 100 }}%;"
               {% endif %}
             >
               {% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
+              <a href="{{ article.url }}" class="full-unstyled-link">
               <img
                 srcset="
                   {%- if article.image.src.width >= 165 -%}{{ article.image.src | image_url: width: 165 }} 165w,{%- endif -%}
@@ -60,7 +58,7 @@
                   {{ article.image.src | image_url }} {{ article.image.src.width }}w
                 "
                 src="{{ article.image.src | image_url: width: 533 }}"
-                sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | divided_by: 2 }}px, (min-width: 750px) calc((100vw - 130px) / 2), calc((100vw - 50px) / 2)"
+                sizes="100vw"
                 alt="{{ article.image.src.alt | escape }}"
                 class="motion-reduce"
                 {% unless lazy_load == false %}
@@ -69,78 +67,116 @@
                 width="{{ article.image.width }}"
                 height="{{ article.image.height }}"
               >
+              </a>
               {% comment %}theme-check-enable ImgLazyLoading{% endcomment %}
             </div>
           </div>
         {%- endif -%}
-        <div class="card__content">
-          <div class="card__information">
-            <h3 class="card__heading{% if show_excerpt %} h2{% endif %}">
-              <a href="{{ article.url }}" class="full-unstyled-link">
-                {{ article.title | truncate: 50 | escape }}
-              </a>
-            </h3>
-            <div class="article-card__info caption-with-letter-spacing h5">
-              {%- if show_date -%}
-                <span class="circle-divider">{{ article.published_at | time_tag: format: 'date' }}</span>
-              {%- endif -%}
-              {%- if show_author -%}
-                <span>{{ article.author }}</span>
-              {%- endif -%}
-            </div>
-            {%- if show_excerpt -%}
-              {%- if article.excerpt.size > 0 or article.content.size > 0 -%}
-                <p class="article-card__excerpt rte-width">
-                  {%- if article.excerpt.size > 0 -%}
-                    {{ article.excerpt | strip_html | truncatewords: 30 }}
-                  {%- else -%}
-                    {{ article.content | strip_html | truncatewords: 30 }}
-                  {%- endif -%}
-                </p>
-              {%- endif -%}
-              <div class="article-card__footer">
-                {%- if article.comments_count > 0 and blog.comments_enabled? -%}
-                  <span>{{ 'blogs.article.comments' | t: count: article.comments_count }}</span>
-                {%- endif -%}
-              </div>
-            {%- endif -%}
-          </div>
-          {%- if show_badge -%}
-            <div class="card__badge {{ settings.badge_position }}">
-              <span class="badge color-{{ settings.color_schemes | first }}">{{ 'blogs.article.blog' | t }}</span>
+      </div>
+      <div class="post-content">
+        <div class="card__information">
+          {%- if article.metafields.graymalin.sub_category -%}
+            <div class="article-subtitle antia">
+              {{ article.metafields.graymalin.sub_category.value.title }}
             </div>
           {%- endif -%}
-        </div>
-      </div>
-      <div class="card__content">
-        <div class="card__information">
-          <h3 class="card__heading{% if show_excerpt %} h2{% endif %}">
+          <h3 class="article_title{% if show_excerpt %} h2{% endif %}">
             <a href="{{ article.url }}" class="full-unstyled-link">
-              {{ article.title | truncate: 50 | escape }}
+              {% assign title_split = article.title | split: ':' %}
+              {%- if title_split.size != 2 -%}
+                {{ article.title | escape }}
+              {%- else -%}
+                <em>{{ title_split.first }}</em>:{{ title_split.last | truncate: 50 | escape }}
+              {%- endif -%}
             </a>
           </h3>
-          <div class="article-card__info caption-with-letter-spacing h5">
+          <div class="">
             {%- if show_date -%}
-              <span class="circle-divider">{{ article.published_at | time_tag: format: 'date' }}</span>
+              {%- liquid
+                assign single_day = 86400
+                assign today = 'now' | date: '%s'
+                assign published_at = article.published_at | date: '%s'
+                assign days_ago = today | minus: published_at | divided_by: single_day
+
+                if days_ago == 0
+                  assign date_str = 'today'
+                elsif days_ago > 0 and days_ago < 30
+                  if days_ago == 1
+                    assign date_str = 'a day ago'
+                  else
+                    assign date_str = days_ago | append: ' days ago'
+                  endif
+                elsif days_ago >= 30 and days_ago < 361
+                  assign months = days_ago | divided_by: 30
+                  if months == 1
+                    assign date_str = 'a month ago'
+                  else
+                    assign date_str = months | append: ' months ago'
+                  endif
+                elsif days_ago >= 361
+                  assign years = days_ago | divided_by: 361
+                  if years == 1
+                    assign date_str = 'a year ago'
+                  else
+                    assign date_str = years | append: ' years ago'
+                  endif
+                endif
+              -%}
+              
+              {% comment %}<span class="circle-divider">{{ article.published_at | time_tag: format: 'date' }}</span>{% endcomment %}
             {%- endif -%}
-            {%- if show_author -%}
-              <span>{{ article.author }}</span>
-            {%- endif -%}
+      
           </div>
           {%- if show_excerpt -%}
+            <div class="article-description">
             {%- if article.excerpt.size > 0 or article.content.size > 0 -%}
-              <p class="article-card__excerpt rte-width">
+              <p class="article-card__excerpt rte">
                 {%- if article.excerpt.size > 0 -%}
-                  {{ article.excerpt | strip_html | truncatewords: 30 }}
+                  {{ article.excerpt | strip_html | truncatewords: 50 }}
                 {%- else -%}
-                  {{ article.content | strip_html | truncatewords: 30 }}
+                  {{ article.content | strip_html | truncatewords: 50 }}
                 {%- endif -%}
               </p>
             {%- endif -%}
+            <div class="article-more">
+              <a href="{{ article.url }}" class="text-orange">
+                Read More
+              </a>
+            </div>
+          </div>
+
             <div class="article-card__footer">
-              {%- if article.comments_count > 0 and blog.comments_enabled? -%}
+              {% comment %} {%- if article.comments_count > 0 and blog.comments_enabled? -%}
                 <span>{{ 'blogs.article.comments' | t: count: article.comments_count }}</span>
-              {%- endif -%}
+              {%- endif -%} {% endcomment %}
+              <div class="author">
+                {%- if show_author -%}
+                  by<a class="text-orange">{{ article.author }}</a>
+                {%- endif -%}
+              </div>
+              <div class="article-bottom">
+                <span class="circle-divider">{{ date_str }}</span>
+                <div class="social-share">
+                  <ul class="list-unstyled list-social">
+                    <li class="list-social__item">
+                      <a href="//www.facebook.com/sharer.php?u={{ shop.url | append: article.url }}" class="link list-social__link">
+                        {%- render 'icon-facebook' -%}
+                      </a>
+                    </li>
+                    <li class="list-social__item">
+                      <a href="//pinterest.com/pin/create/button/?url={{ shop.url | append: article.url }}&amp;media={{ article.image | img_url: '1024x1024' }}&amp;description={{ article.title | url_param_escape }}" class="link list-social__link">
+                        {%- render 'icon-pinterest' -%}
+                      </a>
+                    </li>
+                    <li class="list-social__item">
+                      <a href="mailto:?subject={{ article.title }}&amp;body={{ article.url }}%0A%0A{{ article.content | strip_html | truncatewords: 50 }}" class="link list-social__link">
+                        {%- render 'icon-mail' -%}
+                      </a>
+                    </li>
+
+                  </ul>
+                </div>
+              </div>
             </div>
           {%- endif -%}
         </div>

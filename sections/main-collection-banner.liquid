@@ -4,28 +4,31 @@
 {% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
 {{ 'component-collection-hero.css' | asset_url | stylesheet_tag }}
 
+{% comment %} {% render 'breadcrumbs' %} {% endcomment %}
+
 <div class="collection-hero color-{{ section.settings.color_scheme }} gradient">
-  <div class="collection-hero__inner {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
+  <div class="{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
 
     {%- if section.settings.show_collection_image and collection.image -%}
+
+      {%- assign title_parts = collection.title | split: '|' -%}
+      {%- assign title = title_parts.first | strip -%}
+      {%- assign subheader = metafields_graymalin.sub_header -%}
+
+      {%- if metafields_graymalin.sub_header == blank and title_parts.size > 1 -%}
+        {%- assign subheader = title_parts.last -%}
+      {%- endif -%}
+
       {%-
         render 'page-header',
         image: collection.image,
-        title: collection.title,
-        subheader: metafields_graymalin.sub_header
+        title: title,
+        subheader: subheader
       -%}
     {%- endif -%}
 
   </div>
 </div>
-
-{%- if metafields_cd["Series"] -%}
-  {%-
-    render 'series-header',
-    description: collection.description,
-    video: metafields_cd["Video URL"]
-  -%}
-{%- endif -%}
 
 {% schema %}
 {

@@ -358,22 +358,22 @@
   margin-top: 0;
 }
 
-#recover,
-#recover + div {
+#recover {
   display: none;
 }
 
 #recover:target {
   display: block;
+  width: 100%;
 }
 
 #recover:target + div {
   display: block;
 }
 
-#recover:target ~ #login,
-#recover:target ~ #login + div {
-  display: none;
+#recover:target ~ .login-column,
+#recover:target ~ .create-account-column {
+  display: none!important;
 }
 
 #recover,
@@ -752,4 +752,180 @@ li[data-address] > h2 {
 .addresses form > div:nth-of-type(7),
 .addresses form > div:nth-of-type(7) + div[id] {
   margin-top: 1.5rem;
+}
+
+#MainContent .cb-auth {
+  display:flex;
+  justify-content:center;
+  width:100%;
+  max-width:100%!important;
+  margin:40px 0;
+  padding:0 40px;
+}
+#MainContent .cb-auth {
+  color:var(--dark-gray);
+  font-weight:300;
+
+}
+#MainContent .cb-auth > div {  
+  background-color:#f7f5f3;
+}
+#MainContent .cb-auth > div:not(#recover) {
+  width:50%;
+  display:flex;
+  justify-content:center;  
+}
+.hide-reg #MainContent .cb-auth > div {
+  width:100%;
+}
+#MainContent  .cb-auth > div > .auth-wrapper {
+  max-width:320px;
+  width:100%;
+  margin:0 auto;
+}
+#MainContent  .cb-auth > div:last-child {
+  border-left:3px solid #fff;
+}
+#MainContent  .register-benefits {
+  /* width:50%;
+  padding:50px; */
+}
+#MainContent .auth-wrapper {
+}
+.auth-wrapper h1 {
+  text-align:left;
+  font-weight:300;
+  margin-top:0;
+  margin-bottom:35px;
+  line-height:40px;
+  font-size: 36px;
+  text-transform: capitalize;
+}
+#MainContent .cb-auth .button {
+  margin-top:30px;
+  font-size:14px;
+  letter-spacing: 1px;
+  font-weight:500;
+  margin-bottom:8px;
+  transition: all 0.3s ease-in-out;
+}
+#MainContent .cb-auth input {
+  background-color:transparent!important;
+}
+#MainContent .cb-auth input + label {
+  background-color:#f7f5f3!important;
+}
+.link-block {
+  text-align:right;
+  display: flex;
+  justify-content: flex-end;
+}
+#MainContent .login-link {
+  font-size:14px;
+  text-decoration:none;
+  line-height:16px;
+  letter-spacing: normal;
+  color:var(--dark-gray);
+}
+#MainContent .login-link:hover {
+  text-decoration: underline;
+}
+.cb-auth ul {
+  padding-left: 0;
+  list-style-position: inside;
+  margin-bottom:-5px;
+}
+.create-account-column {
+  text-align:left;
+}
+.button--dark, #MainContent .button--dark {
+  background-color:#56678b;
+  text-align: center;
+  font-size:14px;
+  letter-spacing: 1.4px;
+  line-height: 20px;
+  font-weight: 300!important;
+  text-transform: uppercase;
+  color:#fff;
+  text-decoration: none;
+  padding: 16px 30px;
+  min-width:unset;
+}
+#MainContent .button.button--dark:hover {
+  background-color:#4c4c4c;
+}
+#MainContent .button.button--outline:hover {
+  background-color:#e8eef0;
+}
+.register-benefits .auth-wrapper {
+  text-align:left;
+}
+.customer .forgot-container form {
+  margin:0;
+}
+@media screen and (min-width:768px)  {
+  #MainContent .cb-auth > div {
+    padding:91px 32px 91px;
+    /* height:509px; */
+  }
+}
+
+@media screen and (max-width:767px)  {
+  #MainContent .cb-auth > div {
+    padding:91px 32px 91px;
+    /* height:509px; */
+  }
+  #MainContent .cb-auth {
+    flex-direction: column;
+    gap:32px;
+    margin: 40px 0;
+    padding: 0 24px;
+  }
+  #MainContent .cb-auth > div:not(#recover) {
+    width:100%;
+    padding:48px 32px;
+  }
+  #MainContent .cb-auth > div:last-child {
+    border-left:none;
+  }
+  .auth-wrapper h1 {
+    text-align:center;
+    margin-bottom:25px;
+  }
+  .auth-wrapper {
+    text-align:center!important
+  }
+  .auth-wrapper ul li {
+    text-align:center;
+  }
+  #recover .auth-wrapper h1 {
+    font-size:32px;
+  }
+  #MainContent .login-link {
+    font-size: 12px;
+    font-weight: 400
+  }
+}
+
+/* Page header */
+.page-header > .h2 {
+  line-height: 1.375;
+  font-size: 32px;
+  margin: 1rem 0 0;
+  font-style: italic;
+}
+
+@media screen and (min-width:768px)  {
+  .page-header > .h2 {    
+    font-size: 40px;        
+  }
+}
+
+/* Register form */
+.register-form .form-heading {
+  font-size: 14px;
+  font-weight: 400;  
+  font-family: var(--font-body-family);
+  text-align: left;
+  margin: 0;
 }

@@ -2,63 +2,25 @@
   "Text Callout"
 {% endcomment %}
 
-{%- assign use_existing_tc = false -%}
-{%- if section.settings.metaobject_tc != blank -%}
-  {%- assign metaobject_tc_handle = section.settings.metaobject_tc | handleize -%}
-  {%- assign metaobject_tc_element = shop.metaobjects['text_callout'][metaobject_tc_handle] -%}
-  {%- assign use_existing_tc = true -%}
-{%- endif -%}
-
-{% comment %} Adjust according to your specific needs. {% endcomment %}
-
-{%- if use_existing_tc -%}
-
-  {%-
-    render 'text-callout'
-    title: metaobject_tc_element.title,
-    body: metaobject_tc_element.body,
-    button_text: metaobject_tc_element.button_text,
-    button_url: metaobject_tc_element.button_url
-  -%}
-
-{%- else -%}
-
-  {%-
-    render 'text-callout'
-    title: section.settings.title,
-    body: sectin.settings..body,
-    button_text: section.settings.button_text,
-    button_url: section.settings.button_url
-  -%}
-
-{%- endif -%}
-
+{%-
+  render 'text-callout'
+  title: section.settings.title,
+  body: section.settings.body,
+  button_text: section.settings.button_text,
+  button_url: section.settings.button_url
+-%}
 
 {% schema %}
 {
   "name": "Text Callout",
   "tag": "section",
-  "class": "section",
-  "settings": [
+  "class": "section text-callout",
+  "settings": [   
     {
-      "type": "header",
-      "content": "Existing Text Callout"
-    },
-    {
-      "type": "text",
-      "id": "metaobject_tc",
-      "label": "Text Callout handle",
-      "info": "Add handle of a Text Callout"
-    },
-    {
-      "type": "header",
-      "content": "New Text Callout"
-    },    
-    {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "Title",
-      "default": "Title"
+      "default": "<p>Title</p>"
     },
     {
       "type": "richtext",
