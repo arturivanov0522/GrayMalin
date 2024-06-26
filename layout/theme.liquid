@@ -11,9 +11,11 @@
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
     {%- endif -%}
 
-    {% comment %} {%- unless settings.type_header_font.system? and settings.type_body_font.system? -%}
-      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
-    {%- endunless -%} {% endcomment %}
+    {% comment %}
+      {%- unless settings.type_header_font.system? and settings.type_body_font.system? -%}
+        <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+      {%- endunless -%}
+    {% endcomment %}
 
     <title>
       {{ page_title }}
@@ -29,8 +31,14 @@
     {% render 'meta-tags' %}
 
     {% comment %} Handlebars JS {% endcomment %}
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/handlebars.js/4.7.8/handlebars.min.js" async integrity="sha512-E1dSFxg+wsfJ4HKjutk/WaCzK7S2wv1POn1RRPGh8ZK+ag9l244Vqxji3r6wgz9YBf6+vhQEYJZpSjqWFPg9gg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/handlebars.js/4.7.8/handlebars.min.js"
+      async
+      integrity="sha512-E1dSFxg+wsfJ4HKjutk/WaCzK7S2wv1POn1RRPGh8ZK+ag9l244Vqxji3r6wgz9YBf6+vhQEYJZpSjqWFPg9gg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+
     <script src="{{ 'constants.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'pubsub.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'global.js' | asset_url }}" defer="defer"></script>
@@ -39,7 +47,12 @@
     {%- endif -%}
 
     {{ content_for_header }}
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"  defer="defer" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script
+      src="https://code.jquery.com/jquery-3.7.1.min.js"
+      defer="defer"
+      integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+      crossorigin="anonymous"
+    ></script>
     {{ 'slick.css' | asset_url | stylesheet_tag }}
     {{ 'flickity.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'slick.min.js' | asset_url }}" defer="defer"></script>
@@ -272,7 +285,7 @@
 
     {{ 'base.css' | asset_url | stylesheet_tag }}
     {{ 'custom.css' | asset_url | stylesheet_tag }}
-      
+
     {%- unless settings.type_body_font.system? -%}
       <link rel="preload" as="font" href="{{ settings.type_body_font | font_url }}" type="font/woff2" crossorigin>
     {%- endunless -%}
@@ -302,9 +315,9 @@
     </script>
   </head>
 
-  {%- render 'handlebars-template' -%}  
+  {%- render 'handlebars-template' -%}
 
-  <body class="type-{{ template | split: '.' | slice: 0 }} template-{{ template | split: '.' | slice: 1 }} page-{{page.handle}} gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
+  <body class="{% if template == 'cart' and cart.item_count != 0 %} template-cart-items{% else %} template-empty-cart-items{% endif %} type-{{ template | split: '.' | slice: 0 }} template-{{ template | split: '.' | slice: 1 }} page-{{page.handle}} gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
     <a class="skip-to-content-link button visually-hidden" href="#MainContent">
       {{ 'accessibility.skip_to_text' | t }}
     </a>
@@ -315,23 +328,31 @@
 
     {% sections 'header-group' %}
 
-
     {% if template == 'cart' and cart.item_count != 0 %}
       <div class="title-wrapper-with-link">
-        <h1 class="title title--primary">{{ 'sections.cart.title' | t }}{% if cart.items.size > 0 %} ({{ cart.item_count }}){% endif %}</h1>
+        <h1 class="title title--primary">
+          {{ 'sections.cart.title' | t -}}
+          {%- if cart.items.size > 0 %} ({{ cart.item_count }}){% endif %}
+        </h1>
       </div>
     {% endif %}
 
-    <main id="MainContent" class="content-for-layout focus-none {% if template == 'cart' and cart.item_count != 0 %} cart-empty  {% endif %}" role="main" tabindex="-1">
+    <main
+      id="MainContent"
+      class="content-for-layout focus-none {% if template == 'cart' and cart.item_count != 0 %} cart-empty  {% endif %}"
+      role="main"
+      tabindex="-1"
+    >
       {{ content_for_layout }}
     </main>
 
     {% if template == 'cart' and cart.item_count != 0 %}
       <a href="{{ routes.all_products_collection_url }}" class="underlined-link back-to-shop cart-font-accent">
-        {% render 'icon-arrow'%} {{- 'general.continue_shopping' | t -}}
+        {% render 'icon-arrow' %}
+        {{- 'general.continue_shopping' | t -}}
       </a>
     {% endif %}
-    
+
     {% sections 'footer-group' %}
 
     <ul hidden>
@@ -386,6 +407,46 @@
 
     <script src="https://a.klaviyo.com/media/js/onsite/onsite.js"></script>
     <script type="text/javascript" src="//www.klaviyo.com/media/js/public/klaviyo_subscribe.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        function addIdToRemoveLink() {
+          const cartRemoveButtons = document.querySelectorAll('[id^="Remove-"]');
+          cartRemoveButtons.forEach((cartRemoveButton, index) => {
+            const removeLink = cartRemoveButton.querySelector('a');
+            if (removeLink) {
+              removeLink.id = `remove-link-${index}`;
+              console.log('ID added:', removeLink.id);
+            }
+          });
+        }
 
+        addIdToRemoveLink();
+
+        const observer = new MutationObserver((mutationsList) => {
+          for (let mutation of mutationsList) {
+            if (mutation.type === 'childList' || mutation.type === 'subtree') {
+              addIdToRemoveLink();
+            }
+          }
+        });
+
+        observer.observe(document.body, { childList: true, subtree: true });
+
+        document.body.addEventListener('click', function (event) {
+          if (event.target && event.target.id.startsWith('remove-link-')) {
+            event.preventDefault();
+
+            const productElement = event.target.closest('.product-container');
+            if (productElement) {
+              productElement.remove();
+            }
+
+            setTimeout(function () {
+              location.reload();
+            }, 300);
+          }
+        });
+      });
+    </script>
   </body>
 </html>
