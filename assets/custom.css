@@ -3951,9 +3951,10 @@ details[open] .modal-overlay:after  {
   transform: translate(-50%, -50%);
 }
 /*travel guides*/
-
+.template-travel-guide .page-width {
+  padding: 0 1rem;
+}
 .template-travel-guide .banner.banner--content-align-right .banner__content {
-  max-width:50%;
   justify-content: center;
   margin-right: 0;
 }
@@ -3966,14 +3967,14 @@ details[open] .modal-overlay:after  {
 .template-travel-guide .banner__content .banner__text  {
   font-size:24px;
   line-height:28px;
-  font-weight:200;
+  font-weight:300;
   max-width:532px;
-  margin-top: 19px;
-  margin-bottom: 32px
+  margin: 32px 0;  
 }
 .template-travel-guide .banner__content .banner__heading {
   font-size:64px;
-  font-weight:200;
+  line-height: 64px;
+  font-weight:300;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -4005,7 +4006,7 @@ details[open] .modal-overlay:after  {
 }
 .template-travel-guide .blog-articles .card__information .article_title {
   font-size:14px;
-  font-weight: 500;
+  font-weight: 400;
   text-transform: uppercase;
   font-family: 'Gotham';
   margin:16px auto 32px;
@@ -4034,8 +4035,14 @@ details[open] .modal-overlay:after  {
   max-width:100%!important;
 }
 .template-travel-guide .rich-text__wrapper.page-width {
-  max-width:1256px!important;
+  max-width:1265px!important;
   width:100%!important;
+}
+.template-travel-guide .rich-text__text h2 {
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 300;
+  letter-spacing: 1.6px;
 }
 .travel-filter-container{
   padding:16px;
@@ -4080,6 +4087,23 @@ details[open] .modal-overlay:after  {
   font-size:24px;
   line-height: 28.8px;
   font-weight: 300;
+}
+
+@media (min-width: 768px) {
+  .template-travel-guide .page-width {
+    padding: 0 2rem;
+  }
+  .template-travel-guide .rich-text__text h2 {
+    font-size: 40px;
+    line-height: 48px;    
+    letter-spacing: 2px;
+  }
+}
+
+@media (min-width: 1025px) {
+  .template-travel-guide .banner.banner--content-align-right .banner__content {
+    max-width:50%; 
+  }
 }
 
 /*travel guide header */
@@ -4645,9 +4669,7 @@ details[open] .modal-overlay:after  {
     align-items: center;
     margin:0;
   }
-  .template-travel-guide .banner.banner--content-align-right .banner__content {
-    max-width:100%;
-  }
+  
   .template-travel-guide .banner .banner__media {
     height:600px!important;
   }
@@ -4663,8 +4685,7 @@ details[open] .modal-overlay:after  {
   }
   .template-travel-guide .banner__content .banner__text {
     font-size:18px;
-    line-height:21px;
-    margin-top: 35px;
+    line-height:21px;    
   }
   .template-travel-guide .banner__content .banner__heading {
     font-size:40px;
