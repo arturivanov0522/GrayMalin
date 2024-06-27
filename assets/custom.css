@@ -6253,3 +6253,42 @@ details[open] .modal-overlay:after  {
 .desktop-filter-pills {
   margin-left: 8rem;
 }
+
+/* Account Menu */
+.header__icon.header__icon--account {
+  position: relative;
+}
+.account-header-menu {
+  position: absolute;
+  top: 50px;
+  right: 50px;
+  width: auto;
+  flex-direction: column;
+  align-items: center;
+  border: solid 1px #e7e7e7;
+  background: #fff;
+  display: none;
+}
+
+.account-header-menu .link-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  height: auto;
+  width: 200px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.account-header-menu .link-list a {
+  padding: 2rem;
+  text-decoration: none;
+  color: rgb(62 72 86);
+}
+
+.account-header-menu .link-list a:hover {
+  background-color: #56678b;
+  color: white;
+  cursor: pointer;
+}
