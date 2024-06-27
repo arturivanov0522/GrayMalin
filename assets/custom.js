@@ -571,6 +571,22 @@
         $('.announcement-bar-section').prependTo('.shopify-section-header-sticky')
       }
 
-      
+      /* hover account menu  */
+      $('.header__icon.header__icon--account').on({
+        mouseenter: function () {
+          $('.account-header-menu').css('display', 'flex');
+        },
+        mouseleave: function () {
+          $('.account-header-menu').css('display', 'none');
+        }
+      });
+      $('.account-header-menu').on({
+        mouseenter: function () {
+          $(this).css('display', 'flex');
+        },
+        mouseleave: function () {
+          $(this).css('display', 'none');
+        }
+      });
     });
 })(jQuery)
