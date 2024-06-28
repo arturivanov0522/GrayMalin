@@ -513,6 +513,19 @@ a.edit.edit-bigger {
 #gray-malin-app {
     background-color:#f9f9f9;
 }
+
+/* Update Style after add Account Header */
+#cb-account  {
+    flex-direction: column;
+    padding: 0;
+}
+
+#cb-account .customer-account-body {
+    display: flex;
+    padding: 0 80px;
+    margin-top: 30px;
+}
+
 @media screen and (min-width: 768px) {
     #gray-malin-app {
         padding:96px;
@@ -527,8 +540,6 @@ a.edit.edit-bigger {
     #cb-account {
         display:flex;
         justify-content: space-between;
-        padding-left:80px;
-        padding-right:80px;
         margin-top:48px;
     }
     #cb-account .menu {
