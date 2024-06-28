@@ -1289,7 +1289,7 @@
         "type": "text",
         "id": "brand_keywords",
         "label": "t:settings_schema.brand_information.settings.brand_keywords.label"
-      },      
+      },
       {
         "type": "image_picker",
         "id": "brand_image",
@@ -1447,6 +1447,61 @@
         "id": "epd",
         "label": "t:settings_schema.wholesale_rules.settings.editioned_photography_discount",
         "default": 50
+      }
+    ]
+  },
+  {
+    "name": "Gray Malin App",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Content"
+      },
+      {
+        "type": "text",
+        "id": "agm_title",
+        "label": "Tilte"
+      },
+      {
+        "type": "image_picker",
+        "id": "agm_image",
+        "label": "Image"
+      },
+      {
+        "type": "richtext",
+        "id": "agm_text",
+        "label": "Content"
+      },
+      {
+        "type": "text",
+        "id": "agm_btn_text",
+        "label": "Button Text",
+        "default": "Learn More"
+      },
+      {
+        "type": "url",
+        "id": "agm_btn_link",
+        "label": "Button Link"
+      }
+    ]
+  },
+  {
+    "name": "Account Header Setting",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "account_header_image",
+        "label": "Image"
+      },
+      {
+        "type": "text",
+        "id": "account_header_title",
+        "label": "Tilte"
+      },
+      {
+        "type": "text",
+        "id": "account_header_subTitle",
+        "label": "SubTitle"
       }
     ]
   },
