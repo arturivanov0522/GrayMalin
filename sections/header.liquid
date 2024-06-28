@@ -325,15 +325,6 @@
             -%}
           </span>
         </a>
-        <div class="account-header-menu">
-          <div class="link-list">
-            <a href="/pages/jetset-rewards">JETSET REWARDS</a>
-            <a href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}">ACCOUNT</a>
-            {%- if customer -%}
-              <a href="{{ routes.account_logout_url }}">LOG OUT</a>
-            {%- endif -%}
-          </div>
-        </div>
       {%- endif -%}
 
       {%- for block in section.blocks -%}
