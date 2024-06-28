@@ -4706,9 +4706,7 @@ details[open] .modal-overlay:after {
 }
 
 /*travel guides*/
-.template-travel-guide .page-width {
-  padding: 0 1rem;
-}
+
 .template-travel-guide .banner.banner--content-align-right .banner__content {
   max-width: 50%;
   justify-content: center;
@@ -4861,23 +4859,6 @@ details[open] .modal-overlay:after {
   font-size: 24px;
   line-height: 28.8px;
   font-weight: 300;
-}
-
-@media (min-width: 768px) {
-  .template-travel-guide .page-width {
-    padding: 0 2rem;
-  }
-  .template-travel-guide .rich-text__text h2 {
-    font-size: 40px;
-    line-height: 48px;    
-    letter-spacing: 2px;
-  }
-}
-
-@media (min-width: 1025px) {
-  .template-travel-guide .banner.banner--content-align-right .banner__content {
-    max-width:50%; 
-  }
 }
 
 /*travel guide header */
@@ -7538,19 +7519,12 @@ details[open] .modal-overlay:after {
   margin-left: 8rem;
 }
 
-/* Account Menu */
-.header__icon.header__icon--account {
-  position: relative;
+/* cart page css start */
+.template-empty-cart-items .cart-items-section {
+  width: 100%;
 }
-.account-header-menu {
-  position: absolute;
-  top: 50px;
-  right: 50px;
-  width: auto;
-  flex-direction: column;
-  align-items: center;
-  border: solid 1px #e7e7e7;
-  background: #fff;
+
+.template-empty-cart-items .cart__footer-wrapper {
   display: none;
 }
 
