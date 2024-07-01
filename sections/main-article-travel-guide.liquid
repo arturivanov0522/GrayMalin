@@ -1,137 +1,8 @@
 {%- assign metafields = article.metafields.graymalin -%}
+{%- assign metafields_custom = article.metafields.custom -%}
 {{ 'section-blog-post.css' | asset_url | stylesheet_tag }}
 
 <article class="article-template" itemscope itemtype="http://schema.org/BlogPosting">
-
-  <!--
-  <div id="travel-guide-categories">
-    <div>Filter by:</div>
-    <button onClick="travelGuideOverview(this)" aria-controls="travel-guide-overview" aria-expanded="true">Overview</button>
-    {%- if metafields.where_to_stay -%}
-      {%-
-        render 'travel-guide-button'
-        template: "where-to-stay",
-        label: "Where to stay"
-      -%}
-    {%- endif -%}
-    {%- if metafields.where_to_eat -%}
-      {%-
-        render 'travel-guide-button'
-        template: "where-to-eat",
-        label: "Where to eat"
-      -%}      
-    {%- endif -%}
-    {%- if metafields.where_to_drink -%}
-      {%-
-        render 'travel-guide-button'
-        template: "where-to-drink",
-        label: "Where to drink"
-      -%}      
-    {%- endif -%}
-    {%- if metafields.where_to_shop -%}
-      {%-
-        render 'travel-guide-button'
-        template: "where-to-shop",
-        label: "Where to shop"
-      -%}      
-    {%- endif -%}
-    {%- if metafields.what_to_do -%}
-      {%-
-        render 'travel-guide-button'
-        template: "what-to-do",
-        label: "What to do"
-      -%}      
-    {%- endif -%}
-    {%- if metafields.culture -%}
-      {%-
-        render 'travel-guide-button'
-        template: "culture",
-        label: "Culture"
-      -%}      
-    {%- endif -%}
-    <button onClick="getArtwork(this)" data-url="{{collections[metafields.artwork].url}}" aria-controls="travel-guide-artwork-handlebar-template" aria-expanded="false">Artwork</button>
-  </div>
-  -->
-
-  <div id="travel-guide-overview" aria-hidden="false">
-    {% comment %}Grey's guide to{% endcomment %}
-    {% comment %}{{ article.title }}{% endcomment %}
-    {% comment %}{{ article.content }}{% endcomment %}
-    {% comment %}<img src="{{article.image | img_url: '1024x' }}" alt="" />{% endcomment %}
-  </div>
-  <div id="travel-guide-grid-handlebar-template" aria-hidden="true"></div>
-  <div id="travel-guide-detail-handlebar-template" aria-hidden="true"></div>
-  <div id="travel-guide-artwork-handlebar-template" aria-hidden="true"></div>
-
-  <script>
-    // Get the Handlebars templates (grid, detail, artwork view)
-    const gridHandlebarTemplate = document.getElementById('travel-guide-grid-template').innerHTML;
-    const detailHandlebarTemplate = document.getElementById('travel-guide-detail-template').innerHTML;
-    const artworkHandlebarTemplate = document.getElementById('travel-guide-artwork-template').innerHTML;
-
-    // Compile the Handlebars templates (grid, detail, artwork view)
-    const gridTemplate = Handlebars.compile(gridHandlebarTemplate);
-    const detailTemplate = Handlebars.compile(detailHandlebarTemplate);
-    const artworkTemplate = Handlebars.compile(artworkHandlebarTemplate);
-
-    // Get the injection points and other UI elements
-    const travelGuideCategories = document.getElementById('travel-guide-categories');
-    const overviewUI = document.getElementById('travel-guide-overview');
-    const gridUI = document.getElementById('travel-guide-grid-handlebar-template');
-    const detailUI = document.getElementById('travel-guide-detail-handlebar-template');
-    const artworkUI = document.getElementById('travel-guide-artwork-handlebar-template');
-
-    function getTravelGuideItems(e){
-      const url = e.getAttribute('data-url');
-      const json_template = e.getAttribute('data-template');
-      const guideIndex = e.getAttribute('data-index') ? e.getAttribute('data-index') : false;
-      fetch(url+'?view='+json_template+'.json')
-        .then(response => response.json())
-        .then(data => {
-          // Pass the retrieved data to the Handlebars templates
-          const gridUItemplate = gridTemplate({ items: data.article.travel_guide_items });
-          const detailUItemplate = detailTemplate(data.article.travel_guide_items[Number(guideIndex)]);
-          // Update the UI (both the grid and detail)
-          gridUI.innerHTML = gridUItemplate;
-          detailUI.innerHTML = detailUItemplate;
-          overviewUI.style.display = 'none';
-          artworkUI.style.display = 'none';
-          // Get travel guide detail view or grid view?
-          if(guideIndex){
-            travelGuideCategories.style.display = 'none';
-            gridUI.style.display = 'none';
-            detailUI.style.display = 'block';
-          } else {
-            gridUI.style.display = 'block';
-            detailUI.style.display = 'none';
-          }
-        })
-    }
-
-    function travelGuideOverview(e){
-      gridUI.innerHTML = '';
-      detailUI.innerHTML = '';
-      artworkUI.innerHTML = '';
-      overviewUI.style.display = 'block';
-    }
-
-    function getArtwork(e){
-      const url = e.getAttribute('data-url');
-      
-      fetch(url+'?view=json')
-        .then(response => response.json())
-        .then(data => {
-          // Pass the retrieved data to the Handlebars template
-          const gridArtworktemplate = artworkTemplate({ items: data.collection.products });
-          // Update the UI
-          artworkUI.innerHTML = gridArtworktemplate;
-          detailUI.style.display = 'none';
-          gridUI.style.display = 'none';
-          overviewUI.style.display = 'none';
-          artworkUI.style.display = 'block';
-        })
-    }
-  </script>
 
   {%- for block in section.blocks -%}
     {%- case block.type -%}
@@ -217,196 +88,70 @@
     {%- endcase -%}
   {%- endfor -%}
 
-  <div class="article-template__back element-margin-top center{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
-    <a href="{{ blog.url }}" class="article-template__link link animate-arrow">
-      <span class="icon-wrap">{% render 'icon-arrow' %}</span>
-      {{ 'blogs.article.back_to_blog' | t: title: blog.title }}
-    </a>
-  </div>
-  {%- if blog.comments_enabled? -%}
-    <div class="article-template__comment-wrapper background-secondary">
-      <div
-        id="comments"
-        class="page-width page-width--narrow{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
-      >
-        {%- if article.comments_count > 0 -%}
-          {%- assign anchorId = '#Comments-' | append: article.id -%}
-
-          <h2 id="Comments-{{ article.id }}" tabindex="-1">
-            {{ 'blogs.article.comments' | t: count: article.comments_count }}
-          </h2>
-          {% paginate article.comments by 5 %}
-            <div class="article-template__comments">
-              {%- if comment.status == 'pending' and comment.content -%}
-                <article id="{{ comment.id }}" class="article-template__comments-comment">
-                  {{ comment.content }}
-                  <footer class="right">
-                    <span class="circle-divider caption-with-letter-spacing">{{ comment.author }}</span>
-                  </footer>
-                </article>
-              {%- endif -%}
-
-              {%- for comment in article.comments -%}
-                <article id="{{ comment.id }}" class="article-template__comments-comment">
-                  {{ comment.content }}
-                  <footer class="right">
-                    <span class="circle-divider caption-with-letter-spacing">{{ comment.author }}</span
-                    ><span class="caption-with-letter-spacing">
-                      {{- comment.created_at | time_tag: format: 'date' -}}
-                    </span>
-                  </footer>
-                </article>
-              {%- endfor -%}
-              {% render 'pagination', paginate: paginate, anchor: anchorId %}
-            </div>
-          {% endpaginate %}
-        {%- endif -%}
-        {% form 'new_comment', article %}
-          {%- liquid
-            assign post_message = 'blogs.article.success'
-            if blog.moderated? and comment.status == 'unapproved'
-              assign post_message = 'blogs.article.success_moderated'
-            endif
-          -%}
-          <h2>{{ 'blogs.article.comment_form_title' | t }}</h2>
-          {%- if form.errors -%}
-            <div class="form__message" role="alert">
-              <h3 class="form-status caption-large text-body" tabindex="-1" autofocus>
-                {% render 'icon-error' %}
-                {{ 'templates.contact.form.error_heading' | t }}
-              </h3>
-            </div>
-            <ul class="form-status-list caption-large">
-              {%- for field in form.errors -%}
-                <li>
-                  <a href="#CommentForm-{{ field }}" class="link">
-                    {%- if form.errors.translated_fields[field] contains 'author' -%}
-                      {{ 'blogs.article.name' | t }}
-                    {%- elsif form.errors.translated_fields[field] contains 'body' -%}
-                      {{ 'blogs.article.message' | t }}
-                    {%- else -%}
-                      {{ form.errors.translated_fields[field] }}
-                    {%- endif -%}
-                    {{ form.errors.messages[field] }}
-                  </a>
-                </li>
-              {%- endfor -%}
-            </ul>
-          {%- elsif form.posted_successfully? -%}
-            <div class="form-status-list form__message" role="status">
-              <h3 class="form-status" tabindex="-1" autofocus>
-                {% render 'icon-success' %}
-                {{ post_message | t }}
-              </h3>
-            </div>
-          {%- endif -%}
-
-          <div
-            {% if blog.moderated? == false %}
-              class="article-template__comments-fields"
-            {% endif %}
-          >
-            <div class="article-template__comment-fields">
-              <div class="field field--with-error">
-                <input
-                  type="text"
-                  name="comment[author]"
-                  id="CommentForm-author"
-                  class="field__input"
-                  autocomplete="name"
-                  value="{{ form.author }}"
-                  aria-required="true"
-                  required
-                  {% if form.errors contains 'author' %}
-                    aria-invalid="true"
-                    aria-describedby="CommentForm-author-error"
-                  {% endif %}
-                  placeholder="{{ 'blogs.article.name' | t }}"
-                >
-                <label class="field__label" for="CommentForm-author">
-                  {{- 'blogs.article.name' | t }}
-                  <span aria-hidden="true">*</span></label
-                >
-                {%- if form.errors contains 'author' -%}
-                  <small id="CommentForm-author-error">
-                    <span class="form__message">
-                      {%- render 'icon-error' -%}
-                      {{- 'blogs.article.name' | t }}
-                      {{ form.errors.messages.author }}.</span
-                    >
-                  </small>
-                {%- endif -%}
-              </div>
-              <div class="field field--with-error">
-                <input
-                  type="email"
-                  name="comment[email]"
-                  id="CommentForm-email"
-                  autocomplete="email"
-                  class="field__input"
-                  value="{{ form.email }}"
-                  autocorrect="off"
-                  autocapitalize="off"
-                  aria-required="true"
-                  required
-                  {% if form.errors contains 'email' %}
-                    aria-invalid="true"
-                    aria-describedby="CommentForm-email-error"
-                  {% endif %}
-                  placeholder="{{ 'blogs.article.email' | t }}"
-                >
-                <label class="field__label" for="CommentForm-email">
-                  {{- 'blogs.article.email' | t }}
-                  <span aria-hidden="true">*</span></label
-                >
-                {%- if form.errors contains 'email' -%}
-                  <small id="CommentForm-email-error">
-                    <span class="form__message">
-                      {%- render 'icon-error' -%}
-                      {{- 'blogs.article.email' | t }}
-                      {{ form.errors.messages.email }}.</span
-                    >
-                  </small>
-                {%- endif -%}
-              </div>
-            </div>
-            <div class="field field--with-error">
-              <textarea
-                rows="5"
-                name="comment[body]"
-                id="CommentForm-body"
-                class="text-area field__input"
-                aria-required="true"
-                required
-                {% if form.errors contains 'body' %}
-                  aria-invalid="true"
-                  aria-describedby="CommentForm-body-error"
-                {% endif %}
-                placeholder="{{ 'blogs.article.message' | t }}"
-              >{{ form.body }}</textarea>
-              <label class="form__label field__label" for="CommentForm-body">
-                {{- 'blogs.article.message' | t }}
-                <span aria-hidden="true">*</span></label
-              >
-            </div>
-            {%- if form.errors contains 'body' -%}
-              <small id="CommentForm-body-error">
-                <span class="form__message">
-                  {%- render 'icon-error' -%}
-                  {{- 'blogs.article.message' | t }}
-                  {{ form.errors.messages.body }}.</span
-                >
-              </small>
-            {%- endif -%}
-          </div>
-          {%- if blog.moderated? -%}
-            <p class="article-template__comment-warning caption">{{ 'blogs.article.moderated' | t }}</p>
-          {%- endif -%}
-          <input type="submit" class="button" value="{{ 'blogs.article.post' | t }}">
-        {% endform %}
+  <div class="">
+  
+    {%- if metafields.stay -%}
+      <div class="">
+        {% render 'travel-guide-items' title: 'Stay' text: "Stunning beachfront resorts, surrounded by white-sand beaches and black-lava landscapes you won't want to miss." items: metafields.stay %}
       </div>
+    {%- endif -%}
+
+    {%- if metafields.eat_drink -%}
+      <div class="">
+        {% render 'travel-guide-items' title: 'Eat & Drink' text: 'okay' items: metafields.eat_drink %}
+      </div>
+    {%- endif -%}
+
+    {%- if metafields.what_to_do -%}
+      <div class="">
+        {% render 'travel-guide-items' title: 'What to do' text: 'okay' items: metafields.what_to_do %}
+      </div>      
+    {%- endif -%}
+
+    {%- if metafields.culture -%}
+      <div class="">
+        {% render 'travel-guide-items' title: 'Culture' text: 'okay' items: metafields.culture %}
+      </div>      
+    {%- endif -%}
+
+  </div>
+
+  {% if metafields_custom.travel_guide_products %}
+    
+    <div class="tgi-products-flex">
+
+      <div class="tgi-products-text">
+        {% if metafields_custom.travel_guide_products.value.title != blank %}
+          {{ metafields_custom.travel_guide_products.value.title }}
+        {% endif %}
+
+        {% if metafields_custom.travel_guide_products.value.description != blank %}
+          {% comment %} {{ metafields_custom.travel_guide_products.value.description }} {% endcomment %}
+        {% endif %}
+      </div>
+
+      <div class="tgi-products"> 
+        {% for product in metafields_custom.travel_guide_products.value.collection.value.products %}
+         {{ product.title }}
+          {{ product.featured_image | img_url: '1024x' | img_tag }}
+        {% endfor %}
+      </div>
+  
     </div>
-  {%- endif -%}
+  {% endif %}
+
+  <style>
+    .tgi-products-flex {
+      display: flex;
+    }
+    .tgi-products-text {
+      width: 25%;
+    }
+    .tgi-products {
+      width: 75%;
+    }
+  </style>
+
 </article>
 
 <script type="application/ld+json">
