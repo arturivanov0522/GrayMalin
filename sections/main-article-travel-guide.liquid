@@ -88,29 +88,29 @@
     {%- endcase -%}
   {%- endfor -%}
 
-  <div class="">
+  <div class=""> 
   
     {%- if metafields.stay -%}
       <div class="">
-        {% render 'travel-guide-items' title: 'Stay' text: "Stunning beachfront resorts, surrounded by white-sand beaches and black-lava landscapes you won't want to miss." items: metafields.stay %}
+        {% render 'travel-guide-items' title: 'Stay' text: metafields.stay_description items: metafields.stay %}
       </div>
     {%- endif -%}
 
-    {%- if metafields.eat_drink -%}
+    {%- if metafields.eat_drink -%} 
       <div class="">
-        {% render 'travel-guide-items' title: 'Eat & Drink' text: 'okay' items: metafields.eat_drink %}
+        {% render 'travel-guide-items' title: 'Eat & Drink' text: metafields.eat_drink_description items: metafields.eat_drink %}
       </div>
     {%- endif -%}
 
     {%- if metafields.what_to_do -%}
       <div class="">
-        {% render 'travel-guide-items' title: 'What to do' text: 'okay' items: metafields.what_to_do %}
+        {% render 'travel-guide-items' title: 'What to do' text: metafields.what_to_do_description items: metafields.what_to_do %}
       </div>      
     {%- endif -%}
 
     {%- if metafields.culture -%}
       <div class="">
-        {% render 'travel-guide-items' title: 'Culture' text: 'okay' items: metafields.culture %}
+        {% render 'travel-guide-items' title: 'Culture' text: metafields.culture_description items: metafields.culture %}
       </div>      
     {%- endif -%}
 
@@ -122,11 +122,11 @@
 
       <div class="tgi-products-text">
         {% if metafields_custom.travel_guide_products.value.title != blank %}
-          {{ metafields_custom.travel_guide_products.value.title }}
+          <h4>{{ metafields_custom.travel_guide_products.value.title }}</h4>
         {% endif %}
 
-        {% if metafields_custom.travel_guide_products.value.description != blank %}
-          {% comment %} {{ metafields_custom.travel_guide_products.value.description }} {% endcomment %}
+        {% if metafields_custom.travel_guide_products.value.description_text != blank %}
+          <p>{{ metafields_custom.travel_guide_products.value.description_text }}</p>
         {% endif %}
       </div>
 
