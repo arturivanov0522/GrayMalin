@@ -566,14 +566,22 @@
       $('.tgi-slider').slick({
         slidesToShow: 3,
         slidesToScroll: 1,
-        arrows: false,
+        arrows: true,
         fade: false,
         responsive: [
           {
+            breakpoint: 1091,
+            settings: {
+              slidesToShow: 2
+            }
+          },           
+          {
             breakpoint: 767,
             settings: {
+              centerMode: true,
+              centerPadding: '30px',              
               slidesToShow: 1,
-              dots: true,
+              dots: false,
               arrows: false
             }
           }
@@ -581,17 +589,17 @@
       });
 
       $('.tgi-products').slick({
-        slidesToShow: 3,
+        slidesToShow: 2,
         slidesToScroll: 1,
-        arrows: false,
+        arrows: true,
         fade: false,
         responsive: [
           {
             breakpoint: 767,
-            settings: {
+            settings: {             
               slidesToShow: 1,
-              dots: true,
-              arrows: false
+              dots: false,
+              arrows: true
             }
           }
         ]

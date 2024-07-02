@@ -3,7 +3,6 @@
 {{ 'section-blog-post.css' | asset_url | stylesheet_tag }}
 
 <article class="article-template" itemscope itemtype="http://schema.org/BlogPosting">
-
   {%- for block in section.blocks -%}
     {%- case block.type -%}
       {%- when '@app' -%}
@@ -88,38 +87,46 @@
     {%- endcase -%}
   {%- endfor -%}
 
-  <div class=""> 
-  
+  <div class="">
     {%- if metafields.stay -%}
       <div class="">
-        {% render 'travel-guide-items' title: 'Stay' text: metafields.stay_description items: metafields.stay %}
+        {% render 'travel-guide-items', title: 'Stay', text: metafields.stay_description, items: metafields.stay %}
       </div>
     {%- endif -%}
 
-    {%- if metafields.eat_drink -%} 
+    {%- if metafields.eat_drink -%}
       <div class="">
-        {% render 'travel-guide-items' title: 'Eat & Drink' text: metafields.eat_drink_description items: metafields.eat_drink %}
+        {% render 'travel-guide-items',
+          title: 'Eat & Drink',
+          text: metafields.eat_drink_description,
+          items: metafields.eat_drink
+        %}
       </div>
     {%- endif -%}
 
     {%- if metafields.what_to_do -%}
       <div class="">
-        {% render 'travel-guide-items' title: 'What to do' text: metafields.what_to_do_description items: metafields.what_to_do %}
-      </div>      
+        {% render 'travel-guide-items',
+          title: 'What to do',
+          text: metafields.what_to_do_description,
+          items: metafields.what_to_do
+        %}
+      </div>
     {%- endif -%}
 
     {%- if metafields.culture -%}
       <div class="">
-        {% render 'travel-guide-items' title: 'Culture' text: metafields.culture_description items: metafields.culture %}
-      </div>      
+        {% render 'travel-guide-items',
+          title: 'Culture',
+          text: metafields.culture_description,
+          items: metafields.culture
+        %}
+      </div>
     {%- endif -%}
-
   </div>
 
   {% if metafields_custom.travel_guide_products %}
-    
     <div class="tgi-products-flex">
-
       <div class="tgi-products-text">
         {% if metafields_custom.travel_guide_products.value.title != blank %}
           <h4>{{ metafields_custom.travel_guide_products.value.title }}</h4>
@@ -128,15 +135,28 @@
         {% if metafields_custom.travel_guide_products.value.description_text != blank %}
           <p>{{ metafields_custom.travel_guide_products.value.description_text }}</p>
         {% endif %}
+
+        {% if section.settings.btn_label != blank %}
+          <a class="button hide-small-device" href="{{ section.settings.btn_link }}">
+            {{- section.settings.btn_label -}}
+          </a>
+        {% endif %}
       </div>
 
-      <div class="tgi-products"> 
+      <div class="tgi-products">
         {% for product in metafields_custom.travel_guide_products.value.collection.value.products %}
-         {{ product.title }}
+          {{ product.title }}
           {{ product.featured_image | img_url: '1024x' | img_tag }}
         {% endfor %}
       </div>
-  
+
+      <div class="tgi-products-text show-small-device">
+        {% if section.settings.btn_label != blank %}
+          <a class="button show-small-device" href="{{ section.settings.btn_link }}">
+            {{- section.settings.btn_label -}}
+          </a>
+        {% endif %}
+      </div>
     </div>
   {% endif %}
 
@@ -151,7 +171,6 @@
       width: 75%;
     }
   </style>
-
 </article>
 
 <script type="application/ld+json">
@@ -190,6 +209,19 @@
   "name": "t:sections.main-article.name",
   "tag": "section",
   "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "btn_label",
+      "label": "Button label",
+      "default": "Shop best sellers"
+    },
+    {
+      "type": "url",
+      "id": "btn_link",
+      "label": "Button Link"
+    }
+  ],
   "blocks": [
     {
       "type": "@app"
