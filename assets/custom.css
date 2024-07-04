@@ -381,6 +381,21 @@
   /* transform: scale(1.03); */
 }
 
+/*==== Collection breadcrumbs =====*/
+.collection-breadcrumbs span,
+.collection-breadcrumbs a {
+  font-size: 16px;
+  line-height: 20px;
+  color: #2E5C7C;
+  text-transform: uppercase;
+  text-decoration: none;
+  font-weight: 500;
+  margin-right: 16px;
+}
+
+.collection-breadcrumbs {
+  padding: 12px 32px 0 32px;
+}
 
 
 /*==== Collection grid with product frames =====*/
@@ -722,7 +737,7 @@ quick-add-modal .cb-product-card .card .card__inner {
 }
 
 .cb-product-card .card__information .quick-add__submit {
-  padding: 10px 12;
+  padding: 10px 12px;
   line-height: 16px;
 }
 
@@ -1894,6 +1909,38 @@ body {
 }
 
 @media (max-width: 1279px) {
+  .collection-section-tpl .show-more-button {
+    padding: 5px 0px;
+  }
+
+  .collection-section-tpl .mobile-facets__list,
+  .collection-section-tpl .submenu-collapsible ul {
+    margin-top: 16px;
+  }
+
+  .collection-section-tpl .modal-filter .mobile-facets__main {
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+
+  .collection-section-tpl .collection-modal-block .mobile-facets__label .icon-checkmark {
+    left: 2px;
+  }
+
+  .collection-section-tpl .modal-filter .mobile-facets__summary,
+  .collection-section-tpl .collection-modal-block .mobile-facets__label {
+    padding: 8px 0px;
+  }
+
+  body .collection-section-tpl .collection-breadcrumbs {
+    padding: 0px 16px 20px !important;
+  }
+
+  .collection-breadcrumbs span,
+  .collection-breadcrumbs a {
+    font-size: 12px;
+    line-height: 14.4px;
+  }
 
   .page-tabs-container .tab-button,
   .product-tabs-container .tab-button {
@@ -7289,6 +7336,16 @@ details[open] .modal-overlay:after {
 }
 
 @media screen and (max-width:989px) {
+
+  .collection-section-tpl .active-facets__button,
+  .collection-section-tpl .active-facets__button-remove {
+    padding: .8rem .8rem;
+  }
+
+  .collection-section-tpl .submenu-collapsible ul li {
+    width: 100%;
+  }
+
   .framing-block {
     align-items: center;
     flex-direction: column;
@@ -7552,7 +7609,7 @@ details[open] .modal-overlay:after {
 }
 
 /* Gallery image zoom */
-@media (min-width: 769px){
+@media (min-width: 769px) {
   .zoom-container {
     display: flex;
     align-items: center;
@@ -7564,22 +7621,22 @@ details[open] .modal-overlay:after {
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(255,255,255,.95);
+    background: rgba(255, 255, 255, .95);
     z-index: 9;
     transition-duration: 500ms;
     transition-property: background-color;
   }
-  
+
   .zoom-wrapper {
-    position: relative;  
+    position: relative;
     transition-duration: .5s;
     transform: scale(1);
     transition-property: transform;
     transform-origin: center center;
     max-width: 80%;
-    max-height: 80%;  
+    max-height: 80%;
   }
-  
+
   .zoom-wrapper img {
     position: absolute;
     top: 0;

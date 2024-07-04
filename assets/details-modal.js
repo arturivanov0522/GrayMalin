@@ -91,8 +91,10 @@ class DetailsModal extends HTMLElement {
             }
           })
           if (isMobile == true) {
-            maxHeight = maxHeight + 'px'
-          }
+            maxHeight = '100%';
+        } else {
+            maxHeight = '100%';
+        }
           showMore.insertBefore($(this).find('li:first-child'));
           $(this).addClass('submenu-collapsible');
 
