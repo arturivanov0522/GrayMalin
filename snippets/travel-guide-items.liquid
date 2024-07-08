@@ -1,0 +1,46 @@
+<div class="tgi-flex">
+
+  <div class="tgi-text">
+    {% if title != blank %}
+      <h3>{{ title }}</h3>
+    {% endif %}
+    {% if text != blank %}
+      {{ text }}
+    {% endif %}
+  </div>
+
+  <div class="tgi-slider"> 
+    {%- for item in items.value -%}
+      <div>
+
+        {%- if item.image -%}
+          {{ item.image | img_url: '1024x' | img_tag }}
+        {%- endif -%}
+
+        <div>
+          {%- if item.name != blank -%}
+            <h3>{{ item.name }}</h3>
+          {%- endif -%}
+
+          {%- if item.description != blank -%}
+            {{ item.description }}
+          {%- endif -%}
+        </div>
+
+      </div>
+    {%- endfor -%}
+  </div>
+
+  <style>
+    .tgi-flex {
+      display: flex;
+    }
+    .tgi-text {
+      width: 25%;
+    }
+    .tgi-slider {
+      width: 75%;
+    }
+  </style>
+
+</div>
