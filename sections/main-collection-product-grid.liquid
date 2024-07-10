@@ -346,7 +346,18 @@
                     Compare the current loop index and the callout's grid_position field
                   {% endcomment %}
                   {%- for gc in metafields_graymalin.grid_callouts.value -%}
-                    {% if product_loop_index == gc.grid_position %}
+                    {% assign the_index_position = gc.grid_position %}
+                    {% for gpa in gc.grid_position_assignment.value %}
+                      {%- assign grid_assignment = gpa | split: '|' -%}
+                      {%- assign grid_collection_handle = grid_assignment[0] -%}
+                      {%- assign grid_collection_index = grid_assignment[1] | plus: 0 -%}
+                      {% if grid_collection_handle == collection.handle and grid_collection_index != the_index_position %}
+                        {% assign the_index_position = grid_collection_index %}
+                        {% break %}
+                      {% endif %}
+                    {% endfor %}
+
+                    {% if product_loop_index == the_index_position %}
                       {%-
                         render 'collection-grid-callout',
                         grid_callout: gc,
