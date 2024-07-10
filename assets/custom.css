@@ -2394,6 +2394,33 @@ img.zoom-img {
     display: block;
   }
 
+  body header.main-top-section .article-template__hero-container {
+    margin: unset;
+  }
+
+  body .top-main-secton .page-width--narrow {
+    max-width: 100%;
+  }
+
+  .article-description {
+    font-size: 18px;
+    line-height: 23px;
+  }
+
+  body header.main-top-section {
+    grid-template-columns: 1fr !important;
+  }
+
+  body ul.post-list {
+    justify-content: center;
+    flex-wrap: wrap;
+    order: 2;
+  }
+
+  body .top-main-secton {
+    grid-template-columns: 1fr;
+  }
+
   .dest-list-block {
     margin-top: 48px;
   }
@@ -2926,6 +2953,14 @@ a.total-link:visited {
     width: 100%;
     padding: 0 20px;
     min-width: 100%;
+  }
+
+  body header.main-top-section {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  body .top-main-secton {
+    grid-template-columns: 1fr;
   }
 
   .cta-container h2 {
@@ -6259,8 +6294,8 @@ details[open] .modal-overlay:after {
     font-size: 42px;
     font-weight: 300;
     letter-spacing: -0.42px;
-    line-height: 40px;
-    margin-bottom: 36px !important;
+    line-height: 50px;
+
 
   }
 
@@ -7433,6 +7468,77 @@ details[open] .modal-overlay:after {
   padding: 100px 0px 100px 70px;
 }
 
+.top-main-secton {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  vertical-align: middle;
+  padding: 23px 23px 30px;
+}
+
+body .top-main-secton img {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.article-description {
+  font-size: 20px;
+  line-height: 23px;
+}
+
+body .top-main-secton .page-width--narrow {
+  max-width: 51.6rem;
+}
+
+ul.post-list {
+  display: inline-flex;
+  list-style: none;
+  gap: 13px;
+  margin-bottom: 0;
+  margin-left: 0;
+  padding: 0;
+}
+
+ul.post-list li a {
+  text-decoration: none;
+  font-size: 16px;
+  color: #2e5c7c;
+}
+
+header.main-top-section {
+  display: grid;
+  text-align: center;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: end;
+  margin-top: 30px;
+  padding: 20px 23px 30px;
+}
+
+.heading {
+  font-size: 40px;
+  line-height: 60px;
+  color: #2e5c7c;
+}
+
+.top-main-secton {
+  margin-top: 0px !important;
+}
+
+.top-main-secton .article-template__hero-container {
+  margin-top: 0px !important;
+}
+
+.subheading {
+  text-transform: uppercase;
+  margin-bottom: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+
 
 /* ================= single blog post CSS end ================= */
 
@@ -7863,6 +7969,8 @@ details[open] .modal-overlay:after {
   cursor: pointer;
 }
 
+
+
 /* Gallery image zoom */
 @media (min-width: 769px) {
   .zoom-container {
@@ -7901,4 +8009,3 @@ details[open] .modal-overlay:after {
     object-fit: cover;
   }
 }
-
