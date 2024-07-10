@@ -1,72 +1,99 @@
 {%- assign metafields = article.metafields.graymalin -%}
 {%- assign metafields_custom = article.metafields.custom -%}
 {{ 'section-blog-post.css' | asset_url | stylesheet_tag }}
-
+<header class="main-top-section">
+  <ul class="post-list">
+    {%- if metafields.stay -%}
+      <li><a href="#stay">Stay</a></li>
+    {%- endif -%}
+    {%- if metafields.eat_drink -%}
+      <li><a href="#eat-drink">Eat & Drink</a></li>
+    {%- endif -%}
+    {%- if metafields.what_to_do -%}
+      <li><a href="#what-to-do">What To Do</a></li>
+    {%- endif -%}
+    {%- if metafields.culture -%}
+      <li><a href="#culture">Culture</a></li>
+    {%- endif -%}
+  </ul>
+  <div class="main-heading">
+    <div class="subheading">{{ section.settings.subheading }}</div>
+    <div class="heading">{{ section.settings.heading }}</div>
+  </div>
+  <div></div>
+</header>
 <article class="article-template" itemscope itemtype="http://schema.org/BlogPosting">
   {%- for block in section.blocks -%}
     {%- case block.type -%}
+        <div class="top-main-secton">
       {%- when '@app' -%}
         <div class="page-width page-width--narrow">
           {% render block %}
         </div>
       {%- when 'featured_image' -%}
-        {%- if article.image -%}
-          <div
-            class="article-template__hero-container{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
-            {{ block.shopify_attributes }}
-          >
+        <div class="top-main-secton">
+          {%- if article.image -%}
             <div
-              class="article-template__hero-{{ block.settings.image_height }} media"
-              itemprop="image"
-              {% if block.settings.image_height == 'adapt' and article.image %}
-                style="padding-bottom: {{ 1 | divided_by: article.image.aspect_ratio | times: 100 }}%;"
-              {% endif %}
+              class="article-template__hero-container{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+              {{ block.shopify_attributes }}
             >
-              <img
-                srcset="
-                  {% if article.image.width >= 350 %}{{ article.image | image_url: width: 350 }} 350w,{% endif %}
-                  {% if article.image.width >= 750 %}{{ article.image | image_url: width: 750 }} 750w,{% endif %}
-                  {% if article.image.width >= 1100 %}{{ article.image | image_url: width: 1100 }} 1100w,{% endif %}
-                  {% if article.image.width >= 1500 %}{{ article.image | image_url: width: 1500 }} 1500w,{% endif %}
-                  {% if article.image.width >= 2200 %}{{ article.image | image_url: width: 2200 }} 2200w,{% endif %}
-                  {% if article.image.width >= 3000 %}{{ article.image | image_url: width: 3000 }} 3000w,{% endif %}
-                  {{ article.image | image_url }} {{ article.image.width }}w
-                "
-                sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 }}px, (min-width: 750px) calc(100vw - 10rem), 100vw"
-                src="{{ article.image | image_url: width: 1100 }}"
-                loading="eager"
-                fetchpriority="high"
-                width="{{ article.image.width }}"
-                height="{{ article.image.height }}"
-                alt="{{ article.image.alt | escape }}"
+              <div
+                class="article-template__hero-{{ block.settings.image_height }} media"
+                itemprop="image"
+                {% if block.settings.image_height == 'adapt' and article.image %}
+                  {% comment %} style="padding-bottom: {{ 1 | divided_by: article.image.aspect_ratio | times: 100 }}%;"{% endcomment %}
+                {% endif %}
               >
+                <img
+                  srcset="
+                    {% if article.image.width >= 350 %}{{ article.image | image_url: width: 350 }} 350w,{% endif %}
+                    {% if article.image.width >= 750 %}{{ article.image | image_url: width: 750 }} 750w,{% endif %}
+                    {% if article.image.width >= 1100 %}{{ article.image | image_url: width: 1100 }} 1100w,{% endif %}
+                    {% if article.image.width >= 1500 %}{{ article.image | image_url: width: 1500 }} 1500w,{% endif %}
+                    {% if article.image.width >= 2200 %}{{ article.image | image_url: width: 2200 }} 2200w,{% endif %}
+                    {% if article.image.width >= 3000 %}{{ article.image | image_url: width: 3000 }} 3000w,{% endif %}
+                    {{ article.image | image_url }} {{ article.image.width }}w
+                  "
+                  sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 }}px, (min-width: 750px) calc(100vw - 10rem), 100vw"
+                  src="{{ article.image | image_url: width: 1100 }}"
+                  loading="eager"
+                  fetchpriority="high"
+                  width="{{ article.image.width }}"
+                  height="{{ article.image.height }}"
+                  alt="{{ article.image.alt | escape }}"
+                >
+              </div>
             </div>
-          </div>
-        {%- endif -%}
-
+          {%- endif -%}
       {%- when 'title' -%}
         <header
-          class="page-width page-width--narrow{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+          class="page-width page-width--narrow{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %} fgh"
+          style="text-align: center;"
           {{ block.shopify_attributes }}
         >
-          <h1
-            class="article-template__title"
-            itemprop="headline"
-          >
-            {{ article.title | escape }}
+          {% assign title_parts = article.title | split: '(' %}
+          <h1 class="article-template__title" itemprop="headline">
+            {{ title_parts[0] -}}
+            <br>
+            ({{ title_parts[1] }}
           </h1>
-          {%- if block.settings.blog_show_date -%}
-            <span class="circle-divider caption-with-letter-spacing" itemprop="dateCreated pubdate datePublished">
-              {{- article.published_at | time_tag: format: 'date' -}}
-            </span>
-          {%- endif -%}
+          {% comment %}
+            {%- if block.settings.blog_show_date -%}
+              <span class="circle-divider caption-with-letter-spacing" itemprop="dateCreated pubdate datePublished">
+                {{- article.published_at | time_tag: format: 'date' -}}
+              </span>
+            {%- endif -%}
+          {% endcomment %}
+          <div class="article-description">
+            {{ article.excerpt }}
+          </div>
           {%- if block.settings.blog_show_author -%}
             <span class="caption-with-letter-spacing" itemprop="author" itemscope itemtype="http://schema.org/Person">
               <span itemprop="name">{{ article.author }}</span>
             </span>
           {%- endif -%}
         </header>
-
+        </div>
       {%- when 'content' -%}
         <div
           class="article-template__content page-width page-width--narrow rte{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
@@ -78,7 +105,7 @@
 
       {%- when 'share' -%}
         <div
-          class="article-template__social-sharing page-width page-width--narrow{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+          class="ddd article-template__social-sharing page-width page-width--narrow{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
           {{ block.shopify_attributes }}
         >
           {% assign share_url = request.origin | append: article.url %}
@@ -89,13 +116,13 @@
 
   <div class="">
     {%- if metafields.stay -%}
-      <div class="">
+      <div id="stay" class="">
         {% render 'travel-guide-items', title: 'Stay', text: metafields.stay_description, items: metafields.stay %}
       </div>
     {%- endif -%}
 
     {%- if metafields.eat_drink -%}
-      <div class="">
+      <div id="eat-drink" class="">
         {% render 'travel-guide-items',
           title: 'Eat & Drink',
           text: metafields.eat_drink_description,
@@ -105,7 +132,7 @@
     {%- endif -%}
 
     {%- if metafields.what_to_do -%}
-      <div class="">
+      <div id="what-to-do" class="">
         {% render 'travel-guide-items',
           title: 'What to do',
           text: metafields.what_to_do_description,
@@ -115,7 +142,7 @@
     {%- endif -%}
 
     {%- if metafields.culture -%}
-      <div class="">
+      <div id="culture" class="">
         {% render 'travel-guide-items',
           title: 'Culture',
           text: metafields.culture_description,
@@ -220,6 +247,18 @@
       "type": "url",
       "id": "btn_link",
       "label": "Button Link"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Lifestyle"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Gray's Guides"
     }
   ],
   "blocks": [
