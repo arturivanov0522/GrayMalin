@@ -2680,13 +2680,16 @@ a.total-link:visited {
 }
 
 .image-beside-title .title-caption {
-  max-width: 43%;
+  width: 100%;
 }
 
-.image-beside-title .additional_image,
+.image-beside-title .additional_image {
+  width: 45%;
+}
+
 .image-beside-title .additional_image img {
   width: 100%;
-  max-width: 208px;
+  display: block;
 }
 
 /*Hp sale slider*/
@@ -6945,11 +6948,6 @@ details[open] .modal-overlay:after {
     font-size: 44px !important;
   }
 
-  .image-beside-title .title-caption {
-    width: 243px;
-    max-width: unset;
-  }
-
   .two-column-callout .additional_image {
     position: relative;
     height: 100%;
@@ -6957,8 +6955,6 @@ details[open] .modal-overlay:after {
 
   .image-beside-title .additional_image img {
     position: absolute;
-    width: 208px;
-    bottom: 40px;
   }
 
   .text-columns-items {
