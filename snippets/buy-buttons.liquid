@@ -10,6 +10,24 @@
   Usage:
   {% render 'buy-buttons', block: block, product: product, product_form_id: product_form_id, section_id: section.id, show_pickup_availability: true %}
 {% endcomment %}
+
+{% assign isWholesaleCustomer = false %}
+{% if customer and customer.tags contains 'wholesale' %}
+  {% assign isWholesaleCustomer = true %}
+{% endif %}
+
+{% assign productClass = '' %}
+
+{% if product.tags contains 'Wholesale Only' %}
+  {% unless isWholesaleCustomer %}
+    {% assign productClass = 'wholesale-cart-button' %}
+  {% endunless %}
+{% else %}
+  {% if isWholesaleCustomer %}
+    {% assign productClass = 'non-wholesale-cart-button' %}
+  {% endif %}
+{% endif %}
+
 <div {{ block.shopify_attributes }}>
   {%- if product != blank -%}
     {%- liquid
@@ -84,12 +102,21 @@
             id="ProductSubmitButton-{{ section_id }}"
             type="submit"
             name="add"
-            class="product-form__submit button button--full-width {% if show_dynamic_checkout %}button--secondary{% else %}button--primary{% endif %}"
+            class="{{ productClass }} product-form__submit button button--full-width {% if show_dynamic_checkout %}button--secondary{% else %}button--primary{% endif %}"
             {% if product.selected_or_first_available_variant.available == false or quantity_rule_soldout %}
               disabled
             {% endif %}
           >
-            <svg class="w-5 h-5 mb-1 stroke-1 current-color" width="13" height="18" viewBox="0 0 13 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.23059 5.24963H11.7306V16.4996H0.730591V5.24963H3.23059H9.23059Z" stroke-width="1.25" stroke-miterlimit="10" stroke="currentColor"></path><path d="M3.72668 6.75V3.5C3.72668 2.11925 4.84593 1 6.22668 1C7.60743 1 8.72668 2.11925 8.72668 3.5V6.75" stroke-width="1.25" stroke-miterlimit="10" stroke="currentColor"></path></svg>
+            <svg
+              class="w-5 h-5 mb-1 stroke-1 current-color"
+              width="13"
+              height="18"
+              viewBox="0 0 13 18"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path d="M9.23059 5.24963H11.7306V16.4996H0.730591V5.24963H3.23059H9.23059Z" stroke-width="1.25" stroke-miterlimit="10" stroke="currentColor"></path><path d="M3.72668 6.75V3.5C3.72668 2.11925 4.84593 1 6.22668 1C7.60743 1 8.72668 2.11925 8.72668 3.5V6.75" stroke-width="1.25" stroke-miterlimit="10" stroke="currentColor"></path>
+            </svg>
             <span>
               {%- if product.selected_or_first_available_variant.available == false or quantity_rule_soldout -%}
                 {{ 'products.product.sold_out' | t }}
@@ -97,7 +124,9 @@
                 {{ 'products.product.add_to_cart' | t }}
               {%- endif -%}
             </span>
-            <span class="cb-current-price">{{ product.selected_or_first_available_variant.price | money_without_trailing_zeros }}</span>
+            <span class="cb-current-price">
+              {{- product.selected_or_first_available_variant.price | money_without_trailing_zeros -}}
+            </span>
             {%- render 'loading-spinner' -%}
           </button>
           {%- if show_dynamic_checkout -%}
@@ -115,7 +144,16 @@
           class="product-form__submit button button--full-width button--primary "
           disabled
         >
-          <svg class="w-5 h-5 mb-1 stroke-1 current-color" width="13" height="18" viewBox="0 0 13 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.23059 5.24963H11.7306V16.4996H0.730591V5.24963H3.23059H9.23059Z" stroke-width="1.25" stroke-miterlimit="10" stroke="currentColor"></path><path d="M3.72668 6.75V3.5C3.72668 2.11925 4.84593 1 6.22668 1C7.60743 1 8.72668 2.11925 8.72668 3.5V6.75" stroke-width="1.25" stroke-miterlimit="10" stroke="currentColor"></path></svg>
+          <svg
+            class="w-5 h-5 mb-1 stroke-1 current-color"
+            width="13"
+            height="18"
+            viewBox="0 0 13 18"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path d="M9.23059 5.24963H11.7306V16.4996H0.730591V5.24963H3.23059H9.23059Z" stroke-width="1.25" stroke-miterlimit="10" stroke="currentColor"></path><path d="M3.72668 6.75V3.5C3.72668 2.11925 4.84593 1 6.22668 1C7.60743 1 8.72668 2.11925 8.72668 3.5V6.75" stroke-width="1.25" stroke-miterlimit="10" stroke="currentColor"></path>
+          </svg>
           {{ 'products.product.sold_out' | t }}
         </button>
       </div>
