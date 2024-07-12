@@ -72,26 +72,6 @@
     {% endif %}
   {% endif %}
 
-  <style>
-    .wholesale-only-product {
-      pointer-events: none;
-      opacity: 0.6;
-    }
-    p.wholesale-tag {
-      width: max-content;
-      background: #9a9a9ab5;
-      display: block;
-      height: max-content;
-      padding: 5px 10px;
-      color: #000;
-      border-radius: 5px;
-      /* position: absolute; */
-    }
-    .non-wholesale-product {
-      opacity: 0.6;
-      pointer-events: none;
-    }
-  </style>
   <div class="card-wrapper cb-product-card product-card-wrapper underline-links-hover {% if is_private %} private {% endif %} {% if vertical_image %}product-vertical vertical-type-{{ arrangement }} {% else %}horizontal-type-{{ arrangement }} {% endif %} ">
     <div
       class="
