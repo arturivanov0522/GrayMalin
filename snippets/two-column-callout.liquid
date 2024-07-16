@@ -58,7 +58,7 @@
                   class="image-with-text__content image-with-text__content--middle image-with-text__content--desktop-left image-with-text__content--mobile-left image-with-text__content--adapt content-container{% unless remove_color_classes %} gradient color-background-1{% else %} background-transparent{% endunless %}"
               >
 
-                  <div class="{% if additional_image != blank %} image-beside-title {% endif %}" >
+                  <div class="{% if icon != blank %} image-beside-title {% endif %}" >
                       <div class="title-caption">
                   {%- if eyebrow != blank -%}
                       <p
@@ -76,9 +76,9 @@
                   {%- endif -%}
 
                       </div>
-                      {% if additional_image != blank %} 
+                      {% if icon != blank %} 
                           <div class="additional_image">
-                              <img src="{{ additional_image | image_url: width: 250 }}" width="" height="">
+                              <img src="{{ icon | image_url: width: 250 }}" width="" height="">
                           </div>
                       {% endif %}
                   </div>

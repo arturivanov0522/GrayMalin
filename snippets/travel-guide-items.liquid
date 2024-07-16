@@ -1,5 +1,4 @@
 <div class="tgi-flex">
-
   <div class="tgi-text">
     {% if title != blank %}
       <h3>{{ title }}</h3>
@@ -9,15 +8,14 @@
     {% endif %}
   </div>
 
-  <div class="tgi-slider"> 
+  <div class="tgi-slider">
     {%- for item in items.value -%}
       <div>
-
         {%- if item.image -%}
           {{ item.image | img_url: '1024x' | img_tag }}
         {%- endif -%}
 
-        <div>
+        <div class="tgi-slider-iner-items">
           {%- if item.name != blank -%}
             <h3>{{ item.name }}</h3>
           {%- endif -%}
@@ -26,7 +24,6 @@
             {{ item.description }}
           {%- endif -%}
         </div>
-
       </div>
     {%- endfor -%}
   </div>
@@ -42,5 +39,4 @@
       width: 75%;
     }
   </style>
-
 </div>
