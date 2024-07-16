@@ -353,6 +353,18 @@
 </{% if section.settings.sticky_header_type == 'none' %}div{% else %}sticky-header{% endif %}>
 {% # theme-check-enable %}
 
+{% if section.settings.secondary_announcement_bar_checkbox %}
+  <div class="secondary-announcement-bar-section" style="background-color: {{ section.settings.secondary_announcement_bar_bg_color }};">
+    <div class="announcement-bar" role="region" aria-label="Announcement" bis_skin_checked="1">
+      <a href="{{ section.settings.secondary_announcement_bar_link }}" class="announcement-bar__link link link--text focus-inset animate-arrow">
+        <div class="announcement-bar__message" bis_skin_checked="1">
+          <p>{{ section.settings.secondary_announcement_bar_text }}</p>
+        </div>
+      </a>
+  </div>
+{% endif %}
+</div>
+
 {%- if settings.cart_type == "notification" -%}
   {%- render 'cart-notification', color_scheme: section.settings.color_scheme, desktop_menu_type: section.settings.menu_type_desktop -%}
 {%- endif -%}
@@ -678,6 +690,33 @@
       "default": "center",
       "label": "t:sections.header.settings.mobile_logo_position.label"
     },
+    {
+      "type": "header",
+      "content": "Secondary Announcement Bar"
+    },
+    {
+      "type": "checkbox",
+      "id": "secondary_announcement_bar_checkbox",
+      "default": true,
+      "label": "Secondary Announcement Bar Enable/Disable"
+    },
+    {
+      "type": "color",
+      "id": "secondary_announcement_bar_bg_color",
+      "default": "#E8EEF0",
+      "label": "Secondary Announcement Bar Background Color"
+    },    
+    {
+      "type": "text",
+      "id": "secondary_announcement_bar_text",
+      "default": "FREE SHIPPING ON ORDERS OVER $499",
+      "label": "Secondary Announcement Bar Text"
+    },
+    {
+      "type": "url",
+      "id": "secondary_announcement_bar_link",
+      "label": "Secondary Announcement Bar Link"
+    },    
     {
       "type": "header",
       "content": "t:sections.all.spacing"
