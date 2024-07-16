@@ -381,6 +381,21 @@
   /* transform: scale(1.03); */
 }
 
+/*==== Collection breadcrumbs =====*/
+.collection-breadcrumbs span,
+.collection-breadcrumbs a {
+  font-size: 16px;
+  line-height: 20px;
+  color: #2E5C7C;
+  text-transform: uppercase;
+  text-decoration: none;
+  font-weight: 500;
+  margin-right: 16px;
+}
+
+.collection-breadcrumbs {
+  padding: 12px 32px 0 32px;
+}
 
 
 /*==== Collection grid with product frames =====*/
@@ -722,7 +737,7 @@ quick-add-modal .cb-product-card .card .card__inner {
 }
 
 .cb-product-card .card__information .quick-add__submit {
-  padding: 10px 12;
+  padding: 10px 12px;
   line-height: 16px;
 }
 
@@ -1894,6 +1909,38 @@ body {
 }
 
 @media (max-width: 1279px) {
+  .collection-section-tpl .show-more-button {
+    padding: 5px 0px;
+  }
+
+  .collection-section-tpl .mobile-facets__list,
+  .collection-section-tpl .submenu-collapsible ul {
+    margin-top: 16px;
+  }
+
+  .collection-section-tpl .modal-filter .mobile-facets__main {
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+
+  .collection-section-tpl .collection-modal-block .mobile-facets__label .icon-checkmark {
+    left: 2px;
+  }
+
+  .collection-section-tpl .modal-filter .mobile-facets__summary,
+  .collection-section-tpl .collection-modal-block .mobile-facets__label {
+    padding: 8px 0px;
+  }
+
+  body .collection-section-tpl .collection-breadcrumbs {
+    padding: 0px 16px 20px !important;
+  }
+
+  .collection-breadcrumbs span,
+  .collection-breadcrumbs a {
+    font-size: 12px;
+    line-height: 14.4px;
+  }
 
   .page-tabs-container .tab-button,
   .product-tabs-container .tab-button {
@@ -2347,6 +2394,33 @@ img.zoom-img {
     display: block;
   }
 
+  body header.main-top-section .article-template__hero-container {
+    margin: unset;
+  }
+
+  body .top-main-secton .page-width--narrow {
+    max-width: 100%;
+  }
+
+  .article-description {
+    font-size: 18px;
+    line-height: 23px;
+  }
+
+  body header.main-top-section {
+    grid-template-columns: 1fr !important;
+  }
+
+  body ul.post-list {
+    justify-content: center;
+    flex-wrap: wrap;
+    order: 2;
+  }
+
+  body .top-main-secton {
+    grid-template-columns: 1fr;
+  }
+
   .dest-list-block {
     margin-top: 48px;
   }
@@ -2606,13 +2680,16 @@ a.total-link:visited {
 }
 
 .image-beside-title .title-caption {
-  max-width: 43%;
+  width: 100%;
 }
 
-.image-beside-title .additional_image,
+.image-beside-title .additional_image {
+  width: 45%;
+}
+
 .image-beside-title .additional_image img {
   width: 100%;
-  max-width: 208px;
+  display: block;
 }
 
 /*Hp sale slider*/
@@ -2879,6 +2956,14 @@ a.total-link:visited {
     width: 100%;
     padding: 0 20px;
     min-width: 100%;
+  }
+
+  body header.main-top-section {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  body .top-main-secton {
+    grid-template-columns: 1fr;
   }
 
   .cta-container h2 {
@@ -6212,8 +6297,8 @@ details[open] .modal-overlay:after {
     font-size: 42px;
     font-weight: 300;
     letter-spacing: -0.42px;
-    line-height: 40px;
-    margin-bottom: 36px !important;
+    line-height: 50px;
+
 
   }
 
@@ -6863,11 +6948,6 @@ details[open] .modal-overlay:after {
     font-size: 44px !important;
   }
 
-  .image-beside-title .title-caption {
-    width: 243px;
-    max-width: unset;
-  }
-
   .two-column-callout .additional_image {
     position: relative;
     height: 100%;
@@ -6875,8 +6955,6 @@ details[open] .modal-overlay:after {
 
   .image-beside-title .additional_image img {
     position: absolute;
-    width: 208px;
-    bottom: 40px;
   }
 
   .text-columns-items {
@@ -7278,6 +7356,190 @@ details[open] .modal-overlay:after {
   }
 }
 
+/* ================= single blog post CSS start ================= */
+.template-travel-guide .article-template img {
+  max-width: 100%;
+  width: 100%;
+  height: 390px;
+  object-fit: cover;
+  vertical-align: middle;
+  transition: transform 0.5s;
+}
+
+.template-travel-guide .article-template .tgi-products-flex .tgi-products .slick-prev:before,
+.tgi-slider .slick-prev:before {
+  content: url(arrow-icon.svg);
+  opacity: 1;
+}
+
+.template-travel-guide .article-template .tgi-products-flex .tgi-products .slick-prev {
+  left: 20px;
+}
+
+.template-travel-guide .article-template .tgi-products-flex .tgi-products .slick-next,
+.tgi-slider .slick-next {
+  right: 0;
+  display: none !important;
+}
+
+.template-travel-guide .article-template .tgi-flex .tgi-slider .slick-list {
+  padding: 0 8% 0 0;
+}
+
+.template-travel-guide .article-template .tgi-products-flex .tgi-products .slick-list {
+  padding: 0 8% 0 0;
+}
+
+.tgi-slider .slick-prev,
+.tgi-slider .slick-next {
+  top: 46%;
+}
+
+.template-travel-guide .article-template .tgi-products-flex,
+.template-travel-guide .article-template .tgi-flex {
+  align-items: center;
+}
+
+.template-travel-guide .article-template .tgi-products-flex {
+  background: #E8EEF0;
+  padding-top: 96px;
+  padding-bottom: 96px;
+  margin-top: 40px;
+}
+
+.template-travel-guide .article-template .tgi-products-flex .tgi-products-text {
+  padding: 32px;
+}
+
+.template-travel-guide .article-template .tgi-text {
+  font-size: 24px;
+  line-height: 28.8px;
+  font-weight: 400;
+  padding: 32px;
+}
+
+.template-travel-guide .article-template .tgi-products-flex .tgi-products-text p {
+  margin: 32px 0px;
+  font-size: 24px;
+  line-height: 28.8px;
+  font-weight: 400;
+}
+
+.template-travel-guide .article-template .tgi-products-flex .tgi-products-text h4,
+.template-travel-guide .article-template .tgi-text h3 {
+  font-size: 48px;
+  line-height: 57.6px;
+  margin: 0px;
+  margin-bottom: 32px;
+}
+
+.template-travel-guide .article-template .tgi-products-flex .tgi-products .slick-slide,
+.template-travel-guide .article-template .tgi-slider .slick-slide {
+  margin: 16px 0px 0px 32px;
+}
+
+.template-travel-guide .article-template .tgi-slider .slick-slide .tgi-slider-iner-items {
+  text-align: center;
+  height: auto;
+  font-size: 16px;
+  line-height: 19.2px;
+  padding: 16px;
+}
+
+.template-travel-guide .article-template .tgi-slider .slick-slide h3 {
+  font-size: 14px;
+  line-height: 16.8px;
+  text-transform: uppercase;
+  color: #2E5C7C;
+  letter-spacing: 2px;
+  font-family: 'Gotham';
+  margin: 0;
+  padding: 0px 0px 16px 0px;
+  font-weight: 500;
+}
+
+
+.template-travel-guide .article-template .tgi-products-flex .tgi-products {
+  background: #ffffff;
+  padding: 100px 0px 100px 70px;
+}
+
+.top-main-secton {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  vertical-align: middle;
+  padding: 23px 23px 30px;
+}
+
+body .top-main-secton img {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.article-description {
+  font-size: 20px;
+  line-height: 23px;
+}
+
+body .top-main-secton .page-width--narrow {
+  max-width: 51.6rem;
+}
+
+ul.post-list {
+  display: inline-flex;
+  list-style: none;
+  gap: 13px;
+  margin-bottom: 0;
+  margin-left: 0;
+  padding: 0;
+}
+
+ul.post-list li a {
+  text-decoration: none;
+  font-size: 16px;
+  color: #2e5c7c;
+}
+
+header.main-top-section {
+  display: grid;
+  text-align: center;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: end;
+  margin-top: 30px;
+  padding: 20px 23px 30px;
+}
+
+.heading {
+  font-size: 40px;
+  line-height: 60px;
+  color: #2e5c7c;
+}
+
+.top-main-secton {
+  margin-top: 0px !important;
+}
+
+.top-main-secton .article-template__hero-container {
+  margin-top: 0px !important;
+}
+
+.subheading {
+  text-transform: uppercase;
+  margin-bottom: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+
+/* ================= single blog post CSS end ================= */
+
+
+
 @media only screen and (max-width: 1249px) {
   .slideshow__text.banner__box .banner__heading {
     font-size: 44px !important;
@@ -7288,7 +7550,58 @@ details[open] .modal-overlay:after {
   }
 }
 
+@media screen and (max-width:1090px) {
+
+  .template-travel-guide .article-template .tgi-products-flex,
+  .template-travel-guide .article-template .tgi-flex {
+    flex-wrap: wrap;
+  }
+
+  .template-travel-guide .article-template .tgi-flex .tgi-slider .slick-prev,
+  .template-travel-guide .article-template .tgi-products-flex .tgi-products .slick-prev {
+    left: 10px;
+    z-index: 99;
+  }
+
+  .template-travel-guide .article-template .tgi-products-flex .tgi-products-text,
+  .template-travel-guide .article-template .tgi-products-flex .tgi-products,
+  .template-travel-guide .article-template .tgi-text,
+  .template-travel-guide .article-template .tgi-flex .tgi-slider {
+    width: 100%;
+  }
+
+  .template-travel-guide .article-template .tgi-products-flex .tgi-products-text h4,
+  .template-travel-guide .article-template .tgi-text h3 {
+    font-size: 40px;
+    line-height: 48px;
+    margin: 0 0 32px;
+  }
+
+  .template-travel-guide .article-template .tgi-products-flex .tgi-products-text p {
+    font-size: 20px;
+    line-height: 28.8px;
+  }
+
+  .template-travel-guide .article-template .tgi-text {
+    font-size: 20px;
+    line-height: 28.8px;
+    font-weight: 400;
+    padding: 20px;
+  }
+}
+
+
 @media screen and (max-width:989px) {
+
+  .collection-section-tpl .active-facets__button,
+  .collection-section-tpl .active-facets__button-remove {
+    padding: .8rem .8rem;
+  }
+
+  .collection-section-tpl .submenu-collapsible ul li {
+    width: 100%;
+  }
+
   .framing-block {
     align-items: center;
     flex-direction: column;
@@ -7297,6 +7610,84 @@ details[open] .modal-overlay:after {
   .grid-block .grid--4-col-desktop .grid__item {
     /* width:unset;
     max-width:unset; */
+  }
+}
+
+
+@media screen and (max-width: 768px) {
+  .button.hide-small-device {
+    display: none;
+  }
+
+  .template-travel-guide .article-template .tgi-products-flex .tgi-products .slick-prev {
+    left: 15px;
+  }
+
+  .template-travel-guide .article-template .tgi-products-flex .tgi-products .slick-next {
+    display: block !important;
+    right: 15px;
+  }
+
+  .template-travel-guide .article-template .tgi-products-flex .tgi-products .slick-next::before {
+    content: url(right-arrow.svg);
+    opacity: 1;
+  }
+
+  .template-travel-guide .article-template .tgi-text {
+    padding-top: 40px;
+  }
+
+  .template-travel-guide .article-template .tgi-products-flex {
+    padding-top: 28px;
+    padding-bottom: 28px;
+  }
+
+  .template-travel-guide .article-template .tgi-products-flex .tgi-products {
+    padding: 50px 0px 50px 0px;
+  }
+
+  .template-travel-guide .article-template .tgi-products-flex .tgi-products-text,
+  .template-travel-guide .article-template .tgi-text {
+    text-align: center;
+  }
+
+  .template-travel-guide .article-template .tgi-products-flex .tgi-products-text p,
+  .template-travel-guide .article-template .tgi-text {
+    font-size: 18px;
+    line-height: 21.6px;
+  }
+
+  .template-travel-guide .article-template .tgi-products-flex .tgi-products-text p {
+    margin: 12px 0;
+  }
+
+  .template-travel-guide .article-template .tgi-products-flex .tgi-products .slick-slide,
+  .template-travel-guide .article-template .tgi-slider .slick-slide {
+    margin: 16px 16px 16px 16px;
+  }
+
+  .template-travel-guide .article-template .tgi-slider .slick-slide img {
+    height: 280px;
+  }
+
+  .template-travel-guide .article-template .tgi-products-flex .tgi-products .slick-list {
+    padding: 0px;
+  }
+
+  .template-travel-guide .article-template .tgi-products-flex .tgi-products img {
+    height: 350px;
+  }
+
+  .template-travel-guide .article-template .tgi-products-flex .tgi-products .slick-slide {
+    padding: 0px 50px;
+  }
+
+  .template-travel-guide .article-template .tgi-slider .slick-slide {
+    margin: 30px 16px 16px 16px;
+  }
+
+  .article-template .tgi-slider .slick-slide.slick-current.slick-active {
+    margin-top: 16px;
   }
 }
 
@@ -7447,7 +7838,30 @@ details[open] .modal-overlay:after {
   }
 }
 
+@media screen and (min-width:769px) {
+  .tgi-products-text.show-small-device {
+    display: none;
+  }
+}
+
 @media screen and (max-width:600px) {
+  .template-travel-guide .article-template .tgi-slider .slick-slide .tgi-slider-iner-items {
+    text-align: left;
+    padding: 16px 0px;
+  }
+
+  .template-travel-guide .article-template .tgi-slider .slick-slide .tgi-slider-iner-items h3 {
+    text-align: center;
+  }
+
+  .template-travel-guide .article-template .tgi-slider .slick-slide img {
+    height: 140px;
+  }
+
+  .template-travel-guide .article-template .tgi-slider .slick-slide.slick-current.slick-active img {
+    height: 190px;
+  }
+
   .type-product .favorite-products li .card-wrapper {
     padding: 0 10px
   }
@@ -7551,8 +7965,10 @@ details[open] .modal-overlay:after {
   cursor: pointer;
 }
 
+
+
 /* Gallery image zoom */
-@media (min-width: 769px){
+@media (min-width: 769px) {
   .zoom-container {
     display: flex;
     align-items: center;
@@ -7564,22 +7980,22 @@ details[open] .modal-overlay:after {
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(255,255,255,.95);
+    background: rgba(255, 255, 255, .95);
     z-index: 9;
     transition-duration: 500ms;
     transition-property: background-color;
   }
-  
+
   .zoom-wrapper {
-    position: relative;  
+    position: relative;
     transition-duration: .5s;
     transform: scale(1);
     transition-property: transform;
     transform-origin: center center;
     max-width: 80%;
-    max-height: 80%;  
+    max-height: 80%;
   }
-  
+
   .zoom-wrapper img {
     position: absolute;
     top: 0;

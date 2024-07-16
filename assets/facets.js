@@ -5,6 +5,7 @@ class FacetFiltersForm extends HTMLElement {
 
     this.debouncedOnSubmit = debounce((event) => {
       this.onSubmitHandler(event);
+      //alert("event");
     }, 500);
 
     const facetForm = this.querySelector('form');
@@ -251,10 +252,18 @@ class FacetFiltersForm extends HTMLElement {
 
   onSubmitHandler(event) {
     event.preventDefault();
-    const sortFilterForms = document.querySelectorAll('facet-filters-form form');
-    if (event.srcElement.className == 'mobile-facets__checkbox') {
+    const sortFilterForms = document.querySelectorAll('.facet-filters-form form');
+    const applyButton = document.querySelectorAll('.apply-button');
+    
+    applyButton.forEach(button => {
+      button.addEventListener('click', () => {
+        const searchParams = this.createSearchParams(event.target.closest('form'));
+        this.onSubmitForm(searchParams, event);
+      });
+    });
+  
+    if (event.srcElement.className === 'mobile-facets__checkbox') {
       const searchParams = this.createSearchParams(event.target.closest('form'));
-      this.onSubmitForm(searchParams, event);
     } else {
       const forms = [];
       const isMobile = event.target.closest('form').id === 'FacetFiltersFormMobile';

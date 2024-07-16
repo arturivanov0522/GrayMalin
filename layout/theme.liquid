@@ -313,6 +313,27 @@
         document.documentElement.classList.add('shopify-design-mode');
       }
     </script>
+
+    {% if settings.enable_headless_redirect %}
+      <!-- Redirect users to the headless website -->
+      <script>
+        var passlist = [
+          'account', // account-related routes (login, register, manage)
+          'challenge', // Shopify's integrated google recaptcha
+          'tools/recurring', // recharge-related routes
+        ]
+        
+        var loc = window.location
+        var bypass = passlist.some(function(str) {
+          return loc.pathname.indexOf(str) > -1
+        })
+        
+        if (!bypass) {
+          loc.host = 'graymalin.com'
+        }
+      </script>
+    {% endif %}
+
   </head>
 
   {%- render 'handlebars-template' -%}

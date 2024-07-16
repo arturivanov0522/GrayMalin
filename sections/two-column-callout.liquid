@@ -25,7 +25,7 @@
     button_url: metaobject_tcc_element.button_url,
     heading_size: section.settings.heading_size,
     eyebrow_size: section.settings.eyebrow_size,
-    additional_image: section.settings.additional_image
+    icon: metaobject_tcc_element.icon
   -%}
 
 {%- else -%}
@@ -41,7 +41,7 @@
     button_url: section.settings.button_url,
     heading_size: section.settings.heading_size,
     eyebrow_size: section.settings.eyebrow_size,
-    additional_image: section.settings.additional_image
+    icon: section.settings.icon
   -%}
 
 {%- endif -%}
@@ -52,25 +52,6 @@
   "tag": "section",
   "class": "section two-column-callout",
   "settings": [
-    {
-      "type": "header",
-      "content": "Existing Two Column Callout"
-    },
-    {
-      "type": "text",
-      "id": "metaobject_tcc",
-      "label": "Two Column Callout handle",
-      "info": "Add handle of a TCC"
-    },
-    {
-      "type": "header",
-      "content": "New Two Column Callout"
-    },
-    {
-      "type": "text",
-      "id": "title",
-      "label": "Title [NU]"
-    },
     {
       "type": "text",
       "id": "eyebrow",
@@ -104,7 +85,7 @@
     {
       "type": "image_picker",
       "id": "icon",
-      "label": "Icon [NU]"
+      "label": "Icon"
     },
     {
       "type": "image_picker",
@@ -132,12 +113,6 @@
       "id": "button_url",
       "label": "Button URL"
     },
-    {
-      "type": "image_picker",
-      "id": "additional_image",
-      "label": "Additional image",
-      "info": "image beside section title"
-    }
   ],
   "presets": [
     {
