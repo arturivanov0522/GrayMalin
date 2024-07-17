@@ -5161,6 +5161,38 @@ details[open] .modal-overlay:after {
   width: 100%;
 }
 
+/* pre-order */
+h4.product__description_heading {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.48px;
+  font-family: Gotham;
+}
+
+body .pre-order-section {
+  border-top: 1px solid rgb(204 204 204);
+  margin-top: 15px !important;
+}
+
+.pre-order-section-images {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 30px;
+}
+
+.pre-order-section-images .pre-order-inner {
+  text-align: center;
+}
+
+.pre-order-section-images .pre-order-inner img {
+  max-width: 100%;
+  vertical-align: middle;
+  text-align: center;
+  margin: 0 auto;
+  /* width: 100%; */
+}
+
 /*------------- header section style start --------------*/
 .section-header.shopify-section-group-header-group {
   display: flex;
