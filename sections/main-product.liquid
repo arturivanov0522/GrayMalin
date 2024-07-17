@@ -140,6 +140,17 @@
                     </h2>
                   </a>
                 </div>
+
+                {% if customer %}
+                  {% if product.tags contains 'Wholesale Only' %}
+                    {% unless customer.tags contains 'wholesale' %}
+                      <p class="wholesale-tag">Wholesale Only</p>
+                    {% endunless %}
+                  {% elsif customer.tags contains 'wholesale' %}
+                    {% unless product.tags contains 'Wholesale Only' %}
+                    {% endunless %}
+                  {% endif %}
+                {% endif %}
               {%- when 'price' -%}
                 <div
                   class="no-js-hidden price-{{ section.id }}"
