@@ -48,10 +48,9 @@
     {%- endunless -%}
 
     <div class="slider-mobile-gutter{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
-      <ul
+      <div
         class="collection-list contains-card contains-card--collection{% if settings.card_style == 'standard' %} contains-card--standard{% endif %} grid grid--{{ section.settings.columns_desktop }}-col-desktop grid--{{ section.settings.columns_mobile }}-col-tablet-down{% if section.settings.swipe_on_mobile %} slider slider--tablet grid--peek{% endif %} collection-list--{{ section.blocks.size }}-items"
         id="Slider-{{ section.id }}"
-        role="list"
       >
         {%- liquid
           assign columns = section.blocks.size
@@ -60,7 +59,7 @@
           endif
         -%}
         {%- for block in section.blocks -%}
-          <li
+          <div
             id="Slide-{{ section.id }}-{{ forloop.index }}"
             class="collection-list__item grid__item{% if show_mobile_slider %} slider__slide{% endif %}{% if block.settings.collection.featured_image == nil %} collection-list__item--no-media{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
             {{ block.shopify_attributes }}
@@ -73,7 +72,6 @@
             {%- assign placeholder_image = 'collection-apparel-' | append: placeholder_image_index -%}
 
             {% if block.settings.image or block.settings.title %}
-
               {%- liquid
                 assign custom_image = block.settings.image
 
@@ -94,77 +92,75 @@
                 endif
               -%}
               <div class="card-wrapper animate-arrow collection-card-wrapper">
-              <div
-                class="
-                  card
-                  card--{{ card_style }}
-                  {% if custom_image %} card--media{% else %} card--text{% endif %}
-                  {% if card_style == 'card' %} color-{{ card_color_scheme }} gradient{% endif %}
-                  {% if extend_height %} card--extend-height{% endif %}
-                  {% if custom_image == nil and card_style == 'card' %} ratio{% endif %}
-                "
-                style="--ratio-percent: {{ 1 | divided_by: ratio | times: 100 }}%;"
-              >
                 <div
-                  class="card__inner {% if card_style == 'standard' %}color-{{ card_color_scheme }} gradient{% endif %}{% if custom_image or card_style == 'standard' %} ratio{% endif %}"
+                  class="
+                    card
+                    card--{{ card_style }}
+                    {% if custom_image %} card--media{% else %} card--text{% endif %}
+                    {% if card_style == 'card' %} color-{{ card_color_scheme }} gradient{% endif %}
+                    {% if extend_height %} card--extend-height{% endif %}
+                    {% if custom_image == nil and card_style == 'card' %} ratio{% endif %}
+                  "
                   style="--ratio-percent: {{ 1 | divided_by: ratio | times: 100 }}%;"
                 >
-                  {%- if custom_image -%}
-                    <div class="card__media">
-                      <div class="media media--transparent media--hover-effect">
-                        <img
-                          srcset="
-                            {%- if custom_image.width >= 165 -%}{{ custom_image | image_url: width: 165 }} 165w,{%- endif -%}
-                            {%- if custom_image.width >= 330 -%}{{ custom_image | image_url: width: 330 }} 330w,{%- endif -%}
-                            {%- if custom_image.width >= 535 -%}{{ custom_image | image_url: width: 535 }} 535w,{%- endif -%}
-                            {%- if custom_image.width >= 750 -%}{{ custom_image | image_url: width: 750 }} 750w,{%- endif -%}
-                            {%- if custom_image.width >= 1000 -%}{{ custom_image | image_url: width: 1000 }} 1000w,{%- endif -%}
-                            {%- if custom_image.width >= 1500 -%}{{ custom_image | image_url: width: 1500 }} 1500w,{%- endif -%}
-                            {%- if custom_image.width >= 3000 -%}{{ custom_image | image_url: width: 3000 }} 3000w,{%- endif -%}
-                            {{ custom_image | image_url }} {{ custom_image.width }}w
-                          "
-                          src="{{ custom_image | image_url: width: 1500 }}"
-                          sizes="
-                            (min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | divided_by: columns }}px,
-                            (min-width: 750px) {% if columns > 1 %}calc((100vw - 10rem) / 2){% else %}calc(100vw - 10rem){% endif %},
-                            calc(100vw - 3rem)
-                          "
-                          alt=""
-                          height="{{ custom_image.height }}"
-                          width="{{ custom_image.width }}"
-                          loading="lazy"
-                          class="motion-reduce"
-                        >
+                  <div
+                    class="card__inner {% if card_style == 'standard' %}color-{{ card_color_scheme }} gradient{% endif %}{% if custom_image or card_style == 'standard' %} ratio{% endif %}"
+                    style="--ratio-percent: {{ 1 | divided_by: ratio | times: 100 }}%;"
+                  >
+                    {%- if custom_image -%}
+                      <div class="card__media">
+                        <div class="media media--transparent media--hover-effect">
+                          <img
+                            srcset="
+                              {%- if custom_image.width >= 165 -%}{{ custom_image | image_url: width: 165 }} 165w,{%- endif -%}
+                              {%- if custom_image.width >= 330 -%}{{ custom_image | image_url: width: 330 }} 330w,{%- endif -%}
+                              {%- if custom_image.width >= 535 -%}{{ custom_image | image_url: width: 535 }} 535w,{%- endif -%}
+                              {%- if custom_image.width >= 750 -%}{{ custom_image | image_url: width: 750 }} 750w,{%- endif -%}
+                              {%- if custom_image.width >= 1000 -%}{{ custom_image | image_url: width: 1000 }} 1000w,{%- endif -%}
+                              {%- if custom_image.width >= 1500 -%}{{ custom_image | image_url: width: 1500 }} 1500w,{%- endif -%}
+                              {%- if custom_image.width >= 3000 -%}{{ custom_image | image_url: width: 3000 }} 3000w,{%- endif -%}
+                              {{ custom_image | image_url }} {{ custom_image.width }}w
+                            "
+                            src="{{ custom_image | image_url: width: 1500 }}"
+                            sizes="
+                              (min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | divided_by: columns }}px,
+                              (min-width: 750px) {% if columns > 1 %}calc((100vw - 10rem) / 2){% else %}calc(100vw - 10rem){% endif %},
+                              calc(100vw - 3rem)
+                            "
+                            alt=""
+                            height="{{ custom_image.height }}"
+                            width="{{ custom_image.width }}"
+                            loading="lazy"
+                            class="motion-reduce"
+                          >
+                        </div>
                       </div>
-                    </div>
-                  {%- endif -%}
+                    {%- endif -%}
+                  </div>
                 </div>
-              </div>
-              
-              <div class="card__content">
-                <div class="card__information">
-                  <div class="card__heading">
-                    <a href="{{ block.settings.collection.url }}" class="button button--primary">
-                      {{ block.settings.title }}
-                    </a>
+
+                <div class="card__content">
+                  <div class="card__information">
+                    <div class="card__heading">
+                      <a href="{{ block.settings.collection.url }}" class="button button--primary">
+                        {{ block.settings.title }}
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-
-
 
             {% else %}
-            {% render 'card-collection',
-              card_collection: block.settings.collection,
-              media_aspect_ratio: section.settings.image_ratio,
-              columns: columns,
-              placeholder_image: placeholder_image
-            %} 
+              {% render 'card-collection',
+                card_collection: block.settings.collection,
+                media_aspect_ratio: section.settings.image_ratio,
+                columns: columns,
+                placeholder_image: placeholder_image
+              %}
             {% endif %}
-          </li>
+          </div>
         {%- endfor -%}
-      </ul>
+      </div>
       <button
         type="button"
         class="slider-button slider-button--prev"
@@ -181,8 +177,6 @@
       >
         {% render 'icon-caret' %}
       </button>
-
-      
     </div>
 
     {%- if section.settings.show_view_all and section.blocks.size < collections.size -%}
