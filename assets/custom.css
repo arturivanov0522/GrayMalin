@@ -5193,6 +5193,34 @@ body .pre-order-section {
   /* width: 100%; */
 }
 
+/*------------- header section style start --------------*/
+.section-header.shopify-section-group-header-group {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+}
+
+.section-header.shopify-section-group-header-group .announcement-bar-section {
+  order: 1;
+}
+
+.section-header.shopify-section-group-header-group sticky-header.header-wrapper.color-background-1.gradient {
+  order: 2;
+}
+
+.section-header.shopify-section-group-header-group .secondary-announcement-bar-section {
+  order: 3;
+}
+
+.section-header.shopify-section-group-header-group .secondary-announcement-bar-section .announcement-bar__message.secondary p {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+
+.section-header.shopify-section-group-header-group .secondary-announcement-bar-section .announcement-bar__message p {
+  text-decoration-line: underline;
+}
 
 /* cart notification */
 .cart-modal-opened {
