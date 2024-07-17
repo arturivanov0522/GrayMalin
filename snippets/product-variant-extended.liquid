@@ -29,10 +29,13 @@
         {%- if option.name == 'Framing' -%}
           {%- assign opt_name = 'Select a Frame or No Frame' -%}
         {%- elsif option.name == 'Print Size' -%}
-          {%- if product.selected_or_first_available_variant.option1 == 'Print Only' or product.selected_or_first_available_variant.option2 == 'Print Only' or product.selected_or_first_available_variant.option3 == 'Print Only' -%}
-              {%- assign opt_name = 'Select Final Paper Sizes' -%}
+          {%- if product.selected_or_first_available_variant.option1 == 'Print Only'
+            or product.selected_or_first_available_variant.option2 == 'Print Only'
+            or product.selected_or_first_available_variant.option3 == 'Print Only'
+          -%}
+            {%- assign opt_name = 'Select Final Paper Sizes' -%}
           {%- else -%}
-              {%- assign opt_name = 'Select Final Frame Sizes' -%}
+            {%- assign opt_name = 'Select Final Frame Sizes' -%}
           {%- endif -%}
         {% endif %}
         <legend class="form__label">Step {{ product.options.size | minus: forloop.index0 }}: {{ opt_name }}</legend>
@@ -44,7 +47,7 @@
     </script>
   </variant-radios>
 {%- endunless -%}
-  
+
 <!-- option GLare -->
 {%- liquid
   assign framing_option_position = false
@@ -106,13 +109,23 @@
       endif
     endfor
   endunless
-
 -%}
 
 <div class="option-glare">
   <div class="input-block">
-    <input type="checkbox" id="anti-glare" name="anti-glare" {% if current_is_anti_glare %}checked {% else %}{% unless anti_glare_variant %}disabled{% endunless %}{% endif %}>
-    <label for="anti-glare"> </label>
+    <input
+      type="checkbox"
+      id="anti-glare"
+      name="anti-glare"
+      {% if current_is_anti_glare %}
+        checked
+      {% else %}
+        {%- unless anti_glare_variant %}disabled{% endunless -%}
+      {% endif %}
+    >
+    <label for="anti-glare">
+      <span class="visually-hidden">Anti-glare option</span>
+    </label>
   </div>
   <div id="glare-price-{{ section.id }}" class="glare-price">
     {% unless glare_variant == false %}
@@ -176,4 +189,3 @@
     </div>
   </div>
 </noscript>
-  
