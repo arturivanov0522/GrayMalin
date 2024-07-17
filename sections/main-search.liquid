@@ -96,17 +96,11 @@
   }
 {%- endstyle -%}
 
-{%-
-  render 'page-header',
-  image: shop.metafields.global.search_img.value,
-  title: 'Search',
-  subheader: false
--%}
+{%- render 'page-header', image: shop.metafields.global.search_img.value, title: 'Search', subheader: false -%}
 
 {% paginate search.results by 24 %}
   <div class="template-search{% unless search.performed and search.results_count > 0 %} template-search--empty{% endunless %} section-{{ section.id }}-padding">
     <div class="template-search__header page-width{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
-
       <div class="search-container">
         <div class="search-field">
           <form action="{{ routes.search_url }}" method="get" role="search" class="search">
@@ -131,7 +125,9 @@
                   spellcheck="false"
                 {%- endif -%}
               >
-              {% comment %}<label class="field__label" for="Search-In-Template">{{ 'general.search.search' | t }}</label>{% endcomment %}
+              <label class="field__label visually-hidden" for="Search-In-Template">
+                {{- 'general.search.search' | t -}}
+              </label>
               <input name="options[prefix]" type="hidden" value="last">
 
               {%- if is_product_search == true -%}
@@ -150,16 +146,33 @@
                 </svg>
               </button>
               <button type="submit" class="search__button field__button" aria-label="{{ 'general.search.search' | t }}">
-                <svg class="search-icon" width="14" height="16" viewBox="0 0 14 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10.3474 5.48619C10.3474 8.17095 8.17095 10.3474 5.48619 10.3474C2.80143 10.3474 0.625 8.17095 0.625 5.48619C0.625 2.80143 2.80143 0.625 5.48619 0.625C8.17095 0.625 10.3474 2.80143 10.3474 5.48619Z" stroke="#3E4856" stroke-width="1.25"></path><path d="M8.40625 9.51318L13.0006 14.8913" stroke="#3E4856" stroke-width="1.25"></path></svg>
+                <svg
+                  class="search-icon"
+                  width="14"
+                  height="16"
+                  viewBox="0 0 14 16"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path d="M10.3474 5.48619C10.3474 8.17095 8.17095 10.3474 5.48619 10.3474C2.80143 10.3474 0.625 8.17095 0.625 5.48619C0.625 2.80143 2.80143 0.625 5.48619 0.625C8.17095 0.625 10.3474 2.80143 10.3474 5.48619Z" stroke="#3E4856" stroke-width="1.25"></path><path d="M8.40625 9.51318L13.0006 14.8913" stroke="#3E4856" stroke-width="1.25"></path>
+                </svg>
               </button>
             </div>
           </form>
         </div>
       </div>
 
-      <div class="cb-nav-items-container" >
-        <span><a class="link cb-search-nav-item{% if is_product_search %} active{% endif %}" href="{{ search_url }}" >Photography & Products</a></span>
-        <span><a class="link cb-search-nav-item{% if is_article_search %} active{% endif %}" href="{{ search_art_url }}">Lifestyle Content</a></span>
+      <div class="cb-nav-items-container">
+        <span
+          ><a class="link cb-search-nav-item{% if is_product_search %} active{% endif %}" href="{{ search_url }}"
+            >Photography & Products</a
+          ></span
+        >
+        <span
+          ><a class="link cb-search-nav-item{% if is_article_search %} active{% endif %}" href="{{ search_art_url }}"
+            >Lifestyle Content</a
+          ></span
+        >
       </div>
 
       {%- if search.performed -%}
@@ -258,44 +271,38 @@
               %}
             </aside>
 
-
-
-
-
-
-
-
-
-
-
             <div class="filter-sort-section">
               <div id="FacetFiltersFormMobile" class="filter-sort-container">
-                <details-modal class="collection-modal-block js-collection-modal-block modal-filter" style="display: flex;">
+                <details-modal
+                  class="collection-modal-block js-collection-modal-block modal-filter"
+                  style="display: flex;"
+                >
                   <details>
                     <summary
                       class="header__icon header__icon--search header__icon--summary focus-inset modal__toggle"
                       aria-haspopup="dialog"
                       aria-label="Filters"
                     >
-                  <span>
-                    {% render 'icon-hamburger' %}
-                    {% render 'icon-close' %}
-                  </span>
+                      <span>
+                        {% render 'icon-hamburger' %}
+                        {% render 'icon-close' %}
+                      </span>
                       <span class="filter-title">Filters</span>
                       <div class="product-count__text text-body">
                         <span id="ProductCount" class="ProductCount">
-
                           {%- if search.results_count -%}
-                            {{ 'templates.search.results_with_count' | t: terms: search.terms, count: search.results_count }}
+                            {{
+                              'templates.search.results_with_count'
+                              | t: terms: search.terms, count: search.results_count
+                            }}
                           {%- elsif search.products_count == search.all_products_count -%}
                             {{ 'products.facets.product_count_simple' | t: count: search.products_count }}
                           {%- else -%}
                             {{
-                            'products.facets.product_count'
-                            | t: product_count: search.products_count, count: search.all_products_count
+                              'products.facets.product_count'
+                              | t: product_count: search.products_count, count: search.all_products_count
                             }}
                           {%- endif -%}
-
                         </span>
                       </div>
                     </summary>
@@ -311,7 +318,6 @@
                         class="collection-modal-content js-collection-modal-content"
                         tabindex="-1"
                       >
-
                         {% render 'fiters-drawer',
                           results: search,
                           enable_filtering: section.settings.enable_filtering,
@@ -320,61 +326,63 @@
                           paginate: paginate
                         %}
                       </div>
-
-
                     </div>
                   </details>
                   <span class="small-hide desktop-filter-pills">
-                  <form id="FacetFiltersPillsForm" class="facets__form FacetFiltersPillsForm FacetFiltersPillsForm-desktop">
-                    <div class="active-facets active-facets-desktop">
-                      {%- for filter in search.filters -%}
-                        {%- for value in filter.active_values -%}
-                          <facet-remove>
-                            <a href="{{ value.url_to_remove }}" class="active-facets__button active-facets__button--light">
-                              <span class="active-facets__button-inner button button--tertiary">
-                                {{ filter.label }}: {{ value.label | escape }}
-                                {% render 'icon-close-small' %}
-                                <span class="visually-hidden">{{ 'products.facets.clear_filter' | t }}</span>
-                              </span>
-                            </a>
-                          </facet-remove>
+                    <form
+                      id="FacetFiltersPillsForm"
+                      class="facets__form FacetFiltersPillsForm FacetFiltersPillsForm-desktop"
+                    >
+                      <div class="active-facets active-facets-desktop">
+                        {%- for filter in search.filters -%}
+                          {%- for value in filter.active_values -%}
+                            <facet-remove>
+                              <a
+                                href="{{ value.url_to_remove }}"
+                                class="active-facets__button active-facets__button--light"
+                              >
+                                <span class="active-facets__button-inner button button--tertiary">
+                                  {{ filter.label }}: {{ value.label | escape }}
+                                  {% render 'icon-close-small' %}
+                                  <span class="visually-hidden">{{ 'products.facets.clear_filter' | t }}</span>
+                                </span>
+                              </a>
+                            </facet-remove>
+                          {%- endfor -%}
                         {%- endfor -%}
-
-                      {%- endfor -%}
-                      <facet-remove class="active-facets__button-wrapper">
-                        <a href="{{ search.url }}" class="active-facets__button-remove underlined-link">
-                          <span>{{ 'products.facets.clear_all' | t }}</span>
-                        </a>
-                      </facet-remove>
-                    </div>
-                  </form>
-                </span>
+                        <facet-remove class="active-facets__button-wrapper">
+                          <a href="{{ search.url }}" class="active-facets__button-remove underlined-link">
+                            <span>{{ 'products.facets.clear_all' | t }}</span>
+                          </a>
+                        </facet-remove>
+                      </div>
+                    </form>
+                  </span>
                 </details-modal>
 
                 <details-modal class="collection-modal-block sort-modal">
                   <details>
                     <summary
-                            class="header__icon--search header__icon--summary focus-inset modal__toggle"
-                            aria-haspopup="dialog"
-                            aria-label="Sort"
+                      class="header__icon--search header__icon--summary focus-inset modal__toggle"
+                      aria-haspopup="dialog"
+                      aria-label="Sort"
                     >
                       <span class="filter-title">Sort</span>
                       <span>
-                    {% render 'icon-arrow' %}
-                  </span>
-
+                        {% render 'icon-arrow' %}
+                      </span>
                     </summary>
                     <div
-                            class="modal__content gradient"
-                            role="dialog"
-                            aria-modal="true"
-                            aria-label="Sort"
+                      class="modal__content gradient"
+                      role="dialog"
+                      aria-modal="true"
+                      aria-label="Sort"
                     >
                       <div class="modal-overlay"></div>
 
                       <div
-                              class="collection-modal-content"
-                              tabindex="-1"
+                        class="collection-modal-content"
+                        tabindex="-1"
                       >
                         <div class="sort-content">
                           {%- liquid
@@ -393,10 +401,11 @@
                               <a
                                 href="{{ results_url | append: option.value }}"
                                 data-value="{{ option.value | escape }}"
-                                class="link
-                                {% if option.value == sort_by %}
-                                  selected
-                                {% endif %}
+                                class="
+                                  link
+                                  {% if option.value == sort_by %}
+                                    selected
+                                  {% endif %}
                                 "
                               >
                                 {{ option.name | escape }}
@@ -405,20 +414,11 @@
                           {%- endfor -%}
                         </div>
                       </div>
-
                     </div>
                   </details>
                 </details-modal>
               </div>
             </div>
-
-
-
-
-
-
-
-
           {%- endif -%}
         {%- endif -%}
 
@@ -466,7 +466,7 @@
 
                     {%- liquid
                       assign is_framing = false
-                      if item.metafields['Photography Data']['Orientation']
+                      if item.metafields['Photography Data'].Orientation
                         assign is_framing = true
                       endif
                     -%}
@@ -483,45 +483,45 @@
                         data-cascade
                         style="--animation-order: {{ forloop.index }};"
                       >
-                      {%- case item.object_type -%}
-                        {%- when 'product' -%}
-                          {%- liquid
-                            assign is_vertical = false
-                            if item.metafields['Photography Data']['Orientation']
-                              if item.metafields['Photography Data']['Orientation'] == 'vertical'
-                                assign is_vertical = true
+                        {%- case item.object_type -%}
+                          {%- when 'product' -%}
+                            {%- liquid
+                              assign is_vertical = false
+                              if item.metafields['Photography Data'].Orientation
+                                if item.metafields['Photography Data'].Orientation == 'vertical'
+                                  assign is_vertical = true
+                                endif
                               endif
-                            endif
 
-                            assign arrangement = 'default'
-                            if item.metafields['Photography Data']['Panel Arrangement']
-                              assign arrangement = item.metafields['Photography Data']['Panel Arrangement']
-                            endif
-                          -%}
-                          {% render 'card-product',
-                            card_product: item,
-                            media_aspect_ratio: section.settings.image_ratio,
-                            image_shape: section.settings.image_shape,
-                            show_secondary_image: section.settings.show_secondary_image,
-                            show_vendor: section.settings.show_vendor,
-                            show_rating: section.settings.show_rating,
-                            lazy_load: lazy_load,
-                            show_quick_add: true,
-                            section_id: section.id,
-                            vertical_image: is_vertical,
-                            arrangement: arrangement
-                          %}
-                        {%- when 'article' -%}
-                          {% render 'article-card',
-                            article: item,
-                            show_image: true,
-                            show_date: section.settings.article_show_date,
-                            show_author: section.settings.article_show_author,
-                            show_badge: false,
-                            media_aspect_ratio: 1,
-                            lazy_load: lazy_load
-                          %}
-                      {%- endcase -%}
+                              assign arrangement = 'default'
+                              if item.metafields['Photography Data']['Panel Arrangement']
+                                assign arrangement = item.metafields['Photography Data']['Panel Arrangement']
+                              endif
+                            -%}
+                            {% render 'card-product',
+                              card_product: item,
+                              media_aspect_ratio: section.settings.image_ratio,
+                              image_shape: section.settings.image_shape,
+                              show_secondary_image: section.settings.show_secondary_image,
+                              show_vendor: section.settings.show_vendor,
+                              show_rating: section.settings.show_rating,
+                              lazy_load: lazy_load,
+                              show_quick_add: true,
+                              section_id: section.id,
+                              vertical_image: is_vertical,
+                              arrangement: arrangement
+                            %}
+                          {%- when 'article' -%}
+                            {% render 'article-card',
+                              article: item,
+                              show_image: true,
+                              show_date: section.settings.article_show_date,
+                              show_author: section.settings.article_show_author,
+                              show_badge: false,
+                              media_aspect_ratio: 1,
+                              lazy_load: lazy_load
+                            %}
+                        {%- endcase -%}
                       </div>
                     </li>
                   {%- endfor -%}

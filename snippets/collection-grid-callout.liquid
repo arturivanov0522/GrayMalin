@@ -1,79 +1,82 @@
 <li
-    id="Slide-{{ section.id }}-{{ forloop.index }}"
-    class="multicolumn-list__item cb-image-overlay grid__item {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
-    {% if settings.animations_reveal_on_scroll %}
-        data-cascade
-        style="--animation-order: {{ forloop.index }};"
-    {% endif %}
+  id="Slide-{{ section.id }}-{{ forloop.index }}"
+  class="multicolumn-list__item cb-image-overlay grid__item {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+  {% if settings.animations_reveal_on_scroll %}
+    data-cascade
+    style="--animation-order: {{ forloop.index }};"
+  {% endif %}
 >
-    {%- liquid
-        assign full_width = '100vw'
-        assign widths = '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
+  {%- liquid
+    assign full_width = '100vw'
+    assign widths = '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
 
-        assign fetch_priority = 'auto'
-    -%}
+    assign fetch_priority = 'auto'
+  -%}
 
-    {% if grid_callout.button_url != blank %}
-        <a class="hidden_url" href="{{ grid_callout.button_url  }}"></a>
+  {% if grid_callout.button_url != blank %}
+    <a
+      class="hidden_url"
+      href="{{ grid_callout.button_url  }}"
+      aria-label="Navigate to {{ grid_callout.button_url }}"
+    ></a>
+  {% endif %}
+
+  <div
+    id="Banner-{{ forloop.index }}"
+    class="banner banner--content-align-center banner--content-align-mobile-center banner--medium scroll-trigger animate--fade-in"
+  >
+    {%- if grid_callout.image.value != blank -%}
+      <div class="banner__media media{% if grid_callout.image.value == blank %} placeholder{% endif %} scroll-trigger animate--fade-in">
+        {%- liquid
+          assign image_height = grid_callout.image.value.width | divided_by: grid_callout.image.value.aspect_ratio
+          assign image_class = 'banner__media-image-full'
+          assign sizes = full_width
+        -%}
+        {{
+          grid_callout.image.value
+          | image_url: width: 1500
+          | image_tag:
+            width: section.settings.image.width,
+            height: image_height,
+            class: image_class,
+            sizes: sizes,
+            widths: widths,
+            fetchpriority: fetch_priority
+        }}
+      </div>
+    {%- endif -%}
+
+    {% if grid_callout.title != blank %}
+      <div class="banner__content banner__content--middle-center page-width">
+        <div class="banner__box content-container content-container--full-width-mobile color-{{ color_scheme }} gradient">
+          <div class="banner-box-content">
+            {% if grid_callout.eyebrow != blank %}
+              <div class="banner__text rte subtitle">
+                <p>{{ grid_callout.eyebrow }}</p>
+              </div>
+            {% endif %}
+            {% if grid_callout.title != blank %}
+              <h2
+                class="banner__heading inline-richtext h1"
+              >
+                {{ grid_callout.title }}
+              </h2>
+            {% endif %}
+            {% if grid_callout.button_text != blank %}
+              <a
+                {% if grid_callout.button_url == blank %}
+                  role="link" aria-disabled="true"
+                {% else %}
+                  href="{{ grid_callout.button_url }}"
+                {% endif %}
+                class="button button--secondary"
+              >
+                {{- grid_callout.button_text | escape -}}
+              </a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
     {% endif %}
-
-    <div
-        id="Banner-{{ forloop.index }}"
-        class="banner banner--content-align-center banner--content-align-mobile-center banner--medium scroll-trigger animate--fade-in"
-    >
-        {%- if grid_callout.image.value != blank -%}
-            <div class="banner__media media{% if grid_callout.image.value == blank %} placeholder{% endif %} scroll-trigger animate--fade-in">
-                {%- liquid
-                    assign image_height = grid_callout.image.value.width | divided_by: grid_callout.image.value.aspect_ratio
-                    assign image_class = 'banner__media-image-full'
-                    assign sizes = full_width
-                -%}
-                {{
-                    grid_callout.image.value
-                    | image_url: width: 1500
-                    | image_tag:
-                    width: section.settings.image.width,
-                    height: image_height,
-                    class: image_class,
-                    sizes: sizes,
-                    widths: widths,
-                    fetchpriority: fetch_priority
-                }}
-            </div>
-        {%- endif -%}
-
-        {% if grid_callout.title != blank %}
-            <div class="banner__content banner__content--middle-center page-width">
-                <div class="banner__box content-container content-container--full-width-mobile color-{{ color_scheme }} gradient">
-                    <div class="banner-box-content">
-                        {% if  grid_callout.eyebrow != blank %}
-                            <div class="banner__text rte subtitle">
-                                <p>{{ grid_callout.eyebrow }}</p>
-                            </div>
-                        {% endif %}
-                        {% if  grid_callout.title != blank %}
-                            <h2
-                                class="banner__heading inline-richtext h1"
-                            >
-                                {{ grid_callout.title }}
-                            </h2>
-                        {% endif %}
-                        {% if grid_callout.button_text != blank %}
-                                <a
-                                        {% if grid_callout.button_url == blank %}
-                                            role="link" aria-disabled="true"
-                                        {% else %}
-                                            href="{{ grid_callout.button_url }}"
-                                        {% endif %}
-                                        class="button button--secondary"
-                                >
-                                    {{- grid_callout.button_text | escape -}}
-                                </a>
-                        {% endif %}
-                    </div>
-                </div>
-            </div>
-        {% endif %}
-    </div>
+  </div>
 </li>
-
