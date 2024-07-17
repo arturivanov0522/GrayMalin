@@ -5178,9 +5178,13 @@ details[open] .modal-overlay:after {
 
 .section-header.shopify-section-group-header-group .secondary-announcement-bar-section {
   order: 3;
-  padding-top: 5px;
-  padding-bottom: 5px;
 }
+
+.section-header.shopify-section-group-header-group .secondary-announcement-bar-section .announcement-bar__message.secondary p {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
 
 .section-header.shopify-section-group-header-group .secondary-announcement-bar-section .announcement-bar__message p {
   text-decoration-line: underline;
