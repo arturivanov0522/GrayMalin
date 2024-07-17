@@ -44,7 +44,8 @@
   -%}
   {%- if section.blocks.size > 0
     or section.settings.newsletter_enable
-    or section.settings.show_social and has_social_icons == true
+    or section.settings.show_social
+    and has_social_icons == true
     or section.settings.enable_follow_on_shop
   -%}
     {%- unless only_empty_brand -%}
@@ -103,15 +104,14 @@
                   {%- when 'newsletter_column' -%}
                     <div class="newsletter_column">
                       {% if block.settings.title != blank %}
-                        <h2>{{ block.settings.title  }}</h2>
+                        <h2>{{ block.settings.title }}</h2>
                       {% endif %}
                       {% if block.settings.subtext != blank %}
                         <div class="newsletter-subheading antia">
-                          {{ block.settings.subtext  }}
+                          {{ block.settings.subtext }}
                         </div>
                       {% endif %}
-                      {%-
-                        liquid
+                      {%- liquid
                         assign class = 'newsletter-form ' | append: js_class
                         assign namespace = namespace | default: ''
                         assign form_id = 'contact-form-' | append: namespace
@@ -119,21 +119,36 @@
                         assign submit_button_text = submit_button_text | default: submit_button_text_default
                         assign label = 'newsletter-form.email.label' | t
                         assign placeholder = 'Email'
-                        assign klaviyo_id= 'Yz5baA'
+                        assign klaviyo_id = 'Yz5baA'
                       -%}
-                      <form id="email_signup"
+                      <form
+                        id="email_signup"
                         class="signupform klaviyo_gdpr_embed_{{ klaviyo_id }} email-capture__form newsletter-form-container"
                         action="//manage.kmail-lists.com/subscriptions/subscribe"
                         data-ajax-submit="//manage.kmail-lists.com/ajax/subscriptions/subscribe"
                         method="GET"
-                        target="_blank" novalidate="novalidate"
+                        target="_blank"
+                        novalidate="novalidate"
                       >
                         <input type="hidden" name="g" value="{{ klaviyo_id }}">
                         <input type="hidden" name="$fields" value="$consent">
                         <input type="hidden" name="$list_fields" value="$consent">
 
                         <div class="newsletter-group field footer-block__heading">
-                          <input type="email" id="k_id_email" class="field__input email-capture__input" placeholder="Email Address" required="" value="" name="email" pattern="^([a-zA-Z0-9_\-\+\.]+)@([a-zA-Z0-9_\-\.]+)\.([a-zA-Z]{2,9})$" aria-required="true" autocapitalize="off" autocomplete="email">
+                          <label for="k_id_email" class="visually-hidden">Email</label>
+                          <input
+                            type="email"
+                            id="k_id_email"
+                            class="field__input email-capture__input"
+                            placeholder="Email Address"
+                            required=""
+                            value=""
+                            name="email"
+                            pattern="^([a-zA-Z0-9_\-\+\.]+)@([a-zA-Z0-9_\-\.]+)\.([a-zA-Z]{2,9})$"
+                            aria-required="true"
+                            autocapitalize="off"
+                            autocomplete="email"
+                          >
                           <button type="submit" class="button button--primary">Subscribe</button>
                         </div>
                         <div class="klaviyo_messages">
@@ -142,20 +157,25 @@
                         </div>
                         {% if block.settings.agree != blank %}
                           <div class="option-glare">
-                          <span class="newsletter-agree-label input-block">
-                            
-                              <input id="confirm" name="confirm" type="checkbox" required class="styled-checkbox" aria-describedby="confirm-button" value="false">
+                            <span class="newsletter-agree-label input-block">
+                              <input
+                                id="confirm"
+                                name="confirm"
+                                type="checkbox"
+                                required
+                                class="styled-checkbox"
+                                value="false"
+                              >
                               <label for="confirm" class="">
                                 {{ block.settings.agree }}
                               </label>
-                           
-                          </span>
-                        </div>
-                        {% if block.settings.tip != blank %}
-                          <div class="newsletter-tips hidden">
-                              {{ block.settings.tip }}
+                            </span>
                           </div>
-                        {% endif %}
+                          {% if block.settings.tip != blank %}
+                            <div class="newsletter-tips hidden">
+                              {{ block.settings.tip }}
+                            </div>
+                          {% endif %}
                         {% endif %}
                       </form>
                     </div>
@@ -168,7 +188,12 @@
                         <div
                           class="footer-block__image-wrapper"
                         >
-                          <img src="{{ settings.brand_image | image_url }}">
+                          <img
+                            src="{{ settings.brand_image | image_url }}"
+                            width="{{ settings.brand_image.width}}"
+                            height="{{ settings.brand_image.height}}"
+                            alt=""
+                          >
                         </div>
                       {%- endif -%}
                       {%- if settings.brand_headline != blank -%}
