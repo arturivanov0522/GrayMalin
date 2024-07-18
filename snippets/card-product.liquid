@@ -55,6 +55,23 @@
     endfor
   -%}
 
+  {% assign isWholesaleCustomer = false %}
+  {% if customer and customer.tags contains 'wholesale' %}
+    {% assign isWholesaleCustomer = true %}
+  {% endif %}
+
+  {% assign productClass = '' %}
+
+  {% if card_product.tags contains 'Wholesale Only' %}
+    {% unless isWholesaleCustomer %}
+      {% assign productClass = 'wholesale-only-product' %}
+    {% endunless %}
+  {% else %}
+    {% if isWholesaleCustomer %}
+      {% assign productClass = 'non-wholesale-product' %}
+    {% endif %}
+  {% endif %}
+
   <div class="card-wrapper cb-product-card product-card-wrapper underline-links-hover {% if is_private %} private {% endif %} {% if vertical_image %}product-vertical vertical-type-{{ arrangement }} {% else %}horizontal-type-{{ arrangement }} {% endif %} ">
     <div
       class="
@@ -65,6 +82,7 @@
         {% if extend_height %} card--extend-height{% endif %}
         {% if card_product.featured_media == nil and settings.card_style == 'card' %} ratio{% endif %}
         {% if horizontal_class %} card--horizontal{% endif %}
+         {{ productClass }}
       "
       style="--ratio-percent: {{ 1 | divided_by: ratio | times: 100 }}%;"
     >
@@ -449,6 +467,17 @@
           </div>
           <!-- end card-footer -->
         </div>
+
+        {% if customer %}
+          {% if card_product.tags contains 'Wholesale Only' %}
+            {% unless customer.tags contains 'wholesale' %}
+              <p class="wholesale-tag">Wholesale Only</p>
+            {% endunless %}
+          {% elsif customer.tags contains 'wholesale' %}
+            {% unless card_product.tags contains 'Wholesale Only' %}
+            {% endunless %}
+          {% endif %}
+        {% endif %}
 
         <div class="card__badge {{ settings.badge_position }}">
           {%- if card_product.available == false -%}

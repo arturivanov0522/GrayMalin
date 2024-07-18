@@ -66,15 +66,41 @@
         aria-labelledby="predictive-search-products"
       >
         {%- for ds_product in search_ds_products.links -%}
+          {% assign isWholesaleCustomer = false %}
+          {% if customer and customer.tags contains 'wholesale' %}
+            {% assign isWholesaleCustomer = true %}
+          {% endif %}
+
+          {% assign productClass = '' %}
+
+          {% if product.tags contains 'Wholesale Only' %}
+            {% unless isWholesaleCustomer %}
+              {% assign productClass = 'wholesale-cart-button' %}
+            {% endunless %}
+          {% else %}
+            {% if isWholesaleCustomer %}
+              {% assign productClass = 'non-wholesale-cart-button' %}
+            {% endif %}
+          {% endif %}
           <li
             id="predictive-search-option-product-{{ forloop.index }}"
             class="predictive-search__list-item"
             role="option"
             aria-selected="false"
           >
+            {% if customer %}
+              {% if product.tags contains 'Wholesale Only' %}
+                {% unless customer.tags contains 'wholesale' %}
+                  <p class="wholesale-tag">Wholesale Only</p>
+                {% endunless %}
+              {% elsif customer.tags contains 'wholesale' %}
+                {% unless product.tags contains 'Wholesale Only' %}
+                {% endunless %}
+              {% endif %}
+            {% endif %}
             <a
               href="{{ ds_product.url }}"
-              class="predictive-search__item predictive-search__item--link-with-thumbnail link link--text"
+              class="{{ productClass }} predictive-search__item predictive-search__item--link-with-thumbnail link link--text"
               tabindex="-1"
             >
               {%- liquid
