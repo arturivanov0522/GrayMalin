@@ -85,7 +85,7 @@
 
 
               {%- for accordion in metafields.accordion_items.value -%}
-                {%- if accordion.label != blank and accordion.accordion__content != blank -%}
+                {%- if accordion.label != blank and accordion.accordion_content != blank -%}
                   <div class="accordion">
                     <details
                       id="Details-{{ forloop.index }}-{{ section.id }}"
