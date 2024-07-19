@@ -21,8 +21,8 @@
 {%- liquid
   assign subheader = false
 
-  if page.metafields.custom.eyebrow
-    assign subheader = page.metafields.custom.eyebrow
+  if page.metafields.graymalin.eyebrow != blank
+    assign subheader = page.metafields.graymalin.eyebrow
   endif
 -%}
 
@@ -37,10 +37,8 @@
   <div class="page-sidebar">
     <div class="sidebar-container">
     <div class="sidebar-title">
-      {%- if page.metafields.custom.sidebar_title -%}
-        {{ page.metafields.custom.sidebar_title }}
-      {%- else -%}
-        Sidebar
+      {%- if page.metafields.graymalin.sidebar_title != blank -%}
+        {{ page.metafields.graymalin.sidebar_title }}
       {%- endif -%}
     </div>
     <div class="sidebar-content">
@@ -55,7 +53,7 @@
 
             {%- for accordion in metafields.accordion_items.value -%}
               {% if page.handle == 'design-trade' or page.handle == 'guest-services'%}
-              {%- if accordion.label != blank and accordion.content != blank -%}
+              {%- if accordion.label != blank and accordion.accordion_content != blank -%}
                 <div class="accordion hidden-1280">
                   <details
                     id="Details-{{ forloop.index }}-{{ section.id }}"
@@ -87,7 +85,7 @@
 
 
               {%- for accordion in metafields.accordion_items.value -%}
-                {%- if accordion.label != blank and accordion.content != blank -%}
+                {%- if accordion.label != blank and accordion.accordion__content != blank -%}
                   <div class="accordion">
                     <details
                       id="Details-{{ forloop.index }}-{{ section.id }}"
@@ -109,7 +107,7 @@
                         role="region"
                         aria-labelledby="Summary-{{ forloop.index }}-{{ section.id }}"
                       >
-                        {{ accordion.content }}
+                        {{ accordion.accordion_content }}
                       </div>
                     </details>
                   </div>
