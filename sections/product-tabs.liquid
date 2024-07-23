@@ -34,28 +34,28 @@
           assign has_matt_border_size = false
           assign has_dimensions_care = false
 
-          if pdp_information_module.product_information != blank and pdp_information_module.product_information != ''
+          if pdp_information_module.product_information_content != blank and pdp_information_module.product_information_content != ''
             assign has_product_information = true
           endif
-          if pdp_information_module.shipping_policy != blank and pdp_information_module.shipping_policy != ''
+          if pdp_information_module.shipping_policy_content != blank and pdp_information_module.shipping_policy_content != ''
             assign has_shipping_policy = true
           endif
-          if pdp_information_module.return_policy != blank and pdp_information_module.return_policy != ''
+          if pdp_information_module.return_policy_content != blank and pdp_information_module.return_policy_content != ''
             assign has_return_policy = true
           endif
-          if pdp_information_module.frame_details != blank and pdp_information_module.frame_details != ''
+          if pdp_information_module.frame_details_content != blank and pdp_information_module.frame_details_content != ''
             assign has_frame_details = true
           endif
-          if pdp_information_module.custom_framing != blank and pdp_information_module.custom_framing != ''
+          if pdp_information_module.custom_framing_content != blank and pdp_information_module.custom_framing_content != ''
             assign has_custom_framing = true
           endif
-          if pdp_information_module.total_frame_size != blank and pdp_information_module.total_frame_size != ''
+          if pdp_information_module.total_frame_size_content != blank and pdp_information_module.total_frame_size_content != ''
             assign has_total_frame_size = true
           endif
-          if pdp_information_module.matt_border_size != blank and pdp_information_module.matt_border_size != ''
+          if pdp_information_module.matt_border_size_content != blank and pdp_information_module.matt_border_size_content != ''
             assign has_matt_border_size = true
           endif
-          if pdp_information_module.dimensions_care != blank and pdp_information_module.dimensions_care != ''
+          if pdp_information_module.dimensions_care_content != blank and pdp_information_module.dimensions_care_content != ''
             assign has_dimensions_care = true
           endif
         -%}
@@ -134,7 +134,7 @@
               <p>{{ product.description }}</p>
             {%- endif -%}
             {%- if has_product_information == true -%}
-              <p>{{ pdp_information_module.product_information | metafield_tag }}</p>
+              <p>{{ pdp_information_module.product_information_content | metafield_tag }}</p>
             {%- endif -%}
           </div>
         {%- endif -%}
@@ -152,16 +152,16 @@
             aria-hidden="true"
           >
             {%- if has_frame_details == true -%}
-              <p>{{ pdp_information_module.frame_details | metafield_tag }}</p>
+              <p>{{ pdp_information_module.frame_details_content | metafield_tag }}</p>
             {%- endif -%}
             {%- if has_total_frame_size == true -%}
-              <p>{{ pdp_information_module.total_frame_size | metafield_tag }}</p>
+              <p>{{ pdp_information_module.total_frame_size_content | metafield_tag }}</p>
             {%- endif -%}
             {%- if has_matt_border_size == true -%}
-              <p>{{ pdp_information_module.matt_border_size | metafield_tag }}</p>
+              <p>{{ pdp_information_module.matt_border_size_content | metafield_tag }}</p>
             {%- endif -%}
             {%- if has_custom_framing == true -%}
-              <p>{{ pdp_information_module.custom_framing | metafield_tag }}</p>
+              <p>{{ pdp_information_module.custom_framing_content | metafield_tag }}</p>
             {%- endif -%}
           </div>
         {%- endif -%}
@@ -174,7 +174,7 @@
             aria-labelledby="tab-dimensions-care-button"
             aria-hidden="true"
           >
-            {{ pdp_information_module.dimensions_care | metafield_tag }}
+            {{ pdp_information_module.dimensions_care_content | metafield_tag }}
           </div>
         {%- endif -%}
 
@@ -187,10 +187,10 @@
             aria-hidden="true"
           >
             {%- if has_shipping_policy -%}
-              <p>{{ pdp_information_module.shipping_policy | metafield_tag }}</p>
+              <p>{{ pdp_information_module.shipping_policy_content | metafield_tag }}</p>
             {%- endif -%}
             {%- if has_return_policy -%}
-              <p>{{ pdp_information_module.return_policy | metafield_tag }}</p>
+              <p>{{ pdp_information_module.return_policy_content | metafield_tag }}</p>
             {%- endif -%}
           </div>
         {%- endif -%}
