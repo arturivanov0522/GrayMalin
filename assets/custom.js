@@ -579,7 +579,7 @@
             breakpoint: 767,
             settings: {
               centerMode: true,
-              centerPadding: '30px',              
+              centerPadding: '30px',
               slidesToShow: 1,
               dots: false,
               arrows: false
