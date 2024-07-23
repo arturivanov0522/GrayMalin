@@ -1,7 +1,7 @@
 {%- assign metafields = article.metafields.graymalin -%}
 {%- assign metafields_custom = article.metafields.custom -%}
 {{ 'section-blog-post.css' | asset_url | stylesheet_tag }}
-<header class="main-top-section">
+<header class="main-top-section"> 
   <ul class="post-list">
     {%- if metafields.stay -%}
       <li><a href="#stay">Stay</a></li>
@@ -117,7 +117,11 @@
   <div class="">
     {%- if metafields.stay -%}
       <div id="stay" class="">
-        {% render 'travel-guide-items', title: 'Stay', text: metafields.stay_description, items: metafields.stay %}
+        {% render 'travel-guide-items',
+          title: 'Stay',
+          text: metafields.stay_description,
+          items: metafields.stay
+        %}
       </div>
     {%- endif -%}
 
