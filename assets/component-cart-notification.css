@@ -15,7 +15,8 @@
   padding: 2.5rem 3.5rem;
   position: absolute;
   right: 0;
-  transform: translateY(-100%);
+  transform: translate(-50%, -50%);
+  opacity: 0;
   visibility: hidden;
   width: 100%;
   box-shadow: var(--popup-shadow-horizontal-offset) var(--popup-shadow-vertical-offset) var(--popup-shadow-blur-radius)
@@ -58,8 +59,7 @@
 }
 
 .cart-notification.active {
-  transform: translateY(0);
-  transition: transform var(--duration-default) ease, visibility 0s;
+  transition: opacity var(--duration-default) ease, visibility 0s;
   visibility: visible;
 }
 
