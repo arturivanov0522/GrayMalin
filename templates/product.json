@@ -34,13 +34,21 @@
             "show_dynamic_checkout": false,
             "show_gift_card_recipient": true
           }
+        },
+        "pre_order_GPPtdW": {
+          "type": "pre-order",
+          "settings": {
+            "pre-order-text": "<p>Click to Pre-Order from one of the shops below:<\/p>",
+            "pre_order_image1": "shopify:\/\/shop_images\/bam.png"
+          }
         }
       },
       "block_order": [
         "title",
         "price",
         "variant_picker",
-        "buy_buttons"
+        "buy_buttons",
+        "pre_order_GPPtdW"
       ],
       "settings": {
         "enable_sticky_info": true,
@@ -50,7 +58,7 @@
         "media_fit": "contain",
         "gallery_layout": "thumbnail_slider",
         "media_position": "left",
-        "image_zoom": "lightbox",
+        "image_zoom": false,
         "mobile_thumbnails": "hide",
         "hide_variants": true,
         "enable_video_looping": false,
