@@ -2,6 +2,20 @@
   "Klaviyo Embed"
 {% endcomment %}
 
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
 {% if section.settings.klaviyo_id != blank %}
   <!-- The Klaviyo embed script will go here. Adjust according to your specific needs. -->
   {% comment %}<div class="klaviyo-form-{{ section.settings.klaviyo_id }}"></div>{% endcomment %}
@@ -14,34 +28,70 @@
     assign form_id = 'contact-form-' | append: namespace
     assign submit_button_text_default = 'Subscribe'
     assign submit_button_text = submit_button_text | default: submit_button_text_default
-    assign label = 'newsletter-form.email.label' | t
+    assign label = 'Email'
     assign placeholder = 'Email'
   -%}
 
-  <form id="email_signup"
-        class="signupform klaviyo_styling klaviyo_gdpr_embed_{{ section.settings.klaviyo_id }} email-capture__form"
-        action="//manage.kmail-lists.com/subscriptions/subscribe"
-        data-ajax-submit="//manage.kmail-lists.com/ajax/subscriptions/subscribe"
-        method="GET"
-        target="_blank" novalidate="novalidate">
-    <input type="hidden" name="g" value="{{ section.settings.klaviyo_id }}">
-    <input type="hidden" name="$fields" value="$consent">
-    <input type="hidden" name="$list_fields" value="$consent">
+<div class="section-{{ section.id }}-padding gradient color-{{ section.settings.section_color_scheme }}">
+  <div class="page-width">
+    <div class="klaviyo-wrap">
 
-    <div class="newsletter__controls">
-      <div class="field newsletter__field" data-input-wrapper="">
-
-        <label for="k_id_email" class="field__label visually-hidden sr-only email-capture__label">{{- label -}}</label>
-        <input type="email" id="k_id_email" class="field__input email-capture__input" required="" value="" name="email" placeholder="{{- placeholder -}}" pattern="^([a-zA-Z0-9_\-\+\.]+)@([a-zA-Z0-9_\-\.]+)\.([a-zA-Z]{2,9})$" aria-required="true" autocapitalize="off" autocomplete="email" />
-
-        <div class="klaviyo_messages">
-          <span class="success_message field__message" style="display:none;"></span>
-          <span class="error_message field__message" style="display:none;"></span>
+      {% if section.settings.klaviyo_text != blank %}
+        <div>
+          {{ section.settings.klaviyo_text }}
         </div>
-        <button type="submit" class="button button--auto button--filled newsletter__button">{{- submit_button_text -}}</button>
+      {% endif %}
+      <div class="form-flex">
+        <form id="email_signup"
+              class="signupform klaviyo_styling klaviyo_gdpr_embed_{{ section.settings.klaviyo_id }} email-capture__form"
+              action="//manage.kmail-lists.com/subscriptions/subscribe"
+              data-ajax-submit="//manage.kmail-lists.com/ajax/subscriptions/subscribe"
+              method="GET"
+              target="_blank" novalidate="novalidate">
+          <input type="hidden" name="g" value="{{ section.settings.klaviyo_id }}">
+          <input type="hidden" name="$fields" value="$consent">
+          <input type="hidden" name="$list_fields" value="$consent">
+
+          <div class="newsletter__controls">
+            <div class="field newsletter__field" data-input-wrapper="">
+
+              <label for="k_id_email" class="field__label visually-hidden sr-only email-capture__label">{{- label -}}</label>
+              <input type="email" id="k_id_email" class="field__input email-capture__input" required="" value="" name="email" placeholder="{{- placeholder -}}" pattern="^([a-zA-Z0-9_\-\+\.]+)@([a-zA-Z0-9_\-\.]+)\.([a-zA-Z]{2,9})$" aria-required="true" autocapitalize="off" autocomplete="email" />
+
+              <div class="klaviyo_messages">
+                <span class="success_message field__message" style="display:none;"></span>
+                <span class="error_message field__message" style="display:none;"></span>
+              </div>
+              <button type="submit" class="button button--auto button--filled newsletter__button">{{- submit_button_text -}}</button>
+            </div>
+          </div>
+        </form>
       </div>
+
     </div>
-  </form>
+  </div>
+</div>
+
+  <style>
+  .klaviyo-wrap {
+    margin: 0 auto;
+    max-width: 500px;
+    text-align: center;
+  }
+  .klaviyo-wrap .klaviyo_condensed_styling,
+  .klaviyo-wrap .klaviyo_styling {
+    max-width: 430px;
+  }
+  .form-flex {
+    display: flex;
+    justify-content: center;
+  }
+  .klaviyo-wrap .field__input,
+  .klaviyo-wrap button {
+    height: 50px!important;
+    font-family: var(--font-body-family);
+  }
+  </style>
 
   <script type="text/javascript" src="//www.klaviyo.com/media/js/public/klaviyo_subscribe.js"></script>
 
@@ -65,6 +115,37 @@
   "tag": "section",
   "class": "section",
   "settings": [
+    {
+      "type": "color_scheme",
+      "id": "section_color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "background-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    },
+    {
+      "type": "richtext",
+      "id": "klaviyo_text",
+      "label": "Text Content"
+    },
     {
       "type": "text",
       "id": "klaviyo_id",
