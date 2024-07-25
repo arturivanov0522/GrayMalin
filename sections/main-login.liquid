@@ -6,19 +6,6 @@
     padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
   }
 
-  {% if section.settings.show_header and section.settings.background_image != blank %}
-  .page-header {
-    background-image:linear-gradient( rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7) ), url(
-      {{- section.settings.background_image | image_url: width: 1920 -}}
-    );
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: 50%;
-    padding-top: 32px;
-    padding-bottom: 24px;
-  }
-  {% endif %}
-
   @media screen and (min-width: 750px) {
     .section-{{ section.id }}-padding {
       padding-top: {{ section.settings.padding_top }}px;
@@ -28,10 +15,12 @@
 {%- endstyle -%}
 
 {%- if section.settings.show_header -%}
-  <div class="page-header text-center">
-    <div class="h4">LOGIN</div>
-    <div class="h2">account</div>
-  </div>
+  {%-
+    render 'page-header',
+    image: section.settings.background_image,
+    title: 'Account',
+    subheader: 'Login'
+  -%}
 {%- endif -%}
 
 <div class="cb-auth customer login section-{{ section.id }}-padding">
@@ -215,7 +204,7 @@
           {{ 'customer.create_account.descript4' | t }}
         </li>
       </ul>
-      <a class="button button--dark button--full-width" href="{{ routes.account_register_url }}">
+      <a class="button button--outline button--blue button--full-width" href="{{ routes.account_register_url }}">
         {{ 'customer.create_account.submit' | t }}
       </a>
     </div>
@@ -239,7 +228,7 @@
     {
       "type": "image_picker",
       "id": "background_image",
-      "label": "Background image"
+      "label": "Header image"
     },
     {
       "type": "range",
