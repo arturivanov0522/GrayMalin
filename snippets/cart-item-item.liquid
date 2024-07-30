@@ -22,6 +22,7 @@
                             loading="lazy"
                             width="150"
                             height="{{ 150 | divided_by: item.image.aspect_ratio | ceil }}"
+                            oncontextmenu="return false;"
                         >
                     </div>
                 {% endif %}
@@ -39,6 +40,7 @@
                                         loading="lazy"
                                         width="150"
                                         height="{{ 150 | divided_by: image.aspect_ratio | ceil }}"
+                                        oncontextmenu="return false;"
                                 >
                             {%- endfor -%}
                         </div>
@@ -55,6 +57,7 @@
                                 loading="lazy"
                                 width="150"
                                 height="{{ 150 | divided_by: item.image.aspect_ratio | ceil }}"
+                                oncontextmenu="return false;"
                             >
                         </div>
                     {% endif %}
@@ -73,6 +76,7 @@
                                     loading="lazy"
                                     width="150"
                                     height="{{ 150 | divided_by: image.aspect_ratio | ceil }}"
+                                    oncontextmenu="return false;"
                                 >
                             {%- endfor -%}
                         </div>
@@ -89,6 +93,7 @@
                                 loading="lazy"
                                 width="150"
                                 height="{{ 150 | divided_by: item.image.aspect_ratio | ceil }}"
+                                oncontextmenu="return false;"
                             >
                         </div>
                     {% endif %}
