@@ -22,7 +22,7 @@ class FacetFiltersForm extends HTMLElement {
       FacetFiltersForm.renderPage(searchParams, null, false);
     };
     window.addEventListener('popstate', onHistoryChange);
-  }
+  }  
 
   static toggleActiveFacets(disable = true) {
     document.querySelectorAll('.js-facet-remove').forEach((element) => {
@@ -50,7 +50,7 @@ class FacetFiltersForm extends HTMLElement {
       const filterDataUrl = (element) => element.url === url;
 
       FacetFiltersForm.filterData.some(filterDataUrl)
-        ? FacetFiltersForm.renderSectionFromCache(filterDataUrl, event)
+        ? FacetFiltersForm.renderSectionFromCache(filterDataUrl, event, url)
         : FacetFiltersForm.renderSectionFromFetch(url, event);
     });
 
@@ -67,15 +67,31 @@ class FacetFiltersForm extends HTMLElement {
         FacetFiltersForm.renderProductGridContainer(html);
         FacetFiltersForm.renderProductCount(html);
         if (typeof initializeScrollAnimationTrigger === 'function') initializeScrollAnimationTrigger(html.innerHTML);
+        
+        document.querySelectorAll('.collection .collection-grid-callout').forEach(el => {                        
+          if(url.includes('filter.')){            
+            el.setAttribute('hidden', '');
+          } else {            
+            el.removeAttribute('hidden', '');
+          }           
+        });                
       });
   }
 
-  static renderSectionFromCache(filterDataUrl, event) {
+  static renderSectionFromCache(filterDataUrl, event, url) {
     const html = FacetFiltersForm.filterData.find(filterDataUrl).html;
     FacetFiltersForm.renderFilters(html, event);
     FacetFiltersForm.renderProductGridContainer(html);
     FacetFiltersForm.renderProductCount(html);
     if (typeof initializeScrollAnimationTrigger === 'function') initializeScrollAnimationTrigger(html.innerHTML);
+
+    document.querySelectorAll('.collection .collection-grid-callout').forEach(el => {                    
+      if(url.includes('filter.')){        
+        el.setAttribute('hidden', '');
+      } else {        
+        el.removeAttribute('hidden', '');
+      }          
+    });                
   }
 
   static renderProductGridContainer(html) {
@@ -88,7 +104,7 @@ class FacetFiltersForm extends HTMLElement {
       .querySelectorAll('.scroll-trigger')
       .forEach((element) => {
         // element.classList.add('scroll-trigger--cancel');
-      });
+      });    
   }
 
   static renderProductCount(html) {
@@ -247,7 +263,7 @@ class FacetFiltersForm extends HTMLElement {
   }
 
   onSubmitForm(searchParams, event) {
-    FacetFiltersForm.renderPage(searchParams, event);
+    FacetFiltersForm.renderPage(searchParams, event);    
   }
 
   onSubmitHandler(event) {
@@ -258,7 +274,7 @@ class FacetFiltersForm extends HTMLElement {
     applyButton.forEach(button => {
       button.addEventListener('click', () => {
         const searchParams = this.createSearchParams(event.target.closest('form'));
-        this.onSubmitForm(searchParams, event);
+        this.onSubmitForm(searchParams, event);              
       });
     });
   
@@ -348,11 +364,11 @@ class FacetRemove extends HTMLElement {
       if (event.code.toUpperCase() === 'SPACE') this.closeFilter(event);
     });
   }
-
+  
   closeFilter(event) {
     event.preventDefault();
     const form = this.closest('facet-filters-form') || document.querySelector('facet-filters-form');
-    form.onActiveFilterClick(event);
+    form.onActiveFilterClick(event);    
   }
 }
 
