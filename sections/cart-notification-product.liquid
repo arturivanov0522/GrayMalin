@@ -27,6 +27,7 @@
                         width="500"
                         height="{{ 70 | divided_by: item.image.aspect_ratio | ceil }}"
                         loading="lazy"
+                        oncontextmenu="return false;"
                     >
                 {%- endif -%}
 
@@ -38,6 +39,7 @@
                         width="500"
                         height="{{ 70 | divided_by: img.aspect_ratio | ceil }}"
                         loading="lazy"
+                        oncontextmenu="return false;"
                     >
                 {%- endfor -%}
 
@@ -49,6 +51,7 @@
                         width="500"
                         height="{{ 70 | divided_by: img.aspect_ratio | ceil }}"
                         loading="lazy"
+                        oncontextmenu="return false;"
                     >
                 {%- endfor -%}
 
