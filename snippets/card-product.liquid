@@ -53,6 +53,11 @@
         assign is_private = true
       endif
     endfor
+
+    assign arrangement = 'default'
+    if card_product.metafields['Photography Data']['Panel Arrangement']
+        assign arrangement = card_product.metafields['Photography Data']['Panel Arrangement']
+    endif
   -%}
 
   {% assign isWholesaleCustomer = false %}
