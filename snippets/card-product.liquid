@@ -95,7 +95,7 @@
         class="card__inner {% if settings.card_style == 'standard' %}color-{{ settings.card_color_scheme }} gradient{% endif %}{% if card_product.featured_media or settings.card_style == 'standard' %} sratio{% endif %}"
         style="--ratio-percent: {{ 1 | divided_by: ratio | times: 100 }}%;"
       >
-        <a class="hidden_url" href="{{ card_product.url }}" aria-label="Navigate to {{ card_product.url }}"></a>
+        <a class="hidden_url" href="{{ card_product.url }}" aria-label="Navigate to {{ card_product.url }}" oncontextmenu="return false;"></a>
 
         {%- case arrangement -%}
           {%- when 'default' -%}
@@ -134,6 +134,7 @@
                           {% endunless %}
                           width="{{ card_image.width }}"
                           height="{{ card_image.height }}"
+                          oncontextmenu="return false;"
                         >
                       {%- endif -%}
 
