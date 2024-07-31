@@ -78,6 +78,16 @@
         aria-label="{{ 'general.slider.name' | t }}"
       >
         {%- for product in section.settings.collection.products limit: section.settings.products_to_show -%}
+
+          {%- liquid
+            assign is_vertical = false
+            if product.metafields['Photography Data'].Orientation
+              if product.metafields['Photography Data'].Orientation == 'vertical'
+                assign is_vertical = true
+              endif
+            endif
+          -%}
+
           <li
             id="Slide-{{ section.id }}-{{ forloop.index }}"
             class="grid__item{% if show_mobile_slider or show_desktop_slider %} slider__slide{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
@@ -90,11 +100,14 @@
               card_product: product,
               media_aspect_ratio: section.settings.image_ratio,
               image_shape: section.settings.image_shape,
-              show_secondary_image: section.settings.show_secondary_image,
+              show_secondary_image: false,
               show_vendor: section.settings.show_vendor,
               show_rating: section.settings.show_rating,
+              lazy_load: lazy_load,
               show_quick_add: section.settings.enable_quick_add,
-              section_id: section.id
+              section_id: section.id,
+              vertical_image: is_vertical,
+              arrangement: arrangement
             %}
           </li>
         {%- else -%}
