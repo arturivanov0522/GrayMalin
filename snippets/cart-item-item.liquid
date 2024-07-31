@@ -430,7 +430,8 @@
         {%- render 'loading-spinner' -%}
         <div class="cart-item__price-wrapper cart-font-accent">
             <span class="price price--end">
-              {{ item.price | money }}
+              {% comment %} {{ item.price | money }} {% endcomment %}
+              {{ item.original_price | money }}
             </span>
 
             {%- if item.variant.available and item.unit_price_measurement -%}
@@ -633,7 +634,9 @@
             {%- else -%}
                 <span class="price price--end cart-font-accent">
                     {% comment %} {{ item.original_line_price | money }} {% endcomment %}
-                    {{ item.price | times: item.quantity | money }}
+                    {% comment %} {{ item.price | times: item.quantity | money }} {% endcomment %}
+                    {% comment %} {{ item.original_price | times: item.quantity | money }} {% endcomment %}
+                    {{ item.original_price | money }}
                 </span>
             {%- endif -%}
 
