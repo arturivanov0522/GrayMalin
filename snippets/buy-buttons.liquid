@@ -121,7 +121,23 @@
               {%- if product.selected_or_first_available_variant.available == false or quantity_rule_soldout -%}
                 {{ 'products.product.sold_out' | t }}
               {%- else -%}
-                {{ 'products.product.add_to_cart' | t }}
+                {% if customer %}
+                  {% if customer.tags contains 'wholesale' %}
+                    {% if product.tags contains 'Wholesale Only' %}
+                      {{ 'products.product.add_to_cart' | t }}
+                    {% else %}
+                      Not Available
+                    {% endif %}
+                  {% else %}
+                    {% if product.tags contains 'Wholesale Only' %}
+                      Not Available
+                    {% else %}
+                      {{ 'products.product.add_to_cart' | t }}
+                    {% endif %}
+                  {% endif %}
+                {% else %}
+                  {{ 'products.product.add_to_cart' | t }}
+                {% endif %}
               {%- endif -%}
             </span>
             <span class="cb-current-price">
