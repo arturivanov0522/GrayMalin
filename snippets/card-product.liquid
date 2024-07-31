@@ -390,7 +390,23 @@
                       data-product-url="{{ card_product.url }}"
                     >
                       {% comment %} {{ 'products.product.choose_options' | t }} {% endcomment %}
-                      Quick Shop
+                      {% if customer %}
+                        {% if customer.tags contains 'wholesale' %}
+                          {% if card_product.tags contains 'Wholesale Only' %}
+                            Quick Shop
+                          {% else %}
+                            Not Available
+                          {% endif %}
+                        {% else %}
+                          {% if card_product.tags contains 'Wholesale Only' %}
+                            Not Available
+                          {% else %}
+                            Quick Shop
+                          {% endif %}
+                        {% endif %}
+                      {% else %}
+                        Quick Shop
+                      {% endif %}
                       {%- if horizontal_quick_add -%}
                         <span class="icon-wrap">{% render 'icon-arrow' %}</span>
                       {%- endif -%}
@@ -452,7 +468,23 @@
                       >
                         <span>
                           {%- if card_product.selected_or_first_available_variant.available -%}
-                            {{ 'products.product.add_to_cart' | t }}
+                            {% if customer %}
+                              {% if customer.tags contains 'wholesale' %}
+                                {% if card_product.tags contains 'Wholesale Only' %}
+                                  {{ 'products.product.add_to_cart' | t }}
+                                {% else %}
+                                  Not Available
+                                {% endif %}
+                              {% else %}
+                                {% if card_product.tags contains 'Wholesale Only' %}
+                                  Not Available
+                                {% else %}
+                                  {{ 'products.product.add_to_cart' | t }}
+                                {% endif %}
+                              {% endif %}
+                            {% else %}
+                              {{ 'products.product.add_to_cart' | t }}
+                            {% endif %}
                           {%- else -%}
                             {{ 'products.product.sold_out' | t }}
                           {%- endif -%}
