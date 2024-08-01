@@ -168,6 +168,16 @@
   border: none;
 }
 
+.product-form-flex {
+  display: flex;
+  flex: 0 0 100%;
+  padding: 0;
+  margin: 0 0 1.2rem 0;
+  max-width: 44rem;
+  min-width: fit-content;
+  border: none;
+}
+
 variant-radios,
 variant-selects {
   display: block;
@@ -1613,4 +1623,12 @@ a.product__text {
   .mobile-only {
     display: none;
   }  
+}
+
+.js-cb-framing-swatch-container {
+  order: 1;
+}
+
+.js-cb-framing-swatch-container.print-only {
+  order: 0;
 }
