@@ -397,7 +397,6 @@
           e.preventDefault();
 
           let nextPageUrl = $(this).attr('href');
-          console.log(nextPageUrl);
           $.ajax({
               url: nextPageUrl,
               type: 'GET',
@@ -406,7 +405,7 @@
               }
           })
           .done(function(data) {
-              $('.blog-articles').append($(data).find('.blog-articles').html());
+              $('.cb-blog-articles').append($(data).find('.cb-blog-articles').html());
           });
       });
     
