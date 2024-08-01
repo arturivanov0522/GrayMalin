@@ -170,6 +170,7 @@
   </p>
 {%- endif -%}
 
+{% if option_downcased == 'framing' %}<div class="product-form-flex">{% endif %}
 {%- for value in option.values -%}
   {%- liquid
     assign value_downcased = value | downcase
@@ -192,7 +193,6 @@
       endcase
     endfor
   -%}
-
   {% if option_downcased == 'print size' %}
     {%- liquid
       assign size_class = 'size-large'
@@ -604,7 +604,8 @@
         endif
       endfor
     -%}
-    <span class="js-cb-framing-swatch-container" data-framing_swatch="cb-framing-{{ value }}">
+    
+    <span class="js-cb-framing-swatch-container {{ value | handleize }}" data-framing_swatch="cb-framing-{{ value }}">
       <input
         data-url="{{ url | asset_url }}"
         data-url-ns="{{ url_ns |  asset_url }}"
@@ -636,6 +637,7 @@
       </label>
       <span class="option-title">{{ value | replace: ' Anti-Glare', '' }}</span>
     </span>
+    
   {% else %}
     {%- if block.settings.picker_type == 'button' -%}
       <input
@@ -671,3 +673,4 @@
     {%- endif -%}
   {% endif %}
 {%- endfor -%}
+{% if option_downcased == 'framing' %}</div>{% endif %}
