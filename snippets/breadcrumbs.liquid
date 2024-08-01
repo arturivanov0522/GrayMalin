@@ -1,9 +1,42 @@
 
 {%- case template.name -%}
     {%- when 'product' -%}
-        {%- assign has_breadcrumbs = false -%}
+        {% comment %} {%- assign has_breadcrumbs = false -%} {% endcomment %}
+        {% assign seriesName = product.metafields['Series Data']['Series Name'] | split: '|' %}
 
-        {%- for prd_coll in product.collections -%}
+        {% if product.type == 'photography' %}
+          <div class="breadcrumbs">
+            <div class="bread-item">
+              <a href="/collections/photography">Photography</a>
+            </div>
+            <span>|</span>
+            {% if seriesName %}
+              <div class="bread-item">
+                <a href="/collections/{{ seriesName[0] | handleize }}">{{ seriesName[0] }}</a>
+              </div>
+              <span>|</span>
+            {% endif %}
+            <div class="bread-current">
+              <a>{{ product.title | truncate: 55 }}</a>
+            </div>
+          </div>
+        {% elsif product.type == 'general' %}
+          <div class="breadcrumbs">
+            <div class="bread-item">
+              <a href="/collections/products">Products</a>
+            </div>
+            <span>|</span>
+              <div class="bread-item">
+                <a href="/">Home</a>
+              </div>
+              <span>|</span>
+            <div class="bread-current">
+              <a>{{ product.title | truncate: 55 }}</a>
+            </div>
+          </div>        
+        {% endif %}
+
+        {% comment %} {%- for prd_coll in product.collections -%}
             {%- for menu_item1 in linklists['main-menu'].links -%}
                 {%- if menu_item1.links.size > 0 -%}
                     {%- for menu_item2 in menu_item1.links -%}
@@ -121,7 +154,7 @@
                 </div>
             </div>
             {%- assign has_breadcrumbs = true -%}
-        {%- endif -%}
+        {%- endif -%} {% endcomment %}
 
     {%- when 'collection' -%}
         {%- assign has_breadcrumbs = false -%}
