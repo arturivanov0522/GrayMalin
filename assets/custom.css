@@ -1100,9 +1100,7 @@ html {
   margin: 1rem 0 !important;
 }
 
-.product__title {
-  margin-bottom: -10px !important;
-}
+.product__title {}
 
 .product__title h1 {
   font-size: 22px;
@@ -1193,6 +1191,10 @@ html {
 .product-form__input input[type=radio]+label.frame-option .option-price {
   font-weight: 500;
   text-transform: uppercase;
+}
+
+.product-form__input input[type=radio]+label.frame-option .option-price .orange {
+  color: var(--orange) !important;
 }
 
 .design-tip {
@@ -1702,9 +1704,7 @@ html {
 }
 
 .product .price--on-sale .price__sale {
-  margin-top: 13px;
   display: block !important;
-  margin-bottom: -6px;
 }
 
 .product .price__sale * {
