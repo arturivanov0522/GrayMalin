@@ -1,72 +1,77 @@
 {% comment %}
   "The Gray Malin Difference"
 {% endcomment %}
-<div class="malin-difference-container">
-  <div class="diff-header">
-    {%- if section.settings.headline != blank -%}
-      <span>
-        {{ section.settings.headline }}
-      </span>
-    {%- endif -%}
+{% if product.type == 'photography' %}
+  <div class="difference-padding">
+    <div class="malin-difference-container">
+      <div class="diff-header">
+        {%- if section.settings.headline != blank -%}
+          <span>
+            {{ section.settings.headline }}
+          </span>
+        {%- endif -%}
 
-    {%- if section.settings.image -%}
-      <img
-        loading="lazy"
-        src="{{ section.settings.image | image_url: width: section.settings.image.width }}"
-        alt=""
-        width="{{ section.settings.image.width }}"
-        height="{{ section.settings.image.height | divided_by: section.settings.image.aspect_ratio }}"
-      >
-    {%- endif -%}
-
-    {%- if section.settings.headline2 != blank -%}
-      <span>
-        {{ section.settings.headline2 }}
-      </span>
-    {%- endif -%}
-  </div>
-
-  {%- if section.settings.description != blank -%}
-    <div class="diff-desc">
-      {{ section.settings.description }}
-    </div>
-  {%- endif -%}
-
-  <div class="malin-difference">
-    {%- for block in section.blocks -%}
-      <div class="difference-item {% if block.settings.show_mobile %} show_mobile {% endif %} ">
-        <div class="difference-number">0{{ forloop.index }}</div>
-
-        {%- if block.settings.image -%}
+        {%- if section.settings.image -%}
           <img
             loading="lazy"
-            src="{{ block.settings.image | image_url: width: block.settings.image.width }}"
+            src="{{ section.settings.image | image_url: width: section.settings.image.width }}"
             alt=""
-            width="{{ block.settings.image.width }}"
-            height="{{ block.settings.image.height | divided_by: block.settings.image.aspect_ratio }}"
+            width="{{ section.settings.image.width }}"
+            height="{{ section.settings.image.height | divided_by: section.settings.image.aspect_ratio }}"
           >
         {%- endif -%}
 
-        {%- if block.settings.title != blank -%}
-          <div class="difference-title">
-            {{ block.settings.title }}
-          </div>
+        {%- if section.settings.headline2 != blank -%}
+          <span>
+            {{ section.settings.headline2 }}
+          </span>
         {%- endif -%}
       </div>
-    {%- endfor -%}
-  </div>
 
-  <div class="diff-footer">
-    {%- if section.settings.footer_text != blank -%}
-      <div class="footer-title">{{ section.settings.footer_text }}</div>
-    {%- endif -%}
-    {%- if section.settings.footer_link != blank -%}
-      <a href="{%- if section.settings.footer_link_url != blank -%}  {{ section.settings.footer_link_url }} {%- endif -%}">
-        {{ section.settings.footer_link }}
-      </a>
-    {%- endif -%}
+      {%- if section.settings.description != blank -%}
+        <div class="diff-desc">
+          {{ section.settings.description }}
+        </div>
+      {%- endif -%}
+
+      <div class="malin-difference">
+        {%- for block in section.blocks -%}
+          <div class="difference-item {% if block.settings.show_mobile %} show_mobile {% endif %} ">
+            <div class="difference-number">0{{ forloop.index }}</div>
+
+            {%- if block.settings.image -%}
+              <img
+                loading="lazy"
+                src="{{ block.settings.image | image_url: width: block.settings.image.width }}"
+                alt=""
+                width="{{ block.settings.image.width }}"
+                height="{{ block.settings.image.height | divided_by: block.settings.image.aspect_ratio }}"
+              >
+            {%- endif -%}
+
+            {%- if block.settings.title != blank -%}
+              <div class="difference-title">
+                {{ block.settings.title }}
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+
+      <div class="diff-footer">
+        {%- if section.settings.footer_text != blank -%}
+          <div class="footer-title">{{ section.settings.footer_text }}</div>
+        {%- endif -%}
+        {%- if section.settings.footer_link != blank -%}
+          <a href="{%- if section.settings.footer_link_url != blank -%}  {{ section.settings.footer_link_url }} {%- endif -%}">
+            {{ section.settings.footer_link }}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
   </div>
-</div>
+{% endif %}
+
 {% schema %}
 {
   "name": "The Gray Malin Difference",
