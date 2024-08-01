@@ -50,7 +50,23 @@
   {% endif %}
 </div>
 
-<div class="section-{{ section.id }}-padding gradient ">
+<div class="section-{{ section.id }}-padding gradient">
+  
+  {% comment %} {% if customer %}
+    {% if customer.tags contains 'wholesale' %}
+      I have a wholesale tag
+    {% else %}
+      I do not have a wholesale tag
+    {% endif %}
+    {% if customer.b2b?%}
+      I am b2b
+    {% else %}
+      I am not b2b
+    {% endif %}
+  {% else %}
+    I am not a customer (not logged in or don't even have an account)
+  {% endif %} {% endcomment %}
+
   {%- paginate collection.products by section.settings.products_per_page -%}
     {% comment %} Sort is the first tabbable element when filter type is vertical {% endcomment %}
     {%- if section.settings.enable_sorting and section.settings.filter_type == 'vertical' -%}
