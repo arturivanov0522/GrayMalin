@@ -8125,3 +8125,39 @@ html {
     object-fit: cover;
   }
 }
+
+#blog-load-more {
+  font-family: 'Sainte Colombe';
+  text-transform: capitalize;
+  font-size: 2rem;
+  font-weight: 300;
+  letter-spacing: normal;
+  padding: 20px;
+  border: none!important;
+  transition: all .3s ease-in-out;
+}
+
+#blog-load-more:hover {
+  color: #fff;
+  background: rgb(252, 122, 101, 1);
+}
+
+.cb-blog-articles {
+  margin-bottom: 20px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid rgb(242, 242, 242);
+}
+
+@media (min-width: 769px) {
+  .cb-blog-articles {
+    margin-bottom: 20px;
+    padding-bottom: 30px;
+    border-bottom: none;
+  }
+
+  #blog-load-more {
+    border: 1px solid rgba(242, 242, 242, 1)!important;
+    font-size: 3rem;
+    padding: 28px;
+  }
+}
