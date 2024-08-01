@@ -98,14 +98,16 @@
         </div>
       </div>
 
-      {%- for pdp_announcement in shop.metaobjects.pdp_announcements.values -%}
-        {%- for pa_tag in pdp_announcement.tag.value -%}
-          {%- if product.tags contains pa_tag -%}
-            {% render 'pdp-announcement', announcement: pdp_announcement %}
-            {% break %}
-          {%- endif -%}
+      <div class="mobile-only">
+        {%- for pdp_announcement in shop.metaobjects.pdp_announcements.values -%}
+          {%- for pa_tag in pdp_announcement.tag.value -%}
+            {%- if product.tags contains pa_tag -%}
+              {% render 'pdp-announcement', announcement: pdp_announcement %}
+              {% break %}
+            {%- endif -%}
+          {%- endfor -%}
         {%- endfor -%}
-      {%- endfor -%}
+      </div>
 
       <div class="grid__item product__media-wrapper{% if section.settings.media_position == 'right' %} medium-hide large-up-hide{% endif %}">
         {% render 'product-media-frames', variant_images: variant_images %}
@@ -186,14 +188,16 @@
                   {%- endform -%}
                 </div>
 
-                {%- for pdp_announcement in shop.metaobjects.pdp_announcements.values -%}
-                  {%- for pa_tag in pdp_announcement.tag.value -%}
-                    {%- if product.tags contains pa_tag -%}
-                      {% render 'pdp-announcement', announcement: pdp_announcement %}
-                      {% break %}
-                    {%- endif -%}
+                <div class="desktop-only">
+                  {%- for pdp_announcement in shop.metaobjects.pdp_announcements.values -%}
+                    {%- for pa_tag in pdp_announcement.tag.value -%}
+                      {%- if product.tags contains pa_tag -%}
+                        {% render 'pdp-announcement', announcement: pdp_announcement %}
+                        {% break %}
+                      {%- endif -%}
+                    {%- endfor -%}
                   {%- endfor -%}
-                {%- endfor -%}
+                </div>
 
               {%- when 'inventory' -%}
                 <p
