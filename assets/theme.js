@@ -5461,9 +5461,11 @@ theme.SearchResultsTemplate = (function() {
     ].join('');
   }
   function renderProductPrice(product) {
+    console.log('hey')
     if (!theme.settings.predictiveSearchShowPrice) {
       return '';
     }
+
 
     var accessibilityAnnounceComma = '<span class="visually-hidden">, </span>';
 
