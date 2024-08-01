@@ -471,7 +471,7 @@
                             {% if customer %}
                               {% if customer.tags contains 'wholesale' %}
                                 {% if card_product.tags contains 'Wholesale Only' %}
-                                  {{ 'products.product.add_to_cart' | t }}
+                                  Quick Shop
                                 {% else %}
                                   Not Available
                                 {% endif %}
@@ -479,11 +479,11 @@
                                 {% if card_product.tags contains 'Wholesale Only' %}
                                   Not Available
                                 {% else %}
-                                  {{ 'products.product.add_to_cart' | t }}
+                                  Quick Shop
                                 {% endif %}
                               {% endif %}
                             {% else %}
-                              {{ 'products.product.add_to_cart' | t }}
+                              Quick Shop
                             {% endif %}
                           {%- else -%}
                             {{ 'products.product.sold_out' | t }}
