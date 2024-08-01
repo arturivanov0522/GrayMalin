@@ -46,7 +46,7 @@
       </div>
     {%- endif -%}
 
-    {% if grid_callout.title != blank %}
+    {% if grid_callout.copy != blank %}
       <div class="banner__content banner__content--middle-center page-width">
         <div class="banner__box content-container content-container--full-width-mobile color-{{ color_scheme }} gradient">
           <div class="banner-box-content">
@@ -55,11 +55,11 @@
                 <p>{{ grid_callout.eyebrow }}</p>
               </div>
             {% endif %}
-            {% if grid_callout.title != blank %}
+            {% if grid_callout.copy != blank %}
               <h2
                 class="banner__heading inline-richtext h1"
               >
-                {{ grid_callout.title }}
+                {{ grid_callout.copy }}
               </h2>
             {% endif %}
             {% if grid_callout.button_text != blank %}
