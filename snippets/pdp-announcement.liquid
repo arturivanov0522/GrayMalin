@@ -1,6 +1,26 @@
 
 {%- if announcement.text != blank -%}
-  <div class="{{ announcement.appearance | handleize }}" style="background-color: {{ announcement.background_color }};color: {{ announcement.text_color }};">
+  <div class="{{ announcement.appearance | handleize }}" style="background-color: {{ announcement.background_color }};color: {{ announcement.text_color }}; padding: 3px 35px 3px 10px">
     {{ announcement.text | metafield_tag }}
   </div>
+  <style>
+    .flag {
+      position: relative;
+      display: inline-block;
+    }
+    .flag:before {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 0; 
+      height: 0; 
+      border-top: 16px solid transparent;
+      border-bottom: 16px solid transparent; 
+      border-right: 16px solid white;
+    } 
+    .flag p {
+      margin: 0;
+    }
+  </style>
 {%- endif -%}
