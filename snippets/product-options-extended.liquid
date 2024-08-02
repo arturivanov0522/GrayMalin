@@ -528,6 +528,7 @@
 
             {% if current_variant_current_option.metafields.editions.editionCount
               and current_variant_current_option.metafields.editions.editionCount != 'First'
+              and current_variant_current_option.metafields.editions.editionType == 'Second'
             %}
               <div class="hint-block">
                 <div class="hint" data-hint="some-option-id-01">?</div>
