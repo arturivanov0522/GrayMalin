@@ -13,6 +13,7 @@
     assign fetch_priority = 'auto'
   -%}
 
+
   {% if grid_callout.button_url != blank %}
     <a
       class="hidden_url"
@@ -46,7 +47,7 @@
       </div>
     {%- endif -%}
 
-    {% if grid_callout.copy != blank %}
+    {% if grid_callout.style == 'Box' and grid_callout.copy != blank %}
       <div class="banner__content banner__content--middle-center page-width">
         <div class="banner__box content-container content-container--full-width-mobile color-{{ color_scheme }} gradient">
           <div class="banner-box-content">
