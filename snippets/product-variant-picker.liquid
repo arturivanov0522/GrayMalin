@@ -27,9 +27,11 @@
               <img src="{{ pillow_product.images[4] | img_url: '512x' }}" alt="" style="{{styles_img}}">
             </span>
           {% else %}
-            <a href="{{ pillow_product.url }}" style="{{styles}}">
-              <img src="{{ pillow_product.images[4] | img_url: '512x' }}" alt="" style="{{styles_img}}">
-            </a>
+            {% if pillow_product.images[4] %}
+              <a href="{{ pillow_product.url }}" style="{{styles}}">
+                <img src="{{ pillow_product.images[4] | img_url: '512x' }}" alt="" style="{{styles_img}}">
+              </a>
+            {% endif %}
           {% endif %}
         {%- endfor -%}
       </div>
@@ -50,7 +52,7 @@
         <fieldset class="js product-form__input">
           <legend class="form__label">
             {%- if title_downcased contains 'pillow' and option.name == 'Pillow Types' -%}
-              Select Fabric and Size:
+              
             {%- else -%}
               {{ option.name }}
             {%- endif -%}
