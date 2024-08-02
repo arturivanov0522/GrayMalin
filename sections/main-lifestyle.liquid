@@ -42,7 +42,7 @@
     </div>
 
     {%- if paginate.pages > 1 -%}
-      {% comment %}{%- render 'pagination', paginate: paginate -%}{% endcomment %}
+      {% comment %} {%- render 'pagination', paginate: paginate -%} {% endcomment %}
       <div class="text-center laod-more-container">
         <a id="blog-load-more" class="button button--outline button--dark" href="{{ paginate.next.url }}">
           See More Posts
