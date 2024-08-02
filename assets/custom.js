@@ -401,7 +401,7 @@
               url: nextPageUrl,
               type: 'GET',
               beforeSend: function() {
-                  $('#blog-load-more').remove();
+                  //$('#blog-load-more').remove();
               }
           })
           .done(function(data) {
