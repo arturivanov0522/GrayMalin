@@ -67,7 +67,11 @@
     I am not a customer (not logged in or don't even have an account)
   {% endif %} {% endcomment %}
 
-  {%- paginate collection.products by section.settings.products_per_page -%}
+  {% assign items_per_page = section.settings.products_per_page %}
+  {% if metafields_graymalin.pagination_count %}
+    {% assign items_per_page = metafields_graymalin.pagination_count  %}
+  {% endif %}
+  {%- paginate collection.products by items_per_page -%}
     {% comment %} Sort is the first tabbable element when filter type is vertical {% endcomment %}
     {%- if section.settings.enable_sorting and section.settings.filter_type == 'vertical' -%}
       <facet-filters-form class="facets facets-vertical-sort full-width small-hide no-js-hidden">
@@ -350,40 +354,13 @@
                 data-id="{{ section.id }}"
                 role="list"
               >
+                
                 {%- for product in collection.products -%}
                   {% assign product_loop_index = forloop.index %}
                   {% assign lazy_load = false %}
                   {%- if forloop.index > 2 -%}
                     {%- assign lazy_load = true -%}
                   {%- endif -%}
-
-                  {% comment %}
-                    Logic for collection page callouts goes here.
-                    Compare the current loop index and the callout's grid_position field
-                  {% endcomment %}
-                  {%- for gc in metafields_graymalin.grid_callouts.value -%}
-                    {% assign the_index_position = gc.grid_position %}
-                    {% for gpa in gc.grid_position_assignment.value %}
-                      {%- assign grid_assignment = gpa | split: '|' -%}
-                      {%- assign grid_collection_handle = grid_assignment[0] -%}
-                      {%- assign grid_collection_index = grid_assignment[1] | plus: 0 -%}
-                      {% if grid_collection_handle == collection.handle and grid_collection_index != the_index_position %}
-                        {% assign the_index_position = grid_collection_index %}
-                        {% break %}
-                      {% endif %}
-                    {% endfor %}
-
-                    {% if product_loop_index == the_index_position %}
-                      {%-
-                        render 'collection-grid-callout',
-                        grid_callout: gc,
-                        classes: 'grid__item'
-                        animate: true,
-                        reveal: data-cascade style="--animation-order: {{ forloop.index }};"
-                      -%}
-                      {% break %}
-                    {% endif %}
-                  {%- endfor -%}
 
                   {%- liquid
                     assign is_framing = false
@@ -432,6 +409,75 @@
                       %}
                     </div>
                   </li>
+
+                  {% comment %}
+                    Logic for collection page callouts goes here.
+                    Compare the current loop index and the callout's grid_position field
+                  {% endcomment %}
+                  {%- for gc in metafields_graymalin.grid_callouts.value -%}
+                    {% comment %} The grid position assiged to this callout {% endcomment %}
+                    {% assign the_index_position = gc.grid_position %}
+                    {% comment %} The current paginated page {% endcomment %}
+                    {% assign the_current_page = paginate.current_page %}
+                    {% comment %} Does this callout need a calculated attachment position based on it's index being larger than the item per page count. Start with false {% endcomment %}
+                    {% assign needs_a_calculated_position = false %}
+                    {% comment %} Starting range of the first pagingated page {% endcomment %}
+                    {% assign start_of_range = 1 %}
+                    {% comment %} End range of the first pagingated page {% endcomment %}
+                    {% assign end_of_range = items_per_page %}
+
+                    {% comment %} End range of the first pagingated page {% endcomment %}
+                    {% if the_index_position > items_per_page %}
+                      {% comment %} This callout needs a new calculated grid position because it's index is greater than item per page count {% endcomment %}
+                      {% assign needs_a_calculated_position = true %}
+                      {% comment %} As we move into paginated pages set the start range the add up the slots on the previous paginated pages {% endcomment %}
+                      {% assign start_of_range = items_per_page | times: the_current_page | minus: items_per_page %}
+                      {% comment %} As we move into paginated pages set the end range the add up the slots on the previous paginated pages {% endcomment %}
+                      {% assign end_of_range = items_per_page | times: the_current_page %}
+                      {% comment %} calculate what this callout's position should be in it's correct paginated page {% endcomment %}
+                      {% assign new_attachment_position = the_index_position | minus: start_of_range %}
+                    {% endif %}
+
+                    {% comment %} Determine which paginated page this callout needs to belong to based on the logic above {% endcomment %}
+                    {% if needs_a_calculated_position and the_index_position > start_of_range and the_index_position <= end_of_range %}
+                      {% assign page_for = the_current_page %}
+                    {% else %}
+                      {% assign new_attachment_position = the_index_position | minus: 1 %}
+                      {% assign page_for = the_current_page | minus: 1 %}
+                    {% endif %}
+
+                    {% comment %} If the callout is for the first paginated page make sure the page_for variable starts with that value{% endcomment %}
+                    {% if page_for == 0 %}
+                      {% assign page_for = 1 %}
+                    {% endif %}
+
+                    {% comment %}
+                    This code runs the ability to use the same callout across multiple collectoins using the grid_position_value metafield.
+                    This code has not been updated to run the paginated page placement logic yet. TBD if even needed or wanted.
+                    {% for gpa in gc.grid_position_assignment.value %}
+                      {%- assign grid_assignment = gpa | split: '|' -%}
+                      {%- assign grid_collection_handle = grid_assignment[0] -%}
+                      {%- assign grid_collection_index = grid_assignment[1] | plus: 0 -%}
+                      {% if grid_collection_handle == collection.handle and grid_collection_index != the_index_position %}
+                        {% assign the_index_position = grid_collection_index %}
+                        {% break %}
+                      {% endif %}
+                    {% endfor %}
+                    {% endcomment %}
+
+
+                    {% if page_for == current_page and product_loop_index == new_attachment_position %}
+                      {%-
+                        render 'collection-grid-callout',
+                        grid_callout: gc,
+                        classes: 'grid__item'
+                        animate: true,
+                        reveal: data-cascade style="--animation-order: {{ forloop.index }};"
+                      -%}
+                      {% break %}
+                    {% endif %}
+                  {%- endfor -%}
+
                 {%- endfor -%}
               </ul>
 
@@ -459,7 +505,7 @@
       "id": "products_per_page",
       "min": 8,
       "max": 24,
-      "step": 4,
+      "step": 1,
       "default": 16,
       "label": "t:sections.main-collection-product-grid.settings.products_per_page.label"
     },
