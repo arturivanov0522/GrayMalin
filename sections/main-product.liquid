@@ -146,10 +146,10 @@
 
                 {% if customer %}
                   {% if product.tags contains 'Wholesale Only' %}
-                    {% unless customer.tags contains 'wholesale' %}
+                    {% unless customer.b2b? %}
                       <p class="wholesale-tag">Wholesale Only</p>
                     {% endunless %}
-                  {% elsif customer.tags contains 'wholesale' %}
+                  {% elsif customer.b2b? %}
                     {% unless product.tags contains 'Wholesale Only' %}
                     {% endunless %}
                   {% endif %}
