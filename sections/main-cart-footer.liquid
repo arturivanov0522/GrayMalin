@@ -61,6 +61,32 @@
                     <p class="totals__total-value discount-block cart-font-accent">-{{ discount.total_allocated_amount | money }}</p>
                   {%- endfor -%}
                 </div>
+                
+                {% comment %}
+                Determine what the free framing discount of the cart is for display in the UI
+                {% endcomment %}
+                {% assign cart_before_free_framing_discount = 0 %}
+                {% for item in cart.items %}
+                  {% if item.product.type == 'photography' %}
+                    {% unless item.products.tags contains 'GWP' %}
+                      {% if item.variant.compare_at_price and item.variant.compare_at_price > item.variant.price %}
+                        {% assign amount_to_add = item.variant.compare_at_price | times: item.quantity %}
+                        {% assign cart_before_free_framing_discount = cart_before_free_framing_discount | plus: amount_to_add %}
+                      {% else %}
+                        {% assign amount_to_add = item.variant.price | times: item.quantity %}
+                        {% assign cart_before_free_framing_discount = cart_before_free_framing_discount | plus: amount_to_add %}
+                      {% endif %}
+                    {% endunless %}
+                  {% endif %}
+                {% endfor %}
+                {% assign free_framing_discount = cart_before_free_framing_discount | minus: cart.total_price %}
+                {% if cart_before_free_framing_discount > cart.total_price %}
+                  <div class="totals">
+                    <div class="totals__total discount-block cart-font-accent-free-framing">{{ discount.title }} Free Framing:</div>
+                    <p class="totals__total-value discount-block cart-font-accent-free-framing">-{{free_framing_discount | money }}</p>
+                  </div>
+                {% endif %}
+
                 <hr class="black"/>
                 <div class="totals">
                   <div class="totals__total cart-font-accent">{{ 'sections.cart.estimated_total' | t }}:</div>
