@@ -443,6 +443,10 @@
             assign option_val3 = value
         endcase
 
+        if variant.option1 contains 'Print Only' or variant.option2 contains 'Print Only' or variant.option3 contains 'Print Only'
+          assign print_only_variant = variant
+        endif
+
         if variant.option1 == option_val1 and variant.option2 == option_val2 and variant.option3 == option_val3
           assign current_variant_current_option = variant
           break
@@ -522,13 +526,13 @@
         </div>
       </div>
       <div class="edition">
-        {% unless current_variant_current_option == false %}
-          {% if current_variant_current_option.metafields.editions.editionCount %}
-            <span>Edition of </span><span>{{ current_variant_current_option.metafields.editions.editionCount }}</span>
+        {% unless print_only_variant == false %}
+          {% if print_only_variant.metafields.editions.editionCount %}
+            <span>Edition of </span><span>{{ print_only_variant.metafields.editions.editionCount }}</span>
 
-            {% if current_variant_current_option.metafields.editions.editionCount
-              and current_variant_current_option.metafields.editions.editionCount != 'First'
-              and current_variant_current_option.metafields.editions.editionType == 'Second'
+            {% if print_only_variant.metafields.editions.editionCount
+              and print_only_variant.metafields.editions.editionCount != 'First'
+              and print_only_variant.metafields.editions.editionType == 'Second'
             %}
               <div class="hint-block">
                 <div class="hint" data-hint="some-option-id-01">?</div>
