@@ -7,7 +7,7 @@
 {% assign parent_name = '' %}
 <nav class="header__inline-menu">
   <ul class="list-menu list-menu--inline" role="list">
-    {% if customer and customer.tags contains 'wholesale' %}
+    {% if customer and customer.b2b? %}
       {%- for link in linklists['wholesale-menu'].links -%}
         {% assign parent_name = link.title %}
         <li>

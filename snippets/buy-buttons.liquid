@@ -12,7 +12,7 @@
 {% endcomment %}
 
 {% assign isWholesaleCustomer = false %}
-{% if customer and customer.tags contains 'wholesale' %}
+{% if customer and customer.b2b? %}
   {% assign isWholesaleCustomer = true %}
 {% endif %}
 
@@ -122,7 +122,7 @@
                 {{ 'products.product.sold_out' | t }}
               {%- else -%}
                 {% if customer %}
-                  {% if customer.tags contains 'wholesale' %}
+                  {% if customer.b2b? %}
                     {% if product.tags contains 'Wholesale Only' %}
                       {{ 'products.product.add_to_cart' | t }}
                     {% else %}

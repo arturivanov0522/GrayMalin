@@ -61,7 +61,7 @@
   -%}
 
   {% assign isWholesaleCustomer = false %}
-  {% if customer and customer.tags contains 'wholesale' %}
+  {% if customer and customer.b2b? %}
     {% assign isWholesaleCustomer = true %}
   {% endif %}
 
@@ -391,7 +391,7 @@
                     >
                       {% comment %} {{ 'products.product.choose_options' | t }} {% endcomment %}
                       {% if customer %}
-                        {% if customer.tags contains 'wholesale' %}
+                        {% if customer.b2b? %}
                           {% if card_product.tags contains 'Wholesale Only' %}
                             Quick Shop
                           {% else %}
@@ -469,7 +469,7 @@
                         <span>
                           {%- if card_product.selected_or_first_available_variant.available -%}
                             {% if customer %}
-                              {% if customer.tags contains 'wholesale' %}
+                              {% if customer.b2b? %}
                                 {% if card_product.tags contains 'Wholesale Only' %}
                                   Quick Shop
                                 {% else %}
@@ -508,10 +508,10 @@
 
         {% if customer %}
           {% if card_product.tags contains 'Wholesale Only' %}
-            {% unless customer.tags contains 'wholesale' %}
+            {% unless customer.b2b? %}
               <p class="wholesale-tag">Wholesale Only</p>
             {% endunless %}
-          {% elsif customer.tags contains 'wholesale' %}
+          {% elsif customer.b2b? %}
             {% unless card_product.tags contains 'Wholesale Only' %}
             {% endunless %}
           {% endif %}
