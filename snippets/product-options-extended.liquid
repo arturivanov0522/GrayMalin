@@ -528,7 +528,11 @@
       <div class="edition">
         {% unless print_only_variant == false %}
           {% if print_only_variant.metafields.editions.editionCount %}
-            <span>Edition of </span><span>{{ print_only_variant.metafields.editions.editionCount }}</span>
+            {% if print_only_variant.metafields.editions.editionType == 'Second' %}
+              <span>Second Edition</span>
+            {% else %}
+              <span>Edition of </span><span>{{ print_only_variant.metafields.editions.editionCount }}</span>
+            {% endif %}
 
             {% if print_only_variant.metafields.editions.editionCount
               and print_only_variant.metafields.editions.editionCount != 'First'
@@ -541,6 +545,10 @@
                 This print's first edition is sold out. For a limited time, you can purchase a second edition of this
                 print, which includes the signature of Gray Malin.
               </div>
+            {% endif %}
+          {% else %}
+            {% if print_only_variant.metafields.editions.editionType and print_only_variant.metafields.editions.editionType == 'Second' %}
+              <span>Second Edition</span>
             {% endif %}
           {% endif %}
         {% endunless %}
