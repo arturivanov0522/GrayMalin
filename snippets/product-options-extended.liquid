@@ -557,8 +557,8 @@
         {% unless current_variant_current_option == false %}
           {% unless glare_variant == false %}
             <div style="display:flex;flex-direction:column;align-items:flex-end;">
-              <s style="margin-bottom:10px;display:inline-block;">{{ glare_variant.compare_at_price | money_without_trailing_zeros }}</s>
-              <span class="{% if glare_variant.compare_at_price %}orange{% endif %}">{{ glare_variant.price | money }}</span>
+              {% if glare_variant.compare_at_price and glare_variant.compare_at_price > glare_variant.price %}<s style="margin-bottom:10px;display:inline-block;">{{ glare_variant.compare_at_price | money_without_trailing_zeros }}</s>{% endif %}
+              <span class="{% if glare_variant.compare_at_price and glare_variant.compare_at_price > glare_variant.price %}orange{% endif %}">{{ glare_variant.price | money }}</span>
             </div>
           {% else %}
             {{ current_variant_current_option.price | money }}
