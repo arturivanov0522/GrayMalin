@@ -21,7 +21,7 @@
         <div class="menu-drawer__navigation-container">
           <nav class="menu-drawer__navigation">
             <ul class="menu-drawer__menu has-submenu list-menu" role="list">
-              {% if customer and customer.tags contains 'wholesale' %}
+              {% if customer and customer.b2b? %}
                 {%- for link in linklists['wholesale-menu'].links -%}
                   <li>
                     {%- if link.links != blank -%}
