@@ -81,6 +81,10 @@
 
         {%- if gift_card_recipient_feature_active -%}
           {%- render 'gift-card-recipient-form', product: product, form: form, section: section -%}
+          
+          {% comment %} If product is gift card {% endcomment %}
+          <input id="shopify_offset" type="hidden" name="properties[__shopify_offset]" value="360">
+
           <style>
             .main-thubnails {
               display: none;
@@ -97,10 +101,8 @@
 
           {% comment %} If has panel images. Has panel images if diptych or triptych product. Images are regular product photos (first two or three) {% endcomment %}
           <input id="panel_images" type="hidden" name="properties[__panel_images]" value="comma separated list of images">
-
-          {% comment %} Get the panel arrangement value from the product metafields {% endcomment %}
-          <input id="is_panel_arrangement" type="hidden" name="properties[__is_panel_arrangement]" value="{% if isSpecialPanelArrangement %}true{% else %}false{% endif %}">
-
+          
+          <input id="is_panel_arrangement" type="hidden" name="properties[__is_panel_arrangement]" value="{% if product.metafields.custom.is_panel_arrangement.value %}true{% else %}false{% endif %}">          
         {% endif %}
 
         {% comment %} If has product images {% endcomment %}
@@ -108,10 +110,7 @@
 
         {% if customer and customer.id %}
           <input id="_intuitive_cid" type="hidden" name="properties[_intuitive_cid]" value="{{ customer.id }}">
-        {% endif %}
-
-        {% comment %} Not sure the logic on this one yet. Need to evaluate the headless code {% endcomment %}
-        <input id="gift_note" type="hidden" name="properties[__gift_note]" value="">
+        {% endif %}        
 
         {% if product.tags contains 'Picture Frames' %}
           <input id="is_picture_frame" type="hidden" name="properties[__is_picture_frame]" value="true">
@@ -122,36 +121,18 @@
         {% endif %}
 
         <input id="product_handle" type="hidden" name="properties[__product_handle]" value="{{ product.handle }}">
+        
+        {%- if product.selected_or_first_available_variant.option1 == 'Print Only' or product.selected_or_first_available_variant.option2 == 'Print Only' -%}
+          <input id="print_only_variant_id" type="hidden" name="properties[__print_only_variant_id]" value="{{ product.selected_or_first_available_variant.id }}">
+        {%- else -%}
+          <input id="print_only_variant_id" type="hidden">
+        {%- endif -%}
 
-        {% comment %} Get the Print Only variant option of the product {% endcomment %}
-        {% comment %} Wrap this in a conditional—if has Print Only variant {% endcomment %}
-        <input id="print_only_variant_id" type="hidden" name="properties[__print_only_variant_id]" value="The print only variant ID of the product">
-
-        {% comment %} If has a wholesale price {% endcomment %}
-        {% if wholesale_price %}
-          <input id="wholesale_price" type="hidden" name="properties[__wholesale_price]" value="{{ wholesale_price }}">
-        {% endif %}
-
-        {% comment %} Get values off of gift card form? json stringify for value {% endcomment %}
-        <input id="grayMalinGiftCard" type="hidden" name="properties[__grayMalinGiftCard]" value="">
-
-        {% comment %} If product has a gift card message {% endcomment %}
-        <input id="Message" type="hidden" name="properties[Message]" value="">
-
-        {% comment %} If product is gift card {% endcomment %}
-        <input id="shopify_offset" type="hidden" name="properties[__shopify_offset]" value="360">
-
-        {% comment %} Gift Card Recipient Name {% endcomment %}
-        <input id="recipient_name" type="hidden" name="properties[Recipient name]" value="">
-
-        {% comment %} Gift Card send to Recipient on. Just storing the term 'on' {% endcomment %}
-        <input id="shopify_send_gift_card_to_recipient" type="hidden" name="properties[__shopify_send_gift_card_to_recipient]" value="on">
-
-        {% comment %} Gift card send on date {% endcomment %}
-        <input id="send_on" type="hidden" name="properties[Send on]" value="">
-
-        {% comment %} Gift Card Recipient email {% endcomment %}
-        <input id="recipient_email" type="hidden" name="properties[Recipient email]" value="">
+        {% comment %} If customer belongs to b2b and has product tag 'Wholesale Products' {% endcomment %}
+        {% comment %} b2b data is only available when user is logged in and is approved for b2b {% endcomment %}
+        {% if customer.b2b? and product.tags contains 'Wholesale Products' %}
+          <input id="wholesale_price" type="hidden" name="properties[__wholesale_price]" value="{{ product.selected_or_first_available_variant.price | money_with_currency }}">
+        {% endif %}        
 
         <div class="product-form__buttons">
           {%- liquid

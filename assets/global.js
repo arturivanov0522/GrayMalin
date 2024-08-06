@@ -962,10 +962,10 @@ customElements.define('slideshow-component', SlideshowComponent);
 class VariantSelects extends HTMLElement {
   constructor() {
     super();
-    this.addEventListener('change', this.onVariantChange);
+    this.addEventListener('change', this.onVariantChange);    
   }
 
-  onVariantChange() {
+  onVariantChange() {    
     this.updateOptions();
     this.updateMasterId();
     this.toggleAddButton(true, '', false);
@@ -982,7 +982,28 @@ class VariantSelects extends HTMLElement {
       this.updateVariantInput();
       this.renderProductInfo();
       this.updateShareUrl();
-    }
+    } 
+    
+    this.updateLineItemProperties();    
+  }
+
+  updateLineItemProperties() {
+    if(!document.getElementById('print_only_variant_id') || !document.getElementById('variant-display')) return;
+
+    const printOnlyVariantId = document.getElementById('print_only_variant_id');
+    const variantDisplay = document.getElementById('variant-display');
+
+    if(this.currentVariant.option1 === 'Print Only' || this.currentVariant.option2 === 'Print Only'){
+      printOnlyVariantId.setAttribute('name', 'properties[__print_only_variant_id]');
+      printOnlyVariantId.value = this.currentVariant.id;      
+    } else {
+      printOnlyVariantId.value = '';
+      printOnlyVariantId.removeAttribute('name');
+    } 
+    
+    if(variantDisplay){
+      variantDisplay.value = this.currentVariant.option1;
+    } 
   }
 
   updateOptions() {
@@ -1189,6 +1210,8 @@ class VariantSelects extends HTMLElement {
         const priceVal = document.getElementById(`price-${this.dataset.section}`).querySelector('.price__regular .price-item').innerHTML;
         const priceValDestination = document.querySelector('.cb-current-price');
         if (priceVal && priceValDestination) priceValDestination.innerHTML = priceVal;
+        // Updates wholesale price line item property
+        if (priceVal && document.getElementById('wholesale_price')) document.getElementById('wholesale_price').value = priceVal;
 
         const designTipDestination = document.getElementById(`design-tip-${this.dataset.section}`);
         const designTipSource = html.getElementById(
