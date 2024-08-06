@@ -19,6 +19,10 @@
         {%- assign subheader = title_parts.last -%}
       {%- endif -%}
 
+      {%- if metafields_cd['Series'] -%}
+        {%- assign subheader = 'Series Creation' -%}
+      {% endif %}
+
       {%-
         render 'page-header',
         image: collection.image,
