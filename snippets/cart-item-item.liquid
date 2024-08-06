@@ -464,6 +464,11 @@
         if item.variant.quantity_price_breaks.size > 0
             assign has_vol_pricing = true
         endif
+
+        assign check_gwp = false
+        if item.product.tags contains 'GWP'
+            assign check_gwp = true
+        endif
     -%}
     <td class="cart-item__quantity hidden-mobile{% if has_qty_rules or has_vol_pricing %} cart-item__quantity--info{% endif %}">
         <quantity-popover>
@@ -482,7 +487,7 @@
                         </button>
                     {%- endif -%}
                     <quantity-input class="quantity cart-quantity">
-                        <button class="quantity__button no-js-hidden" name="minus" type="button">
+                        <button class="quantity__button no-js-hidden {% if check_gwp %}disabled{% endif %}" name="minus" type="button" {% if check_gwp %}disabled{% endif %}>
                                 <span class="visually-hidden">
                                   {{- 'products.product.quantity.decrease' | t: product: item.product.title | escape -}}
                                 </span>
@@ -505,8 +510,9 @@
                             aria-label="{{ 'products.product.quantity.input_label' | t: product: item.product.title | escape }}"
                             id="Quantity-{{ item.index | plus: 1 }}"
                             data-index="{{ item.index | plus: 1 }}"
+                            {% if check_gwp %}disabled{% endif %}
                         >
-                        <button class="quantity__button no-js-hidden" name="plus" type="button">
+                        <button class="quantity__button no-js-hidden {% if check_gwp %}disabled{% endif %}" name="plus" type="button" {% if check_gwp %}disabled{% endif %}>
                                 <span class="visually-hidden">
                                   {{- 'products.product.quantity.increase' | t: product: item.product.title | escape -}}
                                 </span>
