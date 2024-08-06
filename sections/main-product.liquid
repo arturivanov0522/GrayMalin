@@ -985,6 +985,18 @@
         ]
       }
     </script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function() {
+      var productTags = {{ product.tags | json }};
+
+      // Check if 'GWP' tag is present
+      if (productTags.includes('GWP')) {
+        // Redirect to the photography collection
+        window.location.href = '/collections/photography';
+      }
+    });
+    </script>
   </div>
 </section>
 
