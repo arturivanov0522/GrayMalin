@@ -3,8 +3,7 @@
 
 {% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
 {{ 'component-collection-video.css' | asset_url | stylesheet_tag }}
-
-{% if metafields_cd['Video URL'] or metafields_cd['Series Detail Image'] %}
+{% if metafields_cd['Series'] and metafields_cd['Video URL'] != blank or metafiels_cd['Series'] and metafields_cd['Series Detail Image'] != blank %}
 <div class="grid-block">
   <div class="full-width">
     <div class="{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
