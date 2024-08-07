@@ -121,7 +121,11 @@
                             {{ 'products.product.price.sale_price' | t }}
                           </span>
                 <strong class="cart-item__final-price product-option">
-                    {{ item.final_price | money }}
+                    {% if item.final_price == 0 %}
+                      Free
+                    {% else %}
+                      {{ item.final_price | money }}
+                    {% endif %}
                 </strong>
             </div>
         {%- else -%}
@@ -436,7 +440,11 @@
               {% if item.variant.compare_at_price > item.variant.price %}
                 <s>{{ item.variant.compare_at_price | times: item.quantity | money }}</s>
               {% else %}
-                {{ item.price | times: item.quantity | money }}
+                {% if item.price == 0 %}
+                  <s>{{ item.original_price | money }}</s>
+                {% else %}
+                  {{ item.price | times: item.quantity | money }}
+                {% endif %}
               {% endif %}
             </span>
 
@@ -640,7 +648,11 @@
                         {{ 'products.product.price.sale_price' | t }}
                     </dt>
                     <dd class="price price--end cart-font-accent">
-                        {{ item.final_line_price | times: item.quantity | money }}
+                        {% if item.final_line_price == 0 %}
+                          Free
+                        {% else %}
+                          {{ item.final_line_price | times: item.quantity | money }}
+                        {% endif %}
                     </dd>
                 </dl>
             {%- else -%}
