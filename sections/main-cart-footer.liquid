@@ -70,7 +70,7 @@
         If one of the FRIENDS codes is active, evaluate the cart total and see if customer needs to move up or down the discount tiers based on their cart total
         {% endcomment %}
         {%- if friend_discount_active -%}
-          {%- if cart_total_pre_discount >= 1000 and cart_total_pre_discount < 50000 -%}
+          {%- if cart_total_pre_discount >= 10000 and cart_total_pre_discount < 50000 -%}
             {% assign friend_code_to_apply = 'FRIENDS' %}
             {% assign friend_code_text = 'Friends' %}
           {%- elsif cart_total_pre_discount >= 50000 and cart_total_pre_discount < 100000 -%}
@@ -213,7 +213,7 @@
                   {%- if cart.cart_level_discount_applications.size > 0 -%}
                     <ul class="discounts list-unstyled" role="list" aria-label="{{ 'customer.order.discount' | t }}">
                       {%- for discount in cart.cart_level_discount_applications -%}
-                        <li class="discounts__discount discounts__discount--position">
+                        <li class="discounts__discount discounts__discount--position" data-applied-discount="{{ discount.title }}">
                           {{ discount.title }} Applied
                           <span id="discount-code-remove" style="cursor: pointer;">x</span>
                         </li>
