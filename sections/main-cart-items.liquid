@@ -145,7 +145,7 @@
 
       elsif product_vendor == 'fourhands'
 
-        if product_type == 'acrylic tray'
+        if product_type == 'acrylic tray' or product_type == 'general'
           assign has_made = true
           assign made_products = made_products | append: '|' | append: product_key
           assign made_tooltip = 'These products are made to order and ship from our manufacturing partner. Please expect your product to arrive up to 14 days after your order is placed.'
