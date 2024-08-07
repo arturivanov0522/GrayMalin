@@ -133,6 +133,10 @@
           assign has_custom = true
           assign custom_products = custom_products | append: '|' | append: product_key
           assign custom_tooltip = 'These photographs are printed and framed to order and ship from our framing facility. Please expect your product to arrive up to 21 days after your order is placed.'
+        elsif product_type == 'photography' and is_printonly == true
+          assign has_made = true
+          assign made_products = made_products | append: '|' | append: product_key
+          assign made_tooltip = 'These products are made to order and ship from our manufacturing partner. Please expect your product to arrive up to 14 days after your order is placed.'
         else
           assign has_ready = true
           assign ready_products = ready_products | append: '|' | append: product_key
@@ -153,7 +157,7 @@
 
       elsif product_vendor == 'cloth and co'
 
-        if product_type == 'pillows'
+        if product_type == 'general'
           assign has_made = true
           assign made_products = made_products | append: '|' | append: product_key
           assign made_tooltip = 'These products are made to order and ship from our manufacturing partner. Please expect your product to arrive up to 14 days after your order is placed.'
