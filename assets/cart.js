@@ -250,6 +250,26 @@ class CartItems extends HTMLElement {
           trapFocus(cartDrawerWrapper, document.querySelector('.cart-item__name'));
         }
 
+        const appliedDiscountCode = document.querySelector('[data-applied-discount]');
+        if(appliedDiscountCode && appliedDiscountCode.dataset.appliedDiscount.includes('FRIENDS')) {          
+          // Define which code to apply according to the cart total before discount
+          const cartTotalPreDiscount = parsedState.items_subtotal_price;
+          let friendCodeToApply = '';
+          if (cartTotalPreDiscount >= 10000 && cartTotalPreDiscount < 50000) {
+            friendCodeToApply = 'FRIENDS';
+          } else if (cartTotalPreDiscount >= 50000 && cartTotalPreDiscount < 100000) {
+            friendCodeToApply = 'FRIENDS-2';
+          } else if (cartTotalPreDiscount >= 100000 && cartTotalPreDiscount < 300000) {
+            friendCodeToApply = 'FRIENDS-3';
+          } else if (cartTotalPreDiscount >= 300000) {
+            friendCodeToApply = 'FRIENDS-4';
+          }
+
+          if(friendCodeToApply != '') {
+            this.applyDiscountCode(friendCodeToApply);            
+          }                      
+        }
+        
         publish(PUB_SUB_EVENTS.cartUpdate, { source: 'cart-items', cartData: parsedState, variantId: variantId });
       })
       .catch(() => {
