@@ -135,6 +135,7 @@
                           width="{{ card_image.width }}"
                           height="{{ card_image.height }}"
                           oncontextmenu="return false;"
+                          data-second-image="{{ card_product.images[1] | image_url: width: 533 }}"
                         >
                       {%- endif -%}
 
@@ -580,3 +581,43 @@
     </div>
   </div>
 {%- endif -%}
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const productCards = document.querySelectorAll('.multicolumn-list__item');
+    productCards.forEach(card => {
+      card.addEventListener('mouseover', function(event) {
+        if (event.target) {
+          const firstImageElement = card.querySelector('img');
+          const firstImageSrc = firstImageElement.getAttribute('src');
+          const firstImageSrcset = firstImageElement.getAttribute('srcset');
+          const secondImageSrc = firstImageElement.getAttribute('data-second-image');
+
+          if (!firstImageElement.hasAttribute('data-original-src')) {
+            firstImageElement.setAttribute('data-original-src', firstImageSrc);
+          }
+          if (!firstImageElement.hasAttribute('data-original-srcset')) {
+            firstImageElement.setAttribute('data-original-srcset', firstImageSrcset);
+          }
+          firstImageElement.setAttribute('src', secondImageSrc);
+          firstImageElement.setAttribute('srcset', secondImageSrc);
+        }
+      });
+
+      card.addEventListener('mouseout', function(event) {
+        if (event.target) {
+          const firstImageElement = card.querySelector('img');
+          if (firstImageElement) {
+            const originalSrc = firstImageElement.getAttribute('data-original-src');
+            const originalSrcset = firstImageElement.getAttribute('data-original-srcset');
+
+            if (originalSrc && originalSrcset) {
+              firstImageElement.setAttribute('src', originalSrc);
+              firstImageElement.setAttribute('srcset', originalSrcset);
+            }
+          }
+        }
+      });
+    });
+  });
+</script>
