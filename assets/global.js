@@ -1400,12 +1400,7 @@ class VariantRadios extends VariantSelects {
         return checkVal;
       }
       // return Array.from(fieldset.querySelectorAll('input')).find((radio) => radio.checked).value;
-    });  
-    
-    if (this.closest('.js-main-cart-edit')) {
-      const optionsArray = Array.isArray(this.options) ? this.options : [this.options];
-      this.closest('.js-main-cart-edit').setAttribute('data-variant-options', JSON.stringify(optionsArray));
-    }
+    });      
   }
 }
 

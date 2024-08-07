@@ -236,7 +236,7 @@ if (!customElements.get('quick-add-modal')) {
 
                   if (lineEl.length > 0) {
                       lineNr = $(lineEl).data('line_item');
-                      itemProps = $(lineEl).data('variant-options');
+                      itemProps = $(lineEl).data('item_props');
 
                       $(lineEl).parents('.quick-add-modal__content').find('.quick-add-modal__toggle')[0].click();
                   }
