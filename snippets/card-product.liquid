@@ -114,6 +114,10 @@
                         endif
                       -%}
 
+                      {%- if card_product.type == 'photography' -%}
+                        {%- assign show_secondary_image = false -%}
+                      {%- endif -%}
+
                       {%- if insert -%}
                         <img
                           srcset="
@@ -137,7 +141,6 @@
                           oncontextmenu="return false;"
                         >
                       {%- endif -%}
-
                     {%- else -%}
                       {%- break -%}
                     {%- endif -%}
