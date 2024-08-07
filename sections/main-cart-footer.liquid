@@ -105,7 +105,7 @@
               {% assign has_free_framing = false %}
               {% for item in cart.items %}
                 {% if item.product.type == 'photography' %}
-                  {% unless item.products.tags contains 'GWP' %}
+                  {% unless item.product.tags contains 'GWP' %}
                     {% if item.variant.compare_at_price and item.variant.compare_at_price > item.variant.price %}
                       {% assign has_free_framing = true %}
                       {% assign amount_to_add = item.variant.compare_at_price | times: item.quantity %}
@@ -116,7 +116,10 @@
                     {% endif %}
                   {% endunless %}
                 {% else %}
-                  {% assign cart_before_free_framing_discount = cart.original_total_price %}
+                  {% unless item.product.tags contains 'GWP' %}
+                    {% assign amount_to_add = item.variant.price | times: item.quantity %}
+                    {% assign cart_before_free_framing_discount = cart_before_free_framing_discount | plus: amount_to_add %}
+                  {% endunless %}
                 {% endif %}
               {% endfor %}
               {% assign free_framing_discount = cart_before_free_framing_discount | minus: cart.total_price %}
