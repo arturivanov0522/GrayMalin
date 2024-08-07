@@ -223,11 +223,13 @@
       <div class="cart__items" id="main-cart-items" data-id="{{ section.id }}">
         <div class="js-contents">
           {%- if cart != empty -%}
-            {%- render 'cart-items-ready', block_products: ready_products, note: ready_note, tooltip: ready_tooltip -%}
-            {%- if has_made -%}
+            {%- if ready_products != empty -%}
+              {%- render 'cart-items-ready', block_products: ready_products, note: ready_note, tooltip: ready_tooltip -%}
+            {%- endif -%}
+            {%- if has_made and made_products != empty -%}
               {%- render 'cart-items-made', block_products: made_products, note: made_note, tooltip: made_tooltip -%}
             {%- endif -%}
-            {%- if has_custom -%}
+            {%- if has_custom and custom_products != empty -%}
               {%- render 'cart-items-custom', block_products: custom_products, note: custom_note, tooltip: custom_tooltip -%}
             {%- endif -%}
           {%- endif -%}
