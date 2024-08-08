@@ -270,6 +270,20 @@
                                 </li>
                               {%- endfor -%}
                             </ul>
+                            {%- for block in section.blocks -%}
+                              {%- case block.type -%}
+                                {%- when 'column' -%}
+                                  {%- if link.title == block.settings.menu_title -%}
+                                    {% render 'header-dropdown-image', 
+                                      trend: block.settings.menu,
+                                      image: block.settings.image,
+                                      title: block.settings.title,
+                                      link_label: block.settings.link_label,
+                                      link: block.settings.link
+                                    %}
+                                  {%- endif -%}
+                              {%- endcase -%}
+                            {%- endfor -%}
                           </div>
                         </div>
                       </details>
@@ -289,20 +303,7 @@
                 {%- endfor -%}
               {%- endif -%}
             </ul>
-          </nav>
-
-          {%- for block in section.blocks -%}
-            {%- case block.type -%}
-              {%- when 'column' -%}
-                {% render 'header-dropdown-image',
-                  trend: block.settings.menu,
-                  image: block.settings.image,
-                  title: block.settings.title,
-                  link_label: block.settings.link_label,
-                  link: block.settings.link
-                %}
-            {%- endcase -%}
-          {%- endfor -%}
+          </nav>          
 
           <div class="menu-drawer__utility-links">
             <div class="border-top">
