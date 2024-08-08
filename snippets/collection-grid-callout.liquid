@@ -1,79 +1,158 @@
-<li
-  id="Slide-{{ section.id }}-{{ forloop.index }}"
-  class="{% if grid_callout.style == 'Banner Two Thirds'%}two-thirds{% endif %} collection-grid-callout multicolumn-list__item cb-image-overlay grid__item {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
-  {% if settings.animations_reveal_on_scroll %}
-    data-cascade
-    style="--animation-order: {{ forloop.index }};"
-  {% endif %}
->
-  {%- liquid
-    assign full_width = '100vw'
-    assign widths = '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
-
-    assign fetch_priority = 'auto'
-  -%}
-
-  {% if grid_callout.style == 'Banner Two Thirds' %}
-
-    <div class="banner-two-thirds-flex">
-      <div class="banner-two-thirds-flex-col text-col">
-
-        <div class="color-{{ color_scheme }}">
-          <div class="">
-            {% if grid_callout.eyebrow != blank %}
-              <div class="banner__text rte subtitle">
-                <p>{{ grid_callout.eyebrow }}</p>
-              </div>
+{% if grid_callout.style == 'Banner Two Thirds' %}
+  <li
+    id="Slide-{{ section.id }}-{{ forloop.index }}"
+    class="{% if grid_callout.style == 'Banner Two Thirds'%}two-thirds{% endif %} collection-grid-callout multicolumn-list__item cb-image-overlay grid__item {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+    {% if settings.animations_reveal_on_scroll %}
+      data-cascade
+      style="--animation-order: {{ forloop.index }};"
+    {% endif %}
+  >
+    <div class="banner-two-thirds-flex-col text-col">
+      <div class="color-{{ color_scheme }}">
+        
+        {% if grid_callout.eyebrow != blank %}
+          <p>{{ grid_callout.eyebrow }}</p>
+        {% endif %}
+        {% if grid_callout.copy != blank %}
+          <h2
+            class="banner__heading inline-richtext h1"
+          >
+            {{ grid_callout.copy }}
+          </h2>
+        {% endif %}
+        {% if grid_callout.button_text != blank %}
+          <a
+            {% if grid_callout.button_url == blank %}
+              role="link" aria-disabled="true"
+            {% else %}
+              href="{{ grid_callout.button_url }}"
             {% endif %}
-            {% if grid_callout.copy != blank %}
-              <h2
-                class="banner__heading inline-richtext h1"
-              >
-                {{ grid_callout.copy }}
-              </h2>
-            {% endif %}
-            {% if grid_callout.button_text != blank %}
-              <a
-                {% if grid_callout.button_url == blank %}
-                  role="link" aria-disabled="true"
-                {% else %}
-                  href="{{ grid_callout.button_url }}"
-                {% endif %}
-                class="button button--secondary"
-              >
-                {{- grid_callout.button_text | escape -}}
-              </a>
-            {% endif %}
-          </div>
-        </div>
-
+            class="button button--secondary"
+          >
+            {{- grid_callout.button_text | escape -}}
+          </a>
+        {% endif %}
+        
       </div>
-      <div class="banner-two-thirds-flex-col img-col">
-        {%- if grid_callout.image.value != blank -%}
-          <div class="banner__media media{% if grid_callout.image.value == blank %} placeholder{% endif %} scroll-trigger animate--fade-in">
-            {%- liquid
-              assign image_height = grid_callout.image.value.width | divided_by: grid_callout.image.value.aspect_ratio
-              assign image_class = 'banner__media-image-full'
-              assign sizes = full_width
-            -%}
-            {{
-              grid_callout.image.value
-              | image_url: width: 1500
-              | image_tag:
-                width: section.settings.image.width,
-                height: image_height,
-                class: image_class,
-                sizes: sizes,
-                widths: widths,
-                fetchpriority: fetch_priority
-            }}
-          </div>
-        {%- endif -%}
+    </div>  
+  </li>
+
+  <li
+    id="Slide-{{ section.id }}-{{ forloop.index }}"
+    class="{% if grid_callout.style == 'Banner Two Thirds'%}two-thirds{% endif %} collection-grid-callout multicolumn-list__item cb-image-overlay grid__item {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+    {% if settings.animations_reveal_on_scroll %}
+      data-cascade
+      style="--animation-order: {{ forloop.index }};"
+    {% endif %}
+  >
+    <div class="banner-two-thirds-flex-col img-col">
+      {%- if grid_callout.image.value != blank -%}
+        <div class="banner__media media{% if grid_callout.image.value == blank %} placeholder{% endif %} scroll-trigger animate--fade-in">
+          {%- liquid
+            assign image_height = grid_callout.image.value.width | divided_by: grid_callout.image.value.aspect_ratio
+            assign image_class = 'banner__media-image-full'
+            assign sizes = full_width
+          -%}
+          {{
+            grid_callout.image.value
+            | image_url: width: 1500
+            | image_tag:
+              width: section.settings.image.width,
+              height: image_height,
+              class: image_class,
+              sizes: sizes,
+              widths: widths,
+              fetchpriority: fetch_priority
+          }}
+        </div>
+      {%- endif -%}
+    </div>  
+  </li>  
+
+{% elsif grid_callout.style == 'Banner Full Video' or grid_callout.style == 'Banner Full Image' %}
+  <li
+    id="Slide-{{ section.id }}-{{ forloop.index }}"
+    class="full-media collection-grid-callout multicolumn-list__item cb-image-overlay grid__item {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+    {% if settings.animations_reveal_on_scroll %}
+      data-cascade
+      style="--animation-order: {{ forloop.index }};"
+    {% endif %}
+  >
+    
+    <div class="banner-two-thirds-flex-col text-col video-img min-h {% if grid_callout.style == 'Banner Full Video'%}is-video{% endif %}">
+      <div class="color-{{ color_scheme }}">
+        
+        {% if grid_callout.eyebrow != blank %}
+          <p>{{ grid_callout.eyebrow }}</p>
+        {% endif %}
+        {% if grid_callout.copy != blank %}
+          <h2
+            class="banner__heading inline-richtext h1"
+          >
+            {{ grid_callout.copy }}
+          </h2>
+        {% endif %}
+        {% if grid_callout.button_text != blank %}
+          <a
+            {% if grid_callout.button_url == blank %}
+              role="link" aria-disabled="true"
+            {% else %}
+              href="{{ grid_callout.button_url }}"
+            {% endif %}
+            class="button button--secondary"
+          >
+            {{- grid_callout.button_text | escape -}}
+          </a>
+        {% endif %}
+        
       </div>
     </div>
 
-  {% else %}
+    <div class="banner-two-thirds-flex-col video-img-col min-h {% if grid_callout.style == 'Banner Full Video'%}is-video{% endif %}">
+    {% if grid_callout.style == 'Banner Full Video' %}
+      <video controls>
+        <source src="{{ grid_callout.video_url }}" />
+      </video>
+    {% else %}
+      {%- if grid_callout.image.value != blank -%}
+        <div class="banner__media media{% if grid_callout.image.value == blank %} placeholder{% endif %} scroll-trigger animate--fade-in">
+          {%- liquid
+            assign image_height = grid_callout.image.value.width | divided_by: grid_callout.image.value.aspect_ratio
+            assign image_class = 'banner__media-image-full'
+            assign sizes = full_width
+          -%}
+          {{
+            grid_callout.image.value
+            | image_url: width: 1500
+            | image_tag:
+              width: section.settings.image.width,
+              height: image_height,
+              class: image_class,
+              sizes: sizes,
+              widths: widths,
+              fetchpriority: fetch_priority
+          }}
+        </div>
+      {%- endif -%}      
+    {% endif %}
+    </div>
 
+  </li>  
+{% else %}
+  <li
+    id="Slide-{{ section.id }}-{{ forloop.index }}"
+    class="{% if grid_callout.style == 'Banner Two Thirds'%}two-thirds{% endif %} collection-grid-callout multicolumn-list__item cb-image-overlay grid__item {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+    {% if settings.animations_reveal_on_scroll %}
+      data-cascade
+      style="--animation-order: {{ forloop.index }};"
+    {% endif %}
+  >
+    {%- liquid
+      assign full_width = '100vw'
+      assign widths = '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
+
+      assign fetch_priority = 'auto'
+    -%}
 
     {% if grid_callout.button_url != blank %}
       <a
@@ -143,5 +222,6 @@
         </div>
       {% endif %}
     </div>
-  {% endif %}
-</li>
+    
+  </li>
+{% endif %}
