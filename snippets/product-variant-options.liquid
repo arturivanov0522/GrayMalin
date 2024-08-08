@@ -26,6 +26,8 @@
 
 
 {% if product.options contains 'Pillow Types' %}
+  <script src="{{ 'custom-variants.js' | asset_url }}" defer="defer"></script>
+
   {%- assign list_of_material = '' -%}
   {%- assign list_of_size = '' -%}
 
@@ -57,6 +59,8 @@
         id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
         name="{{ option.name }}"
         value="{{ value | escape }}"
+        data-fabric="{{ value | remove: 'Polyester' | remove: 'Indoor' | remove: '(Feather Insert)' | remove: '(Poly Insert)' | strip | split: ' ' | first | handleize }}"
+        data-size="{{ value | remove: 'Polyester' | remove: 'Indoor' | remove: '(Feather Insert)' | remove: '(Poly Insert)' | strip | split: ' ' | last | handleize }}"
         form="{{ product_form_id }}"
         {% if option.selected_value == value %}
           checked
@@ -64,22 +68,9 @@
         {% if option_disabled %}
           class="disabled"
         {% endif %}
-      >
-      <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}">
-        {%- assign title_downcased = product.title | downcase -%}
-        {%- if title_downcased contains 'pillow' and option.name == 'Pillow Types' -%}
-          {{- value | remove: '(Poly Insert)' | remove: '(Feather Insert)' | remove: 'Outdoor' | remove: 'Indoor' -}}
-        {%- else -%}
-          {{ value -}}
-        {%- endif -%}
-        <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
-      </label>
+      >      
 
-      {% comment %}
-        Below is the work in progress for custom UI of Pillow product selectors
-      {% endcomment %}
-
-      {% comment %} {%- assign val_split = value | split: ' ' -%}
+      {%- assign val_split = value | split: ' ' -%}
       {%- assign first_part = val_split[0] -%}
       {%- assign second_part = val_split[1] -%}
       {%- assign third_part = val_split[2] -%}
@@ -93,60 +84,7 @@
 
       {% unless list_of_size contains third_part %}
         {%- assign list_of_size = list_of_size | append: third_part | append: '|' -%}
-      {% endunless %} 
-
-      <div class="custom-options">
-        <div class="custom-option-label">Select Fabric:</div>
-        {% assign list_of_material_split = list_of_material | split: '|' %}
-        <div class="custom-options-flex">
-          {% for material in list_of_material_split %}
-            <button data-fabric="{{ material }}">{{ material | remove: 'Indoor' | remove: 'Polyester' }}</button>
-          {% endfor %}
-        </div>
-      </div>
-
-      <div class="custom-options">
-        <div class="custom-option-label">Select Size:</div>
-        {% assign list_of_size_split = list_of_size | split: '|' %}
-        <div class="custom-options-flex">
-          {% for size in list_of_size_split %}
-            <button data-size="{{ size }}">{{ size }}</button>
-          {% endfor %}
-        </div>
-      </div>
-
-      <style>
-        .custom-options {
-          margin-bottom: 30px;
-        }
-        .custom-options button {
-          appearance: none;
-          -webkit-appearance: none;
-          background: none;
-          border: none;
-          border: 1px solid #999;
-          width: 110px;
-          height: 60px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          cursor: pointer;
-          text-transform: uppercase;
-          font-family: 'Gotham';
-          transition: all .3s ease-in-out;
-        }
-        .custom-options button:hover {
-          border: 1px solid #000;
-        }
-        .custom-options-flex {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 16px;
-        }
-        .custom-option-label {
-
-        }
-      </style>  {% endcomment %}
+      {% endunless %}       
 
     {%- elsif block.settings.picker_type == 'dropdown' -%}
       {%- assign product_type = product.type | handleize -%}
@@ -165,7 +103,25 @@
     {%- endif -%}
   {%- endfor -%}
 
+  <div class="custom-options">
+    <div class="custom-option-label form__label">Select Fabric:</div>
+    {% assign list_of_material_split = list_of_material | split: '|' %}
+    <div class="custom-options-flex">
+      {% for material in list_of_material_split %}
+        <button data-fabric="{{ material | remove: 'Indoor' | remove: 'Polyester' | handleize }}" class="custom-option__trigger--fabric{% if forloop.first %} selected{% endif %}">{{ material | remove: 'Indoor' | remove: 'Polyester' }}</button>
+      {% endfor %}
+    </div>
+  </div>
 
+  <div class="custom-options">
+    <div class="custom-option-label form__label">Select Size:</div>
+    {% assign list_of_size_split = list_of_size | split: '|' %}
+    <div class="custom-options-flex">
+      {% for size in list_of_size_split %}                        
+        <button data-size="{{ size | handleize }}" class="custom-option__trigger--size{% if forloop.first %} selected{% endif %}">{{ size }}</button>
+      {% endfor %}
+    </div>
+  </div>  
 
 {% else %}
 
@@ -208,7 +164,7 @@
       <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}">
         {%- assign title_downcased = product.title | downcase -%}
         {%- if title_downcased contains 'pillow' and option.name == 'Pillow Types' -%}
-          {{- value | remove: '(Poly Insert)' | remove: '(Feather Insert)' | remove: 'Outdoor' | remove: 'Indoor' -}}
+          {{- value | remove: '(Poly Insert)' | remove: '(Feather Insert)' | remove: 'Polyester' | remove: 'Indoor' -}}
         {%- else -%}
           {{ value -}}
         {%- endif -%}
