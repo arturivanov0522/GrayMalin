@@ -183,8 +183,8 @@
             asNavFor: '.main-product-gallery',
             dots: false,
             arrows: true,
-            prevArrow: $('.slider-button--prev'),
-            nextArrow: $('.slider-button--next'),
+            prevArrow: $('.custom-slider-nav.slider-button--prev'),
+            nextArrow: $('.custom-slider-nav.slider-button--next'),
             focusOnSelect: true
           });
 
@@ -203,8 +203,8 @@
           infinite:true,
           centerMode:false,
           arrows: true,
-          prevArrow: $('.slider-button--prev'),
-          nextArrow: $('.slider-button--next'),
+          prevArrow: $('.cb-favorite-slider .slider-button--prev'),
+          nextArrow: $('.cb-favorite-slider .slider-button--next'),
           responsive: [
             {
               breakpoint: 600,
