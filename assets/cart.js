@@ -250,6 +250,26 @@ class CartItems extends HTMLElement {
           trapFocus(cartDrawerWrapper, document.querySelector('.cart-item__name'));
         }
 
+        const appliedDiscountCode = document.querySelector('[data-applied-discount]');
+        if(appliedDiscountCode && appliedDiscountCode.dataset.appliedDiscount.includes('FRIENDS')) {          
+          // Define which code to apply according to the cart total before discount
+          const cartTotalPreDiscount = parsedState.items_subtotal_price;
+          let friendCodeToApply = '';
+          if (cartTotalPreDiscount >= 10000 && cartTotalPreDiscount < 50000) {
+            friendCodeToApply = 'FRIENDS';
+          } else if (cartTotalPreDiscount >= 50000 && cartTotalPreDiscount < 100000) {
+            friendCodeToApply = 'FRIENDS-2';
+          } else if (cartTotalPreDiscount >= 100000 && cartTotalPreDiscount < 300000) {
+            friendCodeToApply = 'FRIENDS-3';
+          } else if (cartTotalPreDiscount >= 300000) {
+            friendCodeToApply = 'FRIENDS-4';
+          }
+
+          if(friendCodeToApply != '') {
+            this.applyDiscountCode(friendCodeToApply);            
+          }                      
+        }
+        
         publish(PUB_SUB_EVENTS.cartUpdate, { source: 'cart-items', cartData: parsedState, variantId: variantId });
       })
       .catch(() => {
@@ -392,15 +412,20 @@ class CartItems extends HTMLElement {
 
     fetch(`${routes.cart_change_url}`, { ...fetchConfig(), ...{ body } })
         .then((response) => {
-          let propsArr = itemProps;
-          let obj = '{';
-          for (let l = 0; l < propsArr.length; l++) {
-            obj = obj + '"' + propsArr[l][0] + '": ' + '"' + propsArr[l][1] + '",';
-          }
-          obj = obj.slice(0, -1);
-          obj = obj + '}';
+          let properties = {};
+          if(itemProps.length > 0){
+            let propsArr = itemProps;
+            let obj = '{';
+            for (let l = 0; l < propsArr.length; l++) {
+              obj = obj + '"' + propsArr[l][0] + '": ' + '"' + propsArr[l][1] + '",';
+            }
+            obj = obj.slice(0, -1);
+            obj = obj + '}';
+            
+            const properties = JSON.parse(obj);
+          }          
 
-          const properties = JSON.parse(obj);
+          console.log('itemProps', itemProps)
 
           const body = JSON.stringify({
             id: variantId,
