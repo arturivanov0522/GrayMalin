@@ -562,50 +562,9 @@
         $('.announcement-bar-section').prependTo('.shopify-section-header-sticky')
       }
 
-      $('.tgi-slider').slick({
-        slidesToShow: 3,
-        slidesToScroll: 1,
-        arrows: true,
-        fade: false,
-        responsive: [
-          {
-            breakpoint: 1091,
-            settings: {
-              slidesToShow: 2
-            }
-          },           
-          {
-            breakpoint: 767,
-            settings: {
-              centerMode: true,
-              centerPadding: '30px',
-              slidesToShow: 1,
-              dots: false,
-              arrows: false
-            }
-          }
-        ]
-      });
+      // Travel Guide Post sliders
+      $('.tgi-slider').slick();
+      $('.tgi-products').slick();
 
-      $('.tgi-products').slick({
-        slidesToShow: 2,
-        slidesToScroll: 1,
-        arrows: true,
-        fade: false,
-        responsive: [
-          {
-            breakpoint: 767,
-            settings: {             
-              slidesToShow: 1,
-              dots: false,
-              arrows: true
-            }
-          }
-        ]
-      });      
-
-      
-
-      
     });
 })(jQuery)
