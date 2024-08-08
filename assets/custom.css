@@ -8192,3 +8192,61 @@ html {
   position: absolute;
   bottom: 0;
 }
+
+/* Account dropdown */
+.header-account__dropdown {
+  display: none;
+}
+
+@media (hover:hover){
+  .header-account {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .header-account:hover .header-account__dropdown {
+    display: block;
+  }
+
+  .header-account__dropdown {    
+    position: absolute;
+    top: 100%;
+    right: 50%;
+    transform: translate(50%, 0);
+    padding-top: .375rem;
+    min-width: 200px;
+  }
+
+  .header-account__dropdown-inner {
+    position: relative;
+    margin-top: 16px;
+    background-color: #fff;
+    border: solid 1px #f2f2f2;
+    text-align: center;
+  }
+
+  .header-account__dropdown-inner:after {
+    content: " ";
+    position: absolute;
+    margin-left: -16px;
+    bottom: 100%;
+    left: 50%;    
+    border: solid 16px transparent;
+    border-bottom-color: #ffffff;
+    pointer-events: none;
+  }
+
+  .header-account__dropdown a {
+    display: block;
+    background-color: #fff;
+    padding: 20px 0;
+    text-decoration: none;
+    font-weight: 400;    
+    transition: all .3s cubic-bezier(.4,0,.2,1);   
+  }
+
+  .header-account__dropdown a:hover {
+    background-color: rgb(86 103 139);
+    color: #fff;    
+  }
+}
