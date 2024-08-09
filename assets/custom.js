@@ -335,29 +335,32 @@
           $(this).attr('open', false);
       });
 
-      $('.mega-menu__list ul.list-unstyled a').on('mouseover', function() {
-          let megamenuImgBlock =  $('.js-dropdown-image-block img');
-          let megamenuImgBlockContent =  $('.js-dropdown-image .dropdown-image-content');
-          let hoverImgData = $(this).data('bg-img');
+      // Change mega menu dropdown image on link hover
+      // This was built even though not intended for this custom theme
+      // To enable need to add data-bg-img attribute to links in /header-mega-menu file
+      // $('.mega-menu__list ul.list-unstyled a').on('mouseover', function() {
+      //     let megamenuImgBlock =  $('.js-dropdown-image-block img');
+      //     let megamenuImgBlockContent =  $('.js-dropdown-image .dropdown-image-content');
+      //     let hoverImgData = $(this).data('bg-img');
 
-          if (megamenuImgBlock.length > 0 && hoverImgData !== undefined) {
+      //     if (megamenuImgBlock.length > 0 && hoverImgData !== undefined) {
 
-              if (megamenuImgBlockContent.length > 0) {
-                  $(megamenuImgBlock).attr('src', hoverImgData);
-                  $(megamenuImgBlockContent).addClass('hidden');
-              }
-          }
-      }).on('mouseout', function() {
-          let megamenuImgBlock =  $('.js-dropdown-image-block img');
-          let megamenuImgBlockContent =  $('.js-dropdown-image .dropdown-image-content');
+      //         if (megamenuImgBlockContent.length > 0) {
+      //             $(megamenuImgBlock).attr('src', hoverImgData);
+      //             $(megamenuImgBlockContent).addClass('hidden');
+      //         }
+      //     }
+      // }).on('mouseout', function() {
+      //     let megamenuImgBlock =  $('.js-dropdown-image-block img');
+      //     let megamenuImgBlockContent =  $('.js-dropdown-image .dropdown-image-content');
 
-          if (megamenuImgBlock.length > 0) {
-              if (megamenuImgBlockContent.length > 0) {
-                  $(megamenuImgBlock).attr('src', $(megamenuImgBlock).data('cb-src'));
-                  $(megamenuImgBlockContent).removeClass('hidden');
-              }
-          }
-      });
+      //     if (megamenuImgBlock.length > 0) {
+      //         if (megamenuImgBlockContent.length > 0) {
+      //             $(megamenuImgBlock).attr('src', $(megamenuImgBlock).data('cb-src'));
+      //             $(megamenuImgBlockContent).removeClass('hidden');
+      //         }
+      //     }
+      // });
 
       if (window.matchMedia("(min-width: 750px)").matches) {
 
