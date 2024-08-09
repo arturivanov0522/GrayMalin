@@ -3394,10 +3394,12 @@ header.header {
 /* Mega menu */
 .mega-menu__content {
   border: none;
-  padding: 20px 64px 40px !important;
+  padding: 20px 24px 40px !important;
   display: flex;
   justify-content: space-between;
   max-height: unset !important;
+  overflow: auto;
+  max-height: calc(100vh - 88px)!important;
   /* height:550px; */
 }
 
@@ -3501,7 +3503,7 @@ header.header {
   margin-left: 18px;
   padding-left: 18px;
   /* flex: 1; */
-  width: 40%;
+  width: 35%;
 }
 
 @media (min-width: 1800px) {
