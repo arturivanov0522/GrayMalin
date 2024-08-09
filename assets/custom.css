@@ -2969,6 +2969,10 @@ a.total-link:visited {
 }
 
 @media screen and (max-width:1023px) {
+  .predictive-search__result-group:not(.link-list) .predictive-search__results-list {
+    gap: 20px !important;
+  }
+
   .cta-container .banner__text {
     width: 100%;
     padding: 0 20px;
@@ -4203,7 +4207,7 @@ details[open] .modal-overlay:after {
 }
 
 .predictive-search__results-groups-wrapper {
-  padding: 10px 0 50px 46px !important;
+  padding: 10px 0 48px 46px !important;
 }
 
 .field .reset__button:not(:focus):after {
@@ -4225,7 +4229,26 @@ details[open] .modal-overlay:after {
     top: 7px
   }
 
+  .predictive-search__result-group.products-list {
+    padding-left: 32px;
+  }
+
+  ul#predictive-search-results-products-list li#predictive-search-option-product-4 {
+    display: none;
+  }
+
   .predictive-search__results-groups-wrapper.default-state {}
+}
+
+/* search css start 09/08/2024 */
+.predictive-search__search-for-button.mobile_btn_search {
+  display: none;
+  /* margin-top: 8px; */
+}
+
+.predictive-search__search-for-button.desktop_btn_search button.predictive-search__item.predictive-search__item--term.button.button--outline.button--blue {
+  margin-top: 48px;
+  margin-bottom: 0px;
 }
 
 @media screen and (max-width:749px) {
@@ -4284,9 +4307,38 @@ details[open] .modal-overlay:after {
   .predictive-search__result-group:not(.link-list) .predictive-search__results-list {
     grid-template-columns: repeat(2, 1fr);
     column-gap: 35px;
-    row-gap: 65px;
+    /* row-gap: 65px; */
+    row-gap: 20px;
     padding-right: 0;
-    padding-bottom: 65px;
+    padding-bottom: 0px;
+  }
+
+  .predictive-search__search-for-button.mobile_btn_search {
+    display: block;
+  }
+
+  .predictive-search__search-for-button.desktop_btn_search {
+    display: none;
+  }
+
+  .predictive-search__search-for-button.desktop_btn_search button.predictive-search__item.predictive-search__item--term.button.button--outline.button--blue {
+    margin-bottom: 0px;
+  }
+
+  .predictive-search__search-for-button.mobile_btn_search button.predictive-search__item.predictive-search__item--term.button.button--outline.button--blue {
+    margin-bottom: 10px;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .button.button--outline,
+  h2.predictive-search__heading,
+  .predictive-search__item-heading {
+    font-size: 15px;
+  }
+
+  #predictive-search-products.predictive-search__heading {
+    padding-bottom: 1.5rem;
   }
 
   #predictive-search-option-search-keywords {
@@ -5683,7 +5735,8 @@ header.header .header__icons {
 }
 
 .predictive-search__item-heading.predictive-search__item-query-result span {
-  color: #ccc !important;
+  /* color: #ccc !important; */
+  color: var(--dark-blue);
 }
 
 .predictive-search__item.predictive-search__item--term.button--outline.button--blue {
@@ -8144,7 +8197,7 @@ html {
     height: 100%;
     object-fit: cover;
   }
-} 
+}
 
 /* #blog-load-more {
   font-family: 'Sainte Colombe';
@@ -8198,7 +8251,7 @@ html {
   display: none;
 }
 
-@media (hover:hover){
+@media (hover:hover) {
   .header-account {
     position: relative;
     cursor: pointer;
@@ -8208,7 +8261,7 @@ html {
     display: block;
   }
 
-  .header-account__dropdown {    
+  .header-account__dropdown {
     position: absolute;
     top: 100%;
     right: 50%;
@@ -8230,7 +8283,7 @@ html {
     position: absolute;
     margin-left: -16px;
     bottom: 100%;
-    left: 50%;    
+    left: 50%;
     border: solid 16px transparent;
     border-bottom-color: #ffffff;
     pointer-events: none;
@@ -8241,17 +8294,18 @@ html {
     background-color: #fff;
     padding: 20px 0;
     text-decoration: none;
-    font-weight: 400;    
-    transition: all .3s cubic-bezier(.4,0,.2,1);   
+    font-weight: 400;
+    transition: all .3s cubic-bezier(.4, 0, .2, 1);
   }
 
   .header-account__dropdown a:hover {
     background-color: rgb(86 103 139);
-    color: #fff;    
+    color: #fff;
   }
 }
 
 @media (hover:hover) {
+
   .other .card__media .zoom--enabled:hover,
   .slide-wall-preview .card__media .zoom--enabled:hover,
   .main-view .card__media .zoom--enabled:hover {
