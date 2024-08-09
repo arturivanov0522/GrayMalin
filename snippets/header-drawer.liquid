@@ -53,12 +53,12 @@
                                   <a
                                     id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}"
                                     href="{{ childlink.url }}"
-                                    class="menu-drawer__menu-item link link--text list-menu__item focus-inset{% if childlink.current %} menu-drawer__menu-item--active{% endif %}"
+                                    class="{% if childlink.title contains 'ontinued' %}hide{% endif %} menu-drawer__menu-item link link--text list-menu__item focus-inset{% if childlink.current %} menu-drawer__menu-item--active{% endif %}"
                                     {% if childlink.current %}
                                       aria-current="page"
                                     {% endif %}
                                   >
-                                    {{ childlink.title | escape }}
+                                    {{ childlink.title | remove: 'continued' | escape }}
                                   </a>
                                   {%- if childlink.links != blank -%}
                                     <ul
@@ -71,7 +71,7 @@
                                           <a
                                             id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
                                             href="{{ grandchildlink.url }}"
-                                            class="last-child-menu mega-menu__link link link--text list-menu__item focus-inset{% if grandchildlink.current %} menu-drawer__menu-item--active{% endif %} {% if grandchildlink.title == 'See More' or grandchildlink.title == 'See All' %} see-more{% endif %}"
+                                            class="{% if grandchildlink.title contains 'abel' %}label{% endif %} last-child-menu mega-menu__link link link--text list-menu__item focus-inset{% if grandchildlink.current %} menu-drawer__menu-item--active{% endif %} {% if grandchildlink.title == 'See More' or grandchildlink.title == 'See All' %} see-more{% endif %}"
                                             {% if grandchildlink.current %}
                                               aria-current="page"
                                             {% endif %}
@@ -81,7 +81,7 @@
                                             -%}
                                               See All
                                             {%- else -%}
-                                              {{- grandchildlink.title | escape -}}
+                                              {{- grandchildlink.title | remove: 'label' | escape -}}
                                             {%- endif %}
                                           </a>
                                         </li>
@@ -182,16 +182,16 @@
                             </button>
                             <ul class="menu-drawer__menu list-menu" role="list" tabindex="-1">
                               {%- for childlink in link.links -%}
-                                <li>
+                                <li {% if childlink.title contains 'ontinued' %}class="push-up"{% endif %}>
                                   <a
                                     id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}"
                                     href="{{ childlink.url }}"
-                                    class="menu-drawer__menu-item link link--text list-menu__item focus-inset{% if childlink.current %} menu-drawer__menu-item--active{% endif %}"
+                                    class="{% if childlink.title contains 'ontinued' %}hide{% endif %} menu-drawer__menu-item link link--text list-menu__item focus-inset{% if childlink.current %} menu-drawer__menu-item--active{% endif %}"
                                     {% if childlink.current %}
                                       aria-current="page"
                                     {% endif %}
                                   >
-                                    {{ childlink.title | escape }}
+                                    {{ childlink.title | remove: 'continued' | escape }}
                                   </a>
                                   {%- if childlink.links != blank -%}
                                     <ul
@@ -204,7 +204,7 @@
                                           <a
                                             id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
                                             href="{{ grandchildlink.url }}"
-                                            class="last-child-menu mega-menu__link link link--text list-menu__item focus-inset{% if grandchildlink.current %} menu-drawer__menu-item--active{% endif %} {% if grandchildlink.title == 'See More' or grandchildlink.title == 'See All' %} see-more{% endif %}"
+                                            class="{% if grandchildlink.title contains 'abel' %}label{% endif %} last-child-menu mega-menu__link link link--text list-menu__item focus-inset{% if grandchildlink.current %} menu-drawer__menu-item--active{% endif %} {% if grandchildlink.title == 'See More' or grandchildlink.title == 'See All' %} see-more{% endif %}"
                                             {% if grandchildlink.current %}
                                               aria-current="page"
                                             {% endif %}
@@ -214,7 +214,7 @@
                                             -%}
                                               See All
                                             {%- else -%}
-                                              {{- grandchildlink.title | escape -}}
+                                              {{- grandchildlink.title | remove: 'label' | escape -}}
                                             {%- endif %}
                                           </a>
                                         </li>
