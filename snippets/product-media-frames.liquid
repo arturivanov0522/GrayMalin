@@ -90,7 +90,7 @@
                                         src="{{ product.featured_image | image_url: width: product.featured_image.width }}"
                                         sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
                                         alt="{{ product.featured_image.alt | escape }}"
-                                        class="motion-reduce"
+                                        class="motion-reduce{% if section.settings.image_zoom %} zoom--enabled{% endif %}"
                                         loading="lazy"
                                         width="{{ product.featured_image.width }}"
                                         height="{{ product.featured_image.height }}"
