@@ -493,6 +493,10 @@
                 assign option_val3 = anti_glare_variant.option3 | replace: ' Anti-Glare', ''
             endcase
 
+            if variant.option1 contains 'Print Only' or variant.option2 contains 'Print Only' or variant.option3 contains 'Print Only'
+              assign print_only_variant = variant
+            endif
+
             if variant.option1 == option_val1 and variant.option2 == option_val2 and variant.option3 == option_val3
               assign glare_variant = variant
               break
@@ -526,7 +530,7 @@
         </div>
       </div>
       <div class="edition">
-        {% unless print_only_variant == false %}
+        {% if print_only_variant %}
           {% if print_only_variant.metafields.editions.editionCount %}
             {% if print_only_variant.metafields.editions.editionType == 'Second' %}
               <span>Second Edition</span>
@@ -551,7 +555,7 @@
               <span>Second Edition</span>
             {% endif %}
           {% endif %}
-        {% endunless %}
+        {% endif %}
       </div>
       <div class="option-price">
         {% unless current_variant_current_option == false %}
