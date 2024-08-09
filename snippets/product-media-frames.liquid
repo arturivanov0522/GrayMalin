@@ -121,6 +121,7 @@
                                                 sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
                                                 alt="{{ image.alt | escape }}"
                                                 class="motion-reduce"
+                                                class="motion-reduce{% if section.settings.image_zoom %} zoom--enabled{% endif %}"
                                                 loading="lazy"
                                                 width="{{ image.width }}"
                                                 height="{{ image.height }}"
@@ -145,7 +146,7 @@
                         {%- assign limit = 3 -%}
                 {%- endcase -%}
                 <!-- Main  slide -->
-                <div class="main-view slide-main "  id="Slider-Gallery-{{ section.id }}{{ id_append }}">
+                <div class="main-view slide-main"  id="Slider-Gallery-{{ section.id }}{{ id_append }}">
                     <div class="card card--standard card--media">
                         <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
                             {%- for image in product.images limit: limit -%}
@@ -162,7 +163,7 @@
                                             src="{{ image | image_url: width: image.width }}"
                                             sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130}}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
                                             alt="{{ image.alt | escape }}"
-                                            class="motion-reduce"
+                                            class="motion-reduce{% if section.settings.image_zoom %} zoom--enabled{% endif %}"
                                             loading="lazy"
                                             width="{{ image.width }}"
                                             height="{{ image.height }}"
