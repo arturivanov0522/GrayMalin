@@ -69,7 +69,8 @@
           id="predictive-search-pages-desktop"
           class="predictive-search__heading text-body caption-with-letter-spacing"
         >
-          {{- 'templates.search.pages' | t -}}
+          {% comment %}{{- 'templates.search.pages' | t -}} {% endcomment %}
+          Explore Lifestyle
         </h2>
         <ul
           id="predictive-search-results-pages-list-desktop"
@@ -115,7 +116,7 @@
       or predictive_search.resources.articles.size > 0
       or predictive_search.resources.pages.size > 0
     -%}
-      <div class="predictive-search__result-group">
+      <div class="predictive-search__result-group products-list">
         {%- if predictive_search.resources.products.size > 0 -%}
           <div>
             <h2
@@ -131,7 +132,7 @@
               role="group"
               aria-labelledby="predictive-search-products"
             >
-              {%- for product in predictive_search.resources.products -%}
+              {%- for product in predictive_search.resources.products limit: 4 -%}
                 {% assign isWholesaleCustomer = false %}
                 {% if customer and customer.b2b? %}
                   {% assign isWholesaleCustomer = true %}
@@ -287,15 +288,52 @@
                 </li>
               {%- endfor -%}
             </ul>
+
+            <div
+              id="predictive-search-option-search-keywords"
+              class="predictive-search__search-for-button desktop_btn_search"
+            >
+              <button
+                class="predictive-search__item predictive-search__item--term button button--outline button--blue "
+                tabindex="-1"
+                role="option"
+                aria-selected="false"
+              >
+                <span data-predictive-search-search-for-text>
+                  {% comment %} {{- 'templates.search.search_for' | t: terms: predictive_search.terms -}} {% endcomment %}
+                  See All Results
+                </span>
+                {% comment %} {% render 'icon-arrow' %} {% endcomment %}
+              </button>
+            </div>
           </div>
         {%- endif -%}
+
+        <div
+          id="predictive-search-option-search-keywords"
+          class="predictive-search__search-for-button mobile_btn_search"
+        >
+          <button
+            class="predictive-search__item predictive-search__item--term button button--outline button--blue "
+            tabindex="-1"
+            role="option"
+            aria-selected="false"
+          >
+            <span data-predictive-search-search-for-text>
+              {% comment %} {{- 'templates.search.search_for' | t: terms: predictive_search.terms -}} {% endcomment %}
+              See All Results
+            </span>
+            {% comment %} {% render 'icon-arrow' %} {% endcomment %}
+          </button>
+        </div>
+
         {%- if predictive_search.resources.articles.size > 0 or predictive_search.resources.pages.size > 0 -%}
           <div class="predictive-search__pages-wrapper">
             <h2
               id="predictive-search-pages-mobile"
               class="predictive-search__heading text-body caption-with-letter-spacing"
             >
-              {{- 'templates.search.pages' | t -}}
+              Explore Lifestyle
             </h2>
             <ul
               id="predictive-search-results-pages-list-mobile"
@@ -341,21 +379,6 @@
     {%- endif -%}
 
     {%- render 'loading-spinner', class: 'predictive-search__loading-state' -%}
-
-    <div id="predictive-search-option-search-keywords" class="predictive-search__search-for-button">
-      <button
-        class="predictive-search__item predictive-search__item--term button button--outline button--blue "
-        tabindex="-1"
-        role="option"
-        aria-selected="false"
-      >
-        <span data-predictive-search-search-for-text>
-          {% comment %} {{- 'templates.search.search_for' | t: terms: predictive_search.terms -}} {% endcomment %}
-          See All Results
-        </span>
-        {% comment %} {% render 'icon-arrow' %} {% endcomment %}
-      </button>
-    </div>
   </div>
 
   <span class="hidden" data-predictive-search-live-region-count-value>
