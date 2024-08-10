@@ -16,7 +16,7 @@
     class="recipient-form"
     data-section-id="{{ section.id }}"
     data-product-variant-id="{{ product.selected_or_first_available_variant.id }}"
-  >
+  >    
     <input
       id="Recipient-checkbox-{{ section.id }}"
       type="checkbox"
@@ -110,6 +110,9 @@
 
       <div class="recipient-fields__field">
         <div class="field {% if form.errors contains 'name' %} error {% endif %} cb-gc-required" id="RecipientForm-cb-name-error-{{ section.id }}">
+          {% comment %} Gift Card send to Recipient on. Just storing the term 'on' {% endcomment %}
+          <input id="shopify_send_gift_card_to_recipient" type="hidden" name="properties[__shopify_send_gift_card_to_recipient]" value="on">
+          
           <input
             class="field__input"
             autocomplete="name"
