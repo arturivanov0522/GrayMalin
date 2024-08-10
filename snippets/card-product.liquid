@@ -67,13 +67,13 @@
 
   {% assign productClass = '' %}
 
-  {% if card_product.tags contains 'Wholesale Only' %}
-    {% unless isWholesaleCustomer %}
-      {% assign productClass = 'wholesale-only-product' %}
+  {% if isWholesaleCustomer %}
+    {% unless card_product.tags contains 'Wholesale Only' or card_product.tags contains 'Wholesale Products' %}
+      {% assign productClass = 'non-wholesale-cart-button' %}
     {% endunless %}
   {% else %}
-    {% if isWholesaleCustomer %}
-      {% assign productClass = 'non-wholesale-product' %}
+    {% if card_product.tags contains 'Wholesale Only'%}
+      {% assign productClass = 'wholesale-cart-button' %}
     {% endif %}
   {% endif %}
 
@@ -392,25 +392,20 @@
                       aria-labelledby="{{ product_form_id }}-submit title-{{ section_id }}-{{ card_product.id }}"
                       data-product-url="{{ card_product.url }}"
                     >
-                      {% comment %} {{ 'products.product.choose_options' | t }} {% endcomment %}
-                      {% if customer %}
-                        {% if customer.b2b? %}
-                          {% if card_product.tags contains 'Wholesale Only' %}
-                            Quick Shop
-                          {% else %}
-                            Not Available
-                          {% endif %}
+                      {% if isWholesaleCustomer %}
+                        {% if card_product.tags contains 'Wholesale Only' or card_product.tags contains 'Wholesale Products' %}
+                          Quick Shop
                         {% else %}
-                        hello
-                          {% if card_product.tags contains 'Wholesale Only' %}
-                            Not Available
-                          {% else %}
-                            Quick Shop
-                          {% endif %}
+                          Not Available
                         {% endif %}
                       {% else %}
-                        Quick Shop
+                        {% if card_product.tags contains 'Wholesale Only' %}
+                          Not Available
+                        {% else %}
+                          Quick Shop
+                        {% endif %}
                       {% endif %}
+
                       {%- if horizontal_quick_add -%}
                         <span class="icon-wrap">{% render 'icon-arrow' %}</span>
                       {%- endif -%}
@@ -472,22 +467,18 @@
                       >
                         <span>
                           {%- if card_product.selected_or_first_available_variant.available -%}
-                            {% if customer %}
-                              {% if customer.b2b? %}
-                                {% if card_product.tags contains 'Wholesale Only' %}
-                                  Quick Shop
-                                {% else %}
-                                  Not Available
-                                {% endif %}
+                            {% if isWholesaleCustomer %}
+                              {% if card_product.tags contains 'Wholesale Only' or card_product.tags contains 'Wholesale Products' %}
+                                Quick Shop
                               {% else %}
-                                {% if card_product.tags contains 'Wholesale Only' %}
-                                  Not Available
-                                {% else %}
-                                  Quick Shop
-                                {% endif %}
+                                Not Available
                               {% endif %}
                             {% else %}
-                              Quick Shop
+                              {% if card_product.tags contains 'Wholesale Only' %}
+                                Not Available
+                              {% else %}
+                                Quick Shop
+                              {% endif %}
                             {% endif %}
                           {%- else -%}
                             {{ 'products.product.sold_out' | t }}
