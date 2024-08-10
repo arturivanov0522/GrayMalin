@@ -94,19 +94,34 @@
       
 
         {% comment %} To do: Finish this custom attribute logic based on the current Headless site /utils/cart/getCustomAttributes {% endcomment %}
-        {% if product.type == 'photography' %}
+        {%- capture is_panel_arrangement -%}
+          {%- assign panel_arrangement_metafield = product.metafields['Photography Data']['Panel Arrangement'] | handleize -%}
+          {%- if panel_arrangement_metafield == 'diptych' or panel_arrangement_metafield == 'triptych' -%}
+            true
+          {%- else -%}
+            false
+          {%- endif -%}
+        {%- endcapture -%}
 
-          {% comment %} This needs some processing to determine the correct value to use for variant display title. Refer to the headless code. {% endcomment %}
-          <input id="variant-display" type="hidden" name="properties[__variant_display]" value="{{ product.selected_or_first_available_variant.title }}">
-
-          {% comment %} If has panel images. Has panel images if diptych or triptych product. Images are regular product photos (first two or three) {% endcomment %}
-          <input id="panel_images" type="hidden" name="properties[__panel_images]" value="comma separated list of images">
+        {% if product.type == 'photography' %}                                    
+          <input id="variant-display" type="hidden">
           
-          <input id="is_panel_arrangement" type="hidden" name="properties[__is_panel_arrangement]" value="{% if product.metafields.custom.is_panel_arrangement.value %}true{% else %}false{% endif %}">          
+          <input id="is_panel_arrangement" type="hidden" name="properties[__is_panel_arrangement]" value="{{ is_panel_arrangement }}">
         {% endif %}
-
-        {% comment %} If has product images {% endcomment %}
-        <input id="main_product_images" type="hidden" name="properties[__main_product_images]" value="comma separated list of images">
+        
+        {%- if is_panel_arrangement == 'true' -%}          
+          {%- capture media_images -%}
+            {%- for media in product.media -%}
+              {{ media | image_url }}
+              {%- unless forloop.last -%}
+                ,
+              {%- endunless -%}
+            {%- endfor -%}  
+          {%- endcapture -%}
+          <input id="panel_images" type="hidden" name="properties[__panel_images]" value="{{ media_images }}">          
+        {%- else -%}            
+          <input id="main_product_images" type="hidden" name="properties[__main_product_images]" value="{{ product.media[0].image | image_url }}">
+        {%- endif -%}        
 
         {% if customer and customer.id %}
           <input id="_intuitive_cid" type="hidden" name="properties[_intuitive_cid]" value="{{ customer.id }}">
