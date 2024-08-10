@@ -962,7 +962,8 @@ customElements.define('slideshow-component', SlideshowComponent);
 class VariantSelects extends HTMLElement {
   constructor() {
     super();
-    this.addEventListener('change', this.onVariantChange);    
+    this.addEventListener('change', this.onVariantChange);        
+    this.updateVariantDisplayProperty()    
   }
 
   onVariantChange() {    
@@ -985,13 +986,24 @@ class VariantSelects extends HTMLElement {
     } 
     
     this.updateLineItemProperties();    
+    this.updateVariantDisplayProperty()    
+  }
+
+  updateVariantDisplayProperty() {
+    const variantDisplay = document.getElementById('variant-display');
+    if(!variantDisplay) return;    
+
+    const selectedSize = this.querySelector('.option-print-size input:checked + label .name').textContent?.trim().replace(/\s+/g, ' ');
+    const selectedFrame = this.querySelector('.option-framing input:checked + label + .option-title').textContent?.trim().replace(/\s+/g, ' ');
+
+    variantDisplay.setAttribute('name', 'properties[__variant_display]');
+    variantDisplay.value = `${selectedSize}/${selectedFrame}`;    
   }
 
   updateLineItemProperties() {
     if(!document.getElementById('print_only_variant_id') || !document.getElementById('variant-display')) return;
 
-    const printOnlyVariantId = document.getElementById('print_only_variant_id');
-    const variantDisplay = document.getElementById('variant-display');
+    const printOnlyVariantId = document.getElementById('print_only_variant_id');    
 
     if(this.currentVariant.option1 === 'Print Only' || this.currentVariant.option2 === 'Print Only'){
       printOnlyVariantId.setAttribute('name', 'properties[__print_only_variant_id]');
@@ -999,11 +1011,7 @@ class VariantSelects extends HTMLElement {
     } else {
       printOnlyVariantId.value = '';
       printOnlyVariantId.removeAttribute('name');
-    } 
-    
-    if(variantDisplay){
-      variantDisplay.value = this.currentVariant.option1;
-    } 
+    }     
   }
 
   updateOptions() {
