@@ -145,11 +145,10 @@
         {%- if collection.metafields.custom.filter_categories -%}
           <aside
             aria-labelledby="verticalTitle"
-            class="facets-wrapper{% unless section.settings.enable_filtering %} facets-wrapper--no-filters{% endunless %}{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
-            id="main-collection-filters"
+            class="facets-wrapper js-collection-modal-content page-width"            
             data-id="{{ section.id }}"
           >
-            {% render 'custom-facets',
+            {% render 'alternate-facets',
               results: collection,
               enable_filtering: section.settings.enable_filtering,
               enable_sorting: section.settings.enable_sorting,
@@ -158,168 +157,169 @@
               custom_filters: collection.metafields.custom.filter_categories
             %}
           </aside>
+        {%- else -%}
+          {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
+            <aside
+              aria-labelledby="verticalTitle"
+              class="facets-wrapper{% unless section.settings.enable_filtering %} facets-wrapper--no-filters{% endunless %}{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
+              id="main-collection-filters"
+              data-id="{{ section.id }}"
+            >
+              {% render 'custom-facets',
+                results: collection,
+                enable_filtering: section.settings.enable_filtering,
+                enable_sorting: section.settings.enable_sorting,
+                filter_type: section.settings.filter_type,
+                paginate: paginate
+              %}
+            </aside>
 
-        {%- elsif section.settings.enable_filtering or section.settings.enable_sorting -%}
-          <aside
-            aria-labelledby="verticalTitle"
-            class="facets-wrapper{% unless section.settings.enable_filtering %} facets-wrapper--no-filters{% endunless %}{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
-            id="main-collection-filters"
-            data-id="{{ section.id }}"
-          >
-            {% render 'custom-facets',
-              results: collection,
-              enable_filtering: section.settings.enable_filtering,
-              enable_sorting: section.settings.enable_sorting,
-              filter_type: section.settings.filter_type,
-              paginate: paginate
-            %}
-          </aside>
-
-          <div class="filter-sort-section">
-            <div id="FacetFiltersFormMobile" class="filter-sort-container">
-              <details-modal class="collection-modal-block js-collection-modal-block modal-filter" style="display: flex;">
-                <details>
-                  <summary
-                    class="header__icon header__icon--search header__icon--summary focus-inset modal__toggle"
-                    aria-haspopup="dialog"
-                    aria-label="Filters"
-                  >
-                    <span>
-                      {% render 'icon-hamburger' %}
-                      {% render 'icon-close' %}
-                    </span>
-                    <span class="filter-title">Filters</span>
-                    <div class="product-count__text text-body">
-                      <span id="ProductCount" class="ProductCount">
-                        {%- if collection.results_count -%}
-                          {{
-                            'templates.search.results_with_count'
-                            | t: terms: collection.terms, count: collection.results_count
-                          }}
-                        {%- elsif collection.products_count == collection.all_products_count -%}
-                          {{ 'products.facets.product_count_simple' | t: count: collection.products_count }}
-                        {%- else -%}
-                          {{
-                            'products.facets.product_count'
-                            | t: product_count: collection.products_count, count: collection.all_products_count
-                          }}
-                        {%- endif -%}
+            <div class="filter-sort-section">
+              <div id="FacetFiltersFormMobile" class="filter-sort-container">
+                <details-modal class="collection-modal-block js-collection-modal-block modal-filter" style="display: flex;">
+                  <details>
+                    <summary
+                      class="header__icon header__icon--search header__icon--summary focus-inset modal__toggle"
+                      aria-haspopup="dialog"
+                      aria-label="Filters"
+                    >
+                      <span>
+                        {% render 'icon-hamburger' %}
+                        {% render 'icon-close' %}
                       </span>
-                    </div>
-                  </summary>
-                  <div
-                    class="modal__content gradient"
-                    role="dialog"
-                    aria-modal="true"
-                    aria-label="Filters"
-                  >
-                    <div class="modal-overlay"></div>
-
+                      <span class="filter-title">Filters</span>
+                      <div class="product-count__text text-body">
+                        <span id="ProductCount" class="ProductCount">
+                          {%- if collection.results_count -%}
+                            {{
+                              'templates.search.results_with_count'
+                              | t: terms: collection.terms, count: collection.results_count
+                            }}
+                          {%- elsif collection.products_count == collection.all_products_count -%}
+                            {{ 'products.facets.product_count_simple' | t: count: collection.products_count }}
+                          {%- else -%}
+                            {{
+                              'products.facets.product_count'
+                              | t: product_count: collection.products_count, count: collection.all_products_count
+                            }}
+                          {%- endif -%}
+                        </span>
+                      </div>
+                    </summary>
                     <div
-                      class="collection-modal-content js-collection-modal-content"
-                      tabindex="-1"
+                      class="modal__content gradient"
+                      role="dialog"
+                      aria-modal="true"
+                      aria-label="Filters"
                     >
-                      {% render 'fiters-drawer',
-                        results: collection,
-                        enable_filtering: section.settings.enable_filtering,
-                        enable_sorting: section.settings.enable_sorting,
-                        filter_type: section.settings.filter_type,
-                        paginate: paginate
-                      %}
-                    </div>
-                  </div>
-                </details>
-                <span class="small-hide desktop-filter-pills">
-                  <form
-                    id="FacetFiltersPillsForm"
-                    class="facets__form FacetFiltersPillsForm FacetFiltersPillsForm-desktop"
-                  >
-                    <div class="active-facets active-facets-desktop">
-                      {%- for filter in collection.filters -%}
-                        {%- for value in filter.active_values -%}
-                          <facet-remove>
-                            <a
-                              href="{{ value.url_to_remove }}"
-                              class="active-facets__button active-facets__button--light"
-                            >
-                              <span class="active-facets__button-inner button button--tertiary">
-                                {{ filter.label }}: {{ value.label | escape }}
-                                {% render 'icon-close-small' %}
-                                <span class="visually-hidden">{{ 'products.facets.clear_filter' | t }}</span>
-                              </span>
-                            </a>
-                          </facet-remove>
-                        {%- endfor -%}
-                      {%- endfor -%}
-                      <facet-remove class="active-facets__button-wrapper">
-                        <a href="{{ collection.url }}" class="active-facets__button-remove underlined-link">
-                          <span>{{ 'products.facets.clear_all' | t }}</span>
-                        </a>
-                      </facet-remove>
-                    </div>
-                  </form>
-                </span>
-              </details-modal>
+                      <div class="modal-overlay"></div>
 
-              <details-modal class="collection-modal-block sort-modal">
-                <details>
-                  <summary
-                    class="header__icon--search header__icon--summary focus-inset modal__toggle"
-                    aria-haspopup="dialog"
-                    aria-label="Sort"
-                  >
-                    <span class="filter-title">Sort</span>
-                    <span>
-                      {% render 'icon-arrow' %}
-                    </span>
-                  </summary>
-                  <div
-                    class="modal__content gradient"
-                    role="dialog"
-                    aria-modal="true"
-                    aria-label="Sort"
-                  >
-                    <div class="modal-overlay"></div>
-
-                    <div
-                      class="collection-modal-content"
-                      tabindex="-1"
-                    >
-                      <div class="sort-content">
-                        {%- liquid
-                          assign results_url = ''
-                          if collection.url
-                            assign results_url = collection.url | append: '?sort_by='
-                          endif
-                          if collection.terms
-                            assign terms = collection.terms | escape
-                            assign results_url = results_url | append: '?q=' | append: terms | append: '&options%5Bprefix%5D=last&sort_by='
-                          endif
-                        -%}
-                        {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
-                        {%- for option in collection.sort_options -%}
-                          <div>
-                            <a
-                              href="{{ results_url | append: option.value }}"
-                              data-value="{{ option.value | escape }}"
-                              class="
-                                link
-                                {% if option.value == sort_by %}
-                                  selected
-                                {% endif %}
-                              "
-                            >
-                              {{ option.name | escape }}
-                            </a>
-                          </div>
-                        {%- endfor -%}
+                      <div
+                        class="collection-modal-content js-collection-modal-content"
+                        tabindex="-1"
+                      >
+                        {% render 'fiters-drawer',
+                          results: collection,
+                          enable_filtering: section.settings.enable_filtering,
+                          enable_sorting: section.settings.enable_sorting,
+                          filter_type: section.settings.filter_type,
+                          paginate: paginate
+                        %}
                       </div>
                     </div>
-                  </div>
-                </details>
-              </details-modal>
+                  </details>
+                  <span class="small-hide desktop-filter-pills">
+                    <form
+                      id="FacetFiltersPillsForm"
+                      class="facets__form FacetFiltersPillsForm FacetFiltersPillsForm-desktop"
+                    >
+                      <div class="active-facets active-facets-desktop">
+                        {%- for filter in collection.filters -%}
+                          {%- for value in filter.active_values -%}
+                            <facet-remove>
+                              <a
+                                href="{{ value.url_to_remove }}"
+                                class="active-facets__button active-facets__button--light"
+                              >
+                                <span class="active-facets__button-inner button button--tertiary">
+                                  {{ filter.label }}: {{ value.label | escape }}
+                                  {% render 'icon-close-small' %}
+                                  <span class="visually-hidden">{{ 'products.facets.clear_filter' | t }}</span>
+                                </span>
+                              </a>
+                            </facet-remove>
+                          {%- endfor -%}
+                        {%- endfor -%}
+                        <facet-remove class="active-facets__button-wrapper">
+                          <a href="{{ collection.url }}" class="active-facets__button-remove underlined-link">
+                            <span>{{ 'products.facets.clear_all' | t }}</span>
+                          </a>
+                        </facet-remove>
+                      </div>
+                    </form>
+                  </span>
+                </details-modal>
+
+                <details-modal class="collection-modal-block sort-modal">
+                  <details>
+                    <summary
+                      class="header__icon--search header__icon--summary focus-inset modal__toggle"
+                      aria-haspopup="dialog"
+                      aria-label="Sort"
+                    >
+                      <span class="filter-title">Sort</span>
+                      <span>
+                        {% render 'icon-arrow' %}
+                      </span>
+                    </summary>
+                    <div
+                      class="modal__content gradient"
+                      role="dialog"
+                      aria-modal="true"
+                      aria-label="Sort"
+                    >
+                      <div class="modal-overlay"></div>
+
+                      <div
+                        class="collection-modal-content"
+                        tabindex="-1"
+                      >
+                        <div class="sort-content">
+                          {%- liquid
+                            assign results_url = ''
+                            if collection.url
+                              assign results_url = collection.url | append: '?sort_by='
+                            endif
+                            if collection.terms
+                              assign terms = collection.terms | escape
+                              assign results_url = results_url | append: '?q=' | append: terms | append: '&options%5Bprefix%5D=last&sort_by='
+                            endif
+                          -%}
+                          {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+                          {%- for option in collection.sort_options -%}
+                            <div>
+                              <a
+                                href="{{ results_url | append: option.value }}"
+                                data-value="{{ option.value | escape }}"
+                                class="
+                                  link
+                                  {% if option.value == sort_by %}
+                                    selected
+                                  {% endif %}
+                                "
+                              >
+                                {{ option.name | escape }}
+                              </a>
+                            </div>
+                          {%- endfor -%}
+                        </div>
+                      </div>
+                    </div>
+                  </details>
+                </details-modal>
+              </div>
             </div>
-          </div>
+          {%- endif -%}
         {%- endif -%}
       {%- endunless -%}
 
