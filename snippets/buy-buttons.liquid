@@ -18,13 +18,13 @@
 
 {% assign productClass = '' %}
 
-{% if product.tags contains 'Wholesale Only' %}
-  {% unless isWholesaleCustomer %}
-    {% assign productClass = 'wholesale-cart-button' %}
+{% if isWholesaleCustomer %}
+  {% unless product.tags contains 'Wholesale Only' or product.tags contains 'Wholesale Products' %}
+    {% assign productClass = 'non-wholesale-cart-button' %}
   {% endunless %}
 {% else %}
-  {% if isWholesaleCustomer %}
-    {% assign productClass = 'non-wholesale-cart-button' %}
+  {% if product.tags contains 'Wholesale Only'%}
+    {% assign productClass = 'wholesale-cart-button' %}
   {% endif %}
 {% endif %}
 
@@ -187,22 +187,18 @@
                 {%- if product.selected_or_first_available_variant.available == false or quantity_rule_soldout -%}
                   {{ 'products.product.sold_out' | t }}
                 {%- else -%}
-                  {% if customer %}
-                    {% if customer.b2b? %}
-                      {% if product.tags contains 'Wholesale Only' %}
-                        {{ 'products.product.add_to_cart' | t }}
-                      {% else %}
-                        Not Available
-                      {% endif %}
+                  {% if isWholesaleCustomer %}
+                    {% if product.tags contains 'Wholesale Only' or product.tags contains 'Wholesale Products' %}
+                      {{ 'products.product.add_to_cart' | t }}
                     {% else %}
-                      {% if product.tags contains 'Wholesale Only' %}
-                        Not Available
-                      {% else %}
-                        {{ 'products.product.add_to_cart' | t }}
-                      {% endif %}
+                      Not Available
                     {% endif %}
                   {% else %}
-                    {{ 'products.product.add_to_cart' | t }}
+                    {% if product.tags contains 'Wholesale Only' %}
+                      Not Available
+                    {% else %}
+                      {{ 'products.product.add_to_cart' | t }}
+                    {% endif %}
                   {% endif %}
                 {%- endif -%}
               </span>
