@@ -79,7 +79,18 @@
       {%- else -%}
         <span class="visually-hidden visually-hidden--inline">{{ 'products.product.price.regular_price' | t }}</span>
         <span class="price-item price-item--regular">
-          {{ money_price }}
+          {% if customer %}
+            {% if customer.b2b? %}
+              {% assign price_in_cents = price | money_without_currency | remove: ',' %}
+              {% assign msrp_price = price_in_cents | times: 200 %}
+              WSP: {{ money_price }} <br/>
+              MSRP: {{ msrp_price |  money }}
+            {% else %}
+              {{ money_price }}
+            {% endif %}
+          {% else %}
+            {{ money_price }}
+          {% endif %}
         </span>
       {%- endif -%}
     </div>
