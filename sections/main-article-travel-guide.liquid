@@ -86,7 +86,7 @@
             {%- endif -%}
           {% endcomment %}
           <div class="article-description">
-            {{ article.description }} 
+            {{ article.content }} 
           </div>
           {%- if block.settings.blog_show_author -%}
             <span class="caption-with-letter-spacing" itemprop="author" itemscope itemtype="http://schema.org/Person">
@@ -95,14 +95,14 @@
           {%- endif -%}
         </header>
         </div>
-      {%- when 'content' -%}
+      {% comment %} {%- when 'content' -%}
         <div
           class="article-template__content page-width page-width--narrow rte{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
           itemprop="articleBody"
           {{ block.shopify_attributes }}
         >
           {{ article.content }}
-        </div>
+        </div> {% endcomment %}
 
       {%- when 'share' -%}
         <div
