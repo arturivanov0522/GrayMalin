@@ -3403,7 +3403,7 @@ header.header {
   justify-content: space-between;
   max-height: unset !important;
   overflow: auto;
-  max-height: calc(100vh - 88px)!important;
+  max-height: calc(100vh - 88px) !important;
   /* height:550px; */
 }
 
@@ -3494,7 +3494,7 @@ header.header {
   width: 100%;
 }
 
-.mega-menu__content .mega-menu__list>li.hide > a{
+.mega-menu__content .mega-menu__list>li.hide>a {
   opacity: 0;
   margin: 0;
   padding: 0;
@@ -3602,9 +3602,9 @@ header.header {
   font-weight: 450;
   letter-spacing: normal;
   padding-top: 8px;
-  padding-bottom: 8px;  
+  padding-bottom: 8px;
   padding: 19px 15px;
-  font-size: 1.8rem!important;
+  font-size: 1.8rem !important;
   color: var(--dark-blue);
   font-weight: 550;
   margin-top: 25px;
@@ -4085,7 +4085,7 @@ footer.footer {
 }
 
 h2.predictive-search__heading {
-  font-size: 16px;
+  font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: normal;
@@ -4095,7 +4095,7 @@ h2.predictive-search__heading {
 
 .predictive-search__item-heading {
   font-family: Gotham;
-  font-size: 16px;
+  font-size: 12px;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: normal;
@@ -4203,7 +4203,7 @@ h2.predictive-search__heading {
 
 .predictive-search__result-group:not(.link-list) .predictive-search__results-list .predictive-search__list-item .predictive-search__item-heading {
   letter-spacing: 2px;
-  font-size: 14px;
+  font-size: 12px;
   text-align: center !important;
 }
 
@@ -4283,6 +4283,10 @@ details[open] .modal-overlay:after {
   /* margin-top: 8px; */
 }
 
+#predictive-search-products.predictive-search__heading {
+  margin-left: 0px;
+}
+
 .predictive-search__search-for-button.desktop_btn_search button.predictive-search__item.predictive-search__item--term.button.button--outline.button--blue {
   margin-top: 48px;
   margin-bottom: 0px;
@@ -4323,6 +4327,14 @@ details[open] .modal-overlay:after {
   .predictive-search__result-group:not(.link-list) .predictive-search__results-list {
     flex-wrap: wrap;
     align-items: center;
+  }
+
+  .for-mobile-hide {
+    display: none;
+  }
+
+  body .predictive-search__result-group:first-child .predictive-search__pages-wrapper {
+    display: block;
   }
 
   /* .predictive-search__result-group:not(.link-list) .predictive-search__results-list li.predictive-search__list-item {
@@ -4371,11 +4383,12 @@ details[open] .modal-overlay:after {
   .button.button--outline,
   h2.predictive-search__heading,
   .predictive-search__item-heading {
-    font-size: 15px;
+    font-size: 12px;
   }
 
   #predictive-search-products.predictive-search__heading {
     padding-bottom: 1.5rem;
+    margin-left: 0px;
   }
 
   #predictive-search-option-search-keywords {
