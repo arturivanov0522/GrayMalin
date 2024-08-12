@@ -18,13 +18,13 @@
 
 {% assign productClass = '' %}
 
-{% if product.tags contains 'Wholesale Only' %}
-  {% unless isWholesaleCustomer %}
-    {% assign productClass = 'wholesale-cart-button' %}
+{% if isWholesaleCustomer %}
+  {% unless product.tags contains 'Wholesale Only' or product.tags contains 'Wholesale Products' %}
+    {% assign productClass = 'non-wholesale-cart-button' %}
   {% endunless %}
 {% else %}
-  {% if isWholesaleCustomer %}
-    {% assign productClass = 'non-wholesale-cart-button' %}
+  {% if product.tags contains 'Wholesale Only'%}
+    {% assign productClass = 'wholesale-cart-button' %}
   {% endif %}
 {% endif %}
 
@@ -81,12 +81,73 @@
 
         {%- if gift_card_recipient_feature_active -%}
           {%- render 'gift-card-recipient-form', product: product, form: form, section: section -%}
+          
+          {% comment %} If product is gift card {% endcomment %}
+          <input id="shopify_offset" type="hidden" name="properties[__shopify_offset]" value="360">
+
           <style>
             .main-thubnails {
               display: none;
             }
           </style>
         {%- endif -%}
+      
+
+        {% comment %} To do: Finish this custom attribute logic based on the current Headless site /utils/cart/getCustomAttributes {% endcomment %}
+        {%- capture is_panel_arrangement -%}
+          {%- assign panel_arrangement_metafield = product.metafields['Photography Data']['Panel Arrangement'] | handleize -%}
+          {%- if panel_arrangement_metafield == 'diptych' or panel_arrangement_metafield == 'triptych' -%}
+            true
+          {%- else -%}
+            false
+          {%- endif -%}
+        {%- endcapture -%}
+
+        {% if product.type == 'photography' %}                                    
+          <input id="variant-display" type="hidden">
+          
+          <input id="is_panel_arrangement" type="hidden" name="properties[__is_panel_arrangement]" value="{{ is_panel_arrangement }}">
+        {% endif %}
+        
+        {%- if is_panel_arrangement == 'true' -%}          
+          {%- capture media_images -%}
+            {%- for media in product.media -%}
+              {{ media | image_url }}
+              {%- unless forloop.last -%}
+                ,
+              {%- endunless -%}
+            {%- endfor -%}  
+          {%- endcapture -%}
+          <input id="panel_images" type="hidden" name="properties[__panel_images]" value="{{ media_images }}">          
+        {%- else -%}            
+          <input id="main_product_images" type="hidden" name="properties[__main_product_images]" value="{{ product.media[0].image | image_url }}">
+        {%- endif -%}        
+
+        {% if customer and customer.id %}
+          <input id="_intuitive_cid" type="hidden" name="properties[_intuitive_cid]" value="{{ customer.id }}">
+        {% endif %}        
+
+        {% if product.tags contains 'Picture Frames' %}
+          <input id="is_picture_frame" type="hidden" name="properties[__is_picture_frame]" value="true">
+        {% endif %}
+
+        {% if product.tags contains 'Notecard Set' %}
+          <input id="is_card_set" type="hidden" name="properties[__is_card_set]" value="true">
+        {% endif %}
+
+        <input id="product_handle" type="hidden" name="properties[__product_handle]" value="{{ product.handle }}">
+        
+        {%- if product.selected_or_first_available_variant.option1 == 'Print Only' or product.selected_or_first_available_variant.option2 == 'Print Only' -%}
+          <input id="print_only_variant_id" type="hidden" name="properties[__print_only_variant_id]" value="{{ product.selected_or_first_available_variant.id }}">
+        {%- else -%}
+          <input id="print_only_variant_id" type="hidden">
+        {%- endif -%}
+
+        {% comment %} If customer belongs to b2b and has product tag 'Wholesale Products' {% endcomment %}
+        {% comment %} b2b data is only available when user is logged in and is approved for b2b {% endcomment %}
+        {% if customer.b2b? and product.tags contains 'Wholesale Products' %}
+          <input id="wholesale_price" type="hidden" name="properties[__wholesale_price]" value="{{ product.selected_or_first_available_variant.price | money_with_currency }}">
+        {% endif %}        
 
         <div class="product-form__buttons">
           {%- liquid
@@ -126,22 +187,18 @@
                 {%- if product.selected_or_first_available_variant.available == false or quantity_rule_soldout -%}
                   {{ 'products.product.sold_out' | t }}
                 {%- else -%}
-                  {% if customer %}
-                    {% if customer.b2b? %}
-                      {% if product.tags contains 'Wholesale Only' %}
-                        {{ 'products.product.add_to_cart' | t }}
-                      {% else %}
-                        Not Available
-                      {% endif %}
+                  {% if isWholesaleCustomer %}
+                    {% if product.tags contains 'Wholesale Only' or product.tags contains 'Wholesale Products' %}
+                      {{ 'products.product.add_to_cart' | t }}
                     {% else %}
-                      {% if product.tags contains 'Wholesale Only' %}
-                        Not Available
-                      {% else %}
-                        {{ 'products.product.add_to_cart' | t }}
-                      {% endif %}
+                      Not Available
                     {% endif %}
                   {% else %}
-                    {{ 'products.product.add_to_cart' | t }}
+                    {% if product.tags contains 'Wholesale Only' %}
+                      Not Available
+                    {% else %}
+                      {{ 'products.product.add_to_cart' | t }}
+                    {% endif %}
                   {% endif %}
                 {%- endif -%}
               </span>
