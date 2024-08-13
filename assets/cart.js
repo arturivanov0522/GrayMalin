@@ -285,6 +285,20 @@ class CartItems extends HTMLElement {
 
   applyDiscountCode(code) {
     this.querySelectorAll('.loading__spinner').forEach((overlay) => overlay.classList.remove('hidden'));
+    const cartTotalPreDiscount = parseFloat(document.querySelector('.totals__total-value').textContent.replace('$', '').replace(/,/g, ''));
+    let codeLowercase = code.toLowerCase();    
+
+    if(codeLowercase.includes('friends')) {      
+      if (cartTotalPreDiscount >= 100 && cartTotalPreDiscount < 500) {
+        code = 'FRIENDS';        
+      } else if (cartTotalPreDiscount >= 500 && cartTotalPreDiscount < 1000) {
+        code = 'FRIENDS-2';        
+      } else if (cartTotalPreDiscount >= 1000 && cartTotalPreDiscount < 3000) {
+        code = 'FRIENDS-3';        
+      } else if (cartTotalPreDiscount >= 3000) {
+        code = 'FRIENDS-4';        
+      }
+    }    
 
     fetch(`/discount/${code}?redirect=/cart`)
         .then((response) => {
@@ -292,7 +306,7 @@ class CartItems extends HTMLElement {
         })
         .then((responseText) => {
           const html = new DOMParser().parseFromString(responseText, 'text/html');
-
+          
           this.getSectionsToRender().forEach((section) => {
             let sources = html.getElementById(section.id).querySelectorAll(section.selector);
             let destinations = document.getElementById(section.id).querySelectorAll(section.selector);
@@ -423,9 +437,7 @@ class CartItems extends HTMLElement {
             obj = obj + '}';
             
             const properties = JSON.parse(obj);
-          }          
-
-          console.log('itemProps', itemProps)
+          }                    
 
           const body = JSON.stringify({
             id: variantId,
