@@ -428,46 +428,49 @@
 
     <script src="https://a.klaviyo.com/media/js/onsite/onsite.js"></script>
     <script type="text/javascript" src="//www.klaviyo.com/media/js/public/klaviyo_subscribe.js"></script>
-    <script>
-      document.addEventListener('DOMContentLoaded', function () {
-        function addIdToRemoveLink() {
-          const cartRemoveButtons = document.querySelectorAll('[id^="Remove-"]');
-          cartRemoveButtons.forEach((cartRemoveButton, index) => {
-            const removeLink = cartRemoveButton.querySelector('a');
-            if (removeLink) {
-              removeLink.id = `remove-link-${index}`;
-              console.log('ID added:', removeLink.id);
+    
+    {%- unless request.path == '/cart' -%}
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          function addIdToRemoveLink() {
+            const cartRemoveButtons = document.querySelectorAll('[id^="Remove-"]');
+            cartRemoveButtons.forEach((cartRemoveButton, index) => {
+              const removeLink = cartRemoveButton.querySelector('a');
+              if (removeLink) {
+                removeLink.id = `remove-link-${index}`;
+                console.log('ID added:', removeLink.id);
+              }
+            });
+          }
+  
+          addIdToRemoveLink();
+  
+          const observer = new MutationObserver((mutationsList) => {
+            for (let mutation of mutationsList) {
+              if (mutation.type === 'childList' || mutation.type === 'subtree') {
+                addIdToRemoveLink();
+              }
             }
           });
-        }
-
-        addIdToRemoveLink();
-
-        const observer = new MutationObserver((mutationsList) => {
-          for (let mutation of mutationsList) {
-            if (mutation.type === 'childList' || mutation.type === 'subtree') {
-              addIdToRemoveLink();
+  
+          observer.observe(document.body, { childList: true, subtree: true });
+  
+          document.body.addEventListener('click', function (event) {
+            if (event.target && event.target.id.startsWith('remove-link-')) {
+              event.preventDefault();
+  
+              const productElement = event.target.closest('.product-container');
+              if (productElement) {
+                productElement.remove();
+              }
+  
+              setTimeout(function () {
+                location.reload();
+              }, 300);
             }
-          }
+          });
         });
-
-        observer.observe(document.body, { childList: true, subtree: true });
-
-        document.body.addEventListener('click', function (event) {
-          if (event.target && event.target.id.startsWith('remove-link-')) {
-            event.preventDefault();
-
-            const productElement = event.target.closest('.product-container');
-            if (productElement) {
-              productElement.remove();
-            }
-
-            setTimeout(function () {
-              location.reload();
-            }, 300);
-          }
-        });
-      });
-    </script>
+      </script>
+    {%- endunless -%}    
   </body>
 </html>
