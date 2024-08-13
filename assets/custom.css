@@ -7639,7 +7639,7 @@ header.header .header__icons {
 
 .template-travel-guide .article-template .tgi-products-flex,
 .template-travel-guide .article-template .tgi-flex {
-  align-items: center;
+  align-items: normal;
 }
 
 .template-travel-guide .article-template .tgi-products-flex {
@@ -7653,11 +7653,31 @@ header.header .header__icons {
   padding: 32px;
 }
 
+button.slider-button.custom-slider-nav-tgi,
+button.slider-button.custom-slider-nav-tgi.next.slider-button--next-stay.slick-arrow,
+button.slider-button.custom-slider-nav-tgi.prev.slider-button--prev-stay.slick-arrow {
+  top: 200px;
+}
+
+.template-travel-guide .article-template div#what-to-do,
+.template-travel-guide .article-template div#eat-drink,
+.template-travel-guide .article-template div#culture,
+.template-travel-guide .article-template div#stay {
+  margin-top: 20px;
+}
+
 .template-travel-guide .article-template .tgi-text {
-  font-size: 24px;
+  font-size: 20px;
   line-height: 28.8px;
   font-weight: 400;
   padding: 32px;
+  max-height: 390px;
+  padding-top: 0;
+  padding-bottom: 0;
+  align-items: self-start;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .template-travel-guide .article-template .tgi-products-flex .tgi-products-text p {
@@ -7677,7 +7697,7 @@ header.header .header__icons {
 
 .template-travel-guide .article-template .tgi-products-flex .tgi-products .slick-slide,
 .template-travel-guide .article-template .tgi-slider .slick-slide {
-  margin: 16px 0px 0px 32px;
+  margin: 0px 0px 0px 32px;
   text-align: center;
 }
 
@@ -7794,6 +7814,14 @@ html {
 }
 
 @media screen and (max-width:1090px) {
+  .template-travel-guide .article-template .tgi-flex .tgi-slider-wrap {
+    width: 100%;
+  }
+
+  body .tgi-slider-wrap .slider-button.prev {
+    left: 0px;
+    z-index: 99;
+  }
 
   .template-travel-guide .article-template .tgi-products-flex,
   .template-travel-guide .article-template .tgi-flex {
@@ -7826,9 +7854,6 @@ html {
   }
 
   .template-travel-guide .article-template .tgi-text {
-    font-size: 20px;
-    line-height: 28.8px;
-    font-weight: 400;
     padding: 20px;
   }
 }
@@ -7858,6 +7883,10 @@ html {
 
 
 @media screen and (max-width: 768px) {
+  .template-travel-guide .article-template .tgi-text {
+    align-items: center;
+  }
+
   .button.hide-small-device {
     display: none;
   }
