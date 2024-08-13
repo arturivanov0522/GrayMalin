@@ -126,7 +126,27 @@
       </div>
     {%- endif -%}
 
-    {%- if metafields.eat_drink -%}
+    {%- if metafields.where_to_eat -%}
+      <div id="eat-drink" class="">
+        {% render 'travel-guide-items',
+          title: 'Eat',
+          text: metafields.where_to_eat_description,
+          items: metafields.where_to_eat
+        %}
+      </div>
+    {%- endif -%}
+
+    {%- if metafields.where_to_drink -%}
+      <div id="eat-drink" class="">
+        {% render 'travel-guide-items',
+          title: 'Drink',
+          text: metafields.where_to_drink_description,
+          items: metafields.where_to_drink
+        %}
+      </div>
+    {%- endif -%}
+
+    {% comment %} {%- if metafields.eat_drink -%}
       <div id="eat-drink" class="">
         {% render 'travel-guide-items',
           title: 'Eat & Drink',
@@ -134,7 +154,7 @@
           items: metafields.eat_drink
         %}
       </div>
-    {%- endif -%}
+    {%- endif -%} {% endcomment %}
 
     {%- if metafields.what_to_do -%}
       <div id="what-to-do" class="">
