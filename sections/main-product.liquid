@@ -5,6 +5,7 @@
     assign is_framing = true
   endif
 -%}
+
 <section
   id="MainProduct-{{ section.id }}"
   class="{% if is_framing == true %} product-frame{% endif%} product-section section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }} {% if product.gift_card? %}pdp-gift-card{% endif %}"
@@ -79,8 +80,8 @@
             <div class="volume-pricing-note" id="Volume-Note-{{ section.id }}">
               <span>{{ 'products.product.volume_pricing.note' | t }}</span>
             </div>
-          {%- endif -%}
-          <div class="product__tax caption rte">
+          {%- endif -%} 
+          {% comment %} <div class="product__tax caption rte">
             {%- if cart.taxes_included -%}
               {{ 'products.product.include_taxes' | t }}
             {%- endif -%}
@@ -94,7 +95,7 @@
               <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
               {{ form | payment_terms }}
             {%- endform -%}
-          </div>
+          </div> {% endcomment %}
         </div>
       </div>
 
@@ -173,7 +174,7 @@
                     <span>{{ 'products.product.volume_pricing.note' | t }}</span>
                   </div>
                 {%- endif -%}
-                <div class="product__tax caption rte">
+                {% comment %} <div class="product__tax caption rte">
                   {%- if cart.taxes_included -%}
                     {{ 'products.product.include_taxes' | t }}
                   {%- endif -%}
@@ -187,7 +188,7 @@
                     <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
                     {{ form | payment_terms }}
                   {%- endform -%}
-                </div>
+                </div> {% endcomment %}
 
                 <div class="desktop-only">
                   {%- for pdp_announcement in shop.metaobjects.pdp_announcements.values -%}
