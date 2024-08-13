@@ -112,7 +112,7 @@
         {%- if is_panel_arrangement == 'true' -%}          
           {%- capture media_images -%}
             {%- for media in product.media -%}
-              {{ media | image_url }}
+              {{ media | image_url | prepend: 'https:' }}
               {%- unless forloop.last -%}
                 ,
               {%- endunless -%}
@@ -120,7 +120,7 @@
           {%- endcapture -%}
           <input id="panel_images" type="hidden" name="properties[__panel_images]" value="{{ media_images }}">          
         {%- else -%}            
-          <input id="main_product_images" type="hidden" name="properties[__main_product_images]" value="{{ product.media[0].image | image_url }}">
+          <input id="main_product_images" type="hidden" name="properties[__main_product_images]" value="{{ product.media[0].image | image_url | prepend: 'https:' }}">
         {%- endif -%}        
 
         {% if customer and customer.id %}
