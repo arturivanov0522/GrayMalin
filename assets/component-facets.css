@@ -2,7 +2,8 @@
   display: grid;
   grid-template-columns: repeat(2, auto);
   grid-template-rows: repeat(2, auto);
-  padding-top: 1rem;
+  /* padding-top: 1rem; */
+  padding-top: 0;
 }
 
 .active-facets-mobile {
@@ -314,6 +315,12 @@
 .facets__item {
   display: flex;
   align-items: center;
+}
+
+@media screen and (max-width: 749px) {
+  .facet-filters-form .facets__item {
+    margin: 5px 0;
+  }
 }
 
 /* Hover/focus state */
