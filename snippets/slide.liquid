@@ -101,6 +101,12 @@
         .mobile-img-{{ mobile_image.id | handleize }} {
             display: block;
         }
+        #Slide-{{ section.id }}-{{ index }},
+        #Slide-{{ section.id }}-{{ index }} p,
+        #Slide-{{ section.id }}-{{ index }} h2,
+        #Slide-{{ section.id }}-{{ index }} .inline-richtext  {
+          color: {{ mobile_text_color }};
+        }
     }
   </style>
 
