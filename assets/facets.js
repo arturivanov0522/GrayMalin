@@ -191,19 +191,25 @@ class FacetFiltersForm extends HTMLElement {
     html.querySelectorAll('.facets__label').forEach(function (el) {
       if (!el.classList.contains('js-facets__label')) {
         let jsLabel = document.querySelector('.js-collection-modal-content label[for="' + el.getAttribute('for') + '"]');
-
-        if (!el.classList.contains('active')) {
-          jsLabel.classList.remove('active');
-          jsLabel.querySelector('input').removeAttribute('checked');
-        } else {
-          jsLabel.classList.add('active');
-          jsLabel.querySelector('input').setAttribute('checked', true);
-        }
-
+        
+        if(jsLabel){
+          if (!el.classList.contains('active')) {
+            jsLabel.classList.remove('active');
+            jsLabel.querySelector('input').removeAttribute('checked');
+          } else {
+            jsLabel.classList.add('active');
+            jsLabel.querySelector('input').setAttribute('checked', true);                    
+          }
+          if(document.querySelector('.active-facets-alternate__button-remove')){
+            document.querySelector('.active-facets-alternate__button-remove').classList.remove('active')
+          }
+        }        
       }
     });
 
-    document.getElementById('FacetFiltersFormMobile').closest('menu-drawer').bindEvents();
+    if(document.getElementById('FacetFiltersFormMobile')){
+      document.getElementById('FacetFiltersFormMobile').closest('menu-drawer').bindEvents();
+    }    
   }
 
   static renderCounts(source, target) {
@@ -369,6 +375,11 @@ class FacetRemove extends HTMLElement {
     event.preventDefault();
     const form = this.closest('facet-filters-form') || document.querySelector('facet-filters-form');
     form.onActiveFilterClick(event);    
+
+    if(this.querySelector('.active-facets-alternate__button-remove')){
+      this.querySelector('.active-facets-alternate__button-remove').classList.add('active')
+      this.closest('.facets__list').querySelectorAll('input').forEach(el => el.checked = false)
+    }
   }
 }
 
