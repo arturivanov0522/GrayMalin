@@ -14,8 +14,8 @@
 
 {{ 'component-visual-display.css' | asset_url | stylesheet_tag }}
 
-{%- assign temp = custom_filters.value | replace: '[', '' | replace: ']', '' | replace: '"', '' -%}
-{%- assign custom_filters_list = temp | split: ',' -%}
+{% comment %} {%- assign temp = custom_filters.value | replace: '[', '' | replace: ']', '' | replace: '"', '' -%}
+{%- assign custom_filters_list = temp | split: ',' -%} {% endcomment %}
 
 <div class="facets-container{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
   <facet-filters-form class="facets facet-filters-form">
@@ -48,7 +48,7 @@
                 </a>
               </facet-remove>
             </li>              
-            {%- for filter in custom_filters_list -%}                
+            {%- for filter in custom_filters.value -%}                
               <li class="list-menu__item facets__item">
                 <label
                   for="Filter-filter.p.tag-{{ forloop.index }}"
