@@ -456,7 +456,8 @@ details-modal.collection-modal-block,
 .facets__wrapper.facets__wrapper--alternate {
     flex-wrap: nowrap;
     justify-content: center;    
-    align-items: flex-start;
+    /* align-items: flex-start; */
+    align-items: center;
     column-gap: 20px;
 }
 
@@ -480,7 +481,7 @@ details-modal.collection-modal-block,
     font-size: 10px;
     letter-spacing: .1em;
     padding: 0;
-    margin-top: 18px;
+    /* margin-top: 18px; */
 }
 
 .facets__wrapper--alternate .facets__label {
@@ -491,18 +492,20 @@ details-modal.collection-modal-block,
 .facets__wrapper--alternate .active-facets-alternate__button-remove {
     text-decoration: none;
     display: inline-block;
-    margin-top: 18px;
+    /* margin-top: 18px; */
     border-bottom: 1px solid transparent;
 }
 
 .facets__wrapper--alternate label:has(input:checked),
 .active-facets-alternate__button-remove.active {
     border-color: currentColor;
+    color: currentColor;
 }
 
 @media (min-width: 769px) {
     .facets__wrapper.facets__wrapper--alternate {        
         column-gap: 52px;
+        margin: 15px 0;
     }
 
     .facets__wrapper--alternate .facets__list {     
