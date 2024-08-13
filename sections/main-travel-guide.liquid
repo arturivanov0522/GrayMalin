@@ -16,7 +16,7 @@
   }
 {%- endstyle -%}
 
-{%- paginate blog.articles by 6 -%}
+{%- paginate blog.articles by section.settings.pag_count -%}
   <div class="main-blog full-width section-{{ section.id }}-padding">
 
     <div class="blog-articles {% if section.settings.layout == 'collage' %}blog-articles--collage{% endif %}">
@@ -56,6 +56,16 @@
     {
       "type": "header",
       "content": "t:sections.main-blog.settings.header.content"
+    },
+    {
+      "type": "range",
+      "id": "pag_count",
+      "min": 3,
+      "max": 30,
+      "step": 3,
+      "unit": "itm",
+      "label": "Article count",
+      "default": 12
     },
     {
       "type": "select",

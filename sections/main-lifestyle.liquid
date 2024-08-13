@@ -16,7 +16,7 @@
   }
 {%- endstyle -%}
 
-{%- paginate blog.articles by 7 -%}
+{%- paginate blog.articles by section.settings.pag_count -%}
   <div class="main-blog cb-blog cb-lifestyle section-{{ section.id }}-padding">
 
     <div class="cb-blog-articles {% comment %}{% if section.settings.layout == 'collage' %}blog-articles--collage{% endif %} {% endcomment %}">
@@ -63,6 +63,16 @@
       "type": "header",
       "content": "t:sections.main-blog.settings.header.content"
     },
+    {
+      "type": "range",
+      "id": "pag_count",
+      "min": 7,
+      "max": 70,
+      "step": 7,
+      "unit": "itm",
+      "label": "Article count",
+      "default": 7
+    },    
     {
       "type": "select",
       "id": "layout",
