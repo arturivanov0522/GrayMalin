@@ -16,7 +16,7 @@
   }
 {%- endstyle -%}
 
-{%- paginate blog.articles by 6 -%}
+{%- paginate blog.articles by section.settings.pag_count -%}
   <div class="main-blog page-width section-{{ section.id }}-padding">
     <h1 class="title--primary{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
       {{ blog.title | escape }}
@@ -60,6 +60,16 @@
       "type": "header",
       "content": "t:sections.main-blog.settings.header.content"
     },
+    {
+      "type": "range",
+      "id": "pag_count",
+      "min": 6,
+      "max": 60,
+      "step": 6,
+      "unit": "itm",
+      "label": "Article count",
+      "default": 12
+    },    
     {
       "type": "select",
       "id": "layout",
