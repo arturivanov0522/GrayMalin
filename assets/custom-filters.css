@@ -475,13 +475,20 @@ details-modal.collection-modal-block,
 }
 
 .facets__wrapper--alternate .facets__heading,
-.facets__wrapper--alternate .facets__label {
+.facets__wrapper--alternate .facets__label,
+.facets__wrapper--alternate .active-facets__button-remove {
     text-transform: uppercase;
     line-height: 20px;
     font-size: 10px;
     letter-spacing: .1em;
     padding: 0;
     /* margin-top: 18px; */
+}
+
+@media screen and (max-width: 749px) {
+  .facets__wrapper--alternate .facets__heading {
+    margin-right: 10px;
+  }
 }
 
 .facets__wrapper--alternate .facets__label {
@@ -513,7 +520,8 @@ details-modal.collection-modal-block,
     }
 
     .facets__wrapper--alternate .facets__heading,
-    .facets__wrapper--alternate .facets__label {        
+    .facets__wrapper--alternate .facets__label,
+    .facets__wrapper--alternate .active-facets__button-remove {
         line-height: 1.5rem;
         font-size: 12px;        
     }

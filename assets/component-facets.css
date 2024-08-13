@@ -317,6 +317,12 @@
   align-items: center;
 }
 
+@media screen and (max-width: 749px) {
+  .facet-filters-form .facets__item {
+    margin: 5px 0;
+  }
+}
+
 /* Hover/focus state */
 .facets-layout-list .facets__label:hover .facet-checkbox__text,
 .facets-layout-list input:focus ~ .facet-checkbox__text {
