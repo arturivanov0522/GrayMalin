@@ -6,11 +6,11 @@
     {%- if metafields.stay -%}
       <li><a href="#stay">Stay</a></li>
     {%- endif -%}
-    {%- if metafields.eat_drink -%}
-      <li><a href="#eat-drink">Eat & Drink</a></li>
+    {%- if metafields.where_to_eat -%}
+      <li><a href="#eat">Eat</a></li>
     {%- endif -%}
-    {%- if metafields.what_to_do -%}
-      <li><a href="#what-to-do">What To Do</a></li>
+    {%- if metafields.where_to_drink -%}
+      <li><a href="#drink">Drink</a></li>
     {%- endif -%}
     {%- if metafields.culture -%}
       <li><a href="#culture">Culture</a></li>
@@ -127,7 +127,7 @@
     {%- endif -%}
 
     {%- if metafields.where_to_eat -%}
-      <div id="eat-drink" class="">
+      <div id="eat" class="">
         {% render 'travel-guide-items',
           title: 'Eat',
           text: metafields.where_to_eat_description,
@@ -137,7 +137,7 @@
     {%- endif -%}
 
     {%- if metafields.where_to_drink -%}
-      <div id="eat-drink" class="">
+      <div id="drink" class="">
         {% render 'travel-guide-items',
           title: 'Drink',
           text: metafields.where_to_drink_description,
