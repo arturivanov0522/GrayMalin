@@ -1,5 +1,5 @@
-{% assign filters = filters %}
-{% assign filter_list_split = filters | newline_to_br | replace: '<br />', '|' | split: '|' %}
+{%- assign filters = filters -%}
+{%- assign filter_list_split = filters | newline_to_br | replace: '<br />', ',' | split: ',' -%}
 
 {%- liquid
   assign applied_curr_group = false
@@ -48,7 +48,7 @@
       {% endunless %} {% endcomment %}
 
       <ul class="{{ visual_layout_class }} mobile-facets__list list-unstyled" role="list">
-        {%- liquid
+        {% comment %} {%- liquid
           assign sorted_values = filter.values
           # Keep the selected values grouped together when operator is AND
           if filter.operator == 'AND'
@@ -56,10 +56,13 @@
             assign inactive_filter_values = filter.values | where: 'active', false
             assign sorted_values = active_filter_values | concat: inactive_filter_values
           endif
-        -%}
+        -%} {% endcomment %}
 
         {%- for value in filter_list_split -%}
-          {% assign filter = value | split: ":" %}
+          {%- assign filter = value | split: ":" -%}
+          {%- assign filter_label = filter[0] -%}
+          {%- assign filter_value = filter[1] -%}
+
           {% liquid
             assign is_disabled = false
             if value.count == 0 and value.active == false
@@ -69,15 +72,15 @@
 
           <li class="mobile-facets__item list-menu__item">
             <label
-              for="Filter-{{ filter[0] | handleize }}-mobile-{{ forloop.index }}"
+              for="Filter-{{ filter_label | handleize }}-mobile-{{ forloop.index }}"
               class="facets__label js-facets__label mobile-facets__label{% if is_disabled %} mobile-facets__label--disabled disabled{% endif %}{% if has_visual_display %} visual-display-parent visual-display-parent--{{ filter.presentation }}{% endif %}{% if value.active %} active{% endif %}"
             >
               <input   
                 class="mobile-facets__checkbox"             
                 type="checkbox"
                 name="filter.p.tag"
-                value="{{ filter[1] }}"
-                id="Filter-{{ filter[0] | handleize }}-mobile-{{ forloop.index }}"
+                value="{{ filter_value }}"
+                id="Filter-{{ filter_label | handleize }}-mobile-{{ forloop.index }}"
                 {% if value.active %}
                   checked
                 {% endif %}
@@ -114,7 +117,7 @@
                 </svg>
               {% endif %}
 
-              <span class="facet-checkbox__text" aria-hidden="true">{{- filter[0] | escape }}</span>              
+              <span class="facet-checkbox__text" aria-hidden="true">{{ filter_label | escape }}</span>
             </label>
           </li>          
         {%- endfor -%}
