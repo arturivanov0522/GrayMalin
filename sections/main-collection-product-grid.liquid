@@ -244,7 +244,8 @@
                                 class="active-facets__button active-facets__button--light"
                               >
                                 <span class="active-facets__button-inner button button--tertiary">
-                                  {{ filter.label }}: {{ value.label | escape }}
+                                  {% comment %} {{ filter.label }}: {{ value.label | escape }} {% endcomment %}
+                                  {{ value.label | remove: ' | Colors' | remove: ' | Formats' | remove: ' | Themes' | escape }}
                                   {% render 'icon-close-small' %}
                                   <span class="visually-hidden">{{ 'products.facets.clear_filter' | t }}</span>
                                 </span>
