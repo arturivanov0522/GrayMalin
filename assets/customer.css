@@ -808,6 +808,10 @@ li[data-address] > h2 {
   font-weight:500;
   margin-bottom:8px;
   transition: all 0.3s ease-in-out;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 #MainContent .cb-auth input {
   background-color:transparent!important;
@@ -965,4 +969,24 @@ li[data-address] > h2 {
   right: 0;
   top: 0;
   cursor: pointer;
+}
+ 
+.login .b2b-link {
+  font-size: 14px;
+  text-decoration: none;
+  line-height: 16px;
+  letter-spacing: normal;
+  color: var(--dark-gray);
+  width: auto;
+}
+
+.login .b2b-link:hover {
+  text-decoration: underline;
+}
+
+@media screen and (max-width: 767px) {
+  .login .b2b-link {
+    font-size: 12px;
+    font-weight: 400;
+  }
 }
