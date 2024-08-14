@@ -56,21 +56,31 @@
             assign inactive_filter_values = filter.values | where: 'active', false
             assign sorted_values = active_filter_values | concat: inactive_filter_values
           endif
-        -%} {% endcomment %}
+        -%} {% endcomment %}                                
 
         {%- for value in filter_list_split -%}
           {%- assign filter = value | split: ":" -%}
           {%- assign filter_label = filter[0] -%}
           {%- assign filter_value = filter[1] -%}
+          {% assign is_active = false %}                    
+  
+          {%- for filter in collection.filters -%}          
+            {%- for active_value in filter.active_values -%}              
+              {% if active_value.value == filter_value %}                
+                {% assign is_active = true %}
+              {% endif %}
+            {%- endfor -%}
+          {%- endfor -%}
+
 
           {% liquid
             assign is_disabled = false
-            if value.count == 0 and value.active == false
+            if filter_value == 0 and is_active == false
               assign is_disabled = true
             endif
           %}
 
-          <li class="mobile-facets__item list-menu__item">
+          <li class="mobile-facets__item list-menu__item">            
             <label
               for="Filter-{{ filter_label | handleize }}-mobile-{{ forloop.index }}"
               class="facets__label js-facets__label mobile-facets__label{% if is_disabled %} mobile-facets__label--disabled disabled{% endif %}{% if has_visual_display %} visual-display-parent visual-display-parent--{{ filter.presentation }}{% endif %}{% if value.active %} active{% endif %}"
@@ -81,7 +91,7 @@
                 name="filter.p.tag"
                 value="{{ filter_value }}"
                 id="Filter-{{ filter_label | handleize }}-mobile-{{ forloop.index }}"
-                {% if value.active %}
+                {% if is_active %}
                   checked
                 {% endif %}
                 {% if is_disabled %}
