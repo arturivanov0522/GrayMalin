@@ -89,6 +89,9 @@
         {% comment %} {{ 'customer.login_page.title' | t }} {% endcomment %}
         Sign In
       </h1>
+      {% if section.settings.b2b_login_message != blank and section.settings.b2b_login_url != blank %}
+        <p style="text-align:left;"><a href="{{ section.settings.b2b_login_url }}" style="width:auto;">{{ section.settings.b2b_login_message }}</a></p>
+      {% endif %}      
       <div>
         {%- if recover_success == true -%}
           <h3 class="form__message" tabindex="-1" autofocus>
@@ -249,7 +252,17 @@
       "unit": "px",
       "label": "t:sections.all.padding.padding_bottom",
       "default": 36
-    }
+    },
+    {
+      "type": "text",
+      "id": "b2b_login_message",
+      "label": "B2B login message"
+    },
+    {
+      "type": "text",
+      "id": "b2b_login_url",
+      "label": "B2B login URL"
+    }    
   ]
 }
 {% endschema %}
