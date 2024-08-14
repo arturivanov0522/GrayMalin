@@ -3812,9 +3812,10 @@ p.wholesale-tag {
   background: #9a9a9ab5;
   display: block;
   height: max-content;
-  padding: 5px 10px;
+  padding: 5px 5px;
   color: #000;
   border-radius: 5px;
+  letter-spacing: 1px;
   /* position: absolute; */
 }
 
@@ -4108,6 +4109,12 @@ h2.predictive-search__heading {
   grid-template-columns: repeat(3, 1fr);
   padding-right: 66px;
   gap: 70px;
+}
+
+@media screen and (min-width: 750px) {
+  .predictive-search__results-groups-wrapper.default-state .predictive-search__results-list.list-unstyled li:nth-child(4) {
+    display: none;
+  }
 }
 
 .predictive-search__result-group:not(.link-list) .predictive-search__results-list li.predictive-search__list-item {
