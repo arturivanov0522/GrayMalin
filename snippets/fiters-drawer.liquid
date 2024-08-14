@@ -230,31 +230,37 @@
       {% endcase %}
     {%- endfor -%} {% endcomment %}
 
-    {% comment %} Custom filter categories form Theme Settings {% endcomment %}
-    {% render 'filter-category' filter_label: section.settings.filter_1_label, filters: section.settings.filter_1_filters %}
-    {% render 'filter-category' filter_label: section.settings.filter_2_label, filters: section.settings.filter_2_filters %}
-    {% render 'filter-category' filter_label: section.settings.filter_3_label, filters: section.settings.filter_3_filters %}
-    {% render 'filter-category' filter_label: section.settings.filter_4_label, filters: section.settings.filter_4_filters %}
-  {%- endif -%}
+    <facet-filters-form class="facets facet-filters-form">
+      <form
+        id="FacetFiltersFormMobile"        
+      >    
+        {% comment %} Custom filter categories form Theme Settings {% endcomment %}
+        {% render 'filter-category' filter_label: section.settings.filter_1_label, filters: section.settings.filter_1_filters %}
+        {% render 'filter-category' filter_label: section.settings.filter_2_label, filters: section.settings.filter_2_filters %}
+        {% render 'filter-category' filter_label: section.settings.filter_3_label, filters: section.settings.filter_3_filters %}
+        {% render 'filter-category' filter_label: section.settings.filter_4_label, filters: section.settings.filter_4_filters %}
 
-  <div class="mobile-facets__footer js-mobile-facets__footer fixed-button-footer">
-    <facet-remove class="mobile-facets__clear-wrapper">
-      <a href="{{ results.url }}" class="mobile-facets__clear underlined-link">
-        {{- 'products.facets.clear_all' | t -}}
-      </a>
-    </facet-remove>
-
-    <button
-      class="no-js-hidden button button--outline button--blue apply-button"
-      type="submit"
-    >
-      {{ 'products.facets.apply' | t }}
-    </button>
-
-    <noscript
-      ><button class="button button--outline button--blue">{{ 'products.facets.apply' | t }}</button></noscript
-    >
-  </div>
+        <div class="mobile-facets__footer js-mobile-facets__footer fixed-button-footer">
+          <facet-remove class="mobile-facets__clear-wrapper">
+            <a href="{{ results.url }}" class="mobile-facets__clear underlined-link">
+              {{- 'products.facets.clear_all' | t -}}
+            </a>
+          </facet-remove>
+      
+          <button
+            class="no-js-hidden button button--outline button--blue apply-button"
+            type="submit"
+          >
+            {{ 'products.facets.apply' | t }}
+          </button>
+      
+          <noscript
+            ><button class="button button--outline button--blue">{{ 'products.facets.apply' | t }}</button></noscript
+          >
+        </div>
+      </form>
+    </facet-filters-form>
+  {%- endif -%}  
 </div>
 
 {% if results.current_vendor or results.current_type %}
