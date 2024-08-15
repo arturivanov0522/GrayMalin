@@ -8,6 +8,11 @@
             if item.product.metafields['Photography Data']['Panel Arrangement']
                 assign arrangement = item.product.metafields['Photography Data']['Panel Arrangement']
             endif
+
+            assign check_gwp = false
+            if item.product.tags contains 'GWP'
+                assign check_gwp = true
+            endif
         -%}
         {%- case arrangement -%}
             {%- when 'default' -%}
@@ -412,19 +417,22 @@
         {%- endif -%}
 
 
-        <!-- Remove button -->
-        <cart-remove-button
-            id="Remove-{{ item.index | plus: 1 }}"
-            data-index="{{ item.index | plus: 1 }}"
-        >
-            <a
-                href="{{ item.url_to_remove }}"
-                class="button button--tertiary"
-                aria-label="{{ 'sections.cart.remove_title' | t: title: item.title }}"
+        <!-- Remove button -->                
+        {%- unless check_gwp -%}
+            <cart-remove-button
+                id="Remove-{{ item.index | plus: 1 }}"
+                data-index="{{ item.index | plus: 1 }}"
             >
-                Remove
-            </a>
-        </cart-remove-button>
+                <a
+                    href="{{ item.url_to_remove }}"
+                    class="button button--tertiary"
+                    aria-label="{{ 'sections.cart.remove_title' | t: title: item.title }}"
+                >
+                    Remove
+                </a>
+            </cart-remove-button>        
+        {%- endunless -%}
+        
         </div> <!-- end buttons row-->
 
     </div>
@@ -471,12 +479,7 @@
         assign has_vol_pricing = false
         if item.variant.quantity_price_breaks.size > 0
             assign has_vol_pricing = true
-        endif
-
-        assign check_gwp = false
-        if item.product.tags contains 'GWP'
-            assign check_gwp = true
-        endif
+        endif        
     -%}
     <td class="cart-item__quantity hidden-mobile{% if has_qty_rules or has_vol_pricing %} cart-item__quantity--info{% endif %}">
         <quantity-popover>
