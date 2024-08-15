@@ -16,7 +16,7 @@
   }
 {%- endstyle -%}
 
-{%- paginate blog.articles by 7 -%}
+{%- paginate blog.articles by section.settings.pag_count -%}
   <div class="main-blog cb-blog cb-lifestyle section-{{ section.id }}-padding">
 
     <div class="cb-blog-articles {% comment %}{% if section.settings.layout == 'collage' %}blog-articles--collage{% endif %} {% endcomment %}">
@@ -44,7 +44,7 @@
     {%- if paginate.pages > 1 -%}
       {% comment %} {%- render 'pagination', paginate: paginate -%} {% endcomment %}
       <div class="text-center laod-more-container">
-        <a id="blog-load-more" class="button button--outline button--dark" href="{{ paginate.next.url }}">
+        <a id="blog-load-more" class="button button--outline button--dark" href="{{ paginate.next.url }}" data-pag-url="/blogs/lifestyle?page=">
           See More Posts
           <svg class="absolute inline w-10 text-black transition-colors duration-300 ease-in-out right-3 group-hover:text-white xl:w-8 xl:right-5.5 w-4 h-4 stroke-current" width="21" height="14" viewBox="0 0 21 14" xmlns="http://www.w3.org/2000/svg" stroke="none" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M18.821 2.8086C19.0411 3.01005 19.061 3.35707 18.8653 3.5837L11.2382 12.4166L3.14559 3.59592C2.94335 3.37548 2.95299 3.028 3.16714 2.8198C3.38128 2.61161 3.71883 2.62154 3.92107 2.84198L11.2143 10.7914L18.068 2.8542C18.2637 2.62757 18.6008 2.60716 18.821 2.8086Z" stroke-width="0.5"></path></svg>          
         </a>
@@ -63,6 +63,16 @@
       "type": "header",
       "content": "t:sections.main-blog.settings.header.content"
     },
+    {
+      "type": "range",
+      "id": "pag_count",
+      "min": 7,
+      "max": 70,
+      "step": 7,
+      "unit": "itm",
+      "label": "Article count",
+      "default": 7
+    },    
     {
       "type": "select",
       "id": "layout",

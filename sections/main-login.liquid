@@ -88,7 +88,7 @@
       <h1 id="login" tabindex="-1">
         {% comment %} {{ 'customer.login_page.title' | t }} {% endcomment %}
         Sign In
-      </h1>
+      </h1>     
       <div>
         {%- if recover_success == true -%}
           <h3 class="form__message" tabindex="-1" autofocus>
@@ -168,6 +168,9 @@
             </a>
           </div>
         {%- endform -%}
+        {% if section.settings.b2b_login_message != blank and section.settings.b2b_login_url != blank %}
+          <p style="text-align:right;"><a href="{{ section.settings.b2b_login_url }}" class="b2b-link">{{ section.settings.b2b_login_message }}</a></p>
+        {% endif %}
       </div>
 
       {%- if shop.checkout.guest_login -%}
@@ -249,7 +252,17 @@
       "unit": "px",
       "label": "t:sections.all.padding.padding_bottom",
       "default": 36
-    }
+    },
+    {
+      "type": "text",
+      "id": "b2b_login_message",
+      "label": "B2B login message"
+    },
+    {
+      "type": "text",
+      "id": "b2b_login_url",
+      "label": "B2B login URL"
+    }    
   ]
 }
 {% endschema %}

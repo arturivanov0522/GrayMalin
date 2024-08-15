@@ -396,12 +396,14 @@
       });
 
       // load more blogs
+      var currentPage = 1;
       $('#blog-load-more').click(function (e) {
           e.preventDefault();
-
-          let nextPageUrl = $(this).attr('href');
+          currentPage = currentPage + 1
+          let nextPageUrl = $(this).attr('data-pag-url');
+          let nextUrl = nextPageUrl.concat(currentPage)
           $.ajax({
-              url: nextPageUrl,
+              url: nextUrl,
               type: 'GET',
               beforeSend: function() {
                   //$('#blog-load-more').remove();
