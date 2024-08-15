@@ -8,8 +8,18 @@ class FacetFiltersForm extends HTMLElement {
       //alert("event");
     }, 500);
 
-    const facetForm = this.querySelector('form');
-    facetForm.addEventListener('input', this.debouncedOnSubmit.bind(this));
+    const facetForm = this.querySelector('form');    
+    const applyButton = facetForm.querySelectorAll('.apply-button');
+    
+    if(applyButton.length === 0) {
+      facetForm.addEventListener('input', this.debouncedOnSubmit.bind(this));
+    } else {
+      applyButton.forEach(button => {
+        button.addEventListener('click', (event) => {
+          this.onSubmitHandler(event);
+        });
+      });
+    }        
 
     const facetWrapper = this.querySelector('#FacetsWrapperDesktop');
     if (facetWrapper) facetWrapper.addEventListener('keyup', onKeyUpEscape);
@@ -274,15 +284,7 @@ class FacetFiltersForm extends HTMLElement {
 
   onSubmitHandler(event) {
     event.preventDefault();
-    const sortFilterForms = document.querySelectorAll('.facet-filters-form form');
-    const applyButton = document.querySelectorAll('.apply-button');
-    
-    applyButton.forEach(button => {
-      button.addEventListener('click', () => {
-        const searchParams = this.createSearchParams(event.target.closest('form'));
-        this.onSubmitForm(searchParams, event);              
-      });
-    });
+    const sortFilterForms = document.querySelectorAll('.facet-filters-form form');    
   
     if (event.srcElement.className === 'mobile-facets__checkbox') {
       const searchParams = this.createSearchParams(event.target.closest('form'));
