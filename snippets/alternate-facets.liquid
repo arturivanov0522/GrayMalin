@@ -14,8 +14,8 @@
 
 {{ 'component-visual-display.css' | asset_url | stylesheet_tag }}
 
-{% comment %} {%- assign temp = custom_filters.value | replace: '[', '' | replace: ']', '' | replace: '"', '' -%}
-{%- assign custom_filters_list = temp | split: ',' -%} {% endcomment %}
+{%- assign temp = custom_filters.value | replace: '[', '' | replace: ']', '' | replace: '"', '' -%}
+{%- assign custom_filters_list = temp | split: ',' -%}
 
 <div class="facets-container{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
   <facet-filters-form class="facets facet-filters-form">
@@ -60,9 +60,8 @@
     
               {%- for item in collection.filters -%}          
                 {%- for active_value in item.active_values -%}              
-                  {%- assign active_value_trim = active_value.value | strip -%}
-                  {%- assign filter_trim = filter | strip -%}
-                  {% if active_value_trim == filter_trim %}                
+                
+                  {% if active_value.value == filter %}                
                     {% assign is_active = true %}
                   {% endif %}
                 {%- endfor -%}
