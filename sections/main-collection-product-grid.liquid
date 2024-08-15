@@ -245,7 +245,7 @@
                               >
                                 <span class="active-facets__button-inner button button--tertiary">
                                   {% comment %} {{ filter.label }}: {{ value.label | escape }} {% endcomment %}
-                                  {{ value.label | remove: ' | Colors' | remove: ' | Formats' | remove: ' | Themes' | escape }}
+                                  {{ value.label | remove: ' | Colors' | remove: ' | Formats' | remove: ' | Themes' | remove: ' | Photography Formats' | escape }}
                                   {% render 'icon-close-small' %}
                                   <span class="visually-hidden">{{ 'products.facets.clear_filter' | t }}</span>
                                 </span>
