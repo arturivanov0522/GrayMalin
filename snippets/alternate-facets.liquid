@@ -41,27 +41,47 @@
             class="facets-layout-list facets__list list-unstyled no-js-hidden"
             role="list"
           >
+            {%- assign active_filters_size = 0 -%}
+            {%- for item in collection.filters -%}          
+              {%- for active_value in item.active_values -%}              
+                {%- assign active_filters_size = forloop.length -%}
+              {%- endfor -%}
+            {%- endfor -%}
+
             <li class="list-menu__item facets__item">
-              <facet-remove>
-                <a href="/collections/all" class="active-facets__button-remove active-facets-alternate__button-remove active">
+              <facet-remove>                              
+                <a href="/collections/all" class="active-facets__button-remove active-facets-alternate__button-remove{% if active_filters_size == 0 %} clear-all--active{% endif %}">
                   All
                 </a>
               </facet-remove>
             </li>              
-            {%- for filter in custom_filters_list -%}                
+            {%- for filter in custom_filters_list -%}   
+              {% assign is_active = false %}                    
+    
+              {%- for item in collection.filters -%}          
+                {%- for active_value in item.active_values -%}              
+                  {%- assign active_value_trim = active_value.value | strip -%}
+                  {%- assign filter_trim = filter | strip -%}
+                  {% if active_value_trim == filter_trim %}                
+                    {% assign is_active = true %}
+                  {% endif %}
+                {%- endfor -%}
+              {%- endfor -%}
+
               <li class="list-menu__item facets__item">
                 <label
                   for="Filter-filter.p.tag-{{ forloop.index }}"
-                  class="facets__label facet-checkbox{% if value.active %} active{% endif %}"
+                  class="facets__label facet-checkbox{% if is_active %} active{% endif %}"
                 >
-                  <input
-                    type="checkbox"
+                  <input    
+                    class="facets__radio"                
+                    type="radio"
                     name="filter.p.tag"
-                    value="{{ filter }}"
+                    value="{{- filter | strip -}}"
                     id="Filter-filter.p.tag-{{ forloop.index }}"
                     {% if value.active %}checked{% endif %}                      
                   >                    
-                  {{ filter }}                                          
+                  {{- filter | strip -}}
                 </label>
               </li>
             {%- endfor -%}

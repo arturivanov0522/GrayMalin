@@ -449,14 +449,24 @@ details-modal.collection-modal-block,
 }
 
 /* Alternate Facets */
+.facets__radio {
+    position: absolute;
+    opacity: 1;
+    width: 1.6rem;
+    height: 1.6rem;
+    top: .7rem;
+    left: -.4rem;
+    z-index: -1;    
+    -webkit-appearance: none;
+    appearance: none;
+}
 .facets__form:has(.facets__wrapper--alternate){
     display: block;
 }
 
 .facets__wrapper.facets__wrapper--alternate {
     flex-wrap: nowrap;
-    justify-content: center;    
-    align-items: flex-start;
+    justify-content: center;        
     column-gap: 20px;
 }
 
@@ -474,7 +484,8 @@ details-modal.collection-modal-block,
 }
 
 .facets__wrapper--alternate .facets__heading,
-.facets__wrapper--alternate .facets__label {
+.facets__wrapper--alternate .facets__label,
+.facets__wrapper--alternate .active-facets-alternate__button-remove {
     text-transform: uppercase;
     line-height: 20px;
     font-size: 10px;
@@ -493,10 +504,17 @@ details-modal.collection-modal-block,
     display: inline-block;
     margin-top: 18px;
     border-bottom: 1px solid transparent;
+    padding: 0;
+    color: #666a68;
+}
+
+.facets__wrapper--alternate .active-facets-alternate__button-remove:hover {
+    color: rgba(var(--color-foreground),1);
 }
 
 .facets__wrapper--alternate label:has(input:checked),
-.active-facets-alternate__button-remove.active {
+.facets__wrapper--alternate label.active,
+.facets__wrapper--alternate .active-facets-alternate__button-remove.clear-all--active {
     border-color: currentColor;
 }
 
@@ -510,7 +528,8 @@ details-modal.collection-modal-block,
     }
 
     .facets__wrapper--alternate .facets__heading,
-    .facets__wrapper--alternate .facets__label {        
+    .facets__wrapper--alternate .facets__label,
+    .facets__wrapper--alternate .active-facets-alternate__button-remove {        
         line-height: 1.5rem;
         font-size: 12px;        
     }
