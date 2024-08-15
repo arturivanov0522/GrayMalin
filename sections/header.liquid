@@ -323,9 +323,15 @@
               {% unless customer.b2b? %}
                 <a class="link" href="/pages/jetset-rewards">{{ 'customer.rewards_page' | t }}</a>
               {% endunless %}
-              <a href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}" class="link">
-                {%- if customer -%}{{ 'customer.account_menu.account' | t }}{%- else -%}{{ 'customer.log_in' | t }}{%- endif -%}
-              </a>     
+              {% if customer.b2b? and section.settings.b2b_account_url != blank %}
+                <a href="{{ section.settings.b2b_account_url }}" class="link">
+                  {{ 'customer.account_menu.account' | t }}
+                </a>
+              {% else %}
+                <a href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}" class="link">
+                  {%- if customer -%}{{ 'customer.account_menu.account' | t }}{%- else -%}{{ 'customer.log_in' | t }}{%- endif -%}
+                </a>
+              {% endif %} 
               {%- if customer -%}                     
                 <a href="{{ routes.account_logout_url }}" class="link">
                   {{ 'customer.log_out' | t }}
@@ -537,6 +543,12 @@
   "class": "section-header",
   "max_blocks": 10,
   "settings": [
+    {
+      "type": "text",
+      "id": "b2b_account_url",
+      "label": "B2B Account url",
+      "default": "https://shopify.com/59460780229/account/orders"
+    },
     {
       "type": "select",
       "id": "logo_position",
