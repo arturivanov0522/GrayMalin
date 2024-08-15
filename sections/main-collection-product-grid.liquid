@@ -159,7 +159,10 @@
             %}
           </aside>
         {%- else -%}
-          {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
+          {% comment %}
+            Temporarily disabled for launch in favor of only using the alternate filter view.
+          {% endcomment %}
+          {% comment %} {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
           
             <aside
               aria-labelledby="verticalTitle"
@@ -324,7 +327,8 @@
                 </details-modal>
               </div>
             </div>
-          {%- endif -%}
+            
+          {%- endif -%} {% endcomment %}
         {%- endif -%}
       {%- endunless -%}
 
