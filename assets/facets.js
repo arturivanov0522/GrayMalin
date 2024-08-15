@@ -209,10 +209,7 @@ class FacetFiltersForm extends HTMLElement {
           } else {
             jsLabel.classList.add('active');
             jsLabel.querySelector('input').setAttribute('checked', true);                    
-          }
-          if(document.querySelector('.active-facets-alternate__button-remove')){
-            document.querySelector('.active-facets-alternate__button-remove').classList.remove('active')
-          }
+          }          
         }        
       }
     });
@@ -304,6 +301,11 @@ class FacetFiltersForm extends HTMLElement {
         }
       });
       this.onSubmitForm(forms.join('&'), event);
+
+      if(document.querySelector('.active-facets-alternate__button-remove')){
+        console.log('remove');
+        document.querySelector('.active-facets-alternate__button-remove').classList.remove('clear-all--active')
+      }
     }
   }
 
@@ -396,7 +398,7 @@ class FacetRemove extends HTMLElement {
     form.onActiveFilterClick(event);    
 
     if(this.querySelector('.active-facets-alternate__button-remove')){
-      this.querySelector('.active-facets-alternate__button-remove').classList.add('active')
+      this.querySelector('.active-facets-alternate__button-remove').classList.add('clear-all--active')
       this.closest('.facets__list').querySelectorAll('input').forEach(el => el.checked = false)
     }       
   }
