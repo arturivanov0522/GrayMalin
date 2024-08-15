@@ -6,11 +6,11 @@
     {%- if metafields.stay -%}
       <li><a href="#stay">Stay</a></li>
     {%- endif -%}
-    {%- if metafields.eat_drink -%}
-      <li><a href="#eat-drink">Eat & Drink</a></li>
+    {%- if metafields.where_to_eat -%}
+      <li><a href="#eat">Eat</a></li>
     {%- endif -%}
-    {%- if metafields.what_to_do -%}
-      <li><a href="#what-to-do">What To Do</a></li>
+    {%- if metafields.where_to_drink -%}
+      <li><a href="#drink">Drink</a></li>
     {%- endif -%}
     {%- if metafields.culture -%}
       <li><a href="#culture">Culture</a></li>
@@ -86,7 +86,7 @@
             {%- endif -%}
           {% endcomment %}
           <div class="article-description">
-            {{ article.description }} 
+            {{ article.content }} 
           </div>
           {%- if block.settings.blog_show_author -%}
             <span class="caption-with-letter-spacing" itemprop="author" itemscope itemtype="http://schema.org/Person">
@@ -95,14 +95,14 @@
           {%- endif -%}
         </header>
         </div>
-      {%- when 'content' -%}
+      {% comment %} {%- when 'content' -%}
         <div
           class="article-template__content page-width page-width--narrow rte{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
           itemprop="articleBody"
           {{ block.shopify_attributes }}
         >
           {{ article.content }}
-        </div>
+        </div> {% endcomment %}
 
       {%- when 'share' -%}
         <div
@@ -126,7 +126,27 @@
       </div>
     {%- endif -%}
 
-    {%- if metafields.eat_drink -%}
+    {%- if metafields.where_to_eat -%}
+      <div id="eat" class="">
+        {% render 'travel-guide-items',
+          title: 'Eat',
+          text: metafields.where_to_eat_description,
+          items: metafields.where_to_eat
+        %}
+      </div>
+    {%- endif -%}
+
+    {%- if metafields.where_to_drink -%}
+      <div id="drink" class="">
+        {% render 'travel-guide-items',
+          title: 'Drink',
+          text: metafields.where_to_drink_description,
+          items: metafields.where_to_drink
+        %}
+      </div>
+    {%- endif -%}
+
+    {% comment %} {%- if metafields.eat_drink -%}
       <div id="eat-drink" class="">
         {% render 'travel-guide-items',
           title: 'Eat & Drink',
@@ -134,7 +154,7 @@
           items: metafields.eat_drink
         %}
       </div>
-    {%- endif -%}
+    {%- endif -%} {% endcomment %}
 
     {%- if metafields.what_to_do -%}
       <div id="what-to-do" class="">

@@ -294,6 +294,14 @@
   </div>
 </div>
 
+{% if customer.tags contains 'wholesale' %}
+  <div class="b2b-reminder" id="b2b-modal">
+    <div role="button" aria-label="close b2b login modal" class="close-b2b-modal" id="close-b2b-modal" tabindex="0">{% render 'icon-close-small' %}</div>
+    <p>{{ section.settings.b2b_modal_text }}</p>
+    <a href="{{ section.settings.b2b_login_portal}}" class="button button--primary">{{ section.settings.b2b_button_text }}</a>
+  </div>
+{% endif %}
+
 <script>
   document.addEventListener('DOMContentLoaded', function () {
     // Function to get URL parameters
@@ -320,6 +328,23 @@
     } else {
       document.getElementById('account-descript').style.display = 'block';
     }
+
+    // Check if the customer is B2B.
+    // If so, give them a reminder to login to B2B is they intend to shop wholesale.
+    const b2bmodal = document.getElementById('b2b-modal')
+    const closeb2b = document.getElementById('close-b2b-modal');
+    const hasVisitedAccount = sessionStorage.getItem("accountAccessed");
+
+    if(hasVisitedAccount == null){
+      sessionStorage.setItem("accountAccessed", "true");
+      setTimeout(function(){
+        b2bmodal.classList.add('show');
+      }, 1300);
+    }
+
+    closeb2b.addEventListener('click', function(){
+      b2bmodal.classList.remove('show');
+    });    
   });
 </script>
 
@@ -350,7 +375,24 @@
       "unit": "px",
       "label": "t:sections.all.padding.padding_bottom",
       "default": 36
-    }
+    },
+{
+      "type": "text",
+      "id": "b2b_modal_text",
+      "label": "B2B modal text",
+      "default": "Want to shop wholesale? Login to your B2B account below."
+    },
+    {
+      "type": "text",
+      "id": "b2b_button_text",
+      "label": "B2B button text",
+      "default": "B2B login"
+    },
+    {
+      "type": "text",
+      "id": "b2b_login_portal",
+      "label": "B2B login URL"
+    }    
   ]
 }
 {% endschema %}

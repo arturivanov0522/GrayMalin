@@ -37,62 +37,7 @@
         </cart-note>
       {%- endif -%}
 
-      <div class="cart__blocks">
-
-        {% comment %} What is the current cart total before any discounts  {% endcomment %}
-        {%- assign cart_total_pre_discount = cart.original_total_price -%}
-        {% comment %} Has a Friend discount been applied yet? Start logic with false value {% endcomment %}
-        {%- assign friend_discount_active = false -%}
-        {% comment %} Check all applied dicount codes and find any that are FRIENDS. Save a reference to the specific FRIENDS code currently applied {% endcomment %}
-        {%- if cart.cart_level_discount_applications.size > 0 -%}
-          {%- for discount in cart.cart_level_discount_applications -%}
-            {%- if discount.title == 'FRIENDS' -%}
-              {%- assign current_friend_discount_code = discount.title -%}
-              {%- assign friend_discount_active = true -%}
-              {% break %}
-            {%- elsif discount.title == 'FRIENDS-2' -%}
-              {%- assign current_friend_discount_code = discount.title -%}
-              {%- assign friend_discount_active = true -%}
-              {% break %}
-            {%- elsif discount.title == 'FRIENDS-3' -%}
-              {%- assign current_friend_discount_code = discount.title -%}
-              {%- assign friend_discount_active = true -%}
-              {% break %}
-            {%- elsif discount.title == 'FRIENDS-4' -%}
-              {%- assign current_friend_discount_code = discount.title -%}
-              {%- assign friend_discount_active = true -%}
-              {% break %}
-            {%- endif -%}
-          {%- endfor -%}
-        {%- endif -%}            
-        
-        {% comment %}
-        If one of the FRIENDS codes is active, evaluate the cart total and see if customer needs to move up or down the discount tiers based on their cart total
-        {% endcomment %}
-        {%- if friend_discount_active -%}
-          {%- if cart_total_pre_discount >= 10000 and cart_total_pre_discount < 50000 -%}
-            {% assign friend_code_to_apply = 'FRIENDS' %}
-            {% assign friend_code_text = 'Friends' %}
-          {%- elsif cart_total_pre_discount >= 50000 and cart_total_pre_discount < 100000 -%}
-              {% assign friend_code_to_apply = 'FRIENDS-2' %}
-              {% assign friend_code_text = 'Friends-20%' %}
-          {%- elsif cart_total_pre_discount >= 100000 and cart_total_pre_discount < 300000 -%}
-            {% assign friend_code_to_apply = 'FRIENDS-3' %}
-            {% assign friend_code_text = 'Friends-25%' %}
-          {%- elsif cart_total_pre_discount > 300000 -%}
-            {% assign friend_code_text = 'Friends-30%' %}
-            {% assign friend_code_to_apply = 'FRIENDS-4' %}
-          {%- else -%}
-            {%- assign friend_discount_active = false -%}
-          {%- endif -%}
-        {%- endif -%}
-
-        {% comment %} <div>cart total before discount: {{ cart_total_pre_discount }}</div>
-        <div>is any friend code active?: {{ friend_discount_active }}</div>
-        <div>the current friend code: {{ current_friend_discount_code }}</div>
-        <div>the friend code that should apply: {{friend_code_to_apply}}</div>
-        <div>text to output: {{friend_code_text}}</div> {% endcomment %}
-
+      <div class="cart__blocks">        
         {% for block in section.blocks %}
           {%- case block.type -%}
             {%- when '@app' -%}
@@ -124,6 +69,61 @@
               {% endfor %}
               {% assign free_framing_discount = cart_before_free_framing_discount | minus: cart.total_price %}
 
+              {% comment %} What is the current cart total before any discounts  {% endcomment %}
+              {%- assign cart_total_pre_discount = cart_before_free_framing_discount -%}
+              {% comment %} Has a Friend discount been applied yet? Start logic with false value {% endcomment %}
+              {%- assign friend_discount_active = false -%}
+              {% comment %} Check all applied dicount codes and find any that are FRIENDS. Save a reference to the specific FRIENDS code currently applied {% endcomment %}
+              {%- if cart.cart_level_discount_applications.size > 0 -%}
+                {%- for discount in cart.cart_level_discount_applications -%}
+                  {%- if discount.title == 'FRIENDS' -%}
+                    {%- assign current_friend_discount_code = discount.title -%}
+                    {%- assign friend_discount_active = true -%}
+                    {% break %}
+                  {%- elsif discount.title == 'FRIENDS-2' -%}
+                    {%- assign current_friend_discount_code = discount.title -%}
+                    {%- assign friend_discount_active = true -%}
+                    {% break %}
+                  {%- elsif discount.title == 'FRIENDS-3' -%}
+                    {%- assign current_friend_discount_code = discount.title -%}
+                    {%- assign friend_discount_active = true -%}
+                    {% break %}
+                  {%- elsif discount.title == 'FRIENDS-4' -%}
+                    {%- assign current_friend_discount_code = discount.title -%}
+                    {%- assign friend_discount_active = true -%}
+                    {% break %}
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- endif -%}            
+              
+              {% comment %}
+              If one of the FRIENDS codes is active, evaluate the cart total and see if customer needs to move up or down the discount tiers based on their cart total
+              {% endcomment %}
+              {%- if friend_discount_active -%}
+                {%- if cart_total_pre_discount >= 10000 and cart_total_pre_discount < 50000 -%}
+                  {% assign friend_code_to_apply = 'FRIENDS' %}
+                  {% assign friend_code_text = 'Friends' %}
+                {%- elsif cart_total_pre_discount >= 50000 and cart_total_pre_discount < 100000 -%}
+                    {% assign friend_code_to_apply = 'FRIENDS-2' %}
+                    {% assign friend_code_text = 'Friends-20%' %}
+                {%- elsif cart_total_pre_discount >= 100000 and cart_total_pre_discount < 300000 -%}
+                  {% assign friend_code_to_apply = 'FRIENDS-3' %}
+                  {% assign friend_code_text = 'Friends-25%' %}
+                {%- elsif cart_total_pre_discount > 300000 -%}
+                  {% assign friend_code_text = 'Friends-30%' %}
+                  {% assign friend_code_to_apply = 'FRIENDS-4' %}
+                {%- else -%}
+                  {%- assign friend_discount_active = false -%}
+                {%- endif -%}
+              {%- endif -%}
+
+              {% comment %} <div>cart total before discount: {{ cart_total_pre_discount }}</div>
+              <div>is any friend code active?: {{ friend_discount_active }}</div>
+              <div>the current friend code: {{ current_friend_discount_code }}</div>
+              <div>the friend code that should apply: {{friend_code_to_apply}}</div>
+              <div>text to output: {{friend_code_text}}</div> {% endcomment %}
+
+
               <div class="js-contents subtotal-buttons" {{ block.shopify_attributes }}>
                 <div class="cart-font-accent ">{{ 'sections.cart.summary' | t }}</div>
                 <hr class="black"/>
@@ -136,7 +136,7 @@
                   <div class="totals__total">{{ 'sections.cart.shipping_taxes' | t }}</div>
                   <p class="">TBD</p>
                 </div>
-                <div class="totals">
+                <div class="totals">                  
                   {%- for discount in cart.cart_level_discount_applications -%}
                     <div class="totals__total discount-block cart-font-accent">
                       {% comment %}
