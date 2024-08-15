@@ -199,7 +199,7 @@ details-modal.collection-modal-block,
 
 .collection-modal-block .facet-checkbox__text,
 .collection-modal-block .sort-content>div {
-    font-size: 16px;
+    font-size: 14px;
     text-transform: uppercase;
     color: var(--dark-blue);
     line-height: 18px;
@@ -271,7 +271,7 @@ details-modal.collection-modal-block,
 }
 
 .filter-menu {
-    margin: 30px 0
+    margin: 0;
 }
 
 .filter-menu>ul {
@@ -281,6 +281,10 @@ details-modal.collection-modal-block,
 
 .filter-menu li {
     font-size: 16px;
+}
+
+.filter-menu .list-unstyled.mb {
+  margin-bottom: 10px;
 }
 
 .filter-menu .list-unstyled li {
@@ -294,8 +298,9 @@ details-modal.collection-modal-block,
 }
 
 .filter-menu li a {
-    font-size: 16px;
-    padding: 8px 0;
+    font-size: 14px!important;
+    padding: 0!important;
+    margin: 0!important;
 }
 
 .section-header {
