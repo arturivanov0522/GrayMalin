@@ -374,14 +374,31 @@ class FacetRemove extends HTMLElement {
   }
   
   closeFilter(event) {
-    event.preventDefault();
+    event.preventDefault();    
+    const activeCheckboxes = document.querySelectorAll('.facet-checkbox__text')
+
+    event.target.querySelectorAll('.active-facets__value').forEach((activeFacet) => {
+      activeCheckboxes.forEach((el) => {        
+        if (el.textContent.toLowerCase().trim() === activeFacet.textContent.toLowerCase().trim()) {          
+          el.closest('.js-facets__label').querySelector('input').checked = false;
+        }
+      });
+    });
+    
+    if(this.classList.contains('mobile-facets__clear-wrapper')){
+      console.log('clear all')
+      document.querySelectorAll('.mobile-facets__checkbox').forEach((el) => {        
+        el.checked = false;
+      });
+    }
+    
     const form = this.closest('facet-filters-form') || document.querySelector('facet-filters-form');
     form.onActiveFilterClick(event);    
 
     if(this.querySelector('.active-facets-alternate__button-remove')){
       this.querySelector('.active-facets-alternate__button-remove').classList.add('active')
       this.closest('.facets__list').querySelectorAll('input').forEach(el => el.checked = false)
-    }
+    }       
   }
 }
 
