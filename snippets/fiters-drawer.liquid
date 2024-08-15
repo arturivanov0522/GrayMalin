@@ -32,61 +32,65 @@
 <div class="mobile-facets__main has-submenu gradient">
 
   {% comment %} CUSTOM MENU HERE {% endcomment %}
-  <details
-    id="Details-Mobile-{{ forloop.index }}-{{ section.id }}"
-    class="filter-menu mobile-facets__details js-filter"
-    data-index="mobile-{{ forloop.index }}"
-    {% if applied_curr_group == true %}
-      open
-    {% endif %}
-  >
-    <summary class="mobile-facets__summary focus-inset">
-      <div>
-        <span>{{ section.settings.filter_menu_text }}</span>
-        <span class="mobile-facets__arrow no-js-hidden">{% render 'icon-arrow' %}</span>
-        <noscript>{% render 'icon-caret' %}</noscript>
+  {% if section.settings.filter_menu_text != blank and section.settings.filter_menu_items.links.size > 0 %}
+    <details
+      id="Details-Mobile-{{ forloop.index }}-{{ section.id }}"
+      class="filter-menu mobile-facets__details js-filter"
+      data-index="mobile-{{ forloop.index }}"
+      {% if applied_curr_group == true %}
+        open
+      {% endif %}
+    >
+      <summary class="mobile-facets__summary focus-inset">
+        <div>
+          <span>{{ section.settings.filter_menu_text }}</span>
+          <span class="mobile-facets__arrow no-js-hidden">{% render 'icon-arrow' %}</span>
+          <noscript>{% render 'icon-caret' %}</noscript>
+        </div>
+      </summary>
+      <div id="FacetMobile-{{ forloop.index }}-{{ section.id }}" class="mobile-facets__submenu gradient">
+        <ul class="list-unstyled mb filter-links-ul" role="list">
+          {%- for m_item in section.settings.filter_menu_items.links -%}
+            <li class="facets__label js-facets__label mobile-facets__label">
+              <a id="" href="{{ m_item.url }}" class="mega-menu__link link">
+                {{ m_item.title }}
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
       </div>
-    </summary>
-    <div id="FacetMobile-{{ forloop.index }}-{{ section.id }}" class="mobile-facets__submenu gradient">
-      <ul class="list-unstyled mb filter-links-ul" role="list">
-        {%- for m_item in section.settings.filter_menu_items.links -%}
-          <li class="facets__label js-facets__label mobile-facets__label">
-            <a id="" href="{{ m_item.url }}" class="mega-menu__link link">
-              {{ m_item.title }}
-            </a>
-          </li>
-        {%- endfor -%}
-      </ul>
-    </div>
-  </details>
+    </details>
+  {% endif %}
 
-  <details
-    id="Details-Mobile-{{ forloop.index }}-{{ section.id }}"
-    class="filter-menu mobile-facets__details js-filter"
-    data-index="mobile-{{ forloop.index }}"
-    {% if applied_curr_group == true %}
-      open
-    {% endif %}
-  >
-    <summary class="mobile-facets__summary focus-inset">
-      <div>
-        <span>{{ section.settings.filter_menu_text_2 }}</span>
-        <span class="mobile-facets__arrow no-js-hidden">{% render 'icon-arrow' %}</span>
-        <noscript>{% render 'icon-caret' %}</noscript>
+  {% if section.settings.filter_menu_text_2 != blank and section.settings.filter_menu_items_2.links.size > 0 %}
+    <details
+      id="Details-Mobile-{{ forloop.index }}-{{ section.id }}"
+      class="filter-menu mobile-facets__details js-filter"
+      data-index="mobile-{{ forloop.index }}"
+      {% if applied_curr_group == true %}
+        open
+      {% endif %}
+    >
+      <summary class="mobile-facets__summary focus-inset">
+        <div>
+          <span>{{ section.settings.filter_menu_text_2 }}</span>
+          <span class="mobile-facets__arrow no-js-hidden">{% render 'icon-arrow' %}</span>
+          <noscript>{% render 'icon-caret' %}</noscript>
+        </div>
+      </summary>
+      <div id="FacetMobile-{{ forloop.index }}-{{ section.id }}" class="mobile-facets__submenu gradient">
+        <ul class="list-unstyled mb filter-links-ul" role="list">
+          {%- for m_item in section.settings.filter_menu_items_2.links -%}
+            <li class="facets__label js-facets__label mobile-facets__label">
+              <a id="" href="{{ m_item.url }}" class="mega-menu__link link">
+                {{ m_item.title }}
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
       </div>
-    </summary>
-    <div id="FacetMobile-{{ forloop.index }}-{{ section.id }}" class="mobile-facets__submenu gradient">
-      <ul class="list-unstyled mb filter-links-ul" role="list">
-        {%- for m_item in section.settings.filter_menu_items_2.links -%}
-          <li class="facets__label js-facets__label mobile-facets__label">
-            <a id="" href="{{ m_item.url }}" class="mega-menu__link link">
-              {{ m_item.title }}
-            </a>
-          </li>
-        {%- endfor -%}
-      </ul>
-    </div>
-  </details>
+    </details>
+  {% endif %}
 
   {%- if enable_filtering -%}
 
