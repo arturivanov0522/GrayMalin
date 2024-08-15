@@ -55,7 +55,13 @@
                 </a>
               </facet-remove>
             </li>              
-            {%- for filter in custom_filters_list -%}   
+            {%- for filter in custom_filters_list -%}
+              {% assign filter_label = filter %}
+              {% if filter contains '|' %}
+                {%- assign filter_split = filter | split: '|' -%}
+                {%- assign filter_label = filter_split[0] -%}
+              {% endif %}
+
               {% assign is_active = false %}                    
     
               {%- for item in collection.filters -%}          
@@ -80,7 +86,7 @@
                     id="Filter-filter.p.tag-{{ forloop.index }}"
                     {% if value.active %}checked{% endif %}                      
                   >                    
-                  {{- filter | strip -}}
+                  {{- filter_label | strip -}}
                 </label>
               </li>
             {%- endfor -%}
