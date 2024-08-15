@@ -48,7 +48,14 @@
                 </a>
               </facet-remove>
             </li>              
-            {%- for filter in custom_filters.value -%}                
+            {%- for filter in custom_filters.value -%}
+              {% assign filter_val = filter %}
+              {% assign filter_label = filter %}
+              {% if filter contains '|' %}
+                {%- assign filter_split = filter | split: '|' -%}
+                {%- assign filter_label = filter_split[0] -%}
+                {%- assign filter_val = filter_split[1] -%}
+              {% endif %}
               <li class="list-menu__item facets__item">
                 <label
                   for="Filter-filter.p.tag-{{ forloop.index }}"
@@ -61,7 +68,7 @@
                     id="Filter-filter.p.tag-{{ forloop.index }}"
                     {% if value.active %}checked{% endif %}                      
                   >                    
-                  {{ filter }}                                          
+                  {{ filter_label }}                                          
                 </label>
               </li>
             {%- endfor -%}
