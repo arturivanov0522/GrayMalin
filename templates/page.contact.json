@@ -41,11 +41,49 @@
         "button_text": "Login",
         "button_url": "https:\/\/shopify.com\/59460780229\/account"
       }
+    },
+    "text_columns_G97gbz": {
+      "type": "text-columns",
+      "blocks": {
+        "column_FtW9GD": {
+          "type": "column",
+          "settings": {
+            "title": "Access Invitation Email",
+            "body": "Info about the process here",
+            "text_color": "#5A5A5A"
+          }
+        },
+        "column_JJWfzC": {
+          "type": "column",
+          "settings": {
+            "title": "Login experience",
+            "body": "Info about the verification code sent via email here",
+            "text_color": "#5A5A5A"
+          }
+        },
+        "column_APT9UQ": {
+          "type": "column",
+          "settings": {
+            "title": "Questions",
+            "body": "Please contact us here",
+            "text_color": "#5A5A5A"
+          }
+        }
+      },
+      "block_order": [
+        "column_FtW9GD",
+        "column_JJWfzC",
+        "column_APT9UQ"
+      ],
+      "settings": {
+        "internal_label": "FAQ"
+      }
     }
   },
   "order": [
     "main",
     "text_with_cta_mgJEaC",
-    "two_column_callout_DdxzL7"
+    "two_column_callout_DdxzL7",
+    "text_columns_G97gbz"
   ]
 }
