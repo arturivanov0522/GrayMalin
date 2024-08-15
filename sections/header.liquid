@@ -320,7 +320,9 @@
           {% render 'icon-account' %}
           <div class="header-account__dropdown" role="dialog" aria-modal="true">
             <div class="header-account__dropdown-inner">
-              <a class="link" href="/pages/jetset-rewards">{{ 'customer.rewards_page' | t }}</a>
+              {% unless customer.b2b? %}
+                <a class="link" href="/pages/jetset-rewards">{{ 'customer.rewards_page' | t }}</a>
+              {% endunless %}
               <a href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}" class="link">
                 {%- if customer -%}{{ 'customer.account_menu.account' | t }}{%- else -%}{{ 'customer.log_in' | t }}{%- endif -%}
               </a>     

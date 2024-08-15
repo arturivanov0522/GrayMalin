@@ -3007,6 +3007,15 @@ details[open] > .header__submenu {
   transition: text-decoration var(--duration-short) ease;
 }
 
+.header__menu-item span a {
+  text-decoration: none;
+  color: var(--dark-gray);
+}
+
+.header__menu-item span a:hover {
+  color: rgb(var(--color-foreground));
+}
+
 .header__menu-item:hover span {
   text-decoration: underline;
   text-underline-offset: 0.3rem;
