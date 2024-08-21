@@ -34,7 +34,7 @@
     <div class="destination-lists">
       <div class="cb-splitter">
         {%- for link in destination_menu.links -%}
-          <div class="dest-list-block">
+          <div class="dest-list-block" data-filter-list-block="">
             <a class="dest-parent-item" href="{{ link.url }}">{{ link.title }}</a>
             <ul class="flex flex-col">
               {%- for sub_link in link.links -%}
