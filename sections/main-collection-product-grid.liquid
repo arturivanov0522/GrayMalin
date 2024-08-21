@@ -30,21 +30,25 @@
   <div class="collection-breadcrumbs">
     {% if collection.title contains 'Places' %}
       <a href="{{ routes.page_url | append: 'photography' }}">Photography</a>
+      <span>|</span>
       <a href="{{ routes.page_url | append: 'places' }}">Places</a>
       {% comment %}| <span>{{ collection.title }}</span>{% endcomment %}
 
     {% elsif collection.title contains 'Series' %}
       <a href="{{ routes.page_url | append: 'photography' }}">Photography</a>
+      <span>|</span>
       <a href="{{ routes.page_url | append: 'series' }}">Series</a>
       {% comment %} | <span>{{ collection.title }}</span>{% endcomment %}
 
     {% elsif collection.title contains 'Formats' %}
       <a href="{{ routes.page_url | append: 'photography' }}">Photography</a>
+      <span>|</span>
       <a href="{{ routes.page_url | append: 'formats' }}">Formats</a>
       {% comment %} | <span>{{ collection.title }}</span>{% endcomment %}
 
     {% elsif collection.title contains 'Themes' %}
       <a href="{{ routes.page_url | append: 'photography' }}">Photography</a>
+      <span>|</span>
       <a href="{{ routes.page_url | append: 'themes' }}">Themes</a>
       {% comment %} | <span>{{ collection.title }}</span>{% endcomment %}
     {% endif %}
