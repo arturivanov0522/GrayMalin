@@ -384,13 +384,13 @@
 /*==== Collection breadcrumbs =====*/
 .collection-breadcrumbs span,
 .collection-breadcrumbs a {
-  font-size: 16px;
   line-height: 20px;
-  color: #2E5C7C;
-  text-transform: uppercase;
+  font-weight: 400;
+  letter-spacing: .35px;
+  font-size: 14px;
+  color: var(--dark-gray);
+  transition: all .3s ease;
   text-decoration: none;
-  font-weight: 500;
-  margin-right: 16px;
 }
 
 .collection-breadcrumbs {
