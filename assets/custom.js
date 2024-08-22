@@ -572,4 +572,24 @@
       $('.tgi-products').slick();
 
     });
+ 
+    setTimeout(function(){
+      $(".main-product-gallery").find(".slick-slide").click(function(){
+        if($(this).hasClass("slick-active")){
+         
+          $(".product-zoom-wrapp").find("img").attr("src",$(this).find("img").attr("src"));
+          $(".product-zoom-wrapp").css('display','flex');
+          $("body").css('overflow','hidden');
+        }
+
+      });
+
+      $(".product-zoom-wrapp").find("img").click(function(){
+          $(".product-zoom-wrapp").css('display','none');
+          $("body").css('overflow','auto');
+      });
+    }, 2000);
+
+
+
 })(jQuery)
