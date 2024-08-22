@@ -8490,7 +8490,7 @@ html {
 
 .main-top-section .post-list {
   text-transform: uppercase;
-} 
+}
 
 @media (min-width: 769px) {
   .main-top-section .post-list {
@@ -8502,4 +8502,44 @@ html {
   .main-top-section .main-heading .heading {
     font-size: 40px;
   }
+}
+
+/* product page popup */
+.cb-product-card .main-product-gallery .card__media .media img {
+  cursor: zoom-in;
+}
+
+.product-zoom-wrapp {
+  position: fixed;
+  z-index: 9999;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  width: 100%;
+  height: 100%;
+  bottom: 0;
+  text-align: center;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  overflow: auto;
+  opacity: 1;
+  transition: opacity .3s ease-in;
+  pointer-events: initial;
+}
+
+.product-zoom-wrapp img {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  vertical-align: middle;
+  margin: 0 auto;
+  min-height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  cursor: zoom-out;
 }
