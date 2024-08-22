@@ -271,12 +271,25 @@
       $('#destination-search[data-search]').on('keyup', function() {
         let searchVal = $(this).val();
         let filterItems = $('[data-filter-item]');
-
+        let filterListBlock = $('[data-filter-list-block]');
+        
         if (searchVal !== '') {
           filterItems.addClass('hidden');
-          $('[data-filter-item][data-filter-name*="' + searchVal.toLowerCase() + '"]').removeClass('hidden');
+          // $('[data-filter-item][data-filter-name*="' + searchVal.toLowerCase() + '"]').removeClass('hidden');
+          filterListBlock.each(function() {
+              let block = $(this);
+              let matchingItems = block.find('[data-filter-item][data-filter-name*="' + searchVal.toLowerCase() + '"]');
+              
+              if (matchingItems.length > 0) {
+                  matchingItems.removeClass('hidden');
+                  block.removeClass('hidden');
+              } else {
+                  block.addClass('hidden');
+              }
+          });
         } else {
           filterItems.removeClass('hidden');
+          filterListBlock.removeClass('hidden');
         }
       });
 
