@@ -221,7 +221,9 @@
         >         
           {% for product in metafields_custom.travel_guide_products.value.collection.value.products %}
             <div class="tgi-product">
-              {{ product.featured_image | img_url: '1024x' | img_tag }}
+              <a href="{{ product.url }}">
+                {{ product.featured_image | img_url: '1024x' | img_tag }}
+              </a>
               <h3>{{ product.title }}</h3>
             </div>
           {% endfor %}
@@ -255,7 +257,7 @@
     }
     .tgi-products-wrap .slider-button {
       position: absolute;
-      top: 50%;
+      top: 45%;
       z-index: 1;
     }
     .tgi-products-wrap .slider-button .icon {
