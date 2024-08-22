@@ -262,9 +262,11 @@
                   {%- endif -%}
                 </p>
               {%- when 'pre-order' -%}
+              {% if template == 'product.pre-order' %}
                 {% if product.metafields.graymalin.preorder_amazon_link.value != blank
+                  or product.metafields.graymalin.preorder_indigo_link.value != blank
                   or product.metafields.graymalin.preorder_booksoup_link.value != blank
-                  or product.metafields.graymalin.preorder_barnesandnoble_link.value != blank
+                  or product.metafields.graymaliln.preorder_barnesandnoble_link.value != blank
                   or product.metafields.graymalin.preorder_waterstones_link.value != blank
                   or product.metafields.graymalin.preorder_book_depository_link.value != blank
                   or product.metafields.graymalin.preorder_booktopia_link.value != blank
@@ -284,15 +286,24 @@
                           </a>
                         </div>
                       {% endif %}
-                      {% if product.metafields.graymalin.preorder_barnesandnoble_link.value != blank %}
+                      {% if product.metafields.graymaliln.preorder_barnesandnoble_link.value != blank %}
                         <div class="pre-order-inner">
-                          <a target="_blank" href="{{ product.metafields.graymalin.preorder_barnesandnoble_link.value }}">
+                          <a target="_blank" href="{{ product.metafields.graymaliln.preorder_barnesandnoble_link.value }}">
                             {% if block.settings.pre_order_image2 != blank -%}
                               <img src="{{ block.settings.pre_order_image2 | img_url : 'master' }}">
                             {%- endif %}
                           </a>
                         </div>
-                      {% endif %}
+                      {% endif %}                       
+                      {% if product.metafields.graymalin.preorder_indigo_link.value != blank %}
+                        <div class="pre-order-inner">
+                          <a target="_blank" href="{{ product.metafields.graymalin.preorder_indigo_link.value }}">
+                            {% if block.settings.pre_order_image3 != blank -%}
+                              <img src="{{ block.settings.pre_order_image3 | img_url : 'master' }}">
+                            {%- endif %}
+                          </a>
+                        </div>
+                      {% endif %}                       
                       {% if product.metafields.graymalin.preorder_book_depository_link.value != blank %}
                         <div class="pre-order-inner">
                           <a target="_blank" href="{{ product.metafields.graymalin.preorder_book_depository_link.value }}">
@@ -341,6 +352,7 @@
                     </div>
                   </div>
                 {% endif %}
+              {% endif %}
               {%- when 'description' -%}
                 {%- if product.description != blank -%}
                   <h4 class="product__description_heading">{{ block.settings.des_title }}</h4>
@@ -379,14 +391,17 @@
                   </details>
                 </div>
               {%- when 'quantity_selector' -%}
+              {% if template == 'product.pre-order' %}
                 {% if product.metafields.graymalin.preorder_amazon_link.value != blank
                   or product.metafields.graymalin.preorder_booksoup_link.value != blank
-                  or product.metafields.graymalin.preorder_barnesandnoble_link.value != blank
+                  or product.metafields.graymalin.preorder_indigo_link.value != blank
+                  or product.metafields.graymaliln.preorder_barnesandnoble_link.value != blank
                   or product.metafields.graymalin.preorder_waterstones_link.value != blank
                   or product.metafields.graymalin.preorder_book_depository_link.value != blank
                   or product.metafields.graymalin.preorder_booktopia_link.value != blank
                   or product.metafields.graymalin.preorder_bam_link.value != blank
                 %}
+                  {% endif %}
                 {% else %}
                   <div
                     id="Quantity-Form-{{ section.id }}"
@@ -623,14 +638,17 @@
                 {% render 'share-button', block: block, share_link: share_url %}
 
               {%- when 'variant_picker' -%}
+                {% if template == 'product.pre-order' %}
                 {% if product.metafields.graymalin.preorder_amazon_link.value != blank
+                  or product.metafields.graymalin.preorder_indigo_link.value != blank
                   or product.metafields.graymalin.preorder_booksoup_link.value != blank
-                  or product.metafields.graymalin.preorder_barnesandnoble_link.value != blank
+                  or product.metafields.graymaliln.preorder_barnesandnoble_link.value != blank
                   or product.metafields.graymalin.preorder_waterstones_link.value != blank
                   or product.metafields.graymalin.preorder_book_depository_link.value != blank
                   or product.metafields.graymalin.preorder_booktopia_link.value != blank
                   or product.metafields.graymalin.preorder_bam_link.value != blank
                 %}
+                {% endif %}
                 {% else %}
                   {%- if product.metafields.graymalin.pdp_announcement_bar -%}
                     <div class="flag-sale">
@@ -659,14 +677,17 @@
                   {%- endif -%}
                 {% endif %}
               {%- when 'buy_buttons' -%}
+                {% if template == 'product.pre-order' %}
                 {% if product.metafields.graymalin.preorder_amazon_link.value != blank
+                  or product.metafields.graymalin.preorder_indigo_link.value != blank
                   or product.metafields.graymalin.preorder_booksoup_link.value != blank
-                  or product.metafields.graymalin.preorder_barnesandnoble_link.value != blank
+                  or product.metafields.graymaliln.preorder_barnesandnoble_link.value != blank
                   or product.metafields.graymalin.preorder_waterstones_link.value != blank
                   or product.metafields.graymalin.preorder_book_depository_link.value != blank
                   or product.metafields.graymalin.preorder_booktopia_link.value != blank
                   or product.metafields.graymalin.preorder_bam_link.value != blank
                 %}
+                {% endif %}
                 {% else %}
                   {%- render 'buy-buttons',
                     block: block,
