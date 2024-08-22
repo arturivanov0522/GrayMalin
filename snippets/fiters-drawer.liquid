@@ -97,7 +97,8 @@
   {%- if enable_filtering -%}
 
     {% comment %} Disabling Search & Discover filters for now {% endcomment %}
-    {% comment %} {%- for filter in results.filters -%}
+    {% comment %}
+    {%- for filter in results.filters -%}
       {% liquid
         case filter.presentation
           when 'swatch'
@@ -237,7 +238,8 @@
             </div>
           </details>
       {% endcase %}
-    {%- endfor -%} {% endcomment %}
+    {%- endfor -%}
+    {% endcomment %}
 
     <facet-filters-form class="facets facet-filters-form">
       <form
