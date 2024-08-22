@@ -8490,7 +8490,7 @@ html {
 
 .main-top-section .post-list {
   text-transform: uppercase;
-} 
+}
 
 @media (min-width: 769px) {
   .main-top-section .post-list {
@@ -8505,6 +8505,10 @@ html {
 }
 
 /* product page popup */
+.cb-product-card .main-product-gallery .card__media .media img {
+  cursor: zoom-in;
+}
+
 .product-zoom-wrapp {
   position: fixed;
   z-index: 9999;
@@ -8538,4 +8542,3 @@ html {
   left: 0;
   display: block;
 }
-
