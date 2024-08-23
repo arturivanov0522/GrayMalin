@@ -141,17 +141,96 @@
 
         {%- if item.product.has_only_default_variant == false or item.properties.size != 0 or item.selling_plan_allocation != null -%}
             <dl>
-                {%- if item.product.has_only_default_variant == false -%}
+                {%- if item.product.has_only_default_variant == false -%}                    
+                    {%- liquid
+                        assign is_private = false                        
+                        assign is_art_of_living = false
+                        assign is_private_gallery = false
+                        assign size_title = ''
+
+                        for module_metafield in item.product.metafields['Product Module Data']
+                            assign module_value = module_metafield.last | downcase
+                            if module_value contains 'private'
+                                assign is_private = true
+                            endif
+                            if module_value contains 'art of living'
+                                assign is_art_of_living = true
+                            endif
+                        endfor
+
+                        for module_metafield in item.product.metafields['Series Data']
+                            assign module_value = module_metafield.last | downcase
+                            if module_value contains 'private'
+                                assign is_private = true
+                            endif
+                            if module_value contains 'art of living'
+                            assign is_art_of_living = true
+                            endif
+                        endfor
+
+                        if is_private and is_art_of_living
+                            assign is_private_gallery = true
+                        endif                        
+                    -%}                        
+
                     {%- for option in item.options_with_values -%}
+                        {% liquid
+                            comment
+                                PRIVATE_GALLERY_PRINT_SIZE_NAMES
+                            endcomment
+                            if is_private_gallery                                
+                                if option.value contains '13" x 19.5"'
+                                    assign size_title = 'Small'
+                                elsif option.value contains '32" x 48"'
+                                    assign size_title = 'Medium'
+                                elsif option.value contains '42" x 63"'
+                                    assign size_title = 'Large'
+                                endif
+                            comment
+                            PRIVATE_FRAMED_DIMENSIONS
+                            endcomment
+                            elsif is_private
+                                case option.value
+                                    when '13" x 19.5"', '13" x 19.5" (x2)', '13" x 19.5" (x3)'
+                                        assign size_title = 'Small'
+                                    when '20" x 30"', '20" x 30" (x2)', '20" x 30" (x3)'
+                                        assign size_title = 'Medium'
+                                    when '32" x 48"', '32" x 48" (x2)', '32" x 48" (x3)'
+                                        assign size_title = 'Large'
+                                endcase
+
+                                comment
+                                PRIVATE_PRINT_SIZE_NAMES
+                                endcomment
+                            else 
+                                case option.value
+                                    when '11.5" x 17"', '13" x 19.5"'
+                                        assign size_title = 'Small'
+                                    when '18" x 27"', '20" x 30"'
+                                        assign size_title = 'Medium'
+                                    when '24" x 36"', '32" x 48"'
+                                        assign size_title = 'Large'
+                                    when '30" x 45"'
+                                        assign size_title = 'X-Large'
+                                    when '36" x 54"'
+                                        assign size_title = 'Oversized'
+                                endcase                          
+                            endif
+                        %}
                         <div class="product-option">
-                            <dt>{{ option.name }}:</dt>
-                            <dd>{{ option.value }}</dd>
+                            {%- assign size_option_name = option.name | handleize -%}                            
+                            <dt>{{ option.name }}: </dt>
+                            {%- if size_option_name == 'print-size' -%}
+                                <dd>{{ size_title }}</dd>
+                            {%- else -%}
+                                <dd>{{ option.value }}</dd>
+                            {%- endif -%}                                                    
                         </div>
                     {%- endfor -%}
                 {%- endif -%}
 
                 {%- for property in item.properties -%}
-                    {%- if property.first == 'Gift Note' or property.first == 'Original price' -%}
+                    {%- if property.first == 'Gift Note' or property.first == 'Free Framing' -%}
                         {%- continue -%}
                     {%- endif -%}
                     {%- assign property_first_char = property.first | slice: 0 -%}
