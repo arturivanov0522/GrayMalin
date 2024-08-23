@@ -151,7 +151,7 @@
                 {%- endif -%}
 
                 {%- for property in item.properties -%}
-                    {%- if property.first == 'Gift Note' -%}
+                    {%- if property.first == 'Gift Note' or property.first == 'Original price' -%}
                         {%- continue -%}
                     {%- endif -%}
                     {%- assign property_first_char = property.first | slice: 0 -%}
