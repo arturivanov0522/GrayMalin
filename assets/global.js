@@ -1296,6 +1296,7 @@ class VariantSelects extends HTMLElement {
 
         // Update compare at price line item property
         const comparePriceProperty = document.getElementById('compare_price')
+        const freeFramingProperty = document.getElementById('free_framing')
         const originalPrice = 
           JSON.parse(html.querySelector('s.price-item--regular').textContent.replace('$', ''))
         const finalPrice = 
@@ -1304,9 +1305,11 @@ class VariantSelects extends HTMLElement {
         if(originalPrice > finalPrice){
           comparePriceProperty.setAttribute('name', 'properties[Original price]');
           comparePriceProperty.value = `$${originalPrice}`;
+          freeFramingProperty.setAttribute('name', 'properties[Free Framing]');
         } else {
           comparePriceProperty.value = '';
           comparePriceProperty.removeAttribute('name');
+          freeFramingProperty.removeAttribute('name');
         }
 
         publish(PUB_SUB_EVENTS.variantChange, {

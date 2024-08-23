@@ -149,9 +149,9 @@
           <input id="wholesale_price" type="hidden" name="properties[__wholesale_price]" value="{{ product.selected_or_first_available_variant.price | money_with_currency }}">
         {% endif %}        
         {% comment %} Compare at price {% endcomment %}        
-        <input id="free_framing" type="hidden" 
+        <input id="free_framing" type="hidden" value=" "
           {% if product.selected_or_first_available_variant.compare_at_price > product.selected_or_first_available_variant.price %}
-            form="{{ product_form_id }}" name="properties[Free Framing]" value=" "        
+            form="{{ product_form_id }}" name="properties[Free Framing]"        
           {% endif %}
         >
         <input id="compare_price" type="hidden" 
