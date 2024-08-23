@@ -351,6 +351,7 @@
                     </div>
                   {% endif %}
                 {% endif %}
+              {% endif %}
               {%- when 'description' -%}
                 {%- if product.description != blank -%}
                   <h4 class="product__description_heading">{{ block.settings.des_title }}</h4>
@@ -415,7 +416,6 @@
                   <label class="quantity__label form__label" for="Quantity-{{ section.id }}">
                     Qty:
                     {% comment %} {{ 'products.product.quantity.label' | t }} {% endcomment %}
-
                     <span class="quantity__rules-cart no-js-hidden{% if cart_qty == 0 %} hidden{% endif %}">
                       {%- render 'loading-spinner' -%}
                       <span

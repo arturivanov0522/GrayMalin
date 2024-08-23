@@ -631,9 +631,6 @@
           // console.log("The image is square, class added: 'square'");
         }
       }
-
-
-
     }, 2000);
 
 
