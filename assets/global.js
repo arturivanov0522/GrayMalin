@@ -1297,9 +1297,9 @@ class VariantSelects extends HTMLElement {
         // Update compare at price line item property
         const comparePriceProperty = document.getElementById('compare_price')        
         const originalPrice = 
-          JSON.parse(html.querySelector('s.price-item--regular').textContent.replace('$', ''))
+          JSON.parse(html.querySelector('s.price-item--regular').textContent.replace('$', '').replace(',', ''))
         const finalPrice = 
-          JSON.parse(html.querySelector('.price__sale .price-item--sale').textContent.replace('NOW $', ''))
+          JSON.parse(html.querySelector('.price__sale .price-item--sale').textContent.replace('NOW $', '').replace(',', ''))
 
         if(originalPrice > finalPrice){
           comparePriceProperty.setAttribute('name', 'properties[Free Framing]');
