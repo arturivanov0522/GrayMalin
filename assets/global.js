@@ -1294,6 +1294,21 @@ class VariantSelects extends HTMLElement {
           window.variantStrings.soldOut
         );
 
+        // Update compare at price line item property
+        const comparePriceProperty = document.getElementById('compare_price')
+        const originalPrice = 
+          JSON.parse(html.querySelector('s.price-item--regular').textContent.replace('$', ''))
+        const finalPrice = 
+          JSON.parse(html.querySelector('.price__sale .price-item--sale').textContent.replace('NOW $', ''))
+
+        if(originalPrice > finalPrice){
+          comparePriceProperty.setAttribute('name', 'properties[Original price]');
+          comparePriceProperty.value = `$${originalPrice}`;
+        } else {
+          comparePriceProperty.value = '';
+          comparePriceProperty.removeAttribute('name');
+        }
+
         publish(PUB_SUB_EVENTS.variantChange, {
           data: {
             sectionId,
