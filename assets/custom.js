@@ -593,6 +593,7 @@
           $(".product-zoom-wrapp").find("img").attr("src",$(this).find("img").attr("src"));
           $(".product-zoom-wrapp").css('display','flex');
           $("body").css('overflow','hidden');
+          update_popup_image();
         }
 
       });
@@ -601,6 +602,35 @@
           $(".product-zoom-wrapp").css('display','none');
           $("body").css('overflow','auto');
       });
+
+  function update_popup_image(){
+      $(".product-zoom-wrapp").find("img").each(function() {
+        var img = $(this);
+        var imageElement = img[0]; // Get the DOM element from the jQuery object
+    
+        // Check if the image has loaded
+          if (imageElement.complete) {
+            addOrientationClass(img, imageElement);
+          } else {
+            // If the image hasn't loaded yet, use the load event
+            img.on('load', function() {
+              addOrientationClass(img, imageElement);
+            });
+          }
+      });
+  }
+      function addOrientationClass(img, imageElement) {
+        if (imageElement.naturalWidth >= imageElement.naturalHeight) {
+          img.addClass('horizontal');
+          // console.log("The image is horizontal, class added: 'horizontal'"+imageElement.naturalHeight+'==='+imageElement.naturalWidth);
+        } else if (imageElement.naturalWidth < imageElement.naturalHeight) {
+          img.addClass('vertical');
+          // console.log("The image is vertical, class added: 'vertical'"+imageElement.naturalHeight+'==='+imageElement.naturalWidth);
+        } else {
+          img.addClass('square');
+          // console.log("The image is square, class added: 'square'");
+        }
+      }
     }, 2000);
 
 
