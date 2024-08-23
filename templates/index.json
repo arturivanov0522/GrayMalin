@@ -9,10 +9,17 @@
 */
 {
   "sections": {
+    "video_background_8QKL9G": {
+      "type": "video-background",
+      "settings": {
+        "video": "shopify:\/\/files\/videos\/FF&S Video NEW.mp4",
+        "video_url": "https:\/\/www.youtube.com\/watch?v=_9VUPq3SxOc"
+      }
+    },
     "carousel_wE7icV": {
       "type": "carousel",
       "blocks": {
-        "slide_D98dH6": {
+        "slide_ixXU6D": {
           "type": "slide",
           "settings": {
             "eyebrow": "INTRODUCING",
@@ -57,9 +64,10 @@
         }
       },
       "block_order": [
-        "slide_D98dH6",
+        "slide_ixXU6D",
         "slide_f3fnnA"
       ],
+      "disabled": true,
       "settings": {
         "autoplay": true
       }
@@ -542,9 +550,52 @@
         "padding_top": 24,
         "padding_bottom": 40
       }
+    },
+    "rich_text_HGNk94": {
+      "type": "rich-text",
+      "blocks": {
+        "text_AmzqAE": {
+          "type": "text",
+          "settings": {
+            "text": "<p>THIS WEEK ONLY<\/p>"
+          }
+        },
+        "heading_gMNpi7": {
+          "type": "heading",
+          "settings": {
+            "heading": "Free Framing",
+            "heading_size": "h0"
+          }
+        },
+        "button_PDiJLt": {
+          "type": "button",
+          "settings": {
+            "button_label": "SHOP NOW",
+            "button_link": "shopify:\/\/collections\/most-popular",
+            "button_style_secondary": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "text_AmzqAE",
+        "heading_gMNpi7",
+        "button_PDiJLt"
+      ],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
     }
   },
   "order": [
+    "video_background_8QKL9G",
     "carousel_wE7icV",
     "callout_RGUccH",
     "rich_text_BTjPHW",
@@ -564,6 +615,7 @@
     "text_columns_Eidrj4",
     "collection_list_ttwTXW",
     "rich_text_4LDznN",
-    "custom_liquid_n4QmRw"
+    "custom_liquid_n4QmRw",
+    "rich_text_HGNk94"
   ]
 }
