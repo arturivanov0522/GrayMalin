@@ -1295,21 +1295,18 @@ class VariantSelects extends HTMLElement {
         );
 
         // Update compare at price line item property
-        const comparePriceProperty = document.getElementById('compare_price')
-        const freeFramingProperty = document.getElementById('free_framing')
+        const comparePriceProperty = document.getElementById('compare_price')        
         const originalPrice = 
           JSON.parse(html.querySelector('s.price-item--regular').textContent.replace('$', ''))
         const finalPrice = 
           JSON.parse(html.querySelector('.price__sale .price-item--sale').textContent.replace('NOW $', ''))
 
         if(originalPrice > finalPrice){
-          comparePriceProperty.setAttribute('name', 'properties[Original price]');
-          comparePriceProperty.value = `$${originalPrice}`;
-          freeFramingProperty.setAttribute('name', 'properties[Free Framing]');
+          comparePriceProperty.setAttribute('name', 'properties[Free Framing]');
+          comparePriceProperty.value = `Original Price $${originalPrice}`;          
         } else {
           comparePriceProperty.value = '';
-          comparePriceProperty.removeAttribute('name');
-          freeFramingProperty.removeAttribute('name');
+          comparePriceProperty.removeAttribute('name');          
         }
 
         publish(PUB_SUB_EVENTS.variantChange, {
