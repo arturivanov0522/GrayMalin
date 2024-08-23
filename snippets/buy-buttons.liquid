@@ -148,6 +148,13 @@
         {% if customer.b2b? and product.tags contains 'Wholesale Products' %}
           <input id="wholesale_price" type="hidden" name="properties[__wholesale_price]" value="{{ product.selected_or_first_available_variant.price | money_with_currency }}">
         {% endif %}        
+        {% comment %} Compare at price {% endcomment %}                
+        <input id="compare_price" type="hidden" form="{{ product_form_id }}"
+          {% if product.selected_or_first_available_variant.compare_at_price > product.selected_or_first_available_variant.price %}
+            name="properties[Free Framing]" value="Original Price ${{ product.selected_or_first_available_variant.compare_at_price | money_without_currency }}"        
+          {% endif %}
+        >        
+        
 
         <div class="product-form__buttons">
           {%- liquid
