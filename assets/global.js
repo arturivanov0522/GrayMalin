@@ -1303,7 +1303,7 @@ class VariantSelects extends HTMLElement {
 
         if(originalPrice > finalPrice){
           comparePriceProperty.setAttribute('name', 'properties[Free Framing]');
-          comparePriceProperty.value = `Original Price $${originalPrice}`;          
+          comparePriceProperty.value = `Original Price $${originalPrice.toLocaleString()}`;          
         } else {
           comparePriceProperty.value = '';
           comparePriceProperty.removeAttribute('name');          
