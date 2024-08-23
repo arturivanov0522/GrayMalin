@@ -145,8 +145,7 @@
                     {%- liquid
                         assign is_private = false                        
                         assign is_art_of_living = false
-                        assign is_private_gallery = false
-                        assign size_title = ''
+                        assign is_private_gallery = false                        
 
                         for module_metafield in item.product.metafields['Product Module Data']
                             assign module_value = module_metafield.last | downcase
@@ -175,6 +174,8 @@
 
                     {%- for option in item.options_with_values -%}
                         {% liquid
+                            assign size_title = option.value
+                            
                             comment
                                 PRIVATE_GALLERY_PRINT_SIZE_NAMES
                             endcomment
