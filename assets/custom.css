@@ -8543,3 +8543,15 @@ html {
   display: block;
   cursor: zoom-out;
 }
+
+@media (max-width: 767px) {
+  .product-zoom-wrapp .horizontal {
+    min-height: auto;
+    top: 50%;
+    transform: translate(0%, -50%);
+  }
+}
+
+.multicolumn-list__item.grid__item {
+  position: relative;
+}
