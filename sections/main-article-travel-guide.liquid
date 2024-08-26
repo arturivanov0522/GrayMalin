@@ -189,9 +189,12 @@
         {% endif %}
 
         {% if section.settings.btn_label != blank %}
-          <a class="button hide-small-device" href="{{ section.settings.btn_link }}">
-            {{- section.settings.btn_label -}}
-          </a>
+          {% assign collection_handle = metafields_custom.travel_guide_collection_button_link.value.handle %}
+          {% if collection_handle != blank %}
+            <a class="button hide-small-device" href="/collections/{{ collection_handle }}">
+              {{- metafields_custom.travel_guide_button_text.value -}}
+            </a>
+          {% endif %}
         {% endif %}
       </div>
 
