@@ -17,6 +17,9 @@ class FacetFiltersForm extends HTMLElement {
       applyButton.forEach(button => {
         button.addEventListener('click', (event) => {
           this.onSubmitHandler(event);
+          setTimeout(() => {
+            button.closest('details').querySelector('summary').click();
+          }, 500);
         });
       });
     }        
@@ -385,10 +388,10 @@ class FacetRemove extends HTMLElement {
       });
     });
     
-    if(this.classList.contains('mobile-facets__clear-wrapper')){
-      console.log('clear all')
+    if(this.classList.contains('mobile-facets__clear-wrapper')){      
       document.querySelectorAll('.mobile-facets__checkbox').forEach((el) => {        
         el.checked = false;
+        el.closest('label').classList.remove('active');
       });
     }
     
