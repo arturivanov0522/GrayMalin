@@ -598,7 +598,7 @@
 
       });
 
-      $(".product-zoom-wrapp").find("img").click(function(){
+      $(".product-zoom-wrapp").click(function(){
           $(".product-zoom-wrapp").css('display','none');
           $("body").css('overflow','auto');
       });
