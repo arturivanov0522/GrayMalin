@@ -311,13 +311,18 @@ details-modal.collection-modal-block,
     display: flex;
     gap: 5px;
     padding: 5px 29px;
-    position: absolute;
+    position: -webkit-sticky;
+    position: sticky;
     margin: 0;
-    bottom: -6px;
+    bottom: 0;
     background-color: #fff;
     z-index: 5;
     width: 100%;
     cursor: pointer;
+}
+
+.submenu-collapsible li.show-more-button {
+    width: 100%;
 }
 
 .show-more-button:before {
@@ -331,10 +336,21 @@ details-modal.collection-modal-block,
     margin-top: 3px;
 }
 
-.submenu-collapsible ul {
-    height: 306px;
+.mobile-facets__list.submenu-collapsible {
+    max-height: 200px;
     position: relative;
     overflow: hidden;
+    display: flex;    
+    justify-content: flex-start;
+    flex-wrap: wrap;
+}
+
+.submenu-collapsible li {
+    width: 50%;
+}
+
+.submenu-collapsible.submenu-opened {
+    max-height: 100%;
 }
 
 .submenu-collapsible.submenu-opened li:last-child {
@@ -418,18 +434,7 @@ details-modal.collection-modal-block,
     .collection-modal-block .mobile-facets__clear,
     .fixed-button-footer.mobile-facets__footer .button {
         letter-spacing: 2px;
-    }
-
-    .submenu-collapsible ul {
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-start;
-        flex-wrap: wrap;
-    }
-
-    .submenu-collapsible ul li {
-        width: 50%;
-    }
+    }    
 
     .collection-modal-block span.active-facets__button-inner {
         padding: 14px 31px 14px 14px;
@@ -438,11 +443,7 @@ details-modal.collection-modal-block,
     .collection-modal-block .active-facets__button svg {
         width: 13px;
         height: 19px;
-    }
-
-    .show-more-button {
-        width: 100% !important;
-    }
+    }    
 
     .filter-sort-section {
         padding-bottom: 0;
@@ -547,5 +548,14 @@ details-modal.collection-modal-block,
     .facets__wrapper--alternate .active-facets-alternate__button-remove {        
         line-height: 1.5rem;
         font-size: 12px;        
+    }
+
+    .modal-filter .fixed-button-footer.mobile-facets__footer {        
+        flex-direction: row-reverse;
+        align-items: center;
+    }
+    
+    .fixed-button-footer.mobile-facets__footer .mobile-facets__clear {
+        margin-top: 8px;
     }
 }
