@@ -44,22 +44,7 @@ class DetailsModal extends HTMLElement {
     this.onBodyClickEvent = this.onBodyClickEvent || this.onBodyClick.bind(this);
     event.target.closest('details').setAttribute('open', true);
     document.body.addEventListener('click', this.onBodyClickEvent);
-    document.body.classList.add('overflow-hidden');
-
-    const isCollectionFilter = this.classList.contains('js-collection-modal-block');
-    if (isCollectionFilter) {
-      const filterBarEl = this.querySelector('.js-collection-modal-content');
-      const filterFooterEl = this.querySelector('.js-mobile-facets__footer');
-
-      if (filterBarEl !== null && filterFooterEl !== null) {
-        const filterBarElSizes = filterBarEl.getBoundingClientRect();
-        const filterFooterElSizes = filterFooterEl.getBoundingClientRect();
-
-        let diff = filterBarElSizes.top + filterFooterElSizes.height;
-
-        filterBarEl.style.setProperty('height', 'calc(100vh - ' + diff + 'px)');
-      }
-    }    
+    document.body.classList.add('overflow-hidden');    
 
     const submenus = this.querySelectorAll('.mobile-facets__list');
 
