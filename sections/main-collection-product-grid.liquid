@@ -7,6 +7,8 @@
 
 {{ 'custom-filters.css' | asset_url | stylesheet_tag }}
 
+<script src="{{ 'filter-drawer.js' | asset_url }}" defer="defer"></script>
+
 {%- if section.settings.enable_quick_add -%}
   {{ 'quick-add.css' | asset_url | stylesheet_tag }}
   <script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
@@ -176,60 +178,73 @@
               %}
             </aside>
 
-            <div class="filter-sort-section">
-              <div id="FacetFiltersFormMobile" class="filter-sort-container">
-                <details-modal class="collection-modal-block js-collection-modal-block modal-filter" style="display: flex;">
-                  <details>
-                    <summary
-                      class="header__icon header__icon--search header__icon--summary focus-inset modal__toggle"
+            <filter-drawer class="collection-modal-block js-collection-modal-block modal-filter" style="display: flex;">
+              <div class="filter-drawer-details" hidden>                
+                <div
+                  class="modal__content gradient"
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label="Filters"
+                >
+                  <div class="modal-overlay"></div>
+
+                  <div
+                    class="collection-modal-content js-collection-modal-content"
+                    tabindex="-1"
+                  >
+                    <button
+                      type="button"                  
+                      class="header__icon header__icon--search header__icon--summary focus-inset modal__close"
                       aria-haspopup="dialog"
                       aria-label="Filters"
                     >
-                      <span>
-                        {% render 'icon-hamburger' %}
-                        {% render 'icon-close' %}
-                      </span>
-                      <span class="filter-title">Filters</span>
-                      <div class="product-count__text text-body">
-                        <span id="ProductCount" class="ProductCount">
-                          {%- if collection.results_count -%}
-                            {{
-                              'templates.search.results_with_count'
-                              | t: terms: collection.terms, count: collection.results_count
-                            }}
-                          {%- elsif collection.products_count == collection.all_products_count -%}
-                            {{ 'products.facets.product_count_simple' | t: count: collection.products_count }}
-                          {%- else -%}
-                            {{
-                              'products.facets.product_count'
-                              | t: product_count: collection.products_count, count: collection.all_products_count
-                            }}
-                          {%- endif -%}
-                        </span>
-                      </div>
-                    </summary>
-                    <div
-                      class="modal__content gradient"
-                      role="dialog"
-                      aria-modal="true"
-                      aria-label="Filters"
-                    >
-                      <div class="modal-overlay"></div>
+                      {% render 'icon-close' %}                  
+                    </button>
 
-                      <div
-                        class="collection-modal-content js-collection-modal-content"
-                        tabindex="-1"
-                      >
-                        {% render 'fiters-drawer',
-                          results: collection,
-                          enable_filtering: section.settings.enable_filtering,
-                          enable_sorting: section.settings.enable_sorting,
-                          filter_type: section.settings.filter_type,
-                          paginate: paginate
-                        %}
-                      </div>
+                    {% render 'fiters-drawer',
+                      results: collection,
+                      enable_filtering: section.settings.enable_filtering,
+                      enable_sorting: section.settings.enable_sorting,
+                      filter_type: section.settings.filter_type,
+                      paginate: paginate
+                    %}
+                  </div>
+                </div>
+              </div>                  
+            </filter-drawer>
+
+            <div class="filter-sort-section">
+              <div id="FacetFiltersFormMobile" class="filter-sort-container">
+                <div class="filter-trigger-active-pills">
+                  <div
+                    id="ModalFilterTrigger"
+                    class="header__icon header__icon--search header__icon--summary focus-inset modal__toggle"
+                    aria-haspopup="dialog"
+                    aria-label="Filters"
+                    role="button"
+                  >
+                    <span>
+                      {% render 'icon-hamburger' %}                    
+                    </span>
+                    <span class="filter-title">Filters</span>
+                    <div class="product-count__text text-body">
+                      <span id="ProductCount" class="ProductCount">
+                        {%- if collection.results_count -%}
+                          {{
+                            'templates.search.results_with_count'
+                            | t: terms: collection.terms, count: collection.results_count
+                          }}
+                        {%- elsif collection.products_count == collection.all_products_count -%}
+                          {{ 'products.facets.product_count_simple' | t: count: collection.products_count }}
+                        {%- else -%}
+                          {{
+                            'products.facets.product_count'
+                            | t: product_count: collection.products_count, count: collection.all_products_count
+                          }}
+                        {%- endif -%}
+                      </span>
                     </div>
-                  </details>
+                  </div>
                   <span class="small-hide desktop-filter-pills">
                     <form
                       id="FacetFiltersPillsForm"
@@ -262,8 +277,8 @@
                         </facet-remove>
                       </div>
                     </form>
-                  </span>
-                </details-modal>
+                  </span> 
+                </div>                               
 
                 <details-modal class="collection-modal-block sort-modal">
                   <details>
