@@ -18,7 +18,7 @@ class FacetFiltersForm extends HTMLElement {
         button.addEventListener('click', (event) => {
           this.onSubmitHandler(event);
           setTimeout(() => {
-            button.closest('details').querySelector('summary').click();
+            button.closest('.filter-drawer-details').querySelector('.modal__close').click();
           }, 500);
         });
       });
