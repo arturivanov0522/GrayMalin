@@ -22,24 +22,34 @@ class FilterDrawer extends HTMLElement {
     const submenus = this.querySelectorAll('.mobile-facets__list');
 
     submenus.forEach(submenu => {
-      if (submenu.querySelectorAll('li').length > 10) {        
-        const showMoreBtn = document.createElement('li')
+      // Toggle two-column class based on number of items
+      if (submenu.querySelectorAll('li').length > 8) {        
+        submenu.classList.add('submenu__two-columns');
+      } else {
+        submenu.classList.remove('submenu__two-columns');
+      }
+    
+      // Add show more button if more than 12 items
+      if (submenu.querySelectorAll('li').length > 12) {
+        if (!submenu.querySelector('.show-more-button')) {
+          const showMoreBtn = document.createElement('li');
           showMoreBtn.textContent = 'Show More';
           showMoreBtn.classList.add('show-more-button', 'filter-title');
-        submenu.appendChild(showMoreBtn);
-        submenu.classList.add('submenu-collapsible');                
-
-        showMoreBtn.addEventListener('click', function() {
-          submenu.classList.toggle('submenu-opened')
-          showMoreBtn.textContent = 'Show Less';
-          if (submenu.classList.contains('submenu-opened')) {            
-            showMoreBtn.textContent = 'Show Less';
-          } else {            
-            showMoreBtn.textContent = 'Show More';
-          }
-        });
+    
+          submenu.appendChild(showMoreBtn);
+          submenu.classList.add('submenu-collapsible');
+          submenu.classList.remove('submenu-opened');
+                            
+          showMoreBtn.addEventListener('click', function() {
+            submenu.classList.toggle('submenu-opened');
+            showMoreBtn.textContent = submenu.classList.contains('submenu-opened') 
+              ? 'Show Less' 
+              : 'Show More';
+          });
+        }
       }
-    })    
+    });
+    
 
     trapFocus(
       this.detailsContainer.querySelector('[tabindex="-1"]'),
