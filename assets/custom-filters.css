@@ -121,6 +121,7 @@ details-modal.collection-modal-block,
 }
 
 .modal-filter .collection-modal-content {
+    max-width: 526px;
     max-height: 100vh;
     height: calc(100vh - 270px);
     overflow-y: scroll;
@@ -143,7 +144,7 @@ details-modal.collection-modal-block,
     position: fixed;
     bottom: 0;
     left: 0;
-    width: 363px !important;
+    width: 526px !important;
     border: none !important;
     display: flex;
     flex-direction: column-reverse;
@@ -388,17 +389,21 @@ details-modal.collection-modal-block,
     margin-top: 3px;
 }
 
-.mobile-facets__list.submenu-collapsible {
-    max-height: 200px;
-    position: relative;
-    overflow: hidden;
+.mobile-facets__list.submenu__two-columns {
     display: flex;    
     justify-content: flex-start;
     flex-wrap: wrap;
 }
 
-.submenu-collapsible li {
+.submenu__two-columns li {
     width: 50%;
+}
+
+.mobile-facets__list.submenu-collapsible {
+    max-height: 250px;
+    position: relative;
+    overflow: hidden;
+    
 }
 
 .submenu-collapsible.submenu-opened {
