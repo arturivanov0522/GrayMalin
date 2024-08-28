@@ -44,75 +44,85 @@ class DetailsModal extends HTMLElement {
     this.onBodyClickEvent = this.onBodyClickEvent || this.onBodyClick.bind(this);
     event.target.closest('details').setAttribute('open', true);
     document.body.addEventListener('click', this.onBodyClickEvent);
-    document.body.classList.add('overflow-hidden');
+    document.body.classList.add('overflow-hidden');    
 
-    const isCollectionFilter = this.classList.contains('js-collection-modal-block');
-    if (isCollectionFilter) {
-      const filterBarEl = this.querySelector('.js-collection-modal-content');
-      const filterFooterEl = this.querySelector('.js-mobile-facets__footer');
+    const submenus = this.querySelectorAll('.mobile-facets__list');
 
-      if (filterBarEl !== null && filterFooterEl !== null) {
-        const filterBarElSizes = filterBarEl.getBoundingClientRect();
-        const filterFooterElSizes = filterFooterEl.getBoundingClientRect();
+    submenus.forEach(submenu => {
+      if (submenu.querySelectorAll('li').length > 10) {        
+        const showMoreBtn = document.createElement('li')
+          showMoreBtn.textContent = 'Show More';
+          showMoreBtn.classList.add('show-more-button', 'filter-title');
+        submenu.appendChild(showMoreBtn);
+        submenu.classList.add('submenu-collapsible');                
 
-        let diff = filterBarElSizes.top + filterFooterElSizes.height;
-
-        filterBarEl.style.setProperty('height', 'calc(100vh - ' + diff + 'px)');
-      }
-    }
-
-
-    var showMore = $('<li/>',{
-      text: 'Show More',
-      class: 'show-more-button filter-title'
-    });
-
-    $(this).find('.mobile-facets__submenu').each(function(){
-        if ($(this).find('li').length > 9) {
-          var collapseHeight = 0;
-          var maxHeight = 'auto';
-          var elementsToShow = 11;
-          var isMobile = false;
-
-          if (window.matchMedia("(max-width: 1279px)").matches) {
-              elementsToShow = 6;
-              isMobile = true;
-              maxHeight = 0;
-          } else {
-              isMobile = false
+        showMoreBtn.addEventListener('click', function() {
+          submenu.classList.toggle('submenu-opened')
+          showMoreBtn.textContent = 'Show Less';
+          if (submenu.classList.contains('submenu-opened')) {            
+            showMoreBtn.textContent = 'Show Less';
+          } else {            
+            showMoreBtn.textContent = 'Show More';
           }
-
-          $(this).find('li').each(function(i,k){
-            if (i < elementsToShow) {
-                collapseHeight = collapseHeight + $(this).innerHeight();
-            }
-            if (isMobile == true) {
-              maxHeight = maxHeight + $(this).innerHeight() / 2;
-            }
-          })
-          if (isMobile == true) {
-            maxHeight = '100%';
-        } else {
-            maxHeight = '100%';
-        }
-          showMore.insertBefore($(this).find('li:first-child'));
-          $(this).addClass('submenu-collapsible');
-
-          $(this).find('.show-more-button').on('click',function(){
-            $(this).parents('.facets-layout-list').css('height', maxHeight);
-
-            if (!$(this).parents('.submenu-collapsible').hasClass('submenu-opened')) {
-              $(this).parents('.submenu-collapsible').addClass('submenu-opened')
-              $(this).parents('.facets-layout-list').css('height', maxHeight);
-              $(this).text('Show Less');
-            } else {
-              $(this).parents('.submenu-collapsible').removeClass('submenu-opened')
-              $(this).parents('ul').css('height',collapseHeight + 'px')
-              $(this).text('Show More');
-            }
-          })
-        }
+        });
+      }
     })
+
+    // var showMore = $('<li/>',{
+    //   text: 'Show More',
+    //   class: 'show-more-button filter-title'
+    // });
+
+    // $(this).find('.mobile-facets__submenu').each(function(){
+    //     if ($(this).find('li').length > 9) {
+    //       var collapseHeight = 0;
+    //       var maxHeight = 'auto';
+    //       var elementsToShow = 11;
+    //       var isMobile = false;
+
+    //       showMore.insertAfter($(this).find('li:last-child'));
+    //       $(this).addClass('submenu-collapsible');
+
+    //       if (window.matchMedia("(max-width: 1279px)").matches) {
+    //           elementsToShow = 6;
+    //           isMobile = true;
+    //           maxHeight = 0;
+    //       } else {
+    //           isMobile = false
+    //       }
+
+    //       $(this).find('li').each(function(i,k){
+    //         if (i < elementsToShow) {
+    //             collapseHeight = collapseHeight + $(this).innerHeight();
+    //         }
+    //         if (isMobile == true) {
+    //           maxHeight = maxHeight + $(this).innerHeight() / 2;
+    //         }
+    //       })
+    //       if (isMobile == true) {
+    //         maxHeight = '100%';
+    //       } else {
+    //           maxHeight = '100%';
+    //       }
+          
+
+    //       $(this).find('.show-more-button').on('click',function(){
+    //         console.log('click', $(this).closest('.submenu-collapsible'))
+    //         $(this).closest('.submenu-collapsible').addClass('submenu-opened')
+    //         // $(this).parents('.facets-layout-list').css('height', maxHeight);
+
+    //         if (!$(this).closest('.submenu-collapsible').hasClass('submenu-opened')) {
+    //           $(this).closest('.submenu-collapsible').addClass('submenu-opened')
+    //           $(this).closest('.facets-layout-list').css('height', maxHeight);
+    //           $(this).text('Show Less');
+    //         } else {
+    //           $(this).closest('.submenu-collapsible').removeClass('submenu-opened')
+    //           $(this).closest('ul').css('height',collapseHeight + 'px')
+    //           $(this).text('Show More');
+    //         }
+    //       })
+    //     }
+    // })
 
 
     trapFocus(
