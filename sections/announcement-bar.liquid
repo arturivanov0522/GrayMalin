@@ -355,7 +355,7 @@
     {
       "type": "text",
       "id": "countdown_text",
-      "default": "to Shop the Free Framing Sale!",
+      "default": "The Free Framing Sale will start at ",
       "label": "Countdown Text"
     }
   ],
@@ -423,13 +423,12 @@
             clearInterval(countdownInterval);
         } else {
             // Calculate days, hours, minutes, and seconds left
-            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const hours = padZero(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)));
+            const totalHours = Math.floor(distance / (1000 * 60 * 60)); // Total hours, including days converted to hours
             const minutes = padZero(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)));
             const seconds = padZero(Math.floor((distance % (1000 * 60)) / 1000));
 
             // Update the announcement bar with the countdown in the desired format
-            announcementElement.innerHTML = `${days} Days ${hours}:${minutes}:${seconds} ${countDownText}`;
+            announcementElement.innerHTML = `${countDownText} ${padZero(totalHours)}H:${minutes}M:${seconds}S`;
         }
     }
 
