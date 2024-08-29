@@ -8,7 +8,8 @@
               <span class="active-facets__button-inner button button--tertiary">
                 {% comment %} {{ value.label | escape }} {% endcomment %}
                 <span class="active-facets__value">
-                  {{- value.label | remove: ' | Colors' | remove: ' | Formats' | remove: ' | Themes' | remove: ' | Photography Formats' | escape -}}
+                  {%- assign label_split = value.label | split: '|' -%}
+                  {{- label_split[0] -}}
                 </span>
                 {% comment %} {% render 'icon-close-small' %} {% endcomment %}
                 <svg width="11" height="10" viewBox="0 0 11 10" fill="none" xmlns="http://www.w3.org/2000/svg">
