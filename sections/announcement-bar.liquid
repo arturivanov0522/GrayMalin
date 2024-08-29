@@ -351,6 +351,12 @@
       "id": "target_datetime",
       "label": "Target Date and Time (YYYY-MM-DD HH:MM:SS)",
       "default": "2024-12-31 23:59:59"
+    },
+    {
+      "type": "text",
+      "id": "countdown_text",
+      "default": "to Shop the Free Framing Sale!",
+      "label": "Countdown Text"
     }
   ],
   "blocks": [
@@ -385,7 +391,6 @@
 }
 {% endschema %}
 
-
 <script>
   document.addEventListener('DOMContentLoaded', function () {
     const announcementElement = document.querySelector('.announcement-bar__message');
@@ -393,6 +398,7 @@
 
     // Get the target date and time from the section settings
     const targetDatetime = "{{ section.settings.target_datetime }}";
+    const countDownText = "{{ section.settings.countdown_text }}";
     console.log('Target DateTime from Liquid:', targetDatetime);
 
     // Exit if the target datetime is not set
@@ -423,7 +429,7 @@
             const seconds = padZero(Math.floor((distance % (1000 * 60)) / 1000));
 
             // Update the announcement bar with the countdown in the desired format
-            announcementElement.innerHTML = `${days}days ${hours}:${minutes}:${seconds} to Shop the Free Framing Sale!`;
+            announcementElement.innerHTML = `${days} Days ${hours}:${minutes}:${seconds} ${countDownText}`;
         }
     }
 
