@@ -345,6 +345,12 @@
       "id": "enable_language_selector",
       "default": false,
       "label": "t:sections.announcement-bar.settings.enable_language_selector.label"
+    },
+    {
+      "type": "text",
+      "id": "target_datetime",
+      "label": "Target Date and Time (YYYY-MM-DD HH:MM:SS)",
+      "default": "2024-12-31 23:59:59"
     }
   ],
   "blocks": [
@@ -378,3 +384,51 @@
   ]
 }
 {% endschema %}
+
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const announcementElement = document.querySelector('.announcement-bar__message');
+    const originalText = announcementElement.innerHTML;
+
+    // Get the target date and time from the section settings
+    const targetDatetime = "{{ section.settings.target_datetime }}";
+    console.log('Target DateTime from Liquid:', targetDatetime);
+
+    // Exit if the target datetime is not set
+    if (!targetDatetime || targetDatetime.trim() === "") {
+      console.error("Target datetime is empty or not set correctly.");
+      return;
+    }
+
+    const countdownDate = new Date(targetDatetime.replace(' ', 'T') + 'Z').getTime(); // Convert to a valid date format
+
+    function padZero(number) {
+      return number < 10 ? '0' + number : number;
+    }
+
+    function updateCountdown() {
+        const now = new Date().getTime();
+        const distance = countdownDate - now;
+
+        if (distance < 0) {
+            // If the countdown is complete, revert to the originalText
+            announcementElement.innerHTML = originalText;
+            clearInterval(countdownInterval);
+        } else {
+            // Calculate days, hours, minutes, and seconds left
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = padZero(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)));
+            const minutes = padZero(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)));
+            const seconds = padZero(Math.floor((distance % (1000 * 60)) / 1000));
+
+            // Update the announcement bar with the countdown in the desired format
+            announcementElement.innerHTML = `${days}days ${hours}:${minutes}:${seconds} to Shop the Free Framing Sale!`;
+        }
+    }
+
+    // Update the countdown every second
+    const countdownInterval = setInterval(updateCountdown, 1000);
+    updateCountdown(); // Initial call to display the countdown immediately
+  });
+</script>
