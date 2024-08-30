@@ -14,29 +14,48 @@
     "announcement-bar": {
       "type": "announcement-bar",
       "blocks": {
+        "announcement_YjYFhP": {
+          "type": "announcement",
+          "disabled": true,
+          "settings": {
+            "text": "<p>Welcome to our store<\/p>",
+            "link": ""
+          }
+        },
         "announcement-bar-0": {
           "type": "announcement",
           "settings": {
             "text": "<p>TODAY: FREE FRAMING & GROUND SHIPPING<\/p>",
             "link": "https:\/\/www.graymalin.com\/most-popular"
           }
+        },
+        "announcement_7gWH8j": {
+          "type": "announcement",
+          "disabled": true,
+          "settings": {
+            "text": "<p>Welcome to our store<\/p>",
+            "link": ""
+          }
         }
       },
       "block_order": [
-        "announcement-bar-0"
+        "announcement_YjYFhP",
+        "announcement-bar-0",
+        "announcement_7gWH8j"
       ],
       "settings": {
-        "announcement_bar_enable": false,
+        "announcement_bar_enable": true,
         "announcement_bar_type": "general",
         "announcement_bar_background": "color",
         "color": "#e8eef0",
         "color_scheme": "scheme-83f49eef-ed08-43cc-954f-39ff709c596b",
-        "show_line_separator": false,
+        "show_line_separator": true,
         "show_social": false,
         "auto_rotate": false,
-        "change_slides_speed": 5,
+        "change_slides_speed": 3,
         "enable_country_selector": false,
-        "enable_language_selector": false
+        "enable_language_selector": false,
+        "target_datetime": ""
       }
     },
     "header": {
