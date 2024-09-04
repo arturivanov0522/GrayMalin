@@ -1,17 +1,18 @@
 <facet-filters-form class="facets facets-pill medium-hide large-up-hide">
   <form id="FacetFiltersPillsForm" class="facets__form FacetFiltersPillsForm">
     <div class="active-facets active-facets-desktop">
-      {%- for filter in results.filters -%}
+      {% comment %}
+        Temporarily active filter pills
+      {% endcomment %}
+      {% comment %} {%- for filter in results.filters -%}
         {%- for value in filter.active_values -%}
           <facet-remove>
             <a href="{{ value.url_to_remove }}" class="active-facets__button active-facets__button--light">
               <span class="active-facets__button-inner button button--tertiary">
-                {% comment %} {{ value.label | escape }} {% endcomment %}
                 <span class="active-facets__value">
                   {%- assign label_split = value.label | split: '|' -%}
                   {{- label_split[0] -}}
                 </span>
-                {% comment %} {% render 'icon-close-small' %} {% endcomment %}
                 <svg width="11" height="10" viewBox="0 0 11 10" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M1.18164 9.30469C1.0957 9.22266 1.03906 9.125 1.01172 9.01172C0.984375 8.89844 0.984375 8.78516 1.01172 8.67188C1.04297 8.55859 1.09961 8.46289 1.18164 8.38477L4.7793 4.77539L1.18164 1.17188C1.09961 1.09375 1.04492 0.998047 1.01758 0.884766C0.990234 0.771484 0.990234 0.658203 1.01758 0.544922C1.04492 0.431641 1.09961 0.333984 1.18164 0.251953C1.26758 0.166016 1.36719 0.109375 1.48047 0.0820312C1.59375 0.0546875 1.70703 0.0546875 1.82031 0.0820312C1.93359 0.109375 2.03125 0.164062 2.11328 0.246094L5.7168 3.84961L9.31445 0.246094C9.39648 0.160156 9.49414 0.105469 9.60742 0.0820312C9.7207 0.0546875 9.83203 0.0546875 9.94141 0.0820312C10.0547 0.109375 10.1562 0.166016 10.2461 0.251953C10.3281 0.333984 10.3828 0.431641 10.4102 0.544922C10.4414 0.658203 10.4414 0.771484 10.4102 0.884766C10.3828 0.994141 10.3281 1.0918 10.2461 1.17773L6.64844 4.77539L10.2461 8.37891C10.3281 8.46484 10.3828 8.56445 10.4102 8.67773C10.4375 8.78711 10.4375 8.89844 10.4102 9.01172C10.3828 9.125 10.3281 9.22266 10.2461 9.30469C10.1602 9.39062 10.0605 9.44727 9.94727 9.47461C9.83398 9.50195 9.7207 9.50195 9.60742 9.47461C9.49414 9.44727 9.39648 9.39258 9.31445 9.31055L5.7168 5.70703L2.11328 9.31055C2.03125 9.39258 1.93359 9.44727 1.82031 9.47461C1.71094 9.50195 1.59766 9.50195 1.48047 9.47461C1.36719 9.44727 1.26758 9.39062 1.18164 9.30469Z" fill="#2E5C7C"/>
                 </svg>
@@ -21,10 +22,11 @@
             </a>
           </facet-remove>
         {%- endfor -%}
-      {%- endfor -%}
-      <facet-remove class="active-facets__button-wrapper">
-        <a href="{{ results.url }}" class="active-facets__button-remove underlined-link">
-          <span>{{ 'products.facets.clear_all' | t }}</span>
+      {%- endfor -%} {% endcomment %}
+
+      <facet-remove class="active-facets__button-wrapper active-list-js" style="display:none;">
+        <a href="{{ results.url }}" class="ctive-facets__button active-facets__button--light">
+          <span class="active-facets__button-inner button button--tertiary">{{ 'products.facets.clear_all' | t }}</span>
         </a>
       </facet-remove>
     </div>
@@ -247,10 +249,10 @@
         id="FacetFiltersFormMobile"        
       >    
         {% comment %} Custom filter categories form Theme Settings {% endcomment %}
-        {% render 'filter-category' filter_label: section.settings.filter_1_label, filters: section.settings.filter_1_filters %}
-        {% render 'filter-category' filter_label: section.settings.filter_2_label, filters: section.settings.filter_2_filters %}
-        {% render 'filter-category' filter_label: section.settings.filter_3_label, filters: section.settings.filter_3_filters %}
-        {% render 'filter-category' filter_label: section.settings.filter_4_label, filters: section.settings.filter_4_filters %}
+        {% render 'filter-category' source: source, filter_label: section.settings.filter_1_label, filters: section.settings.filter_1_filters %}
+        {% render 'filter-category' source: source, filter_label: section.settings.filter_2_label, filters: section.settings.filter_2_filters %}
+        {% render 'filter-category' source: source, filter_label: section.settings.filter_3_label, filters: section.settings.filter_3_filters %}
+        {% render 'filter-category' source: source, filter_label: section.settings.filter_4_label, filters: section.settings.filter_4_filters %}
 
         <div class="mobile-facets__footer js-mobile-facets__footer fixed-button-footer">
           <facet-remove class="mobile-facets__clear-wrapper">

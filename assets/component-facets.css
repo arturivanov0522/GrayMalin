@@ -170,7 +170,6 @@
   display: grid;
   gap: 0 3.5rem;
   grid-template-columns: 1fr max-content max-content;
-  margin-bottom: 0.5rem;
 }
 
 .facets__wrapper {
@@ -476,7 +475,6 @@ button.facets__button {
   width: 100%;
   grid-column: 1 / -1;
   grid-row: 2;
-  margin-top: -0.5rem;
 }
 
 .active-facets__button {
@@ -509,7 +507,10 @@ span.active-facets__button-inner:after {
   align-items: center;
   display: flex;
   justify-content: center;
-  padding-top: 1.5rem;
+}
+
+.active-facets__button-wrapper a:active {
+  color: var(--dark-blue);
 }
 
 .active-facets__button-wrapper * {
@@ -529,7 +530,7 @@ span.active-facets__button-inner:after {
 
 @media screen and (max-width: 989px) {
   .active-facets {
-    margin: 0 -1.2rem -1.2rem;
+    margin: 0 -1.2rem;
   }
 
   .active-facets__button,
@@ -606,7 +607,7 @@ a.active-facets__button.focused .active-facets__button-inner,
 }
 
 .active-facets facet-remove:only-child {
-  display: none;
+  /* display: none; */
 }
 
 .facets-vertical .active-facets .active-facets-vertical-filter:only-child > facet-remove {
