@@ -11,11 +11,197 @@
 <script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'quantity-popover.js' | asset_url }}" defer="defer"></script>
 
+
+{{ 'component-cart.css' | asset_url | stylesheet_tag }}
+{{ 'component-cart-items.css' | asset_url | stylesheet_tag }}
+{{ 'component-totals.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'component-discounts.css' | asset_url | stylesheet_tag }}
+{{ 'quick-add.css' | asset_url | stylesheet_tag }}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{% comment %} {{ 'custom-cart.css' | asset_url | stylesheet_tag }} {% endcomment %}
+<script src="{{ 'quick-edit.js' | asset_url }}" defer="defer"></script>
+
 <style>
   .drawer {
     visibility: hidden;
   }
 </style>
+
+{%- liquid
+  assign has_ready = false
+  assign has_made = false
+  assign has_custom = false
+
+  assign ready_products = ''
+  assign made_products = ''
+  assign custom_products = ''
+
+  assign ready_tooltip = ''
+  assign made_tooltip = ''
+  assign custom_tooltip = ''
+
+  assign ready_note = 'These products are in stock and ready to ship.'
+  assign made_note = 'These products are made to order and take additional time to ship.'
+  assign custom_note = 'These photographs are printed to order and take additional time to ship.'
+
+  for item in cart.items
+    assign cart_product = item.product
+    assign product_type = cart_product.type | downcase
+    assign product_vendor = cart_product.vendor | downcase
+    assign product_handle = cart_product.handle
+    assign product_key = item.key
+
+    assign is_framing = false
+    if cart_product.metafields['Photography Data']['Orientation']
+      assign is_framing = true
+    endif
+
+    assign is_printonly = ''
+    if is_framing == true
+      assign option1_downcased = item.variant.option1 | downcase
+      assign option2_downcased = item.variant.option2 | downcase
+      assign option3_downcased = item.variant.option3 | downcase
+      if option1_downcased == 'print only' or option2_downcased == 'print only' or option3_downcased == 'print only'
+        assign is_printonly = true
+      else
+        assign is_printonly = false
+      endif
+    endif
+
+    assign need_to_detect = true
+    if is_framing == true and is_printonly == false
+      assign need_to_detect = false
+    endif
+
+    if need_to_detect == true
+      if product_vendor == 'gift card' or product_vendor == 'gift card'
+
+        if product_type == 'gift card' or product_type == 'gift cards'
+          assign has_ready = true
+          assign ready_products = ready_products | append: '|' | append: product_key
+          assign ready_tooltip = 'Our Gift Cards are emailed to the recipient at 9am PST of the day that you designated for the gift to be delivered.'
+        else
+          assign has_ready = true
+          assign ready_products = ready_products | append: '|' | append: product_key
+          assign ready_tooltip = 'Our Gift Cards are emailed to the recipient at 9am PST of the day that you designated for the gift to be delivered.'
+        endif
+
+      elsif product_vendor == 'gray malin' or product_vendor == 'gray malin development'
+
+        if product_type == 'books' or product_type == 'rain umbrellas' or product_type == 'iphone cases' or product_type == 'luggage tag' or product_type == 'passport case' or product_type == 'ornaments' or product_type == 'beach towels' or product_type == 'candles' or product_type == 'goals journal' or product_type == 'notecard sets (dtc)' or product_type == 'baby prop album' or product_type == 'coasters' or product_type == 'totes' or product_type == 'towels' or product_type == 'picture frames (dtc)'
+          assign has_ready = true
+          assign ready_products = ready_products | append: '|' | append: product_key
+          assign ready_tooltip = 'These products are ready to ship to you, unlike some of our other products, which are made to order.'
+        elsif product_type == 'post card book'
+          assign has_ready = true
+          assign ready_products = ready_products | append: '|' | append: product_key
+          assign ready_tooltip = 'These products are in stock and ready to ship.'
+        else
+          assign has_ready = true
+          assign ready_products = ready_products | append: '|' | append: product_key
+          assign ready_tooltip = 'These products are ready to ship to you, unlike some of our other products, which are made to order.'
+        endif
+
+      elsif product_vendor == 'tpl'
+
+        if product_type == 'puzzles' or product_type == '2-in-1 travel games' or product_type == 'pens' or product_type == 'playing cards' or product_type == 'backgammon' or product_type == 'porcelain trays' or product_type == 'gift wrap' or product_type == 'notecards' or product_type == 'notebooks' or product_type == 'gwp'
+          assign has_ready = true
+          assign ready_products = ready_products | append: '|' | append: product_key
+          assign ready_tooltip = 'These products are ready to ship to you, unlike some of our other products, which are made to order.'
+        else
+          assign has_ready = true
+          assign ready_products = ready_products | append: '|' | append: product_key
+          assign ready_tooltip = 'These products are ready to ship to you, unlike some of our other products, which are made to order.'
+        endif
+
+      elsif product_vendor == 'breakaway press'
+
+        if product_type == 'gift with purchase'
+          assign has_ready = true
+          assign ready_products = ready_products | append: '|' | append: product_key
+          assign ready_tooltip = 'These products are ready to ship to you, unlike some of our other products, which are made to order.'
+        else
+          assign has_ready = true
+          assign ready_products = ready_products | append: '|' | append: product_key
+          assign ready_tooltip = 'These products are ready to ship to you, unlike some of our other products, which are made to order.'
+        endif
+
+      elsif product_vendor == 'mfa'
+
+        if product_type == 'print only' or product_type == 'wholesale picture frames' or product_type == 'notecard sets (wholesale)' or product_type == 'minis' or product_type == 'pink frame'
+          assign has_made = true
+          assign made_products = made_products | append: '|' | append: product_key
+          assign made_tooltip = 'These products are made to order and ship from our manufacturing partner. Please expect your product to arrive up to 14 days after your order is placed.'
+        elsif product_type == '10" x 13.5"' or product_type == '11.5" x 17"' or product_type == '13" x 19.5"' or product_type == '18" x 27"' or product_type == '24" x 36"' or product_type == '30" x 45"' or product_type == '32" x 48"' or product_type == '36" x 54"' or product_type == '42" x 63"' or product_type == '20" x 30"'
+          assign has_custom = true
+          assign custom_products = custom_products | append: '|' | append: product_key
+          assign custom_tooltip = 'These photographs are printed and framed to order and ship from our framing facility. Please expect your product to arrive up to 21 days after your order is placed.'
+        elsif product_type == 'photography' and is_printonly == true
+          assign has_made = true
+          assign made_products = made_products | append: '|' | append: product_key
+          assign made_tooltip = 'These products are made to order and ship from our manufacturing partner. Please expect your product to arrive up to 14 days after your order is placed.'
+        else
+          assign has_ready = true
+          assign ready_products = ready_products | append: '|' | append: product_key
+          assign ready_tooltip = 'These products are ready to ship to you, unlike some of our other products, which are made to order.'
+        endif
+
+      elsif product_vendor == 'fourhands'
+
+        if product_type == 'acrylic tray' or product_type == 'general'
+          assign has_made = true
+          assign made_products = made_products | append: '|' | append: product_key
+          assign made_tooltip = 'These products are made to order and ship from our manufacturing partner. Please expect your product to arrive up to 14 days after your order is placed.'
+        else
+          assign has_ready = true
+          assign ready_products = ready_products | append: '|' | append: product_key
+          assign ready_tooltip = 'These products are ready to ship to you, unlike some of our other products, which are made to order.'
+        endif
+
+      elsif product_vendor == 'cloth and co'
+
+        if product_type == 'general'
+          assign has_made = true
+          assign made_products = made_products | append: '|' | append: product_key
+          assign made_tooltip = 'These products are made to order and ship from our manufacturing partner. Please expect your product to arrive up to 14 days after your order is placed.'
+        elsif product_type == 'furniture'
+          assign has_custom = true
+          assign custom_products = custom_products | append: '|' | append: product_key
+          assign custom_note = 'These products are made to order and take additional time to ship.'
+          assign custom_tooltip = 'These products are made-to-order and ship from our manufacturing partner. Please expect your product to arrive up to 21 days after your order is placed.'
+        else
+          assign has_ready = true
+          assign ready_products = ready_products | append: '|' | append: product_key
+          assign ready_tooltip = 'These products are ready to ship to you, unlike some of our other products, which are made to order.'
+        endif
+
+      elsif product_vendor == 'diane james'
+
+        if product_type == 'faux florals'
+          assign has_made = true
+          assign made_products = made_products | append: '|' | append: product_key
+          assign made_tooltip = 'These products are made to order and ship from our manufacturing partner. Please expect your product to arrive up to 14 days after your order is placed.'
+        else
+          assign has_ready = true
+          assign ready_products = ready_products | append: '|' | append: product_key
+          assign ready_tooltip = 'These products are ready to ship to you, unlike some of our other products, which are made to order.'
+        endif
+
+      else
+        assign has_ready = true
+        assign ready_products = ready_products | append: '|' | append: product_key
+        assign ready_tooltip = 'These products are ready to ship to you, unlike some of our other products, which are made to order.'
+      endif
+    else
+      assign has_custom = true
+      assign custom_products = custom_products | append: '|' | append: product_key
+      assign custom_tooltip = 'These photographs are printed and framed to order and ship from our framing facility. Please expect your product to arrive up to 21 days after your order is placed.'
+    endif
+
+  endfor
+
+-%}
 
 <cart-drawer class="drawer{% if cart == empty %} is-empty{% endif %}">
   <div id="CartDrawer" class="cart-drawer">
@@ -70,6 +256,10 @@
           {% render 'icon-close' %}
         </button>
       </div>
+
+
+
+
       <cart-drawer-items
         {% if cart == empty %}
           class=" is-empty"
@@ -83,7 +273,7 @@
         >
           <div id="CartDrawer-CartItems" class="drawer__contents js-contents">
             {%- if cart != empty -%}
-              <div class="drawer__cart-items-wrapper">
+              {% comment %} <div class="drawer__cart-items-wrapper">
                 <table class="cart-items" role="table">
                   <thead role="rowgroup">
                     <tr role="row">
@@ -117,7 +307,6 @@
                       <tr id="CartDrawer-Item-{{ item.index | plus: 1 }}" class="cart-item" role="row">
                         <td class="cart-item__media" role="cell" headers="CartDrawer-ColumnProductImage">
                           {% if item.image %}
-                            {% comment %} Leave empty space due to a:empty CSS display: none rule {% endcomment %}
                             <a href="{{ item.url }}" class="cart-item__link" tabindex="-1" aria-hidden="true"> </a>
                             <img
                               class="cart-item__image"
@@ -437,7 +626,18 @@
                     {%- endfor -%}
                   </tbody>
                 </table>
-              </div>
+              </div> {% endcomment %}
+
+
+              {%- if ready_products != empty -%}
+                {%- render 'cart-items-ready', block_products: ready_products, note: ready_note, tooltip: ready_tooltip -%}
+              {%- endif -%}
+              {%- if has_made and made_products != empty -%}
+                {%- render 'cart-items-made', block_products: made_products, note: made_note, tooltip: made_tooltip -%}
+              {%- endif -%}
+              {%- if has_custom and custom_products != empty -%}
+                {%- render 'cart-items-custom', block_products: custom_products, note: custom_note, tooltip: custom_tooltip -%}
+              {%- endif -%}
             {%- endif -%}
             <p id="CartDrawer-LiveRegionText" class="visually-hidden" role="status"></p>
             <p id="CartDrawer-LineItemStatus" class="visually-hidden" aria-hidden="true" role="status">
@@ -447,6 +647,10 @@
           <div id="CartDrawer-CartErrors" role="alert"></div>
         </form>
       </cart-drawer-items>
+
+
+
+
       <div class="drawer__footer">
         {%- if settings.show_cart_note -%}
           <details id="Details-CartDrawer">
