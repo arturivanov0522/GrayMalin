@@ -24,20 +24,11 @@
         {%- endfor -%}
       {%- endfor -%} {% endcomment %}
 
-      {% assign any_filters = false %}
-      {%- for filter in collection.filters -%}
-        {% if filter.active_values.size > 0 %}
-          {% assign any_filters = true %}
-          {% break %}
-        {% endif %}
-      {%- endfor -%}
-      {% if any_filters %}
-        <facet-remove class="active-facets__button-wrapper">
-          <a href="{{ results.url }}" class="ctive-facets__button active-facets__button--light">
-            <span class="active-facets__button-inner button button--tertiary">{{ 'products.facets.clear_all' | t }}</span>
-          </a>
-        </facet-remove>
-      {% endif %}
+      <facet-remove class="active-facets__button-wrapper active-list-js" style="display:none;">
+        <a href="{{ results.url }}" class="ctive-facets__button active-facets__button--light">
+          <span class="active-facets__button-inner button button--tertiary">{{ 'products.facets.clear_all' | t }}</span>
+        </a>
+      </facet-remove>
     </div>
   </form>
 </facet-filters-form>
@@ -258,10 +249,10 @@
         id="FacetFiltersFormMobile"        
       >    
         {% comment %} Custom filter categories form Theme Settings {% endcomment %}
-        {% render 'filter-category' filter_label: section.settings.filter_1_label, filters: section.settings.filter_1_filters %}
-        {% render 'filter-category' filter_label: section.settings.filter_2_label, filters: section.settings.filter_2_filters %}
-        {% render 'filter-category' filter_label: section.settings.filter_3_label, filters: section.settings.filter_3_filters %}
-        {% render 'filter-category' filter_label: section.settings.filter_4_label, filters: section.settings.filter_4_filters %}
+        {% render 'filter-category' source: source, filter_label: section.settings.filter_1_label, filters: section.settings.filter_1_filters %}
+        {% render 'filter-category' source: source, filter_label: section.settings.filter_2_label, filters: section.settings.filter_2_filters %}
+        {% render 'filter-category' source: source, filter_label: section.settings.filter_3_label, filters: section.settings.filter_3_filters %}
+        {% render 'filter-category' source: source, filter_label: section.settings.filter_4_label, filters: section.settings.filter_4_filters %}
 
         <div class="mobile-facets__footer js-mobile-facets__footer fixed-button-footer">
           <facet-remove class="mobile-facets__clear-wrapper">
