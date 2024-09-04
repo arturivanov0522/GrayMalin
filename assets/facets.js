@@ -57,43 +57,43 @@ class FacetFiltersForm extends HTMLElement {
     if (countContainerDesktop) {
       countContainerDesktop.classList.add('loading');
     }
-
     sections.forEach((section) => {
       const url = `${window.location.pathname}?section_id=${section.section}&${searchParams}`;
       const filterDataUrl = (element) => element.url === url;
 
       FacetFiltersForm.filterData.some(filterDataUrl)
-        ? FacetFiltersForm.renderSectionFromCache(filterDataUrl, event, url)
-        : FacetFiltersForm.renderSectionFromFetch(url, event);
+        ? FacetFiltersForm.renderSectionFromCache(filterDataUrl, event, url, searchParams)
+        : FacetFiltersForm.renderSectionFromFetch(url, event, searchParams);
     });
 
-    if (updateURLHash) FacetFiltersForm.updateURLHash(searchParams);
+    if (updateURLHash) FacetFiltersForm.updateURLHash(searchParams);    
+
   }
 
-  static renderSectionFromFetch(url, event) {
+  static renderSectionFromFetch(url, event, searchParams) {
     fetch(url)
       .then((response) => response.text())
       .then((responseText) => {
         const html = responseText;
         FacetFiltersForm.filterData = [...FacetFiltersForm.filterData, { html, url }];
-        FacetFiltersForm.renderFilters(html, event);
+        FacetFiltersForm.renderFilters(html, event, searchParams);
         FacetFiltersForm.renderProductGridContainer(html);
         FacetFiltersForm.renderProductCount(html);
         if (typeof initializeScrollAnimationTrigger === 'function') initializeScrollAnimationTrigger(html.innerHTML);
         
         document.querySelectorAll('.collection .collection-grid-callout').forEach(el => {                        
-          if(url.includes('filter.')){            
+          if(searchParams.includes('filter.')){            
             el.setAttribute('hidden', '');
           } else {            
             el.removeAttribute('hidden', '');
           }           
         });                
-      });
+      });      
   }
 
-  static renderSectionFromCache(filterDataUrl, event, url) {
+  static renderSectionFromCache(filterDataUrl, event, url, searchParams) {
     const html = FacetFiltersForm.filterData.find(filterDataUrl).html;
-    FacetFiltersForm.renderFilters(html, event);
+    FacetFiltersForm.renderFilters(html, event, searchParams);
     FacetFiltersForm.renderProductGridContainer(html);
     FacetFiltersForm.renderProductCount(html);
     if (typeof initializeScrollAnimationTrigger === 'function') initializeScrollAnimationTrigger(html.innerHTML);
@@ -134,7 +134,7 @@ class FacetFiltersForm extends HTMLElement {
     loadingSpinners.forEach((spinner) => spinner.classList.add('hidden'));
   }
 
-  static renderFilters(html, event) {
+  static renderFilters(html, event, searchParams) {
     const parsedHTML = new DOMParser().parseFromString(html, 'text/html');
 
     const facetDetailsElements = parsedHTML.querySelectorAll(
@@ -169,6 +169,15 @@ class FacetFiltersForm extends HTMLElement {
         const newElementToActivate = document.querySelector(newElementSelector);
         if (newElementToActivate) newElementToActivate.focus();
       }
+      
+      
+    }
+    // TODO: This is temporary. Force the Clear All button to display if any filters active on the URL
+    const clear_filters = document.querySelectorAll('.active-list-js');
+    if(searchParams.includes('filter')){
+      clear_filters.forEach((element) => {
+        element.style.display = 'block';
+      })
     }
   }
 
