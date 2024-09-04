@@ -81,6 +81,7 @@ details-modal.collection-modal-block,
 
 .collection-modal-block.sort-modal {
     right: 32px;
+    margin-left: auto;
 }
 
 .collection-modal-block.sort-modal .header__icon.header__icon--search {
@@ -204,7 +205,7 @@ details-modal.collection-modal-block,
 
 .modal-filter .active-facets .active-facets__button-wrapper,
 .filter-sort-section .active-facets .active-facets__button-wrapper {
-    display: none !important;
+    /* display: none !important; */
 }
 
 .modal-filter details .icon-close {
@@ -469,7 +470,8 @@ details-modal.collection-modal-block,
     }
 
     .filter-sort-section {
-        position: static;
+        position: relative;
+        top: 6px;
     }
 
     .filter-sort-container,

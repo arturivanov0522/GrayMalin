@@ -13,11 +13,27 @@
 
 {% assign has_any_filters = false %}
 
+{% assign obj_source = collection %}
+{% assign the_tags = obj_source.tags %}
+
+{% if source == 'search' %}
+  {% assign the_tags = '' %}
+  {% assign obj_source = search %}
+  {% for result in search.results %}
+    {% assign result_tags = result.tags %}
+    {% for item_tag in result_tags %}
+      {% unless the_tags contains item_tag %}
+        {% assign the_tags = the_tags | append: item_tag %}
+      {% endunless %}
+    {% endfor %}
+  {% endfor %}
+{% endif %}
+
 {%- for value in filter_list_split -%}
   {%- assign filter = value | split: ":" -%}
   {% comment %} {%- assign filter_label = filter[0] -%} {% endcomment %}
   {%- assign filter_value = filter[1] -%}
-  {% if collection.tags contains filter_value %}
+  {% if the_tags contains filter_value %}
     {% assign has_any_filters = true %}
     {% break %}
   {% endif %}
@@ -68,7 +84,7 @@
             assign inactive_filter_values = filter.values | where: 'active', false
             assign sorted_values = active_filter_values | concat: inactive_filter_values
           endif
-        -%} {% endcomment %}                                
+        -%} {% endcomment %}  
 
         {%- for value in filter_list_split -%}
           {%- assign filter = value | split: ":" -%}
@@ -76,7 +92,7 @@
           {%- assign filter_value = filter[1] -%}
           {% assign is_active = false %}                    
   
-          {%- for filter in collection.filters -%}          
+          {%- for filter in obj_source.filters -%}          
             {%- for active_value in filter.active_values -%}              
               {% if active_value.value == filter_value %}                
                 {% assign is_active = true %}
@@ -91,7 +107,7 @@
             endif
           %}
 
-          {% if collection.tags contains filter_value %}
+          {% if the_tags contains filter_value %}
             <li class="mobile-facets__item list-menu__item">
               <label
                 for="Filter-{{ filter_label | handleize }}-mobile-{{ forloop.index }}"
