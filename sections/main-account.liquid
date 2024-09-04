@@ -1,69 +1,73 @@
 {{ 'customer.css' | asset_url | stylesheet_tag }}
 {{ 'custom-account.css' | asset_url | stylesheet_tag }}
 <div id="cb-account" class="customer account section-{{ section.id }}-padding">
-  {% render 'account-menu' %}
-  {{ request.params }}
-  <div class="account-body" id="account-descript">
-    <div class="account-item greeting">
-      <h2 class="font-miller-text-roman">Hi!</h2>
-      <p class="landing-info font-miller-text-roman">{{ 'customer.account.introduction' | t }}</p>
-      <hr/>
-    </div>
-
-    <div class="account-item">
-      <h2 class="account-subtitle ">{{ 'customer.account_menu.account_info' | t }}</h2>
-      <p class="landing-info small font-miller-text-roman">{{ 'customer.account.information' | t }}</p>
-      <hr/>
-    </div>
-
-    <div class="account-item">
-      <h2 class="account-subtitle ">{{ 'customer.account_menu.address_book' | t }}</h2>
-      <p class="landing-info small font-miller-text-roman">{{ 'customer.account.address_book' | t }}</p>
-      <hr/>
-    </div>
-
-    <div class="account-item">
-      <h2 class="account-subtitle ">{{ 'customer.account_menu.orders' | t }}</h2>
-      <p class="landing-info small font-miller-text-roman">{{ 'customer.account.orders' | t }}</p>
-      <hr/>
-    </div>
-
-    <div class="account-item">
-      <h2 class="account-subtitle ">{{ 'customer.account_menu.newsletter' | t }}</h2>
-      <p class="landing-info small font-miller-text-roman">{{ 'customer.account.newsletter' | t }}</p>
-      <hr/>
-    </div>
-
-    <div class="account-item">
-      <h2 class="account-subtitle ">{{ 'customer.account_menu.app' | t }}</h2>
-      <p class="landing-info small font-miller-text-roman">{{ 'customer.account.app_description' | t }}</p>
-      <hr/>
-    </div>
-  </div>
-
-  <div id="account-content-container">
-
-    <div id="orders">
-      <div class="account-back">
-        {% render 'icon-chevron-left' %}
-       <a href="{{ routes.account_url }}">BACK</a>
-       </div>
-      <div class="account-header">
-        <h2>
-          {% comment %} {{ 'customer.orders.title' | t }} {% endcomment %}
-          My Orders
-        </h2>
+  {%-
+    render 'page-header',
+    image: settings.account_header_image,
+    title: settings.account_header_title,
+    subheader: settings.account_header_subTitle
+  -%}
+  <div class="customer-account-body">
+    {% render 'account-menu' %}
+    {{ request.params }}
+    <div class="account-body" id="account-descript">
+      <div class="account-item greeting">
+        <h2 class="font-miller-text-roman">Hi!</h2>
+        <p class="landing-info font-miller-text-roman">{{ 'customer.account.introduction' | t }}</p>
+        <hr>
       </div>
-      {% paginate customer.orders by 20 %}
-        {%- if customer.orders.size > 0 -%}
 
+      <div class="account-item">
+        <h2 class="account-subtitle ">{{ 'customer.account_menu.account_info' | t }}</h2>
+        <p class="landing-info small font-miller-text-roman">{{ 'customer.account.information' | t }}</p>
+        <hr>
+      </div>
 
+      <div class="account-item">
+        <h2 class="account-subtitle ">{{ 'customer.account_menu.address_book' | t }}</h2>
+        <p class="landing-info small font-miller-text-roman">{{ 'customer.account.address_book' | t }}</p>
+        <hr>
+      </div>
+
+      <div class="account-item">
+        <h2 class="account-subtitle ">{{ 'customer.account_menu.orders' | t }}</h2>
+        <p class="landing-info small font-miller-text-roman">{{ 'customer.account.orders' | t }}</p>
+        <hr>
+      </div>
+
+      <div class="account-item">
+        <h2 class="account-subtitle ">{{ 'customer.account_menu.newsletter' | t }}</h2>
+        <p class="landing-info small font-miller-text-roman">{{ 'customer.account.newsletter' | t }}</p>
+        <hr>
+      </div>
+
+      <div class="account-item">
+        <h2 class="account-subtitle ">{{ 'customer.account_menu.app' | t }}</h2>
+        <p class="landing-info small font-miller-text-roman">{{ 'customer.account.app_description' | t }}</p>
+        <hr>
+      </div>
+    </div>
+
+    <div id="account-content-container">
+      <div id="orders">
+        <div class="account-back">
+          {% render 'icon-chevron-left' %}
+          <a href="{{ routes.account_url }}">BACK</a>
+        </div>
+        <div class="account-header">
+          <h2>
+            {% comment %} {{ 'customer.orders.title' | t }} {% endcomment %}
+            My Orders
+          </h2>
+        </div>
+        {% paginate customer.orders by 20 %}
+          {%- if customer.orders.size > 0 -%}
             <div class="order-history">
               <div class="history-head">
                 <div class="history-head-item">
                   <span class="item-title">
                     {% comment %} {{ 'customer.orders.order_number' | t }} {% endcomment %}
-                    Order Number 
+                    Order Number
                   </span>
                 </div>
                 <div class="history-head-item text-center">
@@ -83,242 +87,265 @@
                 </div>
               </div>
               {%- for order in customer.orders -%}
-              <div class="history-data">
-                <div class="history-data-item" >
-                  <span>{{ order.name }}</span>
+                <div class="history-data">
+                  <div class="history-data-item">
+                    <span>{{ order.name }}</span>
+                  </div>
+                  <div class="history-data-item text-center">
+                    <span>{{ order.created_at | time_tag: format: 'date' }}</span>
+                  </div>
+                  <div class="history-data-item text-center">
+                    <span>
+                      {{ order.fulfillment_status_label }}
+                      {% comment %} {{ order.financial_status_label }} {% endcomment %}
+                    </span>
+                  </div>
+                  <div class="history-data-item " style="text-align:right">
+                    <span
+                      ><a
+                        href="{{ order.customer_url }}"
+                        class="edit edit-bigger"
+                        aria-label="{{ 'customer.orders.order_number_link' | t: number: order.name }}"
+                        >details</a
+                      ></span
+                    >
+                  </div>
                 </div>
-                <div class="history-data-item text-center">
-                  <span>{{ order.created_at | time_tag: format: 'date' }}</span>
-                </div>
-                <div class="history-data-item text-center">
-                  <span>
-                    {{ order.fulfillment_status_label }}
-                    {% comment %} {{ order.financial_status_label }} {% endcomment %}
-                  </span>
-                </div>
-                <div class="history-data-item " style="text-align:right">
-                  <span><a
-                    href="{{ order.customer_url }}" class="edit edit-bigger"
-                    aria-label="{{ 'customer.orders.order_number_link' | t: number: order.name }}"
-                  >details</a></span>
-                </div>
-              </div>
-            {% endfor %}
-
+              {% endfor %}
             </div>
 
-{% comment %}
- 
-          <table role="table" class="order-history">
-            <caption class="visually-hidden">
-              {{ 'customer.orders.title' | t }}
-            </caption>
-            <thead role="rowgroup">
-              <tr role="row">
-                <th id="ColumnOrder" scope="col" role="columnheader">{{ 'customer.orders.order_number' | t }}</th>
-                <th id="ColumnDate" scope="col" role="columnheader">{{ 'customer.orders.date' | t }}</th>
-                <th id="ColumnPayment" scope="col" role="columnheader">{{ 'customer.orders.payment_status' | t }}</th>
-                <th id="ColumnFulfillment" scope="col" role="columnheader">{{ 'customer.orders.fulfillment_status' | t }}</th>
-                <th id="ColumnTotal" scope="col" role="columnheader">Orded details</th>
-                <th id="ColumnTotal" scope="col" role="columnheader">{{ 'customer.orders.total' | t }}</th>
-              </tr>
-            </thead>
-            <tbody role="rowgroup">
-              {%- for order in customer.orders -%}
-                <tr role="row">
-                  <td
-                    id="RowOrder"
-                    role="cell"
-                    headers="ColumnOrder"
-                    data-label="{{ 'customer.orders.order_number' | t }}"
-                  >
-                   
-                      {{ order.name }}
+            {% comment %}
+              <table role="table" class="order-history">
+                <caption class="visually-hidden">
+                  {{ 'customer.orders.title' | t }}
+                </caption>
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th id="ColumnOrder" scope="col" role="columnheader">{{ 'customer.orders.order_number' | t }}</th>
+                    <th id="ColumnDate" scope="col" role="columnheader">{{ 'customer.orders.date' | t }}</th>
+                    <th id="ColumnPayment" scope="col" role="columnheader">{{ 'customer.orders.payment_status' | t }}</th>
+                    <th id="ColumnFulfillment" scope="col" role="columnheader">{{ 'customer.orders.fulfillment_status' | t }}</th>
+                    <th id="ColumnTotal" scope="col" role="columnheader">Orded details</th>
+                    <th id="ColumnTotal" scope="col" role="columnheader">{{ 'customer.orders.total' | t }}</th>
+                  </tr>
+                </thead>
+                <tbody role="rowgroup">
+                  {%- for order in customer.orders -%}
+                    <tr role="row">
+                      <td
+                        id="RowOrder"
+                        role="cell"
+                        headers="ColumnOrder"
+                        data-label="{{ 'customer.orders.order_number' | t }}"
+                      >
 
-                  </td>
-                  <td headers="RowOrder ColumnDate" role="cell" data-label="{{ 'customer.orders.date' | t }}">
-                    {{ order.created_at | time_tag: format: 'date' }}
-                  </td>
-                  <td
-                    headers="RowOrder ColumnPayment"
-                    role="cell"
-                    data-label="{{ 'customer.orders.payment_status' | t }}"
-                  >
-                    {{ order.financial_status_label }}
-                  </td>
-                   <td
-                    headers="RowOrder ColumnFulfillment"
-                    role="cell"
-                    data-label="{{ 'customer.orders.fulfillment_status' | t }}"
-                  >
-                    {{ order.fulfillment_status_label }}
-                  </td>
-                  <td headers="RowOrder ColumnTotal" role="cell" data-label="{{ 'customer.orders.total' | t }}">
-                    {{ order.total_net_amount | money_with_currency }}
-                    <a
-                      href="{{ order.customer_url }}" class="edit"
-                      aria-label="{{ 'customer.orders.order_number_link' | t: number: order.name }}"
-                    >
-                      details
-                    </a>
-                  </td>
-                </tr>
-              {%- endfor -%}
-            </tbody>
-          </table>
-      {% endcomment %}
-        {%- else -%}
-          <p>{{ 'customer.orders.none' | t }}</p>
-        {%- endif -%}
+                          {{ order.name }}
 
-
-        {%- if paginate.pages > 1 -%}
-          {%- if paginate.parts.size > 0 -%}
-            <nav class="pagination" role="navigation" aria-label="{{ 'general.pagination.label' | t }}">
-              <ul role="list">
-                {%- if paginate.previous -%}
-                  <li>
-                    <a href="{{ paginate.previous.url }}" aria-label="{{ 'general.pagination.previous' | t }}">
-                      <svg aria-hidden="true" focusable="false" viewBox="0 0 10 6">
-                        <path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z" fill="currentColor">
-                      </svg>
-                    </a>
-                  </li>
-                {%- endif -%}
-
-                {%- for part in paginate.parts -%}
-                  <li>
-                    {%- if part.is_link -%}
-                      <a href="{{ part.url }}" aria-label="{{ 'general.pagination.page' | t: number: part.title }}">
-                        {{- part.title -}}
-                      </a>
-                    {%- else -%}
-                      {%- if part.title == paginate.current_page -%}
-                        <span aria-current="page" aria-label="{{ 'general.pagination.page' | t: number: part.title }}">
-                          {{- part.title -}}
-                        </span>
-                      {%- else -%}
-                        <span>{{ part.title }}</span>
-                      {%- endif -%}
-                    {%- endif -%}
-                  </li>
-                {%- endfor -%}
-
-                {%- if paginate.next -%}
-                  <li>
-                    <a href="{{ paginate.next.url }}" aria-label="{{ 'general.pagination.next' | t }}">
-                      <svg aria-hidden="true" focusable="false" viewBox="0 0 10 6">
-                        <path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z" fill="currentColor">
-                      </svg>
-                    </a>
-                  </li>
-                {%- endif -%}
-              </ul>
-            </nav>
+                      </td>
+                      <td headers="RowOrder ColumnDate" role="cell" data-label="{{ 'customer.orders.date' | t }}">
+                        {{ order.created_at | time_tag: format: 'date' }}
+                      </td>
+                      <td
+                        headers="RowOrder ColumnPayment"
+                        role="cell"
+                        data-label="{{ 'customer.orders.payment_status' | t }}"
+                      >
+                        {{ order.financial_status_label }}
+                      </td>
+                      <td
+                        headers="RowOrder ColumnFulfillment"
+                        role="cell"
+                        data-label="{{ 'customer.orders.fulfillment_status' | t }}"
+                      >
+                        {{ order.fulfillment_status_label }}
+                      </td>
+                      <td headers="RowOrder ColumnTotal" role="cell" data-label="{{ 'customer.orders.total' | t }}">
+                        {{ order.total_net_amount | money_with_currency }}
+                        <a
+                          href="{{ order.customer_url }}" class="edit"
+                          aria-label="{{ 'customer.orders.order_number_link' | t: number: order.name }}"
+                        >
+                          details
+                        </a>
+                      </td>
+                    </tr>
+                  {%- endfor -%}
+                </tbody>
+              </table>
+            {% endcomment %}
+          {%- else -%}
+            <p>{{ 'customer.orders.none' | t }}</p>
           {%- endif -%}
-        {%- endif -%}
-      {% endpaginate %}
-    </div>
 
-    <div id="account_info">
-      <div class="account-back">
-        {% render 'icon-chevron-left' %}
-       <a href="{{ routes.account_url }}">BACK</a>
-       </div>
-      <div class="account-header">
-        <h2>
-          {% comment %} {{ 'customer.account.details' | t }} {% endcomment %}
-          Account Information
-        </h2>
-        <a class="edit" href="{{ routes.account_addresses_url }}">
-          {% comment %} {{ 'customer.account.view_addresses' | t }} {% endcomment %}
-          EDIT
-           {% comment %} ({{ customer.addresses_count }}) {% endcomment %}
-        </a>
+          {%- if paginate.pages > 1 -%}
+            {%- if paginate.parts.size > 0 -%}
+              <nav class="pagination" role="navigation" aria-label="{{ 'general.pagination.label' | t }}">
+                <ul role="list">
+                  {%- if paginate.previous -%}
+                    <li>
+                      <a href="{{ paginate.previous.url }}" aria-label="{{ 'general.pagination.previous' | t }}">
+                        <svg aria-hidden="true" focusable="false" viewBox="0 0 10 6">
+                          <path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z" fill="currentColor">
+                        </svg>
+                      </a>
+                    </li>
+                  {%- endif -%}
+
+                  {%- for part in paginate.parts -%}
+                    <li>
+                      {%- if part.is_link -%}
+                        <a href="{{ part.url }}" aria-label="{{ 'general.pagination.page' | t: number: part.title }}">
+                          {{- part.title -}}
+                        </a>
+                      {%- else -%}
+                        {%- if part.title == paginate.current_page -%}
+                          <span aria-current="page" aria-label="{{ 'general.pagination.page' | t: number: part.title }}">
+                            {{- part.title -}}
+                          </span>
+                        {%- else -%}
+                          <span>{{ part.title }}</span>
+                        {%- endif -%}
+                      {%- endif -%}
+                    </li>
+                  {%- endfor -%}
+
+                  {%- if paginate.next -%}
+                    <li>
+                      <a href="{{ paginate.next.url }}" aria-label="{{ 'general.pagination.next' | t }}">
+                        <svg aria-hidden="true" focusable="false" viewBox="0 0 10 6">
+                          <path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z" fill="currentColor">
+                        </svg>
+                      </a>
+                    </li>
+                  {%- endif -%}
+                </ul>
+              </nav>
+            {%- endif -%}
+          {%- endif -%}
+        {% endpaginate %}
       </div>
 
-      <div class="acc-info-table">
-        <div class="info-item">
-            <div class="item-title">
-              First Name
-            </div>
+      <div id="account_info">
+        <div class="account-back">
+          {% render 'icon-chevron-left' %}
+          <a href="{{ routes.account_url }}">BACK</a>
+        </div>
+        <div class="account-header">
+          <h2>
+            {% comment %} {{ 'customer.account.details' | t }} {% endcomment %}
+            Account Information
+          </h2>
+          <a class="edit" href="{{ routes.account_addresses_url }}">
+            {% comment %} {{ 'customer.account.view_addresses' | t }} {% endcomment %}
+            EDIT
+            {% comment %} ({{ customer.addresses_count }}) {% endcomment %}
+          </a>
+        </div>
+
+        <div class="acc-info-table">
+          <div class="info-item">
+            <div class="item-title">First Name</div>
             <div class="item-content">
               {{ customer.first_name }}
             </div>
+          </div>
+          <div class="info-item">
+            <div class="item-title">Last Name</div>
+            <div class="item-content">
+              {{ customer.last_name }}
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="item-title">Email</div>
+            <div class="item-content">
+              {{ customer.email }}
+            </div>
+          </div>
         </div>
-        <div class="info-item">
-          <div class="item-title">
-            Last Name
-          </div>
-          <div class="item-content">
-            {{ customer.last_name }}
-          </div>
+
+        {% comment %} {{ customer.default_address | format_address }} {% endcomment %}
       </div>
-        <div class="info-item">
-          <div class="item-title">
-           Email
-          </div>
-          <div class="item-content">
-            {{ customer.email }}
-          </div>
-      </div>
-    </div>
 
-      {% comment %} {{ customer.default_address | format_address }} {% endcomment %}
-
-    </div>
-
-    <div class="gray-malin-app-container" id="gray-malin-app">
-      <div class="account-back">
-        {% render 'icon-chevron-left' %}
-       <a href="{{ routes.account_url }}">BACK</a>
-       </div>
-      <div class="gray-malin-app-content">
-        {%- if shop.metafields['gray-malin-app']['image'] -%}
-          <img src="{{ shop.metafields['gray-malin-app']['image'].value | img_url: 'grande' }}">
-        {%- endif -%}
-        {%- if shop.metafields['gray-malin-app']['title'] -%}
-          <h2 class="app-title greeting font-miller-text-roman">{{ shop.metafields['gray-malin-app']['title'] }}</h2>
-        {%- endif -%}
-        {%- if shop.metafields['gray-malin-app']['content'] -%}
-          <div class="text-content landing-info small font-miller-text-roman">{{ shop.metafields['gray-malin-app']['content'] | metafield_tag }}</div>
-        {%- endif -%}
-        {%- if shop.metafields['gray-malin-app']['button_name'] and shop.metafields['gray-malin-app']['button_url'] -%}
-          <a class="edit" href="{{ shop.metafields['gray-malin-app']['button_url'] }}">{{ shop.metafields['gray-malin-app']['button_name'] }}</a>
-        {%- endif -%}
+      <div class="gray-malin-app-container" id="gray-malin-app">
+        <div class="account-back">
+          {% render 'icon-chevron-left' %}
+          <a href="{{ routes.account_url }}">BACK</a>
+        </div>
+        <div class="gray-malin-app-content">
+          {%- if settings.agm_image -%}
+            <img src="{{ settings.agm_image | img_url : 'master' }}">
+          {%- endif -%}
+          {%- if settings.agm_title -%}
+            <h2 class="app-title greeting font-miller-text-roman">{{ settings.agm_title }}</h2>
+          {%- endif -%}
+          {%- if settings.agm_text -%}
+            <div class="text-content landing-info small font-miller-text-roman">
+              {{ settings.agm_text }}
+            </div>
+          {%- endif -%}
+          {%- if settings.agm_btn_text and settings.agm_btn_link -%}
+            <a class="edit" href="{{ settings.agm_btn_link }}">
+              {{ settings.agm_btn_text }}
+            </a>
+          {%- endif -%}
+        </div>
       </div>
     </div>
   </div>
 </div>
 
+{% if customer.tags contains 'wholesale' %}
+  <div class="b2b-reminder" id="b2b-modal">
+    <div role="button" aria-label="close b2b login modal" class="close-b2b-modal" id="close-b2b-modal" tabindex="0">{% render 'icon-close-small' %}</div>
+    <p>{{ section.settings.b2b_modal_text }}</p>
+    <a href="{{ section.settings.b2b_login_portal}}" class="button button--primary">{{ section.settings.b2b_button_text }}</a>
+  </div>
+{% endif %}
+
 <script>
-  document.addEventListener('DOMContentLoaded', function() {
-  // Function to get URL parameters
-  function getQueryParam(param) {
-    var queryParams = new URLSearchParams(window.location.search);
+  document.addEventListener('DOMContentLoaded', function () {
+    // Function to get URL parameters
+    function getQueryParam(param) {
+      var queryParams = new URLSearchParams(window.location.search);
 
-    if(queryParams.size == 0 && window.matchMedia("(max-width: 1279px)").matches) {
-      document.getElementById("account-menu").style.display = 'block';
+      if (queryParams.size == 0 && window.matchMedia('(max-width: 1279px)').matches) {
+        document.getElementById('account-menu').style.display = 'block';
+      }
+
+      return queryParams.get(param);
     }
-    
-    return queryParams.get(param);
-  }
 
-  var sectionToShow = getQueryParam('section');
-  document.getElementById('account-descript').style.display = 'none';
-  document.getElementById("account_info").style.display = 'none';
-  document.getElementById("orders").style.display = 'none';
-  document.getElementById("gray-malin-app").style.display = 'none';
-  document.getElementById("account-content-container").style.display = 'none'
+    var sectionToShow = getQueryParam('section');
+    document.getElementById('account-descript').style.display = 'none';
+    document.getElementById('account_info').style.display = 'none';
+    document.getElementById('orders').style.display = 'none';
+    document.getElementById('gray-malin-app').style.display = 'none';
+    document.getElementById('account-content-container').style.display = 'none';
 
-  if (sectionToShow && document.getElementById(sectionToShow)) {
-    document.getElementById(sectionToShow).style.display = 'block';
-    document.getElementById("account-content-container").style.display = 'block';
-  } else {
-    document.getElementById('account-descript').style.display = 'block';
-  }
-});
+    if (sectionToShow && document.getElementById(sectionToShow)) {
+      document.getElementById(sectionToShow).style.display = 'block';
+      document.getElementById('account-content-container').style.display = 'block';
+    } else {
+      document.getElementById('account-descript').style.display = 'block';
+    }
 
+    // Check if the customer is B2B.
+    // If so, give them a reminder to login to B2B is they intend to shop wholesale.
+    const b2bmodal = document.getElementById('b2b-modal')
+    const closeb2b = document.getElementById('close-b2b-modal');
+    const hasVisitedAccount = sessionStorage.getItem("accountAccessed");
+
+    if(hasVisitedAccount == null){
+      sessionStorage.setItem("accountAccessed", "true");
+      setTimeout(function(){
+        b2bmodal.classList.add('show');
+      }, 1300);
+    }
+
+    closeb2b.addEventListener('click', function(){
+      b2bmodal.classList.remove('show');
+    });    
+  });
 </script>
 
 {% schema %}
@@ -348,7 +375,24 @@
       "unit": "px",
       "label": "t:sections.all.padding.padding_bottom",
       "default": 36
-    }
+    },
+{
+      "type": "text",
+      "id": "b2b_modal_text",
+      "label": "B2B modal text",
+      "default": "Want to shop wholesale? Login to your B2B account below."
+    },
+    {
+      "type": "text",
+      "id": "b2b_button_text",
+      "label": "B2B button text",
+      "default": "B2B login"
+    },
+    {
+      "type": "text",
+      "id": "b2b_login_portal",
+      "label": "B2B login URL"
+    }    
   ]
 }
 {% endschema %}

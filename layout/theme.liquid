@@ -1,6 +1,21 @@
 <!doctype html>
 <html class="no-js" lang="{{ request.locale.iso_code }}">
   <head>
+    
+    {% comment %} Begin VWO Integration {% endcomment %}
+    <link rel="preconnect" href="https://dev.visualwebsiteoptimizer.com" />
+    <script type="text/javascript" id="vwoCode">
+      window._vwo_code || (function() {
+      var account_id=909239,
+      version=2.1,
+      settings_tolerance=2000,
+      hide_element='body',
+      hide_element_style = 'opacity:0 !important;filter:alpha(opacity=0) !important;background:none !important',
+      /* DO NOT EDIT BELOW THIS LINE */
+      f=false,w=window,d=document,v=d.querySelector('#vwoCode'),cK='_vwo_'+account_id+'_settings',cc={};try{var c=JSON.parse(localStorage.getItem('_vwo_'+account_id+'_config'));cc=c&&typeof c==='object'?c:{}}catch(e){}var stT=cc.stT==='session'?w.sessionStorage:w.localStorage;code={use_existing_jquery:function(){return typeof use_existing_jquery!=='undefined'?use_existing_jquery:undefined},library_tolerance:function(){return typeof library_tolerance!=='undefined'?library_tolerance:undefined},settings_tolerance:function(){return cc.sT||settings_tolerance},hide_element_style:function(){return'{'+(cc.hES||hide_element_style)+'}'},hide_element:function(){if(performance.getEntriesByName('first-contentful-paint')[0]){return''}return typeof cc.hE==='string'?cc.hE:hide_element},getVersion:function(){return version},finish:function(e){if(!f){f=true;var t=d.getElementById('_vis_opt_path_hides');if(t)t.parentNode.removeChild(t);if(e)(new Image).src='https://dev.visualwebsiteoptimizer.com/ee.gif?a='+account_id+e}},finished:function(){return f},addScript:function(e){var t=d.createElement('script');t.type='text/javascript';if(e.src){t.src=e.src}else{t.text=e.text}d.getElementsByTagName('head')[0].appendChild(t)},load:function(e,t){var i=this.getSettings(),n=d.createElement('script'),r=this;t=t||{};if(i){n.textContent=i;d.getElementsByTagName('head')[0].appendChild(n);if(!w.VWO||VWO.caE){stT.removeItem(cK);r.load(e)}}else{var o=new XMLHttpRequest;o.open('GET',e,true);o.withCredentials=!t.dSC;o.responseType=t.responseType||'text';o.onload=function(){if(t.onloadCb){return t.onloadCb(o,e)}if(o.status===200){w._vwo_code.addScript({text:o.responseText})}else{w._vwo_code.finish('&e=loading_failure:'+e)}};o.onerror=function(){if(t.onerrorCb){return t.onerrorCb(e)}w._vwo_code.finish('&e=loading_failure:'+e)};o.send()}},getSettings:function(){try{var e=stT.getItem(cK);if(!e){return}e=JSON.parse(e);if(Date.now()>e.e){stT.removeItem(cK);return}return e.s}catch(e){return}},init:function(){if(d.URL.indexOf('__vwo_disable__')>-1)return;var e=this.settings_tolerance();w._vwo_settings_timer=setTimeout(function(){w._vwo_code.finish();stT.removeItem(cK)},e);var t;if(this.hide_element()!=='body'){t=d.createElement('style');var i=this.hide_element(),n=i?i+this.hide_element_style():'',r=d.getElementsByTagName('head')[0];t.setAttribute('id','_vis_opt_path_hides');v&&t.setAttribute('nonce',v.nonce);t.setAttribute('type','text/css');if(t.styleSheet)t.styleSheet.cssText=n;else t.appendChild(d.createTextNode(n));r.appendChild(t)}else{t=d.getElementsByTagName('head')[0];var n=d.createElement('div');n.style.cssText='z-index: 2147483647 !important;position: fixed !important;left: 0 !important;top: 0 !important;width: 100% !important;height: 100% !important;background: white !important;';n.setAttribute('id','_vis_opt_path_hides');n.classList.add('_vis_hide_layer');t.parentNode.insertBefore(n,t.nextSibling)}var o='https://dev.visualwebsiteoptimizer.com/j.php?a='+account_id+'&u='+encodeURIComponent(d.URL)+'&vn='+version;if(w.location.search.indexOf('_vwo_xhr')!==-1){this.addScript({src:o})}else{this.load(o+'&x=true')}}};w._vwo_code=code;code.init();})();(function(){var i=window;function t(){if(i._vwo_code){var e=t.hidingStyle=document.getElementById('_vis_opt_path_hides')||t.hidingStyle;if(!i._vwo_code.finished()&&!_vwo_code.libExecuted&&(!i.VWO||!VWO.dNR)){if(!document.getElementById('_vis_opt_path_hides')){document.getElementsByTagName('head')[0].appendChild(e)}requestAnimationFrame(t)}}}t()})();
+    </script>
+    {% comment %} End VWO Integration {% endcomment %}
+
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -11,9 +26,11 @@
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
     {%- endif -%}
 
-    {% comment %} {%- unless settings.type_header_font.system? and settings.type_body_font.system? -%}
-      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
-    {%- endunless -%} {% endcomment %}
+    {% comment %}
+      {%- unless settings.type_header_font.system? and settings.type_body_font.system? -%}
+        <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+      {%- endunless -%}
+    {% endcomment %}
 
     <title>
       {{ page_title }}
@@ -29,8 +46,14 @@
     {% render 'meta-tags' %}
 
     {% comment %} Handlebars JS {% endcomment %}
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/handlebars.js/4.7.8/handlebars.min.js" async integrity="sha512-E1dSFxg+wsfJ4HKjutk/WaCzK7S2wv1POn1RRPGh8ZK+ag9l244Vqxji3r6wgz9YBf6+vhQEYJZpSjqWFPg9gg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/handlebars.js/4.7.8/handlebars.min.js"
+      async
+      integrity="sha512-E1dSFxg+wsfJ4HKjutk/WaCzK7S2wv1POn1RRPGh8ZK+ag9l244Vqxji3r6wgz9YBf6+vhQEYJZpSjqWFPg9gg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+
     <script src="{{ 'constants.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'pubsub.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'global.js' | asset_url }}" defer="defer"></script>
@@ -39,7 +62,12 @@
     {%- endif -%}
 
     {{ content_for_header }}
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"  defer="defer" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script
+      src="https://code.jquery.com/jquery-3.7.1.min.js"
+      defer="defer"
+      integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+      crossorigin="anonymous"
+    ></script>
     {{ 'slick.css' | asset_url | stylesheet_tag }}
     {{ 'flickity.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'slick.min.js' | asset_url }}" defer="defer"></script>
@@ -272,7 +300,7 @@
 
     {{ 'base.css' | asset_url | stylesheet_tag }}
     {{ 'custom.css' | asset_url | stylesheet_tag }}
-      
+
     {%- unless settings.type_body_font.system? -%}
       <link rel="preload" as="font" href="{{ settings.type_body_font | font_url }}" type="font/woff2" crossorigin>
     {%- endunless -%}
@@ -300,11 +328,32 @@
         document.documentElement.classList.add('shopify-design-mode');
       }
     </script>
+
+    {% if settings.enable_headless_redirect %}
+      <!-- Redirect users to the headless website -->
+      <script>
+        var passlist = [
+          'account', // account-related routes (login, register, manage)
+          'challenge', // Shopify's integrated google recaptcha
+          'tools/recurring', // recharge-related routes
+        ]
+        
+        var loc = window.location
+        var bypass = passlist.some(function(str) {
+          return loc.pathname.indexOf(str) > -1
+        })
+        
+        if (!bypass) {
+          loc.host = 'graymalin.com'
+        }
+      </script>
+    {% endif %}
+
   </head>
 
-  {%- render 'handlebars-template' -%}  
+  {%- render 'handlebars-template' -%}
 
-  <body class="type-{{ template | split: '.' | slice: 0 }} template-{{ template | split: '.' | slice: 1 }} page-{{page.handle}} gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
+  <body class="{% if template == 'cart' and cart.item_count != 0 %} template-cart-items{% else %} template-empty-cart-items{% endif %} type-{{ template | split: '.' | slice: 0 }} template-{{ template | split: '.' | slice: 1 }} page-{{page.handle}} gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
     <a class="skip-to-content-link button visually-hidden" href="#MainContent">
       {{ 'accessibility.skip_to_text' | t }}
     </a>
@@ -315,23 +364,31 @@
 
     {% sections 'header-group' %}
 
-
     {% if template == 'cart' and cart.item_count != 0 %}
       <div class="title-wrapper-with-link">
-        <h1 class="title title--primary">{{ 'sections.cart.title' | t }}{% if cart.items.size > 0 %} ({{ cart.item_count }}){% endif %}</h1>
+        <h1 class="title title--primary">
+          {{ 'sections.cart.title' | t -}}
+          {%- if cart.items.size > 0 %} ({{ cart.item_count }}){% endif %}
+        </h1>
       </div>
     {% endif %}
 
-    <main id="MainContent" class="content-for-layout focus-none {% if template == 'cart' and cart.item_count != 0 %} cart-empty  {% endif %}" role="main" tabindex="-1">
+    <main
+      id="MainContent"
+      class="content-for-layout focus-none {% if template == 'cart' and cart.item_count != 0 %} cart-empty  {% endif %}"
+      role="main"
+      tabindex="-1"
+    >
       {{ content_for_layout }}
     </main>
 
     {% if template == 'cart' and cart.item_count != 0 %}
       <a href="{{ routes.all_products_collection_url }}" class="underlined-link back-to-shop cart-font-accent">
-        {% render 'icon-arrow'%} {{- 'general.continue_shopping' | t -}}
+        {% render 'icon-arrow' %}
+        {{- 'general.continue_shopping' | t -}}
       </a>
     {% endif %}
-    
+
     {% sections 'footer-group' %}
 
     <ul hidden>
@@ -386,6 +443,49 @@
 
     <script src="https://a.klaviyo.com/media/js/onsite/onsite.js"></script>
     <script type="text/javascript" src="//www.klaviyo.com/media/js/public/klaviyo_subscribe.js"></script>
-
+    
+    {%- unless request.path == '/cart' -%}
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          function addIdToRemoveLink() {
+            const cartRemoveButtons = document.querySelectorAll('[id^="Remove-"]');
+            cartRemoveButtons.forEach((cartRemoveButton, index) => {
+              const removeLink = cartRemoveButton.querySelector('a');
+              if (removeLink) {
+                removeLink.id = `remove-link-${index}`;
+                console.log('ID added:', removeLink.id);
+              }
+            });
+          }
+  
+          addIdToRemoveLink();
+  
+          const observer = new MutationObserver((mutationsList) => {
+            for (let mutation of mutationsList) {
+              if (mutation.type === 'childList' || mutation.type === 'subtree') {
+                addIdToRemoveLink();
+              }
+            }
+          });
+  
+          observer.observe(document.body, { childList: true, subtree: true });
+  
+          document.body.addEventListener('click', function (event) {
+            if (event.target && event.target.id.startsWith('remove-link-')) {
+              event.preventDefault();
+  
+              const productElement = event.target.closest('.product-container');
+              if (productElement) {
+                productElement.remove();
+              }
+  
+              setTimeout(function () {
+                location.reload();
+              }, 300);
+            }
+          });
+        });
+      </script>
+    {%- endunless -%}    
   </body>
 </html>

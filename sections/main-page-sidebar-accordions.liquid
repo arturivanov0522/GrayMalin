@@ -21,8 +21,8 @@
 {%- liquid
   assign subheader = false
 
-  if page.metafields.custom.eyebrow
-    assign subheader = page.metafields.custom.eyebrow
+  if page.metafields.graymalin.eyebrow != blank
+    assign subheader = page.metafields.graymalin.eyebrow
   endif
 -%}
 
@@ -34,91 +34,88 @@
 -%}
 
 <div class="section-{{ section.id }}-padding section-accordions">
+
   <div class="page-sidebar">
     <div class="sidebar-container">
-    <div class="sidebar-title">
-      {%- if page.metafields.custom.sidebar_title -%}
-        {{ page.metafields.custom.sidebar_title }}
-      {%- else -%}
-        Sidebar
-      {%- endif -%}
-    </div>
-    <div class="sidebar-content">
-      {{ page.content }}
-    </div>
+      <div class="sidebar-title">
+        {%- if page.metafields.graymalin.sidebar_title != blank -%}
+          {{ page.metafields.graymalin.sidebar_title }}
+        {%- endif -%}
+      </div>
+      <div class="sidebar-content">
+        {{ page.content }}
+      </div>
     </div>
   </div>
 
   <div class="page-accordions">
-
     <div class="collapsible-content collapsible-none-layout isolate content-container content-container--full-width">
 
-            {%- for accordion in metafields.accordion_items.value -%}
-              {% if page.handle == 'design-trade' or page.handle == 'guest-services'%}
-              {%- if accordion.label != blank and accordion.content != blank -%}
-                <div class="accordion hidden-1280">
-                  <details
-                    id="Details-{{ forloop.index }}-{{ section.id }}"
-                  >
-                    <summary id="Summary-{{ forloop.index }}-{{ section.id }}">
-                      <div class="accordion__title antia inline-richtext">
-                        Contact Information
-                      </div>
-                      <div class="faq-collapse-icon">
-                        {% render 'icon-faqs' %}
-                        <span>
-                          {% render 'icon-faqs' %}
-                        </span>
-                      </div>
-                    </summary>
-                    <div
-                      class="accordion__content sidebar-content rte"
-                      id="CollapsibleAccordion-{{ forloop.index }}-{{ section.id }}"
-                      role="region"
-                      aria-labelledby="Summary-{{ forloop.index }}-{{ section.id }}"
-                    >
-                      {{ page.content }}
-                    </div>
-                  </details>
-                </div>
-              {%- endif -%}
-            {% endif %}
-            {%- endfor -%}
-
-
-              {%- for accordion in metafields.accordion_items.value -%}
-                {%- if accordion.label != blank and accordion.content != blank -%}
-                  <div class="accordion">
-                    <details
-                      id="Details-{{ forloop.index }}-{{ section.id }}"
-                    >
-                      <summary id="Summary-{{ forloop.index }}-{{ section.id }}">
-                        <div class="accordion__title antia inline-richtext">
-                          {{ accordion.label }}
-                        </div>
-                        <div class="faq-collapse-icon">
-                          {% render 'icon-faqs' %}
-                          <span>
-                            {% render 'icon-faqs' %}
-                          </span>
-                        </div>
-                      </summary>
-                      <div
-                        class="accordion__content rte"
-                        id="CollapsibleAccordion-{{ forloop.index }}-{{ section.id }}"
-                        role="region"
-                        aria-labelledby="Summary-{{ forloop.index }}-{{ section.id }}"
-                      >
-                        {{ accordion.content }}
-                      </div>
-                    </details>
+      {%- for accordion in metafields.accordions.value -%}
+        {% if page.handle == 'design-trade' or page.handle == 'guest-services'%}
+          {%- if accordion.label != blank and accordion.accordion_content != blank -%}
+            <div class="accordion hidden-1280">
+              <details
+                id="Details-{{ forloop.index }}-{{ section.id }}"
+              >
+                <summary id="Summary-{{ forloop.index }}-{{ section.id }}">
+                  <div class="accordion__title antia inline-richtext">
+                    Contact Information
                   </div>
-                {%- endif -%}
-              {%- endfor -%}
+                  <div class="faq-collapse-icon">
+                    {% render 'icon-faqs' %}
+                    <span>
+                      {% render 'icon-faqs' %}
+                    </span>
+                  </div>
+                </summary>
+                <div
+                  class="accordion__content sidebar-content rte"
+                  id="CollapsibleAccordion-{{ forloop.index }}-{{ section.id }}"
+                  role="region"
+                  aria-labelledby="Summary-{{ forloop.index }}-{{ section.id }}"
+                >
+                  {{ page.content }}
+                </div>
+              </details>
+            </div>
+          {%- endif -%}
+        {% endif %}
+      {%- endfor -%}
+
+      {%- for accordion in metafields.accordions.value -%}
+        {%- if accordion.label != blank and accordion.accordion_content != blank -%}
+          <div class="accordion">
+            <details
+              id="Details-{{ forloop.index }}-{{ section.id }}"
+            >
+              <summary id="Summary-{{ forloop.index }}-{{ section.id }}">
+                <div class="accordion__title antia inline-richtext">
+                  {{ accordion.label }}
+                </div>
+                <div class="faq-collapse-icon">
+                  {% render 'icon-faqs' %}
+                  <span>
+                    {% render 'icon-faqs' %}
+                  </span>
+                </div>
+              </summary>
+              <div
+                class="accordion__content rte"
+                id="CollapsibleAccordion-{{ forloop.index }}-{{ section.id }}"
+                role="region"
+                aria-labelledby="Summary-{{ forloop.index }}-{{ section.id }}"
+              >
+                {{ accordion.accordion_content | metafield_tag }}
+              </div>
+            </details>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
 
     </div>
-
   </div>
+
 </div>
 
 {% schema %}

@@ -19,8 +19,8 @@
 {%- liquid
   assign subheader = false
 
-  if page.metafields.custom.eyebrow
-    assign subheader = page.metafields.custom.eyebrow
+  if metafields.eyebrow != blank
+    assign subheader = metafields.eyebrow
   endif
 -%}
 

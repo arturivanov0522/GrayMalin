@@ -57,7 +57,7 @@
                   {%- if article.image.src.width >= 1500 -%}{{ article.image.src | image_url: width: 1500 }} 1500w,{%- endif -%}
                   {{ article.image.src | image_url }} {{ article.image.src.width }}w
                 "
-                src="{{ article.image.src | image_url: width: 533 }}"
+                src="{{ article.image.src | image_url: width: 1024 }}"
                 sizes="100vw"
                 alt="{{ article.image.src.alt | escape }}"
                 class="motion-reduce"
@@ -66,6 +66,7 @@
                 {% endunless %}
                 width="{{ article.image.width }}"
                 height="{{ article.image.height }}"
+                oncontextmenu="return false;"
               >
               </a>
               {% comment %}theme-check-enable ImgLazyLoading{% endcomment %}

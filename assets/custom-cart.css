@@ -33,10 +33,19 @@
   margin-bottom:16px;
   text-decoration: none;
 }
+#MainContent .cart-font-accent.cart-item__old-price {
+  text-decoration: revert;
+}
 #MainContent .discount-block.cart-font-accent {
   font-weight: 600;
   color:var(--dark-blue);
   text-transform: none;
+}
+#MainContent .discount-block.cart-font-accent-free-framing {
+  font-weight: 100;
+  color:var(--dark-blue);
+  text-transform: none;
+  font-size: 1.3rem;
 }
 a.cart-font-accent svg {
   margin-right:10px;
@@ -67,6 +76,8 @@ a.cart-font-accent svg path {
   line-height:24px;
   font-weight:400;
   letter-spacing: normal;
+  display: flex;
+  align-items: center;
 }
 #MainContent .totals.taxes-block .totals__total {
   font-size:16px;
@@ -472,6 +483,9 @@ th.text-center {
       display:flex;
       gap:48px;
       padding:40px 64px;
+  }
+  .type-cart #MainContent {
+    justify-content: center;
   }
   .cart-items-section {
       width: 66.666667%;

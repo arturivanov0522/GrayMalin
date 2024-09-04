@@ -89,6 +89,7 @@
   .section-header {
     position: sticky; /* This is for fixing a Safari z-index issue. PR #2147 */
     margin-bottom: {{ section.settings.margin_bottom | times: 0.75 | round: 0 }}px;
+    z-index: 9;
   }
 
   @media screen and (min-width: 750px) {
@@ -315,16 +316,30 @@
       {% render 'header-search', input_id: 'Search-In-Modal', search_ds_products: search_ds_products, search_ds_collections: search_ds_collections %}
 
       {%- if shop.customer_accounts_enabled -%}
-        <a href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}" class="header__icon header__icon--account  focus-inset{% if section.settings.menu != blank %} small-hide{% endif %}">
+        <span class="header-account header__icon header__icon--account  focus-inset{% if section.settings.menu != blank %} small-hide{% endif %}" aria-haspopup="dialog">
           {% render 'icon-account' %}
-          <span class="">
-            {%- liquid
-
-                echo 'customer.account_fallback' | t
-
-            -%}
-          </span>
-        </a>
+          <div class="header-account__dropdown" role="dialog" aria-modal="true">
+            <div class="header-account__dropdown-inner">
+              {% unless customer.b2b? %}
+                <a class="link" href="/pages/jetset-rewards">{{ 'customer.rewards_page' | t }}</a>
+              {% endunless %}
+              {% if customer.b2b? and section.settings.b2b_account_url != blank %}
+                <a href="{{ section.settings.b2b_account_url }}" class="link">
+                  {{ 'customer.account_menu.account' | t }}
+                </a>
+              {% else %}
+                <a href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}" class="link">
+                  {%- if customer -%}{{ 'customer.account_menu.account' | t }}{%- else -%}{{ 'customer.log_in' | t }}{%- endif -%}
+                </a>
+              {% endif %} 
+              {%- if customer -%}                     
+                <a href="{{ routes.account_logout_url }}" class="link">
+                  {{ 'customer.log_out' | t }}
+                </a>                          
+              {%- endif -%}
+            </div>
+          </div>
+        </span>                
       {%- endif -%}
 
       {%- for block in section.blocks -%}
@@ -352,6 +367,18 @@
   </header>
 </{% if section.settings.sticky_header_type == 'none' %}div{% else %}sticky-header{% endif %}>
 {% # theme-check-enable %}
+
+{% if section.settings.secondary_announcement_bar_checkbox %}
+  <div class="secondary-announcement-bar-section" style="background-color: {{ section.settings.secondary_announcement_bar_bg_color }};">
+    <div class="announcement-bar" role="region" aria-label="Announcement" bis_skin_checked="1">
+      <a href="{{ section.settings.secondary_announcement_bar_link }}" class="announcement-bar__link link link--text focus-inset animate-arrow">
+        <div class="announcement-bar__message secondary" bis_skin_checked="1">
+          <p>{{ section.settings.secondary_announcement_bar_text }}</p>
+        </div>
+      </a>
+  </div>
+{% endif %}
+</div>
 
 {%- if settings.cart_type == "notification" -%}
   {%- render 'cart-notification', color_scheme: section.settings.color_scheme, desktop_menu_type: section.settings.menu_type_desktop -%}
@@ -517,6 +544,12 @@
   "max_blocks": 10,
   "settings": [
     {
+      "type": "text",
+      "id": "b2b_account_url",
+      "label": "B2B Account url",
+      "default": "https://shopify.com/59460780229/account/orders"
+    },
+    {
       "type": "select",
       "id": "logo_position",
       "options": [
@@ -678,6 +711,33 @@
       "default": "center",
       "label": "t:sections.header.settings.mobile_logo_position.label"
     },
+    {
+      "type": "header",
+      "content": "Secondary Announcement Bar"
+    },
+    {
+      "type": "checkbox",
+      "id": "secondary_announcement_bar_checkbox",
+      "default": true,
+      "label": "Secondary Announcement Bar Enable/Disable"
+    },
+    {
+      "type": "color",
+      "id": "secondary_announcement_bar_bg_color",
+      "default": "#E8EEF0",
+      "label": "Secondary Announcement Bar Background Color"
+    },    
+    {
+      "type": "text",
+      "id": "secondary_announcement_bar_text",
+      "default": "FREE SHIPPING ON ORDERS OVER $499",
+      "label": "Secondary Announcement Bar Text"
+    },
+    {
+      "type": "url",
+      "id": "secondary_announcement_bar_link",
+      "label": "Secondary Announcement Bar Link"
+    },    
     {
       "type": "header",
       "content": "t:sections.all.spacing"

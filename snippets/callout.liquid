@@ -1,129 +1,136 @@
 {%- assign empty_column = '' -%}
-{%- if image == blank
-    and title == blank
-    and description == blank
-    and button_text == blank
--%}
-    {%- assign empty_column = ' multicolumn-list__item--empty' -%}
+{%- if image == blank and title == blank and description == blank and button_text == blank -%}
+  {%- assign empty_column = ' multicolumn-list__item--empty' -%}
 {%- endif -%}
 
 <li
-    id="Slide-{{ section.id }}-{{ index }}"
-    class="multicolumn-list__item grid__item{{ empty_column }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
-    {% if settings.animations_reveal_on_scroll %}
-        data-cascade
-        style="--animation-order: {{ index }};"
-    {% endif %}
+  id="Slide-{{ section.id }}-{{ index }}"
+  class="multicolumn-list__item grid__item{{ empty_column }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+  {% if settings.animations_reveal_on_scroll %}
+    data-cascade
+    style="--animation-order: {{ index }};"
+  {% endif %}
 >
-    {% if button_url != blank %}
-        <a class="hidden_url" href="{{ button_url }}"></a>
-    {% endif %}
-    
-    <div class="multicolumn-card content-container">
-        {%- if image != blank -%}
-            {% assign spaced_image = true %}
-            <div class="{% if display_mobile_image and mobile_image %}desktop-img-{{ image.id | handleize }}{% endif %} multicolumn-card__image-wrapper multicolumn-card__image-wrapper--full-width multicolumn-card-spacing">
-                <div
-                    class="media media--transparent media--adapt"
-                    style="padding-bottom: {{ 1 | divided_by: highest_ratio | times: 100 }}%;"
-                >
-                    {%- liquid
-                        assign number_of_columns = columns_desktop
-                        assign number_of_columns_mobile = 1
-                        assign grid_space_desktop = number_of_columns | minus: 1 | times: settings.spacing_grid_horizontal | plus: 100 | append: 'px'
-                        assign grid_space_tablet = number_of_columns_mobile | minus: 1 | times: settings.spacing_grid_horizontal | plus: 100 | append: 'px'
-                        assign grid_space_mobile = number_of_columns_mobile | minus: 1 | times: settings.spacing_grid_horizontal | divided_by: 2 | plus: 30 | append: 'px'
-                        assign image_width = 1
-                    -%}
-                    {% capture sizes %}
-                        (min-width: {{ settings.page_width }}px) calc(({{ settings.page_width }}px - {{ grid_space_desktop }}) * {{ image_width }} /  {{ number_of_columns }}),
-                        (min-width: 990px) calc((100vw - {{ grid_space_desktop }}) * {{ image_width }} / {{ number_of_columns }}),
-                        (min-width: 750px) calc((100vw - {{ grid_space_tablet }}) * {{ image_width }} / {{ number_of_columns_mobile }}),
-                        calc((100vw - {{ grid_space_mobile }}) * {{ image_width }} / {{ number_of_columns_mobile }})
-                    {% endcapture %}
-                    {{
-                        image
-                        | image_url: width: 3200
-                        | image_tag:
-                        widths: '50, 75, 100, 150, 200, 300, 400, 500, 750, 1000, 1250, 1500, 1750, 2000, 2250, 2500, 2750, 3000, 3200',
-                        sizes: sizes,
-                        class: 'multicolumn-card__image'
-                    }}
-                </div>
-            </div>
-            {%- if display_mobile_image and mobile_image -%}
-                <div class="mobile-img-{{ mobile_image.id | handleize }} multicolumn-card__image-wrapper multicolumn-card__image-wrapper--full-width multicolumn-card-spacing">
-                    <div
-                        class="media media--transparent media--adapt"
-                        style="padding-bottom: {{ 1 | divided_by: highest_ratio | times: 100 }}%;"
-                    >
-                        {%- liquid
-                            assign number_of_columns = columns_desktop
-                            assign number_of_columns_mobile = 1
-                            assign grid_space_desktop = number_of_columns | minus: 1 | times: settings.spacing_grid_horizontal | plus: 100 | append: 'px'
-                            assign grid_space_tablet = number_of_columns_mobile | minus: 1 | times: settings.spacing_grid_horizontal | plus: 100 | append: 'px'
-                            assign grid_space_mobile = number_of_columns_mobile | minus: 1 | times: settings.spacing_grid_horizontal | divided_by: 2 | plus: 30 | append: 'px'
-                            assign image_width = 1
-                        -%}
-                        {% capture sizes %}
+  {% if button_url != blank %}
+    <a class="hidden_url" href="{{ button_url }}" aria-label="Navigate to {{ button_url }}" oncontextmenu="return false;"></a>
+  {% endif %}
+
+  <div class="multicolumn-card content-container">
+    {%- if image != blank -%}
+      {% assign spaced_image = true %}
+      <div class="{% if display_mobile_image and mobile_image %}desktop-img-{{ image.id | handleize }}{% endif %} multicolumn-card__image-wrapper multicolumn-card__image-wrapper--full-width multicolumn-card-spacing">
+        <div
+          class="media media--transparent media--adapt"
+          style="padding-bottom: {{ 1 | divided_by: highest_ratio | times: 100 }}%;"
+        >
+          {%- liquid
+            assign number_of_columns = columns_desktop
+            assign number_of_columns_mobile = 1
+            assign grid_space_desktop = number_of_columns | minus: 1 | times: settings.spacing_grid_horizontal | plus: 100 | append: 'px'
+            assign grid_space_tablet = number_of_columns_mobile | minus: 1 | times: settings.spacing_grid_horizontal | plus: 100 | append: 'px'
+            assign grid_space_mobile = number_of_columns_mobile | minus: 1 | times: settings.spacing_grid_horizontal | divided_by: 2 | plus: 30 | append: 'px'
+            assign image_width = 1
+          -%}
+          {% capture sizes %}
+              (min-width: {{ settings.page_width }}px) calc(({{ settings.page_width }}px - {{ grid_space_desktop }}) * {{ image_width }} /  {{ number_of_columns }}),
+              (min-width: 990px) calc((100vw - {{ grid_space_desktop }}) * {{ image_width }} / {{ number_of_columns }}),
+              (min-width: 750px) calc((100vw - {{ grid_space_tablet }}) * {{ image_width }} / {{ number_of_columns_mobile }}),
+              calc((100vw - {{ grid_space_mobile }}) * {{ image_width }} / {{ number_of_columns_mobile }})
+          {% endcapture %}                                        
+
+          <img
+            srcset="
+              {%- if image.width >= 165 -%}{{ image | image_url: width: 165 }} 165w,{%- endif -%}
+              {%- if image.width >= 330 -%}{{ image | image_url: width: 330 }} 330w,{%- endif -%}
+              {%- if image.width >= 535 -%}{{ image | image_url: width: 535 }} 535w,{%- endif -%}
+              {%- if image.width >= 750 -%}{{ image | image_url: width: 750 }} 750w,{%- endif -%}
+              {%- if image.width >= 1000 -%}{{ image | image_url: width: 1000 }} 1000w,{%- endif -%}
+              {%- if image.width >= 1500 -%}{{ image | image_url: width: 1500 }} 1500w,{%- endif -%}
+              {%- if image.width >= 3000 -%}{{ image | image_url: width: 3000 }} 3000w,{%- endif -%}
+              {{ image | image_url }} {{ image.width }}w
+            "
+            src="{{ image | image_url: width: 3200 }}"
+            sizes="{{ sizes }}"             
+            width="{{ image.width }}"
+            height="{{ image.height }}"
+            alt="{{ image.alt | escape }}"
+            loading="lazy"      
+            oncontextmenu="return false;"                  
+          />
+        </div>
+      </div>
+      {%- if display_mobile_image and mobile_image -%}
+        <div class="mobile-img-{{ mobile_image.id | handleize }} multicolumn-card__image-wrapper multicolumn-card__image-wrapper--full-width multicolumn-card-spacing">
+          <div
+            class="media media--transparent media--adapt"
+            style="padding-bottom: {{ 1 | divided_by: highest_ratio | times: 100 }}%;"
+          >
+            {%- liquid
+              assign number_of_columns = columns_desktop
+              assign number_of_columns_mobile = 1
+              assign grid_space_desktop = number_of_columns | minus: 1 | times: settings.spacing_grid_horizontal | plus: 100 | append: 'px'
+              assign grid_space_tablet = number_of_columns_mobile | minus: 1 | times: settings.spacing_grid_horizontal | plus: 100 | append: 'px'
+              assign grid_space_mobile = number_of_columns_mobile | minus: 1 | times: settings.spacing_grid_horizontal | divided_by: 2 | plus: 30 | append: 'px'
+              assign image_width = 1
+            -%}
+            {% capture sizes %}
                             (min-width: {{ settings.page_width }}px) calc(({{ settings.page_width }}px - {{ grid_space_desktop }}) * {{ image_width }} /  {{ number_of_columns }}),
                             (min-width: 990px) calc((100vw - {{ grid_space_desktop }}) * {{ image_width }} / {{ number_of_columns }}),
                             (min-width: 750px) calc((100vw - {{ grid_space_tablet }}) * {{ image_width }} / {{ number_of_columns_mobile }}),
                             calc((100vw - {{ grid_space_mobile }}) * {{ image_width }} / {{ number_of_columns_mobile }})
                         {% endcapture %}
-                        {{
-                            mobile_image
-                            | image_url: width: 3200
-                            | image_tag:
-                            widths: '50, 75, 100, 150, 200, 300, 400, 500, 750, 1000, 1250, 1500, 1750, 2000, 2250, 2500, 2750, 3000, 3200',
-                            sizes: sizes,
-                            class: 'multicolumn-card__image'
-                        }}
-                    </div>
-                </div>
-            {%- endif -%}
-        {%- endif -%}
-
-        <div class="multicolumn-card__info">
-            {%- if button_text != blank -%}
-                <a
-                    class="link animate-arrow"
-                    {% if button_url == blank %}
-                        role="link" aria-disabled="true"
-                    {% else %}
-                        href="{{ button_url }}"
-                    {% endif %}
-                >
-                    {{- button_text | escape -}}
-                    <span class="icon-wrap">{% render 'icon-arrow' %}</span></a
-                >
-            {%- endif -%}
-            {%- if title != blank -%}
-                <h3 class="inline-richtext">{{ title }}</h3>
-            {%- endif -%}
-            {%- if description != blank -%}
-                <div class="rte">{{ description }}</div>
-            {%- endif -%}
-
+            {{
+              mobile_image
+              | image_url: width: 3200
+              | image_tag:
+                widths: '50, 75, 100, 150, 200, 300, 400, 500, 750, 1000, 1250, 1500, 1750, 2000, 2250, 2500, 2750, 3000, 3200',
+                sizes: sizes,
+                class: 'multicolumn-card__image'
+            }}
+          </div>
         </div>
-    </div>
+      {%- endif -%}
+    {%- endif -%}
 
-    {%- if display_mobile_image and mobile_image -%}
-      <style>
+    <div class="multicolumn-card__info">
+      {%- if button_text != blank -%}
+        <a
+          class="link animate-arrow"
+          {% if button_url == blank %}
+            role="link" aria-disabled="true"
+          {% else %}
+            href="{{ button_url }}"
+          {% endif %}
+        >
+          {{- button_text | escape -}}
+          <span class="icon-wrap">{% render 'icon-arrow' %}</span></a
+        >
+      {%- endif -%}
+      {%- if title != blank -%}
+        <h3 class="inline-richtext">{{ title }}</h3>
+      {%- endif -%}
+      {%- if description != blank -%}
+        <div class="rte">{{ description }}</div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if display_mobile_image and mobile_image -%}
+    <style>
+      .desktop-img-{{ image.id | handleize }} {
+          display: block;
+      }
+      .mobile-img-{{ mobile_image.id | handleize }} {
+          display: none;
+      }
+      @media screen and (max-width: 768px) {
           .desktop-img-{{ image.id | handleize }} {
-              display: block;
+              display: none;
           }
           .mobile-img-{{ mobile_image.id | handleize }} {
-              display: none;
-          }                
-          @media screen and (max-width: 768px) {
-              .desktop-img-{{ image.id | handleize }} {
-                  display: none;
-              }
-              .mobile-img-{{ mobile_image.id | handleize }} {
-                  display: block;
-              }
+              display: block;
           }
-      </style> 
-    {%- endif -%}
+      }
+    </style>
+  {%- endif -%}
 </li>

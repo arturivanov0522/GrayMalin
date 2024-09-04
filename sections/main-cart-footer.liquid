@@ -37,30 +37,124 @@
         </cart-note>
       {%- endif -%}
 
-      <div class="cart__blocks">
+      <div class="cart__blocks">        
         {% for block in section.blocks %}
           {%- case block.type -%}
             {%- when '@app' -%}
               {% render block %}
             {%- when 'subtotal' -%}
+              {% comment %}
+              Determine what the free framing discount of the cart is for display in the UI
+              {% endcomment %}
+              {% assign cart_before_free_framing_discount = 0 %}
+              {% assign has_free_framing = false %}
+              {% for item in cart.items %}
+                {% if item.product.type == 'photography' %}
+                  {% unless item.product.tags contains 'GWP' %}
+                    {% if item.variant.compare_at_price and item.variant.compare_at_price > item.variant.price %}
+                      {% assign has_free_framing = true %}
+                      {% assign amount_to_add = item.variant.compare_at_price | times: item.quantity %}
+                      {% assign cart_before_free_framing_discount = cart_before_free_framing_discount | plus: amount_to_add %}
+                    {% else %}
+                      {% assign amount_to_add = item.variant.price | times: item.quantity %}
+                      {% assign cart_before_free_framing_discount = cart_before_free_framing_discount | plus: amount_to_add %}
+                    {% endif %}
+                  {% endunless %}
+                {% else %}
+                  {% unless item.product.tags contains 'GWP' %}
+                    {% assign amount_to_add = item.variant.price | times: item.quantity %}
+                    {% assign cart_before_free_framing_discount = cart_before_free_framing_discount | plus: amount_to_add %}
+                  {% endunless %}
+                {% endif %}
+              {% endfor %}
+              {% assign free_framing_discount = cart_before_free_framing_discount | minus: cart.total_price %}
+
+              {% comment %} What is the current cart total before any discounts  {% endcomment %}
+              {%- assign cart_total_pre_discount = cart_before_free_framing_discount -%}
+              {% comment %} Has a Friend discount been applied yet? Start logic with false value {% endcomment %}
+              {%- assign friend_discount_active = false -%}
+              {% comment %} Check all applied dicount codes and find any that are FRIENDS. Save a reference to the specific FRIENDS code currently applied {% endcomment %}
+              {%- if cart.cart_level_discount_applications.size > 0 -%}
+                {%- for discount in cart.cart_level_discount_applications -%}
+                  {%- if discount.title == 'FRIENDS' -%}
+                    {%- assign current_friend_discount_code = discount.title -%}
+                    {%- assign friend_discount_active = true -%}
+                    {% break %}
+                  {%- elsif discount.title == 'FRIENDS-2' -%}
+                    {%- assign current_friend_discount_code = discount.title -%}
+                    {%- assign friend_discount_active = true -%}
+                    {% break %}
+                  {%- elsif discount.title == 'FRIENDS-3' -%}
+                    {%- assign current_friend_discount_code = discount.title -%}
+                    {%- assign friend_discount_active = true -%}
+                    {% break %}
+                  {%- elsif discount.title == 'FRIENDS-4' -%}
+                    {%- assign current_friend_discount_code = discount.title -%}
+                    {%- assign friend_discount_active = true -%}
+                    {% break %}
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- endif -%}            
+              
+              {% comment %}
+              If one of the FRIENDS codes is active, evaluate the cart total and see if customer needs to move up or down the discount tiers based on their cart total
+              {% endcomment %}
+              {%- if friend_discount_active -%}
+                {%- if cart_total_pre_discount >= 10000 and cart_total_pre_discount < 50000 -%}
+                  {% assign friend_code_to_apply = 'FRIENDS' %}
+                  {% assign friend_code_text = 'Friends' %}
+                {%- elsif cart_total_pre_discount >= 50000 and cart_total_pre_discount < 100000 -%}
+                    {% assign friend_code_to_apply = 'FRIENDS-2' %}
+                    {% assign friend_code_text = 'Friends-20%' %}
+                {%- elsif cart_total_pre_discount >= 100000 and cart_total_pre_discount < 300000 -%}
+                  {% assign friend_code_to_apply = 'FRIENDS-3' %}
+                  {% assign friend_code_text = 'Friends-25%' %}
+                {%- elsif cart_total_pre_discount > 300000 -%}
+                  {% assign friend_code_text = 'Friends-30%' %}
+                  {% assign friend_code_to_apply = 'FRIENDS-4' %}
+                {%- else -%}
+                  {%- assign friend_discount_active = false -%}
+                {%- endif -%}
+              {%- endif -%}
+
+              {% comment %} <div>cart total before discount: {{ cart_total_pre_discount }}</div>
+              <div>is any friend code active?: {{ friend_discount_active }}</div>
+              <div>the current friend code: {{ current_friend_discount_code }}</div>
+              <div>the friend code that should apply: {{friend_code_to_apply}}</div>
+              <div>text to output: {{friend_code_text}}</div> {% endcomment %}
+
+
               <div class="js-contents subtotal-buttons" {{ block.shopify_attributes }}>
                 <div class="cart-font-accent ">{{ 'sections.cart.summary' | t }}</div>
                 <hr class="black"/>
                 <div class="totals">
                   <div class="totals__total cart-font-accent">{{ 'sections.cart.subtotal' | t }}</div>
-                  <p class="totals__total-value cart-font-accent">{{ cart.total_price | money }}</p>
+                  <p class="totals__total-value cart-font-accent">{{ cart_before_free_framing_discount | money }}</p>
                 </div>
                 
                 <div class="totals taxes-block">
                   <div class="totals__total">{{ 'sections.cart.shipping_taxes' | t }}</div>
                   <p class="">TBD</p>
                 </div>
-                <div class="totals">
+                <div class="totals">                  
                   {%- for discount in cart.cart_level_discount_applications -%}
-                    <div class="totals__total discount-block cart-font-accent">{{ discount.title }} Discount:</div>
+                    <div class="totals__total discount-block cart-font-accent">
+                      {% comment %}
+                        IF using one of the FRIENDS discount codes apply custom text
+                      {% endcomment %}
+                      {% if friend_discount_active %}{{ friend_code_text }}{% else %}{{ discount.title }}{% endif %} Discount:
+                    </div>
                     <p class="totals__total-value discount-block cart-font-accent">-{{ discount.total_allocated_amount | money }}</p>
                   {%- endfor -%}
                 </div>
+                
+                {% if has_free_framing and cart_before_free_framing_discount > cart.total_price %}
+                  <div class="totals">
+                    <div class="totals__total discount-block cart-font-accent-free-framing">{{ discount.title }} Free Framing:</div>
+                    <p class="totals__total-value discount-block cart-font-accent-free-framing">-{{free_framing_discount | money }}</p>
+                  </div>
+                {% endif %}
+
                 <hr class="black"/>
                 <div class="totals">
                   <div class="totals__total cart-font-accent">{{ 'sections.cart.estimated_total' | t }}:</div>
@@ -108,11 +202,12 @@
               </div>
 
             {%- when 'discount_code' -%}
+              
               <div class="discount-code-container">
                 <div class="cart-font-accent">{{ 'sections.cart.discount_code_title' | t }}</div>
                 <hr class="black"/>
                 <div class="disconunt-form">
-                  <input placeholder="Promotion Code" type="text" id="discount-code-input">
+                  <input placeholder="Promotion Code" type="text" id="discount-code-input" {% if friend_discount_active and friend_code_to_apply != current_friend_discount_code %}value="{{ friend_code_to_apply }}"{% endif %}>
                   <button id="discount-code-apply" title="{{ 'sections.cart.discount_code_btn' | t }}">
                     {% render 'icon-chevron-right' %}
                   </button>
@@ -121,7 +216,7 @@
                   {%- if cart.cart_level_discount_applications.size > 0 -%}
                     <ul class="discounts list-unstyled" role="list" aria-label="{{ 'customer.order.discount' | t }}">
                       {%- for discount in cart.cart_level_discount_applications -%}
-                        <li class="discounts__discount discounts__discount--position">
+                        <li class="discounts__discount discounts__discount--position" data-applied-discount="{{ discount.title }}">
                           {{ discount.title }} Applied
                           <span id="discount-code-remove" style="cursor: pointer;">x</span>
                         </li>
@@ -144,6 +239,17 @@
 <div id="cart-errors"></div>
 <script>
   document.addEventListener('DOMContentLoaded', function () {
+    const discount_code_input = document.getElementById('discount-code-input');
+    const apply_button = document.getElementById('discount-code-apply');
+
+    console.log(discount_code_input.value)
+    const friends_codes = ['FRIENDS','FRIENDS-2','FRIENDS-3','FRIENDS-4'];
+    if(friends_codes.includes(discount_code_input.value)){
+      //setTimeout(function(){
+        //location.reload();
+        apply_button.click();
+      //}, 000)
+    }
     function isIE() {
       const ua = window.navigator.userAgent;
       const msie = ua.indexOf('MSIE ');
@@ -160,6 +266,7 @@
     document.querySelector('#checkout').addEventListener('click', function (event) {
       document.querySelector('#cart').submit();
     });
+    
   });
 </script>
 

@@ -250,6 +250,26 @@ class CartItems extends HTMLElement {
           trapFocus(cartDrawerWrapper, document.querySelector('.cart-item__name'));
         }
 
+        const appliedDiscountCode = document.querySelector('[data-applied-discount]');
+        if(appliedDiscountCode && appliedDiscountCode.dataset.appliedDiscount.includes('FRIENDS')) {          
+          // Define which code to apply according to the cart total before discount
+          const cartTotalPreDiscount = parsedState.items_subtotal_price;
+          let friendCodeToApply = '';
+          if (cartTotalPreDiscount >= 10000 && cartTotalPreDiscount < 50000) {
+            friendCodeToApply = 'FRIENDS';
+          } else if (cartTotalPreDiscount >= 50000 && cartTotalPreDiscount < 100000) {
+            friendCodeToApply = 'FRIENDS-2';
+          } else if (cartTotalPreDiscount >= 100000 && cartTotalPreDiscount < 300000) {
+            friendCodeToApply = 'FRIENDS-3';
+          } else if (cartTotalPreDiscount >= 300000) {
+            friendCodeToApply = 'FRIENDS-4';
+          }
+
+          if(friendCodeToApply != '') {
+            this.applyDiscountCode(friendCodeToApply);            
+          }                      
+        }
+        
         publish(PUB_SUB_EVENTS.cartUpdate, { source: 'cart-items', cartData: parsedState, variantId: variantId });
       })
       .catch(() => {
@@ -265,6 +285,20 @@ class CartItems extends HTMLElement {
 
   applyDiscountCode(code) {
     this.querySelectorAll('.loading__spinner').forEach((overlay) => overlay.classList.remove('hidden'));
+    const cartTotalPreDiscount = parseFloat(document.querySelector('.totals__total-value').textContent.replace('$', '').replace(/,/g, ''));
+    let codeLowercase = code.toLowerCase();    
+
+    if(codeLowercase.includes('friends')) {      
+      if (cartTotalPreDiscount >= 100 && cartTotalPreDiscount < 500) {
+        code = 'FRIENDS';        
+      } else if (cartTotalPreDiscount >= 500 && cartTotalPreDiscount < 1000) {
+        code = 'FRIENDS-2';        
+      } else if (cartTotalPreDiscount >= 1000 && cartTotalPreDiscount < 3000) {
+        code = 'FRIENDS-3';        
+      } else if (cartTotalPreDiscount >= 3000) {
+        code = 'FRIENDS-4';        
+      }
+    }    
 
     fetch(`/discount/${code}?redirect=/cart`)
         .then((response) => {
@@ -272,7 +306,7 @@ class CartItems extends HTMLElement {
         })
         .then((responseText) => {
           const html = new DOMParser().parseFromString(responseText, 'text/html');
-
+          
           this.getSectionsToRender().forEach((section) => {
             let sources = html.getElementById(section.id).querySelectorAll(section.selector);
             let destinations = document.getElementById(section.id).querySelectorAll(section.selector);
@@ -392,15 +426,18 @@ class CartItems extends HTMLElement {
 
     fetch(`${routes.cart_change_url}`, { ...fetchConfig(), ...{ body } })
         .then((response) => {
-          let propsArr = itemProps;
-          let obj = '{';
-          for (let l = 0; l < propsArr.length; l++) {
-            obj = obj + '"' + propsArr[l][0] + '": ' + '"' + propsArr[l][1] + '",';
-          }
-          obj = obj.slice(0, -1);
-          obj = obj + '}';
-
-          const properties = JSON.parse(obj);
+          let properties = {};
+          if(itemProps.length > 0){
+            let propsArr = itemProps;
+            let obj = '{';
+            for (let l = 0; l < propsArr.length; l++) {
+              obj = obj + '"' + propsArr[l][0] + '": ' + '"' + propsArr[l][1] + '",';
+            }
+            obj = obj.slice(0, -1);
+            obj = obj + '}';
+            
+            const properties = JSON.parse(obj);
+          }                    
 
           const body = JSON.stringify({
             id: variantId,

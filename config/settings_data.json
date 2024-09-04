@@ -9,17 +9,19 @@
 */
 {
   "current": {
+    "enable_headless_redirect": false,
     "logo": "shopify:\/\/shop_images\/gray-malin-logo.svg",
     "logo_width": 180,
+    "favicon": "shopify:\/\/shop_images\/favicon_GM_260x260_43da1726-c289-45be-9b8b-790f77e706e4.png",
     "type_header_font": "linotype_didot_n4",
     "heading_scale": 100,
     "type_body_font": "assistant_n4",
     "body_scale": 100,
     "page_width": 1400,
     "spacing_sections": 0,
-    "spacing_grid_horizontal": 20,
+    "spacing_grid_horizontal": 16,
     "spacing_grid_vertical": 16,
-    "animations_reveal_on_scroll": true,
+    "animations_reveal_on_scroll": false,
     "animations_hover_elements": "none",
     "buttons_border_thickness": 1,
     "buttons_border_opacity": 100,
@@ -123,6 +125,12 @@
     "predictive_search_show_vendor": false,
     "predictive_search_show_price": false,
     "currency_code_enabled": false,
+    "agm_title": "Meet the Gray Malin App",
+    "agm_image": "shopify:\/\/shop_images\/app-mockup-v1_1.webp",
+    "agm_text": "<p>Introducing a digital fine art photography platform designed to transform your television into a piece of art. The Gray Malin App makes displaying art fun, affordable and accessible for everyone by allowing users to experience Gray's best-selling images on their digital media devices.<\/p><p>Enjoy a visual celebration every day with an uplifting, inspiring, and stylish collection of photographs that will transport you and allow you to escape -- from the comfort of your home. Make Every Day a Getaway® and experience the future of art.<\/p>",
+    "agm_btn_link": "#",
+    "account_header_image": "shopify:\/\/shop_images\/Most_Popular.jpg",
+    "account_header_title": "My Account",
     "cart_type": "notification",
     "show_vendor": false,
     "show_cart_note": false,
@@ -146,24 +154,31 @@
 
     ],
     "blocks": {
-      "11735689235857492391": {
-        "type": "shopify:\/\/apps\/algolia-search-and-discovery\/blocks\/autocomplete\/57bb7f86-d5fe-4d43-96ca-3953324494cf",
-        "disabled": false,
-        "settings": {
-        }
-      },
-      "8962992520437913685": {
-        "type": "shopify:\/\/apps\/yotpo-loyalty-rewards\/blocks\/loader-app-embed-block\/2f9660df-5018-4e02-9868-ee1fb88d6ccd",
-        "disabled": true,
-        "settings": {
-          "inject_modules_loader": true,
-          "inject_sdk_loader": false
-        }
-      },
       "855628211100114053": {
         "type": "shopify:\/\/apps\/klaviyo-email-marketing-sms\/blocks\/klaviyo-onsite-embed\/2632fe16-c075-4321-a88b-50b567f42507",
         "disabled": false,
         "settings": {
+        }
+      },
+      "11735689235857492391": {
+        "type": "shopify:\/\/apps\/algolia-search-and-discovery\/blocks\/autocomplete\/57bb7f86-d5fe-4d43-96ca-3953324494cf",
+        "disabled": true,
+        "settings": {
+        }
+      },
+      "10605408327587305396": {
+        "type": "shopify:\/\/apps\/eg-auto-add-to-cart\/blocks\/app-embed\/0f7d4f74-1e89-4820-aec4-6564d7e535d2",
+        "disabled": false,
+        "settings": {
+          "version": "v3"
+        }
+      },
+      "8962992520437913685": {
+        "type": "shopify:\/\/apps\/yotpo-loyalty-rewards\/blocks\/loader-app-embed-block\/2f9660df-5018-4e02-9868-ee1fb88d6ccd",
+        "disabled": false,
+        "settings": {
+          "inject_modules_loader": true,
+          "inject_sdk_loader": false
         }
       }
     },
@@ -231,6 +246,17 @@
           "button": "#2e5c7c",
           "button_label": "#ffffff",
           "secondary_button_label": "#2e5c7c",
+          "shadow": "#3e4856"
+        }
+      },
+      "transparent": {
+        "settings": {
+          "background": "rgba(0,0,0,0)",
+          "background_gradient": "",
+          "text": "#ffffff",
+          "button": "rgba(0,0,0,0)",
+          "button_label": "#ffffff",
+          "secondary_button_label": "#ffffff",
           "shadow": "#3e4856"
         }
       }

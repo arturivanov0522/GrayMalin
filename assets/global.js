@@ -962,10 +962,11 @@ customElements.define('slideshow-component', SlideshowComponent);
 class VariantSelects extends HTMLElement {
   constructor() {
     super();
-    this.addEventListener('change', this.onVariantChange);
+    this.addEventListener('change', this.onVariantChange);        
+    this.updateVariantDisplayProperty()    
   }
 
-  onVariantChange() {
+  onVariantChange() {    
     this.updateOptions();
     this.updateMasterId();
     this.toggleAddButton(true, '', false);
@@ -982,7 +983,35 @@ class VariantSelects extends HTMLElement {
       this.updateVariantInput();
       this.renderProductInfo();
       this.updateShareUrl();
-    }
+    } 
+    
+    this.updateLineItemProperties();    
+    this.updateVariantDisplayProperty()    
+  }
+
+  updateVariantDisplayProperty() {
+    const variantDisplay = document.getElementById('variant-display');
+    if(!variantDisplay) return;    
+
+    const selectedSize = this.querySelector('.option-print-size input:checked + label .name').textContent?.trim().replace(/\s+/g, ' ');
+    const selectedFrame = this.querySelector('.option-framing input:checked + label + .option-title').textContent?.trim().replace(/\s+/g, ' ');
+
+    variantDisplay.setAttribute('name', 'properties[__variant_display]');
+    variantDisplay.value = `${selectedSize}/${selectedFrame}`;    
+  }
+
+  updateLineItemProperties() {
+    if(!document.getElementById('print_only_variant_id') || !document.getElementById('variant-display')) return;
+
+    const printOnlyVariantId = document.getElementById('print_only_variant_id');    
+
+    if(this.currentVariant.option1 === 'Print Only' || this.currentVariant.option2 === 'Print Only'){
+      printOnlyVariantId.setAttribute('name', 'properties[__print_only_variant_id]');
+      printOnlyVariantId.value = this.currentVariant.id;      
+    } else {
+      printOnlyVariantId.value = '';
+      printOnlyVariantId.removeAttribute('name');
+    }     
   }
 
   updateOptions() {
@@ -1189,6 +1218,8 @@ class VariantSelects extends HTMLElement {
         const priceVal = document.getElementById(`price-${this.dataset.section}`).querySelector('.price__regular .price-item').innerHTML;
         const priceValDestination = document.querySelector('.cb-current-price');
         if (priceVal && priceValDestination) priceValDestination.innerHTML = priceVal;
+        // Updates wholesale price line item property
+        if (priceVal && document.getElementById('wholesale_price')) document.getElementById('wholesale_price').value = priceVal;
 
         const designTipDestination = document.getElementById(`design-tip-${this.dataset.section}`);
         const designTipSource = html.getElementById(
@@ -1262,6 +1293,21 @@ class VariantSelects extends HTMLElement {
           addButtonUpdated ? addButtonUpdated.hasAttribute('disabled') : true,
           window.variantStrings.soldOut
         );
+
+        // Update compare at price line item property
+        const comparePriceProperty = document.getElementById('compare_price')        
+        const originalPrice = 
+          JSON.parse(html.querySelector('s.price-item--regular').textContent.replace('$', '').replace(',', ''))
+        const finalPrice = 
+          JSON.parse(html.querySelector('.price__sale .price-item--sale').textContent.replace('NOW $', '').replace(',', ''))
+
+        if(originalPrice > finalPrice){
+          comparePriceProperty.setAttribute('name', 'properties[Free Framing]');
+          comparePriceProperty.value = `Original Price $${originalPrice.toLocaleString()}`;          
+        } else {
+          comparePriceProperty.value = '';
+          comparePriceProperty.removeAttribute('name');          
+        }
 
         publish(PUB_SUB_EVENTS.variantChange, {
           data: {
@@ -1366,7 +1412,7 @@ customElements.define('variant-selects', VariantSelects);
 
 class VariantRadios extends VariantSelects {
   constructor() {
-    super();
+    super();    
   }
 
   setInputAvailability(listOfOptions, listOfAvailableOptions) {
@@ -1400,7 +1446,7 @@ class VariantRadios extends VariantSelects {
         return checkVal;
       }
       // return Array.from(fieldset.querySelectorAll('input')).find((radio) => radio.checked).value;
-    });
+    });      
   }
 }
 

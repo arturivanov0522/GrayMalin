@@ -34,15 +34,23 @@
             "show_dynamic_checkout": false,
             "show_gift_card_recipient": true
           }
+        },
+        "pre_order_GPPtdW": {
+          "type": "pre-order",
+          "settings": {
+            "pre-order-text": "<p>Click to Pre-Order from one of the shops below:<\/p>"
+          }
         }
       },
       "block_order": [
         "title",
         "price",
         "variant_picker",
-        "buy_buttons"
+        "buy_buttons",
+        "pre_order_GPPtdW"
       ],
       "settings": {
+        "enable_pdp_announcement": true,
         "enable_sticky_info": true,
         "color_scheme": "background-1",
         "media_size": "large",
@@ -50,7 +58,7 @@
         "media_fit": "contain",
         "gallery_layout": "thumbnail_slider",
         "media_position": "left",
-        "image_zoom": "lightbox",
+        "image_zoom": true,
         "mobile_thumbnails": "hide",
         "hide_variants": true,
         "enable_video_looping": false,
@@ -63,6 +71,16 @@
       "settings": {
       }
     },
+    "custom_liquid_7geipN": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "settings": {
+        "custom_liquid": "<script src=\"https:\/\/cdn.dashhudson.com\/web\/js\/product-carousel-embed.js\" type=\"text\/javascript\" data-name=\"dhproduct-carousel\" data-id=\"17610\" data-id-type=\"brand_id\" data-row-size=\"4\" data-gap-size=\"4\" data-mobile-row-size=\"4\" data-mobile-gap-size=\"2\" data-call-to-action=\"shop_now\"data-autoplay=\"true\"><\/script>",
+        "color_scheme": "",
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
     "the-graymalin-difference": {
       "type": "the-graymalin-difference",
       "blocks": {
@@ -70,7 +88,7 @@
           "type": "item",
           "settings": {
             "title": "<p>GRAY MALIN SIGNATURE<\/p>",
-            "image": "shopify:\/\/shop_images\/gm-difference-01-v1_9f7b2baf-546b-437d-a45a-3ea7281ad086.webp",
+            "image": "shopify:\/\/shop_images\/gm-difference-01-v1.webp",
             "show_mobile": false
           }
         },
@@ -108,7 +126,6 @@
       "settings": {
         "headline": "THE",
         "headline2": "Difference",
-        "image": "shopify:\/\/shop_images\/logo-malin.svg",
         "description": "When you order from Gray Malin, you receive a piece that stands the test of time.",
         "footer_text": "QUESTIONS ABOUT FRAMING?",
         "footer_link": "Visit our information page.",
@@ -207,6 +224,7 @@
   "order": [
     "main",
     "product-tabs",
+    "custom_liquid_7geipN",
     "the-graymalin-difference",
     "related-products",
     "favorite_products_NiycMf"

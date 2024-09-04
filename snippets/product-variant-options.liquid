@@ -24,64 +24,173 @@
   assign product_form_id = 'product-form-' | append: section.id
 -%}
 
-{%- for value in option.values -%}
-  {%- liquid
-    assign option_disabled = true
 
-    for option1_name in variants_option1_arr
-      case option.position
-        when 1
-          if variants_option1_arr[forloop.index0] == value and variants_available_arr[forloop.index0]
-            assign option_disabled = false
-          endif
-        when 2
-          if option1_name == product.selected_or_first_available_variant.option1 and variants_option2_arr[forloop.index0] == value and variants_available_arr[forloop.index0]
-            assign option_disabled = false
-          endif
-        when 3
-          if option1_name == product.selected_or_first_available_variant.option1 and variants_option2_arr[forloop.index0] == product.selected_or_first_available_variant.option2 and variants_option3_arr[forloop.index0] == value and variants_available_arr[forloop.index0]
-            assign option_disabled = false
-          endif
-      endcase
-    endfor
-  -%}
+{% if product.options contains 'Pillow Types' %}
+  <script src="{{ 'custom-variants.js' | asset_url }}" defer="defer"></script>
 
-  {%- if block.settings.picker_type == 'button' -%}
-    <input
-      type="radio"
-      id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
-      name="{{ option.name }}"
-      value="{{ value | escape }}"
-      form="{{ product_form_id }}"
-      {% if option.selected_value == value %}
-        checked
-      {% endif %}
-      {% if option_disabled %}
-        class="disabled"
-      {% endif %}
-    >
-    <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}">
-      {%- assign title_downcased = product.title | downcase -%}
-      {%- if title_downcased contains 'pillow' and option.name == 'Pillow Types' -%}
-        {{- value | remove: '(Poly Insert)' | remove: '(Feather Insert)' | remove: 'Outdoor' | remove: 'Indoor' -}}
-      {%- else -%}
-        {{ value -}}
-      {%- endif -%}
-      <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
-    </label>
-  {%- elsif block.settings.picker_type == 'dropdown' -%}
-    {%- assign product_type = product.type | handleize -%}
-    <option
-      value="{{ value | escape }}"
-      {% if option.selected_value == value and product_type != 'gift-cards' %}
-        selected="selected"
-      {% endif %}
-    >
-      {% if option_disabled -%}
-        {{- 'products.product.value_unavailable' | t: option_value: value -}}
-      {%- else -%}
-        {{- value -}}
-      {%- endif %}
-    </option>
-  {%- endif -%}
-{%- endfor -%}
+  {%- assign list_of_material = '' -%}
+  {%- assign list_of_size = '' -%}
+
+  {%- for value in option.values -%}
+    {%- liquid
+      assign option_disabled = true
+
+      for option1_name in variants_option1_arr
+        case option.position
+          when 1
+            if variants_option1_arr[forloop.index0] == value and variants_available_arr[forloop.index0]
+              assign option_disabled = false
+            endif
+          when 2
+            if option1_name == product.selected_or_first_available_variant.option1 and variants_option2_arr[forloop.index0] == value and variants_available_arr[forloop.index0]
+              assign option_disabled = false
+            endif
+          when 3
+            if option1_name == product.selected_or_first_available_variant.option1 and variants_option2_arr[forloop.index0] == product.selected_or_first_available_variant.option2 and variants_option3_arr[forloop.index0] == value and variants_available_arr[forloop.index0]
+              assign option_disabled = false
+            endif
+        endcase
+      endfor
+    -%}
+    {%- if block.settings.picker_type == 'button' -%}
+
+      <input
+        type="radio"
+        id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+        name="{{ option.name }}"
+        value="{{ value | escape }}"
+        data-fabric="{{ value | remove: 'Polyester' | remove: 'Indoor' | remove: '(Feather Insert)' | remove: '(Poly Insert)' | strip | split: ' ' | first | handleize }}"
+        data-size="{{ value | remove: 'Polyester' | remove: 'Indoor' | remove: '(Feather Insert)' | remove: '(Poly Insert)' | strip | split: ' ' | last | handleize }}"
+        form="{{ product_form_id }}"
+        {% if option.selected_value == value %}
+          checked
+        {% endif %}
+        {% if option_disabled %}
+          class="disabled"
+        {% endif %}
+      >      
+
+      {%- assign val_split = value | split: ' ' -%}
+      {%- assign first_part = val_split[0] -%}
+      {%- assign second_part = val_split[1] -%}
+      {%- assign third_part = val_split[2] -%}
+      {%- assign fourth_part = val_split[3] -%}
+      {%- assign fifth_part = val_split[4] -%}
+      {%- assign combined = first_part | append: ' ' | append: second_part -%}
+      
+      {% unless list_of_material contains combined %}
+        {%- assign list_of_material = list_of_material | append: combined | append: '|' -%}
+      {% endunless %}    
+
+      {% unless list_of_size contains third_part %}
+        {%- assign list_of_size = list_of_size | append: third_part | append: '|' -%}
+      {% endunless %}       
+
+    {%- elsif block.settings.picker_type == 'dropdown' -%}
+      {%- assign product_type = product.type | handleize -%}
+      <option
+        value="{{ value | escape }}"
+        {% if option.selected_value == value and product_type != 'gift-cards' %}
+          selected="selected"
+        {% endif %}
+      >
+        {% if option_disabled -%}
+          {{- 'products.product.value_unavailable' | t: option_value: value -}}
+        {%- else -%}
+          {{- value -}}
+        {%- endif %}
+      </option>
+    {%- endif -%}
+  {%- endfor -%}
+
+  <div class="custom-options">
+    <div class="custom-option-label form__label">Select Fabric:</div>
+    {% assign list_of_material_split = list_of_material | split: '|' %}
+    <div class="custom-options-flex">
+      {% for material in list_of_material_split %}
+        <button data-fabric="{{ material | remove: 'Indoor' | remove: 'Polyester' | handleize }}" class="custom-option__trigger--fabric{% if forloop.first %} selected{% endif %}">{{ material | remove: 'Indoor' | remove: 'Polyester' }}</button>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="custom-options">
+    <div class="custom-option-label form__label">Select Size:</div>
+    {% assign list_of_size_split = list_of_size | split: '|' %}
+    <div class="custom-options-flex">
+      {% for size in list_of_size_split %}                        
+        <button data-size="{{ size | handleize }}" class="custom-option__trigger--size{% if forloop.first %} selected{% endif %}">{{ size }}</button>
+      {% endfor %}
+    </div>
+  </div>  
+
+{% else %}
+
+  {%- for value in option.values -%}
+    {%- liquid
+      assign option_disabled = true
+
+      for option1_name in variants_option1_arr
+        case option.position
+          when 1
+            if variants_option1_arr[forloop.index0] == value and variants_available_arr[forloop.index0]
+              assign option_disabled = false
+            endif
+          when 2
+            if option1_name == product.selected_or_first_available_variant.option1 and variants_option2_arr[forloop.index0] == value and variants_available_arr[forloop.index0]
+              assign option_disabled = false
+            endif
+          when 3
+            if option1_name == product.selected_or_first_available_variant.option1 and variants_option2_arr[forloop.index0] == product.selected_or_first_available_variant.option2 and variants_option3_arr[forloop.index0] == value and variants_available_arr[forloop.index0]
+              assign option_disabled = false
+            endif
+        endcase
+      endfor
+    -%}
+    {%- if block.settings.picker_type == 'button' -%}
+
+      <input
+        type="radio"
+        id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+        name="{{ option.name }}"
+        value="{{ value | escape }}"
+        form="{{ product_form_id }}"
+        {% if option.selected_value == value %}
+          checked
+        {% endif %}
+        {% if option_disabled %}
+          class="disabled"
+        {% endif %}
+      >
+      <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}">
+        {%- assign title_downcased = product.title | downcase -%}
+        {%- if title_downcased contains 'pillow' and option.name == 'Pillow Types' -%}
+          {{- value | remove: '(Poly Insert)' | remove: '(Feather Insert)' | remove: 'Polyester' | remove: 'Indoor' -}}
+        {%- else -%}
+          {{ value -}}
+        {%- endif -%}
+        <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
+      </label>
+
+    {%- elsif block.settings.picker_type == 'dropdown' -%}
+      {%- assign product_type = product.type | handleize -%}
+      <option
+        value="{{ value | escape }}"
+        {% if option.selected_value == value and product_type != 'gift-cards' %}
+          selected="selected"
+        {% endif %}
+      >
+        {% if option_disabled -%}
+          {{- 'products.product.value_unavailable' | t: option_value: value -}}
+        {%- else -%}
+          {{- value -}}
+        {%- endif %}
+      </option>
+    {%- endif -%}
+  {%- endfor -%}
+
+{% endif %}
+
+
+
+
+

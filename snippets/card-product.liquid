@@ -34,26 +34,48 @@
     if ratio == 0 or ratio == null
       assign ratio = 1
     endif
-    if vertical_image 
+    if vertical_image
       assign vertical_image = true
     endif
 
     assign is_private = false
 
     for module_metafield in card_product.metafields['Product Module Data']
-        assign module_value = module_metafield.last | downcase
-        if module_value contains 'private'
-            assign is_private = true
-        endif
+      assign module_value = module_metafield.last | downcase
+      if module_value contains 'private'
+        assign is_private = true
+      endif
     endfor
 
     for module_metafield in card_product.metafields['Series Data']
-        assign module_value = module_metafield.last | downcase
-        if module_value contains 'private'
-            assign is_private = true
-        endif
+      assign module_value = module_metafield.last | downcase
+      if module_value contains 'private'
+        assign is_private = true
+      endif
     endfor
+
+    assign arrangement = 'default'
+    if card_product.metafields['Photography Data']['Panel Arrangement']
+        assign arrangement = card_product.metafields['Photography Data']['Panel Arrangement']
+    endif
   -%}
+
+  {% assign isWholesaleCustomer = false %}
+  {% if customer and customer.b2b? %}
+    {% assign isWholesaleCustomer = true %}
+  {% endif %}
+
+  {% assign productClass = '' %}
+
+  {% if isWholesaleCustomer %}
+    {% unless card_product.tags contains 'Wholesale Only' or card_product.tags contains 'Wholesale Products' %}
+      {% assign productClass = 'non-wholesale-cart-button' %}
+    {% endunless %}
+  {% else %}
+    {% if card_product.tags contains 'Wholesale Only'%}
+      {% assign productClass = 'wholesale-cart-button' %}
+    {% endif %}
+  {% endif %}
 
   <div class="card-wrapper cb-product-card product-card-wrapper underline-links-hover {% if is_private %} private {% endif %} {% if vertical_image %}product-vertical vertical-type-{{ arrangement }} {% else %}horizontal-type-{{ arrangement }} {% endif %} ">
     <div
@@ -65,6 +87,7 @@
         {% if extend_height %} card--extend-height{% endif %}
         {% if card_product.featured_media == nil and settings.card_style == 'card' %} ratio{% endif %}
         {% if horizontal_class %} card--horizontal{% endif %}
+         {{ productClass }}
       "
       style="--ratio-percent: {{ 1 | divided_by: ratio | times: 100 }}%;"
     >
@@ -72,14 +95,13 @@
         class="card__inner {% if settings.card_style == 'standard' %}color-{{ settings.card_color_scheme }} gradient{% endif %}{% if card_product.featured_media or settings.card_style == 'standard' %} sratio{% endif %}"
         style="--ratio-percent: {{ 1 | divided_by: ratio | times: 100 }}%;"
       >
-        <a class="hidden_url" href="{{ card_product.url }}"></a>
+        <a class="hidden_url" href="{{ card_product.url }}" aria-label="Navigate to {{ card_product.url }}" oncontextmenu="return false;"></a>
 
         {%- case arrangement -%}
           {%- when 'default' -%}
             {%- if card_product.images.size > 0 -%}
               <div class="card__media{% if image_shape and image_shape != 'default' %} shape--{{ image_shape }} color-{{ settings.card_color_scheme }} gradient{% endif %}">
                 <div class="media media--transparent media--hover-effect">
-
                   {%- assign iterator = 1 -%}
                   {%- for card_image in card_product.images -%}
                     {%- if iterator <= 2 -%}
@@ -92,27 +114,35 @@
                         endif
                       -%}
 
+                      {%- if card_product.type == 'photography' -%}
+                        {%- assign show_secondary_image = false -%}
+                      {%- endif -%}
+
                       {%- if insert -%}
                         <img
-                          srcset="{%- if card_image.width >= 165 -%}{{ card_image | image_url: width: 165 }} 165w,{%- endif -%}
-                          {%- if card_image.width >= 360 -%}{{ card_image | image_url: width: 360 }} 360w,{%- endif -%}
-                          {%- if card_image.width >= 533 -%}{{ card_image | image_url: width: 533 }} 533w,{%- endif -%}
-                          {%- if card_image.width >= 720 -%}{{ card_image | image_url: width: 720 }} 720w,{%- endif -%}
-                          {%- if card_image.width >= 940 -%}{{ card_image | image_url: width: 940 }} 940w,{%- endif -%}
-                          {%- if card_image.width >= 1066 -%}{{ card_image | image_url: width: 1066 }} 1066w,{%- endif -%}
-                          {{ card_image | image_url }} {{ card_image.width }}w"
+                          srcset="
+                            {%- if card_image.width >= 165 -%}{{ card_image | image_url: width: 165 }} 165w,{%- endif -%}
+                            {%- if card_image.width >= 360 -%}{{ card_image | image_url: width: 360 }} 360w,{%- endif -%}
+                            {%- if card_image.width >= 533 -%}{{ card_image | image_url: width: 533 }} 533w,{%- endif -%}
+                            {%- if card_image.width >= 720 -%}{{ card_image | image_url: width: 720 }} 720w,{%- endif -%}
+                            {%- if card_image.width >= 940 -%}{{ card_image | image_url: width: 940 }} 940w,{%- endif -%}
+                            {%- if card_image.width >= 1066 -%}{{ card_image | image_url: width: 1066 }} 1066w,{%- endif -%}
+                            {%- if card_image.width >= 2048 -%}{{ card_image | image_url: width: 2048 }} 2048w,{%- endif -%}
+                            {%- if card_image.width >= 3840 -%}{{ card_image | image_url: width: 3840 }} 3840w,{%- endif -%}
+                            {{ card_image | image_url }} {{ card_image.width }}w
+                          "
                           src="{{ card_image | image_url: width: 533 }}"
                           sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
-                          alt="{{ card_image.alt | escape }}"
+                          alt="{{ card_image.alt | escape | prepend: 'Product image for '}}"
                           class="motion-reduce"
                           {% unless lazy_load == false %}
                             loading="lazy"
                           {% endunless %}
                           width="{{ card_image.width }}"
                           height="{{ card_image.height }}"
+                          oncontextmenu="return false;"
                         >
                       {%- endif -%}
-
                     {%- else -%}
                       {%- break -%}
                     {%- endif -%}
@@ -129,13 +159,17 @@
                 <div class="card__media{% if image_shape and image_shape != 'default' %} shape--{{ image_shape }} color-{{ settings.card_color_scheme }} gradient{% endif %}">
                   <div class="media media--transparent media--hover-effect">
                     <img
-                      srcset="{%- if card_image.width >= 165 -%}{{ card_image | image_url: width: 165 }} 165w,{%- endif -%}
-                      {%- if card_image.width >= 360 -%}{{ card_image | image_url: width: 360 }} 360w,{%- endif -%}
-                      {%- if card_image.width >= 533 -%}{{ card_image | image_url: width: 533 }} 533w,{%- endif -%}
-                      {%- if card_image.width >= 720 -%}{{ card_image | image_url: width: 720 }} 720w,{%- endif -%}
-                      {%- if card_image.width >= 940 -%}{{ card_image | image_url: width: 940 }} 940w,{%- endif -%}
-                      {%- if card_image.width >= 1066 -%}{{ card_image | image_url: width: 1066 }} 1066w,{%- endif -%}
-                      {{ card_image | image_url }} {{ card_image.width }}w"
+                      srcset="
+                        {%- if card_image.width >= 165 -%}{{ card_image | image_url: width: 165 }} 165w,{%- endif -%}
+                        {%- if card_image.width >= 360 -%}{{ card_image | image_url: width: 360 }} 360w,{%- endif -%}
+                        {%- if card_image.width >= 533 -%}{{ card_image | image_url: width: 533 }} 533w,{%- endif -%}
+                        {%- if card_image.width >= 720 -%}{{ card_image | image_url: width: 720 }} 720w,{%- endif -%}
+                        {%- if card_image.width >= 940 -%}{{ card_image | image_url: width: 940 }} 940w,{%- endif -%}
+                        {%- if card_image.width >= 1066 -%}{{ card_image | image_url: width: 1066 }} 1066w,{%- endif -%}
+                        {%- if card_image.width >= 2048 -%}{{ card_image | image_url: width: 2048 }} 2048w,{%- endif -%}
+                        {%- if card_image.width >= 3840 -%}{{ card_image | image_url: width: 3840 }} 3840w,{%- endif -%}
+                        {{ card_image | image_url }} {{ card_image.width }}w
+                      "
                       src="{{ card_image | image_url: width: 533 }}"
                       sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
                       alt="{{ card_image.alt | escape }}"
@@ -159,13 +193,17 @@
                 <div class="card__media{% if image_shape and image_shape != 'default' %} shape--{{ image_shape }} color-{{ settings.card_color_scheme }} gradient{% endif %}">
                   <div class="media media--transparent media--hover-effect">
                     <img
-                      srcset="{%- if card_image.width >= 165 -%}{{ card_image | image_url: width: 165 }} 165w,{%- endif -%}
-                      {%- if card_image.width >= 360 -%}{{ card_image | image_url: width: 360 }} 360w,{%- endif -%}
-                      {%- if card_image.width >= 533 -%}{{ card_image | image_url: width: 533 }} 533w,{%- endif -%}
-                      {%- if card_image.width >= 720 -%}{{ card_image | image_url: width: 720 }} 720w,{%- endif -%}
-                      {%- if card_image.width >= 940 -%}{{ card_image | image_url: width: 940 }} 940w,{%- endif -%}
-                      {%- if card_image.width >= 1066 -%}{{ card_image | image_url: width: 1066 }} 1066w,{%- endif -%}
-                      {{ card_image | image_url }} {{ card_image.width }}w"
+                      srcset="
+                        {%- if card_image.width >= 165 -%}{{ card_image | image_url: width: 165 }} 165w,{%- endif -%}
+                        {%- if card_image.width >= 360 -%}{{ card_image | image_url: width: 360 }} 360w,{%- endif -%}
+                        {%- if card_image.width >= 533 -%}{{ card_image | image_url: width: 533 }} 533w,{%- endif -%}
+                        {%- if card_image.width >= 720 -%}{{ card_image | image_url: width: 720 }} 720w,{%- endif -%}
+                        {%- if card_image.width >= 940 -%}{{ card_image | image_url: width: 940 }} 940w,{%- endif -%}
+                        {%- if card_image.width >= 1066 -%}{{ card_image | image_url: width: 1066 }} 1066w,{%- endif -%}
+                        {%- if card_image.width >= 2048 -%}{{ card_image | image_url: width: 2048 }} 2048w,{%- endif -%}
+                        {%- if card_image.width >= 3840 -%}{{ card_image | image_url: width: 3840 }} 3840w,{%- endif -%}
+                        {{ card_image | image_url }} {{ card_image.width }}w
+                      "
                       src="{{ card_image | image_url: width: 533 }}"
                       sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
                       alt="{{ card_image.alt | escape }}"
@@ -181,7 +219,6 @@
               {%- endif -%}
               {%- assign iterator = iterator | plus: 1 -%}
             {%- endfor -%}
-
         {%- endcase -%}
       </div>
 
@@ -205,25 +242,25 @@
         </div>
 
         <div class="card__information">
-          <h3
+          <div
             class="card__heading{% if card_product.featured_media or settings.card_style == 'standard' %} h5{% endif %}"
             {% if card_product.featured_media or settings.card_style == 'card' %}
               id="title-{{ section_id }}-{{ card_product.id }}"
             {% endif %}
           >
-             <a
+            <a
               href="{{ card_product.url }}"
               id="CardLink-{{ section_id }}-{{ card_product.id }}"
               class="full-unstyled-link"
               aria-labelledby="CardLink-{{ section_id }}-{{ card_product.id }} Badge-{{ section_id }}-{{ card_product.id }}"
             >
               {{ card_product.title | escape }}
-            </a>  
-          </h3>
+            </a>
+          </div>
 
           <div class="vendor-block">
-            {%- if card_product.metafields["Series Data"]["Series Name"] != blank -%}
-              {%- assign sn = card_product.metafields["Series Data"]["Series Name"] | split: '|' -%}
+            {%- if card_product.metafields['Series Data']['Series Name'] != blank -%}
+              {%- assign sn = card_product.metafields['Series Data']['Series Name'] | split: '|' -%}
               {{ sn[0] }}
             {%- endif -%}
           </div>
@@ -292,11 +329,16 @@
                           endif
 
                           if is_private
-                              assign url = 'private-' | append: url
-                              assign url_ns = 'private-' | append: url_ns
+                            assign url = 'private-' | append: url
+                            assign url_ns = 'private-' | append: url_ns
                           endif
                         -%}
-                        <button class="cb-swatch-item {{ option_value_downcase }}-frame" data-url="{{ url |  asset_url }}" data-url-ns="{{ url_ns |  asset_url }}"></button>
+                        <button
+                          class="cb-swatch-item {{ option_value_downcase }}-frame"
+                          data-url="{{ url |  asset_url }}"
+                          data-url-ns="{{ url_ns |  asset_url }}"
+                          aria-label="{{ option_value_downcase }} frame"
+                        ></button>
                       {%- endfor -%}
                     </div>
                   {%- else -%}
@@ -319,11 +361,16 @@
                           endif
 
                           if is_private
-                              assign url = 'private-' | append: url
-                              assign url_ns = 'private-' | append: url_ns
+                            assign url = 'private-' | append: url
+                            assign url_ns = 'private-' | append: url_ns
                           endif
                         -%}
-                        <button class="cb-swatch-item {{ option_value_downcase }}-frame"  data-url="{{ url |  asset_url }}" data-url-ns="{{ url_ns |  asset_url }}"></button>
+                        <button
+                          class="cb-swatch-item {{ option_value_downcase }}-frame"
+                          data-url="{{ url |  asset_url }}"
+                          data-url-ns="{{ url_ns |  asset_url }}"
+                          aria-label="{{ option_value_downcase }} frame"
+                        ></button>
                       {%- endfor -%}
                     </div>
                   {%- endif -%}
@@ -351,8 +398,20 @@
                       aria-labelledby="{{ product_form_id }}-submit title-{{ section_id }}-{{ card_product.id }}"
                       data-product-url="{{ card_product.url }}"
                     >
-                      {% comment %} {{ 'products.product.choose_options' | t }} {% endcomment %}
-                      Quick Shop
+                      {% if isWholesaleCustomer %}
+                        {% if card_product.tags contains 'Wholesale Only' or card_product.tags contains 'Wholesale Products' %}
+                          Quick Shop
+                        {% else %}
+                          Not Available
+                        {% endif %}
+                      {% else %}
+                        {% if card_product.tags contains 'Wholesale Only' %}
+                          Not Available
+                        {% else %}
+                          Quick Shop
+                        {% endif %}
+                      {% endif %}
+
                       {%- if horizontal_quick_add -%}
                         <span class="icon-wrap">{% render 'icon-arrow' %}</span>
                       {%- endif -%}
@@ -373,9 +432,12 @@
                         class="quick-add-modal__toggle"
                         aria-label="{{ 'accessibility.close' | t }}"
                       >
-                         {% render 'icon-close' %}
+                        {% render 'icon-close' %}
                       </button>
-                      <div id="QuickAddInfo-{{ card_product.id }}" class="product-frame quick-add-modal__content-info"></div>
+                      <div
+                        id="QuickAddInfo-{{ card_product.id }}"
+                        class="product-frame quick-add-modal__content-info"
+                      ></div>
                     </div>
                   </quick-add-modal>
                 {%- else -%}
@@ -411,7 +473,19 @@
                       >
                         <span>
                           {%- if card_product.selected_or_first_available_variant.available -%}
-                            {{ 'products.product.add_to_cart' | t }}
+                            {% if isWholesaleCustomer %}
+                              {% if card_product.tags contains 'Wholesale Only' or card_product.tags contains 'Wholesale Products' %}
+                                Quick Shop
+                              {% else %}
+                                Not Available
+                              {% endif %}
+                            {% else %}
+                              {% if card_product.tags contains 'Wholesale Only' %}
+                                Not Available
+                              {% else %}
+                                Quick Shop
+                              {% endif %}
+                            {% endif %}
                           {%- else -%}
                             {{ 'products.product.sold_out' | t }}
                           {%- endif -%}
@@ -429,11 +503,21 @@
                 {%- endif -%}
               </div>
             {%- endif -%}
-
           </div>
           <!-- end card-footer -->
         </div>
-       
+
+        {% if customer %}
+          {% if card_product.tags contains 'Wholesale Only' %}
+            {% unless customer.b2b? %}
+              <p class="wholesale-tag">Wholesale Only</p>
+            {% endunless %}
+          {% elsif customer.b2b? %}
+            {% unless card_product.tags contains 'Wholesale Only' %}
+            {% endunless %}
+          {% endif %}
+        {% endif %}
+
         <div class="card__badge {{ settings.badge_position }}">
           {%- if card_product.available == false -%}
             <span
@@ -481,11 +565,9 @@
       <div class="card__content">
         <div class="card__information">
           <h3 class="card__heading card__heading--placeholder{% if settings.card_style == 'standard' %} h5{% endif %}">
-
             <a role="link" aria-disabled="true" class="full-unstyled-link">
               {{ 'onboarding.product_title' | t }}
             </a>
-
           </h3>
           <div class="vendor-block">
             {%- if show_vendor -%}

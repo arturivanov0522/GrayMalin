@@ -14,29 +14,49 @@
     "announcement-bar": {
       "type": "announcement-bar",
       "blocks": {
+        "announcement_YjYFhP": {
+          "type": "announcement",
+          "disabled": true,
+          "settings": {
+            "text": "<p>Welcome to our store<\/p>",
+            "link": ""
+          }
+        },
         "announcement-bar-0": {
           "type": "announcement",
           "settings": {
-            "text": "<p>SUBSCRIBE & ENJOY 20% OFF FIRST ART PURCHASE<\/p>",
+            "text": "<p>LAST CHANCE: FREE FRAMING & GROUND SHIPPING<\/p>",
             "link": "https:\/\/www.graymalin.com\/most-popular"
+          }
+        },
+        "announcement_7gWH8j": {
+          "type": "announcement",
+          "disabled": true,
+          "settings": {
+            "text": "<p>Welcome to our store<\/p>",
+            "link": ""
           }
         }
       },
       "block_order": [
-        "announcement-bar-0"
+        "announcement_YjYFhP",
+        "announcement-bar-0",
+        "announcement_7gWH8j"
       ],
       "settings": {
-        "announcement_bar_enable": false,
+        "announcement_bar_enable": true,
         "announcement_bar_type": "general",
         "announcement_bar_background": "color",
         "color": "#e8eef0",
         "color_scheme": "scheme-83f49eef-ed08-43cc-954f-39ff709c596b",
-        "show_line_separator": false,
+        "show_line_separator": true,
         "show_social": false,
         "auto_rotate": false,
         "change_slides_speed": 5,
         "enable_country_selector": false,
-        "enable_language_selector": false
+        "enable_language_selector": false,
+        "target_datetime": "",
+        "countdown_text": ""
       }
     },
     "header": {
@@ -47,49 +67,63 @@
           "settings": {
             "menu_title": "New",
             "menu": "trending",
-            "title": "DOGS OF ASPEN",
+            "image": "shopify:\/\/shop_images\/Harbour_Town_Lighthouse_and_Golf_Course_Hilton_Head_South_Carolina_akjfux_337bcd34-c4fd-44c4-8429-8d79bfaba7b8.jpg",
+            "title": "SOUTH CAROLINA PHOTOGRAPHY",
             "link_label": "Shop Series",
-            "link": "shopify:\/\/collections\/dogs-of-aspen"
+            "link": "shopify:\/\/collections\/south-carolina"
           }
         },
         "column_KV4nwV": {
           "type": "column",
           "settings": {
-            "menu_title": "Best Sellers",
+            "menu_title": "Photography",
             "menu": "trending",
-            "image": "shopify:\/\/shop_images\/Dogs.webp",
+            "image": "shopify:\/\/shop_images\/the_15minute_i_am_busy_workout_7e9f1b9f-7e6f-4d3d-ab3a-027b315f6843.jpg",
+            "title": "UP AND AWAY COLLECTION",
+            "link_label": "Shop Now",
+            "link": "shopify:\/\/collections\/up-and-away-1"
+          }
+        },
+        "column_BhxR8q": {
+          "type": "column",
+          "settings": {
+            "menu_title": "Products",
+            "menu": "",
+            "image": "shopify:\/\/shop_images\/coastal_book_eb94f5be-33db-48fc-85ef-1d709c60889a.jpg",
             "title": "Column",
-            "link_label": "Explore more",
-            "link": "shopify:\/\/collections\/test-collection"
+            "link_label": "Pre Order Now",
+            "link": "#"
           }
         },
         "menu_g9DLc8": {
           "type": "menu",
           "settings": {
-            "mobile-drawer-bottom-menu": "mobile-drawer-dottom-menu"
+            "mobile-drawer-bottom-menu": ""
           }
         },
         "search_ds_collections_JA3crY": {
           "type": "search_ds_collections",
           "settings": {
-            "search_ds_collections": "search-default-state-collections"
+            "search_ds_collections": "search-default-collections"
           }
         },
         "search_ds_products_mHRDbp": {
           "type": "search_ds_products",
           "settings": {
-            "search_ds_products": "search-default-state-products"
+            "search_ds_products": "search-default-products"
           }
         }
       },
       "block_order": [
         "column_QKXayg",
         "column_KV4nwV",
+        "column_BhxR8q",
         "menu_g9DLc8",
         "search_ds_collections_JA3crY",
         "search_ds_products_mHRDbp"
       ],
       "settings": {
+        "b2b_account_url": "https:\/\/shopify.com\/59460780229\/account\/orders",
         "logo_position": "middle-left",
         "hide_subnavigation": false,
         "is_wholesale": false,
@@ -103,6 +137,10 @@
         "enable_country_selector": false,
         "enable_language_selector": false,
         "mobile_logo_position": "center",
+        "secondary_announcement_bar_checkbox": false,
+        "secondary_announcement_bar_bg_color": "#e8eef0",
+        "secondary_announcement_bar_text": "GIFT WITH ART PURCHASE",
+        "secondary_announcement_bar_link": "shopify:\/\/collections\/most-popular",
         "margin_bottom": 0,
         "padding_top": 0,
         "padding_bottom": 0
