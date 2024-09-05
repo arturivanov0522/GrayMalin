@@ -29,8 +29,8 @@ class FilterDrawer extends HTMLElement {
         submenu.classList.remove('submenu__two-columns');
       }
     
-      // Add show more button if more than 12 items
-      if (submenu.querySelectorAll('li').length > 12) {
+      // Add show more button if more than 16 items
+      if (submenu.querySelectorAll('li').length > 16) {
         if (!submenu.querySelector('.show-more-button')) {
           const showMoreBtn = document.createElement('li');
           showMoreBtn.textContent = 'Show More';
@@ -55,6 +55,11 @@ class FilterDrawer extends HTMLElement {
       this.detailsContainer.querySelector('[tabindex="-1"]'),
       this.detailsContainer.querySelector('input:not([type="hidden"])')
     );
+
+    const firstFacetDetail = this.querySelector('.mobile-facets__details');
+    if (firstFacetDetail) {
+      firstFacetDetail.setAttribute('open', '');
+    }
   }
 
   close(focusToggle = true) {
