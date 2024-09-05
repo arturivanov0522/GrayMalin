@@ -280,10 +280,13 @@
                           <facet-remove class="active-facets__button-wrapper active-list-js" style="display:none;">
                             <a
                               href="{{ collection.url }}"
-                              class=""
                               class="active-facets__button-remove underlined-link active-facets__button active-facets__button--light"
                             >
-                              <span class="active-facets__button-inner button button--tertiary">{{ 'products.facets.clear_all' | t }}</span>
+                              <span class="active-facets__button-inner button button--tertiary">
+                                {{ 'products.facets.clear_all' | t }}
+                                {% render 'icon-close-small' %}
+                                <span class="visually-hidden">{{ 'products.facets.clear_filter' | t }}</span>
+                              </span>
                             </a>
                           </facet-remove>
                         </div>
