@@ -12,20 +12,25 @@
 -%}
 
 {% assign has_any_filters = false %}
-
 {% assign obj_source = collection %}
 {% assign the_tags = obj_source.tags %}
 
+{% comment %}
+If this is the search results page, compile a list of all unique tags coming from the returned products
+Wish there were a better way to do this GM filters are so unique that default filtering just not able to handle it.
+{% endcomment %}
 {% if source == 'search' %}
   {% assign the_tags = '' %}
   {% assign obj_source = search %}
   {% for result in search.results %}
-    {% assign result_tags = result.tags %}
-    {% for item_tag in result_tags %}
-      {% unless the_tags contains item_tag %}
-        {% assign the_tags = the_tags | append: item_tag %}
-      {% endunless %}
-    {% endfor %}
+    {% if result.object_type == 'product' %}
+      {% assign result_tags = result.tags %}
+      {% for item_tag in result_tags %}
+        {% unless the_tags contains item_tag %}
+          {% assign the_tags = the_tags | append: item_tag %}
+        {% endunless %}
+      {% endfor %}
+    {% endif %}
   {% endfor %}
 {% endif %}
 
