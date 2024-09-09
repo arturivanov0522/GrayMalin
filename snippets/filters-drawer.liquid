@@ -41,7 +41,7 @@
 <div class="mobile-facets__main has-submenu gradient">
 
   {% comment %} CUSTOM MENU HERE {% endcomment %}
-  {% if section.settings.filter_menu_text != blank and section.settings.filter_menu_items.links.size > 0 %}
+  {% if settings.filter_menu_text != blank and settings.filter_menu_items.links.size > 0 %}
     <details
       id="Details-Mobile-{{ forloop.index }}-{{ section.id }}"
       class="filter-menu mobile-facets__details js-filter"
@@ -52,14 +52,14 @@
     >
       <summary class="mobile-facets__summary focus-inset">
         <div>
-          <span>{{ section.settings.filter_menu_text }}</span>
+          <span>{{ settings.filter_menu_text }}</span>
           <span class="mobile-facets__arrow no-js-hidden">{% render 'icon-arrow' %}</span>
           <noscript>{% render 'icon-caret' %}</noscript>
         </div>
       </summary>
       <div id="FacetMobile-{{ forloop.index }}-{{ section.id }}" class="mobile-facets__submenu gradient">
         <ul class="list-unstyled mb filter-links-ul" role="list">
-          {%- for m_item in section.settings.filter_menu_items.links -%}
+          {%- for m_item in settings.filter_menu_items.links -%}
             <li class="facets__label js-facets__label mobile-facets__label">
               <a id="" href="{{ m_item.url }}" class="mega-menu__link link">
                 {{ m_item.title }}
@@ -71,7 +71,7 @@
     </details>
   {% endif %}
 
-  {% if section.settings.filter_menu_text_2 != blank and section.settings.filter_menu_items_2.links.size > 0 %}
+  {% if settings.filter_menu_text_2 != blank and settings.filter_menu_items_2.links.size > 0 %}
     <details
       id="Details-Mobile-{{ forloop.index }}-{{ section.id }}"
       class="filter-menu mobile-facets__details js-filter"
@@ -82,14 +82,14 @@
     >
       <summary class="mobile-facets__summary focus-inset">
         <div>
-          <span>{{ section.settings.filter_menu_text_2 }}</span>
+          <span>{{ settings.filter_menu_text_2 }}</span>
           <span class="mobile-facets__arrow no-js-hidden">{% render 'icon-arrow' %}</span>
           <noscript>{% render 'icon-caret' %}</noscript>
         </div>
       </summary>
       <div id="FacetMobile-{{ forloop.index }}-{{ section.id }}" class="mobile-facets__submenu gradient">
         <ul class="list-unstyled mb filter-links-ul" role="list">
-          {%- for m_item in section.settings.filter_menu_items_2.links -%}
+          {%- for m_item in settings.filter_menu_items_2.links -%}
             <li class="facets__label js-facets__label mobile-facets__label">
               <a id="" href="{{ m_item.url }}" class="mega-menu__link link">
                 {{ m_item.title }}
@@ -253,10 +253,10 @@
         id="FacetFiltersFormMobile"        
       >    
         {% comment %} Custom filter categories form Theme Settings {% endcomment %}
-        {% render 'filter-category' source: source, filter_label: section.settings.filter_1_label, filters: section.settings.filter_1_filters %}
-        {% render 'filter-category' source: source, filter_label: section.settings.filter_2_label, filters: section.settings.filter_2_filters %}
-        {% render 'filter-category' source: source, filter_label: section.settings.filter_3_label, filters: section.settings.filter_3_filters %}
-        {% render 'filter-category' source: source, filter_label: section.settings.filter_4_label, filters: section.settings.filter_4_filters %}
+        {% render 'filter-category' source: source, filter_label: settings.filter_1_label, filters: settings.filter_1_filters %}
+        {% render 'filter-category' source: source, filter_label: settings.filter_2_label, filters: settings.filter_2_filters %}
+        {% render 'filter-category' source: source, filter_label: settings.filter_3_label, filters: settings.filter_3_filters %}
+        {% render 'filter-category' source: source, filter_label: settings.filter_4_label, filters: settings.filter_4_filters %}
 
         <div class="mobile-facets__footer js-mobile-facets__footer fixed-button-footer">
           <facet-remove class="mobile-facets__clear-wrapper">
