@@ -8559,3 +8559,50 @@ html {
     gap: 15px;
   }
 }
+
+
+/* Filters */
+.no-js-hidden.button.button--primary.apply-button {
+  color: white;
+}
+
+
+@media (max-width: 767px) {
+  .no-js-hidden.button.button--primary.apply-button {
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+  }
+
+
+  .mobile-facets__clear-wrapper a {
+    font-size: 1.4rem !important;
+  }
+
+  .modal-filter .collection-modal-content {
+    overflow-y: scroll;
+    scrollbar-width: thin !important;
+  }
+
+  /* For WebKit browsers (Safari, Chrome, etc.) */
+  .modal-filter .collection-modal-content::-webkit-scrollbar {
+    display: block;
+    width: 8px;
+  }
+
+  .modal-filter .collection-modal-content::-webkit-scrollbar-thumb {
+    background-color: #ccc;
+    border-radius: 10px;
+  }
+
+  .modal-filter .collection-modal-content::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  /* For Firefox */
+  @supports (scrollbar-width: thin) {
+    .modal-filter .collection-modal-content {
+      scrollbar-width: thin;
+      scrollbar-color: #ccc transparent;
+    }
+  }
+}
