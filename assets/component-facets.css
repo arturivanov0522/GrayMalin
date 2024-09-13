@@ -4,6 +4,8 @@
   grid-template-rows: repeat(2, auto);
   /* padding-top: 1rem; */
   padding-top: 0;
+  max-width: 980px;
+  margin: auto;
 }
 
 .active-facets-mobile {
@@ -188,6 +190,10 @@
   margin: -1.5rem 2rem 0 0;
 }
 
+.facets-wrapper.js-collection-modal-content .facets__heading {
+  padding-bottom: 30px;
+}
+
 .facets__reset {
   margin-left: auto;
 }
@@ -314,6 +320,7 @@
 .facets__item {
   display: flex;
   align-items: center;
+  padding-bottom: 30px;
 }
 
 @media screen and (max-width: 749px) {
