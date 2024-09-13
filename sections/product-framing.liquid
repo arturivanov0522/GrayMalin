@@ -117,12 +117,23 @@
               </div> {% endcomment %}
 
               {%- for pdp_announcement in shop.metaobjects.pdp_announcements.values -%}
-                {%- for pa_tag in pdp_announcement.tag.value -%}
-                  {%- if product.tags contains pa_tag -%}
-                    {% render 'pdp-announcement' announcement: pdp_announcement %}
-                    {% break %}
-                  {%- endif -%}
-                {%- endfor -%}
+                {%- if pdp_announcement.tag.value -%}
+                  {%- for pa_tag in pdp_announcement.tag.value -%}
+                    {%- if product.tags contains pa_tag -%}
+                      {% render 'pdp-announcement', announcement: pdp_announcement %}
+                      {% break %}
+                    {%- endif -%}
+                  {%- endfor -%}
+                {%- elsif pdp_announcement.collection.value -%}
+                  {%- for pa_collection in pdp_announcement.collection.value -%}
+                    {%- for product_collection in product.collections -%}
+                      {%- if product_collection.title contains pa_collection.title -%}
+                        {% render 'pdp-announcement', announcement: pdp_announcement %}
+                        {% break %}
+                      {%- endif -%}
+                    {%- endfor -%}
+                  {%- endfor -%}
+                {%- endif -%}
               {%- endfor -%}
 
             {%- when 'inventory' -%}
