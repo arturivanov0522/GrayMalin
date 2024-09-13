@@ -24,7 +24,7 @@
         {%- endfor -%}
       {%- endfor -%} {% endcomment %}
 
-      <facet-remove class="active-facets__button-wrapper active-list-js" style="display:none;">
+      <facet-remove class="active-facets__button-wrapper active-list-js active" style="display:none;">
         <a href="{{ results.url }}" class="active-facets__button active-facets__button--light">
           <span class="active-facets__button-inner button button--tertiary">
             {{ 'products.facets.clear_all' | t }}
@@ -259,7 +259,7 @@
         {% render 'filter-category' source: source, filter_label: settings.filter_4_label, filters: settings.filter_4_filters %}
 
         <div class="mobile-facets__footer js-mobile-facets__footer fixed-button-footer">
-          <facet-remove class="mobile-facets__clear-wrapper">
+          <facet-remove class="mobile-facets__clear-wrapper clear-all-filters">
             <a href="{{ results.url }}" class="mobile-facets__clear underlined-link">
               {{- 'products.facets.clear_all' | t -}}
             </a>

@@ -10,6 +10,7 @@
 {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
   {{ 'component-facets.css' | asset_url | stylesheet_tag }}
   <script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'filter-drawer.js' | asset_url }}" defer="defer"></script>
 {%- endif -%}
 
 {% if section.settings.image_shape == 'blob' %}
@@ -259,10 +260,10 @@
             <aside
               aria-labelledby="verticalTitle"
               class="facets-wrapper{% unless section.settings.enable_filtering %} facets-wrapper--no-filters{% endunless %}{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
-              id="main-search-filters"
+              id="main-collection-filters"
               data-id="{{ section.id }}"
             >
-              {% render 'facets',
+              {% render 'custom-facets',
                 results: search,
                 enable_filtering: section.settings.enable_filtering,
                 enable_sorting: section.settings.enable_sorting,
@@ -271,107 +272,123 @@
               %}
             </aside>
 
-            
+            <filter-drawer class="collection-modal-block js-collection-modal-block modal-filter" style="display: flex;">
+              <div class="filter-drawer-details" hidden>
+                <div
+                  class="modal__content gradient"
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label="Filters"
+                >
+                  <div class="modal-overlay"></div>
+
+                  <div
+                    class="collection-modal-content js-collection-modal-content"
+                    tabindex="-1"
+                  >
+                    <button
+                      type="button"
+                      class="header__icon header__icon--search header__icon--summary focus-inset modal__close"
+                      aria-haspopup="dialog"
+                      aria-label="Filters"
+                    >
+                      {% render 'icon-close' %}
+                    </button>
+
+                    {% render 'filters-drawer',
+                      source: 'search',
+                      results: search,
+                      enable_filtering: section.settings.enable_filtering,
+                      enable_sorting: section.settings.enable_sorting,
+                      filter_type: section.settings.filter_type,
+                      paginate: paginate
+                    %}
+                  </div>
+                </div>
+              </div>
+            </filter-drawer>
+
             <div class="filter-sort-section">
               <div id="FacetFiltersFormMobile" class="filter-sort-container">
                 {% if section.settings.enable_filtering %}
-                  <details-modal
-                    class="collection-modal-block js-collection-modal-block modal-filter"
-                    style="display: flex;"
-                  >
-                    <details>
-                      <summary
-                        class="header__icon header__icon--search header__icon--summary focus-inset modal__toggle"
-                        aria-haspopup="dialog"
-                        aria-label="Filters"
-                      >
-                        <span>
-                          {% render 'icon-hamburger' %}
-                          {% render 'icon-close' %}
+                  <div class="filter-trigger-active-pills">
+                    <div
+                      id="ModalFilterTrigger"
+                      class="header__icon header__icon--search header__icon--summary focus-inset modal__toggle"
+                      aria-haspopup="dialog"
+                      aria-label="Filters"
+                      role="button"
+                    >
+                      <span>
+                        {% render 'icon-hamburger' %}
+                      </span>
+                      <span class="filter-title">Filters</span>
+                      <div class="product-count__text text-body">
+                        <span id="ProductCount" class="ProductCount">
+                          {%- if search.results_count -%}
+                            {{
+                              'templates.search.results_with_count'
+                              | t: terms: search.terms, count: search.results_count
+                            }}
+                          {%- elsif search.products_count == search.all_products_count -%}
+                            {{ 'products.facets.product_count_simple' | t: count: search.products_count }}
+                          {%- else -%}
+                            {{
+                              'products.facets.product_count'
+                              | t: product_count: search.products_count, count: search.all_products_count
+                            }}
+                          {%- endif -%}
                         </span>
-                        <span class="filter-title">Filters</span>
-                        <div class="product-count__text text-body">
-                          <span id="ProductCount" class="ProductCount">
-                            {%- if search.results_count -%}
-                              {{
-                                'templates.search.results_with_count'
-                                | t: terms: search.terms, count: search.results_count
-                              }}
-                            {%- elsif search.products_count == search.all_products_count -%}
-                              {{ 'products.facets.product_count_simple' | t: count: search.products_count }}
-                            {%- else -%}
-                              {{
-                                'products.facets.product_count'
-                                | t: product_count: search.products_count, count: search.all_products_count
-                              }}
-                            {%- endif -%}
-                          </span>
-                        </div>
-                      </summary>
-                      <div
-                        class="modal__content gradient"
-                        role="dialog"
-                        aria-modal="true"
-                        aria-label="Filters"
-                      >
-                        <div class="modal-overlay"></div>
-
-                        <div
-                          class="collection-modal-content js-collection-modal-content"
-                          tabindex="-1"
-                        >
-                          {% render 'filters-drawer',
-                            source: 'search',
-                            results: search,
-                            enable_filtering: section.settings.enable_filtering,
-                            enable_sorting: section.settings.enable_sorting,
-                            filter_type: section.settings.filter_type,
-                            paginate: paginate
-                          %}
-                        </div>
                       </div>
-                    </details>
+                    </div>
+
                     <span class="small-hide desktop-filter-pills">
                       <form
                         id="FacetFiltersPillsForm"
                         class="facets__form FacetFiltersPillsForm FacetFiltersPillsForm-desktop"
                       >
                         <div class="active-facets active-facets-desktop">
-                          {% comment %} {%- for filter in search.filters -%}
-                            {%- for value in filter.active_values -%}
-                              <facet-remove>
-                                <a
-                                  href="{{ value.url_to_remove }}"
-                                  class="active-facets__button active-facets__button--light"
-                                >
-                                  <span class="active-facets__button-inner button button--tertiary">
-                                    {{ filter.label }}: {{ value.label | escape }}
-                                    {% render 'icon-close-small' %}
-                                    <span class="visually-hidden">{{ 'products.facets.clear_filter' | t }}</span>
-                                  </span>
-                                </a>
-                              </facet-remove>
+                          {% comment %}
+                            Temporarily Disable Active Filter Pills
+                          {% endcomment %}
+                          {% comment %}
+                            {%- for filter in collection.filters -%}
+                              {%- for value in filter.active_values -%}
+                                <facet-remove>
+                                  <a
+                                    href="{{ value.url_to_remove }}"
+                                    class="active-facets__button active-facets__button--light"
+                                  >
+                                    <span class="active-facets__button-inner button button--tertiary">
+                                      <span class="active-facets__value">
+                                        {%- assign label_split = value.label | split: '|' -%}
+                                        {{- label_split[0] -}}
+                                      </span>
+                                      {% render 'icon-close-small' %}
+                                      <span class="visually-hidden">{{ 'products.facets.clear_filter' | t }}</span>
+                                    </span>
+                                  </a>
+                                </facet-remove>
+                              {%- endfor -%}
                             {%- endfor -%}
-                          {%- endfor -%} {% endcomment %}
-                          {% comment %} <facet-remove class="active-facets__button-wrapper">
-                            <a href="{{ search.url }}" class="active-facets__button-remove underlined-link">
-                              <span>{{ 'products.facets.clear_all' | t }}</span>
-                            </a>
-                          </facet-remove> {% endcomment %}
+                          {% endcomment %}
 
-                          <facet-remove class="active-facets__button-wrapper active-list-js" style="display:none;">
-                            <a href="/search" class="ctive-facets__button active-facets__button--light">
-                              <span class="active-facets__button-inner button button--tertiary">{{ 'products.facets.clear_all' | t }}</span>
+                          <facet-remove class="active-facets__button-wrapper active-list-js clear-all-filters" style="display:none;">
+                            <a
+                              href="{{ search_url }}"
+                              class="active-facets__button-remove underlined-link active-facets__button active-facets__button--light"
+                            >
+                              <span class="active-facets__button-inner button button--tertiary">
+                                {{ 'products.facets.clear_all' | t }}
+                                {% render 'icon-close-small' %}
+                                <span class="visually-hidden">{{ 'products.facets.clear_filter' | t }}</span>
+                              </span>
                             </a>
                           </facet-remove>
-
-
-
-
                         </div>
                       </form>
                     </span>
-                  </details-modal>
+                  </div>
                 {% endif %}
 
                 <details-modal class="collection-modal-block sort-modal">
@@ -657,7 +674,7 @@
     {
       "type": "header",
       "content": "t:sections.main-collection-product-grid.settings.header__1.content"
-    },    
+    },
     {
       "type": "checkbox",
       "id": "enable_filtering",
