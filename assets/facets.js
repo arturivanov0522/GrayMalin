@@ -44,30 +44,27 @@ class FacetFiltersForm extends HTMLElement {
   }
 
   static renderPage(searchParams, event, updateURLHash = true) {
-    FacetFiltersForm.searchParamsPrev = searchParams;
-    const sections = FacetFiltersForm.getSections();
-    const countContainer = document.getElementById('ProductCount');
-    const countContainerDesktop = document.getElementById('ProductCountDesktop');
-    const loadingSpinners = document.querySelectorAll('.facets-container .loading__spinner, facet-filters-form .loading__spinner');
-    loadingSpinners.forEach((spinner) => spinner.classList.remove('hidden'));
-    document.getElementById('ProductGridContainer').querySelector('.collection').classList.add('loading');
-    if (countContainer) {
-      countContainer.classList.add('loading');
-    }
-    if (countContainerDesktop) {
-      countContainerDesktop.classList.add('loading');
-    }
-    sections.forEach((section) => {
-      const url = `${window.location.pathname}?section_id=${section.section}&${searchParams}`;
-      const filterDataUrl = (element) => element.url === url;
-
-      FacetFiltersForm.filterData.some(filterDataUrl)
-        ? FacetFiltersForm.renderSectionFromCache(filterDataUrl, event, url, searchParams)
-        : FacetFiltersForm.renderSectionFromFetch(url, event, searchParams);
+    // Keep only search-related parameters and remove filter-related ones
+    const currentParams = new URLSearchParams(window.location.search);
+    const combinedParams = new URLSearchParams(searchParams);
+  
+    // Preserve only the non-filter params (e.g., `q`, `type`)
+    currentParams.forEach((value, key) => {
+      if (!combinedParams.has(key) && !key.startsWith('filter.')) {
+        combinedParams.append(key, value);
+      }
     });
-
-    if (updateURLHash) FacetFiltersForm.updateURLHash(searchParams);    
-
+  
+    const finalParams = combinedParams.toString();
+    FacetFiltersForm.searchParamsPrev = finalParams;
+  
+    const sections = FacetFiltersForm.getSections();
+    sections.forEach((section) => {
+      const url = `${window.location.pathname}?section_id=${section.section}&${finalParams}`;
+      FacetFiltersForm.renderSectionFromFetch(url, event, finalParams);
+    });
+  
+    if (updateURLHash) FacetFiltersForm.updateURLHash(finalParams);
   }
 
   static renderSectionFromFetch(url, event, searchParams) {
@@ -271,7 +268,18 @@ class FacetFiltersForm extends HTMLElement {
   }
 
   static updateURLHash(searchParams) {
-    history.pushState({ searchParams }, '', `${window.location.pathname}${searchParams && '?'.concat(searchParams)}`);
+    const currentParams = new URLSearchParams(window.location.search);
+    const newParams = new URLSearchParams(searchParams);
+  
+    // Keep non-filter params and merge them with the newParams
+    currentParams.forEach((value, key) => {
+      if (!newParams.has(key) && !key.startsWith('filter.')) {
+        newParams.append(key, value);
+      }
+    });
+  
+    // Update the URL with only non-filter params and any active filters
+    history.pushState({ searchParams: newParams.toString() }, '', `${window.location.pathname}?${newParams.toString()}`);
   }
 
   static getSections() {
@@ -323,12 +331,19 @@ class FacetFiltersForm extends HTMLElement {
 
   onActiveFilterClick(event) {
     event.preventDefault();
-    FacetFiltersForm.toggleActiveFacets();
-    const url =
-      event.currentTarget.href.indexOf('?') == -1
-        ? ''
-        : event.currentTarget.href.slice(event.currentTarget.href.indexOf('?') + 1);
-    FacetFiltersForm.renderPage(url);
+  
+    // Clear all filters by removing filter params from the URL
+    const searchParams = new URLSearchParams(window.location.search);
+  
+    // Remove filter-related params (those starting with 'filter.')
+    for (const param of searchParams.keys()) {
+      if (param.startsWith('filter.')) {
+        searchParams.delete(param);
+      }
+    }
+  
+    // Render the page with only search params remaining
+    FacetFiltersForm.renderPage(searchParams.toString(), event);
   }
 }
 
@@ -399,7 +414,7 @@ class FacetRemove extends HTMLElement {
       });
     });
     
-    if(this.classList.contains('mobile-facets__clear-wrapper')){      
+    if(this.classList.contains('clear-all-filters')){      
       document.querySelectorAll('.mobile-facets__checkbox').forEach((el) => {        
         el.checked = false;
         el.closest('label').classList.remove('active');
@@ -412,7 +427,7 @@ class FacetRemove extends HTMLElement {
     if(this.querySelector('.active-facets-alternate__button-remove')){
       this.querySelector('.active-facets-alternate__button-remove').classList.add('clear-all--active')
       this.closest('.facets__list').querySelectorAll('input').forEach(el => el.checked = false)
-    }       
+    }           
   }
 }
 
