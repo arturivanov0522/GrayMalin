@@ -4,6 +4,8 @@
   grid-template-rows: repeat(2, auto);
   /* padding-top: 1rem; */
   padding-top: 0;
+  max-width: 980px;
+  margin: auto;
 }
 
 .active-facets-mobile {
@@ -170,7 +172,6 @@
   display: grid;
   gap: 0 3.5rem;
   grid-template-columns: 1fr max-content max-content;
-  margin-bottom: 0.5rem;
 }
 
 .facets__wrapper {
@@ -187,6 +188,10 @@
   color: rgba(var(--color-foreground), 0.85);
   font-size: 1.4rem;
   margin: -1.5rem 2rem 0 0;
+}
+
+.facets-wrapper.js-collection-modal-content .facets__heading {
+  padding-bottom: 30px;
 }
 
 .facets__reset {
@@ -315,6 +320,7 @@
 .facets__item {
   display: flex;
   align-items: center;
+  padding-bottom: 30px;
 }
 
 @media screen and (max-width: 749px) {
@@ -476,13 +482,13 @@ button.facets__button {
   width: 100%;
   grid-column: 1 / -1;
   grid-row: 2;
-  margin-top: -0.5rem;
+  gap: 12px;
 }
 
 .active-facets__button {
   display: block;
-  margin-right: 1.5rem;
-  margin-top: 1.5rem;
+  margin-right: 0;
+  /* margin-top: 1.5rem; */
   padding-left: 0.2rem;
   padding-right: 0.2rem;
   text-decoration: none;
@@ -509,7 +515,10 @@ span.active-facets__button-inner:after {
   align-items: center;
   display: flex;
   justify-content: center;
-  padding-top: 1.5rem;
+}
+
+.active-facets__button-wrapper a:active {
+  color: var(--dark-blue);
 }
 
 .active-facets__button-wrapper * {
@@ -518,7 +527,7 @@ span.active-facets__button-inner:after {
 
 @media screen and (min-width: 990px) {
   .active-facets__button {
-    margin-right: 1.5rem;
+    margin-right: 0;
   }
 
   .active-facets__button-wrapper *,
@@ -528,9 +537,6 @@ span.active-facets__button-inner:after {
 }
 
 @media screen and (max-width: 989px) {
-  .active-facets {
-    margin: 0 -1.2rem -1.2rem;
-  }
 
   .active-facets__button,
   .active-facets__button-remove {
@@ -545,7 +551,6 @@ span.active-facets__button-inner:after {
 
   .active-facets__button-wrapper {
     padding-top: 0;
-    margin-left: 1.2rem;
   }
 }
 
@@ -594,22 +599,19 @@ a.active-facets__button.focused .active-facets__button-inner,
 .active-facets__button svg {
   align-self: center;
   flex-shrink: 0;
-  margin-left: 0.6rem;
-  margin-right: -0.2rem;
+  margin-left: 1rem;
   pointer-events: none;
   width: 1.2rem;
 }
 
 @media all and (min-width: 990px) {
   .active-facets__button svg {
-    margin-right: -0.4rem;
-    margin-top: 0.1rem;
     width: 1.4rem;
   }
 }
 
 .active-facets facet-remove:only-child {
-  display: none;
+  /* display: none; */
 }
 
 .facets-vertical .active-facets .active-facets-vertical-filter:only-child > facet-remove {
@@ -933,8 +935,8 @@ input.mobile-facets__checkbox {
   width: 1.6rem;
   height: 1.6rem;
   position: absolute;
-  left: 2.1rem;
-  top: 1.2rem;
+  left: 2.7rem;
+  top: .5rem;
   z-index: 0;
   appearance: none;
   -webkit-appearance: none;
@@ -979,7 +981,7 @@ input.mobile-facets__checkbox {
   bottom: 0;
   position: sticky;
   display: flex;
-  z-index: 2;
+  z-index: 6;
   margin-top: auto;
   background-color: rgb(var(--color-background));
   background: var(--gradient-background);
