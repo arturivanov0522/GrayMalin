@@ -7950,7 +7950,7 @@ html {
 
   .collection-section-tpl .active-facets__button,
   .collection-section-tpl .active-facets__button-remove {
-    padding: .8rem .8rem;
+    padding: 0;
   }
 
   .framing-block {
@@ -8281,11 +8281,12 @@ html {
 }
 
 .FacetFiltersPillsForm-desktop .active-facets__button {
-  margin-top: 0.6rem;
+  /* margin-top: 0.6rem; */
 }
 
 .desktop-filter-pills {
-  margin-left: 8rem;
+  margin-left: 5rem;
+  display: flex;
 }
 
 /* cart page css start */
@@ -9035,5 +9036,51 @@ body .cart-drawer .cart-drawer-collection-slider-items button.slick-arrow {
     /* width: 100%; */
     padding: 16px;
     max-width: calc(100vw - 0rem);
+  }
+}
+
+/* Filters */
+.no-js-hidden.button.button--primary.apply-button {
+  color: white;
+}
+
+
+@media (max-width: 767px) {
+  .no-js-hidden.button.button--primary.apply-button {
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+  }
+
+
+  .mobile-facets__clear-wrapper a {
+    font-size: 1.4rem !important;
+  }
+
+  .modal-filter .collection-modal-content {
+    overflow-y: scroll;
+    scrollbar-width: thin !important;
+  }
+
+  /* For WebKit browsers (Safari, Chrome, etc.) */
+  .modal-filter .collection-modal-content::-webkit-scrollbar {
+    display: block;
+    width: 8px;
+  }
+
+  .modal-filter .collection-modal-content::-webkit-scrollbar-thumb {
+    background-color: #ccc;
+    border-radius: 10px;
+  }
+
+  .modal-filter .collection-modal-content::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  /* For Firefox */
+  @supports (scrollbar-width: thin) {
+    .modal-filter .collection-modal-content {
+      scrollbar-width: thin;
+      scrollbar-color: #ccc transparent;
+    }
   }
 }
