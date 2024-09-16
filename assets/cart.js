@@ -138,6 +138,9 @@ class CartItems extends HTMLElement {
             if (targetElement && sourceElement) {
               targetElement.replaceWith(sourceElement);
             }
+
+            this.initializeSlider();
+            this.initGiftNotes();
           }
         })
         .catch((e) => {
@@ -155,6 +158,24 @@ class CartItems extends HTMLElement {
           console.error(e);
         });
     }
+  }
+
+  // Function to initialize the Slick slider
+  initializeSlider() {
+    $('.cart-drawer-collection-slider').each(function() {
+      $(this).slick({
+        autoplay: true,
+        autoplaySpeed: 5000,
+        arrows: false,
+        dots: false,
+        infinite: true,
+        speed: 300,
+        slidesToShow: 1,
+        centerMode: true,
+        centerPadding: '0px',
+        slidesToScroll: 1
+      });
+    });
   }
 
   getSectionsToRender() {
@@ -271,6 +292,9 @@ class CartItems extends HTMLElement {
         }
         
         publish(PUB_SUB_EVENTS.cartUpdate, { source: 'cart-items', cartData: parsedState, variantId: variantId });
+
+        this.initializeSlider();
+        this.initGiftNotes();
       })
       .catch(() => {
         this.querySelectorAll('.loading__spinner').forEach((overlay) => overlay.classList.add('hidden'));
