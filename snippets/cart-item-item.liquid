@@ -269,7 +269,8 @@
         <!-- price -->
         <div class="cart-item__price-wrapper cart-font-accent hidden-desktop">
             <span class="price">
-             Total price: {{ item.price | money }}
+             {% comment %} Total price: {{ item.price | money }}{% endcomment %}
+             {{ item.price | money }}
             </span>
 
             {%- if item.variant.available and item.unit_price_measurement -%}
@@ -764,7 +765,11 @@
     {% unless item.product.gift_card? %}
         <div class="gift-note-item-container" data-item_key="{{ item.key }}" data-item_line="{{ item.index | plus: 1 }}" data-item_props='{{ item.properties | json }}' >
             <div class="gift-collapse">
-                <span>Gift Note</span> {% render 'icon-chevron-down' %}
+                {% if settings.cart_type == "drawer" %}
+                    <span>add a gift note</span> {% render 'icon-chevron-down' %}
+                {% else %}
+                    <span>Gift Note</span> {% render 'icon-chevron-down' %}
+                {% endif %}
             </div>
             <div class="gift-note-form-container">
                 {%- assign gift_note = '' -%}
@@ -777,7 +782,12 @@
                 {%- endfor -%}
                 <div class="char-counter"><span>{{ gift_char_size }}</span>/5000</div>
                 <textarea class="gift-note-input" id="gift-note-input-{{ item.key }}" maxlength="5000"  placeholder="Insert your note here">{{ gift_note }}</textarea>
-                <button class="note-button" id="gift-note-apply-{{ item.key }}" href="#" disabled>Save Note</button>
+                {% if settings.cart_type == "drawer" %}
+                    <button class="note-button" id="gift-note-apply-{{ item.key }}" href="#" disabled>Save</button>
+                {% else %}
+                    <button class="note-button" id="gift-note-apply-{{ item.key }}" href="#" disabled>Save Note</button>
+                {% endif %}                
+                
             </div>
         </div>
     {% endunless %}
