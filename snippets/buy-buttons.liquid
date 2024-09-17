@@ -154,7 +154,8 @@
             name="properties[Free Framing]" value="Original Price ${{ product.selected_or_first_available_variant.compare_at_price | money_without_currency }}"        
           {% endif %}
         >     
-        {% if settings.cart_type == "drawer" %}
+        {% comment %} {% if settings.cart_type == "drawer" %}
+        
         <div class="product-form__buttons">
           {%- liquid
             assign check_against_inventory = true
@@ -220,7 +221,8 @@
             {{ form | payment_button }}
           {%- endif -%}
         </div>
-        {% endif %}
+        {% endif %} {% endcomment %}
+        
         <div class="product-form__buttons">
           {%- liquid
             assign check_against_inventory = true
