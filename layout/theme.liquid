@@ -480,7 +480,9 @@
               }
   
               setTimeout(function () {
-                location.reload();
+                if ("{{ settings.cart_type }}" !== "drawer") {
+                  location.reload();
+                }
               }, 300);
             }
           });
