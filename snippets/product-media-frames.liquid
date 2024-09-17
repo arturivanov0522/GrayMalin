@@ -74,7 +74,7 @@
         {%- if product.images.size > 0 -%}
             {%- unless is_framing -%}
                 <!-- Main  slide -->
-                <div class="main-view slide-main "  id="Slider-Gallery-{{ section.id }}{{ id_append }}">
+                <div class="main-view slide-main {{product.type | handleize}}"  id="Slider-Gallery-{{ section.id }}{{ id_append }}">
                     <div class="card card--standard card--media">
                         <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
                             <div class="card__media">
