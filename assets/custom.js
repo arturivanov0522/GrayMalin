@@ -67,8 +67,10 @@
       $('.option-framing label').on('click',function(){
 
           if ($('.main-product-gallery div:not(.other) .card__media').length > 1 ){
-              $('.main-product-gallery div:not(.other) .card__media').css('background-image', "url(" +  $('.option-framing #' + $(this).attr('for')).data('url-ns') + ")");
-              $('.main-product-gallery div:not(.other) .card__media:last-child').css('background-image', "url(" +  $('.option-framing #' + $(this).attr('for')).data('url') + ")");
+              $('.main-product-gallery div:not(.other) .card__media.main_product_card_media').css('background-image', "url(" +  $('.option-framing #' + $(this).attr('for')).data('url-ns') + ")");
+              $('.main-product-gallery div:not(.other) .card__media.main_product_card_media:last-child').css('background-image', "url(" +  $('.option-framing #' + $(this).attr('for')).data('url') + ")");
+              $('.main-product-gallery div:not(.other) .card__media.wall_table_preview').css('background-image', "url(" +  $('.option-framing #' + $(this).attr('for')).data('url-ns') + ")");
+              $('.main-product-gallery div:not(.other) .card__media.wall_table_preview:last-child').css('background-image', "url(" +  $('.option-framing #' + $(this).attr('for')).data('url') + ")");
           } else {
               $('.main-product-gallery div:not(.other) .card__media').css('background-image', "url(" +  $('.option-framing #' + $(this).attr('for')).data('url') + ")");
           }
@@ -79,8 +81,10 @@
           
             if ($('.main-product-gallery div:not(.other) .card__media').length > 1 ){
               console.log('>1');
-              $('.main-product-gallery div:not(.other) .card__media').css('background-image', "url(" +  $('.option-framing input:checked').data('url-ns') + ")");
-              $('.main-product-gallery div:not(.other) .card__media:last-child').css('background-image', "url(" +  $('.option-framing input:checked').data('url') + ")");
+              $('.main-product-gallery div:not(.other) .card__media.main_product_card_media').css('background-image', "url(" +  $('.option-framing input:checked').data('url-ns') + ")");
+              $('.main-product-gallery div:not(.other) .card__media.main_product_card_media:last-child').css('background-image', "url(" +  $('.option-framing input:checked').data('url') + ")");
+              $('.main-product-gallery div:not(.other) .card__media.wall_table_preview').css('background-image', "url(" +  $('.option-framing input:checked').data('url-ns') + ")");
+              $('.main-product-gallery div:not(.other) .card__media.wall_table_preview:last-child').css('background-image', "url(" +  $('.option-framing input:checked').data('url') + ")");
           } else {
             console.log('<1');
               $('.main-product-gallery div:not(.other) .card__media').css('background-image', "url(" +  $('.option-framing input:checked').data('url') + ")");
@@ -194,6 +198,21 @@
 
       }
 
+      $(document).ready(function(){
+      $('.cart-drawer-collection-slider').slick({
+        autoplay:true,
+        autoplaySpeed:5000,
+        arrows:false,
+        dots: false,
+        infinite: true,
+        speed: 300,
+        slidesToShow: 1,
+        centerMode: true,
+        centerPadding: '0px',
+        slidesToShow: 1,
+        slidesToScroll: 1
+  });
+});
       //Favorite products slider
       if ($('.favorite-products .cb-favorite-slider').length) {
         $('.cb-favorite-slider .collection-list').slick({

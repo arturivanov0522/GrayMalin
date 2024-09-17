@@ -1,6 +1,10 @@
 <div class="cart-item-header">
     <h2 class="cart-item-title">
+        {% if settings.cart_type == "drawer" %}
+            Made to order
+        {% else %}
         {{ 'sections.cart.title_made' | t }}
+        {% endif %}
     </h2>
     <div class="rte">
         <span>{{ note }}</span>
