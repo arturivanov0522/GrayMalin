@@ -9,8 +9,35 @@
 */
 {
   "sections": {
+    "hero_banner_CGh4eB": {
+      "type": "hero-banner",
+      "settings": {
+        "metaobject_sb": "",
+        "title": "DOGS National Book Tour",
+        "heading": "<p><em>DOGS National Book Tour<\/em><\/p>",
+        "show_text_box": false,
+        "heading_color": "#FFFFFF",
+        "button_text": "",
+        "button_url": "",
+        "button_color": "#000000",
+        "default_font_color": "#FFFFFF",
+        "image": "shopify:\/\/shop_images\/GIF.jpg",
+        "mobile_image": "shopify:\/\/shop_images\/GIF.jpg",
+        "display_mobile_image": false,
+        "image_height": "small",
+        "alignment": "center",
+        "vertical_alignment": "middle",
+        "font_size": "medium",
+        "eyebrow": "You're Invited",
+        "text_style": "caption-with-letter-spacing",
+        "description": "",
+        "transparent_fill": true,
+        "box_overlay": false
+      }
+    },
     "main": {
       "type": "main-page-flagship-design-studio",
+      "disabled": true,
       "settings": {
         "padding_top": 4,
         "padding_bottom": 0
@@ -21,19 +48,6 @@
       "settings": {
         "video": "shopify:\/\/files\/videos\/9227e99df30d40bbab80bcf2869179f0.HD-1080p-7.2Mbps-29867873.mp4",
         "video_url": "https:\/\/www.youtube.com\/watch?v=_9VUPq3SxOc"
-      }
-    },
-    "text_with_cta_Xj4RJ9": {
-      "type": "text-with-cta",
-      "custom_css": [
-        ".cta-container {padding-top: 0;}"
-      ],
-      "settings": {
-        "internal_label": "Book Your Appointment",
-        "body": "<p>At our studios you will have the opportunity to see Gray Malin art and products in person. Please advise our design consultant upon confirmation of your booking on any specific pieces you are interested in seeing, or any design inspiration you may have in mind.<\/p>",
-        "text_color": "#585953",
-        "button_text": "Book now",
-        "button_url": "https:\/\/calendly.com\/graymalin-design-studio"
       }
     },
     "callout_row_container_XqUXG9": {
@@ -179,16 +193,6 @@
         "style": "three-callouts"
       }
     },
-    "text_with_cta_qzex3i": {
-      "type": "text-with-cta",
-      "settings": {
-        "internal_label": "Questions?",
-        "body": "<p>Please reach out! Contact guest services at guestservices@graymalin.com<\/p>",
-        "text_color": "#585953",
-        "button_text": "Contact us",
-        "button_url": "mailto:guestservices@graymalin.com"
-      }
-    },
     "two_column_callout_Rcy9mj": {
       "type": "two-column-callout",
       "custom_css": [
@@ -205,17 +209,27 @@
         "button_text": "SHOP NOW",
         "button_url": "shopify:\/\/collections\/dogs-1"
       }
+    },
+    "text_with_cta_qzex3i": {
+      "type": "text-with-cta",
+      "settings": {
+        "internal_label": "Questions?",
+        "body": "<p>Please reach out! Contact guest services at guestservices@graymalin.com<\/p>",
+        "text_color": "#585953",
+        "button_text": "Contact us",
+        "button_url": "mailto:guestservices@graymalin.com"
+      }
     }
   },
   "order": [
+    "hero_banner_CGh4eB",
     "main",
     "video_background_9qWq8M",
-    "text_with_cta_Xj4RJ9",
     "callout_row_container_XqUXG9",
     "text_columns_Eidrj4",
     "two_column_callout_iJrN9g",
     "callout_row_container_qL4gci",
-    "text_with_cta_qzex3i",
-    "two_column_callout_Rcy9mj"
+    "two_column_callout_Rcy9mj",
+    "text_with_cta_qzex3i"
   ]
 }
