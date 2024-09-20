@@ -5,6 +5,7 @@
 {%
   render 'callout-row-container',
   style: section.settings.style,
+  name: section.settings.header,
   callouts: section.blocks,
   callouts_size: section.blocks.size,
   source: 'section'
@@ -31,6 +32,11 @@
           }
         ],
         "default": "two-callouts"
+      },
+      {
+        "type": "text",
+        "id": "header",
+        "label": "Header"
       }
     ],
     "max_blocks": 3,
@@ -58,6 +64,16 @@
             "type": "text",
             "id": "button_text",
             "label": "Title"
+          },
+          {
+            "type": "select",
+            "id": "cta_type",
+            "label": "CTA Type",
+            "options": [
+              { "value": "text", "label": "Text" },
+              { "value": "button", "label": "Button" }
+            ],
+            "default": "text"
           },
           {
             "type": "text",
