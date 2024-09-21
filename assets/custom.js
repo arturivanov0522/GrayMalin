@@ -266,6 +266,25 @@
         })
       }
 
+      if ($('.cb-two-column-callout-slider').length) {
+        var calloutTarget = $('.cb-two-column-callout-slider .callout-list');
+        calloutTarget.flickity({
+          cellAlign: 'left',
+          contain: true,
+          wrapAround: true,
+          draggable: true,
+          prevNextButtons: false,
+          pageDots: true,
+          groupCells: false,
+        });
+        $('.cb-two-column-callout-slider .slider-button--prev').on('click', function(){
+          calloutTarget.flickity('previous');
+        })
+        $('.cb-two-column-callout-slider .slider-button--next').on('click', function(){
+          calloutTarget.flickity('next');
+        })
+      }
+
       if($('.favorite-products.best-potography').length) {
         var onSaleCarouselTarget = $('.cb-on-sale-slider .collection-list');
         onSaleCarouselTarget.flickity({

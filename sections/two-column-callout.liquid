@@ -41,7 +41,8 @@
     button_url: section.settings.button_url,
     heading_size: section.settings.heading_size,
     eyebrow_size: section.settings.eyebrow_size,
-    icon: section.settings.icon
+    icon: section.settings.icon,
+    blocks: section.blocks
   -%}
 
 {%- endif -%}
@@ -53,11 +54,6 @@
   "class": "section two-column-callout",
   "settings": [
     {
-      "type": "text",
-      "id": "eyebrow",
-      "label": "Eyebrow"
-    },
-    {
       "type": "range",
       "id": "eyebrow_size",
       "min": 8,
@@ -66,11 +62,6 @@
       "unit": "px",
       "label": "Eyebrow font size",
       "default": 14
-    },
-    {
-      "type": "richtext",
-      "id": "header",
-      "label": "Header"
     },
     {
       "type": "range",
@@ -83,36 +74,67 @@
       "default": 35
     },
     {
-      "type": "image_picker",
-      "id": "icon",
-      "label": "Icon"
-    },
-    {
-      "type": "image_picker",
-      "id": "image",
-      "label": "Image"
-    },
-    {
       "type": "checkbox",
       "id": "picture_alignment",
       "label": "Picture Alignment (Right)",
       "default": false
-    },
+    }
+  ],
+  "blocks": [
     {
-      "type": "richtext",
-      "id": "body",
-      "label": "Body"
-    },
-    {
-      "type": "text",
-      "id": "button_text",
-      "label": "Button Text"
-    },
-    {
-      "type": "url",
-      "id": "button_url",
-      "label": "Button URL"
-    },
+      "type": "image_column_with_text",
+      "name": "Image Column With Text",
+      "settings": [
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Eyebrow",
+          "default": "The Gray Malin"
+        },
+        {
+          "type": "richtext",
+          "id": "header",
+          "label": "Header",
+          "default": "<p>Getaway House</p>"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "richtext",
+          "id": "body",
+          "label": "Body"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "Learn More"
+        },
+        {
+          "type": "url",
+          "id": "button_url",
+          "label": "Button URL"
+        },
+        {
+          "type": "select",
+          "id": "cta_type",
+          "label": "CTA Type",
+          "options": [
+            { "value": "arrow", "label": "arrow" },
+            { "value": "button", "label": "Button" }
+          ],
+          "default": "button"
+        }
+      ]
+    }
   ],
   "presets": [
     {

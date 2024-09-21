@@ -9101,4 +9101,53 @@ body .cart-drawer .cart-drawer-collection-slider-items button.slick-arrow {
   }
 }
 
-/*  */
+/* Two Columns Callout With Slider */
+.cb-two-column-callout-slider .slider-section {
+  padding: 60px 0;
+  position: relative;
+}
+
+.callout-list__item {
+  list-style-type: none;
+  width: 100%;
+}
+
+.cb-two-column-callout-slider .flickity-page-dots {
+  bottom: -60px;
+}
+
+.cb-two-column-callout-slider .flickity-page-dots .dot {
+  display: inline-block;
+  width: 15%;
+  height: 2px;
+  background: #ccc;
+  opacity: .25;
+  cursor: pointer;
+  margin: 0;
+}
+
+.cb-two-column-callout-slider .flickity-page-dots .dot.is-selected {
+  background: #56678b;
+  opacity: 1;
+}
+
+.cb-two-column-callout-slider .slider-button.custom-slider-nav.slider-button--next {
+  right: 54px;
+}
+
+.cb-two-column-callout-slider .slider-button.custom-slider-nav.slider-button--prev {
+  left: 54px;
+}
+
+.cb-two-column-callout-slider .slider-button.custom-slider-nav {
+  top: unset !important;
+  bottom: -25px !important;
+}
+
+.cb-two-column-callout-slider .link.animate-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  text-decoration: unset;
+}
