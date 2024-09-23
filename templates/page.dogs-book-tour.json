@@ -12,27 +12,27 @@
     "image_banner_xy4ebp": {
       "type": "image-banner",
       "blocks": {
-        "heading_NwBQNA": {
-          "type": "heading",
-          "settings": {
-            "heading": "DOGS: National Book Tour",
-            "heading_size": "h1"
-          }
-        },
         "text_XR3XqY": {
           "type": "text",
           "settings": {
-            "text": "Please join Gray as he signs and celebrates his new book, DOGS.",
-            "text_style": "body"
+            "text": "YOU'RE INVITED",
+            "text_style": "subtitle"
+          }
+        },
+        "heading_NwBQNA": {
+          "type": "heading",
+          "settings": {
+            "heading": "DOGS Book Tour",
+            "heading_size": "h0"
           }
         }
       },
       "block_order": [
-        "heading_NwBQNA",
-        "text_XR3XqY"
+        "text_XR3XqY",
+        "heading_NwBQNA"
       ],
       "settings": {
-        "image": "shopify:\/\/shop_images\/Dogs-Book-with-Gray-at-Office1-4_1e5cd7b3-5247-487d-b95b-d90397cd9922.jpg",
+        "image": "shopify://shop_images/Dogs-Book-with-Gray-at-Office1-4_1e5cd7b3-5247-487d-b95b-d90397cd9922.jpg",
         "image_overlay_opacity": 0,
         "image_height": "large",
         "desktop_content_position": "middle-left",
@@ -45,6 +45,21 @@
         "show_text_below": true
       }
     },
+    "two_column_callout_FkAUXR": {
+      "type": "two-column-callout",
+      "settings": {
+        "eyebrow": "Dates & Locations",
+        "eyebrow_size": 14,
+        "header": "<p>Join Gray <em>on</em> Tour</p>",
+        "heading_size": 44,
+        "icon": "shopify://shop_images/Untitled-5_2.png",
+        "image": "shopify://shop_images/Frame_1_a9686f7f-de4d-4544-99b5-d95594a6cfe8.jpg",
+        "picture_alignment": false,
+        "body": "",
+        "button_text": "",
+        "button_url": "shopify://collections/dogs-1"
+      }
+    },
     "main": {
       "type": "main-page-flagship-design-studio",
       "disabled": true,
@@ -53,28 +68,22 @@
         "padding_bottom": 0
       }
     },
+    "text_callout_QYt8CP": {
+      "type": "text-callout",
+      "settings": {
+        "title": "<p>Lorem <em>Ipsum</em></p>",
+        "body": "",
+        "button_text": "",
+        "button_url": ""
+      }
+    },
     "custom_liquid_xDjLwU": {
       "type": "custom-liquid",
       "settings": {
-        "custom_liquid": "<div class=\"klaviyo-form-RFaGFn\"><\/div>",
+        "custom_liquid": "<div class=\"klaviyo-form-RFaGFn\"></div>",
         "color_scheme": "",
-        "padding_top": 20,
-        "padding_bottom": 20
-      }
-    },
-    "two_column_callout_FkAUXR": {
-      "type": "two-column-callout",
-      "settings": {
-        "eyebrow": "SEE THE",
-        "eyebrow_size": 14,
-        "header": "<p>Dates & Locations<\/p>",
-        "heading_size": 44,
-        "icon": "shopify:\/\/shop_images\/Group_7723.png",
-        "image": "shopify:\/\/shop_images\/Frame_1_a9686f7f-de4d-4544-99b5-d95594a6cfe8.jpg",
-        "picture_alignment": false,
-        "body": "<p>Can't make it on tour? No worries. Pre-order your copy of DOGS today!<\/p>",
-        "button_text": "Pre-order DOGS",
-        "button_url": "shopify:\/\/collections\/dogs-1"
+        "padding_top": 12,
+        "padding_bottom": 12
       }
     },
     "callout_row_container_XqUXG9": {
@@ -83,7 +92,7 @@
         "callout_pNjxny": {
           "type": "callout",
           "settings": {
-            "image": "shopify:\/\/shop_images\/Frame_5_4.jpg",
+            "image": "shopify://shop_images/Frame_5_4.jpg",
             "display_mobile_image": false,
             "button_text": "",
             "title": "",
@@ -93,7 +102,7 @@
         "callout_bPnwhd": {
           "type": "callout",
           "settings": {
-            "image": "shopify:\/\/shop_images\/Frame_4_4.jpg",
+            "image": "shopify://shop_images/Frame_4_4.jpg",
             "display_mobile_image": false,
             "button_text": "",
             "title": "",
@@ -103,7 +112,7 @@
         "callout_LttrhW": {
           "type": "callout",
           "settings": {
-            "image": "shopify:\/\/shop_images\/Frame_6_5.jpg",
+            "image": "shopify://shop_images/Frame_6_5.jpg",
             "display_mobile_image": false,
             "button_text": "",
             "title": "",
@@ -116,26 +125,60 @@
         "callout_bPnwhd",
         "callout_LttrhW"
       ],
+      "disabled": true,
       "settings": {
         "style": "three-callouts"
       }
     },
+    "callout_row_container_apT9f8": {
+      "type": "callout-row-container",
+      "blocks": {
+        "callout_bKUPwD": {
+          "type": "callout",
+          "settings": {
+            "image": "shopify://shop_images/Frame_5_4.jpg",
+            "display_mobile_image": false,
+            "button_text": "PRE-ORDER DOGS BOOK",
+            "title": "",
+            "button_url": ""
+          }
+        },
+        "callout_MhfBB3": {
+          "type": "callout",
+          "settings": {
+            "image": "shopify://shop_images/Welcome_to_the_Plaza_Hotel_2.png",
+            "display_mobile_image": false,
+            "button_text": "shop dogs artwork",
+            "title": "",
+            "button_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "callout_bKUPwD",
+        "callout_MhfBB3"
+      ],
+      "settings": {
+        "style": "two-callouts"
+      }
+    },
     "two_column_callout_Rcy9mj": {
       "type": "two-column-callout",
+      "disabled": true,
       "custom_css": [
 
       ],
       "settings": {
         "eyebrow": "EXPLORE",
         "eyebrow_size": 14,
-        "header": "<p>Dog Artwork<\/p>",
+        "header": "<p>Dog Artwork</p>",
         "heading_size": 51,
-        "icon": "shopify:\/\/shop_images\/Untitled-5_2.png",
-        "image": "shopify:\/\/shop_images\/Welcome_to_the_Plaza_Hotel_2.png",
+        "icon": "shopify://shop_images/Untitled-5_2.png",
+        "image": "shopify://shop_images/Welcome_to_the_Plaza_Hotel_2.png",
         "picture_alignment": true,
-        "body": "<p>From Poodles sunbathing at the Beverly Hills Hotel, to Bernese Mountain dogs enjoying après ski in Aspen — explore bestselling dog photography by Gray Malin.<\/p>",
+        "body": "<p>From Poodles sunbathing at the Beverly Hills Hotel, to Bernese Mountain dogs enjoying après ski in Aspen — explore bestselling dog photography by Gray Malin.</p>",
         "button_text": "SHOP NOW",
-        "button_url": "shopify:\/\/collections\/dogs-1"
+        "button_url": "shopify://collections/dogs-1"
       }
     },
     "two_column_callout_P8X3Hc": {
@@ -144,20 +187,20 @@
       "settings": {
         "eyebrow": "pre-order",
         "eyebrow_size": 14,
-        "header": "<p>DOGS<\/p>",
+        "header": "<p>DOGS</p>",
         "heading_size": 51,
-        "image": "shopify:\/\/shop_images\/Frame_5_4.jpg",
+        "image": "shopify://shop_images/Frame_5_4.jpg",
         "picture_alignment": false,
-        "body": "<p>Can't make it to Gray's book signing? No worries. Copies of DOGS are available to pre-order online today!<\/p>",
+        "body": "<p>Can't make it to Gray's book signing? No worries. Copies of DOGS are available to pre-order online today!</p>",
         "button_text": "SHOP NOW",
-        "button_url": "shopify:\/\/collections\/dogs-1"
+        "button_url": "shopify://collections/dogs-1"
       }
     },
     "text_with_cta_qzex3i": {
       "type": "text-with-cta",
       "settings": {
         "internal_label": "Questions?",
-        "body": "<p>Please reach out! Contact guest services at guestservices@graymalin.com<\/p>",
+        "body": "<p>Please reach out! Contact guest services at guestservices@graymalin.com</p>",
         "text_color": "#585953",
         "button_text": "Contact us",
         "button_url": "mailto:guestservices@graymalin.com"
@@ -166,10 +209,12 @@
   },
   "order": [
     "image_banner_xy4ebp",
-    "main",
-    "custom_liquid_xDjLwU",
     "two_column_callout_FkAUXR",
+    "main",
+    "text_callout_QYt8CP",
+    "custom_liquid_xDjLwU",
     "callout_row_container_XqUXG9",
+    "callout_row_container_apT9f8",
     "two_column_callout_Rcy9mj",
     "two_column_callout_P8X3Hc",
     "text_with_cta_qzex3i"
