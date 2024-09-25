@@ -11,12 +11,6 @@
   "name": "t:sections.header.name",
   "type": "header",
   "sections": {
-    "carousel_439xmk": {
-      "type": "carousel",
-      "settings": {
-        "autoplay": false
-      }
-    },
     "announcement-bar": {
       "type": "announcement-bar",
       "blocks": {
@@ -151,11 +145,42 @@
         "padding_top": 0,
         "padding_bottom": 0
       }
+    },
+    "carousel_439xmk": {
+      "type": "carousel",
+      "blocks": {
+        "slide_RVJbxD": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "let's pawy-ty",
+            "eyebrow_size": 14,
+            "heading": "DOGS Book Tour",
+            "heading_size": 35,
+            "text_color": "#000000",
+            "mobile_text_color": "#000000",
+            "description": "",
+            "button_text": "",
+            "button_url": "",
+            "image": "shopify://shop_images/Dogs-Book-with-Gray-at-Office1-4_1e5cd7b3-5247-487d-b95b-d90397cd9922.png",
+            "display_mobile_image": false,
+            "alignment": "left",
+            "vertical_alignment": "middle",
+            "font_size": "extra-small",
+            "transparent_fill": false
+          }
+        }
+      },
+      "block_order": [
+        "slide_RVJbxD"
+      ],
+      "settings": {
+        "autoplay": false
+      }
     }
   },
   "order": [
-    "carousel_439xmk",
     "announcement-bar",
-    "header"
+    "header",
+    "carousel_439xmk"
   ]
 }
