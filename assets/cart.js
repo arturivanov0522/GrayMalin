@@ -86,18 +86,18 @@ class CartItems extends HTMLElement {
         }
       });
 
-      $('.gift-note-input').each(function(){
-        $(this).keyup(function(){
+      $('.gift-note-input').each(function() {
+        $(this).keyup(function() {
           var len = $(this).val().length;
           if (len >= 500) {
-            $(this).val() = $(this).val().substring(0, 5000);
+            $(this).val($(this).val().substring(0, 500));
           } else {
-            $(this).siblings('.char-counter').find('span').text(0 + len);
+            $(this).siblings('.char-counter').find('span').text(len);
           }
-          if ($(this).val() != '' || $(this).val()!= 0 ) {
-            $(this).siblings('.note-button').attr('disabled',false)
-          } else  {
-            $(this).siblings('.note-button').attr('disabled',true)
+          if ($(this).val() != '' && $(this).val() != 0) {
+            $(this).siblings('.note-button').attr('disabled', false);
+          } else {
+            $(this).siblings('.note-button').attr('disabled', true);
           }
         });
       });
