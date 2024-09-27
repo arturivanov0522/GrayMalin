@@ -202,7 +202,7 @@
         $('.cart-drawer-collection-slider').slick({
             autoplay:true,
             autoplaySpeed:5000,
-            arrows:true,
+            arrows:false,
             dots: false,
             infinite: true,
             speed: 300,
@@ -211,8 +211,20 @@
             centerPadding: '0px',
             slidesToShow: 1,
             slidesToScroll: 1,
+            prevArrow: $('.slick-prev'),  // Target the custom previous button
+            nextArrow: $('.slick-next'),  // Target the custom next button
           });
         });
+
+        // Ensure the next and previous buttons work correctly
+        $('.slick-prev').on('click', function() {
+          $('.cart-drawer-collection-slider').slick('slickPrev');
+        });
+
+        $('.slick-next').on('click', function() {
+          $('.cart-drawer-collection-slider').slick('slickNext');
+        });
+
 
       //Favorite products slider
       if ($('.favorite-products .cb-favorite-slider').length) {
