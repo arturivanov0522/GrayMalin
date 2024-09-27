@@ -8,8 +8,8 @@
 {{ 'quantity-popover.css' | asset_url | stylesheet_tag }}
 {{ 'component-card.css' | asset_url | stylesheet_tag }}
 
-<script async src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
-<script async src="{{ 'quantity-popover.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'quantity-popover.js' | asset_url }}" defer="defer"></script>
 
 
 {{ 'component-cart.css' | asset_url | stylesheet_tag }}
@@ -671,7 +671,10 @@
             
             <div class="cart-drawer-collection-detail">
               <div class="cart-drawer-collection-title">More {{ collection.title }}</div>
-              <div class="cart-drawer-collection-link"><a href="{{ collection.url }}">See All</a></div>
+              <div class="cart-drawer-collection-link">
+                <button class="slick-prev slick-arrow" aria-label="Previous" type="button" style="">Previous</button>
+                <button class="slick-next slick-arrow" aria-label="Next" type="button" style="">Next</button>
+              </div>
             </div>
 
             {% if collection %}

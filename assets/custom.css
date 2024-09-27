@@ -8897,18 +8897,25 @@ tr.gift-note-row td.gift-row.last-item-row .gift-note-item-container.collapse sv
   padding-right: 110px !important;
 }
 
+.cart-drawer__collection .slick-prev.slick-arrow, .cart-drawer__collection .slick-next.slick-arrow {
+  position: relative;
+  top: unset;
+  bottom: unset;
+  left: unset;
+  transform: unset;
+}
 .cart-drawer__collection .slick-prev.slick-arrow, .cart-drawer__collection .slick-prev.slick-arrow::before {
   z-index: 2;
   color: black;
   left: 0;
-  top: 32%;
+  position: relative;
 }
 
 .cart-drawer__collection .slick-next.slick-arrow, .cart-drawer__collection .slick-next.slick-arrow::before {
   z-index: 2;
   color: black;
   right: 0;
-  top: 32%;
+  position: relative;
 }
 
 .cart-drawer .cart-drawer-collection-detail {
@@ -8927,6 +8934,14 @@ tr.gift-note-row td.gift-row.last-item-row .gift-note-item-container.collapse sv
   line-height: 14.4px;
   text-decoration: none;
   text-transform: capitalize;
+}
+
+.cart-drawer-collection-link {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
 }
 
 .cart-drawer-collection-detail .cart-drawer-collection-title {

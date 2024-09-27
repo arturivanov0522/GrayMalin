@@ -144,6 +144,7 @@ class CartItems extends HTMLElement {
           }
         })
         .catch((e) => {
+          this.initGiftNotes();
           console.error(e);
         });
     } else {
@@ -166,7 +167,7 @@ class CartItems extends HTMLElement {
       $(this).slick({
         autoplay: true,
         autoplaySpeed: 5000,
-        arrows: true,
+        arrows: false,
         dots: false,
         infinite: true,
         speed: 300,
