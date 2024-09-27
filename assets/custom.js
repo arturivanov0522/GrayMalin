@@ -199,20 +199,21 @@
       }
 
       $(document).ready(function(){
-      $('.cart-drawer-collection-slider').slick({
-        autoplay:true,
-        autoplaySpeed:5000,
-        arrows:false,
-        dots: false,
-        infinite: true,
-        speed: 300,
-        slidesToShow: 1,
-        centerMode: true,
-        centerPadding: '0px',
-        slidesToShow: 1,
-        slidesToScroll: 1
-  });
-});
+        $('.cart-drawer-collection-slider').slick({
+            autoplay:true,
+            autoplaySpeed:5000,
+            arrows:true,
+            dots: false,
+            infinite: true,
+            speed: 300,
+            slidesToShow: 1,
+            centerMode: true,
+            centerPadding: '0px',
+            slidesToShow: 1,
+            slidesToScroll: 1,
+          });
+        });
+
       //Favorite products slider
       if ($('.favorite-products .cb-favorite-slider').length) {
         $('.cb-favorite-slider .collection-list').slick({

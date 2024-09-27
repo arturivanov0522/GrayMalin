@@ -166,7 +166,7 @@ class CartItems extends HTMLElement {
       $(this).slick({
         autoplay: true,
         autoplaySpeed: 5000,
-        arrows: false,
+        arrows: true,
         dots: false,
         infinite: true,
         speed: 300,
