@@ -18,22 +18,22 @@
           "type": "announcement",
           "disabled": true,
           "settings": {
-            "text": "<p>Welcome to our store<\/p>",
+            "text": "<p>Welcome to our store</p>",
             "link": ""
           }
         },
         "announcement-bar-0": {
           "type": "announcement",
           "settings": {
-            "text": "<p>FREE SHIPPING ON ORDERS OVER $499<\/p>",
-            "link": "https:\/\/www.graymalin.com\/most-popular"
+            "text": "<p>20% OFF YOUR FIRST ART ORDER</p>",
+            "link": "https://www.graymalin.com/most-popular"
           }
         },
         "announcement_7gWH8j": {
           "type": "announcement",
           "disabled": true,
           "settings": {
-            "text": "<p>Welcome to our store<\/p>",
+            "text": "<p>Welcome to our store</p>",
             "link": ""
           }
         }
@@ -67,10 +67,10 @@
           "settings": {
             "menu_title": "New",
             "menu": "trending",
-            "image": "shopify:\/\/shop_images\/Frame_6_3_967ea7f4-a116-48c3-b7f5-0af3511e0ab9.jpg",
+            "image": "shopify://shop_images/Frame_6_3_967ea7f4-a116-48c3-b7f5-0af3511e0ab9.jpg",
             "title": "DOGS SIGNED COLLECTOR'S EDITION PRE-ORDER",
             "link_label": "PRE-ORDER NOW",
-            "link": "shopify:\/\/products\/dogs-signed-collectors-edition"
+            "link": "shopify://products/dogs-signed-collectors-edition"
           }
         },
         "column_KV4nwV": {
@@ -78,10 +78,10 @@
           "settings": {
             "menu_title": "Photography",
             "menu": "trending",
-            "image": "shopify:\/\/shop_images\/Hole_18_Wild_Dunes_Golf_Course_South_Carolina_uuydbb.jpg",
+            "image": "shopify://shop_images/Hole_18_Wild_Dunes_Golf_Course_South_Carolina_uuydbb.jpg",
             "title": "GOLF COLLECTION",
             "link_label": "Shop Now",
-            "link": "shopify:\/\/collections\/golf"
+            "link": "shopify://collections/golf"
           }
         },
         "column_BhxR8q": {
@@ -89,7 +89,7 @@
           "settings": {
             "menu_title": "Products",
             "menu": "",
-            "image": "shopify:\/\/shop_images\/coastal_book_eb94f5be-33db-48fc-85ef-1d709c60889a.jpg",
+            "image": "shopify://shop_images/coastal_book_eb94f5be-33db-48fc-85ef-1d709c60889a.jpg",
             "title": "Column",
             "link_label": "Pre Order Now",
             "link": "#"
@@ -123,7 +123,7 @@
         "search_ds_products_mHRDbp"
       ],
       "settings": {
-        "b2b_account_url": "https:\/\/shopify.com\/59460780229\/account\/orders",
+        "b2b_account_url": "https://shopify.com/59460780229/account/orders",
         "logo_position": "middle-left",
         "hide_subnavigation": false,
         "is_wholesale": false,
@@ -140,15 +140,49 @@
         "secondary_announcement_bar_checkbox": false,
         "secondary_announcement_bar_bg_color": "#e8eef0",
         "secondary_announcement_bar_text": "GIFT WITH ART PURCHASE",
-        "secondary_announcement_bar_link": "shopify:\/\/collections\/most-popular",
+        "secondary_announcement_bar_link": "shopify://collections/most-popular",
         "margin_bottom": 0,
         "padding_top": 0,
         "padding_bottom": 0
+      }
+    },
+    "carousel_439xmk": {
+      "type": "carousel",
+      "blocks": {
+        "slide_RVJbxD": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "LET'S PAW-TY",
+            "eyebrow_size": 20,
+            "heading": "DOGS Book Tour",
+            "heading_size": 48,
+            "text_color": "#3e4856",
+            "mobile_text_color": "#3e4856",
+            "description": "",
+            "button_text": "",
+            "button_url": "",
+            "image": "shopify://shop_images/Dogs-Book-with-Gray-at-Office-1.png",
+            "mobile_image": "shopify://shop_images/Dogs-Book-with-Gray-at-Office1-4_d8813d14-6402-4fcb-99f3-ded5101af9a9.png",
+            "display_mobile_image": true,
+            "alignment": "left",
+            "vertical_alignment": "middle",
+            "font_size": "extra-small",
+            "transparent_fill": false
+          }
+        }
+      },
+      "block_order": [
+        "slide_RVJbxD"
+      ],
+      "disabled": true,
+      "settings": {
+        "autoplay": false
       }
     }
   },
   "order": [
     "announcement-bar",
-    "header"
+    "header",
+    "carousel_439xmk"
   ]
 }
