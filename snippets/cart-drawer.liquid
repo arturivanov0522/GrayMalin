@@ -661,38 +661,33 @@
         </form>
         {% if cart == empty %}
         {%- else -%}
-          <div class="drawer__collection_slider">
-            {%- if settings.cart_drawer_collection != blank -%}
-              <div class="cart-drawer__collection">
-                {% assign collection_handle = settings.cart_drawer_collection %}
-                {% assign collection = collections[collection_handle] %}
+      <div class="drawer__collection_slider">
+        {%- if settings.cart_drawer_collection != blank -%}
+          <div class="cart-drawer__collection">
+            {% assign collection_handle = settings.cart_drawer_collection %}
+            {% assign collection = collections[collection_handle] %}
+            
+            <div class="cart-drawer-collection-detail">
+              <div class="cart-drawer-collection-title">More {{ collection.title }}</div>
+              <div class="cart-drawer-collection-link">
+                <button class="slick-prev slick-arrow" aria-label="Previous" type="button" style="">Previous</button>
+                <button class="slick-next slick-arrow" aria-label="Next" type="button" style="">Next</button>
+              </div>
+            </div>
 
-                <div class="cart-drawer-collection-detail">
-                  <div class="cart-drawer-collection-title">More {{ collection.title }}</div>
-                  <div class="cart-drawer-collection-link"><a href="{{ collection.url }}">See All</a></div>
-                </div>
-
-                {% if collection %}
-                  <div class="cart-drawer-collection-slider-items cart-drawer-collection-slider">
-                    {% for product in collection.products limit: 5 %}
-                      <div class="cart-drawer-collection-slider-inner-item">
-                        <div class="cart-drawer-collection-group">
-                          <img src="{{ product.featured_image | img_url: 'master' }}" alt="{{ product.title }}">
-                          <h2>{{ product.title }}</h2>
-                          <div class="cart-drawer-collection-product-price">{{ product.price | money }}</div>
-                        </div>
-                        <form
-                          action="/cart/add"
-                          method="post"
-                          class="add-to-cart-form"
-                          id="add-to-cart-form-{{ product.id }}"
-                        >
-                          <input type="hidden" name="id" value="{{ product.variants.first.id }}">
-                          <!-- Ensure this is the correct variant ID -->
-                          <button type="submit" class="btn btn-primary">Add to Bag</button>
-                        </form>
-                      </div>
-                    {% endfor %}
+            {% if collection %}
+              <div class="cart-drawer-collection-slider-items cart-drawer-collection-slider">
+                {% for product in collection.products limit: 5 %}
+                  <div class="cart-drawer-collection-slider-inner-item">
+                    <div class="cart-drawer-collection-group">
+                      <img src="{{ product.featured_image | img_url: 'master' }}" alt="{{ product.title }}">
+                      <h2>{{ product.title }}</h2>
+                      <div class="cart-drawer-collection-product-price">{{ product.price | money }}</div>
+                    </div>
+                    <form action="/cart/add" method="post" class="add-to-cart-form" id="add-to-cart-form-{{ product.id }}">
+                      <input type="hidden" name="id" value="{{ product.variants.first.id }}"> <!-- Ensure this is the correct variant ID -->
+                      <button type="submit" class="btn btn-primary">Add to Bag</button>
+                    </form>
                   </div>
                 {% endif %}
               </div>
