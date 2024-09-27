@@ -672,8 +672,16 @@
             <div class="cart-drawer-collection-detail">
               <div class="cart-drawer-collection-title">More {{ collection.title }}</div>
               <div class="cart-drawer-collection-link">
-                <button class="slick-prev slick-arrow" aria-label="Previous" type="button" style="">Previous</button>
-                <button class="slick-next slick-arrow" aria-label="Next" type="button" style="">Next</button>
+                <button type="button" class="slider-button-drawer slider-drawer-button--prev" name="previous" aria-label="Slide left">
+                  <svg aria-hidden="true" focusable="false" class="icon icon-caret" viewBox="0 0 10 6">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z" fill="currentColor"></path>
+                  </svg>               
+                </button>
+                <button type="button" class="slider-button-drawer slider-drawer-button--next" name="next" aria-label="Slide right">
+                  <svg aria-hidden="true" focusable="false" class="icon icon-caret" viewBox="0 0 10 6">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z" fill="currentColor"></path>
+                  </svg>
+                </button>
               </div>
             </div>
 
