@@ -272,8 +272,10 @@
         </button>
       </div>
 
-
-
+      {% comment %} Discount calculator {% endcomment %}
+      {%- if settings.show_discount_calculator and settings.discount_calculator_values != '' -%}
+        {% render 'discount-calculator', cart: cart %}
+      {%- endif -%}
 
       <cart-drawer-items
         {% if cart == empty %}
