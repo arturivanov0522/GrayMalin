@@ -193,7 +193,8 @@
                     </h3>
                     <h3 class="card__series__heading">
                       <a href="{{ block.settings.product.url }}" class="link" oncontextmenu="return false;">
-                        {{ block.settings.product.metafields['Series Data']['Series Name'] }}
+                        {%- assign sn = block.settings.product.metafields['Series Data']['Series Name'] | split: '|' -%}
+                        {{ sn[0] }}
                       </a>
                     </h3>
                   </div>
@@ -240,42 +241,54 @@
 <style>
   .featured-product-list .card__inner img {
     width: 80% !important;
-    height: auto !important;
+    height: 80% !important;
     left: 50% !important;
     top: 50% !important;
     transform: translate(-50%, -50%);
   }
   .featured-product-list .card__inner img.portrait {
-    width: 60% !important;
-    height: auto !important;
+    width: 73% !important;
+    height: 80% !important;
     left: 50% !important;
     top: 10% !important;
     transform: translateX(-50%);
   }
 
   .featured-product-list .card__heading {
-    padding: 0 10px !important;
-    padding-bottom: 20px !important;
+    padding: 0 18px !important;
+    padding-bottom: 28px !important;
   }
   .featured-product-list .card__heading a {
+    font-family: Gotham;
     font-size: 12px;
-    font-weight: bold;
+    font-style: normal;
+    font-weight: 350;
+    line-height: normal;
+    letter-spacing: 2px;
+    text-transform: uppercase;
   }
   .featured-product-list .card__series__heading {
     text-align: left;
-    margin-left: 10px;
-    margin-right: 10px;
+    margin-left: 18px;
+    margin-right: 18px;
     margin-top: 0;
   }
   .featured-product-list .card__series__heading a {
-    color: #2e5c7c;
-    font-size: 12px;
-    font-weight: bold;
+    color: #7394AB;
+    font-family: Gotham;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
     text-decoration: none;
   }
 
   .featured-product-list .collection-list-title {
     text-align: left;
+  }
+
+  .featured-product-list .card__information {
+    height: 95px;
   }
 </style>
 
