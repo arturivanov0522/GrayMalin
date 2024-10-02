@@ -8600,7 +8600,7 @@ html {
 .cart-drawer .drawer__inner .drawer__header .drawer__heading {
   margin: 0;
   font-family: Gotham;
-  font-size: 12px;
+  font-size: 10px;
   font-style: normal;
   font-weight: 400;
   line-height: 120%;
@@ -8623,17 +8623,23 @@ html {
 .cart-drawer-collection-detail .cart-drawer-collection-title,
 .cart-drawer .drawer__inner .cart-item-header h2.cart-item-title {
   font-family: Gotham;
-  font-size: 16px;
+  font-size: 14px;
   font-style: normal;
   font-weight: 400;
   line-height: 19.2px;
   text-transform: uppercase;
   color: #3E4856;
   letter-spacing: 0px;
-  border-bottom: 1px solid rgba(62, 72, 86, 0.50);
-  padding-bottom: 12px;
+  /* border-bottom: 1px solid rgba(62, 72, 86, 0.50); */
+  padding-bottom: 4px;
   margin-bottom: 12px;
   margin-top: 0px;
+  margin-bottom: 0;
+}
+
+.cart-drawer .cart-item-header .rte {
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(62, 72, 86, 0.50);
 }
 
 .cart-drawer table.cart-items .cart-item .cart-media-info .cart-item__details a.cart-item__name:hover {
@@ -8643,7 +8649,7 @@ html {
 .cart-drawer .drawer__inner .cart-item-header .rte,
 .cart-drawer .drawer__inner .cart-item-header .rte span {
   font-family: Gotham;
-  font-size: 12px;
+  font-size: 10px;
   font-style: normal;
   font-weight: 400;
   line-height: 14.4px;
@@ -8793,13 +8799,13 @@ body .cart-drawer .cart-items td {
 
 .cart-drawer tr.gift-note-row td.gift-row.last-item-row {
   padding-top: 10px !important;
-  padding-bottom: 48px !important;
+  padding-bottom: 24px !important;
   border: none !important;
 }
 
 .cart-drawer tr.gift-note-row td.gift-row.last-item-row .gift-collapse {
   align-items: center;
-  font-size: 12px;
+  font-size: 10px;
   color: #56678b;
   text-transform: uppercase;
   font-weight: 400;
@@ -8807,8 +8813,9 @@ body .cart-drawer .cart-items td {
   transition: all .3s ease;
   cursor: pointer;
   display: flex;
-  justify-content: space-between;
-  letter-spacing: 2px;
+  /* justify-content: space-between; */
+  gap: 10px;
+  letter-spacing: 1px;
   position: unset;
 }
 
@@ -8897,6 +8904,27 @@ tr.gift-note-row td.gift-row.last-item-row .gift-note-item-container.collapse sv
   padding-right: 110px !important;
 }
 
+.cart-drawer__collection .slick-prev.slick-arrow, .cart-drawer__collection .slick-next.slick-arrow {
+  position: relative;
+  top: unset;
+  bottom: unset;
+  left: unset;
+  transform: unset;
+}
+.cart-drawer__collection .slick-prev.slick-arrow, .cart-drawer__collection .slick-prev.slick-arrow::before {
+  z-index: 2;
+  color: black;
+  left: 0;
+  position: relative;
+}
+
+.cart-drawer__collection .slick-next.slick-arrow, .cart-drawer__collection .slick-next.slick-arrow::before {
+  z-index: 2;
+  color: black;
+  right: 0;
+  position: relative;
+}
+
 .cart-drawer .cart-drawer-collection-detail {
   display: flex;
   justify-content: space-between;
@@ -8915,6 +8943,14 @@ tr.gift-note-row td.gift-row.last-item-row .gift-note-item-container.collapse sv
   text-transform: capitalize;
 }
 
+.cart-drawer-collection-link {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
 .cart-drawer-collection-detail .cart-drawer-collection-title {
   border: none;
   margin: 0;
@@ -8930,7 +8966,7 @@ tr.gift-note-row td.gift-row.last-item-row .gift-note-item-container.collapse sv
 }
 
 body .cart-drawer .cart-drawer-collection-slider-items button.slick-arrow {
-  display: none !important;
+  /* display: none !important; */
 }
 
 .cart-drawer .cart-drawer-collection-slider-inner-item .cart-drawer-collection-product-price,
@@ -8977,8 +9013,8 @@ body .cart-drawer .cart-drawer-collection-slider-items button.slick-arrow {
 }
 
 .cart-drawer .drawer__footer {
-  margin-top: 48px;
-  padding-top: 38px;
+  /* margin-top: 48px;
+  padding-top: 38px; */
 }
 
 .cart-drawer .totals {
@@ -9084,4 +9120,22 @@ body .cart-drawer .cart-drawer-collection-slider-items button.slick-arrow {
       scrollbar-color: #ccc transparent;
     }
   }
+}
+
+.cart-drawer-collection-link .slider-button-drawer {
+  background: transparent;
+  border: none;
+}
+.cart-drawer-collection-link .slider-button-drawer svg {
+  height: 1rem;
+  color: #2f5c7c;
+  cursor: pointer;
+}
+
+.slider-drawer-button--prev .icon {
+  transform: rotate(90deg);
+}
+
+.slider-drawer-button--next .icon {
+  transform: rotate(-90deg);
 }
