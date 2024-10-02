@@ -199,20 +199,33 @@
       }
 
       $(document).ready(function(){
-      $('.cart-drawer-collection-slider').slick({
-        autoplay:true,
-        autoplaySpeed:5000,
-        arrows:false,
-        dots: false,
-        infinite: true,
-        speed: 300,
-        slidesToShow: 1,
-        centerMode: true,
-        centerPadding: '0px',
-        slidesToShow: 1,
-        slidesToScroll: 1
-  });
-});
+        $('.cart-drawer-collection-slider').slick({
+            autoplay:true,
+            autoplaySpeed:5000,
+            arrows:false,
+            dots: false,
+            infinite: true,
+            speed: 300,
+            slidesToShow: 1,
+            centerMode: true,
+            centerPadding: '0px',
+            slidesToShow: 1,
+            slidesToScroll: 1,
+            prevArrow: $('.slider-drawer-button--prev'),  // Target the custom previous button
+            nextArrow: $('.slider-drawer-button--next'),  // Target the custom next button
+          });
+        });
+
+        // Ensure the next and previous buttons work correctly
+        $('.slider-drawer-button--prev').on('click', function() {
+          $('.cart-drawer-collection-slider').slick('slickPrev');
+        });
+
+        $('.slider-drawer-button--next').on('click', function() {
+          $('.cart-drawer-collection-slider').slick('slickNext');
+        });
+
+
       //Favorite products slider
       if ($('.favorite-products .cb-favorite-slider').length) {
         $('.cb-favorite-slider .collection-list').slick({

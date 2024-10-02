@@ -270,7 +270,13 @@
         <div class="cart-item__price-wrapper cart-font-accent hidden-desktop">
             <span class="price">
              {% comment %} Total price: {{ item.price | money }}{% endcomment %}
-             {{ item.price | money }}
+            {% if item.price >= item.product.selected_or_first_available_variant.compare_at_price %}
+                {{ item.price | money }}
+            {% else %}
+                <span>{{ item.price | money }}</span>
+                <span style="text-decoration: line-through;">{{ item.product.selected_or_first_available_variant.compare_at_price | money }}</span>
+            {% endif %}
+             
             </span>
 
             {%- if item.variant.available and item.unit_price_measurement -%}
