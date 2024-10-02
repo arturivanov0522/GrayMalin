@@ -211,17 +211,17 @@
             centerPadding: '0px',
             slidesToShow: 1,
             slidesToScroll: 1,
-            prevArrow: $('.slick-prev'),  // Target the custom previous button
-            nextArrow: $('.slick-next'),  // Target the custom next button
+            prevArrow: $('.slider-drawer-button--prev'),  // Target the custom previous button
+            nextArrow: $('.slider-drawer-button--next'),  // Target the custom next button
           });
         });
 
         // Ensure the next and previous buttons work correctly
-        $('.slick-prev').on('click', function() {
+        $('.slider-drawer-button--prev').on('click', function() {
           $('.cart-drawer-collection-slider').slick('slickPrev');
         });
 
-        $('.slick-next').on('click', function() {
+        $('.slider-drawer-button--next').on('click', function() {
           $('.cart-drawer-collection-slider').slick('slickNext');
         });
 

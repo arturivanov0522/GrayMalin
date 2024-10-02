@@ -462,6 +462,7 @@
                     Compare the current loop index and the callout's grid_position field
                   {% endcomment %}
                   {%- for gc in metafields_graymalin.grid_callouts.value -%}
+                    {% assign last_pos = items_per_page | plus: 1 %}
                     {% comment %} The grid position assiged to this callout {% endcomment %}
                     {% assign the_index_position = gc.grid_position %}
                     {% comment %} The current paginated page {% endcomment %}
@@ -474,7 +475,7 @@
                     {% assign end_of_range = items_per_page %}
 
                     {% comment %} End range of the first pagingated page {% endcomment %}
-                    {% if the_index_position > items_per_page %}
+                    {% if the_index_position > items_per_page and the_index_position != last_pos %}
                       {% comment %} This callout needs a new calculated grid position because it's index is greater than item per page count {% endcomment %}
                       {% assign needs_a_calculated_position = true %}
                       {% comment %} As we move into paginated pages set the start range the add up the slots on the previous paginated pages {% endcomment %}
@@ -512,12 +513,23 @@
                     {% endfor %}
                     {% endcomment %}
 
-
-                    {% if page_for == current_page and product_loop_index == new_attachment_position %}
+                    {% comment %}
+                    Unique issue here: If a callout is designated for the very first slot in the grid we need to do some extra work for that instance
+                    {% endcomment %}
+                    {% assign is_first = false %}
+                    {% if new_attachment_position == 0 %}
+                      {% assign product_loop_index = product_loop_index | minus: 1 %}
+                    {% endif %}
+                    
+                    {% if page_for == current_page and product_loop_index == new_attachment_position or page_for == current_page and loop_index_zero == new_attachment_position %}
+                      {% if new_attachment_position == 0 %}
+                        {% assign is_first = true %}
+                      {% endif %}
                       {%-
                         render 'collection-grid-callout',
                         grid_callout: gc,
-                        classes: 'grid__item'
+                        is_first: is_first,
+                        classes: 'grid__item',
                         animate: true,
                         reveal: data-cascade style="--animation-order: {{ forloop.index }};"
                       -%}

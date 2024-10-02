@@ -141,7 +141,7 @@
 {% else %}
   <li
     id="Slide-{{ section.id }}-{{ forloop.index }}"
-    class="{% if grid_callout.style == 'Banner Two Thirds'%}two-thirds{% endif %} collection-grid-callout multicolumn-list__item cb-image-overlay grid__item {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+    class="{% if grid_callout.style == 'Banner Two Thirds'%}two-thirds{% endif %} collection-grid-callout multicolumn-list__item cb-image-overlay grid__item {% if is_first%}first{% endif %} {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
     {% if settings.animations_reveal_on_scroll %}
       data-cascade
       style="--animation-order: {{ forloop.index }};"
