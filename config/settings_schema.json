@@ -1637,7 +1637,24 @@
         "id": "cart_color_scheme",
         "label": "t:sections.all.colors.label",
         "default": "background-1"
-      }
+      },
+      {
+        "type": "header",
+        "content": "Discount calculator"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_discount_calculator",
+        "label": "Enable discount calculator",
+        "default": true
+      },      
+      {
+        "type": "textarea",
+        "id": "discount_calculator_values",
+        "label": "Discount calculator values",
+        "placeholder": "150-299: 10%\n300-500: 20%",
+        "info": "Each value split by \"|\". Format: Min-Max: Discount"
+      }      
     ]
   }
 ]
