@@ -165,7 +165,7 @@ class CartItems extends HTMLElement {
   initializeSlider() {
     $('.cart-drawer-collection-slider').each(function() {
       $(this).slick({
-        autoplay: true,
+        autoplay: false,
         autoplaySpeed: 5000,
         arrows: false,
         dots: false,
