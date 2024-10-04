@@ -89,6 +89,7 @@
     },
     "two_column_callout_a7TBgU": {
       "type": "two-column-callout",
+      "disabled": true,
       "settings": {
         "eyebrow": "",
         "eyebrow_size": 14,
@@ -99,6 +100,40 @@
         "body": "<p>Enjoy up to 30% off all prints and products sitewide. Discount applied automatically in cart.</p>",
         "button_text": "Shop now",
         "button_url": "shopify://collections/most-popular"
+      }
+    },
+    "callout_row_container_k68TJG": {
+      "type": "callout-row-container",
+      "blocks": {
+        "callout_pRNaJT": {
+          "type": "callout",
+          "settings": {
+            "image": "shopify://shop_images/Callout_NEW.jpg",
+            "mobile_image": "shopify://shop_images/Callout_NEW.jpg",
+            "display_mobile_image": true,
+            "button_text": "FRIENDS AND FAMILY SALE",
+            "title": "",
+            "button_url": "shopify://collections/most-popular"
+          }
+        },
+        "callout_MhNkmE": {
+          "type": "callout",
+          "settings": {
+            "image": "shopify://shop_images/Ski-Candle-2_3910c4be-dacd-4e11-8d88-ee82508ec2ae.jpg",
+            "mobile_image": "shopify://shop_images/Ski-Candle-2_3910c4be-dacd-4e11-8d88-ee82508ec2ae.jpg",
+            "display_mobile_image": false,
+            "button_text": "SHOP PRODUCTS",
+            "title": "",
+            "button_url": "shopify://collections/products"
+          }
+        }
+      },
+      "block_order": [
+        "callout_pRNaJT",
+        "callout_MhNkmE"
+      ],
+      "settings": {
+        "style": "two-callouts"
       }
     },
     "callout_row_container_fTViFn": {
@@ -225,41 +260,6 @@
         "swipe_on_mobile": true,
         "padding_top": 28,
         "padding_bottom": 36
-      }
-    },
-    "callout_row_container_k68TJG": {
-      "type": "callout-row-container",
-      "blocks": {
-        "callout_pRNaJT": {
-          "type": "callout",
-          "settings": {
-            "image": "shopify://shop_images/Beach_Bronco_Pup__Nantucket_4a363aff-b95e-437b-8000-c092d715fac6.jpg",
-            "mobile_image": "shopify://shop_images/Beach_Bronco_Pup__Nantucket_4a363aff-b95e-437b-8000-c092d715fac6.jpg",
-            "display_mobile_image": false,
-            "button_text": "DOG PHOTOGRAPHY",
-            "title": "",
-            "button_url": "shopify://collections/dogs-1"
-          }
-        },
-        "callout_MhNkmE": {
-          "type": "callout",
-          "settings": {
-            "image": "shopify://shop_images/Southampton_White_Umbrellas-updated_3e695e43-d869-471d-bd03-f53fad7d8b03.jpg",
-            "mobile_image": "shopify://shop_images/Southampton_White_Umbrellas-updated_3e695e43-d869-471d-bd03-f53fad7d8b03.jpg",
-            "display_mobile_image": false,
-            "button_text": "BEACH PHOTOGRAPHY",
-            "title": "",
-            "button_url": "shopify://collections/beach"
-          }
-        }
-      },
-      "block_order": [
-        "callout_pRNaJT",
-        "callout_MhNkmE"
-      ],
-      "disabled": true,
-      "settings": {
-        "style": "two-callouts"
       }
     },
     "section_banner_qPXKfh": {
@@ -667,11 +667,11 @@
   "order": [
     "carousel_wE7icV",
     "two_column_callout_a7TBgU",
+    "callout_row_container_k68TJG",
     "callout_row_container_fTViFn",
     "rich_text_HGNk94",
     "callout_RGUccH",
     "featured_collection_QBqC8i",
-    "callout_row_container_k68TJG",
     "section_banner_qPXKfh",
     "rich_text_BTjPHW",
     "callout_LxnLjp",
