@@ -174,8 +174,19 @@ class CartItems extends HTMLElement {
         slidesToShow: 1,
         centerMode: true,
         centerPadding: '0px',
-        slidesToScroll: 1
+        slidesToScroll: 1,
+        prevArrow: $('.slider-drawer-button--prev'),  // Target the custom previous button
+        nextArrow: $('.slider-drawer-button--next'),  // Target the custom next button
       });
+    });
+
+    // Ensure the next and previous buttons work correctly
+    $('.slider-drawer-button--prev').on('click', function() {
+      $('.cart-drawer-collection-slider').slick('slickPrev');
+    });
+
+    $('.slider-drawer-button--next').on('click', function() {
+      $('.cart-drawer-collection-slider').slick('slickNext');
     });
   }
 
