@@ -1,5 +1,6 @@
 <div class="discount-calculator">
   {%- assign values = settings.discount_calculator_values | split: '|' -%}
+  {%- assign cart_total_original = cart.original_total_price | times: 0.01 -%}
   {%- assign cart_total = cart.total_price | times: 0.01 -%}
   {%- assign unlocked_discount = '' -%}
   {%- assign next_discount = '' -%}
@@ -12,14 +13,14 @@
     {%- assign range_min = range | split: '-' | first | times: 1 -%}
     {%- assign range_max = range | split: '-' | last | times: 1 -%}
 
-    {%- if cart_total >= range_min -%}
+    {%- if cart_total_original >= range_min -%}
       {%- assign unlocked_discount = discount -%}
       {%- assign highest_range_max = range_max -%}
     {%- endif -%}
 
-    {%- if cart_total < range_min and next_discount == '' -%}
+    {%- if cart_total_original < range_min and next_discount == '' -%}
       {%- assign next_discount = discount -%}
-      {%- assign spend_more = range_min | minus: cart_total -%}
+      {%- assign spend_more = range_min | minus: cart_total_original | append: '0' -%}
     {%- endif -%}
   {%- endfor -%}
 
