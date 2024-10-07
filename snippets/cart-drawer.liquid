@@ -696,10 +696,10 @@
                       <h2>{{ product.title }}</h2>
                       <div class="cart-drawer-collection-product-price">{{ product.price | money }}</div>
                     </div>
-                    <form action="/cart/add" method="post" class="add-to-cart-form" id="add-to-cart-form-{{ product.id }}">
+                    <form class="add-to-cart-form" id="add-to-cart-form-{{ product.id }}">
                       <input type="hidden" name="id" value="{{ product.variants.first.id }}"> <!-- Ensure this is the correct variant ID -->
-                      <button type="submit" class="btn btn-primary">Add to Bag</button>
-                    </form>                    
+                      <button type="button" class="btn btn-primary add-to-cart-btn" data-product-id="{{ product.id }}">Add to Bag</button>
+                    </form>                  
                   </div>
                 {% endfor %}
               </div>
