@@ -188,6 +188,66 @@ class CartItems extends HTMLElement {
     $('.slider-drawer-button--next').on('click', function() {
       $('.cart-drawer-collection-slider').slick('slickNext');
     });
+
+    $('.add-to-cart-btn').on('click', function(e) {
+      e.preventDefault(); // Prevent default form submission
+      var productId = $(this).data('product-id'); // Get the product ID
+      var form = $('#add-to-cart-form-' + productId);
+      var variantId = form.find('input[name="id"]').val();
+  
+      $.ajax({
+        type: 'POST',
+        url: '/cart/add.js',
+        data: { quantity: 1, id: variantId },
+        dataType: 'json',
+        success: function(response) {
+          updateCartItems();
+          updateCartBubble();
+        },
+        error: function(xhr, status, error) {
+          // Handle error
+          console.log('Error adding product to cart:', error);
+          alert('Failed to add product to cart.');
+        }
+      });
+    });
+  
+    function updateCartItems() {
+      $.ajax({
+        type: 'GET',
+        url: '/cart',
+        dataType: 'html',
+        success: function(data) {
+          var updatedCartItems = $(data).find('#CartDrawer-CartItems');
+          
+          $('#CartDrawer-CartItems').html(updatedCartItems.html());
+  
+          var updatedTotals = $(data).find('.totals__total-value').html();
+          $('.totals__total-value').html(updatedTotals);
+        },
+        error: function(xhr, status, error) {
+          console.log('Error fetching updated cart items:', error);
+        }
+      });
+    }
+
+    function updateCartBubble() {
+      $.ajax({
+        type: 'GET',
+        url: '/cart.js', // Fetch the cart JSON data
+        dataType: 'json',
+        success: function(cart) {
+          var itemCount = cart.item_count;
+          var cartBubbleHeader = $('#header-cart-count');
+          var cartBubbleDrawer = $('.cart-count-bubble span');
+          cartBubbleHeader.text(itemCount);
+          cartBubbleDrawer.text(itemCount);
+        },
+        error: function(xhr, status, error) {
+          console.log('Error updating cart bubble:', error);
+        }
+      });
+    }
   }
 
   getSectionsToRender() {
