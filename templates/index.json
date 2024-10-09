@@ -87,26 +87,53 @@
         "autoplay": true
       }
     },
-    "section_banner_Byw4kX": {
-      "type": "section-banner",
+    "two_column_callout_a7TBgU": {
+      "type": "two-column-callout",
+      "disabled": true,
       "settings": {
         "eyebrow": "",
-        "eyebrow_size": 15,
-        "heading": "",
-        "heading_size": 48,
-        "description": "",
-        "heading_color": "#3e4856",
-        "button_text": "",
-        "button_url": "shopify://collections/new-photography",
-        "image": "shopify://shop_images/F_F_Home_1.png",
-        "mobile_image": "shopify://shop_images/Mobile_callout.jpg",
-        "display_mobile_image": true,
-        "alignment": "left",
-        "vertical_alignment": "up",
-        "transparent_fill": false,
-        "box_overlay": false,
-        "padding_top": 12,
-        "padding_bottom": 12
+        "eyebrow_size": 14,
+        "header": "<p>This Week <em>Only</em></p>",
+        "heading_size": 58,
+        "image": "shopify://shop_images/Callout_NEW.jpg",
+        "picture_alignment": false,
+        "body": "<p>Enjoy up to 30% off all prints and products sitewide. Discount applied automatically in cart.</p>",
+        "button_text": "Shop now",
+        "button_url": "shopify://collections/most-popular"
+      }
+    },
+    "callout_row_container_k68TJG": {
+      "type": "callout-row-container",
+      "blocks": {
+        "callout_pRNaJT": {
+          "type": "callout",
+          "settings": {
+            "image": "shopify://shop_images/Callout_NEW.jpg",
+            "mobile_image": "shopify://shop_images/Callout_NEW.jpg",
+            "display_mobile_image": true,
+            "button_text": "FRIENDS AND FAMILY SALE",
+            "title": "Explore most popular photography",
+            "button_url": "shopify://collections/most-popular"
+          }
+        },
+        "callout_MhNkmE": {
+          "type": "callout",
+          "settings": {
+            "image": "shopify://shop_images/Callout_puzzle.jpg",
+            "mobile_image": "shopify://shop_images/Callout_puzzle.jpg",
+            "display_mobile_image": false,
+            "button_text": "PRODUCTS",
+            "title": "Shop the latest products",
+            "button_url": "shopify://collections/products"
+          }
+        }
+      },
+      "block_order": [
+        "callout_pRNaJT",
+        "callout_MhNkmE"
+      ],
+      "settings": {
+        "style": "two-callouts"
       }
     },
     "callout_row_container_fTViFn": {
@@ -206,31 +233,6 @@
         "line": false
       }
     },
-    "rich_text_BTjPHW": {
-      "type": "rich-text",
-      "blocks": {
-        "heading_tVWQwr": {
-          "type": "heading",
-          "disabled": true,
-          "settings": {
-            "heading": "Make Every Day a <em>Getaway</em>",
-            "heading_size": "h2"
-          }
-        }
-      },
-      "block_order": [
-        "heading_tVWQwr"
-      ],
-      "disabled": true,
-      "settings": {
-        "desktop_content_position": "center",
-        "content_alignment": "center",
-        "color_scheme": "",
-        "full_width": true,
-        "padding_top": 24,
-        "padding_bottom": 0
-      }
-    },
     "featured_collection_QBqC8i": {
       "type": "featured-collection",
       "disabled": true,
@@ -260,41 +262,6 @@
         "padding_bottom": 36
       }
     },
-    "callout_row_container_k68TJG": {
-      "type": "callout-row-container",
-      "blocks": {
-        "callout_pRNaJT": {
-          "type": "callout",
-          "settings": {
-            "image": "shopify://shop_images/Beach_Bronco_Pup__Nantucket_4a363aff-b95e-437b-8000-c092d715fac6.jpg",
-            "mobile_image": "shopify://shop_images/Beach_Bronco_Pup__Nantucket_4a363aff-b95e-437b-8000-c092d715fac6.jpg",
-            "display_mobile_image": false,
-            "button_text": "DOG PHOTOGRAPHY",
-            "title": "",
-            "button_url": "shopify://collections/dogs-1"
-          }
-        },
-        "callout_MhNkmE": {
-          "type": "callout",
-          "settings": {
-            "image": "shopify://shop_images/Southampton_White_Umbrellas-updated_3e695e43-d869-471d-bd03-f53fad7d8b03.jpg",
-            "mobile_image": "shopify://shop_images/Southampton_White_Umbrellas-updated_3e695e43-d869-471d-bd03-f53fad7d8b03.jpg",
-            "display_mobile_image": false,
-            "button_text": "BEACH PHOTOGRAPHY",
-            "title": "",
-            "button_url": "shopify://collections/beach"
-          }
-        }
-      },
-      "block_order": [
-        "callout_pRNaJT",
-        "callout_MhNkmE"
-      ],
-      "disabled": true,
-      "settings": {
-        "style": "two-callouts"
-      }
-    },
     "section_banner_qPXKfh": {
       "type": "section-banner",
       "settings": {
@@ -315,6 +282,29 @@
         "box_overlay": false,
         "padding_top": 12,
         "padding_bottom": 12
+      }
+    },
+    "rich_text_BTjPHW": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_tVWQwr": {
+          "type": "heading",
+          "settings": {
+            "heading": "Curated Shops",
+            "heading_size": "h1"
+          }
+        }
+      },
+      "block_order": [
+        "heading_tVWQwr"
+      ],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "background-1",
+        "full_width": true,
+        "padding_top": 4,
+        "padding_bottom": 0
       }
     },
     "callout_LxnLjp": {
@@ -360,8 +350,8 @@
         "callout_g4yBti": {
           "type": "callout",
           "settings": {
-            "image": "shopify://shop_images/aspen-lone-skier_17131fa3-d819-4d2f-a779-6329336cbeb7.jpg",
-            "mobile_image": "shopify://shop_images/aspen-lone-skier_17131fa3-d819-4d2f-a779-6329336cbeb7.jpg",
+            "image": "shopify://shop_images/Top_of_Vail_Mountain_Skiers-Edit.jpg",
+            "mobile_image": "shopify://shop_images/Top_of_Vail_Mountain_Skiers-Edit.jpg",
             "display_mobile_image": false,
             "button_text": "ALPINE CHIC",
             "title": "",
@@ -371,8 +361,8 @@
         "callout_Kk8KPj": {
           "type": "callout",
           "settings": {
-            "image": "shopify://shop_images/Bixby_Bridge__Big_Sur_e72f8db9-6a6a-461f-bc98-70c00d6003b4.jpg",
-            "mobile_image": "shopify://shop_images/Bixby_Bridge__Big_Sur_e72f8db9-6a6a-461f-bc98-70c00d6003b4.jpg",
+            "image": "shopify://shop_images/MIlford_Sound_Mountains__Queenstown__New_Zealand_c57e20bb-5fcb-4151-9a3d-900ce23fbb2f.jpg",
+            "mobile_image": "shopify://shop_images/MIlford_Sound_Mountains__Queenstown__New_Zealand_c57e20bb-5fcb-4151-9a3d-900ce23fbb2f.jpg",
             "display_mobile_image": false,
             "button_text": "STUNNING LANDSCAPES",
             "title": "",
@@ -398,20 +388,6 @@
       ],
       "settings": {
         "style": "three-callouts"
-      }
-    },
-    "two_column_callout_a7TBgU": {
-      "type": "two-column-callout",
-      "disabled": true,
-      "settings": {
-        "eyebrow": "DISCOVER",
-        "eyebrow_size": 14,
-        "header": "<p>Oversized Artwork</p>",
-        "heading_size": 58,
-        "picture_alignment": true,
-        "body": "<p>Large scale art offers a unique and captivating way to decorate your home. Two or three panels seamlessly blend together, creating a visually striking composition.</p><p>Explore Gray's selection of diptychs and triptychs.</p>",
-        "button_text": "Shop now",
-        "button_url": "shopify://collections/test-collection"
       }
     },
     "two_column_callout_rWDdRy": {
@@ -614,6 +590,34 @@
         "internal_label": "How it Works"
       }
     },
+    "featured_collection_M6yNtr": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Shop Best Selling Products",
+        "heading_size": "h1",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "collection": "products",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "enable_desktop_slider": true,
+        "color_scheme": "",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "enable_quick_add": false,
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
     "collection_list_ttwTXW": {
       "type": "collection-list",
       "blocks": {
@@ -690,18 +694,17 @@
   },
   "order": [
     "carousel_wE7icV",
-    "section_banner_Byw4kX",
+    "two_column_callout_a7TBgU",
+    "callout_row_container_k68TJG",
     "callout_row_container_fTViFn",
     "rich_text_HGNk94",
     "callout_RGUccH",
-    "rich_text_BTjPHW",
     "featured_collection_QBqC8i",
-    "callout_row_container_k68TJG",
     "section_banner_qPXKfh",
+    "rich_text_BTjPHW",
     "callout_LxnLjp",
     "featured_collection_j4zJ7i",
     "callout_row_container_wYNf4C",
-    "two_column_callout_a7TBgU",
     "two_column_callout_rWDdRy",
     "two_column_callout_MiXUDf",
     "callout_row_container_K6T84f",
@@ -710,6 +713,7 @@
     "curalate_embed_4AwzFj",
     "text_with_cta_9dWpbN",
     "text_columns_Eidrj4",
+    "featured_collection_M6yNtr",
     "collection_list_ttwTXW",
     "rich_text_4LDznN",
     "custom_liquid_n4QmRw"
