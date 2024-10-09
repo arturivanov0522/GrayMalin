@@ -272,8 +272,10 @@
         </button>
       </div>
 
-
-
+      {% comment %} Discount calculator {% endcomment %}
+      {%- if settings.show_discount_calculator and settings.discount_calculator_values != '' -%}
+        {% render 'discount-calculator', cart: cart %}
+      {%- endif -%}
 
       <cart-drawer-items
         {% if cart == empty %}
@@ -671,7 +673,18 @@
             
             <div class="cart-drawer-collection-detail">
               <div class="cart-drawer-collection-title">More {{ collection.title }}</div>
-              <div class="cart-drawer-collection-link"><a href="{{ collection.url }}">See All</a></div>
+              <div class="cart-drawer-collection-link">
+                <button type="button" class="slider-button-drawer slider-drawer-button--prev" name="previous" aria-label="Slide left">
+                  <svg aria-hidden="true" focusable="false" class="icon icon-caret" viewBox="0 0 10 6">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z" fill="currentColor"></path>
+                  </svg>               
+                </button>
+                <button type="button" class="slider-button-drawer slider-drawer-button--next" name="next" aria-label="Slide right">
+                  <svg aria-hidden="true" focusable="false" class="icon icon-caret" viewBox="0 0 10 6">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z" fill="currentColor"></path>
+                  </svg>
+                </button>
+              </div>
             </div>
 
             {% if collection %}
@@ -683,10 +696,10 @@
                       <h2>{{ product.title }}</h2>
                       <div class="cart-drawer-collection-product-price">{{ product.price | money }}</div>
                     </div>
-                    <form action="/cart/add" method="post" class="add-to-cart-form" id="add-to-cart-form-{{ product.id }}">
+                    <form class="add-to-cart-form" id="add-to-cart-form-{{ product.id }}">
                       <input type="hidden" name="id" value="{{ product.variants.first.id }}"> <!-- Ensure this is the correct variant ID -->
-                      <button type="submit" class="btn btn-primary">Add to Bag</button>
-                    </form>                    
+                      <button type="button" class="btn btn-primary add-to-cart-btn" data-product-id="{{ product.id }}">Add to Bag</button>
+                    </form>                  
                   </div>
                 {% endfor %}
               </div>
@@ -746,7 +759,9 @@
               <ul class="discounts list-unstyled" role="list" aria-label="{{ 'customer.order.discount' | t }}">
                 {%- for discount in cart.cart_level_discount_applications -%}
                   <li class="discounts__discount discounts__discount--end">
-                    {%- render 'icon-discount' -%}
+                    {% unless settings.cart_type == "drawer" %}
+                      {%- render 'icon-discount' -%}
+                    {% endunless %}
                     {{ discount.title }}
                     (-{{ discount.total_allocated_amount | money }})
                   </li>

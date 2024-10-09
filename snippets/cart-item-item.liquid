@@ -114,31 +114,6 @@
 
         <a href="{{ item.url }}" class="cart-item__name h4 break">{{ item.product.title | escape }}</a>
 
-        {%- if item.original_price != item.final_price -%}
-            <div class="cart-item__discounted-prices">
-                  <span class="visually-hidden">
-                    {{ 'products.product.price.regular_price' | t }}
-                  </span>
-                <s class="cart-item__old-price product-option">
-                    {{- item.original_price | money -}}
-                </s>
-                <span class="visually-hidden">
-                            {{ 'products.product.price.sale_price' | t }}
-                          </span>
-                <strong class="cart-item__final-price product-option">
-                    {% if item.final_price == 0 %}
-                      Free
-                    {% else %}
-                      {{ item.final_price | money }}
-                    {% endif %}
-                </strong>
-            </div>
-        {%- else -%}
-            {% comment %} <div class="product-option">
-                {{ item.original_price | money }}
-            </div> {% endcomment %}
-        {%- endif -%}
-
         {%- if item.product.has_only_default_variant == false or item.properties.size != 0 or item.selling_plan_allocation != null -%}
             <dl>
                 {%- if item.product.has_only_default_variant == false -%}                    
@@ -268,9 +243,49 @@
         {%- render 'loading-spinner' -%}
         <!-- price -->
         <div class="cart-item__price-wrapper cart-font-accent hidden-desktop">
+
+
+
+
+
+
             <span class="price">
+
+            {%- if item.original_price != item.final_price -%}
+                
+                      <span class="visually-hidden">
+                        {{ 'products.product.price.regular_price' | t }}
+                      </span>
+                    <s class="cart-item__old-price product-option">
+                        {{- item.original_price | money -}}
+                    </s>
+                    <span class="visually-hidden">
+                                {{ 'products.product.price.sale_price' | t }}
+                              </span>
+                    <strong class="cart-item__final-price product-option">
+                        {% if item.final_price == 0 %}
+                          Free
+                        {% else %}
+                          {{ item.final_price | money }}
+                        {% endif %}
+                    </strong>
+                
+            {%- else -%}
+                <div class="product-option">
+                    {{ item.original_price | money }}
+                </div>
+            {%- endif -%}
+
+
+
              {% comment %} Total price: {{ item.price | money }}{% endcomment %}
-             {{ item.price | money }}
+            {% comment %} {% if item.price >= item.product.selected_or_first_available_variant.compare_at_price %}
+                {{ item.price | money }}
+            {% else %}
+                <span>{{ item.price | money }}</span>
+                <span style="text-decoration: line-through;">{{ item.product.selected_or_first_available_variant.compare_at_price | money }}</span>
+            {% endif %} {% endcomment %}
+             
             </span>
 
             {%- if item.variant.available and item.unit_price_measurement -%}
