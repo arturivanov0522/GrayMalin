@@ -59,12 +59,21 @@
   if product.metafields['Photography Data']['Panel Arrangement']
     assign arrangement = product.metafields['Photography Data']['Panel Arrangement']
   endif
+
+  comment
+    // TODO: rebuild this
+  endcomment
+
+  assign framed = false
+  if product.title contains 'Frame'
+    assign framed = true
+  endif
 -%}
 
 <media-gallery
   id="MediaGallery-{{ section.id }}{{ id_append }}"
   role="region"
-  class="cb-product-card {% if is_framing %}{% if is_vertical %}product-vertical vertical-type-{{ arrangement }} {% else %}horizontal-type-{{ arrangement }} {% endif %}{% endif %}{% if section.settings.enable_sticky_info %} product__column-sticky {% endif %}"
+  class="cb-product-card {% if is_framing %}{% if is_vertical %}product-vertical vertical-type-{{ arrangement }} {% else %}horizontal-type-{{ arrangement }} {% endif %}{% endif %}{% if section.settings.enable_sticky_info %} product__column-sticky {% endif %} {% if framed %} framed{% endif %}"
   aria-label="{{ 'products.product.media.gallery_viewer' | t }}"
   data-desktop-layout="{{ section.settings.gallery_layout }}"
 >
