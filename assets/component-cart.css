@@ -224,3 +224,51 @@ cart-items {
     gap: 1rem;
   }
 }
+
+/* Discouint calculator */
+.discount-calculator {
+  background: #56678B;
+  color: #ffffff;
+  padding: 1rem;
+  margin-bottom: 2rem;
+}
+
+.discount-calculator p {
+  text-align: center;
+  margin: 0;
+  font-family: Gotham;
+  font-size: 12px;  
+  font-weight: 400;  
+  letter-spacing: 0px;
+}
+
+.discount-calculator p:first-child {
+  font-weight: 700; 
+}
+
+.discount-calculator progress {
+  width: 100%;
+  height: .5rem;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  -ms-appearance: none;
+  appearance: none;
+  border: none;
+  background-color: #3E4856;
+  border-radius: 4px; /* Rounded corners */
+}
+
+.discount-calculator progress::-webkit-progress-bar {
+  background-color: #3E4856;
+  border-radius: 4px;
+}
+
+.discount-calculator progress::-webkit-progress-value {
+  background-color: #FFFCFC;
+  border-radius: 4px;
+}
+
+.discount-calculator progress::-moz-progress-bar {
+  background-color: #FFFCFC;
+  border-radius: 4px;
+}

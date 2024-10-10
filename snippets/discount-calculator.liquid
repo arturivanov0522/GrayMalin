@@ -1,0 +1,52 @@
+<div class="discount-calculator">
+  {%- assign values = settings.discount_calculator_values | split: '|' -%}
+  {%- assign cart_total_original = cart.original_total_price | times: 0.01 -%}
+  {%- assign cart_total = cart.total_price | times: 0.01 -%}
+  {%- assign unlocked_discount = '' -%}
+  {%- assign next_discount = '' -%}
+  {%- assign spend_more = 0 -%}
+  {%- assign highest_range_max = 0 -%}
+
+  {%- for value in values -%}
+    {%- assign discount = value | split: ':' | last | strip -%}
+    {%- assign range = value | split: ':' | first | strip -%}
+    {%- assign range_min = range | split: '-' | first | times: 1 -%}
+    {%- assign range_max = range | split: '-' | last | times: 1 -%}
+
+    {%- if cart_total_original >= range_min -%}
+      {%- assign unlocked_discount = discount -%}
+      {%- assign highest_range_max = range_max -%}
+    {%- endif -%}
+
+    {%- if cart_total_original < range_min and next_discount == '' -%}
+      {%- assign next_discount = discount -%}
+      {%- assign spend_more = range_min | minus: cart_total_original | append: '0' -%}
+    {%- endif -%}
+  {%- endfor -%}
+
+  {% if unlocked_discount != '' %}
+    {% if next_discount != '' %}
+      <p>{{ 'sections.cart.discount_unlocked' | t: unlocked_discount: unlocked_discount }}</p>
+    {% else %}
+      <p>{{ 'sections.cart.discount_unlocked_last' | t: unlocked_discount: unlocked_discount }}</p>
+    {% endif %}
+  {% endif %}
+
+  {% if next_discount != '' %}
+    <p>{{ 'sections.cart.discount_spent_more' | t: spend_more: spend_more, next_discount: next_discount }}</p>
+    <label for="discountCalculatorProgress" class="visually-hidden">
+      {{- 'sections.cart.discount_calculator' | t -}}
+    </label>
+
+    {%- assign progress_max = highest_range_max | plus: spend_more -%}
+    {%- assign progress_value = cart_total | divided_by: progress_max | times: 100 -%}
+
+    <progress
+      id="discountCalculatorProgress"
+      value="{{ progress_value }}"
+      max="100"
+    >
+      {{ progress_value }}%
+    </progress>
+  {% endif %}
+</div>
