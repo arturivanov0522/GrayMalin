@@ -91,15 +91,9 @@
       "type": "two-column-callout",
       "disabled": true,
       "settings": {
-        "eyebrow": "",
         "eyebrow_size": 14,
-        "header": "<p>This Week <em>Only</em></p>",
         "heading_size": 58,
-        "image": "shopify://shop_images/Callout_NEW.jpg",
-        "picture_alignment": false,
-        "body": "<p>Enjoy up to 30% off all prints and products sitewide. Discount applied automatically in cart.</p>",
-        "button_text": "Shop now",
-        "button_url": "shopify://collections/most-popular"
+        "picture_alignment": false
       }
     },
     "callout_row_container_k68TJG": {
@@ -112,6 +106,7 @@
             "mobile_image": "shopify://shop_images/Callout_NEW.jpg",
             "display_mobile_image": true,
             "button_text": "FRIENDS AND FAMILY SALE",
+            "cta_type": "text",
             "title": "Explore most popular photography",
             "button_url": "shopify://collections/most-popular"
           }
@@ -123,6 +118,7 @@
             "mobile_image": "shopify://shop_images/Callout_puzzle.jpg",
             "display_mobile_image": false,
             "button_text": "PRODUCTS",
+            "cta_type": "text",
             "title": "Shop the latest products",
             "button_url": "shopify://collections/products"
           }
@@ -133,7 +129,8 @@
         "callout_MhNkmE"
       ],
       "settings": {
-        "style": "two-callouts"
+        "style": "two-callouts",
+        "header": ""
       }
     },
     "callout_row_container_fTViFn": {
@@ -146,6 +143,7 @@
             "mobile_image": "shopify://shop_images/Callout_1a.jpg",
             "display_mobile_image": true,
             "button_text": "DOG PHOTOGRAPHY",
+            "cta_type": "text",
             "title": "",
             "button_url": "https://graymalin.com/collections/dogs-1"
           }
@@ -157,6 +155,7 @@
             "mobile_image": "shopify://shop_images/Waikiki.jpg",
             "display_mobile_image": false,
             "button_text": "BEACH PHOTOGRAPHY",
+            "cta_type": "text",
             "title": "",
             "button_url": "shopify://collections/beach"
           }
@@ -168,6 +167,7 @@
             "mobile_image": "shopify://shop_images/Callout_1b.jpg",
             "display_mobile_image": false,
             "button_text": "MOST POPULAR PHOTOGRAPHY",
+            "cta_type": "text",
             "title": "",
             "button_url": "https://graymalin.com/collections/most-popular"
           }
@@ -179,7 +179,8 @@
         "callout_pMF9nG"
       ],
       "settings": {
-        "style": "three-callouts"
+        "style": "three-callouts",
+        "header": ""
       }
     },
     "rich_text_HGNk94": {
@@ -354,6 +355,7 @@
             "mobile_image": "shopify://shop_images/Top_of_Vail_Mountain_Skiers-Edit.jpg",
             "display_mobile_image": false,
             "button_text": "ALPINE CHIC",
+            "cta_type": "text",
             "title": "",
             "button_url": "shopify://collections/mountain-chic"
           }
@@ -365,6 +367,7 @@
             "mobile_image": "shopify://shop_images/MIlford_Sound_Mountains__Queenstown__New_Zealand_c57e20bb-5fcb-4151-9a3d-900ce23fbb2f.jpg",
             "display_mobile_image": false,
             "button_text": "STUNNING LANDSCAPES",
+            "cta_type": "text",
             "title": "",
             "button_url": "shopify://collections/stunning-landscapes"
           }
@@ -376,6 +379,7 @@
             "mobile_image": "shopify://shop_images/The_Breakers_Palm_Beach_2e9df2d3-ae8d-4d2f-aaf4-6fb87fdf846c.jpg",
             "display_mobile_image": false,
             "button_text": "VINTAGE VACATION",
+            "cta_type": "text",
             "title": "",
             "button_url": "shopify://collections/vintage-vacation"
           }
@@ -387,36 +391,60 @@
         "callout_Y6yDPY"
       ],
       "settings": {
-        "style": "three-callouts"
+        "style": "three-callouts",
+        "header": ""
+      }
+    },
+    "callout_row_container_gPbNiW": {
+      "type": "callout-row-container",
+      "blocks": {
+        "callout_CghjXF": {
+          "type": "callout",
+          "settings": {
+            "image": "shopify://shop_images/Frame_8_1.png",
+            "display_mobile_image": false,
+            "button_text": "",
+            "cta_type": "button",
+            "title": "Shop New Arrivals",
+            "button_url": "shopify://collections/all"
+          }
+        },
+        "callout_NdNeGF": {
+          "type": "callout",
+          "settings": {
+            "image": "shopify://shop_images/Frame_6.png",
+            "display_mobile_image": false,
+            "button_text": "",
+            "cta_type": "button",
+            "title": "Shop New Arrivals",
+            "button_url": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "callout_CghjXF",
+        "callout_NdNeGF"
+      ],
+      "settings": {
+        "style": "two-callouts",
+        "header": "New Arrivals & Best Sellers"
       }
     },
     "two_column_callout_rWDdRy": {
       "type": "two-column-callout",
       "settings": {
-        "eyebrow": "Let's Paw-ty!",
         "eyebrow_size": 14,
-        "header": "<p>DOGS Book Tour</p>",
         "heading_size": 58,
-        "image": "shopify://shop_images/DOGS_99da947b-82f9-47e1-a665-80f3f2eeaae2.jpg",
-        "picture_alignment": false,
-        "body": "<p>Join Gray as he signs his new book, DOGS. See below for his tour dates near your city.</p>",
-        "button_text": "RSVP Now",
-        "button_url": "shopify://pages/dogs-book-tour"
+        "picture_alignment": false
       }
     },
     "two_column_callout_MiXUDf": {
       "type": "two-column-callout",
       "disabled": true,
       "settings": {
-        "eyebrow": "MATTEL CREATIONS™ PRESENTS",
         "eyebrow_size": 12,
-        "header": "<p>UNO x Gray Malin</p>",
         "heading_size": 58,
-        "image": "shopify://shop_images/UNO.jpg",
-        "picture_alignment": true,
-        "body": "<p>For the first time, Mattel Creations™ is featuring a photographer in their UNO Artiste series. With cards grouped in themes featuring Gray’s images of beaches, snow, exotic destinations and globe-trotting animals — this deck will make any game night a vacation. </p>",
-        "button_text": "shop now",
-        "button_url": "https://graymalin.com/pages/uno-artiste-series-x-gray-malin"
+        "picture_alignment": true
       }
     },
     "callout_row_container_K6T84f": {
@@ -428,6 +456,7 @@
             "image": "shopify://shop_images/Dogs.webp",
             "display_mobile_image": false,
             "button_text": "Sale: Florida Beaches",
+            "cta_type": "text",
             "title": "",
             "button_url": "shopify://collections/test-collection"
           }
@@ -437,6 +466,7 @@
           "settings": {
             "display_mobile_image": false,
             "button_text": "Sale: New England Beaches",
+            "cta_type": "text",
             "title": "",
             "button_url": "shopify://collections/test-collection"
           }
@@ -446,6 +476,7 @@
           "settings": {
             "display_mobile_image": false,
             "button_text": "Sale: California Beaches",
+            "cta_type": "text",
             "title": "",
             "button_url": "shopify://collections/test-collection"
           }
@@ -456,9 +487,9 @@
         "callout_n8ztLK",
         "callout_cNbyiQ"
       ],
-      "disabled": true,
       "settings": {
-        "style": "three-callouts"
+        "style": "three-callouts",
+        "header": ""
       }
     },
     "sale_products_bCmpic": {
@@ -705,6 +736,7 @@
     "callout_LxnLjp",
     "featured_collection_j4zJ7i",
     "callout_row_container_wYNf4C",
+    "callout_row_container_gPbNiW",
     "two_column_callout_rWDdRy",
     "two_column_callout_MiXUDf",
     "callout_row_container_K6T84f",
