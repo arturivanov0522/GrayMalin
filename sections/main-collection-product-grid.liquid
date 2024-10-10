@@ -28,7 +28,11 @@
   }
 {%- endstyle -%}
 
-{% if collection.title contains 'Places' or collection.title contains 'Series' or collection.title contains 'Formats' or collection.title contains 'Themes' %}
+{% if collection.title contains 'Places'
+  or collection.title contains 'Series'
+  or collection.title contains 'Formats'
+  or collection.title contains 'Themes'
+%}
   <div class="collection-breadcrumbs">
     {% if collection.title contains 'Places' %}
       <a href="{{ routes.page_url | append: 'photography' }}">Photography</a>
@@ -58,30 +62,35 @@
 {% endif %}
 
 <div class="section-{{ section.id }}-padding gradient">
-  
-  {% comment %} {% if customer %}
-    {% if customer.tags contains 'wholesale' %}
-      I have a wholesale tag
+  {% comment %}
+    {% if customer %}
+      {% if customer.tags contains 'wholesale' %}
+        I have a wholesale tag
+      {% else %}
+        I do not have a wholesale tag
+      {% endif %}
+      {% if customer.b2b?%}
+        I am b2b
+      {% else %}
+        I am not b2b
+      {% endif %}
     {% else %}
-      I do not have a wholesale tag
+      I am not a customer (not logged in or don't even have an account)
     {% endif %}
-    {% if customer.b2b?%}
-      I am b2b
-    {% else %}
-      I am not b2b
-    {% endif %}
-  {% else %}
-    I am not a customer (not logged in or don't even have an account)
-  {% endif %} {% endcomment %}
+  {% endcomment %}
 
   {% assign items_per_page = section.settings.products_per_page %}
   {% if metafields_graymalin.pagination_count %}
-    {% assign items_per_page = metafields_graymalin.pagination_count  %}
+    {% assign items_per_page = metafields_graymalin.pagination_count %}
   {% endif %}
   {%- paginate collection.products by items_per_page -%}
     {% comment %} Sort is the first tabbable element when filter type is vertical {% endcomment %}
 
-    {%- unless metafields_cd['Series'] and metafields_cd['Video URL'] != blank or metafields_cd['Series'] and metafields_cd['Series Detail Image'] != blank -%}
+    {%- unless metafields_cd.Series
+      and metafields_cd['Video URL'] != blank
+      or metafields_cd.Series
+      and metafields_cd['Series Detail Image'] != blank
+    -%}
       {%- if section.settings.enable_sorting and section.settings.filter_type == 'vertical' -%}
         <facet-filters-form class="facets facets-vertical-sort full-width small-hide no-js-hidden">
           <form class="facets-vertical-form" id="FacetSortForm">
@@ -146,12 +155,12 @@
 
     <div class="{% if section.settings.filter_type == 'vertical' %} facets-vertical page-width{% endif %}">
       {{ 'component-facets.css' | asset_url | stylesheet_tag }}
-      <script src="{{ 'facets.js' | asset_url }}" defer="defer"></script> 
+      <script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
 
       {%- if collection.metafields.custom.filter_categories -%}
         <aside
           aria-labelledby="verticalTitle"
-          class="facets-wrapper js-collection-modal-content page-width"            
+          class="facets-wrapper js-collection-modal-content page-width"
           data-id="{{ section.id }}"
         >
           {% render 'alternate-facets',
@@ -168,7 +177,6 @@
           Temporarily disabled for launch in favor of only using the alternate filter view.
         {% endcomment %}
         {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
-        
           <aside
             aria-labelledby="verticalTitle"
             class="facets-wrapper{% unless section.settings.enable_filtering %} facets-wrapper--no-filters{% endunless %}{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
@@ -185,7 +193,7 @@
           </aside>
 
           <filter-drawer class="collection-modal-block js-collection-modal-block modal-filter" style="display: flex;">
-            <div class="filter-drawer-details" hidden>                
+            <div class="filter-drawer-details" hidden>
               <div
                 class="modal__content gradient"
                 role="dialog"
@@ -199,12 +207,12 @@
                   tabindex="-1"
                 >
                   <button
-                    type="button"                  
+                    type="button"
                     class="header__icon header__icon--search header__icon--summary focus-inset modal__close"
                     aria-haspopup="dialog"
                     aria-label="Filters"
                   >
-                    {% render 'icon-close' %}                  
+                    {% render 'icon-close' %}
                   </button>
 
                   {% render 'filters-drawer',
@@ -217,7 +225,7 @@
                   %}
                 </div>
               </div>
-            </div>                  
+            </div>
           </filter-drawer>
 
           <div class="filter-sort-section">
@@ -232,7 +240,7 @@
                     role="button"
                   >
                     <span>
-                      {% render 'icon-hamburger' %}                    
+                      {% render 'icon-hamburger' %}
                     </span>
                     <span class="filter-title">Filters</span>
                     <div class="product-count__text text-body">
@@ -253,7 +261,7 @@
                       </span>
                     </div>
                   </div>
-                  
+
                   <span class="small-hide desktop-filter-pills">
                     <form
                       id="FacetFiltersPillsForm"
@@ -261,29 +269,34 @@
                     >
                       <div class="active-facets active-facets-desktop">
                         {% comment %}
-                        Temporarily Disable Active Filter Pills
+                          Temporarily Disable Active Filter Pills
                         {% endcomment %}
-                        {% comment %} {%- for filter in collection.filters -%}
-                          {%- for value in filter.active_values -%}
-                            <facet-remove>
-                              <a
-                                href="{{ value.url_to_remove }}"
-                                class="active-facets__button active-facets__button--light"
-                              >
-                                <span class="active-facets__button-inner button button--tertiary">
-                                  <span class="active-facets__value">
-                                    {%- assign label_split = value.label | split: '|' -%}
-                                    {{- label_split[0] -}}
-                                  </span>                                  
-                                  {% render 'icon-close-small' %}
-                                  <span class="visually-hidden">{{ 'products.facets.clear_filter' | t }}</span>
-                                </span>
-                              </a>
-                            </facet-remove>
+                        {% comment %}
+                          {%- for filter in collection.filters -%}
+                            {%- for value in filter.active_values -%}
+                              <facet-remove>
+                                <a
+                                  href="{{ value.url_to_remove }}"
+                                  class="active-facets__button active-facets__button--light"
+                                >
+                                  <span class="active-facets__button-inner button button--tertiary">
+                                    <span class="active-facets__value">
+                                      {%- assign label_split = value.label | split: '|' -%}
+                                      {{- label_split[0] -}}
+                                    </span>
+                                    {% render 'icon-close-small' %}
+                                    <span class="visually-hidden">{{ 'products.facets.clear_filter' | t }}</span>
+                                  </span>
+                                </a>
+                              </facet-remove>
+                            {%- endfor -%}
                           {%- endfor -%}
-                        {%- endfor -%} {% endcomment %}
+                        {% endcomment %}
 
-                        <facet-remove class="active-facets__button-wrapper active-list-js clear-all-filters" style="display:none;">
+                        <facet-remove
+                          class="active-facets__button-wrapper active-list-js clear-all-filters"
+                          style="display:none;"
+                        >
                           <a
                             href="{{ collection.url }}"
                             class="active-facets__button-remove underlined-link active-facets__button active-facets__button--light"
@@ -297,7 +310,7 @@
                         </facet-remove>
                       </div>
                     </form>
-                  </span> 
+                  </span>
                 </div>
               {% endif %}
 
@@ -360,7 +373,6 @@
               </details-modal>
             </div>
           </div>
-          
         {%- endif -%}
       {%- endif -%}
 
@@ -400,7 +412,6 @@
                 data-id="{{ section.id }}"
                 role="list"
               >
-                
                 {%- for product in collection.products -%}
                   {% assign product_loop_index = forloop.index %}
                   {% assign lazy_load = false %}
@@ -411,7 +422,9 @@
                   {%- liquid
                     assign is_framing = false
                     if product.metafields['Photography Data'].Orientation
-                      assign is_framing = true
+                      unless product.tags contains 'Product | Limited'
+                        assign is_framing = true
+                      endunless
                     endif
                   -%}
                   <li
@@ -440,7 +453,7 @@
                           assign arrangement = product.metafields['Photography Data']['Panel Arrangement']
                         endif
                       -%}
-                      
+
                       {% render 'card-product',
                         card_product: product,
                         media_aspect_ratio: section.settings.image_ratio,
@@ -487,7 +500,10 @@
                     {% endif %}
 
                     {% comment %} Determine which paginated page this callout needs to belong to based on the logic above {% endcomment %}
-                    {% if needs_a_calculated_position and the_index_position > start_of_range and the_index_position <= end_of_range %}
+                    {% if needs_a_calculated_position
+                      and the_index_position > start_of_range
+                      and the_index_position <= end_of_range
+                    %}
                       {% assign page_for = the_current_page %}
                     {% else %}
                       {% assign new_attachment_position = the_index_position | minus: 1 %}
@@ -500,28 +516,32 @@
                     {% endif %}
 
                     {% comment %}
-                    This code runs the ability to use the same callout across multiple collectoins using the grid_position_value metafield.
-                    This code has not been updated to run the paginated page placement logic yet. TBD if even needed or wanted.
-                    {% for gpa in gc.grid_position_assignment.value %}
-                      {%- assign grid_assignment = gpa | split: '|' -%}
-                      {%- assign grid_collection_handle = grid_assignment[0] -%}
-                      {%- assign grid_collection_index = grid_assignment[1] | plus: 0 -%}
-                      {% if grid_collection_handle == collection.handle and grid_collection_index != the_index_position %}
-                        {% assign the_index_position = grid_collection_index %}
-                        {% break %}
-                      {% endif %}
-                    {% endfor %}
+                      This code runs the ability to use the same callout across multiple collectoins using the grid_position_value metafield.
+                      This code has not been updated to run the paginated page placement logic yet. TBD if even needed or wanted.
+                      {% for gpa in gc.grid_position_assignment.value %}
+                        {%- assign grid_assignment = gpa | split: '|' -%}
+                        {%- assign grid_collection_handle = grid_assignment[0] -%}
+                        {%- assign grid_collection_index = grid_assignment[1] | plus: 0 -%}
+                        {% if grid_collection_handle == collection.handle and grid_collection_index != the_index_position %}
+                          {% assign the_index_position = grid_collection_index %}
+                          {% break %}
+                        {% endif %}
+                      {% endfor %}
                     {% endcomment %}
 
                     {% comment %}
-                    Unique issue here: If a callout is designated for the very first slot in the grid we need to do some extra work for that instance
+                      Unique issue here: If a callout is designated for the very first slot in the grid we need to do some extra work for that instance
                     {% endcomment %}
                     {% assign is_first = false %}
                     {% if new_attachment_position == 0 %}
                       {% assign product_loop_index = product_loop_index | minus: 1 %}
                     {% endif %}
-                    
-                    {% if page_for == current_page and product_loop_index == new_attachment_position or page_for == current_page and loop_index_zero == new_attachment_position %}
+
+                    {% if page_for == current_page
+                      and product_loop_index == new_attachment_position
+                      or page_for == current_page
+                      and loop_index_zero == new_attachment_position
+                    %}
                       {% if new_attachment_position == 0 %}
                         {% assign is_first = true %}
                       {% endif %}
@@ -536,7 +556,6 @@
                       {% break %}
                     {% endif %}
                   {%- endfor -%}
-
                 {%- endfor -%}
               </ul>
 
@@ -555,14 +574,13 @@
 </div>
 
 <script>
-let url = window.location.href;
-const clear_filters = document.querySelectorAll('.active-list-js');
-if(url.includes('?filter')){
-  clear_filters.forEach((element) => {
-    element.style.display = 'block';
-  })
-  
-} 
+  let url = window.location.href;
+  const clear_filters = document.querySelectorAll('.active-list-js');
+  if (url.includes('?filter')) {
+    clear_filters.forEach((element) => {
+      element.style.display = 'block';
+    });
+  }
 </script>
 
 {% schema %}
@@ -703,7 +721,7 @@ if(url.includes('?filter')){
       "type": "link_list",
       "id": "filter_menu_items",
       "label": "Filter Menu Items"
-    },    
+    },
     {
       "type": "text",
       "id": "filter_menu_text_2",
@@ -714,7 +732,7 @@ if(url.includes('?filter')){
       "type": "link_list",
       "id": "filter_menu_items_2",
       "label": "Filter Menu Items"
-    }, 
+    },
     {
       "type": "text",
       "id": "filter_1_label",
