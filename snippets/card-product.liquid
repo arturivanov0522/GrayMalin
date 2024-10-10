@@ -56,7 +56,7 @@
 
     assign arrangement = 'default'
     if card_product.metafields['Photography Data']['Panel Arrangement']
-        assign arrangement = card_product.metafields['Photography Data']['Panel Arrangement']
+      assign arrangement = card_product.metafields['Photography Data']['Panel Arrangement']
     endif
   -%}
 
@@ -72,7 +72,7 @@
       {% assign productClass = 'non-wholesale-cart-button' %}
     {% endunless %}
   {% else %}
-    {% if card_product.tags contains 'Wholesale Only'%}
+    {% if card_product.tags contains 'Wholesale Only' %}
       {% assign productClass = 'wholesale-cart-button' %}
     {% endif %}
   {% endif %}
@@ -95,7 +95,12 @@
         class="card__inner {% if settings.card_style == 'standard' %}color-{{ settings.card_color_scheme }} gradient{% endif %}{% if card_product.featured_media or settings.card_style == 'standard' %} sratio{% endif %}"
         style="--ratio-percent: {{ 1 | divided_by: ratio | times: 100 }}%;"
       >
-        <a class="hidden_url" href="{{ card_product.url }}" aria-label="Navigate to {{ card_product.url }}" oncontextmenu="return false;"></a>
+        <a
+          class="hidden_url"
+          href="{{ card_product.url }}"
+          aria-label="Navigate to {{ card_product.url }}"
+          oncontextmenu="return false;"
+        ></a>
 
         {%- case arrangement -%}
           {%- when 'default' -%}
@@ -114,9 +119,11 @@
                         endif
                       -%}
 
-                      {%- if card_product.type == 'photography' -%}
-                        {%- assign show_secondary_image = false -%}
-                      {%- endif -%}
+                      {%- unless card_product.tags contains 'Product | Limited' -%}
+                        {%- if card_product.type == 'photography' -%}
+                          {%- assign show_secondary_image = false -%}
+                        {%- endif -%}
+                      {%- endunless -%}
 
                       {%- if insert -%}
                         <img
@@ -304,79 +311,81 @@
           </div>
 
           <div class="card-footer">
-            {%- if card_product.options contains 'Framing' -%}
-              {%- for option in card_product.options_with_values -%}
-                {%- assign option_downcase = option.name | downcase -%}
-                {%- if option_downcase == 'framing' -%}
-                  {%- if vertical_image -%}
-                    <div class="cb-swatches-container vertical-images vertical-images-ns">
-                      {%- for option_value in option.values -%}
-                        {%- if option_value contains 'Anti-Glare' -%}
-                          {%- continue -%}
-                        {%- endif -%}
-                        {%- liquid
-                          assign option_value_downcase = option_value | downcase
-                          if option_value_downcase == 'print only'
-                            assign option_value_downcase = 'no'
-                          endif
+            {%- unless card_product.tags contains 'Product | Limited' -%}
+              {%- if card_product.options contains 'Framing' -%}
+                {%- for option in card_product.options_with_values -%}
+                  {%- assign option_downcase = option.name | downcase -%}
+                  {%- if option_downcase == 'framing' -%}
+                    {%- if vertical_image -%}
+                      <div class="cb-swatches-container vertical-images vertical-images-ns">
+                        {%- for option_value in option.values -%}
+                          {%- if option_value contains 'Anti-Glare' -%}
+                            {%- continue -%}
+                          {%- endif -%}
+                          {%- liquid
+                            assign option_value_downcase = option_value | downcase
+                            if option_value_downcase == 'print only'
+                              assign option_value_downcase = 'no'
+                            endif
 
-                          assign url = option_value_downcase | append: '-vert-v1.webp'
-                          assign url_ns = option_value_downcase | append: '-vert-ns-v1.webp'
+                            assign url = option_value_downcase | append: '-vert-v1.webp'
+                            assign url_ns = option_value_downcase | append: '-vert-ns-v1.webp'
 
-                          if option_value_downcase == 'no'
-                            assign url = option_value_downcase | append: '-frame-vert-v1.webp'
-                            assign url_ns = option_value_downcase | append: '-frame-vert-ns-v1.webp'
-                          endif
+                            if option_value_downcase == 'no'
+                              assign url = option_value_downcase | append: '-frame-vert-v1.webp'
+                              assign url_ns = option_value_downcase | append: '-frame-vert-ns-v1.webp'
+                            endif
 
-                          if is_private
-                            assign url = 'private-' | append: url
-                            assign url_ns = 'private-' | append: url_ns
-                          endif
-                        -%}
-                        <button
-                          class="cb-swatch-item {{ option_value_downcase }}-frame"
-                          data-url="{{ url |  asset_url }}"
-                          data-url-ns="{{ url_ns |  asset_url }}"
-                          aria-label="{{ option_value_downcase }} frame"
-                        ></button>
-                      {%- endfor -%}
-                    </div>
-                  {%- else -%}
-                    <div class="cb-swatches-container horizontal-images horizontal-images-ns">
-                      {%- for option_value in option.values -%}
-                        {%- if option_value contains 'Anti-Glare' -%}
-                          {%- continue -%}
-                        {%- endif -%}
-                        {%- liquid
-                          assign option_value_downcase = option_value | downcase
-                          if option_value_downcase == 'print only'
-                            assign option_value_downcase = 'no'
-                          endif
+                            if is_private
+                              assign url = 'private-' | append: url
+                              assign url_ns = 'private-' | append: url_ns
+                            endif
+                          -%}
+                          <button
+                            class="cb-swatch-item {{ option_value_downcase }}-frame"
+                            data-url="{{ url |  asset_url }}"
+                            data-url-ns="{{ url_ns |  asset_url }}"
+                            aria-label="{{ option_value_downcase }} frame"
+                          ></button>
+                        {%- endfor -%}
+                      </div>
+                    {%- else -%}
+                      <div class="cb-swatches-container horizontal-images horizontal-images-ns">
+                        {%- for option_value in option.values -%}
+                          {%- if option_value contains 'Anti-Glare' -%}
+                            {%- continue -%}
+                          {%- endif -%}
+                          {%- liquid
+                            assign option_value_downcase = option_value | downcase
+                            if option_value_downcase == 'print only'
+                              assign option_value_downcase = 'no'
+                            endif
 
-                          assign url = option_value_downcase | append: '-hor-v1.webp'
-                          assign url_ns = option_value_downcase | append: '-hor-ns-v1.webp'
-                          if option_value_downcase == 'no'
-                            assign url = option_value_downcase | append: '-frame-hor-v1.webp'
-                            assign url_ns = option_value_downcase | append: '-frame-hor-ns-v1.webp'
-                          endif
+                            assign url = option_value_downcase | append: '-hor-v1.webp'
+                            assign url_ns = option_value_downcase | append: '-hor-ns-v1.webp'
+                            if option_value_downcase == 'no'
+                              assign url = option_value_downcase | append: '-frame-hor-v1.webp'
+                              assign url_ns = option_value_downcase | append: '-frame-hor-ns-v1.webp'
+                            endif
 
-                          if is_private
-                            assign url = 'private-' | append: url
-                            assign url_ns = 'private-' | append: url_ns
-                          endif
-                        -%}
-                        <button
-                          class="cb-swatch-item {{ option_value_downcase }}-frame"
-                          data-url="{{ url |  asset_url }}"
-                          data-url-ns="{{ url_ns |  asset_url }}"
-                          aria-label="{{ option_value_downcase }} frame"
-                        ></button>
-                      {%- endfor -%}
-                    </div>
+                            if is_private
+                              assign url = 'private-' | append: url
+                              assign url_ns = 'private-' | append: url_ns
+                            endif
+                          -%}
+                          <button
+                            class="cb-swatch-item {{ option_value_downcase }}-frame"
+                            data-url="{{ url |  asset_url }}"
+                            data-url-ns="{{ url_ns |  asset_url }}"
+                            aria-label="{{ option_value_downcase }} frame"
+                          ></button>
+                        {%- endfor -%}
+                      </div>
+                    {%- endif -%}
                   {%- endif -%}
-                {%- endif -%}
-              {%- endfor -%}
-            {%- endif -%}
+                {%- endfor -%}
+              {%- endif -%}
+            {%- endunless -%}
 
             {%- if show_quick_add -%}
               <div class="quick-add no-js-hidden">
@@ -399,7 +408,9 @@
                       data-product-url="{{ card_product.url }}"
                     >
                       {% if isWholesaleCustomer %}
-                        {% if card_product.tags contains 'Wholesale Only' or card_product.tags contains 'Wholesale Products' %}
+                        {% if card_product.tags contains 'Wholesale Only'
+                          or card_product.tags contains 'Wholesale Products'
+                        %}
                           Quick Shop
                         {% else %}
                           Not Available
@@ -474,7 +485,9 @@
                         <span>
                           {%- if card_product.selected_or_first_available_variant.available -%}
                             {% if isWholesaleCustomer %}
-                              {% if card_product.tags contains 'Wholesale Only' or card_product.tags contains 'Wholesale Products' %}
+                              {% if card_product.tags contains 'Wholesale Only'
+                                or card_product.tags contains 'Wholesale Products'
+                              %}
                                 Quick Shop
                               {% else %}
                                 Not Available
