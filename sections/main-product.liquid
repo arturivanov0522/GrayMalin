@@ -128,6 +128,7 @@
         {% comment %}{% render 'product-media-gallery', variant_images: variant_images %}{% endcomment %}
         <div class="product-zoom-wrapp">
           <img src="https://graymalin.com/cdn/shop/products/Ocean_Beach_Waves__San_Francisco_e50dff9a-68b8-438d-84ce-b3f933372604.jpg?v=1659981129">
+          <div class="loading-spinner" style="display: none;">Loading...</div>
           </div>
       </div>
       
@@ -2544,13 +2545,6 @@
       "default": "left",
       "label": "t:sections.main-product.settings.media_position.label",
       "info": "t:sections.main-product.settings.media_position.info"
-    },
-    {
-      "type": "checkbox",
-      "id": "image_zoom",
-      "default": true,
-      "label": "t:sections.main-product.settings.image_zoom.label",
-      "info": "t:sections.main-product.settings.image_zoom.info"
     },
     {
       "type": "select",

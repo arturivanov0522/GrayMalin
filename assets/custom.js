@@ -67,8 +67,10 @@
       $('.option-framing label').on('click',function(){
 
           if ($('.main-product-gallery div:not(.other) .card__media').length > 1 ){
-              $('.main-product-gallery div:not(.other) .card__media').css('background-image', "url(" +  $('.option-framing #' + $(this).attr('for')).data('url-ns') + ")");
-              $('.main-product-gallery div:not(.other) .card__media:last-child').css('background-image', "url(" +  $('.option-framing #' + $(this).attr('for')).data('url') + ")");
+              $('.main-product-gallery div:not(.other) .card__media.main_product_card_media').css('background-image', "url(" +  $('.option-framing #' + $(this).attr('for')).data('url-ns') + ")");
+              $('.main-product-gallery div:not(.other) .card__media.main_product_card_media:last-child').css('background-image', "url(" +  $('.option-framing #' + $(this).attr('for')).data('url') + ")");
+              $('.main-product-gallery div:not(.other) .card__media.wall_table_preview').css('background-image', "url(" +  $('.option-framing #' + $(this).attr('for')).data('url-ns') + ")");
+              $('.main-product-gallery div:not(.other) .card__media.wall_table_preview:last-child').css('background-image', "url(" +  $('.option-framing #' + $(this).attr('for')).data('url') + ")");
           } else {
               $('.main-product-gallery div:not(.other) .card__media').css('background-image', "url(" +  $('.option-framing #' + $(this).attr('for')).data('url') + ")");
           }
@@ -79,8 +81,10 @@
           
             if ($('.main-product-gallery div:not(.other) .card__media').length > 1 ){
               console.log('>1');
-              $('.main-product-gallery div:not(.other) .card__media').css('background-image', "url(" +  $('.option-framing input:checked').data('url-ns') + ")");
-              $('.main-product-gallery div:not(.other) .card__media:last-child').css('background-image', "url(" +  $('.option-framing input:checked').data('url') + ")");
+              $('.main-product-gallery div:not(.other) .card__media.main_product_card_media').css('background-image', "url(" +  $('.option-framing input:checked').data('url-ns') + ")");
+              $('.main-product-gallery div:not(.other) .card__media.main_product_card_media:last-child').css('background-image', "url(" +  $('.option-framing input:checked').data('url') + ")");
+              $('.main-product-gallery div:not(.other) .card__media.wall_table_preview').css('background-image', "url(" +  $('.option-framing input:checked').data('url-ns') + ")");
+              $('.main-product-gallery div:not(.other) .card__media.wall_table_preview:last-child').css('background-image', "url(" +  $('.option-framing input:checked').data('url') + ")");
           } else {
             console.log('<1');
               $('.main-product-gallery div:not(.other) .card__media').css('background-image', "url(" +  $('.option-framing input:checked').data('url') + ")");
@@ -194,6 +198,93 @@
 
       }
 
+      $(document).ready(function(){
+        $('.cart-drawer-collection-slider').slick({
+            autoplay:false,
+            autoplaySpeed:5000,
+            arrows:false,
+            dots: false,
+            infinite: true,
+            speed: 300,
+            slidesToShow: 1,
+            centerMode: true,
+            centerPadding: '0px',
+            slidesToShow: 1,
+            slidesToScroll: 1,
+            prevArrow: $('.slider-drawer-button--prev'),  // Target the custom previous button
+            nextArrow: $('.slider-drawer-button--next'),  // Target the custom next button
+          });
+        });
+
+        // Ensure the next and previous buttons work correctly
+        $('.slider-drawer-button--prev').on('click', function() {
+          $('.cart-drawer-collection-slider').slick('slickPrev');
+        });
+
+        $('.slider-drawer-button--next').on('click', function() {
+          $('.cart-drawer-collection-slider').slick('slickNext');
+        });
+
+
+        $('.add-to-cart-btn').on('click', function(e) {
+          e.preventDefault();
+          var productId = $(this).data('product-id');
+          var form = $('#add-to-cart-form-' + productId);
+          var variantId = form.find('input[name="id"]').val();
+      
+          $.ajax({
+            type: 'POST',
+            url: '/cart/add.js',
+            data: { quantity: 1, id: variantId },
+            dataType: 'json',
+            success: function(response) {
+              updateCartItems();
+              updateCartBubble();
+            },
+            error: function(xhr, status, error) {
+              console.log('Error adding product to cart:', error);
+              alert('Failed to add product to cart.');
+            }
+          });
+        });
+      
+        function updateCartItems() {
+          $.ajax({
+            type: 'GET',
+            url: '/cart',
+            dataType: 'html',
+            success: function(data) {
+              var updatedCartItems = $(data).find('#CartDrawer-CartItems');
+              
+              $('#CartDrawer-CartItems').html(updatedCartItems.html());
+      
+              var updatedTotals = $(data).find('.totals__total-value').html();
+              $('.totals__total-value').html(updatedTotals);
+            },
+            error: function(xhr, status, error) {
+              console.log('Error fetching updated cart items:', error);
+            }
+          });
+        }
+
+        function updateCartBubble() {
+          $.ajax({
+            type: 'GET',
+            url: '/cart.js',
+            dataType: 'json',
+            success: function(cart) {
+              var itemCount = cart.item_count;
+              var cartBubbleHeader = $('#header-cart-count');
+              var cartBubbleDrawer = $('.cart-count-bubble span');
+              cartBubbleHeader.text(itemCount);
+              cartBubbleDrawer.text(itemCount);
+            },
+            error: function(xhr, status, error) {
+              console.log('Error updating cart bubble:', error);
+            }
+          });
+        }
+      
       //Favorite products slider
       if ($('.favorite-products .cb-favorite-slider').length) {
         $('.cb-favorite-slider .collection-list').slick({
@@ -587,16 +678,38 @@
     });
  
     setTimeout(function(){
-      $(".main-product-gallery").find(".slick-slide").click(function(){
-        if($(this).hasClass("slick-active")){
-         
-          $(".product-zoom-wrapp").find("img").attr("src",$(this).find("img").attr("src"));
-          $(".product-zoom-wrapp").css('display','flex');
-          $("body").css('overflow','hidden');
-          update_popup_image();
+      $(".main-product-gallery").find(".slick-slide").find(".card__media img").click(function(e) {
+        var $slickSlide = $(this).closest(".slick-slide");
+    
+        if ($slickSlide.hasClass("slick-active")) {
+            // Get the image source from the clicked image
+            var imgSrc = $(this).attr("src");
+    
+            if (imgSrc) {
+                // Show a loading indicator while the image loads
+                $(".product-zoom-wrapp").find("img").hide();
+                $(".product-zoom-wrapp").css('display', 'flex');
+                $(".loading-spinner").show(); // Assuming you have a loading spinner element
+    
+                // Preload the image
+                var img = new Image();
+                img.src = imgSrc;
+    
+                // Once the image is fully loaded, set the source and show it
+                img.onload = function() {
+                    $(".product-zoom-wrapp").find("img").attr("src", imgSrc);
+                    $(".loading-spinner").hide(); // Hide the spinner once the image loads
+                    $(".product-zoom-wrapp").find("img").fadeIn(); // Use fadeIn for a smooth transition
+                    $("body").css('overflow', 'hidden');
+                    update_popup_image(); // Call your function after the image is loaded
+                };
+            }
         }
-
-      });
+    
+        e.stopPropagation(); // Prevent the event from bubbling up
+    });
+    
+    
 
       $(".product-zoom-wrapp").click(function(){
           $(".product-zoom-wrapp").css('display','none');

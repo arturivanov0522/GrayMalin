@@ -148,80 +148,81 @@
       {{ 'component-facets.css' | asset_url | stylesheet_tag }}
       <script src="{{ 'facets.js' | asset_url }}" defer="defer"></script> 
 
-      {%- unless metafields_cd['Series'] and metafields_cd['Video URL'] != blank or metafields_cd['Series'] and metafields_cd['Series Detail Image'] != blank -%}
-        {%- if collection.metafields.custom.filter_categories -%}
+      {%- if collection.metafields.custom.filter_categories -%}
+        <aside
+          aria-labelledby="verticalTitle"
+          class="facets-wrapper js-collection-modal-content page-width"            
+          data-id="{{ section.id }}"
+        >
+          {% render 'alternate-facets',
+            results: collection,
+            enable_filtering: section.settings.enable_filtering,
+            enable_sorting: section.settings.enable_sorting,
+            filter_type: section.settings.filter_type,
+            paginate: paginate,
+            custom_filters: collection.metafields.custom.filter_categories
+          %}
+        </aside>
+      {%- else -%}
+        {% comment %}
+          Temporarily disabled for launch in favor of only using the alternate filter view.
+        {% endcomment %}
+        {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
+        
           <aside
             aria-labelledby="verticalTitle"
-            class="facets-wrapper js-collection-modal-content page-width"            
+            class="facets-wrapper{% unless section.settings.enable_filtering %} facets-wrapper--no-filters{% endunless %}{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
+            id="main-collection-filters"
             data-id="{{ section.id }}"
           >
-            {% render 'alternate-facets',
+            {% render 'custom-facets',
               results: collection,
               enable_filtering: section.settings.enable_filtering,
               enable_sorting: section.settings.enable_sorting,
               filter_type: section.settings.filter_type,
-              paginate: paginate,
-              custom_filters: collection.metafields.custom.filter_categories
+              paginate: paginate
             %}
           </aside>
-        {%- else -%}
-          {% comment %}
-            Temporarily disabled for launch in favor of only using the alternate filter view.
-          {% endcomment %}
-          {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
-          
-            <aside
-              aria-labelledby="verticalTitle"
-              class="facets-wrapper{% unless section.settings.enable_filtering %} facets-wrapper--no-filters{% endunless %}{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
-              id="main-collection-filters"
-              data-id="{{ section.id }}"
-            >
-              {% render 'custom-facets',
-                results: collection,
-                enable_filtering: section.settings.enable_filtering,
-                enable_sorting: section.settings.enable_sorting,
-                filter_type: section.settings.filter_type,
-                paginate: paginate
-              %}
-            </aside>
 
-            <filter-drawer class="collection-modal-block js-collection-modal-block modal-filter" style="display: flex;">
-              <div class="filter-drawer-details" hidden>                
+          <filter-drawer class="collection-modal-block js-collection-modal-block modal-filter" style="display: flex;">
+            <div class="filter-drawer-details" hidden>                
+              <div
+                class="modal__content gradient"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Filters"
+              >
+                <div class="modal-overlay"></div>
+
                 <div
-                  class="modal__content gradient"
-                  role="dialog"
-                  aria-modal="true"
-                  aria-label="Filters"
+                  class="collection-modal-content js-collection-modal-content"
+                  tabindex="-1"
                 >
-                  <div class="modal-overlay"></div>
-
-                  <div
-                    class="collection-modal-content js-collection-modal-content"
-                    tabindex="-1"
+                  <button
+                    type="button"                  
+                    class="header__icon header__icon--search header__icon--summary focus-inset modal__close"
+                    aria-haspopup="dialog"
+                    aria-label="Filters"
                   >
-                    <button
-                      type="button"                  
-                      class="header__icon header__icon--search header__icon--summary focus-inset modal__close"
-                      aria-haspopup="dialog"
-                      aria-label="Filters"
-                    >
-                      {% render 'icon-close' %}                  
-                    </button>
+                    {% render 'icon-close' %}                  
+                  </button>
 
-                    {% render 'fiters-drawer',
-                      results: collection,
-                      enable_filtering: section.settings.enable_filtering,
-                      enable_sorting: section.settings.enable_sorting,
-                      filter_type: section.settings.filter_type,
-                      paginate: paginate
-                    %}
-                  </div>
+                  {% render 'filters-drawer',
+                    source: 'collection',
+                    results: collection,
+                    enable_filtering: section.settings.enable_filtering,
+                    enable_sorting: section.settings.enable_sorting,
+                    filter_type: section.settings.filter_type,
+                    paginate: paginate
+                  %}
                 </div>
-              </div>                  
-            </filter-drawer>
+              </div>
+            </div>                  
+          </filter-drawer>
 
-            <div class="filter-sort-section">
-              <div id="FacetFiltersFormMobile" class="filter-sort-container">
+          <div class="filter-sort-section">
+            <div id="FacetFiltersFormMobile" class="filter-sort-container">
+              {% if section.settings.enable_filtering %}
                 <div class="filter-trigger-active-pills">
                   <div
                     id="ModalFilterTrigger"
@@ -252,13 +253,17 @@
                       </span>
                     </div>
                   </div>
+                  
                   <span class="small-hide desktop-filter-pills">
                     <form
                       id="FacetFiltersPillsForm"
                       class="facets__form FacetFiltersPillsForm FacetFiltersPillsForm-desktop"
                     >
                       <div class="active-facets active-facets-desktop">
-                        {%- for filter in collection.filters -%}
+                        {% comment %}
+                        Temporarily Disable Active Filter Pills
+                        {% endcomment %}
+                        {% comment %} {%- for filter in collection.filters -%}
                           {%- for value in filter.active_values -%}
                             <facet-remove>
                               <a
@@ -266,9 +271,9 @@
                                 class="active-facets__button active-facets__button--light"
                               >
                                 <span class="active-facets__button-inner button button--tertiary">
-                                  {% comment %} {{ filter.label }}: {{ value.label | escape }} {% endcomment %}
                                   <span class="active-facets__value">
-                                    {{- value.label | remove: ' | Colors' | remove: ' | Formats' | remove: ' | Themes' | remove: ' | Photography Formats' | escape -}}
+                                    {%- assign label_split = value.label | split: '|' -%}
+                                    {{- label_split[0] -}}
                                   </span>                                  
                                   {% render 'icon-close-small' %}
                                   <span class="visually-hidden">{{ 'products.facets.clear_filter' | t }}</span>
@@ -276,80 +281,88 @@
                               </a>
                             </facet-remove>
                           {%- endfor -%}
-                        {%- endfor -%}
-                        <facet-remove class="active-facets__button-wrapper">
-                          <a href="{{ collection.url }}" class="active-facets__button-remove underlined-link">
-                            <span>{{ 'products.facets.clear_all' | t }}</span>
+                        {%- endfor -%} {% endcomment %}
+
+                        <facet-remove class="active-facets__button-wrapper active-list-js clear-all-filters" style="display:none;">
+                          <a
+                            href="{{ collection.url }}"
+                            class="active-facets__button-remove underlined-link active-facets__button active-facets__button--light"
+                          >
+                            <span class="active-facets__button-inner button button--tertiary">
+                              {{ 'products.facets.clear_all' | t }}
+                              {% render 'icon-close-small' %}
+                              <span class="visually-hidden">{{ 'products.facets.clear_filter' | t }}</span>
+                            </span>
                           </a>
                         </facet-remove>
                       </div>
                     </form>
                   </span> 
-                </div>                               
+                </div>
+              {% endif %}
 
-                <details-modal class="collection-modal-block sort-modal">
-                  <details>
-                    <summary
-                      class="header__icon--search header__icon--summary focus-inset modal__toggle"
-                      aria-haspopup="dialog"
-                      aria-label="Sort"
-                    >
-                      <span class="filter-title">Sort</span>
-                      <span>
-                        {% render 'icon-arrow' %}
-                      </span>
-                    </summary>
+              <details-modal class="collection-modal-block sort-modal">
+                <details>
+                  <summary
+                    class="header__icon--search header__icon--summary focus-inset modal__toggle"
+                    aria-haspopup="dialog"
+                    aria-label="Sort"
+                  >
+                    <span class="filter-title">Sort</span>
+                    <span>
+                      {% render 'icon-arrow' %}
+                    </span>
+                  </summary>
+                  <div
+                    class="modal__content gradient"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label="Sort"
+                  >
+                    <div class="modal-overlay"></div>
+
                     <div
-                      class="modal__content gradient"
-                      role="dialog"
-                      aria-modal="true"
-                      aria-label="Sort"
+                      class="collection-modal-content"
+                      tabindex="-1"
                     >
-                      <div class="modal-overlay"></div>
-
-                      <div
-                        class="collection-modal-content"
-                        tabindex="-1"
-                      >
-                        <div class="sort-content">
-                          {%- liquid
-                            assign results_url = ''
-                            if collection.url
-                              assign results_url = collection.url | append: '?sort_by='
-                            endif
-                            if collection.terms
-                              assign terms = collection.terms | escape
-                              assign results_url = results_url | append: '?q=' | append: terms | append: '&options%5Bprefix%5D=last&sort_by='
-                            endif
-                          -%}
-                          {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
-                          {%- for option in collection.sort_options -%}
-                            <div>
-                              <a
-                                href="{{ results_url | append: option.value }}"
-                                data-value="{{ option.value | escape }}"
-                                class="
-                                  link
-                                  {% if option.value == sort_by %}
-                                    selected
-                                  {% endif %}
-                                "
-                              >
-                                {{ option.name | escape }}
-                              </a>
-                            </div>
-                          {%- endfor -%}
-                        </div>
+                      <div class="sort-content">
+                        {%- liquid
+                          assign results_url = ''
+                          if collection.url
+                            assign results_url = collection.url | append: '?sort_by='
+                          endif
+                          if collection.terms
+                            assign terms = collection.terms | escape
+                            assign results_url = results_url | append: '?q=' | append: terms | append: '&options%5Bprefix%5D=last&sort_by='
+                          endif
+                        -%}
+                        {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+                        {%- for option in collection.sort_options -%}
+                          <div>
+                            <a
+                              href="{{ results_url | append: option.value }}"
+                              data-value="{{ option.value | escape }}"
+                              class="
+                                link
+                                {% if option.value == sort_by %}
+                                  selected
+                                {% endif %}
+                              "
+                            >
+                              {{ option.name | escape }}
+                            </a>
+                          </div>
+                        {%- endfor -%}
                       </div>
                     </div>
-                  </details>
-                </details-modal>
-              </div>
+                  </div>
+                </details>
+              </details-modal>
             </div>
-            
-          {%- endif -%}
+          </div>
+          
         {%- endif -%}
-      {%- endunless -%}
+      {%- endif -%}
 
       <div
         class="product-grid-container{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
@@ -449,6 +462,7 @@
                     Compare the current loop index and the callout's grid_position field
                   {% endcomment %}
                   {%- for gc in metafields_graymalin.grid_callouts.value -%}
+                    {% assign last_pos = items_per_page | plus: 1 %}
                     {% comment %} The grid position assiged to this callout {% endcomment %}
                     {% assign the_index_position = gc.grid_position %}
                     {% comment %} The current paginated page {% endcomment %}
@@ -461,7 +475,7 @@
                     {% assign end_of_range = items_per_page %}
 
                     {% comment %} End range of the first pagingated page {% endcomment %}
-                    {% if the_index_position > items_per_page %}
+                    {% if the_index_position > items_per_page and the_index_position != last_pos %}
                       {% comment %} This callout needs a new calculated grid position because it's index is greater than item per page count {% endcomment %}
                       {% assign needs_a_calculated_position = true %}
                       {% comment %} As we move into paginated pages set the start range the add up the slots on the previous paginated pages {% endcomment %}
@@ -499,12 +513,23 @@
                     {% endfor %}
                     {% endcomment %}
 
-
-                    {% if page_for == current_page and product_loop_index == new_attachment_position %}
+                    {% comment %}
+                    Unique issue here: If a callout is designated for the very first slot in the grid we need to do some extra work for that instance
+                    {% endcomment %}
+                    {% assign is_first = false %}
+                    {% if new_attachment_position == 0 %}
+                      {% assign product_loop_index = product_loop_index | minus: 1 %}
+                    {% endif %}
+                    
+                    {% if page_for == current_page and product_loop_index == new_attachment_position or page_for == current_page and loop_index_zero == new_attachment_position %}
+                      {% if new_attachment_position == 0 %}
+                        {% assign is_first = true %}
+                      {% endif %}
                       {%-
                         render 'collection-grid-callout',
                         grid_callout: gc,
-                        classes: 'grid__item'
+                        is_first: is_first,
+                        classes: 'grid__item',
                         animate: true,
                         reveal: data-cascade style="--animation-order: {{ forloop.index }};"
                       -%}
@@ -528,6 +553,17 @@
     {% render 'mask-arch' %}
   {%- endif -%}
 </div>
+
+<script>
+let url = window.location.href;
+const clear_filters = document.querySelectorAll('.active-list-js');
+if(url.includes('?filter')){
+  clear_filters.forEach((element) => {
+    element.style.display = 'block';
+  })
+  
+} 
+</script>
 
 {% schema %}
 {

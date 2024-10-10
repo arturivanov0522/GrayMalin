@@ -768,6 +768,77 @@
     ]
   },
   {
+    "name": "Filtering",
+    "settings": [
+      {
+        "type": "text",
+        "id": "filter_menu_text",
+        "default": "Trending",
+        "label": "Filter Title"
+      },
+      {
+        "type": "link_list",
+        "id": "filter_menu_items",
+        "label": "Filter Menu Items"
+      },    
+      {
+        "type": "text",
+        "id": "filter_menu_text_2",
+        "default": "Places",
+        "label": "Filter Title"
+      },
+      {
+        "type": "link_list",
+        "id": "filter_menu_items_2",
+        "label": "Filter Menu Items"
+      }, 
+      {
+        "type": "text",
+        "id": "filter_1_label",
+        "label": "Filter 1 Label"
+      },
+      {
+        "type": "textarea",
+        "id": "filter_1_filters",
+        "label": "Filter List",
+        "info": "Each value on a new line. Format: Label:tag"
+      },
+      {
+        "type": "text",
+        "id": "filter_2_label",
+        "label": "Filter 2 Label"
+      },
+      {
+        "type": "textarea",
+        "id": "filter_2_filters",
+        "label": "Filter List",
+        "info": "Each value on a new line. Format: Label:tag"
+      },
+      {
+        "type": "text",
+        "id": "filter_3_label",
+        "label": "Filter 3 Label"
+      },
+      {
+        "type": "textarea",
+        "id": "filter_3_filters",
+        "label": "Filter List",
+        "info": "Each value on a new line. Format: Label:tag"
+      },
+      {
+        "type": "text",
+        "id": "filter_4_label",
+        "label": "Filter 4 Label"
+      },
+      {
+        "type": "textarea",
+        "id": "filter_4_filters",
+        "label": "Filter List",
+        "info": "Each value on a new line. Format: Label:tag"
+      }
+    ]
+  },
+  {
     "name": "t:settings_schema.blog_cards.name",
     "settings": [
       {
@@ -1566,7 +1637,24 @@
         "id": "cart_color_scheme",
         "label": "t:sections.all.colors.label",
         "default": "background-1"
-      }
+      },
+      {
+        "type": "header",
+        "content": "Discount calculator"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_discount_calculator",
+        "label": "Enable discount calculator",
+        "default": true
+      },      
+      {
+        "type": "textarea",
+        "id": "discount_calculator_values",
+        "label": "Discount calculator values",
+        "placeholder": "150-299: 10%\n300-500: 20%",
+        "info": "Each value split by \"|\". Format: Min-Max: Discount"
+      }      
     ]
   }
 ]
