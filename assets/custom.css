@@ -9213,3 +9213,37 @@ body .cart-drawer .cart-drawer-collection-slider-items button.slick-arrow {
   width: 100%;
   height: auto;
 }
+
+.cb-two-column-callout-slider .block-headers {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  position: absolute;
+  bottom: -20px;
+}
+
+.cb-two-column-callout-slider .block-headers span {
+  width: 15%;
+  text-align: center;
+  font-family: Gotham;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 350;
+  line-height: normal;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--Placeholder, rgba(62, 72, 86, 0.40));
+  cursor: pointer;
+}
+
+.cb-two-column-callout-slider .block-headers span.active {
+  color: #56678b;
+}
+
+.cb-two-column-callout-slider .block-headers span p {
+  margin: 0;
+}
+
+.cb-two-column-callout-slider .callout-list  {
+  padding-left: 0;
+}
