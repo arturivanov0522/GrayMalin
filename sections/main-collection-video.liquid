@@ -1,44 +1,46 @@
 {%- assign metafields_graymalin = collection.metafields.graymalin -%}
-{%- assign metafields_cd = collection.metafields["Collection Data"] -%}
+{%- assign metafields_cd = collection.metafields['Collection Data'] -%}
 
 {% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
 {{ 'component-collection-video.css' | asset_url | stylesheet_tag }}
-{% if metafields_cd['Series'] and metafields_cd['Video URL'] != blank or metafiels_cd['Series'] and metafields_cd['Series Detail Image'] != blank %}
-<div class="grid-block">
-  <div class="full-width">
-    <div class="{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
-      
-      <div class="collection-video color-{{ section.settings.color_scheme }} gradient">
-        <div class="collection-video-text">
-          <div class="collection-video-flex-inner">
-            <h2>Behind the Scenes</h2>
-            {% if collection.description != blank %}
-              <div class="collection-video-description">
-                {{ collection.description }}
-              </div>
+{% if metafields_cd.Series
+  and metafields_cd['Video URL'] != blank
+  or metafiels_cd.Series
+  and metafields_cd['Series Detail Image'] != blank
+%}
+  <div class="grid-block">
+    <div class="full-width">
+      <div class="{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
+        <div class="collection-video color-{{ section.settings.color_scheme }} gradient">
+          <div class="collection-video-text">
+            <div class="collection-video-flex-inner">
+              <h2>Behind the Scenes</h2>
+              {% if collection.description != blank %}
+                <div class="collection-video-description">
+                  {{ collection.description }}
+                </div>
+              {% endif %}
+            </div>
+          </div>
+          <div class="collection-video-col">
+            {% if metafields_cd['Video URL'] %}
+              <video
+                autoplay
+                loop
+                muted
+                controls
+                playsinline
+                poster="{{ metafields_cd['Series Detail Image'] }}"
+                aria-label="{{ collection.title }} Behind the Scenes"
+              >
+                <source src="{{ metafields_cd['Video URL'] }}">
+              </video>
             {% endif %}
           </div>
         </div>
-        <div class="collection-video-col">
-          {% if metafields_cd['Video URL'] %}
-            <div class="desktop-only">
-              <video autoplay loop muted controls>
-                <source src="{{ metafields_cd['Video URL'] }}" />
-              </video>
-            </div>
-          {% endif %}
-          
-          {% if metafields_cd['Series Detail Image'] %}
-            <div class="mobile-only">
-              <img src="{{ metafields_cd['Series Detail Image'] }}" alt="{{ collection.title }} Behind the Scenes" />
-            </div>
-          {% endif %}
-        </div>
       </div>
-
     </div>
   </div>
-</div>
 {% endif %}
 
 {% schema %}
