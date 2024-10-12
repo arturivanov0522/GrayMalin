@@ -1,15 +1,19 @@
-{%- if transparent_fill -%}
-    <style>
-      #Slide-{{ section.id }}-{{ index }} .banner__media::after {
-        opacity: 0.3;
-      }
-    </style>
-{%- endif -%}
+<style>
+  {% if transparent_fill %}
+    #Slide-{{ section.id }}-{{ index }} .banner__media::after {
+      opacity: 0.3;
+    }
+  {% else %}
+    #Slide-{{ section.id }}-{{ index }} .banner__media::after {
+      display: none;
+    }
+  {% endif %}
+</style>
 
 {%- if vertical_alignment == 'up' -%}
-    {%- assign vertical_alignment = 'top' -%}
+  {%- assign vertical_alignment = 'top' -%}
 {%- elsif vertical_alignment == 'down' -%}
-    {%- assign vertical_alignment = 'bottom' -%}
+  {%- assign vertical_alignment = 'bottom' -%}
 {%- endif -%}
 
 <div
@@ -38,11 +42,7 @@
           | image_tag: height: height, sizes: sizes, widths: widths, fetchpriority: fetch_priority
         }}
       {%- else -%}
-        {{
-          image
-          | image_url: width: 3840
-          | image_tag: loading: 'lazy', height: height, sizes: sizes, widths: widths
-        }}
+        {{ image | image_url: width: 3840 | image_tag: loading: 'lazy', height: height, sizes: sizes, widths: widths }}
       {%- endif -%}
     {%- else -%}
       {%- assign placeholder_slide = index | modulo: 2 -%}
@@ -55,30 +55,30 @@
   </div>
 
   {%- if display_mobile_image and mobile_image -%}
-      <div class="mobile-img-{{ mobile_image.id | handleize }} slideshow__media banner__media media{% if mobile_image == blank %} placeholder{% endif %}">
-          {%- liquid
-              assign height = mobile_image.width | divided_by: mobile_image.aspect_ratio | round
-              assign sizes = '100vw'
-              assign widths = '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
-              assign fetch_priority = 'auto'
-              if section.index == 1
-                  assign fetch_priority = 'high'
-              endif
-          -%}
-          {%- if forloop_first %}
-              {{
-              mobile_image
-              | image_url: width: 3840
-              | image_tag: height: height, sizes: sizes, widths: widths, fetchpriority: fetch_priority
-              }}
-          {%- else -%}
-              {{
-              mobile_image
-              | image_url: width: 3840
-              | image_tag: loading: 'lazy', height: height, sizes: sizes, widths: widths
-              }}
-          {%- endif -%}
-      </div>
+    <div class="mobile-img-{{ mobile_image.id | handleize }} slideshow__media banner__media media{% if mobile_image == blank %} placeholder{% endif %}">
+      {%- liquid
+        assign height = mobile_image.width | divided_by: mobile_image.aspect_ratio | round
+        assign sizes = '100vw'
+        assign widths = '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
+        assign fetch_priority = 'auto'
+        if section.index == 1
+          assign fetch_priority = 'high'
+        endif
+      -%}
+      {%- if forloop_first %}
+        {{
+          mobile_image
+          | image_url: width: 3840
+          | image_tag: height: height, sizes: sizes, widths: widths, fetchpriority: fetch_priority
+        }}
+      {%- else -%}
+        {{
+          mobile_image
+          | image_url: width: 3840
+          | image_tag: loading: 'lazy', height: height, sizes: sizes, widths: widths
+        }}
+      {%- endif -%}
+    </div>
   {%- endif -%}
 
   <style>
@@ -93,7 +93,7 @@
     }
     .mobile-img-{{ mobile_image.id | handleize }} {
         display: none;
-    }  
+    }
     @media screen and (max-width: 768px) {
         .desktop-img-{{ image.id | handleize }} {
             display: none;
@@ -117,19 +117,19 @@
           <p>{{ eyebrow }}</p>
         </div>
       {%- endif -%}
-      
+
       {%- if heading != blank -%}
         <h2 class="banner__heading inline-richtext h1" style="font-size: {{ heading_size| divided_by: 10.0  }}rem">
-          {{ heading }} 
+          {{ heading }}
         </h2>
       {%- endif -%}
 
       {%- if description != blank -%}
-          <div class="inline-richtext">
-              {{ description }}
-          </div>
+        <div class="inline-richtext">
+          {{ description }}
+        </div>
       {%- endif -%}
-      
+
       {%- if button_text != blank -%}
         <div class="banner__buttons">
           <a
