@@ -2,6 +2,7 @@
   {% if transparent_fill %}
     #Slide-{{ section.id }}-{{ index }} .banner__media::after {
       opacity: 0.3;
+      pointer-events: none;
     }
   {% else %}
     #Slide-{{ section.id }}-{{ index }} .banner__media::after {
