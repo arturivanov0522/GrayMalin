@@ -156,11 +156,11 @@
                     PRIVATE_GALLERY_PRINT_SIZE_NAMES
                   endcomment
                   if is_private_gallery
-                    if option.value contains '13" x 19.5"'
+                    if option.value contains '13" x 19.5"' or option.value contains 'Small'  or option.value contains 'Small (x2)'  or option.value contains 'Small (x3)'
                       assign size_title = 'Small'
-                    elsif option.value contains '32" x 48"'
+                    elsif option.value contains '32" x 48"' or option.value contains 'Medium'  or option.value contains 'Medium (x2)'  or option.value contains 'Medium (x3)'
                       assign size_title = 'Medium'
-                    elsif option.value contains '42" x 63"'
+                    elsif option.value contains '42" x 63"' or option.value contains 'Large'  or option.value contains 'Large (x2)'  or option.value contains 'Large (x3)'
                       assign size_title = 'Large'
                     endif
                     comment
