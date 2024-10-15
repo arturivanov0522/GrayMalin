@@ -362,6 +362,12 @@
   {%- render 'handlebars-template' -%}
 
   <body class="{% if template == 'cart' and cart.item_count != 0 %} template-cart-items{% else %} template-empty-cart-items{% endif %} type-{{ template | split: '.' | slice: 0 }} template-{{ template | split: '.' | slice: 1 }} page-{{page.handle}} gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
+
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MXPJDLV2"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    
     <a class="skip-to-content-link button visually-hidden" href="#MainContent">
       {{ 'accessibility.skip_to_text' | t }}
     </a>
