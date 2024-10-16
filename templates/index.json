@@ -102,6 +102,7 @@
             "mobile_image": "shopify://shop_images/Callout_NEW.jpg",
             "display_mobile_image": true,
             "button_text": "FRIENDS AND FAMILY SALE",
+            "cta_type": "text",
             "title": "Explore most popular photography",
             "button_url": "shopify://collections/most-popular"
           }
@@ -113,6 +114,7 @@
             "mobile_image": "shopify://shop_images/Pink.jpg",
             "display_mobile_image": false,
             "button_text": "PINK FRAMING",
+            "cta_type": "text",
             "title": "In support of Breast Cancer Awareness Month",
             "button_url": "shopify://collections/pink-framing"
           }
@@ -123,7 +125,8 @@
         "callout_MhNkmE"
       ],
       "settings": {
-        "style": "two-callouts"
+        "style": "two-callouts",
+        "header": ""
       }
     },
     "callout_row_container_fTViFn": {
@@ -136,6 +139,7 @@
             "mobile_image": "shopify://shop_images/Callout_1a.jpg",
             "display_mobile_image": true,
             "button_text": "DOG PHOTOGRAPHY",
+            "cta_type": "text",
             "title": "",
             "button_url": "https://graymalin.com/collections/dogs-1"
           }
@@ -147,6 +151,7 @@
             "mobile_image": "shopify://shop_images/Waikiki.jpg",
             "display_mobile_image": false,
             "button_text": "BEACH PHOTOGRAPHY",
+            "cta_type": "text",
             "title": "",
             "button_url": "shopify://collections/beach"
           }
@@ -158,6 +163,7 @@
             "mobile_image": "shopify://shop_images/Callout_1b.jpg",
             "display_mobile_image": false,
             "button_text": "MOST POPULAR PHOTOGRAPHY",
+            "cta_type": "text",
             "title": "",
             "button_url": "https://graymalin.com/collections/most-popular"
           }
@@ -169,7 +175,8 @@
         "callout_pMF9nG"
       ],
       "settings": {
-        "style": "three-callouts"
+        "style": "three-callouts",
+        "header": ""
       }
     },
     "rich_text_HGNk94": {
@@ -345,6 +352,7 @@
             "mobile_image": "shopify://shop_images/The_Aerial_Tram__Jackson_Hole_a38dad6a-4828-46de-895e-c6d5a1e13051.jpg",
             "display_mobile_image": false,
             "button_text": "ALPINE CHIC",
+            "cta_type": "text",
             "title": "",
             "button_url": "shopify://collections/mountain-chic"
           }
@@ -356,6 +364,7 @@
             "mobile_image": "shopify://shop_images/MIlford_Sound_Mountains__Queenstown__New_Zealand_c57e20bb-5fcb-4151-9a3d-900ce23fbb2f.jpg",
             "display_mobile_image": false,
             "button_text": "STUNNING LANDSCAPES",
+            "cta_type": "text",
             "title": "",
             "button_url": "shopify://collections/stunning-landscapes"
           }
@@ -367,6 +376,7 @@
             "mobile_image": "shopify://shop_images/The_Breakers_Palm_Beach_2e9df2d3-ae8d-4d2f-aaf4-6fb87fdf846c.jpg",
             "display_mobile_image": false,
             "button_text": "VINTAGE VACATION",
+            "cta_type": "text",
             "title": "",
             "button_url": "shopify://collections/vintage-vacation"
           }
@@ -378,11 +388,32 @@
         "callout_Y6yDPY"
       ],
       "settings": {
-        "style": "three-callouts"
+        "style": "three-callouts",
+        "header": ""
       }
     },
     "two_column_callout_rWDdRy": {
       "type": "two-column-callout",
+      "blocks": {
+        "image_column_with_text_C7HBXx": {
+          "type": "image_column_with_text",
+          "settings": {
+            "eyebrow": "Let's Paw-ty!",
+            "eyebrow_size": 14,
+            "header": "<p>DOGS Book Tour</p>",
+            "heading_size": 58,
+            "image": "shopify://shop_images/Gray_Malin_1x1_crops_1.jpg",
+            "picture_alignment": false,
+            "body": "<p>Join Gray as he signs his new book, DOGS. See below for his tour dates near your city.</p>",
+            "button_text": "RSVP Now",
+            "button_url": "shopify://pages/dogs-book-tour",
+            "cta_type": "button"
+          }
+        }
+      },
+      "block_order": [
+        "image_column_with_text_C7HBXx"
+      ],
       "settings": {
       }
     },
@@ -401,6 +432,7 @@
             "image": "shopify://shop_images/Dogs.webp",
             "display_mobile_image": false,
             "button_text": "Sale: Florida Beaches",
+            "cta_type": "text",
             "title": "",
             "button_url": "shopify://collections/test-collection"
           }
@@ -410,6 +442,7 @@
           "settings": {
             "display_mobile_image": false,
             "button_text": "Sale: New England Beaches",
+            "cta_type": "text",
             "title": "",
             "button_url": "shopify://collections/test-collection"
           }
@@ -419,6 +452,7 @@
           "settings": {
             "display_mobile_image": false,
             "button_text": "Sale: California Beaches",
+            "cta_type": "text",
             "title": "",
             "button_url": "shopify://collections/test-collection"
           }
@@ -431,7 +465,8 @@
       ],
       "disabled": true,
       "settings": {
-        "style": "three-callouts"
+        "style": "three-callouts",
+        "header": ""
       }
     },
     "sale_products_bCmpic": {
