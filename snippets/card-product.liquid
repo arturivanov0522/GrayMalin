@@ -105,7 +105,7 @@
         {%- case arrangement -%}
           {%- when 'default' -%}
             {%- if card_product.images.size > 0 -%}
-              <div class="card__media{% if image_shape and image_shape != 'default' %} shape--{{ image_shape }} color-{{ settings.card_color_scheme }} gradient{% endif %}">
+              <div class="card__media {% if image_shape and image_shape != 'default' %} shape--{{ image_shape }} color-{{ settings.card_color_scheme }} gradient{% endif %}">
                 <div class="media media--transparent media--hover-effect">
                   {%- assign iterator = 1 -%}
                   {%- for card_image in card_product.images -%}
