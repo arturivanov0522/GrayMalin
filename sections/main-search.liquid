@@ -494,11 +494,12 @@
                     {%- if forloop.index > 2 -%}
                       {%- assign lazy_load = true -%}
                     {%- endif -%}
-
                     {%- liquid
                       assign is_framing = false
                       if item.metafields['Photography Data'].Orientation
-                        assign is_framing = true
+                        unless item.tags contains 'Product | Limited'
+                          assign is_framing = true
+                        endunless
                       endif
                     -%}
                     <li
