@@ -10,7 +10,7 @@
               <a href="/collections/photography">Photography</a>
             </div>
             <span>|</span>
-            {% if seriesName %}
+            {% if seriesName != blank %}
               <div class="bread-item">
                 <a href="/collections/{{ seriesName[0] | handleize }}">{{ seriesName[0] }}</a>
               </div>
