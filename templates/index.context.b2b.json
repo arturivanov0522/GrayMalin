@@ -1,24 +1,34 @@
 /*
-* ------------------------------------------------------------
-* IMPORTANT: The contents of this file are auto-generated.
-*
-* This file may be updated by the Shopify admin theme editor
-* or related systems. Please exercise caution as any changes
-* made to this file may be overwritten.
-* ------------------------------------------------------------
-*/
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "parent": "index.json",
   "context": {
     "b2b": true
   },
   "sections": {
+    "carousel_wE7icV": {
+      "settings": {
+        "autoplay": false
+      },
+      "blocks": {
+      },
+      "block_order": [
+
+      ]
+    },
     "callout_row_container_k68TJG": {
       "settings": {
       },
       "blocks": {
         "callout_MhNkmE": {
-          "disabled": false,
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Beach_Candle_78b2d34f-14b9-464b-aa57-de426f288f2d.jpg",
             "mobile_image": "shopify://shop_images/Beach_Candle_78b2d34f-14b9-464b-aa57-de426f288f2d.jpg",
@@ -35,11 +45,24 @@
             "button_text": "Minis",
             "button_url": "https://checkout.graymalin.com/collections/minis-home-products"
           }
+        },
+        "callout_eFbFx": {
+          "type": "callout",
+          "disabled": false,
+          "settings": {
+            "image": "shopify://shop_images/2024_Ornament_on_Tree_1.jpg",
+            "mobile_image": "shopify://shop_images/2024_Ornament_on_Tree_1.jpg",
+            "display_mobile_image": false,
+            "button_text": "The Champagne Balloons Ornament",
+            "title": "Holiday 2024",
+            "button_url": "shopify://collections/holiday"
+          }
         }
       },
       "block_order": [
         "callout_MhNkmE",
-        "callout_pRNaJT"
+        "callout_pRNaJT",
+        "callout_eFbFx"
       ]
     },
     "two_column_callout_rWDdRy": {
@@ -58,16 +81,6 @@
       },
       "blocks": {
       }
-    },
-    "carousel_wE7icV": {
-      "settings": {
-        "autoplay": false
-      },
-      "blocks": {
-      },
-      "block_order": [
-
-      ]
     }
   },
   "order": [
