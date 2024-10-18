@@ -156,24 +156,51 @@
                     PRIVATE_GALLERY_PRINT_SIZE_NAMES
                   endcomment
                   if is_private_gallery
-                    if option.value contains '13" x 19.5"' or option.value contains 'Small'  or option.value contains 'Small (x2)'  or option.value contains 'Small (x3)'
+                    if option.value contains '13" x 19.5"' or option.value contains 'Small'
                       assign size_title = 'Small'
-                    elsif option.value contains '32" x 48"' or option.value contains 'Medium'  or option.value contains 'Medium (x2)'  or option.value contains 'Medium (x3)'
+                      if option.value contains '(x2)'
+                        assign size_title = 'Small (x2)'
+                      elsif option.value contains '(x3)'
+                        assign size_title = 'Small (x3)'
+                      endif
+                    elsif option.value contains '32" x 48"' or option.value contains 'Medium'
                       assign size_title = 'Medium'
-                    elsif option.value contains '42" x 63"' or option.value contains 'Large'  or option.value contains 'Large (x2)'  or option.value contains 'Large (x3)'
+                      if option.value contains '(x2)'
+                        assign size_title = 'Medium (x2)'
+                      elsif option.value contains '(x3)'
+                        assign size_title = 'Medium (x3)'
+                      endif
+                    elsif option.value contains '42" x 63"' or option.value contains 'Large'
                       assign size_title = 'Large'
+                      if option.value contains '(x2)'
+                        assign size_title = 'Large (x2)'
+                      elsif option.value contains '(x3)'
+                        assign size_title = 'Large (x3)' 
+                      endif                     
                     endif
                     comment
                       PRIVATE_FRAMED_DIMENSIONS
                     endcomment
                   elsif is_private
                     case option.value
-                      when '13" x 19.5"', '13" x 19.5" (x2)', '13" x 19.5" (x3)', 'Small', 'Small (x2)', 'Small (x3)'
+                      when '13" x 19.5"', 'Small'
                         assign size_title = 'Small'
-                      when '20" x 30"', '20" x 30" (x2)', '20" x 30" (x3)', 'Medium', 'Medium (x2)', 'Medium (x3)'
+                      when '13" x 19.5" (x2)', 'Small (x2)'
+                        assign size_title = 'Small (x2)'
+                      when '13" x 19.5" (x3)', 'Small (x3)'
+                        assign size_title = 'Small (x3)'
+                      when '20" x 30"', 'Medium'
                         assign size_title = 'Medium'
-                      when '32" x 48"', '32" x 48" (x2)', '32" x 48" (x3)', 'Large', 'Large (x2)', 'Large (x3)'
+                      when '20" x 30" (x2)', 'Medium (x2)'
+                        assign size_title = 'Medium (x2)'
+                      when '20" x 30" (x3)', 'Medium (x3)'
+                        assign size_title = 'Medium (x3)'
+                      when '32" x 48"', 'Large',
                         assign size_title = 'Large'
+                      when '32" x 48" (x2)', 'Large (x2)'
+                        assign size_title = 'Large (x2)'
+                      when '32" x 48" (x3)', 'Large (x3)'
+                        assign size_title = 'Large (x3)'
                     endcase
 
                     comment
@@ -181,16 +208,36 @@
                     endcomment
                   else
                     case option.value
-                      when '11.5" x 17"', '13" x 19.5"', 'Small', 'Small (x2)', 'Small (x3)'
+                      when '11.5" x 17"', '13" x 19.5"', 'Small'
                         assign size_title = 'Small'
+                      when '11.5" x 17" (x2)', '13" x 19.5" (x2)', 'Small (x2)'
+                        assign size_title = 'Small (x2)'
+                      when '11.5" x 17" (x3)', '13" x 19.5" (x3)', 'Small (x3)'
+                        assign size_title = 'Small (x3)'
                       when '18" x 27"', '20" x 30"', 'Medium', 'Medium (x2)', 'Medium (x3)'
                         assign size_title = 'Medium'
-                      when '24" x 36"', '32" x 48"', 'Large', 'Large (x2)', 'Large (x3)'
+                      when '18" x 27" (x2)', '20" x 30" (x2)', 'Medium (x2)'
+                        assign size_title = 'Medium (x2)'
+                      when '18" x 27" (x3)', '20" x 30" (x3)', 'Medium (x3)'
+                        assign size_title = 'Medium (x3)'
+                      when '24" x 36"', '32" x 48"', 'Large'
                         assign size_title = 'Large'
-                      when '30" x 45"', 'X-Large', 'X-Large (x2)', 'X-Large (x3)', 'X-Large(x2)'
+                      when '24" x 36" (x2)', '32" x 48" (x2)', 'Large (x2)'
+                        assign size_title = 'Large (x2)'
+                      when '24" x 36" (x3)', '32" x 48" (x3)', 'Large (x3)'
+                        assign size_title = 'Large (x3)'
+                      when '30" x 45"', 'X-Large'
                         assign size_title = 'X-Large'
-                      when '36" x 54"', 'Oversized (x2)', 'Oversized (x3)'
+                      when '30" x 45" (x2)', 'X-Large (x2)'
+                        assign size_title = 'X-Large (x2)'
+                      when '30" x 45" (x3)', 'X-Large (x3)'
+                        assign size_title = 'X-Large (x3)'
+                      when '36" x 54"', 'Oversized',
                         assign size_title = 'Oversized'
+                      when '36" x 54" (x2)', 'Oversized (x2)'
+                        assign size_title = 'Oversized (x2)'
+                      when '36" x 54" (x3)', 'Oversized (x3)'
+                        assign size_title = 'Oversized (x3)'
                     endcase
                   endif
                 %}
