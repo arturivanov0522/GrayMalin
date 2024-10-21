@@ -132,7 +132,7 @@
           assign has_made = true
           assign made_products = made_products | append: '|' | append: product_key
           assign made_tooltip = 'These products are made to order and ship from our manufacturing partner. Please expect your product to arrive up to 14 days after your order is placed.'
-        elsif product_type == '10" x 13.5"' or product_type == '11.5" x 17"' or product_type == '13" x 19.5"' or product_type == '18" x 27"' or product_type == '24" x 36"' or product_type == '30" x 45"' or product_type == '32" x 48"' or product_type == '36" x 54"' or product_type == '42" x 63"' or product_type == '20" x 30"'
+        elsif product_type == '10" x 13.5"' or product_type == '11.5" x 17"' or product_type == '13" x 19.5"' or product_type == '18" x 27"' or product_type == '24" x 36"' or product_type == '30" x 45"' or product_type == '32" x 48"' or product_type == '36" x 54"' or product_type == '42" x 63"' or product_type == '20" x 30"' or product_type == 'Small' or product_type == 'Medium' or product_type == 'Large' or product_type == 'X-Large' or product_type == 'Oversized'
           assign has_custom = true
           assign custom_products = custom_products | append: '|' | append: product_key
           assign custom_tooltip = 'These photographs are printed and framed to order and ship from our framing facility. Please expect your product to arrive up to 21 days after your order is placed.'
