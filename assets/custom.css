@@ -399,10 +399,15 @@
 
 
 /*==== Collection grid with product frames =====*/
+@media screen and (max-width:767px) {
+  .grid-block .product-block.default-product.grid__item:hover {
+    background-color: transparent;
+  }
+}
+
 .grid-block .product-block.grid__item:hover {
   background-color: #f9f9f9
 }
-
 
 .grid-block .frame-product.grid__item:hover .product-vertical .card__media {
   background-image: url('no-frame-vert-ns-v1.webp');
