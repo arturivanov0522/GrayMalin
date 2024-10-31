@@ -312,6 +312,9 @@
             {%- else -%}
               <div class="product-option">
                 {{ item.original_price | money }}
+                {% if item.variant.compare_at_price and item.variant.compare_at_price > item.original_price %}
+                  <s>{{ item.variant.compare_at_price | money }}</s>
+                {% endif %}
               </div>
             {%- endif -%}
 
