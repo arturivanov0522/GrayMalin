@@ -59,10 +59,30 @@
           "default": "The Gray Malin"
         },
         {
+          "type": "range",
+          "id": "eyebrow_size",
+          "min": 8,
+          "max": 108,
+          "step": 1,
+          "unit": "px",
+          "label": "Eyebrow font size",
+          "default": 14
+        },
+        {
           "type": "richtext",
           "id": "header",
           "label": "Header",
           "default": "<p>Getaway House</p>"
+        },
+        {
+          "type": "range",
+          "id": "heading_size",
+          "min": 8,
+          "max": 108,
+          "step": 1,
+          "unit": "px",
+          "label": "Heading font size",
+          "default": 35
         },
         {
           "type": "image_picker",
@@ -73,6 +93,12 @@
           "type": "image_picker",
           "id": "image",
           "label": "Image"
+        },
+        {
+          "type": "checkbox",
+          "id": "picture_alignment",
+          "label": "Picture Alignment (Right)",
+          "default": true
         },
         {
           "type": "richtext",
@@ -99,32 +125,6 @@
             { "value": "button", "label": "Button" }
           ],
           "default": "button"
-        },
-        {
-          "type": "range",
-          "id": "eyebrow_size",
-          "min": 8,
-          "max": 108,
-          "step": 1,
-          "unit": "px",
-          "label": "Eyebrow font size",
-          "default": 14
-        },
-        {
-          "type": "range",
-          "id": "heading_size",
-          "min": 8,
-          "max": 108,
-          "step": 1,
-          "unit": "px",
-          "label": "Heading font size",
-          "default": 35
-        },
-        {
-          "type": "checkbox",
-          "id": "picture_alignment",
-          "label": "Picture Alignment (Right)",
-          "default": false
         }
       ]
     }
