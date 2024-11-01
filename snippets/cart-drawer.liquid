@@ -743,17 +743,26 @@
           <div class="totals__total cart-font-accent">{{ 'sections.cart.subtotal' | t }}</div>
           <p class="totals__total-value cart-font-accent">{{ cart.total_price | money_with_currency }}</p>
         </div>
-        <small class="tax-note caption-large rte">
-          {%- if cart.taxes_included and shop.shipping_policy.body != blank -%}
-            {{ 'sections.cart.taxes_included_and_shipping_policy_html' | t: link: shop.shipping_policy.url }}
-          {%- elsif cart.taxes_included -%}
-            {{ 'sections.cart.taxes_included_but_shipping_at_checkout' | t }}
-          {%- elsif shop.shipping_policy.body != blank -%}
-            {{ 'sections.cart.taxes_and_shipping_policy_at_checkout_html' | t: link: shop.shipping_policy.url }}
-          {%- else -%}
-            {{ 'sections.cart.taxes_and_shipping_at_checkout' | t }}
-          {%- endif -%}
-        </small>
+
+        <div style="margin: 6px 0 12px 0;">
+          <small class="tax-note caption-large rte">
+            {%- if cart.taxes_included and shop.shipping_policy.body != blank -%}
+              {{ 'sections.cart.taxes_included_and_shipping_policy_html' | t: link: shop.shipping_policy.url }}
+            {%- elsif cart.taxes_included -%}
+              {{ 'sections.cart.taxes_included_but_shipping_at_checkout' | t }}
+            {%- elsif shop.shipping_policy.body != blank -%}
+              {{ 'sections.cart.taxes_and_shipping_policy_at_checkout_html' | t: link: shop.shipping_policy.url }}
+            {%- else -%}
+              {{ 'sections.cart.taxes_and_shipping_at_checkout' | t }}
+            {%- endif -%}
+          </small>
+
+          <small class="free-framing-note">
+            Total includes Free Framing Discount.
+          </small>
+          
+        </div>
+
           <div>
             {%- if cart.cart_level_discount_applications.size > 0 -%}
               <ul class="discounts list-unstyled" role="list" aria-label="{{ 'customer.order.discount' | t }}">
@@ -774,6 +783,7 @@
             <h2 class="totals__total">{{ 'sections.cart.estimated_total' | t }}</h2>
             <p class="totals__total-value">{{ cart.total_price | money_with_currency }}</p>
           </div>
+
         </div>
 
         <!-- CTAs -->
