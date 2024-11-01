@@ -22,8 +22,6 @@
     body: metaobject_tcc_element.body,
     button_text: metaobject_tcc_element.button_text,
     button_url: metaobject_tcc_element.button_url,
-    heading_size: section.settings.heading_size,
-    eyebrow_size: section.settings.eyebrow_size,
     icon: metaobject_tcc_element.icon
   -%}
 
@@ -37,8 +35,6 @@
     body: section.settings.body,
     button_text: section.settings.button_text,
     button_url: section.settings.button_url,
-    heading_size: section.settings.heading_size,
-    eyebrow_size: section.settings.eyebrow_size,
     icon: section.settings.icon,
     blocks: section.blocks
   -%}
@@ -129,6 +125,32 @@
             { "value": "button", "label": "Button" }
           ],
           "default": "button"
+        },
+        {
+          "type": "range",
+          "id": "eyebrow_size",
+          "min": 8,
+          "max": 108,
+          "step": 1,
+          "unit": "px",
+          "label": "Eyebrow font size",
+          "default": 14
+        },
+        {
+          "type": "range",
+          "id": "heading_size",
+          "min": 8,
+          "max": 108,
+          "step": 1,
+          "unit": "px",
+          "label": "Heading font size",
+          "default": 35
+        },
+        {
+          "type": "checkbox",
+          "id": "picture_alignment",
+          "label": "Picture Alignment (Right)",
+          "default": false
         }
       ]
     }
