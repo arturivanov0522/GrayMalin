@@ -149,6 +149,11 @@
         >
         {% render 'icon-caret' %}
     </button>
+    <div class="block-headers">
+        {%- for block in section.blocks -%}
+            <span>{{ block.settings.header }}</span>
+        {%- endfor -%}
+    </div>
     </div>
 
 </div>
