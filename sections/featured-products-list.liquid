@@ -183,22 +183,24 @@
                     {%- endif -%}
                   </div>
                 </div>
-              </div>
-              <div class="card__content">
-                <div class="card__information">
-                  <h3 class="card__heading">
-                    <a href="{{ block.settings.product.url }}" class="link" oncontextmenu="return false;">
-                      {{ block.settings.product.title }}
-                    </a>
-                  </h3>
-                  <h3 class="card__series__heading">
-                    <a href="{{ block.settings.product.url }}" class="link" oncontextmenu="return false;">
-                      {%- assign sn = block.settings.product.metafields['Series Data']['Series Name'] | split: '|' -%}
-                      {{ sn[0] }}
-                    </a>
-                  </h3>
+
+                <div class="card__content">
+                  <div class="card__information">
+                    <h3 class="card__heading">
+                      <a href="{{ block.settings.product.url }}" class="link" oncontextmenu="return false;">
+                        {{ block.settings.product.title }}
+                      </a>
+                    </h3>
+                    <h3 class="card__series__heading">
+                      <a href="{{ block.settings.product.url }}" class="link" oncontextmenu="return false;">
+                        {%- assign sn = block.settings.product.metafields['Series Data']['Series Name'] | split: '|' -%}
+                        {{ sn[0] }}
+                      </a>
+                    </h3>
+                  </div>
                 </div>
               </div>
+
             {% else %}
               {% render 'card-collection',
                 card_collection: block.settings.product,
@@ -238,8 +240,8 @@
 
 <style>
   .featured-product-list .card__inner img {
-    width: 100% !important;
-    height: 100% !important;
+    width: 80% !important;
+    height: 80% !important;
     left: 50% !important;
     top: 50% !important;
     transform: translate(-50%, -50%);
@@ -251,7 +253,6 @@
     top: 10% !important;
     transform: translateX(-50%);
   }
-
   .featured-product-list .card__heading {
     padding: 0 18px !important;
     padding-bottom: 20px !important;
@@ -279,15 +280,12 @@
     line-height: normal;
     text-decoration: none;
   }
-
   .featured-product-list .collection-list-title {
     text-align: left;
   }
-
   .featured-product-list .card__information {
     height: 95px;
   }
-
   .featured-product-list .card__content {
     margin-top: 0;
   }
