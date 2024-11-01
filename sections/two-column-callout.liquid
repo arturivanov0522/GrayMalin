@@ -19,12 +19,9 @@
     eyebrow: metaobject_tcc_element.eyebrow,
     header: metaobject_tcc_element.header,
     image: metaobject_tcc_element.image,
-    picture_alignment: metaobject_tcc_element.picture_alignment,
     body: metaobject_tcc_element.body,
     button_text: metaobject_tcc_element.button_text,
     button_url: metaobject_tcc_element.button_url,
-    heading_size: section.settings.heading_size,
-    eyebrow_size: section.settings.eyebrow_size,
     icon: metaobject_tcc_element.icon
   -%}
 
@@ -35,12 +32,9 @@
     eyebrow: section.settings.eyebrow,
     header: section.settings.header,
     image: section.settings.image,
-    picture_alignment: section.settings.picture_alignment,
     body: section.settings.body,
     button_text: section.settings.button_text,
     button_url: section.settings.button_url,
-    heading_size: section.settings.heading_size,
-    eyebrow_size: section.settings.eyebrow_size,
     icon: section.settings.icon,
     blocks: section.blocks
   -%}
@@ -52,39 +46,7 @@
   "name": "Two Column Callout",
   "tag": "section",
   "class": "section two-column-callout",
-  "settings": [
-    {
-      "type": "range",
-      "id": "eyebrow_size",
-      "min": 8,
-      "max": 108,
-      "step": 1,
-      "unit": "px",
-      "label": "Eyebrow font size",
-      "default": 14
-    },
-    {
-      "type": "range",
-      "id": "heading_size",
-      "min": 8,
-      "max": 108,
-      "step": 1,
-      "unit": "px",
-      "label": "Heading font size",
-      "default": 35
-    },
-    {
-      "type": "checkbox",
-      "id": "picture_alignment",
-      "label": "Picture Alignment (Right)",
-      "default": false
-    },
-    {
-      "type": "url",
-      "id": "button_url",
-      "label": "Button URL"
-    },
-  ],
+  "settings": [],
   "blocks": [
     {
       "type": "image_column_with_text",
@@ -137,6 +99,32 @@
             { "value": "button", "label": "Button" }
           ],
           "default": "button"
+        },
+        {
+          "type": "range",
+          "id": "eyebrow_size",
+          "min": 8,
+          "max": 108,
+          "step": 1,
+          "unit": "px",
+          "label": "Eyebrow font size",
+          "default": 14
+        },
+        {
+          "type": "range",
+          "id": "heading_size",
+          "min": 8,
+          "max": 108,
+          "step": 1,
+          "unit": "px",
+          "label": "Heading font size",
+          "default": 35
+        },
+        {
+          "type": "checkbox",
+          "id": "picture_alignment",
+          "label": "Picture Alignment (Right)",
+          "default": false
         }
       ]
     }
