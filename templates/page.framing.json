@@ -9,11 +9,19 @@
  */
 {
   "sections": {
+    "video_background_bUXDMV": {
+      "type": "video-background",
+      "settings": {
+        "video": "shopify://files/videos/MFA.mp4",
+        "video_url": "https://vimeo.com/1025223153"
+      }
+    },
     "carousel_g6MfGY": {
       "type": "carousel",
       "blocks": {
         "slide_GUyhpw": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "eyebrow": "DISCOVER OUR",
             "eyebrow_size": 14,
@@ -55,7 +63,7 @@
         "text_pinBVr": {
           "type": "text",
           "settings": {
-            "text": "<p>We carefully selected a framing partner that could provide high-quality frames to best display Gray's photography - ultimately creating a timeless piece of art for your home that is also cost effective.</p>"
+            "text": "<p>We carefully selected an outstanding framing partner who provides high-quality frames to best display Gray's photography - ultimately creating a timeless piece of art for your home.</p>"
           }
         },
         "button_deTxc3": {
@@ -143,7 +151,7 @@
         "text_cVLqnd": {
           "type": "text",
           "settings": {
-            "text": "<p>To best accommodate everyone’s personal style and preference we have selected four different framing colors — you have the choice of white, black, coastal blue, or natural wood.Each frame comes with a luxe 4-ply white core matboard, a heat-activated foam board backing and a protective backing paper to keep the dust out. Lightweight, UV-blocking acrylic, which protects against 91% of UV rays will help your print stand the test of time (and a sunny room) — available in an anti-glare option.</p>"
+            "text": "<p>To best accommodate everyone’s personal style and preference we have selected four different framing colors — you have the choice of white, black, coastal blue, or natural wood. Each frame comes with a luxe 4-ply white core matboard, a heat-activated foam board and a protective backing paper to keep out dust. Lightweight, UV-blocking acrylic, which protects against 91% of UV rays will help your print stand the test of time (and a sunny room) — available in an anti-glare option.</p>"
           }
         },
         "button_EBJBcY": {
@@ -194,7 +202,7 @@
         "text_y3pzbM": {
           "type": "text",
           "settings": {
-            "text": "<p>Small (15.5” x 21”), Medium (22” x 31”), Large (29.5” x 41.5”), X-Large (36” x 51”), Oversized (43” x 61” White/Black) (41” x 59” Blue/Natural)</p><p>*Size includes print, mat, and moulding.</p>",
+            "text": "<p>Small (15.5”x21”) </p><p>Medium (22”x31”)</p><p>Large (29.5”x41.5”)</p><p>X-Large (36”x51”)</p><p>Oversized (43”x61” White/Black | 41”x59” Blue/Natural)</p><p></p><p>*Size includes print, mat, and moulding.</p>",
             "text_style": "body"
           }
         },
@@ -215,7 +223,7 @@
       ],
       "settings": {
         "full-width": false,
-        "image": "shopify://shop_images/Image_Design_Studio.jpg",
+        "image": "shopify://shop_images/Frame.jpg",
         "height": "adapt",
         "desktop_image_width": "medium",
         "layout": "image_first",
@@ -524,6 +532,7 @@
     }
   },
   "order": [
+    "video_background_bUXDMV",
     "carousel_g6MfGY",
     "rich_text_YY8CUa",
     "callout_row_container_JbdfLE",
