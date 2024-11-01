@@ -184,20 +184,20 @@
                   </div>
                 </div>
 
-                <div class="card__content">
-                  <div class="card__information">
-                    <h3 class="card__heading">
-                      <a href="{{ block.settings.product.url }}" class="link" oncontextmenu="return false;">
-                        {{ block.settings.product.title }}
-                      </a>
-                    </h3>
-                    <h3 class="card__series__heading">
-                      <a href="{{ block.settings.product.url }}" class="link" oncontextmenu="return false;">
-                        {%- assign sn = block.settings.product.metafields['Series Data']['Series Name'] | split: '|' -%}
-                        {{ sn[0] }}
-                      </a>
-                    </h3>
-                  </div>
+              </div>
+              <div class="card__content">
+                <div class="card__information">
+                  <h3 class="card__heading">
+                    <a href="{{ block.settings.product.url }}" class="link" oncontextmenu="return false;">
+                      {{ block.settings.product.title }}
+                    </a>
+                  </h3>
+                  <h3 class="card__series__heading">
+                    <a href="{{ block.settings.product.url }}" class="link" oncontextmenu="return false;">
+                      {%- assign sn = block.settings.product.metafields['Series Data']['Series Name'] | split: '|' -%}
+                      {{ sn[0] }}
+                    </a>
+                  </h3>
                 </div>
               </div>
 
@@ -240,8 +240,8 @@
 
 <style>
   .featured-product-list .card__inner img {
-    width: 80% !important;
-    height: 80% !important;
+    width: 100% !important;
+    height: 100% !important;
     left: 50% !important;
     top: 50% !important;
     transform: translate(-50%, -50%);
