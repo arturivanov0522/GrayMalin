@@ -12,6 +12,19 @@
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
   }
+
+  @media screen and (max-width: 749px) {
+    .section-{{ section.id }}-padding .rich-text__wrapper {
+      margin-left: auto!important;
+      margin-right: auto!important;
+    }
+    .section-{{ section.id }}-padding .rich-text__text.rte {
+      text-align: center;
+    }
+    .section-{{ section.id }}-padding .rich-text__heading {
+      text-align: center;
+    }
+  }
 {%- endstyle -%}
 
 <div class="isolate{% unless section.settings.full_width %} page-width{% endunless %}">
