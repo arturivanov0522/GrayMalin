@@ -665,50 +665,11 @@
         </form>
         {% if cart == empty %}
         {%- else -%}
-      <div class="drawer__collection_slider">
-        {%- if settings.cart_drawer_collection != blank -%}
-          <div class="cart-drawer__collection">
-            {% assign collection_handle = settings.cart_drawer_collection %}
-            {% assign collection = collections[collection_handle] %}
-            
-            <div class="cart-drawer-collection-detail">
-              <div class="cart-drawer-collection-title">More {{ collection.title }}</div>
-              <div class="cart-drawer-collection-link">
-                <button type="button" class="slider-button-drawer slider-drawer-button--prev" name="previous" aria-label="Slide left">
-                  <svg aria-hidden="true" focusable="false" class="icon icon-caret" viewBox="0 0 10 6">
-                    <path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z" fill="currentColor"></path>
-                  </svg>               
-                </button>
-                <button type="button" class="slider-button-drawer slider-drawer-button--next" name="next" aria-label="Slide right">
-                  <svg aria-hidden="true" focusable="false" class="icon icon-caret" viewBox="0 0 10 6">
-                    <path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z" fill="currentColor"></path>
-                  </svg>
-                </button>
-              </div>
-            </div>
 
-            {% if collection %}
-              <div class="cart-drawer-collection-slider-items cart-drawer-collection-slider">
-                {% for product in collection.products limit: 5 %}
-                  <div class="cart-drawer-collection-slider-inner-item">
-                    <div class="cart-drawer-collection-group">
-                      <img src="{{ product.featured_image | img_url: 'master' }}" alt="{{ product.title }}">
-                      <h2>{{ product.title }}</h2>
-                      <div class="cart-drawer-collection-product-price">{{ product.price | money }}</div>
-                    </div>
-                    <form class="add-to-cart-form" id="add-to-cart-form-{{ product.id }}">
-                      <input type="hidden" name="id" value="{{ product.variants.first.id }}"> <!-- Ensure this is the correct variant ID -->
-                      <button type="button" class="btn btn-primary add-to-cart-btn" data-product-id="{{ product.id }}">Add to Bag</button>
-                    </form>                  
-                  </div>
-                {% endfor %}
-              </div>
-            {% endif %}
-            
-                        
-          </div>
-        {%- endif -%}
-      </div>
+      {% if settings.cart_rebuy_widget != blank %}
+        {{ settings.cart_rebuy_widget }}
+      {% endif %}
+
     {%- endif -%}
 
       </cart-drawer-items>
