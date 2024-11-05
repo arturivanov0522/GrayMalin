@@ -8578,7 +8578,8 @@ html {
 
 /* Cart Drawer */
 
-.cart-drawer .drawer__inner {
+.cart-drawer .drawer__inner,
+.cart-drawer .cart-quick {
   width: 479px;
   padding: 24px;
 }
@@ -9158,4 +9159,18 @@ body .cart-drawer .cart-drawer-collection-slider-items button.slick-arrow {
 
 .slider-drawer-button--next .icon {
   transform: rotate(-90deg);
+}
+
+.cart-quick {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: #fff;
+  z-index: 1;
+  transition: all .3s ease-in-out;
+  transform: translateX(100%);
+}
+
+.cart-quick.show {
+  transform: translateX(0);
 }

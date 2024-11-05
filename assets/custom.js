@@ -2,8 +2,8 @@
 
     // Cart Drawer custom quick view
     // Function called within the ReBuy Advanced Widget Callbacks
-    function cartDrawerQuickView(product) {
-      console.log(product.id);
+    function cartDrawerQuickView(product, widget) {
+      $('.cart-quick').addClass('show');
     }
   
     window.cartDrawerQuickView = cartDrawerQuickView;

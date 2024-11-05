@@ -204,6 +204,12 @@
 
 <cart-drawer class="drawer{% if cart == empty %} is-empty{% endif %}">
   <div id="CartDrawer" class="cart-drawer">
+
+      <div class="cart-quick">
+      hello
+      </div>
+
+
     <div id="CartDrawer-Overlay" class="cart-drawer__overlay"></div>
     <div
       class="drawer__inner gradient color-{{ settings.cart_color_scheme }}"
@@ -246,6 +252,7 @@
           {% endcomment %}
         </div>
       {%- endif -%}
+
       <div class="drawer__header">
         <div class="drawer__header_count">
           <h2 class="drawer__heading">
