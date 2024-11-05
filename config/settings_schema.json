@@ -1654,7 +1654,22 @@
         "label": "Discount calculator values",
         "placeholder": "150-299: 10%\n300-500: 20%",
         "info": "Each value split by \"|\". Format: Min-Max: Discount"
-      }      
+      },
+      {
+        "type": "header",
+        "content": "Cart footer"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_cart_footer_message",
+        "label": "Enable footer message?"
+      },
+      {
+        "type": "text",
+        "id": "cart_footer_message",
+        "label": "Message",
+        "default": "Total includes Free Framing Discount."
+      }
     ]
   }
 ]
