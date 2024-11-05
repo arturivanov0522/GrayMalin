@@ -1,4 +1,13 @@
 (function($) {
+
+    // Cart Drawer custom quick view
+    // Function called within the ReBuy Advanced Widget Callbacks
+    function cartDrawerQuickView(product) {
+      console.log(product.id);
+    }
+  
+    window.cartDrawerQuickView = cartDrawerQuickView;
+
     $( document ).ready(function() {
     /*Product Hint*/
      $('.hint-description').appendTo('body')
@@ -746,7 +755,5 @@
             }
           }
     }, 2000);
-
-
 
 })(jQuery)
