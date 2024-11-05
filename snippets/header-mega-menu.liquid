@@ -61,7 +61,7 @@
                                   {% endif %}
                                 >
                                   {% if grandchildlink.title == 'See More' or grandchildlink.title == 'See All' -%}
-                                    <span style="text-transform:none;">See All</span>
+                                    <span>See All</span>
                                   {%- else -%}
                                     {{- grandchildlink.title | escape -}}
                                   {%- endif %}
@@ -146,7 +146,7 @@
                         <a
                           id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}"
                           href="{{ childlink.url }}"
-                          class="mega-menu__link mega-menu__link--level-2 hey link{% if childlink.current %} mega-menu__link--active{% endif %}"
+                          class="mega-menu__link mega-menu__link--level-2 link{% if childlink.current %} mega-menu__link--active{% endif %}"
                           {% if childlink.current %}
                             aria-current="page"
                           {% endif %}
@@ -177,7 +177,7 @@
                                   {% endif %}
                                 >
                                   {% if grandchildlink.title == 'See More' or grandchildlink.title == 'See All' -%}
-                                    <span style="text-transform:none;">See All</span>
+                                    <span>See All</span>
                                   {%- else -%}
                                     {{- grandchildlink.title | remove: 'label' | escape -}}
                                   {%- endif %}

@@ -145,7 +145,7 @@
 
       <div class="block-headers">
         {%- for block in section.blocks -%}
-          <span>{{ block.settings.header }}</span>
+          <span id="slidertext-{{forloop.index}}" class="{% if forloop.first %}active{% endif %}">{{ block.settings.header }}</span>
         {%- endfor -%}
       </div>
     {% endif %}
