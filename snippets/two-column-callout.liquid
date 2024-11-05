@@ -26,7 +26,7 @@
     assign remove_color_classes = true
 -%}
 
-<div class="section-{{ section.id }}-padding gradient color-background-1 cb-two-column-callout-slider {% if section.blocks.size < 2 %}hide-pag-buttons{% endif %}">
+<div class="section-{{ section.id }}-padding gradient color-background-1 cb-two-column-callout-slider {% if section.blocks.size < 2 %}hide-pag-buttons{% else %}init-slider{% endif %}">
   <div class="slider-section">
 
     <ul class="callout-list contains-card contains-card--collection" id="Callout-Slider-{{ section.id }}" role="list">
