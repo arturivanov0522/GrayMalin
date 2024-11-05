@@ -338,7 +338,7 @@
         })
       }
 
-      if ($('.cb-two-column-callout-slider').length) {
+      if ($('.cb-two-column-callout-slider.init-slider').length) {
         var calloutTarget = $('.cb-two-column-callout-slider .callout-list');
         calloutTarget.flickity({
           cellAlign: 'left',
@@ -349,10 +349,10 @@
           pageDots: true,
           groupCells: false,
         });
-        $('.cb-two-column-callout-slider .slider-button--prev').on('click', function(){
+        $('.cb-two-column-callout-slider.init-slider .slider-button--prev').on('click', function(){
           calloutTarget.flickity('previous');
         })
-        $('.cb-two-column-callout-slider .slider-button--next').on('click', function(){
+        $('.cb-two-column-callout-slider.init-slider .slider-button--next').on('click', function(){
           calloutTarget.flickity('next');
         })
         // Click event for block headers to navigate to the corresponding slide
