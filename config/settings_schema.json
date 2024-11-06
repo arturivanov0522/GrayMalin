@@ -19,6 +19,22 @@
     ]
   },
   {
+    "name": "t:settings_schema.global.settings.tracking.label",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_tracking",
+        "label": "t:settings_schema.global.settings.tracking.enable"
+      },
+      {
+        "type": "text",
+        "id": "tracking_id",
+        "label": "t:settings_schema.global.settings.tracking.container_id",
+        "info": "t:settings_schema.global.settings.tracking.info"
+      }
+    ]
+  },
+  {
     "name": "t:settings_schema.logo.name",
     "settings": [
       {
