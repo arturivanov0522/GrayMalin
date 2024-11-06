@@ -2571,12 +2571,11 @@ img.zoom-img {
 }
 
 .slideshow__text.banner__box .caption-heading {
-  /* font-family: var(--font-heading-family); */
-  font-family: var(--font-body-family);
+  font-family: 'Gotham';
   letter-spacing: 1.4px;
-  font-weight: 200;
-  font-size: 1.4rem;
-  text-transform: none;
+  font-weight: 400;
+  font-size: 2.4rem;
+  text-transform: uppercase;
   line-height: normal;
 }
 
@@ -3445,17 +3444,21 @@ header.header {
 .menu-drawer__menu-item {
   text-transform: uppercase;
   font-size: 1.6rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--dark-blue);
-  letter-spacing: normal;
+  letter-spacing: .6px;
+}
+
+.mega-menu__content .mega-menu__link--level-2 a,
+.menu-drawer__menu-item a {
+  color: var(--dark-blue);
 }
 
 .mega-menu__link,
 .menu-drawer__menu-item.list-menu__item {
   font-size: 1.2rem;
-  text-transform: uppercase;
   line-height: 14.4px;
-  font-weight: 450;
+  font-weight: 400;
   letter-spacing: normal;
   padding-top: 8px;
   padding-bottom: 8px;
@@ -3463,10 +3466,10 @@ header.header {
 
 .mega-menu__list li .see-more,
 .last-list-menu li .see-more {
-  text-transform: none;
   text-decoration: underline;
-  font-weight: 550;
+  font-weight: 450;
   font-size: 12px;
+  text-transform: none;
 }
 
 .last-list-menu li .see-more {
@@ -3476,7 +3479,7 @@ header.header {
 .dropdown-image-container .mega-menu__list li .see-more {
   text-decoration: none;
   font-weight: 450;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .mega-menu__content,
@@ -3485,20 +3488,23 @@ header.header {
 }
 
 .mega-menu__link {
-  padding: 6px 0 !important;
+  padding: 7px 0 8px!important;
+  font-weight: 450;
+  text-transform: uppercase;
 }
 
 .mega-menu__link.sub-link {
-  margin-bottom: 2px !important;
+  color: var(--dark-blue);
+  text-transform: uppercase;
 }
 
 .mega-menu__link.sub-link.label {
+  margin-top: 15px;
   text-transform: uppercase;
   font-size: 1.6rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--dark-blue);
-  letter-spacing: normal;
-  margin-top: 15px;
+  letter-spacing: .6px;
 }
 
 .header__icon:hover .icon,
@@ -3620,9 +3626,10 @@ header.header {
 
 .menu-drawer .menu-drawer__menu-item {
   padding: 19px 15px;
-  font-size: 1.8rem;
-  color: var(--dark-blue);
-  font-weight: 550;
+  font-size: 1.6rem;
+  letter-spacing: 1px;
+  color: var(--dark-blue)!important;
+  font-weight: 600;
 }
 
 .menu-drawer .menu-drawer__menu-item.hide {
@@ -9208,7 +9215,7 @@ body .cart-drawer .cart-drawer-collection-slider-items button.slick-arrow {
   font-family: Gotham;
   font-size: 12px;
   font-style: normal;
-  font-weight: 350;
+  font-weight: 400;
   line-height: normal;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -9216,8 +9223,17 @@ body .cart-drawer .cart-drawer-collection-slider-items button.slick-arrow {
   cursor: pointer;
 }
 
+.cb-two-column-callout-slider .block-headers span p {
+  font-family: Gotham;
+  font-weight: 400;
+}
+
 .cb-two-column-callout-slider .block-headers span.active {
-  color: #56678b;
+  color: var(--dark-blue);
+}
+
+.cb-two-column-callout-slider .block-headers span.active p {
+  font-weight: 500;
 }
 
 .cb-two-column-callout-slider .block-headers span p {
@@ -9292,6 +9308,7 @@ body .cart-drawer .cart-drawer-collection-slider-items button.slick-arrow {
   opacity: .25;
   cursor: pointer;
   margin: 0;
+  border-radius: 0;
 }
 
 .cb-two-column-callout-slider .flickity-page-dots .dot.is-selected {
@@ -9309,7 +9326,13 @@ body .cart-drawer .cart-drawer-collection-slider-items button.slick-arrow {
 
 .cb-two-column-callout-slider .slider-button.custom-slider-nav {
   top: unset !important;
-  bottom: -25px !important;
+  bottom: -55px !important;
+}
+
+@media screen and (min-width: 750px) {
+  .cb-two-column-callout-slider .slider-button.custom-slider-nav {
+    bottom: -25px !important;
+  }
 }
 
 .cb-two-column-callout-slider .link.animate-arrow {
