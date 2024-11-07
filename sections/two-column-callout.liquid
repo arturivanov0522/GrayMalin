@@ -5,7 +5,7 @@
 {%- assign use_existing_tcc = false -%}
 {%- if section.settings.metaobject_tcc != blank -%}
   {%- assign metaobject_tcc_handle = section.settings.metaobject_tcc | handleize -%}
-  {%- assign metaobject_tcc_element = shop.metaobjects['two_column_callout'][metaobject_tcc_handle] -%}
+  {%- assign metaobject_tcc_element = shop.metaobjects.two_column_callout[metaobject_tcc_handle] -%}
 
   {%- if metaobject_tcc_element != blank -%}
     {%- assign use_existing_tcc = true -%}
@@ -13,9 +13,7 @@
 {%- endif -%}
 
 {%- if use_existing_tcc -%}
-
-  {%-
-    render 'two-column-callout',
+  {%- render 'two-column-callout',
     eyebrow: metaobject_tcc_element.eyebrow,
     header: metaobject_tcc_element.header,
     image: metaobject_tcc_element.image,
@@ -26,9 +24,7 @@
   -%}
 
 {%- else -%}
-
-  {%-
-    render 'two-column-callout',
+  {%- render 'two-column-callout',
     eyebrow: section.settings.eyebrow,
     header: section.settings.header,
     image: section.settings.image,
@@ -38,7 +34,6 @@
     icon: section.settings.icon,
     blocks: section.blocks
   -%}
-
 {%- endif -%}
 
 {% schema %}
@@ -121,7 +116,7 @@
           "id": "cta_type",
           "label": "CTA Type",
           "options": [
-            { "value": "arrow", "label": "arrow" },
+            { "value": "arrow", "label": "Arrow" },
             { "value": "button", "label": "Button" }
           ],
           "default": "button"
