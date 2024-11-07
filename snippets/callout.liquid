@@ -93,24 +93,39 @@
     {%- endif -%}
 
     <div class="multicolumn-card__info">
-      {%- if button_text != blank -%}
-        <a
-          class="link animate-arrow"
-          {% if button_url == blank %}
-            role="link" aria-disabled="true"
-          {% else %}
-            href="{{ button_url }}"
-          {% endif %}
-        >
-          {{- button_text | escape -}}
-          <span class="icon-wrap">{% render 'icon-arrow' %}</span></a
-        >
-      {%- endif -%}
-      {%- if title != blank -%}
-        <h3 class="inline-richtext">{{ title }}</h3>
-      {%- endif -%}
-      {%- if description != blank -%}
-        <div class="rte">{{ description }}</div>
+      {%- if cta_type == "text" -%}
+        {%- if button_text != blank -%}
+          <a
+            class="link animate-arrow"
+            {% if button_url == blank %}
+              role="link" aria-disabled="true"
+            {% else %}
+              href="{{ button_url }}"
+            {% endif %}
+          >
+            {{- button_text | escape -}}
+            <span class="icon-wrap">{% render 'icon-arrow' %}</span></a
+          >
+        {%- endif -%}
+        {%- if title != blank -%}
+          <h3 class="inline-richtext">{{ title }}</h3>
+        {%- endif -%}
+        {%- if description != blank -%}
+          <div class="rte">{{ description }}</div>
+        {%- endif -%}
+      {%- else -%}
+        {%- if title != blank -%}
+          <a
+            class="button button--primary cta-button"
+            {% if button_url == blank %}
+              role="link" aria-disabled="true"
+            {% else %}
+              href="{{ button_url }}"
+            {% endif %}
+          >
+            {{- title | escape -}}
+          </a>
+        {%- endif -%}
       {%- endif -%}
     </div>
   </div>
