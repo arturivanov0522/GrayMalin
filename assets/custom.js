@@ -362,19 +362,6 @@
         });        
       }
 
-        // Change the color of the selected block header span
-        calloutTarget.on('select.flickity', function(event, index) {
-          // Remove 'active' class from all spans
-          $('.block-headers span').removeClass('active');
-          
-          // Add 'active' class to the currently selected span
-          $('.block-headers span').eq(index).addClass('active');
-        });
-
-        // Initial span text color setting for the first slide
-        $('.block-headers span').eq(0).addClass('active');
-      }
-
       if($('.favorite-products.best-potography').length) {
         var onSaleCarouselTarget = $('.cb-on-sale-slider .collection-list');
         onSaleCarouselTarget.flickity({
