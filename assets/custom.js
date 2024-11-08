@@ -377,11 +377,6 @@
         $('.block-headers span').eq(0).addClass('active');
       }
 
-      calloutTarget.on( 'change.flickity', function( event, index ) {
-        var button_index = index + 1
-        $('#slidertext-'+button_index).addClass('active').siblings().removeClass('active');
-        
-      });
 
       if($('.favorite-products.best-potography').length) {
         var onSaleCarouselTarget = $('.cb-on-sale-slider .collection-list');
