@@ -47,27 +47,26 @@
             >
               {% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
               <a href="{{ article.url }}" class="full-unstyled-link">
-              <img
-                srcset="
-                  {%- if article.image.src.width >= 165 -%}{{ article.image.src | image_url: width: 165 }} 165w,{%- endif -%}
-                  {%- if article.image.src.width >= 360 -%}{{ article.image.src | image_url: width: 360 }} 360w,{%- endif -%}
-                  {%- if article.image.src.width >= 533 -%}{{ article.image.src | image_url: width: 533 }} 533w,{%- endif -%}
-                  {%- if article.image.src.width >= 720 -%}{{ article.image.src | image_url: width: 720 }} 720w,{%- endif -%}
-                  {%- if article.image.src.width >= 1000 -%}{{ article.image.src | image_url: width: 1000 }} 1000w,{%- endif -%}
-                  {%- if article.image.src.width >= 1500 -%}{{ article.image.src | image_url: width: 1500 }} 1500w,{%- endif -%}
-                  {{ article.image.src | image_url }} {{ article.image.src.width }}w
-                "
-                src="{{ article.image.src | image_url: width: 1024 }}"
-                sizes="100vw"
-                alt="{{ article.image.src.alt | escape }}"
-                class="motion-reduce"
-                {% unless lazy_load == false %}
-                  loading="lazy"
-                {% endunless %}
-                width="{{ article.image.width }}"
-                height="{{ article.image.height }}"
-                oncontextmenu="return false;"
-              >
+                <img
+                  srcset="
+                    {%- if article.image.src.width >= 165 -%}{{ article.image.src | image_url: width: 165 }} 165w,{%- endif -%}
+                    {%- if article.image.src.width >= 360 -%}{{ article.image.src | image_url: width: 360 }} 360w,{%- endif -%}
+                    {%- if article.image.src.width >= 533 -%}{{ article.image.src | image_url: width: 533 }} 533w,{%- endif -%}
+                    {%- if article.image.src.width >= 720 -%}{{ article.image.src | image_url: width: 720 }} 720w,{%- endif -%}
+                    {%- if article.image.src.width >= 1000 -%}{{ article.image.src | image_url: width: 1000 }} 1000w,{%- endif -%}
+                    {%- if article.image.src.width >= 1500 -%}{{ article.image.src | image_url: width: 1500 }} 1500w,{%- endif -%}
+                    {{ article.image.src | image_url }} {{ article.image.src.width }}w
+                  "
+                  src="{{ article.image.src | image_url: width: 1024 }}"
+                  sizes="100vw"
+                  alt="{{ article.image.src.alt | escape }}"
+                  class="motion-reduce"
+                  {% unless lazy_load == false %}
+                    loading="lazy"
+                  {% endunless %}
+                  width="{{ article.image.width }}"
+                  height="{{ article.image.height }}"
+                >
               </a>
               {% comment %}theme-check-enable ImgLazyLoading{% endcomment %}
             </div>
@@ -123,33 +122,32 @@
                   endif
                 endif
               -%}
-              
+
               {% comment %}<span class="circle-divider">{{ article.published_at | time_tag: format: 'date' }}</span>{% endcomment %}
             {%- endif -%}
-      
           </div>
           {%- if show_excerpt -%}
             <div class="article-description">
-            {%- if article.excerpt.size > 0 or article.content.size > 0 -%}
-              <p class="article-card__excerpt rte">
-                {%- if article.excerpt.size > 0 -%}
-                  {{ article.excerpt | strip_html | truncatewords: 50 }}
-                {%- else -%}
-                  {{ article.content | strip_html | truncatewords: 50 }}
-                {%- endif -%}
-              </p>
-            {%- endif -%}
-            <div class="article-more">
-              <a href="{{ article.url }}" class="text-orange">
-                Read More
-              </a>
+              {%- if article.excerpt.size > 0 or article.content.size > 0 -%}
+                <p class="article-card__excerpt rte">
+                  {%- if article.excerpt.size > 0 -%}
+                    {{ article.excerpt | strip_html | truncatewords: 50 }}
+                  {%- else -%}
+                    {{ article.content | strip_html | truncatewords: 50 }}
+                  {%- endif -%}
+                </p>
+              {%- endif -%}
+              <div class="article-more">
+                <a href="{{ article.url }}" class="text-orange"> Read More </a>
+              </div>
             </div>
-          </div>
 
             <div class="article-card__footer">
-              {% comment %} {%- if article.comments_count > 0 and blog.comments_enabled? -%}
-                <span>{{ 'blogs.article.comments' | t: count: article.comments_count }}</span>
-              {%- endif -%} {% endcomment %}
+              {% comment %}
+                {%- if article.comments_count > 0 and blog.comments_enabled? -%}
+                  <span>{{ 'blogs.article.comments' | t: count: article.comments_count }}</span>
+                {%- endif -%}
+              {% endcomment %}
               <div class="author">
                 {%- if show_author -%}
                   by<a class="text-orange">{{ article.author }}</a>
@@ -160,21 +158,29 @@
                 <div class="social-share">
                   <ul class="list-unstyled list-social">
                     <li class="list-social__item">
-                      <a href="//www.facebook.com/sharer.php?u={{ shop.url | append: article.url }}" class="link list-social__link">
+                      <a
+                        href="//www.facebook.com/sharer.php?u={{ shop.url | append: article.url }}"
+                        class="link list-social__link"
+                      >
                         {%- render 'icon-facebook' -%}
                       </a>
                     </li>
                     <li class="list-social__item">
-                      <a href="//pinterest.com/pin/create/button/?url={{ shop.url | append: article.url }}&amp;media={{ article.image | img_url: '1024x1024' }}&amp;description={{ article.title | url_param_escape }}" class="link list-social__link">
+                      <a
+                        href="//pinterest.com/pin/create/button/?url={{ shop.url | append: article.url }}&amp;media={{ article.image | img_url: '1024x1024' }}&amp;description={{ article.title | url_param_escape }}"
+                        class="link list-social__link"
+                      >
                         {%- render 'icon-pinterest' -%}
                       </a>
                     </li>
                     <li class="list-social__item">
-                      <a href="mailto:?subject={{ article.title }}&amp;body={{ article.url }}%0A%0A{{ article.content | strip_html | truncatewords: 50 }}" class="link list-social__link">
+                      <a
+                        href="mailto:?subject={{ article.title }}&amp;body={{ article.url }}%0A%0A{{ article.content | strip_html | truncatewords: 50 }}"
+                        class="link list-social__link"
+                      >
                         {%- render 'icon-mail' -%}
                       </a>
                     </li>
-
                   </ul>
                 </div>
               </div>

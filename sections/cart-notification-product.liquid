@@ -2,59 +2,55 @@
   {%- for item in cart.items -%}
     <div id="cart-notification-product-{{ item.key }}" class="cart-item">
       {%- liquid
-          assign arrangement = 'default'
-          if item.product.metafields['Photography Data']['Panel Arrangement']
-              assign arrangement = item.product.metafields['Photography Data']['Panel Arrangement']
-          endif
+        assign arrangement = 'default'
+        if item.product.metafields['Photography Data']['Panel Arrangement']
+          assign arrangement = item.product.metafields['Photography Data']['Panel Arrangement']
+        endif
 
-          assign is_framing = false
-          assign is_vertical = false
-          if item.product.metafields['Photography Data']['Orientation']
-              assign is_framing = true
-              if item.product.metafields['Photography Data']['Orientation'] == 'vertical'
-                  assign is_vertical = true
-              endif
+        assign is_framing = false
+        assign is_vertical = false
+        if item.product.metafields['Photography Data'].Orientation
+          assign is_framing = true
+          if item.product.metafields['Photography Data'].Orientation == 'vertical'
+            assign is_vertical = true
           endif
+        endif
       -%}
 
       <div class="cart-notification-product__image global-media-settings {% if is_vertical %}product-vertical vertical-type-{{ arrangement }} {% else %}horizontal-type-{{ arrangement }} {% endif %}">
         {%- case arrangement -%}
-            {%- when 'default' -%}
-                {%- if item.image -%}
-                    <img
-                        src="{{ item.image | image_url: width: 500 }}"
-                        alt="{{ item.image.alt | escape }}"
-                        width="500"
-                        height="{{ 70 | divided_by: item.image.aspect_ratio | ceil }}"
-                        loading="lazy"
-                        oncontextmenu="return false;"
-                    >
-                {%- endif -%}
+          {%- when 'default' -%}
+            {%- if item.image -%}
+              <img
+                src="{{ item.image | image_url: width: 500 }}"
+                alt="{{ item.image.alt | escape }}"
+                width="500"
+                height="{{ 70 | divided_by: item.image.aspect_ratio | ceil }}"
+                loading="lazy"
+              >
+            {%- endif -%}
 
-            {%- when 'diptych' -%}
-                {%- for img in item.product.images limit: 2 -%}
-                    <img
-                        src="{{ img | image_url: width: 500 }}"
-                        alt="{{ img.alt | escape }}"
-                        width="500"
-                        height="{{ 70 | divided_by: img.aspect_ratio | ceil }}"
-                        loading="lazy"
-                        oncontextmenu="return false;"
-                    >
-                {%- endfor -%}
+          {%- when 'diptych' -%}
+            {%- for img in item.product.images limit: 2 -%}
+              <img
+                src="{{ img | image_url: width: 500 }}"
+                alt="{{ img.alt | escape }}"
+                width="500"
+                height="{{ 70 | divided_by: img.aspect_ratio | ceil }}"
+                loading="lazy"
+              >
+            {%- endfor -%}
 
-            {%- when 'triptych' -%}
-                {%- for img in item.product.images limit: 3 -%}
-                    <img
-                        src="{{ img | image_url: width: 500}}"
-                        alt="{{ img.alt | escape }}"
-                        width="500"
-                        height="{{ 70 | divided_by: img.aspect_ratio | ceil }}"
-                        loading="lazy"
-                        oncontextmenu="return false;"
-                    >
-                {%- endfor -%}
-
+          {%- when 'triptych' -%}
+            {%- for img in item.product.images limit: 3 -%}
+              <img
+                src="{{ img | image_url: width: 500}}"
+                alt="{{ img.alt | escape }}"
+                width="500"
+                height="{{ 70 | divided_by: img.aspect_ratio | ceil }}"
+                loading="lazy"
+              >
+            {%- endfor -%}
         {%- endcase -%}
       </div>
       <div>
@@ -92,14 +88,11 @@
         {%- if item.selling_plan_allocation != null -%}
           <p class="product-option">{{ item.selling_plan_allocation.selling_plan.name }}</p>
         {%- endif -%}
-        <div class="cart-notification-product-quantity">
-          Qty: {{ item.quantity }}
-          </div>
+        <div class="cart-notification-product-quantity">Qty: {{ item.quantity }}</div>
         <div class="cart-notification-product-price">
           {{ item.price | money }}
         </div>
       </div>
     </div>
-  
   {%- endfor -%}
 {%- endif -%}

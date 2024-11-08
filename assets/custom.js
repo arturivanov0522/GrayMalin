@@ -355,14 +355,12 @@
         $('.cb-two-column-callout-slider.init-slider .slider-button--next').on('click', function(){
           calloutTarget.flickity('next');
         })
-        // Click event for block headers to navigate to the corresponding slide
-        $('.block-headers span').on('click', function() {
-          // Get the index of the clicked header
-          var index = $(this).index();
+        calloutTarget.on( 'change.flickity', function( event, index ) {
+          var button_index = index + 1
+          $('#slidertext-'+button_index).addClass('active').siblings().removeClass('active');
           
-          // Scroll the Flickity slider to the corresponding slide
-          calloutTarget.flickity('select', index);
-        });
+        });        
+      }
 
         // Change the color of the selected block header span
         calloutTarget.on('select.flickity', function(event, index) {
@@ -376,7 +374,6 @@
         // Initial span text color setting for the first slide
         $('.block-headers span').eq(0).addClass('active');
       }
-
 
       if($('.favorite-products.best-potography').length) {
         var onSaleCarouselTarget = $('.cb-on-sale-slider .collection-list');
