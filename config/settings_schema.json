@@ -1672,6 +1672,29 @@
         "info": "Each value split by \"|\". Format: Min-Max: Discount"
       },
       {
+        "type": "checkbox",
+        "id": "discount_calculator_single",
+        "label": "Use for Free Shipping?",
+        "info": "Use this for progress towards single dollar threshold.",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "free_shipping_discount_threshold",
+        "label": "Free Shipping Threshold",
+        "default": "499.99"
+      },
+      {
+        "type": "text",
+        "id": "free_shipping_discount_message",
+        "label": "Free Shipping Progress Message"
+      },
+      {
+        "type": "text",
+        "id": "free_shipping_discount_unlocked_message",
+        "label": "Free Shipping Unlocked Message"
+      },
+      {
         "type": "header",
         "content": "Cart footer"
       },
