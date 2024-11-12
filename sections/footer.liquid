@@ -119,7 +119,7 @@
                         assign submit_button_text = submit_button_text | default: submit_button_text_default
                         assign label = 'newsletter-form.email.label' | t
                         assign placeholder = 'Email'
-                        assign klaviyo_id = 'Yz5baA'
+                        assign klaviyo_id = section.settings.klaviyo_list_id
                       -%}
                       <form
                         id="email_signup"
@@ -601,6 +601,13 @@
       "id": "newsletter_enable",
       "default": true,
       "label": "t:sections.footer.settings.newsletter_enable.label"
+    },
+    {
+      "type": "text",
+      "id": "klaviyo_list_id",
+      "label": "Klaviyo List ID",
+      "info": "Retrieve from Klaviyo account admin.",
+      "default": "Yz5baA"
     },
     {
       "type": "inline_richtext",
