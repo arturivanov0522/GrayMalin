@@ -1672,7 +1672,20 @@
         "id": "show_discount_calculator",
         "label": "Enable discount calculator",
         "default": true
-      },      
+      },
+      {
+        "type": "checkbox",
+        "id": "discount_calculator_single",
+        "label": "Use single amount threshold?",
+        "info": "Use for progress towards single amount threshold. For tiered discounts disable here and use field below.",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "single_discount_threshold",
+        "label": "Discount calculator single value",
+        "default": "499: Free Shipping"
+      },
       {
         "type": "textarea",
         "id": "discount_calculator_values",
