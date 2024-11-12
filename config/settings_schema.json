@@ -1663,36 +1663,26 @@
         "id": "show_discount_calculator",
         "label": "Enable discount calculator",
         "default": true
-      },      
+      },
+      {
+        "type": "checkbox",
+        "id": "discount_calculator_single",
+        "label": "Use single amount threshold?",
+        "info": "Use for progress towards single amount threshold. For tiered discounts disable here and use field below.",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "single_discount_threshold",
+        "label": "Discount calculator single value",
+        "default": "499: Free Shipping"
+      },
       {
         "type": "textarea",
         "id": "discount_calculator_values",
         "label": "Discount calculator values",
         "placeholder": "150-299: 10%\n300-500: 20%",
         "info": "Each value split by \"|\". Format: Min-Max: Discount"
-      },
-      {
-        "type": "checkbox",
-        "id": "discount_calculator_single",
-        "label": "Use for Free Shipping?",
-        "info": "Use this for progress towards single dollar threshold.",
-        "default": false
-      },
-      {
-        "type": "text",
-        "id": "free_shipping_discount_threshold",
-        "label": "Free Shipping Threshold",
-        "default": "499.99"
-      },
-      {
-        "type": "text",
-        "id": "free_shipping_discount_message",
-        "label": "Free Shipping Progress Message"
-      },
-      {
-        "type": "text",
-        "id": "free_shipping_discount_unlocked_message",
-        "label": "Free Shipping Unlocked Message"
       },
       {
         "type": "header",
