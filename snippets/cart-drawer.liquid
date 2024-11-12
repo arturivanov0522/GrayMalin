@@ -757,9 +757,11 @@
             {%- endif -%}
           </small>
 
-          <small class="free-framing-note">
-            Total includes Free Framing Discount.
-          </small>
+          {% if settings.enable_cart_footer_message %}
+            <small class="free-framing-note">
+              {{ settings.cart_footer_message }}
+            </small>
+          {% endif %}
           
         </div>
 
