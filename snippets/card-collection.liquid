@@ -72,7 +72,6 @@
               width="{{ card_collection.featured_image.width }}"
               loading="lazy"
               class="motion-reduce"
-              oncontextmenu="return false;"
             >
           </div>
         </div>
@@ -92,7 +91,6 @@
                   href="{{ card_collection.url }}"
                 {% endif %}
                 class="full-unstyled-link"
-                oncontextmenu="return false;"
               >
                 {%- if card_collection.title != blank -%}
                   {{- card_collection.title | escape -}}
@@ -125,7 +123,6 @@
                 href="{{ card_collection.url }}"
               {% endif %}
               class="full-unstyled-link"
-              oncontextmenu="return false;"
             >
               {%- if card_collection.title != blank -%}
                 {{- card_collection.title | escape -}}
