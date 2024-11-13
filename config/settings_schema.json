@@ -1663,14 +1663,42 @@
         "id": "show_discount_calculator",
         "label": "Enable discount calculator",
         "default": true
-      },      
+      },
+      {
+        "type": "checkbox",
+        "id": "discount_calculator_single",
+        "label": "Use single amount threshold?",
+        "info": "Use for progress towards single amount threshold. For tiered discounts disable here and use field below.",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "single_discount_threshold",
+        "label": "Discount calculator single value",
+        "default": "499: Free Shipping"
+      },
       {
         "type": "textarea",
         "id": "discount_calculator_values",
         "label": "Discount calculator values",
         "placeholder": "150-299: 10%\n300-500: 20%",
         "info": "Each value split by \"|\". Format: Min-Max: Discount"
-      }      
+      },
+      {
+        "type": "header",
+        "content": "Cart footer"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_cart_footer_message",
+        "label": "Enable footer message?"
+      },
+      {
+        "type": "text",
+        "id": "cart_footer_message",
+        "label": "Message",
+        "default": "Total includes Free Framing Discount."
+      }
     ]
   }
 ]

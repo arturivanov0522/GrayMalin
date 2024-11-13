@@ -14,7 +14,6 @@
     block: block
   %}
 {% endcomment %}
-
 {%- liquid
   assign variants_available_arr = product.variants | map: 'available'
   assign variants_option1_arr = product.variants | map: 'option1'
@@ -68,14 +67,15 @@
   comment
     PRINT_SIZE_NAMES
   endcomment
+
   if option.selected_value contains '11.5" x 17"' or option.selected_value contains '13" x 19.5"' or option.selected_value contains 'Small'
     assign size_tip = 'size-small'
   elsif option.selected_value contains '18" x 27"' or option.selected_value contains '20" x 30"' or option.selected_value contains 'Medium'
     assign size_tip = 'size-medium'
-  elsif option.selected_value contains '24" x 36"' or option.selected_value contains '32" x 48"' or option.selected_value contains 'Large'
-    assign size_tip = 'size-large'
-  elsif option.selected_value contains '30" x 45"' or option.selected_value contains 'Large'
+  elsif option.selected_value contains '30" x 45"' or option.selected_value contains 'X-Large'
     assign size_tip = 'size-x-large'
+  elsif option.selected_value contains '24" x 36"' or option.selected_value contains '32" x 48"' or option.selected_value contains 'Large'
+    assign size_tip = 'size-large'    
   elsif option.selected_value contains '36" x 54"' or option.selected_value contains 'Oversized'
     assign size_tip = 'size-oversized'
   endif
@@ -285,9 +285,9 @@
           when '18" x 27"' or 'Medium'
             assign size_value = '22" X 31"'
           when '18" x 27" (x2)' or 'Medium (x2)'
-            assign size_value = '27" x 36" (x2)'
+            assign size_value = '22" x 31" (x2)'
           when '18" x 27" (x3)' or 'Medium (x3)'
-            assign size_value = '27" x 36" (x3)'
+            assign size_value = '22” x 31” (x3)'
           when '20" x 30"'
             assign size_value = '30.75" x 40.75"'
           when '20" x 30" (x2)'
