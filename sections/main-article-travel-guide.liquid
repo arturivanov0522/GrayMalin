@@ -1,7 +1,7 @@
 {%- assign metafields = article.metafields.graymalin -%}
 {%- assign metafields_custom = article.metafields.custom -%}
 {{ 'section-blog-post.css' | asset_url | stylesheet_tag }}
-<header class="main-top-section"> 
+<header class="main-top-section">
   <ul class="post-list">
     {%- if metafields.stay -%}
       <li><a href="#stay">Stay</a></li>
@@ -61,7 +61,6 @@
                   width="{{ article.image.width }}"
                   height="{{ article.image.height }}"
                   alt="{{ article.image.alt | escape }}"
-                  oncontextmenu="return false;"
                 >
               </div>
             </div>
@@ -86,7 +85,7 @@
             {%- endif -%}
           {% endcomment %}
           <div class="article-description">
-            {{ article.content }} 
+            {{ article.content }}
           </div>
           {%- if block.settings.blog_show_author -%}
             <span class="caption-with-letter-spacing" itemprop="author" itemscope itemtype="http://schema.org/Person">
@@ -95,14 +94,16 @@
           {%- endif -%}
         </header>
         </div>
-      {% comment %} {%- when 'content' -%}
-        <div
-          class="article-template__content page-width page-width--narrow rte{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
-          itemprop="articleBody"
-          {{ block.shopify_attributes }}
-        >
-          {{ article.content }}
-        </div> {% endcomment %}
+        {% comment %}
+          {%- when 'content' -%}
+          <div
+            class="article-template__content page-width page-width--narrow rte{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+            itemprop="articleBody"
+            {{ block.shopify_attributes }}
+          >
+            {{ article.content }}
+          </div>
+        {% endcomment %}
 
       {%- when 'share' -%}
         <div
@@ -114,15 +115,11 @@
         </div>
     {%- endcase -%}
   {%- endfor -%}
- 
+
   <div class="">
     {%- if metafields.stay -%}
       <div id="stay" class="">
-        {% render 'travel-guide-items',
-          title: 'Stay',
-          text: metafields.stay_description,
-          items: metafields.stay
-        %}
+        {% render 'travel-guide-items', title: 'Stay', text: metafields.stay_description, items: metafields.stay %}
       </div>
     {%- endif -%}
 
@@ -146,15 +143,17 @@
       </div>
     {%- endif -%}
 
-    {% comment %} {%- if metafields.eat_drink -%}
-      <div id="eat-drink" class="">
-        {% render 'travel-guide-items',
-          title: 'Eat & Drink',
-          text: metafields.eat_drink_description,
-          items: metafields.eat_drink
-        %}
-      </div>
-    {%- endif -%} {% endcomment %}
+    {% comment %}
+      {%- if metafields.eat_drink -%}
+        <div id="eat-drink" class="">
+          {% render 'travel-guide-items',
+            title: 'Eat & Drink',
+            text: metafields.eat_drink_description,
+            items: metafields.eat_drink
+          %}
+        </div>
+      {%- endif -%}
+    {% endcomment %}
 
     {%- if metafields.what_to_do -%}
       <div id="what-to-do" class="">
@@ -199,29 +198,41 @@
       </div>
 
       <div class="tgi-products-wrap">
-        <button type="button" class="slider-button custom-slider-nav-tgi-prods prev slider-button--prev-{{article.id}} slick-arrow" name="previous" aria-label="Slide left" style="">
-          <svg aria-hidden="true" focusable="false" class="icon icon-caret" viewBox="0 0 10 6"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z" fill="currentColor"></path></svg>
-        </button> 
+        <button
+          type="button"
+          class="slider-button custom-slider-nav-tgi-prods prev slider-button--prev-{{article.id}} slick-arrow"
+          name="previous"
+          aria-label="Slide left"
+          style=""
+        >
+          <svg aria-hidden="true" focusable="false" class="icon icon-caret" viewBox="0 0 10 6">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z" fill="currentColor"></path>
+          </svg>
+        </button>
 
-        <div class="tgi-products" data-slick='{
-            "slidesToShow": 2,
-            "slidesToScroll": 1,
-            "arrows": true,
-            "fade": false,
-            "nextArrow": ".custom-slider-nav-tgi-prods.slider-button--next-{{article.id}}",
-            "prevArrow": ".custom-slider-nav-tgi-prods.slider-button--prev-{{article.id}}",
-            "responsive": [
-              {
-                "breakpoint": 767,
-                "settings": {
-                  "slidesToShow": 1,
-                  "dots": false,
-                  "arrows": false
+        <div
+          class="tgi-products"
+          data-slick='
+            {
+              "slidesToShow": 2,
+              "slidesToScroll": 1,
+              "arrows": true,
+              "fade": false,
+              "nextArrow": ".custom-slider-nav-tgi-prods.slider-button--next-{{article.id}}",
+              "prevArrow": ".custom-slider-nav-tgi-prods.slider-button--prev-{{article.id}}",
+              "responsive": [
+                {
+                  "breakpoint": 767,
+                  "settings": {
+                    "slidesToShow": 1,
+                    "dots": false,
+                    "arrows": false
+                  }
                 }
-              }
-            ]
-          }'
-        >         
+              ]
+            }
+          '
+        >
           {% for product in metafields_custom.travel_guide_products.value.collection.value.products %}
             <div class="tgi-product">
               <a href="{{ product.url }}">
@@ -232,9 +243,17 @@
           {% endfor %}
         </div>
 
-        <button type="button" class="slider-button custom-slider-nav-tgi-prods next slider-button--next-{{article.id}} slick-arrow" name="next" aria-label="Slide right" style="">
-          <svg aria-hidden="true" focusable="false" class="icon icon-caret" viewBox="0 0 10 6"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z" fill="currentColor"></path></svg>
-        </button> 
+        <button
+          type="button"
+          class="slider-button custom-slider-nav-tgi-prods next slider-button--next-{{article.id}} slick-arrow"
+          name="next"
+          aria-label="Slide right"
+          style=""
+        >
+          <svg aria-hidden="true" focusable="false" class="icon icon-caret" viewBox="0 0 10 6">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z" fill="currentColor"></path>
+          </svg>
+        </button>
       </div>
 
       <div class="tgi-products-text show-small-device">
@@ -273,7 +292,7 @@
     .tgi-products-wrap .slider-button.prev {
       left: 25px;
       transform: translateY(-50%) rotate(90deg);
-    }  
+    }
     .tgi-product {
       text-align: left;
     }
