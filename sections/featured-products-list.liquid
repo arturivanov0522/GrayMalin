@@ -147,7 +147,6 @@
                             width="{{ custom_image.width }}"
                             loading="lazy"
                             class="motion-reduce"
-                            oncontextmenu="return false;"
                           >
                         </div>
                       </div>
@@ -176,24 +175,22 @@
                             width="{{ product_image.width }}"
                             loading="lazy"
                             class="motion-reduce {% if is_portrait %} portrait {% endif %}"
-                            oncontextmenu="return false;"
                           >
                         </div>
                       </div>
                     {%- endif -%}
                   </div>
                 </div>
-
               </div>
               <div class="card__content">
                 <div class="card__information">
                   <h3 class="card__heading">
-                    <a href="{{ block.settings.product.url }}" class="link" oncontextmenu="return false;">
+                    <a href="{{ block.settings.product.url }}" class="link">
                       {{ block.settings.product.title }}
                     </a>
                   </h3>
                   <h3 class="card__series__heading">
-                    <a href="{{ block.settings.product.url }}" class="link" oncontextmenu="return false;">
+                    <a href="{{ block.settings.product.url }}" class="link">
                       {%- assign sn = block.settings.product.metafields['Series Data']['Series Name'] | split: '|' -%}
                       {{ sn[0] }}
                     </a>
