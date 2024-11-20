@@ -278,8 +278,8 @@ if (!customElements.get('quick-add-modal')) {
               const productModal = this.productElement.querySelector('product-modal');
               if (productModal) productModal.remove();
 
-              const productButton = this.productElement.querySelector('.product-form__buttons');
-              if (productButton) productButton.remove();
+              //const productButton = this.productElement.querySelector('.product-form__buttons');
+              //if (productButton) productButton.remove();
 
               const modalDialog = this.productElement.querySelectorAll('modal-dialog');
               if (modalDialog) modalDialog.forEach((modal) => modal.remove());
