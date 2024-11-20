@@ -83,7 +83,7 @@
             {% if customer.b2b? %}
               {% assign price_in_cents = price | money_without_currency | remove: ',' %}
               {% assign msrp_price = price_in_cents | times: 200 %}
-              WSP: {{ money_price }} <br/>
+              B2B price: {{ money_price }} <br/>
               MSRP: {{ msrp_price |  money }}
             {% else %}
               {{ money_price }}
