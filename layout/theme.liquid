@@ -465,6 +465,19 @@
     <script src="https://a.klaviyo.com/media/js/onsite/onsite.js"></script>
     <script type="text/javascript" src="//www.klaviyo.com/media/js/public/klaviyo_subscribe.js"></script>
     
+    <script>
+      KlaviyoSubscribe.attachToForms('.signupform', {
+        hide_form_on_success: false,
+        success_message: `{{ 'newsletter.success' | t }}`,
+        extra_properties: {
+          $source: '$embed',
+          $method_type: "Klaviyo Form",
+          $method_id: 'embed',
+          $consent_version: 'Embed default text'
+        }
+      });
+    </script>
+
     {%- unless request.path == '/cart' -%}
       <script>
         document.addEventListener('DOMContentLoaded', function () {
