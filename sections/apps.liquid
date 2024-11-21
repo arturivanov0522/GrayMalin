@@ -1,3 +1,256 @@
+{%- style -%}
+
+* {
+  font-family: Gotham;
+}
+
+#shopify-section-{{ section.id }} {
+  background: pink;
+}
+
+#shopify-section-{{ section.id }} .rebuy-widget {
+  margin: 0!important;
+  padding: 0!important;
+}
+
+#shopify-section-{{ section.id }} .rebuy-product-block {
+  border-right: 1px solid #e8eef0!important;
+}
+
+#shopify-section-{{ section.id }} .rebuy-widget .rebuy-product-grid.large-carousel .rebuy-product-block,
+#shopify-section-{{ section.id }} .rebuy-recommended-products .rebuy-product-grid.large-carousel .rebuy-product-block {
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content: flex-end!important;
+}
+
+#shopify-section-{{ section.id }} .rebuy-widget .rebuy-product-block .rebuy-product-media,
+#shopify-section-{{ section.id }} .rebuy-widget .rebuy-product-block .rebuy-product-info {
+  -webkit-flex: initial;
+  -moz-flex: initial;
+  -ms-flex: initial;
+  flex: initial;
+  -webkit-box-flex: initial;
+  -moz-box-flex: initial;
+  order: initial;
+}
+
+#shopify-section-{{ section.id }} .rebuy-widget .rebuy-product-block .rebuy-product-media {
+  padding-left: 7%;
+  padding-right: 7%;
+}
+
+{% comment %} #shopify-section-{{ section.id }} .rebuy-widget .rebuy-product-block .rebuy-product-media img,
+#shopify-section-{{ section.id }} .rebuy-recommended-products .rebuy-product-block .rebuy-product-media img {
+  max-height: 230px;
+} {% endcomment %}
+
+#shopify-section-{{ section.id }} .description p {
+  font-weight: normal;
+  font-size: 18px;
+  line-height: normal;
+  -webkit-font-smoothing: antialiased;
+  margin-bottom: 30px;
+}
+
+#shopify-section-{{ section.id }} .description a {
+  min-width: 260px;
+}
+
+#shopify-section-{{ section.id }} h4.primary-title {
+  font-size: 32px!important;
+  margin-bottom: 0!important;
+  color: #585953!important;
+  font-weight: 200!important;
+  letter-spacing: .6px;
+}
+
+#shopify-section-{{ section.id }} .rebuy-product-title {
+  color: #3e4856!important;
+  font-family: Gotham !important;
+  font-size: 12px !important;
+  font-style: normal !important;
+  font-weight: 450 !important;
+  line-height: normal !important;
+  letter-spacing: 1.2px !important;
+  text-transform: uppercase !important;
+  -webkit-font-smoothing: antialiased!important;
+}
+
+#shopify-section-{{ section.id }} .rebuy-product-price {
+  margin-top: 0px!important; 
+}
+
+#shopify-section-{{ section.id }} .rebuy-product-price .rebuy-money {
+  color: rgb(46, 92, 124)!important;
+  font-family: Gotham;
+  font-size: 14px!important;
+  font-style: normal!important;
+  font-weight: 600!important;
+  line-height: normal!important;
+  text-decoration: none;
+  color: #7394ab!important;
+  -webkit-font-smoothing: antialiased;
+}
+
+#shopify-section-{{ section.id }} .rebuy-product-media {
+  margin-bottom: 29px!important;
+}
+
+#shopify-section-{{ section.id }} .rebuy-product-block {
+  border-right: 1px solid #e8eef0!important;
+  border-color: transparent!important;
+  border-radius: 0!important;
+  padding: 45px 20px 0!important;
+}
+
+#shopify-section-{{ section.id }} .rebuy-product-info {
+  text-align:left;
+  min-height: 90px;
+}
+
+#shopify-section-{{ section.id }} .rebuy-widget-container {
+  background-color: #e8eef0;
+  background-color: #f5f8f8;
+  padding-bottom: 100px;
+  padding-top: 40px;
+}
+
+#shopify-section-{{ section.id }} .rebuy-button {
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-size: 1.4rem;
+  padding: 12px 24px;
+  text-rendering: geometricprecision;
+  font-weight: 500;
+  transition: all .3s ease;
+  color: #fff;
+}
+
+#shopify-section-{{ section.id }} .powered-by-rebuy {
+  display: none!important;
+}
+
+#shopify-section-{{ section.id }} .rebuy-product-actions {
+  display:none!important;
+}
+
+#shopify-section-{{ section.id }} .rebuy-carousel__arrow {
+  background: transparent!important;
+}
+
+#shopify-section-{{ section.id }} .rebuy-carousel__arrows {
+  height: 50px;
+  position:absolute!important;
+  width:100%!important;
+  bottom: -74px!important;
+  left:0!important;
+}
+
+#shopify-section-{{ section.id }} .splide__pagination {
+  bottom: -50px!important;
+  background: #fff;
+  height: 2px;
+  flex-wrap: nowrap;
+  width: calc(100% - 180px);
+  margin: 0 auto;
+  padding: 0!important;
+}
+
+#shopify-section-{{ section.id }} .rebuy-widget .rebuy-carousel__arrows .rebuy-carousel__arrow--prev {
+  left: 20px!important;
+}
+
+#shopify-section-{{ section.id }} .rebuy-widget .rebuy-carousel__arrows .rebuy-carousel__arrow--next {
+  right: 20px!important;
+}
+
+#shopify-section-{{ section.id }} .splide__pagination li {
+  height: 2px!important;
+  width: 100%;
+  background: #fff!important;
+}
+
+#shopify-section-{{ section.id }} .splide__pagination li button {
+  height: 2px!important;
+  width: 100%!important;
+  border-radius: 0!important;
+  background: #fff!important;
+  margin: 0!important;
+  display:block!important;
+}
+
+#shopify-section-{{ section.id }} .splide__pagination li button.is-active {
+  background: #2e5c7c!important;
+}
+
+#shopify-section-{{ section.id }} .rebuy-widget .rebuy-carousel__arrows .rebuy-carousel__arrow svg, .rebuy-widget .rebuy-carousel__arrows .rebuy-carousel__arrow:hover:not(:disabled) svg {
+  fill: #7394ab!important;
+}
+
+#shopify-section-{{ section.id }} .rebuy-product-grid {
+  padding: 0!important;
+}
+
+#shopify-section-{{ section.id }} .rebuy-product-grid {
+  background: #fff;
+}
+
+@media screen and (min-width: 1280px) {
+  #shopify-section-{{ section.id }} .rebuy-widget-container {
+    padding-top: 100px;
+    padding-bottom: 110px;
+  }
+
+  #shopify-section-{{ section.id }} .rebuy-carousel__arrows {
+    height: 50px;
+    bottom: -79px!important;
+  }
+
+  #shopify-section-{{ section.id }} .rebuy-widget .rebuy-carousel__arrows .rebuy-carousel__arrow--prev {
+    left: 0!important;
+  }
+
+  #shopify-section-{{ section.id }} .rebuy-widget .rebuy-carousel__arrows .rebuy-carousel__arrow--next {
+    right: 0!important;
+  }
+
+  #shopify-section-{{ section.id }} .splide__pagination {
+    bottom: -55px!important;
+    width: calc(100% - 90px);
+  }
+
+  #shopify-section-{{ section.id }} .rebuy-product-block {
+    border-right: 1px solid #e8eef0!important;
+    padding: 50px 20px 0px!important;
+  }
+
+  #shopify-section-{{ section.id }} .rebuy-widget-content {
+    display: flex;
+    align-items: center; 
+  }
+
+  #shopify-section-{{ section.id }} .description {
+    width: calc(26.2%);
+    text-align: left;
+    padding-left: 25px!important;
+    padding-right: 15px!important;
+  }
+
+  #shopify-section-{{ section.id }}  h4.primary-title {
+    font-size: 44px!important;
+    line-height: 55px!important;
+    text-align: left!important; 
+    margin:0!important;
+  }
+
+  #shopify-section-{{ section.id }} .rebuy-product-grid {
+    width: 73.8%;
+  }
+}
+
+{%- endstyle -%}
+
 <div style="margin:0;" class="{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
   {%- for block in section.blocks -%}
     {% render block %}
