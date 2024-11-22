@@ -33,10 +33,27 @@
   {%- assign vertical_alignment = 'bottom' -%}
 {%- endif -%}
 
+<style>
+  #Video-{{ section.id }}-{{ index }},
+  #Video-{{ section.id }}-{{ index }} p,
+  #Video-{{ section.id }}-{{ index }} h2,
+  #Video-{{ section.id }}-{{ index }} .inline-richtext {
+    color: {{ section.settings.text_color }};
+  }
+  @media screen and (max-width: 768px) {
+    #Video-{{ section.id }}-{{ index }},
+    #Video-{{ section.id }}-{{ index }} p,
+    #Video-{{ section.id }}-{{ index }} h2,
+    #Video-{{ section.id }}-{{ index }} .inline-richtext  {
+      color: {{ section.settings.mobile_text_color }};
+    }
+  }
+</style>
+
 <div class="slider-mobile-gutter full-width mobile-text-below">
   <div class="slideshow banner banner--medium grid grid--1-col slider slider--everywhere banner--mobile-bottom">
 
-    <div class="slideshow__slide grid__item grid--1-col slider__slide back-video-container relative full-width">
+    <div id="Video-{{ section.id }}-{{ index }}" class="slideshow__slide grid__item grid--1-col slider__slide back-video-container relative full-width">
 
       <div class="full-width slideshow__text-wrapper banner__content banner__content--{{ vertical_alignment | append: '-' | append: section.settings.alignment }} banner--desktop-transparent{% if settings.animations_reveal_on_scroll and index == 1 %} scroll-trigger animate--slide-in{% endif %}">
         <div class="slideshow__text banner__box content-container content-container--full-width-mobile color-background-1 gradient slideshow__text--{{ section.settings.alignment }} slideshow__text-mobile--alignment">
