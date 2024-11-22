@@ -231,7 +231,7 @@
           var productId = $(this).data('product-id');
           var form = $('#add-to-cart-form-' + productId);
           var variantId = form.find('input[name="id"]').val();
-      
+
           $.ajax({
             type: 'POST',
             url: '/cart/add.js',
@@ -255,8 +255,10 @@
             dataType: 'html',
             success: function(data) {
               var updatedCartItems = $(data).find('#CartDrawer-CartItems');
+              var updatedCartDiscount = $(data).find('#discountCalc');
               
               $('#CartDrawer-CartItems').html(updatedCartItems.html());
+              $('#discountCalc').html(updatedCartDiscount.html());
       
               var updatedTotals = $(data).find('.totals__total-value').html();
               $('.totals__total-value').html(updatedTotals);
