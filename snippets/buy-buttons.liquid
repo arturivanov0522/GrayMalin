@@ -177,9 +177,8 @@
             {% endif %}
           >
         {% endcomment %}
-        {% comment %}
-          {% if settings.cart_type == "drawer" %}
 
+        {% comment %} {% if settings.cart_type == "drawer" %}
           <div class="product-form__buttons">
             {%- liquid
               assign check_against_inventory = true
@@ -245,8 +244,7 @@
               {{ form | payment_button }}
             {%- endif -%}
           </div>
-          {% endif %}
-        {% endcomment %}
+        {% endif %} {% endcomment %}
 
         <div class="product-form__buttons">
           {%- liquid
@@ -305,7 +303,7 @@
                 {%- endif -%}
               </span>
               <span class="cb-current-price">
-                {{- product.selected_or_first_available_variant.price | money_without_trailing_zeros -}}
+                {{- product.selected_or_first_available_variant.price | money -}}
               </span>
             {% else %}
               <span>Not Available</span>

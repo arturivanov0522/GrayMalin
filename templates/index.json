@@ -9,6 +9,24 @@
  */
 {
   "sections": {
+    "video_background_EJ7jge": {
+      "type": "video-background",
+      "settings": {
+        "video": "shopify://files/videos/Holiday 2024 Horizontal - for homepage.mp4",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "eyebrow": "Our largest sale",
+        "eyebrow_size": 14,
+        "heading": "30% Off",
+        "heading_size": 50,
+        "text_color": "#ffffff",
+        "mobile_text_color": "#3e4856",
+        "description": "",
+        "button_text": "Shop Now",
+        "button_url": "shopify://collections/holiday-limited-edition",
+        "alignment": "left",
+        "vertical_alignment": "middle"
+      }
+    },
     "carousel_wE7icV": {
       "type": "carousel",
       "blocks": {
@@ -59,20 +77,20 @@
         "slide_L8AgGp": {
           "type": "slide",
           "settings": {
-            "eyebrow": "THIS WEEK ONLY",
+            "eyebrow": "OUR LARGEST SALE",
             "eyebrow_size": 15,
-            "heading": "Free Framing  & Shipping",
-            "heading_size": 50,
-            "text_color": "#3e4856",
+            "heading": "30% Off",
+            "heading_size": 56,
+            "text_color": "#ffffff",
             "mobile_text_color": "#3e4856",
             "description": "",
             "button_text": "SHOP NOW",
             "button_url": "shopify://collections/most-popular",
-            "image": "shopify://shop_images/Mask_group_8c7e292d-b33f-4420-9d7d-2432cff440a9.jpg",
+            "image": "shopify://shop_images/Holiday_Boat_Ride-extended-lower_tree_line_1.jpg",
             "mobile_image": "shopify://shop_images/Mobile_c2002128-d397-4bfe-8b35-61287717d23a.jpg",
             "display_mobile_image": true,
             "alignment": "left",
-            "vertical_alignment": "middle",
+            "vertical_alignment": "up",
             "font_size": "extra-small",
             "transparent_fill": false
           }
@@ -83,8 +101,29 @@
         "slide_UHNa64",
         "slide_L8AgGp"
       ],
+      "disabled": true,
       "settings": {
         "autoplay": true
+      }
+    },
+    "17307571535575a400": {
+      "type": "apps",
+      "blocks": {
+        "rebuy_personalization_engine_rebuy_widget_bzMRYN": {
+          "type": "shopify://apps/rebuy-personalization-engine/blocks/rebuy-widget/a26ae9b9-933b-40bf-bbc6-bf1220bbc4dc",
+          "settings": {
+            "enabled": true,
+            "id": "173474",
+            "product_id_enabled": true,
+            "collection_id_enabled": false
+          }
+        }
+      },
+      "block_order": [
+        "rebuy_personalization_engine_rebuy_widget_bzMRYN"
+      ],
+      "settings": {
+        "include_margins": false
       }
     },
     "callout_row_container_k68TJG": {
@@ -166,6 +205,7 @@
         "featured_collection_y4xycc",
         "featured_collection_MdUjdt"
       ],
+      "disabled": true,
       "settings": {
         "title": "Explore our favorite photography",
         "text": "Our best-sell photography",
@@ -180,26 +220,6 @@
         "swipe_on_mobile": true,
         "padding_top": 36,
         "padding_bottom": 36
-      }
-    },
-    "17307571535575a400": {
-      "type": "apps",
-      "blocks": {
-        "rebuy_personalization_engine_rebuy_widget_bzMRYN": {
-          "type": "shopify://apps/rebuy-personalization-engine/blocks/rebuy-widget/a26ae9b9-933b-40bf-bbc6-bf1220bbc4dc",
-          "settings": {
-            "enabled": true,
-            "id": "173474",
-            "product_id_enabled": true,
-            "collection_id_enabled": false
-          }
-        }
-      },
-      "block_order": [
-        "rebuy_personalization_engine_rebuy_widget_bzMRYN"
-      ],
-      "settings": {
-        "include_margins": false
       }
     },
     "callout_row_container_fTViFn": {
@@ -564,7 +584,7 @@
         "text_yBGwGM": {
           "type": "text",
           "settings": {
-            "text": "As a member, earn points towards exclusive rewards.",
+            "text": "Members receive 2x points, this week only. Not a member? Sign up below.",
             "text_style": "body"
           }
         },
@@ -601,10 +621,11 @@
     }
   },
   "order": [
+    "video_background_EJ7jge",
     "carousel_wE7icV",
+    "17307571535575a400",
     "callout_row_container_k68TJG",
     "featured_products_list_yAfALE",
-    "17307571535575a400",
     "callout_row_container_fTViFn",
     "rich_text_HGNk94",
     "callout_RGUccH",
