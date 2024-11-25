@@ -12,7 +12,7 @@
   {% endif %}
 >
   {% if button_url != blank %}
-    <a class="hidden_url" href="{{ button_url }}" aria-label="Navigate to {{ button_url }}" oncontextmenu="return false;"></a>
+    <a class="hidden_url" href="{{ button_url }}" aria-label="Navigate to {{ button_url }}"></a>
   {% endif %}
 
   <div class="multicolumn-card content-container">
@@ -36,7 +36,7 @@
               (min-width: 990px) calc((100vw - {{ grid_space_desktop }}) * {{ image_width }} / {{ number_of_columns }}),
               (min-width: 750px) calc((100vw - {{ grid_space_tablet }}) * {{ image_width }} / {{ number_of_columns_mobile }}),
               calc((100vw - {{ grid_space_mobile }}) * {{ image_width }} / {{ number_of_columns_mobile }})
-          {% endcapture %}                                        
+          {% endcapture %}
 
           <img
             srcset="
@@ -50,13 +50,12 @@
               {{ image | image_url }} {{ image.width }}w
             "
             src="{{ image | image_url: width: 3200 }}"
-            sizes="{{ sizes }}"             
+            sizes="{{ sizes }}"
             width="{{ image.width }}"
             height="{{ image.height }}"
             alt="{{ image.alt | escape }}"
-            loading="lazy"      
-            oncontextmenu="return false;"                  
-          />
+            loading="lazy"
+          >
         </div>
       </div>
       {%- if display_mobile_image and mobile_image -%}
@@ -93,24 +92,39 @@
     {%- endif -%}
 
     <div class="multicolumn-card__info">
-      {%- if button_text != blank -%}
-        <a
-          class="link animate-arrow"
-          {% if button_url == blank %}
-            role="link" aria-disabled="true"
-          {% else %}
-            href="{{ button_url }}"
-          {% endif %}
-        >
-          {{- button_text | escape -}}
-          <span class="icon-wrap">{% render 'icon-arrow' %}</span></a
-        >
-      {%- endif -%}
-      {%- if title != blank -%}
-        <h3 class="inline-richtext">{{ title }}</h3>
-      {%- endif -%}
-      {%- if description != blank -%}
-        <div class="rte">{{ description }}</div>
+      {%- if cta_type == 'text' -%}
+        {%- if button_text != blank -%}
+          <a
+            class="link animate-arrow"
+            {% if button_url == blank %}
+              role="link" aria-disabled="true"
+            {% else %}
+              href="{{ button_url }}"
+            {% endif %}
+          >
+            {{- button_text | escape -}}
+            <span class="icon-wrap">{% render 'icon-arrow' %}</span></a
+          >
+        {%- endif -%}
+        {%- if title != blank -%}
+          <h3 class="inline-richtext">{{ title }}</h3>
+        {%- endif -%}
+        {%- if description != blank -%}
+          <div class="rte">{{ description }}</div>
+        {%- endif -%}
+      {%- else -%}
+        {%- if title != blank -%}
+          <a
+            class="button button--primary cta-button"
+            {% if button_url == blank %}
+              role="link" aria-disabled="true"
+            {% else %}
+              href="{{ button_url }}"
+            {% endif %}
+          >
+            {{- title | escape -}}
+          </a>
+        {%- endif -%}
       {%- endif -%}
     </div>
   </div>

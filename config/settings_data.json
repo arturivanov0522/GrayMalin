@@ -10,6 +10,7 @@
 {
   "current": {
     "enable_headless_redirect": false,
+    "tracking_id": "GTM-MXPJDLV2",
     "logo": "shopify://shop_images/gray-malin-logo.svg",
     "logo_width": 180,
     "favicon": "shopify://shop_images/favicon_GM_260x260_43da1726-c289-45be-9b8b-790f77e706e4.png",
@@ -17,9 +18,9 @@
     "heading_scale": 100,
     "type_body_font": "assistant_n4",
     "body_scale": 100,
-    "page_width": 1450,
+    "page_width": 1350,
     "spacing_sections": 20,
-    "spacing_grid_horizontal": 16,
+    "spacing_grid_horizontal": 40,
     "spacing_grid_vertical": 16,
     "animations_reveal_on_scroll": false,
     "animations_hover_elements": "none",
@@ -144,8 +145,12 @@
     "show_cart_note": false,
     "cart_drawer_collection": "best-selling-products",
     "cart_color_scheme": "background-1",
-    "show_discount_calculator": false,
+    "show_discount_calculator": true,
+    "discount_calculator_single": true,
+    "single_discount_threshold": "499: Free Ground Shipping Plus Gift With Purchase",
     "discount_calculator_values": "100-499: 15% | 499-999: 20% | 1000-2499: 25% | 2500-100000: 30%",
+    "enable_cart_footer_message": true,
+    "cart_footer_message": "Total Includes 30% Photography Discount",
     "sections": {
       "main-password-header": {
         "type": "main-password-header",
@@ -160,21 +165,17 @@
         }
       }
     },
-    "content_for_index": [
-
-    ],
+    "content_for_index": [],
     "blocks": {
       "855628211100114053": {
         "type": "shopify://apps/klaviyo-email-marketing-sms/blocks/klaviyo-onsite-embed/2632fe16-c075-4321-a88b-50b567f42507",
         "disabled": false,
-        "settings": {
-        }
+        "settings": {}
       },
       "11735689235857492391": {
         "type": "shopify://apps/algolia-search-and-discovery/blocks/autocomplete/57bb7f86-d5fe-4d43-96ca-3953324494cf",
         "disabled": true,
-        "settings": {
-        }
+        "settings": {}
       },
       "10605408327587305396": {
         "type": "shopify://apps/eg-auto-add-to-cart/blocks/app-embed/0f7d4f74-1e89-4820-aec4-6564d7e535d2",
@@ -190,6 +191,16 @@
           "inject_modules_loader": true,
           "inject_sdk_loader": false
         }
+      },
+      "10641372206048101839": {
+        "type": "shopify://apps/rebuy-personalization-engine/blocks/rebuy-global-embed/a26ae9b9-933b-40bf-bbc6-bf1220bbc4dc",
+        "disabled": false,
+        "settings": {}
+      },
+      "11945366711752539959": {
+        "type": "shopify://apps/zendesk/blocks/zendesk_web_widget/c0b417b1-b90b-4754-baaf-f55627e6acd4",
+        "disabled": true,
+        "settings": {}
       }
     },
     "color_schemes": {
@@ -263,8 +274,8 @@
         "settings": {
           "background": "rgba(0,0,0,0)",
           "background_gradient": "",
-          "text": "#ffffff",
-          "button": "rgba(0,0,0,0)",
+          "text": "#3e4856",
+          "button": "#2e5c7c",
           "button_label": "#ffffff",
           "secondary_button_label": "#ffffff",
           "shadow": "#3e4856"

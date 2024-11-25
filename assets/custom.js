@@ -231,7 +231,7 @@
           var productId = $(this).data('product-id');
           var form = $('#add-to-cart-form-' + productId);
           var variantId = form.find('input[name="id"]').val();
-      
+
           $.ajax({
             type: 'POST',
             url: '/cart/add.js',
@@ -255,8 +255,10 @@
             dataType: 'html',
             success: function(data) {
               var updatedCartItems = $(data).find('#CartDrawer-CartItems');
+              var updatedCartDiscount = $(data).find('#discountCalc');
               
               $('#CartDrawer-CartItems').html(updatedCartItems.html());
+              $('#discountCalc').html(updatedCartDiscount.html());
       
               var updatedTotals = $(data).find('.totals__total-value').html();
               $('.totals__total-value').html(updatedTotals);
@@ -337,6 +339,31 @@
           onSaleCarouselTarget.flickity('next');
         })
       }
+
+      if ($('.cb-two-column-callout-slider.init-slider').length) {
+        var calloutTarget = $('.cb-two-column-callout-slider .callout-list');
+        calloutTarget.flickity({
+          cellAlign: 'left',
+          contain: true,
+          wrapAround: true,
+          draggable: true,
+          prevNextButtons: false,
+          pageDots: true,
+          groupCells: false,
+        });
+        $('.cb-two-column-callout-slider.init-slider .slider-button--prev').on('click', function(){
+          calloutTarget.flickity('previous');
+        })
+        $('.cb-two-column-callout-slider.init-slider .slider-button--next').on('click', function(){
+          calloutTarget.flickity('next');
+        })
+        calloutTarget.on( 'change.flickity', function( event, index ) {
+          var button_index = index + 1
+          $('#slidertext-'+button_index).addClass('active').siblings().removeClass('active');
+          
+        });        
+      }
+
 
       if($('.favorite-products.best-potography').length) {
         var onSaleCarouselTarget = $('.cb-on-sale-slider .collection-list');
