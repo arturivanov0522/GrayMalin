@@ -812,12 +812,27 @@
 </tr>
 <tr class="gift-note-row">
   <td class="gift-row last-item-row" colspan="5">
+    {% comment %}
+      The Gift Note container does not need to store all the item properties in the data attribute.
+      It only needs to store the Gift Note itself.
+      Check that the line item even has Gift Note and if it does only attach that as the data-item_props value.
+    {% endcomment %}
+    {% assign has_gift_prop = false %}
+    {% assign gift_note = null %}
+    {% for property in item.properties %}
+      {% if property.first == 'Gift Note' %}
+        {% assign has_gift_prop = true %}
+        {% assign gift_note = property.last %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+
     {% unless item.product.gift_card? %}
       <div
         class="gift-note-item-container"
         data-item_key="{{ item.key }}"
         data-item_line="{{ item.index | plus: 1 }}"
-        data-item_props="{{ item.properties | json }}"
+        {% if has_gift_prop and gift_note != null %}data-item_props="{{ item.properties | json }}"{% endif %}
       >
         <div class="gift-collapse">
           {% if settings.cart_type == 'drawer' %}
