@@ -244,21 +244,14 @@
     {%- endif -%}
 
     {{ content_for_header }}
-    {% unless template == 'product' %}
-      {% comment %}
-        Slick and jQuery load in the portion of the PDP that gets rendered in quickshop modal (/section/main-product.liquid).
-        Without doing so Slick is undefined and the carousel doesn't initialize
-      {% endcomment %}
-      <script
-        src="https://code.jquery.com/jquery-3.7.1.min.js"
-        defer="defer"
-        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
-        crossorigin="anonymous"
-      ></script>
-      <script src="{{ 'slick.min.js' | asset_url }}" defer="defer"></script>
-      {{ 'slick.css' | asset_url | stylesheet_tag }}
-    {% endunless %}
-    
+    <script
+      src="https://code.jquery.com/jquery-3.7.1.min.js"
+      defer="defer"
+      integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+      crossorigin="anonymous"
+    ></script>    
+    <script src="{{ 'slick.min.js' | asset_url }}" defer="defer"></script>
+    {{ 'slick.css' | asset_url | stylesheet_tag }}    
     {{ 'flickity.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'flickity.min.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'custom.js' | asset_url }}" defer="defer"></script>
