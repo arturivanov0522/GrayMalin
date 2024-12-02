@@ -49,8 +49,7 @@ if (!customElements.get('quick-add-modal')) {
             opener.removeAttribute('aria-disabled');
             opener.classList.remove('loading');
             opener.querySelector('.loading__spinner').classList.add('hidden');
-            const _this = this;
-            setTimeout(_this.initSlider(), 100);
+            this.initSlider();
           });
       }
 
@@ -72,7 +71,6 @@ if (!customElements.get('quick-add-modal')) {
           }
 
           if ($('.main-product-gallery').length > 0) {
-            setTimeout(function(){
               //Product page main slider
               $('.main-product-gallery').slick({
                   slidesToShow: 1,
@@ -102,7 +100,6 @@ if (!customElements.get('quick-add-modal')) {
               if (window.matchMedia("(max-width: 767px)").matches) {
                   $('.main-thubnails').slick('unslick');
               }
-            }, 50);
           }
 
           $('#anti-glare').change(function() {
