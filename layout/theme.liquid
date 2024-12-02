@@ -250,7 +250,8 @@
       integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
       crossorigin="anonymous"
     ></script>
-    {{ 'slick.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'slick.min.js' | asset_url }}" defer="defer"></script>
+    {{ 'slick.css' | asset_url | stylesheet_tag }}    
     {{ 'flickity.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'slick.min.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'flickity.min.js' | asset_url }}" defer="defer"></script>
