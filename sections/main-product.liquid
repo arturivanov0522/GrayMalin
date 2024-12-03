@@ -11,7 +11,6 @@
   class="{% if is_framing == true %} product-frame{% endif%} product-section section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }} {% if product.gift_card? %}pdp-gift-card{% endif %}"
   data-section="{{ section.id }}"
 >
-
   {{ 'section-main-product.css' | asset_url | stylesheet_tag }}
   {{ 'component-price.css' | asset_url | stylesheet_tag }}
   {{ 'component-rating.css' | asset_url | stylesheet_tag }}
@@ -33,18 +32,13 @@
       }
     }
   {%- endstyle -%}
-    <script
-      src="https://code.jquery.com/jquery-3.7.1.min.js"
-      defer="defer"
-      integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
-      crossorigin="anonymous"
-    ></script> 
+
   <script src="{{ 'product-info.js' | asset_url }}" defer="defer"></script>
   <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
   <!-- cartblender scripts -->
   
-    <script src="{{ 'slick.min.js' | asset_url }}" defer="defer"></script>
-    {{ 'slick.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'slick.min.js' | asset_url }}" defer="defer"></script>
+  {{ 'slick.css' | asset_url | stylesheet_tag }}
   
   <script src="{{ 'transitions.js' | asset_url }}" defer="defer"></script>
   {% comment %} <script src="{{ 'zoom.js' | asset_url }}" defer="defer"></script> {% endcomment %}

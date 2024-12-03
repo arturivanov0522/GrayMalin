@@ -163,7 +163,6 @@
 
       if ($('.main-product-gallery').length > 0) {
           //Product page main slider
-          console.log('hello');
           $('.main-product-gallery').slick({
             slidesToShow: 1,
             slidesToScroll: 1,

@@ -49,7 +49,6 @@ if (!customElements.get('quick-add-modal')) {
                       opener.querySelector('.loading__spinner').classList.add('hidden');
                       const _this = this;
                       setTimeout(_this.initSlider(), 100);
-
                   });
           }
 
@@ -72,8 +71,8 @@ if (!customElements.get('quick-add-modal')) {
               }
 
               if ($('.main-product-gallery').length > 0) {
-                setTimeout(function(){
                   //Product page main slider
+                setTimeout(function(){
                   $('.main-product-gallery').slick({
                       slidesToShow: 1,
                       slidesToScroll: 1,
