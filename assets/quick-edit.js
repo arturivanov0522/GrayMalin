@@ -48,8 +48,7 @@ if (!customElements.get('quick-add-modal')) {
                       opener.classList.remove('loading');
                       opener.querySelector('.loading__spinner').classList.add('hidden');
                       const _this = this;
-                      setTimeout(_this.initSlider(), 1000);
-
+                      setTimeout(_this.initSlider(), 100);
                   });
           }
 
@@ -73,6 +72,7 @@ if (!customElements.get('quick-add-modal')) {
 
               if ($('.main-product-gallery').length > 0) {
                   //Product page main slider
+                setTimeout(function(){
                   $('.main-product-gallery').slick({
                       slidesToShow: 1,
                       slidesToScroll: 1,
@@ -101,6 +101,7 @@ if (!customElements.get('quick-add-modal')) {
                   if (window.matchMedia("(max-width: 767px)").matches) {
                       $('.main-thubnails').slick('unslick');
                   }
+                }, 50);
               }
 
               $('#anti-glare').change(function() {
@@ -278,8 +279,8 @@ if (!customElements.get('quick-add-modal')) {
               const productModal = this.productElement.querySelector('product-modal');
               if (productModal) productModal.remove();
 
-              const productButton = this.productElement.querySelector('.product-form__buttons');
-              if (productButton) productButton.remove();
+              //const productButton = this.productElement.querySelector('.product-form__buttons');
+              //if (productButton) productButton.remove();
 
               const modalDialog = this.productElement.querySelectorAll('modal-dialog');
               if (modalDialog) modalDialog.forEach((modal) => modal.remove());
