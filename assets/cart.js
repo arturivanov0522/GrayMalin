@@ -56,17 +56,12 @@ class CartItems extends HTMLElement {
 
         let itemKey = giftNoteContainer.dataset.item_key;
         let itemLine = giftNoteContainer.dataset.item_line;
-        let itemProps = giftNoteContainer.dataset.item_props;
         let giftNoteBtn = document.getElementById('gift-note-apply-' + itemKey);
 
         giftNoteBtn.addEventListener('click', function (e) {
           e.preventDefault();
           let giftNoteInput = document.getElementById('gift-note-input-' + itemKey)
-          let propsArr = JSON.parse(itemProps);
           let obj = '{';
-          for (let l = 0; l < propsArr.length; l++) {
-            obj = obj + '"' + propsArr[l][0] + '": ' + '"' + propsArr[l][1] + '",';
-          }
           obj = obj + '"Gift Note": ' + '"' + giftNoteInput.value + '"';
           obj = obj + '}';
 
