@@ -371,11 +371,19 @@
 {% if section.settings.secondary_announcement_bar_checkbox %}
   <div class="secondary-announcement-bar-section" style="background-color: {{ section.settings.secondary_announcement_bar_bg_color }};">
     <div class="announcement-bar" role="region" aria-label="Announcement" bis_skin_checked="1">
+    {% if section.settings.secondary_announcement_bar_link != blank %}
       <a href="{{ section.settings.secondary_announcement_bar_link }}" class="announcement-bar__link link link--text focus-inset animate-arrow">
+    {% else %}
+      <div class="announcement-bar__link link--text focus-inset animate-arrow">
+    {% endif %}
         <div class="announcement-bar__message secondary" bis_skin_checked="1">
           <p>{{ section.settings.secondary_announcement_bar_text }}</p>
         </div>
+    {% if section.settings.secondary_announcement_bar_link != blank %}
       </a>
+    {% else %}
+      </div>
+    {% endif %}      
   </div>
 {% endif %}
 </div>
