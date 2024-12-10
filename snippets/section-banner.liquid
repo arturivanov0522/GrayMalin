@@ -1,5 +1,19 @@
 {{ 'section-image-banner.css' | asset_url | stylesheet_tag }}
 
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }   
+{%- endstyle -%}  
+
 {%- liquid
   assign full_width = '100vw'
   assign widths = '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
@@ -15,7 +29,7 @@
 
 <div
   id="Banner-{{ section.id }}"
-  class="{% if transparent_fill %}transparent-fill{% endif %} banner banner--content-align-center banner--content-align-mobile-center banner--medium banner--mobile-bottom{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+  class="section-{{ section.id }}-padding {% if transparent_fill %}transparent-fill{% endif %} banner banner--content-align-center banner--content-align-mobile-center banner--medium banner--mobile-bottom{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
 >
   {%- if image != blank -%}
     <div class="{% if display_mobile_image and mobile_image %}desktop-img-{{ image.id | handleize }}{% endif %} desktop__banner banner__media media{% if image == blank %} placeholder{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
@@ -111,7 +125,7 @@
       {%- endif -%}
 
       {%- if button_text != blank -%}
-          <div class="banner__buttons">
+          <div class="button-container">
               <a
                   {% if button_url == blank %}
                       role="link" aria-disabled="true"
