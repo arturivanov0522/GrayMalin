@@ -814,7 +814,6 @@ summary::-webkit-details-marker {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 1rem;
   margin-bottom: 3rem;
   flex-wrap: wrap;
 }
@@ -3785,15 +3784,12 @@ details-disclosure > details {
   }
 }
 
-body.type-index #shopify-section-template--17917560291525__carousel_wE7icV {
-  .button {
-    background-color: rgb(168, 13, 13) !important;
-  }
-  .button:hover {
-    background-color: rgb(200, 73, 73) !important;
-    color: white !important;
-  }
-  .link {
-    color: rgb(168, 13, 13) !important;
+body.type-index .button-container {
+  margin: 2rem 0 0;
+}
+
+@media screen and (min-width: 750px) {
+  body.type-index .button-container {
+    margin: 3rem 0 0;
   }
 }
