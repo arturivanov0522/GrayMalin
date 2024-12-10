@@ -1,4 +1,19 @@
 <style>
+  {% if button_color %}
+    #Slide-{{ section.id }}-{{ index }} .button {
+      background-color: {{ button_color }};
+    }
+
+    #Slide-{{ section.id }}-{{ index }} .button:hover {
+      color: #fff;
+      background-color: {{ button_color_hover }};
+    }
+
+    #Slide-{{ section.id }}-{{ index }} .link {
+      color: {{ button_color }};
+    }    
+  {% endif %}
+
   {% if transparent_fill %}
     #Slide-{{ section.id }}-{{ index }} .banner__media::after {
       opacity: 0.3;
