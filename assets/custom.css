@@ -1114,10 +1114,6 @@ html {
   font-size: 2rem;
 }
 
-.banner__box .banner__heading+* {
-  margin-bottom: 0.5rem;
-}
-
 
 /*Product page*/
 .product__info-container>*+* {
@@ -2616,7 +2612,8 @@ img.zoom-img {
 .callout-row-container .page-width {
   /* margin-top: 30px;
   padding: 44px 24px; */
-  padding: 24px 24px;
+  padding-left: 24px;
+  padding-right: 24px;
   padding-bottom: 0;
 }
 
@@ -2670,11 +2667,11 @@ img.zoom-img {
 }
 
 .callout-row-container .cta-button {
-  display: flex;
-  justify-content: center;
-  min-width: 50%;
-  width: 50%;
-  margin: 30px auto;
+  text-align: center;
+  min-width: 230px;
+}
+
+.callout-row-container .multicolumn-card__info {
   text-align: center;
 }
 
@@ -2743,10 +2740,6 @@ a.total-link:visited {
 }
 
 /*Hp sale slider*/
-
-.favorite-products .cb-on-sale-slider {
-  background-color: #f5f8f8;
-}
 
 .favorite-products .cb-on-sale-slider .collection-list {
   /* justify-content: flex-end;
@@ -2851,11 +2844,6 @@ a.total-link:visited {
   font-weight: 200;
   margin-top: 0;
   margin-bottom: 26px;
-}
-
-.cb-on-sale-slider .title-wrapper-with-link a {
-  width: 261px;
-
 }
 
 .cb-on-sale-slider .slider-button.slider-button--prev {
@@ -3999,8 +3987,14 @@ footer.footer {
 .footer-block__details-content .list-menu__item--link {
   font-size: 1.2rem !important;
   color: #626b77 !important;
-  padding: 8px 14px !important;
+  padding: 8px 4px !important;
   line-height: 1.2;
+}
+
+@media screen and (min-width: 750px) {
+  .footer-block__details-content .list-menu__item--link {
+    padding: 8px 14px !important;
+  }
 }
 
 .footer-block__details-content .list-menu__item--link:hover {
@@ -7187,8 +7181,6 @@ header.header .header__icons {
 @media screen and (min-width:1406px) {
   .cb-on-sale-slider .full-width.collection-list-wrapper {
     padding-right: 0;
-    padding-top: 80px;
-    padding-bottom: 50px;
   }
 
   .cb-on-sale-slider .title-wrapper-with-link {
@@ -7592,7 +7584,9 @@ header.header .header__icons {
   }
 
   .callout-row-container .page-width {
-    padding: 24px 24px 0;
+    padding-left: 24px;
+    padding-right: 24px;
+    padding-bottom: 0;
   }
 
   .callout-row-container .banner__box {
@@ -9277,14 +9271,7 @@ body .cart-drawer .cart-drawer-collection-slider-items button.slick-arrow {
 
 /* Two Columns Callout With Slider */
 .cb-two-column-callout-slider .slider-section {
-  padding: 30px 0;
   position: relative;
-}
-
-@media screen and (min-width: 750px) {
-  .cb-two-column-callout-slider .slider-section {
-    padding: 60px 0;
-  }
 }
 
 .callout-list__item {

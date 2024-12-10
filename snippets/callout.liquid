@@ -114,16 +114,18 @@
         {%- endif -%}
       {%- else -%}
         {%- if title != blank -%}
-          <a
-            class="button button--primary cta-button"
-            {% if button_url == blank %}
-              role="link" aria-disabled="true"
-            {% else %}
-              href="{{ button_url }}"
-            {% endif %}
-          >
-            {{- title | escape -}}
-          </a>
+          <div class="button-container">
+            <a
+              class="button button--primary cta-button"
+              {% if button_url == blank %}
+                role="link" aria-disabled="true"
+              {% else %}
+                href="{{ button_url }}"
+              {% endif %}
+            >
+              {{- title | escape -}}
+            </a>
+          </div>
         {%- endif -%}
       {%- endif -%}
     </div>

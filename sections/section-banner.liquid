@@ -2,20 +2,6 @@
   "Section Banner"
 {% endcomment %}
 
-{%- style -%}
-  #shopify-section-{{ section.id }}{
-    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
-    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
-  }
-
-  @media screen and (min-width: 750px) {
-    #shopify-section-{{ section.id }} {
-      padding-top: {{ section.settings.padding_top }}px;
-      padding-bottom: {{ section.settings.padding_bottom }}px;
-    }
-  }
-{%- endstyle -%}
-
 {%-
   render 'section-banner',
   heading: section.settings.heading,
@@ -39,7 +25,7 @@
 {
   "name": "Section Banner",
   "tag": "section",
-  "class": "section section-banner",
+  "class": "section-banner",
   "settings": [
     {
       "type": "text",
