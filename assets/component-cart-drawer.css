@@ -19,9 +19,6 @@
   height: 100%;
   width: 40rem;
   max-width: calc(100vw - 3rem);
-  padding: 0 1.5rem;
-  border: 0.1rem solid rgba(var(--color-foreground), 0.2);
-  border-right: 0;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -70,7 +67,7 @@ cart-drawer:not(.is-empty) .cart-drawer__collection {
 
 .drawer__header {
   position: relative;
-  padding: 1.5rem 0;
+  padding: 2.6rem 3rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -81,27 +78,28 @@ cart-drawer:not(.is-empty) .cart-drawer__collection {
 }
 
 .drawer__close {
-  display: inline-block;
-  padding: 0;
-  min-width: 4.4rem;
-  min-height: 4.4rem;
+  display: flex;
+  padding: 10px;
   box-shadow: 0 0 0 0.2rem rgba(var(--color-button), 0);
   position: absolute;
-  top: 10px;
-  right: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  right: 2rem;
   color: rgb(var(--color-foreground));
   background-color: transparent;
   border: none;
   cursor: pointer;
 }
 
-.cart-drawer__warnings .drawer__close {
-  right: 5px;
+.drawer__close svg {
+  height: 14px;
+  width: 14px;
+  color: #3E4856;
+  fill: #3E4856;
 }
 
-.drawer__close svg {
-  height: 2.4rem;
-  width: 2.4rem;
+.cart-drawer__warnings .drawer__close {
+  right: 5px;
 }
 
 .drawer__contents {
@@ -406,4 +404,27 @@ cart-drawer-items::-webkit-scrollbar-track-piece {
   .cart-drawer .cart-item__error {
     margin-left: 0;
   }
+}
+
+.drawer__announcement {
+  text-align: center;
+  padding: 8px 5px;
+}
+
+.drawer__announcement p {
+  margin: 0;
+  font-size: 1.2rem;
+  font-family: Gotham, sans-serif !important;
+  font-weight: 400;
+  letter-spacing: .5px;
+}
+
+.drawer__announcement a {
+  text-decoration: none;
+  color: #fff;
+  border-bottom: 1px solid transparent;
+}
+
+.drawer__announcement a:hover {
+  border-bottom-color: #fff;
 }

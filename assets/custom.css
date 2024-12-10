@@ -8608,26 +8608,11 @@ html {
 /* Cart Drawer */
 
 .cart-drawer .drawer__inner {
-  width: 479px;
-  padding: 24px;
+  width: 511px;
 }
 
 .cart-drawer cart-drawer-items {
   padding-bottom: 10px;
-}
-
-.cart-drawer .drawer__inner .drawer__close {
-  padding: 0;
-  min-width: auto;
-  min-height: auto;
-  top: 8px;
-  right: 8px;
-}
-
-.cart-drawer .drawer__inner .drawer__close svg {
-  height: 16px;
-  width: 16px;
-  color: #3E4856;
 }
 
 .drawer__header_count {
@@ -8644,18 +8629,14 @@ html {
 .cart-drawer .drawer__inner .drawer__header .drawer__heading {
   margin: 0;
   font-family: Gotham;
-  font-size: 10px;
+  font-size: 1.2rem;
   font-style: normal;
-  font-weight: 400;
-  line-height: 120%;
+  font-weight: 500;
+  line-height: normal;
+  letter-spacing: .5px;
   text-transform: uppercase;
-  color: #3e4856;
+  color: #3E4856;
   letter-spacing: 0;
-}
-
-.cart-drawer .drawer__inner .drawer__header {
-  padding-bottom: 20px;
-  padding-top: 0px;
 }
 
 .cart-drawer cart-drawer-items .cart-item-header {
