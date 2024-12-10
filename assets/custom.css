@@ -4003,6 +4003,12 @@ footer.footer {
   line-height: 1.2;
 }
 
+@media screen and (max-width:749px) {
+  .footer-block__details-content .list-menu__item--link {
+    padding: 8px 4px !important;
+  }
+}
+
 .footer-block__details-content .list-menu__item--link:hover {
   text-decoration: none !important;
 }
