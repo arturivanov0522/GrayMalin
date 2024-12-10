@@ -1114,10 +1114,6 @@ html {
   font-size: 2rem;
 }
 
-.banner__box .banner__heading+* {
-  margin-bottom: 0.5rem;
-}
-
 
 /*Product page*/
 .product__info-container>*+* {
@@ -2671,7 +2667,6 @@ img.zoom-img {
 }
 
 .callout-row-container .cta-button {
-  margin: 30px auto;
   text-align: center;
   min-width: 230px;
 }
@@ -3992,8 +3987,14 @@ footer.footer {
 .footer-block__details-content .list-menu__item--link {
   font-size: 1.2rem !important;
   color: #626b77 !important;
-  padding: 8px 14px !important;
+  padding: 8px 4px !important;
   line-height: 1.2;
+}
+
+@media screen and (min-width: 750px) {
+  .footer-block__details-content .list-menu__item--link {
+    padding: 8px 14px !important;
+  }
 }
 
 .footer-block__details-content .list-menu__item--link:hover {

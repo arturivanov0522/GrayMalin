@@ -51,14 +51,16 @@
           {% endif %}
 
           {% if section.settings.button_text != blank %}
-            <a href="{{ section.settings.button_url }}" class="button button--primary">
-              {{ section.settings.button_text }}
-            </a>
+            <div class="button-container">
+              <a href="{{ section.settings.button_url }}" class="button button--primary">
+                {{ section.settings.button_text }}
+              </a>
+            </div>
           {% endif %}
         </div>
       {%- endunless -%}
 
-      <div class="slider-section ">
+      <div class="slider-section">
         <ul
           class="collection-list contains-card contains-card--collection"
           id="Slider-{{ section.id }}"
