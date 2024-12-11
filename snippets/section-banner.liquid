@@ -1,6 +1,7 @@
 {{ 'section-image-banner.css' | asset_url | stylesheet_tag }}
 
 {%- style -%}
+  
   .section-{{ section.id }}-padding {
     padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
     padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
@@ -48,7 +49,7 @@
           widths: widths,
           fetchpriority: fetch_priority
       }}
-    </div>
+    </div> 
 
     {%- if display_mobile_image and mobile_image -%}
         <div class="mobile-img-{{ mobile_image.id | handleize }} mobile__banner banner__media media{% if mobile_image == blank %} placeholder{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
@@ -100,7 +101,6 @@
   {%- endif -%}
 
   <div class="banner__content banner__content--{{ vertical_alignment }}-{{ alignment }} {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
-
     <div class="{% if box_overlay and transparent_fill == false %}box-overlay{% endif %} banner__box content-container content-container--full-width-mobile" style="color: {{ heading_color }}">
       {%- if eyebrow != blank -%}
           <p
