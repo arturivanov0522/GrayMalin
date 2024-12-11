@@ -2,7 +2,7 @@
   <div class="cart-item" id="CartItem-{{ item.index | plus: 1 }}">
     
     <div class="flex">
-      <div style="position:relative;" class="">
+      <div style="position:relative;" class="img-col">
         {%- liquid
           assign arrangement = 'default'
           if item.product.metafields['Photography Data']['Panel Arrangement']
@@ -111,7 +111,7 @@
         {%- endcase -%}
       </div>
 
-      <div class="">
+      <div class="text-col">
         {%- if settings.show_vendor -%}
           <p class="caption-with-letter-spacing">{{ item.product.vendor }}</p>
         {%- endif -%}
