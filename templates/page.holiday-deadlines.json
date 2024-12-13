@@ -17,34 +17,24 @@
         "padding_bottom": 28
       }
     },
-    "hero_banner_wdaRmJ": {
-      "type": "hero-banner",
-      "settings": {
-        "metaobject_sb": "Holiday Order Deadlines",
-        "title": "Holiday Order Deadlines",
-        "heading": "",
-        "show_text_box": true,
-        "heading_color": "#FFFFFF",
-        "button_text": "",
-        "button_url": "",
-        "button_color": "#000000",
-        "default_font_color": "#FFFFFF",
-        "image": "shopify://shop_images/Group_8041.jpg",
-        "display_mobile_image": false,
-        "image_height": "medium",
-        "alignment": "left",
-        "vertical_alignment": "middle",
-        "font_size": "medium",
-        "eyebrow": "Holiday Order Deadlines",
-        "text_style": "caption-with-letter-spacing",
-        "description": "Holiday Order Deadlines",
-        "transparent_fill": false,
-        "box_overlay": false
-      }
-    },
     "grid_blocks_6YYMiC": {
       "type": "grid-blocks",
       "blocks": {
+        "image_overlay_7L8hXR": {
+          "type": "image-overlay",
+          "settings": {
+            "image_overlay_opacity": 0,
+            "image_height": "medium",
+            "show_text_box": true,
+            "box_hover": false,
+            "below_card": false,
+            "caption": "Text",
+            "heading": "Image banner",
+            "text": "",
+            "button_label_1": "Explore Now",
+            "button_link_1": ""
+          }
+        },
         "image_overlay_9Vc9Q8": {
           "type": "image-overlay",
           "settings": {
@@ -62,6 +52,7 @@
         }
       },
       "block_order": [
+        "image_overlay_7L8hXR",
         "image_overlay_9Vc9Q8"
       ],
       "settings": {
@@ -86,7 +77,6 @@
   },
   "order": [
     "main",
-    "hero_banner_wdaRmJ",
     "grid_blocks_6YYMiC"
   ]
 }
