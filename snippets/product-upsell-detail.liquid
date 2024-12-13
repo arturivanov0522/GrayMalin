@@ -1,0 +1,46 @@
+<div class="drawer__upsell-mian-content">
+    
+    <a href="#" class="drawer__upsell-back" onclick="this.closest('.drawer__inner').classList.remove('active')">
+        {% render 'icon-chevron-left' %}
+        <span>Back</span>
+    </a>
+    {% assign first_edition = false %}
+    {% for variant in product.variants %}
+        {% if variant.available && variant.metafields.editions.editionType %}
+            {% assign first_edition = true %}
+        {% endif %}
+    {% endfor %}
+    {% if first_edition %}
+        <div class="first-edition-indicator">
+            {% render 'icon-star' %}
+            <span>First Edition Available</span>
+        </div>
+    {% endif %}
+    <div class="upsell-item-title">
+        <a href="{{ product.url }}" class="product__title">
+            <h2 class="h1">
+                {{ product.title | escape }}
+            </h2>
+        </a>
+    </div>
+    <div class="upsell-item-images">
+        <img src="{{ product.featured_image | img_url: '600x' }}" alt="{{ product.featured_image.alt }}">
+    </div>
+    <div class="upsell-variant-options">
+        {% render 'product-variant-extended',
+            product: product,
+            block: block,
+            product_form_id: product_form_id
+        %}
+    </div>
+    <div class="upsell-item-action">
+        {%- render 'buy-buttons',
+            block: block,
+            product: product,
+            product_form_id: product_form_id,
+            section_id: section.id,
+            show_pickup_availability: true
+        -%}
+    </div>
+    
+</div>
