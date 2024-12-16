@@ -19,6 +19,34 @@
     ]
   },
   {
+    "name": "Announcement Bar (cart)",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_announcement_bar",
+        "label": "Enable announcement bar?",
+        "default": false
+      },
+      {
+        "type": "color",
+        "id": "announcement_bg",
+        "label": "Background color",
+        "default": "#fff"
+      },
+      {
+        "type": "richtext",
+        "id": "announcement_text",
+        "default": "<p>Welcome to our store</p>",
+        "label": "t:sections.announcement-bar.blocks.announcement.settings.text.label"
+      },
+      {
+        "type": "url",
+        "id": "announcement_link",
+        "label": "t:sections.announcement-bar.blocks.announcement.settings.link.label"
+      }
+    ]
+  },
+  {
     "name": "t:settings_schema.global.settings.tracking.label",
     "settings": [
       {
@@ -1692,6 +1720,15 @@
         "label": "Discount calculator values",
         "placeholder": "150-299: 10%\n300-500: 20%",
         "info": "Each value split by \"|\". Format: Min-Max: Discount"
+      },
+      {
+        "type": "header",
+        "content": "Rebuy Widget"
+      },
+      {
+        "type": "text",
+        "id": "rebuy_cart_widget",
+        "label": "Rebuy Cart Widget ID"
       },
       {
         "type": "header",

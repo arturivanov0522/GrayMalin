@@ -1,0 +1,56 @@
+<div class="drawer__upsell-mian-content product-frame">
+    
+    <a href="#" class="drawer__upsell-back" onclick="this.closest('.drawer__inner').classList.remove('active')">
+        {% render 'icon-chevron-left' %}
+        <span>Back</span>
+    </a>
+    {% assign first_edition = false %}
+    {% for variant in product.variants %}
+        {% if variant.available && variant.metafields.editions.editionType %}
+            {% assign first_edition = true %}
+        {% endif %}
+    {% endfor %}
+    {% if first_edition %}
+        <div class="first-edition-indicator">
+            {% render 'icon-star' %}
+            <span>First Edition Available</span>
+        </div>
+    {% endif %}
+    <div class="upsell-item-title">
+        <a href="{{ product.url }}" class="product__title">
+            <h2 class="h1">
+                {{ product.title | escape }}
+            </h2>
+        </a>
+    </div>
+    <div class="upsell-item-images">
+        {% assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' %}
+        {% render 'product-media-frames-cart', variant_images: variant_images %}
+    </div>
+    <div class="upsell-variant-options">
+        {% render 'product-variant-extended-cart',
+            product: product,
+            block: block,
+            product_form_id: 'product-form-cart-drawer'
+        %}
+    </div>
+    <div class="upsell-item-action">
+        {%- render 'buy-buttons',
+            block: block,
+            product: product,
+            product_form_id: 'product-form-cart-drawer',
+            section_id: 'cart-drawer',
+            show_pickup_availability: true
+        -%}
+    </div>
+    <div
+        class="no-js-hidden hidden price-cart-drawer"
+        id="price-cart-drawer"
+        role="status"
+        style="display: none;"
+        {{ block.shopify_attributes }}
+    >
+    {%- render 'price', product: product, use_variant: true, show_badges: true, price_class: 'price--large' -%}
+    </div>
+    
+</div>
