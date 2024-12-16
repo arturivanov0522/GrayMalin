@@ -9535,11 +9535,6 @@ div.cart-drawer .rebuy-button {
   flex-basis: 30%;
 }
 
-@media (max-width: 768px) {
-  .drawer__upsell-mian-content .frame-option .option-name {
-    flex-basis: 41%;
-  }  
-}
 
 .drawer__upsell-mian-content .frame-option .edition {
   font-style: normal !important;
@@ -9570,4 +9565,44 @@ div.cart-drawer .rebuy-button {
   padding: 1px;
   border-radius: 0;
   height: 0;
+}
+
+.upsell-item-title .product__title h2 {
+  font-size: 24px;
+  line-height: 28px;
+}
+
+@media (max-width: 768px) {
+  .drawer__upsell-mian-content .frame-option .option-name {
+    flex-basis: 41%;
+  }  
+
+  .cart-drawer .widget-type-product, .cart-drawer .widget-type-cart {
+    padding: 24px;
+  }
+
+  div.cart-drawer .rebuy-product-info {
+    font-size: 10px !important;
+  }
+
+  .drawer__upsell-main {
+    top: 89px;
+  }
+
+  .drawer__upsell-mian-content {
+    padding: 64px 24px!important;
+  }
+
+  .upsell-item-title .product__title h2 {
+    font-size: 22px;
+    line-height: 26px;
+  }
+
+  .cart-drawer .rebuy-product-block:nth-child(2) {
+    padding-left: 8px !important;
+  }
+
+  .cart-drawer .rebuy-product-block:first-child {
+    padding-right: 8px !important;
+  }
 }
