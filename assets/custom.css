@@ -9449,6 +9449,11 @@ div.cart-drawer .rebuy-product-actions {
   margin-top: 0 !important;  
 }
 
+.drawer__header {
+  background: white;
+  z-index: 3;
+}
+
 div.cart-drawer .rebuy-button {
   border: 1px solid #3E4856;
   background: transparent;
@@ -9468,7 +9473,7 @@ div.cart-drawer .rebuy-button {
 
 .drawer__upsell-main {
   position: absolute;
-  top: 100px;
+  top: 66px;
   left: 0;
   bottom: 0;
   right: 0;
@@ -9628,6 +9633,10 @@ div.cart-drawer .rebuy-button {
   line-height: 28px;
 }
 
+.drawer__upsell-mian-content .slick-dots li button:before {
+  content: none;
+}
+
 @media (max-width: 768px) {
   .drawer__upsell-mian-content .frame-option .option-name {
     flex-basis: 41%;
@@ -9642,7 +9651,7 @@ div.cart-drawer .rebuy-button {
   }
 
   .drawer__upsell-main {
-    top: 89px;
+    top: 48px;
   }
 
   .drawer__upsell-mian-content {
