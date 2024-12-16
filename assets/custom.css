@@ -9323,12 +9323,14 @@ body .cart-drawer .cart-drawer-collection-slider-items button.slick-arrow {
   text-transform: uppercase;
 }
 
-.cart-drawer .widget-type-product { 
+.cart-drawer .widget-type-product,
+.cart-drawer .widget-type-cart  { 
   padding: 32px;
   background-color: #E8EEF0 !important;
 }
 
-.cart-drawer .widget-type-product .primary-title {
+.cart-drawer .widget-type-product .primary-title,
+.cart-drawer .widget-type-cart .primary-title {
   font-size: 16px !important;
   font-family: var(--font-body-family);
   font-weight: 500;
@@ -9452,7 +9454,7 @@ div.cart-drawer .rebuy-button {
 
 .drawer__upsell-mian-content {
   overflow: auto;
-  padding: 40px 32px;
+  padding: 40px 32px !important;
   height: 100%;
 }
 
@@ -9461,7 +9463,8 @@ div.cart-drawer .rebuy-button {
 }
 
 .upsell-variant-options {
-  margin: 24px 0;
+  margin-top: 36px;
+  margin-bottom: 24px;
 }
 
 .drawer__upsell-back svg {
@@ -9478,6 +9481,8 @@ div.cart-drawer .rebuy-button {
   align-items: center;
   text-decoration: none;
   color: #3E4856;
+  top: 10px;
+  position: absolute;
 }
 
 .first-edition-indicator {
@@ -9487,4 +9492,76 @@ div.cart-drawer .rebuy-button {
   align-items: center;
   gap: 4px;
   margin-top: 16px;
+}
+
+.drawer__upsell-mian-content .js-cb-framing-swatch-container .option-title {
+  display: none !important;
+}
+
+.drawer__upsell-mian-content .option-color-label .form__label {
+  font-weight: 500;
+  margin-bottom: 0 !important;
+}
+
+.drawer__upsell-mian-content .option-color-label {
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.drawer__upsell-mian-content .option-framing.product-form__input {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.drawer__upsell-mian-content .design-tip {
+  display: none;
+}
+
+.drawer__upsell-mian-content .size-and-more {
+  flex-grow: 1;
+  text-align: right;
+  color: #3E4856;
+  font-weight: 500;
+  font-size: 12px;
+}
+
+.drawer__upsell-mian-content .frame-option {
+  border-radius: 6px !important;
+}
+
+.drawer__upsell-mian-content .frame-option .option-name {
+  flex-basis: 30%;
+}
+
+.drawer__upsell-mian-content .frame-option .edition {
+  font-style: normal !important;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.drawer__upsell-mian-content fieldset input {
+  display: none;
+}
+
+.drawer__upsell-mian-content .thumbnails-container {
+  display: none;
+}
+
+.drawer__upsell-mian-content .slick-dots {
+  display: flex;
+}
+
+.drawer__upsell-mian-content .main-product-gallery .slick-dots li {
+  flex-grow: 1;
+  margin: 0;
+}
+
+.drawer__upsell-mian-content .main-product-gallery .slick-dots li button {
+  width: 100%;
+  padding: 1px;
+  border-radius: 0;
+  height: 0;
 }
