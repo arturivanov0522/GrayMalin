@@ -91,10 +91,10 @@ function initSlider() {
 
 function cartDrawerQuickView(productHandle) {
     const upsellMainContent = document.querySelector('.drawer__upsell-main');
-    const scrollingContent = document.querySelector('.drawer__inner');
+    const quickShopDrawer = document.querySelector('.quickshop-drawer');
     const currentItemHandle = upsellMainContent.dataset.handle;
     if(productHandle === currentItemHandle) {
-        scrollingContent.classList.add('active');
+        quickShopDrawer.classList.add('active');
     } else {
         fetch(`/products/${productHandle}?view=card-upsell`)
             .then((response) => response.text())
@@ -103,7 +103,7 @@ function cartDrawerQuickView(productHandle) {
             console.log(responseHTML);
             
             upsellMainContent.innerHTML = responseHTML.querySelector('.drawer__upsell-main').innerHTML;
-            scrollingContent.classList.add('active');
+            quickShopDrawer.classList.add('active');
             upsellMainContent.setAttribute('data-handle', productHandle);
 
 
