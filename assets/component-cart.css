@@ -245,6 +245,7 @@ cart-items {
 .discount-calculator progress {
   display: block;
   width: 100%;
+  max-width: 310px;
   height: 4px;
   -webkit-appearance: none;
   -moz-appearance: none;
@@ -253,6 +254,8 @@ cart-items {
   border: none;
   background-color: rgba(255,255,255,.6);
   margin-top: 12px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .discount-calculator progress::-webkit-progress-bar {
