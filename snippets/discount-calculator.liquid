@@ -1,26 +1,30 @@
 <div class="discount-calculator" id="discountCalc">
-
   {%- if settings.discount_calculator_single and settings.single_discount_threshold != blank -%}
-    {%- assign free_shipping_threshold_split = settings.single_discount_threshold | split: ':'  -%}
+    {%- assign free_shipping_threshold_split = settings.single_discount_threshold | split: ':' -%}
     {%- assign free_shipping_threshold = free_shipping_threshold_split | first | times: 1 -%}
     {%- assign free_shipping_threshold_text = free_shipping_threshold_split | last -%}
     {%- assign cart_total = cart.total_price | times: 0.01 -%}
     {%- assign percentage_progress = cart_total | divided_by: free_shipping_threshold | times: 100 -%}
-      {% if cart_total > free_shipping_threshold %}
-        <p>You've unlocked {{ free_shipping_threshold_text}}</p>
-      {% else %}
-        <p>Spend ${{ free_shipping_threshold | minus: cart_total | append: '0' }} more to unlock {{ free_shipping_threshold_text }}</p>
-        <progress
-          id="discountCalculatorProgress"
-          value="{{percentage_progress}}"
-          max="100"
-        >
-          {{ percentage_progress }}%
-        </progress>
-      {% endif %}
+    {% if cart_total > free_shipping_threshold %}
+      <p>You've unlocked {{ free_shipping_threshold_text }}</p>
+    {% else %}
+      {% assign remaining_amount = free_shipping_threshold | minus: cart_total | round: 2 | append: '' %}
+      {% assign splited_string = remaining_amount | split: '.' %}
+      {% assign decimal_count = splited_string[1] | size %}
+      <p>
+        Spend ${{ remaining_amount }}{% if decimal_count == 1 %}0{% elsif splited_string[1] == blank %}00{% endif %} more to unlock
+        {{ free_shipping_threshold_text }}
+      </p>
+      <progress
+        id="discountCalculatorProgress"
+        value="{{percentage_progress}}"
+        max="100"
+      >
+        {{ percentage_progress }}%
+      </progress>
+    {% endif %}
 
   {%- else -%}
-
     {%- assign values = settings.discount_calculator_values | split: '|' -%}
     {%- assign cart_total_original = cart.original_total_price | times: 0.01 -%}
     {%- assign cart_total = cart.total_price | times: 0.01 -%}
@@ -71,7 +75,6 @@
         {{ progress_value }}%
       </progress>
     {% endif %}
-
   {% endif %}
 
 </div>
