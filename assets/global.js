@@ -974,21 +974,34 @@ class VariantSelects extends HTMLElement {
     this.removeErrorMessage();
     this.updateVariantStatuses();
 
+    console.log('debug variant', this.currentVariant);
+    console.log('debug this', this);
+    this.updateSelectedOptionValue();
+
     if (!this.currentVariant) {
       this.toggleAddButton(true, '', true);
       this.setUnavailable();
     } else {
       this.updateMedia();
-      this.updateURL();
       this.updateVariantInput();
       this.renderProductInfo();
-      this.updateShareUrl();
+      if(this.dataset.section !== 'cart-drawer') {
+        this.updateURL();      
+        this.updateShareUrl();
+      }
     } 
     
     this.updateLineItemProperties();    
     this.updateVariantDisplayProperty()    
   }
 
+  updateSelectedOptionValue() {
+    const optionLabel = this.querySelector('.option-color-label .option-title');
+    console.log('debug', optionLabel);
+    if(optionLabel) {
+      optionLabel.innerHTML = this.currentVariant.option2
+    }
+  }
   updateVariantDisplayProperty() {
     const variantDisplay = document.getElementById('variant-display');
     if(!variantDisplay) return;    
@@ -1140,16 +1153,24 @@ class VariantSelects extends HTMLElement {
 
   renderProductInfo() {
     const requestedVariantId = this.currentVariant.id;
+    console.log('debug section id', this);
+    console.log('debug section id', this.dataset.section);
     const sectionId = this.dataset.originalSection ? this.dataset.originalSection : this.dataset.section;
 
     document.querySelectorAll('.js-cb-framing-swatch-container label').forEach(function (el) {
       el.classList.remove('pseudo-checked-swatch');
     });
 
+    let fetchUrl =  `${this.dataset.url}?variant=${requestedVariantId}&section_id=${
+      this.dataset.originalSection ? this.dataset.originalSection : this.dataset.section
+    }`
+
+    if(this.dataset.section === 'cart-drawer') {
+      fetchUrl = `${this.dataset.url}?variant=${requestedVariantId}&view=cart-upsell`
+    }
+
     fetch(
-      `${this.dataset.url}?variant=${requestedVariantId}&section_id=${
-        this.dataset.originalSection ? this.dataset.originalSection : this.dataset.section
-      }`
+     fetchUrl
     )
       .then((response) => response.text())
       .then((responseText) => {
@@ -1288,7 +1309,9 @@ class VariantSelects extends HTMLElement {
 
         if (inventoryDestination) inventoryDestination.classList.toggle('hidden', inventorySource.innerText === '');
 
-        const addButtonUpdated = html.getElementById(`ProductSubmitButton-${sectionId}`);
+        const addButtonUpdated = html.querySelector('.product-form__submit');
+        console.log('debug add button', addButtonUpdated);
+        console.log('debug addbutton selector', `ProductSubmitButton-${sectionId}`)
         this.toggleAddButton(
           addButtonUpdated ? addButtonUpdated.hasAttribute('disabled') : true,
           window.variantStrings.soldOut
@@ -1364,7 +1387,10 @@ class VariantSelects extends HTMLElement {
   }
 
   toggleAddButton(disable = true, text, modifyClass = true) {
+    console.log('debug section', this.dataset.section);
     const productForm = document.getElementById(`product-form-${this.dataset.section}`);
+    console.log('debug productForm', productForm);
+
     if (!productForm) return;
     const addButton = productForm.querySelector('[name="add"]');
     const addButtonText = productForm.querySelector('[name="add"] > span');

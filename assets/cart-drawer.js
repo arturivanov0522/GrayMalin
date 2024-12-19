@@ -51,6 +51,7 @@ class CartDrawer extends HTMLElement {
     this.classList.remove('active');
     removeTrapFocus(this.activeElement);
     document.body.classList.remove('overflow-hidden');
+    document.querySelector('.drawer__inner').classList.remove('active');
   }
 
   setSummaryAccessibility(cartDrawerNote) {
