@@ -64,7 +64,14 @@
               {%- assign opt_name = 'Select Final Frame Sizes' -%}
             {%- endif -%}
           {% endif %}
-          <legend class="form__label">Step {{ product.options.size | minus: forloop.index0 }}: {{ opt_name }}</legend>
+          <div class="option-color-label">
+            <legend class="form__label">{{ opt_name }}{% unless option.name == 'Print Size' %}:{% endunless %}</legend>
+            {% unless option.name == 'Print Size' %}
+              <span class="option-title">{{ product.selected_or_first_available_variant.option2 }}</span>
+            {% else %}
+              <a href="{{ product.url }}" class="size-and-more">SIZING & MORE</a>
+            {% endunless %}
+          </div>
           {% render 'product-options-extended', product: product, option: option, block: block %}
         </fieldset>
       {%- endif -%}

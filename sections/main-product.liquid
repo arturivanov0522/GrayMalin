@@ -141,6 +141,19 @@
         >
           {%- assign product_form_id = 'product-form-' | append: section.id -%}
 
+          {% assign first_edition = false %}
+          {% for variant in product.variants %}
+              {% if variant.available and variant.metafields.editions.editionType %}
+                  {% assign first_edition = true %}
+              {% endif %}
+          {% endfor %}
+          {% if first_edition %}
+              <div class="first-edition-indicator">
+                  {% render 'icon-star' %}
+                  <span>First Edition Available</span>
+              </div>
+          {% endif %}
+
           {%- for block in section.blocks -%}
             {%- case block.type -%}
               {%- when '@app' -%}
@@ -174,7 +187,7 @@
                 {% endif %}
               {%- when 'price' -%}
                 <div
-                  class="no-js-hidden price-{{ section.id }}"
+                  class="no-js-hidden price-{{ section.id }} product-main-price"
                   id="price-{{ section.id }}"
                   role="status"
                   {{ block.shopify_attributes }}
@@ -378,13 +391,37 @@
                     </div>
                   {% endif %}
               {% endif %}
+                
               {%- when 'description' -%}
                 {%- if product.description != blank -%}
-                  <h4 class="product__description_heading">{{ block.settings.des_title }}</h4>
-                  <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
-                    {{ product.description }}
+                  <div class="product__description-wrap">
+                    <h4 class="product__description_heading">{{ block.settings.des_title }}</h4>
+                    {% assign letter_limit = block.settings.letter_limit | plus: 0 %}
+                    {% assign short_description = product.description | truncate: letter_limit %}
+                    {% if short_description == product.description %}
+                      <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
+                        {{ product.description }}
+                      </div>
+                    {% else %}
+                      <div class="product__description product__description__short rte quick-add-hidden" {{ block.shopify_attributes }}>
+                        <span>
+                        {{ short_description }}
+                        </span>
+                        <span data-read-more>Read More</span>
+                      </div>
+                      <div class="product__description product__description__long rte quick-add-hidden" style="display: none;" {{ block.shopify_attributes }}>
+                        <span>
+                        {{ product.description }}
+                        </span>
+                        <span data-read-less>Read Less</span>
+                      </div>
+                    {% endif %}
+                    
+                    
                   </div>
                 {%- endif -%}
+              {% when 'gray_touch' %}
+                {{ shop.metaobjects.product_information_module['general-photography-module']['product_information_content'] | metafield_tag }}
               {%- when 'sku' -%}
                 <p
                   class="product__sku no-js-hidden{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}{% if product.selected_or_first_available_variant.sku.size == 0 %} visibility-hidden{% endif %}"
@@ -723,6 +760,29 @@
                     show_pickup_availability: true
                   -%}
                 {% endif %}
+              {% when 'value_prop' %}
+                <div class="value-props">
+                  {% if block.settings.icon_html_1 and block.settings.text_1 %}
+                    <div class="value-prop-item">
+                      <div class="value-prop-item__icon">{{ block.settings.icon_html_1 }}</div>
+                      <div class="value-prop-item__text">{{ block.settings.text_1 }}</div>
+                    </div>
+                  {% endif %}
+                  
+                  {% if block.settings.icon_html_2 and block.settings.text_2 %}
+                    <div class="value-prop-item">
+                      <div class="value-prop-item__icon">{{ block.settings.icon_html_2 }}</div>
+                      <div class="value-prop-item__text">{{ block.settings.text_2 }}</div>
+                    </div>
+                  {% endif %}
+                  
+                  {% if block.settings.icon_html_3 and block.settings.text_3 %}
+                    <div class="value-prop-item">
+                      <div class="value-prop-item__icon">{{ block.settings.icon_html_3 }}</div>
+                      <div class="value-prop-item__text">{{ block.settings.text_3 }}</div>
+                    </div>
+                  {% endif %}
+                </div>
               {%- when 'rating' -%}
                 {%- if product.metafields.reviews.rating.value != blank -%}
                   {% liquid
@@ -961,6 +1021,24 @@
 
     <script>
       document.addEventListener('DOMContentLoaded', function () {
+        const readMore = document.querySelector('[data-read-more]');
+        const readLess = document.querySelector('[data-read-less]');
+        if(readMore) {
+          console.log('herehere');
+          readMore.addEventListener('click', function(e){
+            const shortDescription = document.querySelector('.product__description__short');
+            const longDescription = document.querySelector('.product__description__long');
+            shortDescription.style.display = 'none';
+            longDescription.style.display = 'block';
+          })
+
+          readLess.addEventListener('click', function(e){
+            const shortDescription = document.querySelector('.product__description__short');
+            const longDescription = document.querySelector('.product__description__long');
+            shortDescription.style.display = 'block';
+            longDescription.style.display = 'none';
+          })
+        }
         function isIE() {
           const ua = window.navigator.userAgent;
           const msie = ua.indexOf('MSIE ');
@@ -983,6 +1061,8 @@
         document.querySelector('#Variants-{{ section.id }}').addEventListener('change', function (event) {
           hiddenInput.value = event.currentTarget.value;
         });
+
+        
       });
     </script>
 
@@ -1061,6 +1141,53 @@
   "blocks": [
     {
       "type": "@app"
+    },
+    {
+      "type": "value_prop",
+      "name": "Value Prop",
+      "settings": [
+        {
+          "type": "html",
+          "id": "icon_html_1",
+          "label": "Icon HTML 1"
+        },
+        {
+          "type": "text",
+          "id": "text_1",
+          "label": "Text 1"
+        },
+        {
+          "type": "html",
+          "id": "icon_html_2",
+          "label": "Icon HTML 2"
+        },
+        {
+          "type": "text",
+          "id": "text_2",
+          "label": "Text 2"
+        },
+        {
+          "type": "html",
+          "id": "icon_html_3",
+          "label": "Icon HTML 3"
+        },
+        {
+          "type": "text",
+          "id": "text_3",
+          "label": "Text 3"
+        }
+      ]
+    },
+    {
+      "type": "gray_touch",
+      "name": "Gray's Touch",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        }
+      ]
     },
     {
       "type": "pre-order",
@@ -1280,6 +1407,12 @@
           "id": "des_title",
           "default": "PRODUCT INFORMATION:",
           "label": "Heading"
+        },
+        {
+          "type": "text",
+          "id": "letter_limit",
+          "label": "Letter Limit",
+          "default": "100"
         }
       ]
     },
