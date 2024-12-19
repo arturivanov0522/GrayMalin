@@ -9687,3 +9687,8 @@ function removeImageLoadingAnimation(image) {
     imageWrapper.removeAttribute('data-image-loading-animation');
   }
 }
+
+function cartDrawerQuickView(product, widget) {
+  console.log(product);
+  console.log(widget);
+}

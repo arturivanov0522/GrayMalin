@@ -80,149 +80,124 @@
           {% render 'icon-close' %}
         </button>
       </div>
+      <div class="drawer__upsell-main" data-handle="">
+        {% assign product = all_products['the-glamour-girl'] %}
+        {% render 'product-upsell-detail', product: product %}
+      </div>
+      <div class="drawer__scrolling-content">
+        <div class="scoll-content-wrap">
 
-      {% comment %} Discount calculator {% endcomment %}
-      {%- if settings.show_discount_calculator and settings.discount_calculator_values != '' -%}
-        {% render 'discount-calculator', cart: cart %}
-      {%- endif -%}
+          {% comment %} Discount calculator {% endcomment %}
+          {%- if settings.show_discount_calculator and settings.discount_calculator_values != '' -%}
+            {% render 'discount-calculator', cart: cart %}
+          {%- endif -%}
 
-      <cart-drawer-items {% if cart == empty %}class="is-empty"{% endif %}>
-        <form action="{{ routes.cart_url }}" id="CartDrawer-Form" class="cart__contents" method="post">
-          <div id="CartDrawer-CartItems" class="js-contents">
+          <cart-drawer-items {% if cart == empty %}class="is-empty"{% endif %}>
+            <form action="{{ routes.cart_url }}" id="CartDrawer-Form" class="cart__contents" method="post">
+              <div id="CartDrawer-CartItems" class="js-contents">
 
-            {%- if cart != empty -%}
-              <div class="cart-drawer-items-wrap">
-                {%- for item in cart.items -%}
-                  {{ item.tags }}
-                  {%- render 'cart-item-drawer', item: item -%}
-                {%- endfor -%}
+                {%- if cart != empty -%}
+                  <div class="cart-drawer-items-wrap">
+                    {%- for item in cart.items -%}
+                      {{ item.tags }}
+                      {%- render 'cart-item-drawer', item: item -%}
+                    {%- endfor -%}
+                  </div>
+                {%- endif -%}
+
+                <p id="CartDrawer-LiveRegionText" class="visually-hidden" role="status"></p>
+                <p id="CartDrawer-LineItemStatus" class="visually-hidden" aria-hidden="true" role="status">{{ 'accessibility.loading' | t }}</p>
               </div>
+              <div id="CartDrawer-CartErrors" role="alert"></div>
+            </form>
+            
+          </cart-drawer-items>
+
+          <div class="drawer__footer">
+            {%- if settings.show_cart_note -%}
+              <details id="Details-CartDrawer">
+                <summary>
+                  <span class="summary__title">
+                    {{ 'sections.cart.note' | t }}
+                    {% render 'icon-caret' %}
+                  </span>
+                </summary>
+                <cart-note class="cart__note field">
+                  <label class="visually-hidden" for="CartDrawer-Note">{{ 'sections.cart.note' | t }}</label>
+                  <textarea id="CartDrawer-Note" class="text-area text-area--resize-vertical field__input" name="note" placeholder="{{ 'sections.cart.note' | t }}">{{ cart.note }}</textarea>
+                </cart-note>
+              </details>
             {%- endif -%}
 
-            <p id="CartDrawer-LiveRegionText" class="visually-hidden" role="status"></p>
-            <p id="CartDrawer-LineItemStatus" class="visually-hidden" aria-hidden="true" role="status">{{ 'accessibility.loading' | t }}</p>
-          </div>
-          <div id="CartDrawer-CartErrors" role="alert"></div>
-        </form>
-        {%- unless cart == empty -%}
-          <div class="drawer__collection_slider">
-            {%- if settings.cart_drawer_collection != blank -%}
-              <div class="cart-drawer__collection">
-                {% assign collection_handle = settings.cart_drawer_collection %}
-                {% assign collection = collections[collection_handle] %}
-                <div class="cart-drawer-collection-detail">
-                  <div class="cart-drawer-collection-title">More {{ collection.title }}</div>
-                  <div class="cart-drawer-collection-link">
-                    <button type="button" class="slider-button-drawer slider-drawer-button--prev" name="previous" aria-label="Slide left">
-                      <svg aria-hidden="true" focusable="false" class="icon icon-caret" viewBox="0 0 10 6">
-                        <path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z" fill="currentColor"></path>
-                      </svg>               
-                    </button>
-                    <button type="button" class="slider-button-drawer slider-drawer-button--next" name="next" aria-label="Slide right">
-                      <svg aria-hidden="true" focusable="false" class="icon icon-caret" viewBox="0 0 10 6">
-                        <path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z" fill="currentColor"></path>
-                      </svg>
-                    </button>
-                  </div>
-                </div>
-                {% if collection %}
-                  <div class="cart-drawer-collection-slider-items cart-drawer-collection-slider">
-                    {% for product in collection.products limit: 5 %}
-                      <div class="cart-drawer-collection-slider-inner-item">
-                        <div class="cart-drawer-collection-group">
-                          <img src="{{ product.featured_image | img_url: 'master' }}" alt="{{ product.title }}">
-                          <h2>{{ product.title }}</h2>
-                          <div class="cart-drawer-collection-product-price">{{ product.price | money }}</div>
-                        </div>
-                        <form class="add-to-cart-form" id="add-to-cart-form-{{ product.id }}">
-                          <input type="hidden" name="id" value="{{ product.variants.first.id }}"> <!-- Ensure this is the correct variant ID -->
-                          <button type="button" class="btn btn-primary add-to-cart-btn" data-product-id="{{ product.id }}">Add to Bag</button>
-                        </form>                  
-                      </div>
-                    {% endfor %}
-                  </div>
+            <!-- Start blocks -->
+            <!-- Subtotals -->
+            <div class="cart-drawer__footer" {{ block.shopify_attributes }}> 
+              <div class="totals" role="status">
+                <div class="totals__total cart-font-accent">{{ 'sections.cart.estimated_total' | t }}</div>
+                <p class="totals__total-value cart-font-accent">{{ cart.total_price | money_with_currency }}</p>
+              </div>
+
+              <div>
+                <small class="tax-note caption-large rte">
+                  {%- if cart.taxes_included and shop.shipping_policy.body != blank -%}
+                    {{ 'sections.cart.taxes_included_and_shipping_policy_html' | t: link: shop.shipping_policy.url }}
+                  {%- elsif cart.taxes_included -%}
+                    {{ 'sections.cart.taxes_included_but_shipping_at_checkout' | t }}
+                  {%- elsif shop.shipping_policy.body != blank -%}
+                    {{ 'sections.cart.taxes_and_shipping_policy_at_checkout_html' | t: link: shop.shipping_policy.url }}
+                  {%- else -%}
+                    {{ 'sections.cart.taxes_and_shipping_at_checkout' | t }}
+                  {%- endif -%}
+                </small>
+
+                {% if settings.enable_cart_footer_message %}
+                  <small class="free-framing-note">
+                    {{ settings.cart_footer_message }}
+                  </small>
                 {% endif %}
               </div>
-            {%- endif -%}
-          </div>
-        {%- endunless -%}
-      </cart-drawer-items>
 
-      <div class="drawer__footer">
-        {%- if settings.show_cart_note -%}
-          <details id="Details-CartDrawer">
-            <summary>
-              <span class="summary__title">
-                {{ 'sections.cart.note' | t }}
-                {% render 'icon-caret' %}
-              </span>
-            </summary>
-            <cart-note class="cart__note field">
-              <label class="visually-hidden" for="CartDrawer-Note">{{ 'sections.cart.note' | t }}</label>
-              <textarea id="CartDrawer-Note" class="text-area text-area--resize-vertical field__input" name="note" placeholder="{{ 'sections.cart.note' | t }}">{{ cart.note }}</textarea>
-            </cart-note>
-          </details>
-        {%- endif -%}
+              <div>
+                {%- if cart.cart_level_discount_applications.size > 0 -%}
+                  <ul class="discounts list-unstyled" role="list" aria-label="{{ 'customer.order.discount' | t }}">
+                    {%- for discount in cart.cart_level_discount_applications -%}
+                      <li class="discounts__discount discounts__discount--end">
+                        {% unless settings.cart_type == "drawer" %}
+                          {%- render 'icon-discount' -%}
+                        {% endunless %}
+                        {{ discount.title }}
+                        (-{{ discount.total_allocated_amount | money }})
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+              </div>
 
-        <!-- Start blocks -->
-        <!-- Subtotals -->
-        <div class="cart-drawer__footer" {{ block.shopify_attributes }}> 
-          <div class="totals" role="status">
-            <div class="totals__total cart-font-accent">{{ 'sections.cart.estimated_total' | t }}</div>
-            <p class="totals__total-value cart-font-accent">{{ cart.total_price | money_with_currency }}</p>
-          </div>
+            </div>
 
-          <div>
-            <small class="tax-note caption-large rte">
-              {%- if cart.taxes_included and shop.shipping_policy.body != blank -%}
-                {{ 'sections.cart.taxes_included_and_shipping_policy_html' | t: link: shop.shipping_policy.url }}
-              {%- elsif cart.taxes_included -%}
-                {{ 'sections.cart.taxes_included_but_shipping_at_checkout' | t }}
-              {%- elsif shop.shipping_policy.body != blank -%}
-                {{ 'sections.cart.taxes_and_shipping_policy_at_checkout_html' | t: link: shop.shipping_policy.url }}
-              {%- else -%}
-                {{ 'sections.cart.taxes_and_shipping_at_checkout' | t }}
-              {%- endif -%}
-            </small>
+            <!-- CTAs -->
+            <div class="cart__ctas" {{ block.shopify_attributes }}>
+              <noscript>
+                <button type="submit" class="cart__update-button button button--secondary" form="CartDrawer-Form">
+                  {{ 'sections.cart.update' | t }}
+                </button>
+              </noscript>
 
-            {% if settings.enable_cart_footer_message %}
-              <small class="free-framing-note">
-                {{ settings.cart_footer_message }}
-              </small>
-            {% endif %}
+              <button type="submit" id="CartDrawer-Checkout" class="cart__checkout-button button" name="checkout" form="CartDrawer-Form" {% if cart == empty %}disabled{% endif %}>
+                {{ 'sections.cart.checkout' | t }}
+              </button>
+            </div>
           </div>
 
-          <div>
-            {%- if cart.cart_level_discount_applications.size > 0 -%}
-              <ul class="discounts list-unstyled" role="list" aria-label="{{ 'customer.order.discount' | t }}">
-                {%- for discount in cart.cart_level_discount_applications -%}
-                  <li class="discounts__discount discounts__discount--end">
-                    {% unless settings.cart_type == "drawer" %}
-                      {%- render 'icon-discount' -%}
-                    {% endunless %}
-                    {{ discount.title }}
-                    (-{{ discount.total_allocated_amount | money }})
-                  </li>
-                {%- endfor -%}
-              </ul>
-            {%- endif -%}
-          </div>
+          
+          
 
+          {% if settings.rebuy_cart_widget %}
+            
+            {% render 'rebuy-custom-template' %}
+          {% endif %}
+          </div>
         </div>
-
-        <!-- CTAs -->
-        <div class="cart__ctas" {{ block.shopify_attributes }}>
-          <noscript>
-            <button type="submit" class="cart__update-button button button--secondary" form="CartDrawer-Form">
-              {{ 'sections.cart.update' | t }}
-            </button>
-          </noscript>
-
-          <button type="submit" id="CartDrawer-Checkout" class="cart__checkout-button button" name="checkout" form="CartDrawer-Form" {% if cart == empty %}disabled{% endif %}>
-            {{ 'sections.cart.checkout' | t }}
-          </button>
-        </div>
-      </div>
     </div>
     
   </div>
