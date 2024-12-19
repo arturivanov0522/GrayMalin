@@ -8,8 +8,11 @@
     {% if cart_total > free_shipping_threshold %}
       <p>You've unlocked {{ free_shipping_threshold_text }}</p>
     {% else %}
+      {% assign remaining_amount = free_shipping_threshold | minus: cart_total | round: 2 | append: '' %}
+      {% assign splited_string = remaining_amount | split: '.' %}
+      {% assign decimal_count = splited_string[1] | size %}
       <p>
-        Spend ${{ free_shipping_threshold | minus: cart_total | round: 2 }} more to unlock
+        Spend ${{ remaining_amount }}{% if decimal_count == 1 %}0{% elsif splited_string[1] == blank %}00{% endif %} more to unlock
         {{ free_shipping_threshold_text }}
       </p>
       <progress
