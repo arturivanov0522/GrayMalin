@@ -1203,9 +1203,6 @@ html {
   text-align: right;
 }
 
-.product-form__input input[type=radio]+label.frame-option .option-name .name {
-  margin-bottom: 10px;
-}
 
 .product-form__input input[type=radio]+label.frame-option .option-name .name,
 .product-form__input input[type=radio]+label.frame-option .option-price {
@@ -8605,7 +8602,8 @@ html {
 
 /* Cart Drawer */
 
-.cart-drawer .drawer__inner {
+.cart-drawer .drawer__inner,
+.quickshop-drawer .drawer__inner {
   width: 511px;
 }
 
@@ -9417,24 +9415,13 @@ div.cart-drawer .rebuy-button {
 
 .drawer__upsell-main {
   position: absolute;
-  top: 66px;
+  top: 0;
   left: 0;
   bottom: 0;
   right: 0;
   background: white;
   z-index: 2;
-  transform: translateX(100%);
-  transition: .3s all ease;
   border-top: 1px solid #ccc;
-}
-
-.drawer__inner.active .drawer__scrolling-content {
-  overflow: hidden;
-}
-
-.drawer__inner.active
-.drawer__upsell-main {
-  transform: none;
 }
 
 .upsell-item-title {
@@ -9459,7 +9446,7 @@ div.cart-drawer .rebuy-button {
 
 .drawer__upsell-mian-content {
   overflow: auto;
-  padding: 40px 32px !important;
+  padding: 60px 32px 40px !important;
   height: 100%;
 }
 
@@ -9486,8 +9473,7 @@ div.cart-drawer .rebuy-button {
   align-items: center;
   text-decoration: none;
   color: #3E4856;
-  top: 10px;
-  position: absolute;
+  margin-top: -20px;
 }
 
 .first-edition-indicator {
@@ -9594,10 +9580,7 @@ div.cart-drawer .rebuy-button {
     font-size: 10px !important;
   }
 
-  .drawer__upsell-main {
-    top: 48px;
-  }
-
+ 
   .drawer__upsell-mian-content {
     padding: 64px 24px!important;
   }
@@ -9614,4 +9597,16 @@ div.cart-drawer .rebuy-button {
   .cart-drawer .rebuy-product-block:first-child {
     padding-right: 8px !important;
   }
+}
+
+.product-form__input input[type=radio]+label.frame-option {
+  flex-direction: column;
+  gap: 16px;
+}
+
+.product-form__input input[type=radio]+label.frame-option .first-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
 }
