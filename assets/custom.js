@@ -769,3 +769,34 @@
 
 
 })(jQuery)
+
+
+$(document).on('click', function (){
+  if($('.variant_picer-container').hasClass('active')) {
+    $('body').css({ overflow : 'hidden'});
+    if(window.screen.width >= 750) {
+      $('#MainContent').css({zIndex : 5});
+    }else {
+      $('#MainContent').css({zIndex : 0});
+    }
+
+  }else if(!$('.variant_picer-container').hasClass('active')) {
+    $('body').css({ overflow : 'scroll'});
+    if(window.screen.width >= 750) {
+      $('#MainContent').css({zIndex : 0});
+    }else {
+      $('#MainContent').css({zIndex : 0});
+    }
+  }
+})
+
+$(document).ready(function(){
+  $('.size-and-more-detail-popup-close-tab-button a').on('click', function (event) {
+    event.preventDefault();
+    $('.size-and-more-detail-popup-close-tab-button').removeClass('active');
+    $('.size-and-more-detail-tab-item').removeClass('active');
+
+    $(this).parent().addClass('active')
+    $(`.size-and-more-detail-tab-item.${$(this).attr('target')}`).addClass('active');
+  });
+})

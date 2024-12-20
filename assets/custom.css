@@ -9472,3 +9472,319 @@ fieldset input {
   text-decoration: underline;
   cursor: pointer;
 }
+
+/* Related Product Bundle Style Start */
+
+.related-product-bundle {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px 0;
+}
+
+.related-product-bundle-title {
+  font-family: var(--font-heading-family);
+  font-size: 22px;
+  font-weight: 300;
+  letter-spacing: 0.6px;
+  color: #2E5C7C;
+  text-align: center;
+}
+
+.related-product-bundle-products {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 0;
+}
+
+.related-product-bundle-product {
+  display: flex;
+}
+
+.related-product-bundle-product img {
+  width: 100%;
+  /* padding: 6px; */
+  /* box-shadow: 0 0 20px rgba(0, 0, 0, 0.3); */
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+.related-product-bundle-button {
+  display: flex;
+  justify-content: center;
+}
+
+.related-product-bundle-button a {
+  display: block;
+  padding: 15px 35px;
+  font-size: 14px;
+  letter-spacing: 0.02rem;
+  color: #fff;
+  background-color: #2E5C7C;
+  font-family: inherit;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 30px;
+}
+
+/* Related Product Bundle Style End */
+
+/* Gray Banner Style Start */
+
+.gray-banner-container {
+  padding: 48px 0;
+  position: relative;
+}
+
+.gray-banner-title-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.gray-banner-title-wrapper .gray-banner-title {
+  font-size: 36px;
+  font-family: var(--font-heading-family);
+  color: #2E5C7C;
+  font-weight: 300;
+  text-align: center;
+}
+
+.gray-banner-image img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.gray-banner-container {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.gray-banner-overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+@media (max-width : 1280px) {
+  .gray-banner-title-wrapper .gray-banner-title {
+    font-size: 22px;
+  }
+}
+
+/* Gray Banner Style End */
+
+/* Size And More Detail Style Start */
+
+
+.variant_picer-container.active .size-and-more-datail-popup-wrapper {
+  visibility: visible;
+}
+
+.variant_picer-container .size-and-more-datail-popup-wrapper {
+  visibility: hidden;  
+}
+
+.size-and-more-datail-popup-wrapper {
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100%;
+  display: flex;
+  justify-content: flex-end;
+  background-color: #3e485680;
+}
+
+.size-and-more-detail-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  z-index: 100;
+}
+
+.size-and-more-detail-popup-inner {
+  width: 850px;
+  min-width: 350px;
+  height: 100%;
+  background-color: white;
+  z-index: 200;
+  transform: translateX(100%);
+  transition: .5s;
+  padding-top: 48px !important;
+  padding-bottom: 48px !important;
+  display: flex;
+  flex-direction: column;
+}
+
+.variant_picer-container.active .size-and-more-detail-popup-inner {
+  transform: none;
+}
+
+.size-and-more-detail-popup-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #CCCCCC;
+  margin-bottom: 48px;
+}
+
+.size-and-more-detail-popup-close-button {
+  display: flex;
+  cursor: pointer;
+  margin: 0 0;
+}
+
+.size-and-more-detail-popup-close-tab-buttons-group {
+  display: flex;
+  gap: 32px;
+  margin: auto;
+}
+
+.size-and-more-detail-popup-close-tab-button a {
+  display: block;
+  text-transform: capitalize;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+  color: #3E4856;
+  white-space: nowrap;
+  font-family: inherit;
+}
+
+.size-and-more-detail-popup-close-tab-button.active a {
+  color: #3E4856;
+  opacity: 0.5;
+}
+
+.size-and-more-detail-popup-body {
+  overflow-y: scroll;
+}
+
+.size-and-more-detail-popup-body::-webkit-scrollbar-thumb {
+  background-color: gray;
+  width: 5px;
+  border-radius: 10px;
+}
+
+.size-and-more-detail-popup-body::-webkit-scrollbar {
+  width: 5px;
+  background-color: transparent;
+}
+
+.size-and-more-detail-edition-img-zoom-in {
+  height: 360px;
+  overflow: hidden;
+}
+
+.size-and-more-detail-edition-img-zoom-in img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.size-and-more-detail-edition-img{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 0;
+}
+.size-and-more-detail-edition-img img{
+  width: 80%;
+}
+
+.size-and-more-detail-tab-item {
+  display: none;
+}
+
+.size-and-more-detail-tab-item.active {
+  display: block;
+}
+
+.size-and-more-detail-tab-item.frames-sizes.active {
+  display: grid;
+}
+
+.size-and-more-detail-tab-item.frames-sizes {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-row-gap: 48px;
+  grid-column-gap: 64px;
+}
+
+.card-item-info-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.size-and-more-detail-tab-item-card .card-item-image-wrapper {
+  display: flex;
+  margin-bottom: 16px;
+}
+
+.size-and-more-detail-tab-item-card .card-item-image-wrapper img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.card-item-info-size {
+  font-weight: 500;
+  font-size: 12px;
+  font-family: "Gotham";
+  color: #3d4856;
+}
+
+.card-item-info-size-group, .card-item-info-design-tip {
+  font-size: 12px;
+  color: #3E4856;
+  font-weight: 300;
+}
+
+@media (max-width : 750px) {
+  .size-and-more-detail-tab-item.frames-sizes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .size-and-more-detail-popup-header {
+    margin-bottom: 32px;
+  }
+
+  .size-and-more-detail-popup-close-tab-buttons-group {
+    justify-content: space-between;
+    gap: 0;
+    width: 100%;
+  }
+
+  .size-and-more-detail-edition-img-zoom-in {
+    height: 176px;
+  }
+  
+  .size-and-more-detail-edition-img {
+    padding: 32px 0;
+  }
+
+  .size-and-more-detail-popup-inner {
+    padding-top: 140px !important;
+  }
+
+  .size-and-more-detail-popup-close-button svg {
+    width: 23px;
+  }
+
+  .size-and-more-detail-popup-close-button {
+    margin: 15px 0;
+  }
+  
+}
+
+/* Size And More Detail Style End */
