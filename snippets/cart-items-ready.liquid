@@ -1,4 +1,4 @@
-<div class="cart-item-header">
+{% comment %} <div class="cart-item-header">
     <h2 class="cart-item-title">
         {% if settings.cart_type == "drawer" %}
             Ready To Ship
@@ -8,7 +8,7 @@
     </h2>
     <div class="rte">
         <span>{{ note }}</span>
-        {% comment %}tooltip{% endcomment %}
+        
         <div class="hint-block">
             <div class="hint" data-hint="cart-item-ready">?</div>
         </div>
@@ -16,7 +16,7 @@
             {{ tooltip }}
         </div>
     </div>
-</div>
+</div> {% endcomment %}
 
 <table class="cart-items">
 
@@ -48,7 +48,8 @@
             {%- continue -%}
         {%- endunless -%}
 
-        {%- render 'cart-item-item', item: item, is_ready: true -%}
+        {% comment %} {%- render 'cart-item-item', item: item, is_ready: true -%} {% endcomment %}
+        {%- render 'cart-item-drawer', item: item, is_ready: true, note: note, tooltip: tooltip -%}
     {%- endfor -%}
     </tbody>
 </table>
