@@ -1765,6 +1765,20 @@ html {
   cursor: pointer;
 }
 
+.cart-item__ship-status .hint {
+  width: auto;
+  height: auto;
+  border: none;
+  border-radius: 0;
+  line-height: 1.2rem;
+  text-align: left;
+  border-bottom: 1px solid currentColor;
+}
+
+.cart-item__ship-status .hint:hover {
+  background: transparent;
+}
+
 .hint-description.hint-hovered {
   display: block;
 }
