@@ -699,45 +699,103 @@
                 {% render 'share-button', block: block, share_link: share_url %}
 
               {%- when 'variant_picker' -%}
-                {% if template == 'product.pre-order' %}
-                  {% if product.metafields.graymalin.preorder_amazon_link.value != blank
-                    or product.metafields.graymalin.preorder_indigo_link.value != blank
-                    or product.metafields.graymalin.preorder_booksoup_link.value != blank
-                    or product.metafields.graymalin.preorder_barnesandnoble_link.value != blank
-                    or product.metafields.graymaliln.preorder_barnesandnoble_link.value != blank
-                    or product.metafields.graymalin.preorder_waterstones_link.value != blank
-                    or product.metafields.graymalin.preorder_book_depository_link.value != blank
-                    or product.metafields.graymalin.preorder_booktopia_link.value != blank
-                    or product.metafields.graymalin.preorder_bam_link.value != blank
-                  %}
+                <div class="variant_picer-container">
+                  {% if template == 'product.pre-order' %}
+                    {% if product.metafields.graymalin.preorder_amazon_link.value != blank
+                      or product.metafields.graymalin.preorder_indigo_link.value != blank
+                      or product.metafields.graymalin.preorder_booksoup_link.value != blank
+                      or product.metafields.graymalin.preorder_barnesandnoble_link.value != blank
+                      or product.metafields.graymaliln.preorder_barnesandnoble_link.value != blank
+                      or product.metafields.graymalin.preorder_waterstones_link.value != blank
+                      or product.metafields.graymalin.preorder_book_depository_link.value != blank
+                      or product.metafields.graymalin.preorder_booktopia_link.value != blank
+                      or product.metafields.graymalin.preorder_bam_link.value != blank
+                    %}
+                    {% endif %}
+                  {% else %}
+                    {%- if product.metafields.graymalin.pdp_announcement_bar and section.settings.enable_pdp_announcement -%}
+                      <div class="flag-sale">
+                        {{ product.metafields.graymalin.pdp_announcement_bar.value.text_content }}
+                      </div>
+                    {%- endif -%}
+
+                    {%- if product.selected_or_first_available_variant.price < product.selected_or_first_available_variant.compare_at_price and section.settings.enable_pdp_announcement-%}
+                      {% unless product.metafields.graymalin.pdp_announcement_bar.value %}
+                        <div class="flag-sale">ON SALE</div>
+                      {% endunless %}
+                    {%- endif -%}
+
+                    {%- if is_framing -%}
+                      {% render 'product-variant-extended',
+                        product: product,
+                        block: block,
+                        product_form_id: product_form_id
+                      %}
+                    {%- else -%}
+                      {% render 'product-variant-picker',
+                        product: product,
+                        block: block,
+                        product_form_id: product_form_id
+                      %}
+                    {%- endif -%}
                   {% endif %}
-                {% else %}
-                  {%- if product.metafields.graymalin.pdp_announcement_bar and section.settings.enable_pdp_announcement -%}
-                    <div class="flag-sale">
-                      {{ product.metafields.graymalin.pdp_announcement_bar.value.text_content }}
+                  <div class="size-and-more-datail-popup-wrapper">
+                    <div class="size-and-more-detail-popup-inner product product-section">
+                      <div class="size-and-more-detail-popup-header">
+                        <div class="size-and-more-detail-popup-close-button" onclick="this.closest('.variant_picer-container').classList.remove('active')">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 19 19" fill="none">
+                            <path d="M1.11719 18.3281C1.0625 18.2656 1.02344 18.1953 1 18.1172C0.976562 18.0469 0.976562 17.9727 1 17.8945C1.02344 17.8164 1.0625 17.75 1.11719 17.6953L9.23828 9.5625L1.11719 1.44141C1.0625 1.37891 1.02344 1.30859 1 1.23047C0.984375 1.15234 0.984375 1.07812 1 1.00781C1.02344 0.929687 1.0625 0.863281 1.11719 0.808594C1.17969 0.746094 1.24609 0.707031 1.31641 0.691406C1.39453 0.667969 1.47266 0.667969 1.55078 0.691406C1.62891 0.707031 1.69922 0.746094 1.76172 0.808594L9.89453 8.92969L18.0156 0.808594C18.0703 0.746094 18.1367 0.707031 18.2148 0.691406C18.293 0.667969 18.3672 0.667969 18.4375 0.691406C18.5156 0.707031 18.5859 0.746094 18.6484 0.808594C18.7109 0.863281 18.75 0.929687 18.7656 1.00781C18.7891 1.07812 18.7891 1.15234 18.7656 1.23047C18.75 1.30859 18.7109 1.37891 18.6484 1.44141L10.5273 9.5625L18.6484 17.6953C18.7109 17.75 18.75 17.8164 18.7656 17.8945C18.7891 17.9727 18.7891 18.0469 18.7656 18.1172C18.75 18.1953 18.7109 18.2656 18.6484 18.3281C18.5859 18.3906 18.5156 18.4297 18.4375 18.4453C18.3672 18.4688 18.293 18.4688 18.2148 18.4453C18.1367 18.4219 18.0703 18.3828 18.0156 18.3281L9.89453 10.207L1.76172 18.3281C1.69922 18.3828 1.62891 18.4219 1.55078 18.4453C1.48047 18.4688 1.40625 18.4688 1.32812 18.4453C1.25 18.4219 1.17969 18.3828 1.11719 18.3281Z" fill="#3E4856"/>
+                          </svg>
+                        </div>
+                        <div class="size-and-more-detail-popup-close-tab-buttons-group">
+                          <div class="size-and-more-detail-popup-close-tab-button active">
+                            <a href="javascript:" target="frames-sizes">Frames & Sizes</a>
+                          </div>
+                          <div class="size-and-more-detail-popup-close-tab-button">
+                            <a href="javascript:" target="authenticity-editions">Authenticity & Editions</a>
+                          </div>
+                          <div class="size-and-more-detail-popup-close-tab-button">
+                            <a href="javascript:" target="shipping" >Shipping</a>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="size-and-more-detail-popup-body">
+                        <div class="size-and-more-detail-tab-item frames-sizes active">
+                          {% for item in (0..4) %}
+                            <div class="size-and-more-detail-tab-item-card">
+                              <div class="card-item-image-wrapper">
+                                <img src="{{ product.featured_image |  img_url: 'master' }}" width="" height="" alt="">
+                              </div>
+                              <div class="card-item-info-wrapper">
+                                <div class="card-item-info-size">SMALL</div>
+                                <div class="card-item-info-size-group">
+                                  <div class="card-item-info-print-size">Print size: 14.5" x 20"</div>
+                                  <div class="card-item-info-final-size">Final Framed Size: 19" x 24.5"</div>
+                                </div>
+                                <div class="card-item-info-design-tip">Design Tip: Medium is perfect over a desk or bar cart</div>
+                              </div>
+                            </div>
+                          {% endfor %}
+                        </div>
+                        <div class="size-and-more-detail-tab-item authenticity-editions ">
+                          <div class="size-and-more-detail-edition-img-zoom-in">
+                            <img src="{{ product.metafields.custom.authenticity_editions.value.edition_image_zoom_in |  img_url: 'master' }}" width="" height="" alt="">
+                          </div>
+                          <div class="size-and-more-detail-edition-img">
+                            <img src="{{ product.metafields.custom.authenticity_editions.value.edition_image |  img_url: 'master' }}" width="" height="" alt="">
+                          </div>
+                          <div class="size-and-more-detail-edition-description">
+                            {{ product.metafields.custom.authenticity_editions.value.edition_description |  metafield_tag }}
+                          </div>
+                        </div>
+                        <div class="size-and-more-detail-tab-item shipping">
+                            {{ product.metafields.custom.shipping_returns |  metafield_tag }}
+                        </div>
+                      </div>
                     </div>
-                  {%- endif -%}
-
-                  {%- if product.selected_or_first_available_variant.price < product.selected_or_first_available_variant.compare_at_price and section.settings.enable_pdp_announcement-%}
-                    {% unless product.metafields.graymalin.pdp_announcement_bar.value %}
-                      <div class="flag-sale">ON SALE</div>
-                    {% endunless %}
-                  {%- endif -%}
-
-                  {%- if is_framing -%}
-                    {% render 'product-variant-extended',
-                      product: product,
-                      block: block,
-                      product_form_id: product_form_id
-                    %}
-                  {%- else -%}
-                    {% render 'product-variant-picker',
-                      product: product,
-                      block: block,
-                      product_form_id: product_form_id
-                    %}
-                  {%- endif -%}
-                {% endif %}
+                    <div class="size-and-more-detail-overlay" onclick="this.closest('.variant_picer-container').classList.remove('active')"><span></span></div>
+                  </div>
+                </div>
               {%- when 'buy_buttons' -%}
                 {% if template == 'product.pre-order' %}
                   {% if product.metafields.graymalin.preorder_amazon_link.value != blank
@@ -956,7 +1014,27 @@
                 </product-recommendations>
               {%- when 'icon-with-text' -%}
                 {% render 'icon-with-text', block: block %}
-            {%- endcase -%}
+              {%- when 'related-product' -%}
+                {% if product.metafields.custom.related_products != blank %}
+                  <div class="related-product-bundle">
+                    <div class="related-product-bundle-title">
+                      {{ product.metafields.custom.related_products.value.title }}
+                    </div>
+                    <div class="related-product-bundle-products">
+                      {% for related_product in product.metafields.custom.related_products.value.products.value %}
+                        <a href="{{ related_product.url }}" class="related-product-bundle-product">
+                          <div class="related-product-bundle-product-img">
+                            <img src="{{ related_product.featured_image |  img_url: 'master' }}" width="" height="" alt="">
+                          </div>  
+                        </a>
+                      {% endfor %}
+                    </div>
+                    <div class="related-product-bundle-button">
+                      <a href="{{ product.metafields.custom.related_products.value.button_url }}">{{ product.metafields.custom.related_products.value.button_title }}</a>
+                    </div>
+                  </div>
+                {% endif %}
+              {%- endcase -%}
           {%- endfor -%}
           <a
             href="#"
@@ -2570,6 +2648,10 @@
           "info": "t:sections.main-product.blocks.icon_with_text.settings.heading.info"
         }
       ]
+    },
+    {
+      "type": "related-product",
+      "name": "Related Product",
     }
   ],
   "settings": [
