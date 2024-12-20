@@ -1272,7 +1272,7 @@ html {
   margin-right: 0;
 }
 
-.slide-wall-preview {
+.slide-wall-preview, .size-guide-image {
   background-image: url('bench-v1.webp');
   background-size: cover;
   background-repeat: no-repeat;
@@ -9655,19 +9655,16 @@ fieldset input {
   text-decoration: none;
   font-size: 12px;
   font-weight: 500;
-  color: #3E4856;
   white-space: nowrap;
   font-family: inherit;
-}
-
-.size-and-more-detail-popup-close-tab-button.active a {
   color: #3E4856;
   opacity: 0.5;
 }
 
-.size-and-more-detail-popup-body {
-  overflow-y: scroll;
+.size-and-more-detail-popup-close-tab-button.active a {
+  opacity: 1;  
 }
+
 
 .size-and-more-detail-popup-body::-webkit-scrollbar-thumb {
   background-color: gray;
@@ -9728,12 +9725,35 @@ fieldset input {
 .size-and-more-detail-tab-item-card .card-item-image-wrapper {
   display: flex;
   margin-bottom: 16px;
+  position: relative;
+  height: auto;
 }
 
 .size-and-more-detail-tab-item-card .card-item-image-wrapper img {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -80%);
+}
+
+.size-guide-small {
+  width: 12.4%;
+}
+
+.size-guide-medium {
+  width: 20%;
+}
+
+.size-guide-large {
+  width: 26.4%;
+}
+
+.size-guide-x-large {
+  width: 33.2%;
+}
+
+.size-guide-oversize {
+  width: 40%;
 }
 
 .card-item-info-size {
@@ -9747,6 +9767,10 @@ fieldset input {
   font-size: 12px;
   color: #3E4856;
   font-weight: 300;
+}
+
+.size-and-more-detail-popup-body {
+  overflow-y: scroll;
 }
 
 @media (max-width : 750px) {
@@ -9788,3 +9812,79 @@ fieldset input {
 }
 
 /* Size And More Detail Style End */
+
+.product__info-wrapper .rebuy-widget-container .primary-title {
+  font-family: var(--font-heading-family);
+  font-size: 22px;
+  font-weight: 300;
+  letter-spacing: .6px;
+  color: #2e5c7c;
+  text-align: center;
+}
+
+.product__info-wrapper .rebuy-widget-container .powered-by-rebuy {
+  display: none !important;
+}
+
+.recently-viewed-products {
+  background: #E8EEF0;
+}
+
+div.recently-viewed-products .rebuy-widget .primary-title {
+  margin: 18px 0;
+  text-align: left;
+  font-size: 24px;
+  font-family: var(--font-heading-family);
+  color: var(--dark-blue);
+}
+
+div.recently-viewed-products .rebuy-widget .rebuy-product-grid {
+  padding: 30px 0px;
+}
+
+div.recently-viewed-products .rebuy-widget .rebuy-product-block {
+  background-color: #fff;
+  border-radius: 0;
+  padding: 0;
+  width: 25% !important;
+  margin-right: 2%;
+}
+
+
+div.recently-viewed-products .rebuy-widget .rebuy-product-media {
+  position: relative;
+  padding-bottom: 100%;
+}
+
+div.recently-viewed-products .rebuy-widget .rebuy-product-media img {
+  position: absolute;
+  left: 10%;
+  top: 10%;
+  width: 80%;
+  height: 80%;
+}
+
+div.recently-viewed-products .rebuy-widget .rebuy-product-title {
+  font-family: var(--font-body-family);
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--dark-gray);
+  margin-top: 0;
+}
+
+div.recently-viewed-products .rebuy-widget .rebuy-product-info {
+  text-align: left;
+  padding: 0 16px 20px;
+}
+
+div.recently-viewed-products .rebuy-widget .rebuy-product-price {
+  display: none;
+}
+
+div.recently-viewed-products .rebuy-widget .rebuy-product-actions {
+  display: none;
+}
+
+.powered-by-rebuy {
+  display: none !important;
+}

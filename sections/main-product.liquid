@@ -761,21 +761,71 @@
                       </div>
                       <div class="size-and-more-detail-popup-body">
                         <div class="size-and-more-detail-tab-item frames-sizes active">
-                          {% for item in (0..4) %}
-                            <div class="size-and-more-detail-tab-item-card">
-                              <div class="card-item-image-wrapper">
-                                <img src="{{ product.featured_image |  img_url: 'master' }}" width="" height="" alt="">
-                              </div>
-                              <div class="card-item-info-wrapper">
-                                <div class="card-item-info-size">SMALL</div>
-                                <div class="card-item-info-size-group">
-                                  <div class="card-item-info-print-size">Print size: 14.5" x 20"</div>
-                                  <div class="card-item-info-final-size">Final Framed Size: 19" x 24.5"</div>
-                                </div>
-                                <div class="card-item-info-design-tip">Design Tip: Medium is perfect over a desk or bar cart</div>
-                              </div>
+                          <div class="size-and-more-detail-tab-item-card">
+                            <div class="card-item-image-wrapper size-guide-image">
+                              <img class="size-guide-small" src="{{ product.featured_image |  img_url: 'master' }}" width="" height="" alt="">
                             </div>
-                          {% endfor %}
+                            <div class="card-item-info-wrapper">
+                              <div class="card-item-info-size">SMALL</div>
+                              <div class="card-item-info-size-group">
+                                <div class="card-item-info-print-size">Print size: 11.5" x 17"</div>
+                                <div class="card-item-info-final-size">Final Framed Size: 15.5" x 21"</div>
+                              </div>
+                              <div class="card-item-info-design-tip">Design Tip: Small is perfect for a bathroom or gallery wall</div>
+                            </div>
+                          </div>
+                          <div class="size-and-more-detail-tab-item-card">
+                            <div class="card-item-image-wrapper size-guide-image">
+                              <img class="size-guide-medium" src="{{ product.featured_image |  img_url: 'master' }}" width="" height="" alt="">
+                            </div>
+                            <div class="card-item-info-wrapper">
+                              <div class="card-item-info-size">MEDIUM</div>
+                              <div class="card-item-info-size-group">
+                                <div class="card-item-info-print-size">Print size: 18" x 27"</div>
+                                <div class="card-item-info-final-size">Final Framed Size: 22" x 31"</div>
+                              </div>
+                              <div class="card-item-info-design-tip">Design Tip: Medium is perfect over a desk or bar cart</div>
+                            </div>
+                          </div>
+                          <div class="size-and-more-detail-tab-item-card">
+                            <div class="card-item-image-wrapper size-guide-image">
+                              <img class="size-guide-large" src="{{ product.featured_image |  img_url: 'master' }}" width="" height="" alt="">
+                            </div>
+                            <div class="card-item-info-wrapper">
+                              <div class="card-item-info-size">LARGE</div>
+                              <div class="card-item-info-size-group">
+                                <div class="card-item-info-print-size">Print size: 24" x 36"</div>
+                                <div class="card-item-info-final-size">Final Framed Size: 29.5" x 41.5"</div>
+                              </div>
+                              <div class="card-item-info-design-tip">Design Tip: Large is perfect above a dresser or crib</div>
+                            </div>
+                          </div>
+                          <div class="size-and-more-detail-tab-item-card">
+                            <div class="card-item-image-wrapper size-guide-image">
+                              <img class="size-guide-x-large" src="{{ product.featured_image |  img_url: 'master' }}" width="" height="" alt="">
+                            </div>
+                            <div class="card-item-info-wrapper">
+                              <div class="card-item-info-size">X-LARGE</div>
+                              <div class="card-item-info-size-group">
+                                <div class="card-item-info-print-size">Print size: 30" x 45"</div>
+                                <div class="card-item-info-final-size">Final Framed Size: 35.5" x 50.5"</div>
+                              </div>
+                              <div class="card-item-info-design-tip">Design Tip: X-Large is perfect above a dresser or crib</div>
+                            </div>
+                          </div>
+                          <div class="size-and-more-detail-tab-item-card">
+                            <div class="card-item-image-wrapper size-guide-image">
+                              <img class="size-guide-oversize" src="{{ product.featured_image |  img_url: 'master' }}" width="" height="" alt="">
+                            </div>
+                            <div class="card-item-info-wrapper">
+                              <div class="card-item-info-size">OVERSIZED</div>
+                              <div class="card-item-info-size-group">
+                                <div class="card-item-info-print-size">Print size: 36" x 54"</div>
+                                <div class="card-item-info-final-size">Final Framed Size: 43" x 61"</div>
+                              </div>
+                              <div class="card-item-info-design-tip">Design Tip: Oversized completes a dining or living room</div>
+                            </div>
+                          </div>
                         </div>
                         <div class="size-and-more-detail-tab-item authenticity-editions ">
                           {%  if product.metafields.custom.authenticity_editions != blank %} 
@@ -795,7 +845,7 @@
                           {% endif %}
                         </div>
                         <div class="size-and-more-detail-tab-item shipping">
-                            {{ product.metafields.custom.shipping_returns |  metafield_tag }}
+                          {{ shop.metaobjects.product_information_module['general-photography-module']['shipping_policy_content'] | metafield_tag }}
                         </div>
                       </div>
                     </div>
@@ -1021,24 +1071,28 @@
               {%- when 'icon-with-text' -%}
                 {% render 'icon-with-text', block: block %}
               {%- when 'related-product' -%}
-                {% if product.metafields.custom.related_products != blank %}
-                  <div class="related-product-bundle">
-                    <div class="related-product-bundle-title">
-                      {{ product.metafields.custom.related_products.value.title }}
+                {%  if block.settings.rebuy_widget_id != blank and block.settings.rebuy_widget_id != '' %}
+                  <div data-rebuy-id="{{ block.settings.rebuy_widget_id }}" data-rebuy-shopify-product-ids="{{ product.id }}"></div>
+                {% else %}                
+                  {% if product.metafields.custom.related_products != blank %}
+                    <div class="related-product-bundle">
+                      <div class="related-product-bundle-title">
+                        {{ product.metafields.custom.related_products.value.title }}
+                      </div>
+                      <div class="related-product-bundle-products">
+                        {% for related_product in product.metafields.custom.related_products.value.products.value %}
+                          <a href="{{ related_product.url }}" class="related-product-bundle-product">
+                            <div class="related-product-bundle-product-img">
+                              <img src="{{ related_product.featured_image |  img_url: 'master' }}" width="" height="" alt="">
+                            </div>  
+                          </a>
+                        {% endfor %}
+                      </div>
+                      <div class="related-product-bundle-button">
+                        <a href="{{ product.metafields.custom.related_products.value.button_url }}">{{ product.metafields.custom.related_products.value.button_title }}</a>
+                      </div>
                     </div>
-                    <div class="related-product-bundle-products">
-                      {% for related_product in product.metafields.custom.related_products.value.products.value %}
-                        <a href="{{ related_product.url }}" class="related-product-bundle-product">
-                          <div class="related-product-bundle-product-img">
-                            <img src="{{ related_product.featured_image |  img_url: 'master' }}" width="" height="" alt="">
-                          </div>  
-                        </a>
-                      {% endfor %}
-                    </div>
-                    <div class="related-product-bundle-button">
-                      <a href="{{ product.metafields.custom.related_products.value.button_url }}">{{ product.metafields.custom.related_products.value.button_title }}</a>
-                    </div>
-                  </div>
+                  {% endif %}
                 {% endif %}
               {%- endcase -%}
           {%- endfor -%}
@@ -2658,6 +2712,13 @@
     {
       "type": "related-product",
       "name": "Related Product",
+      "settings": [
+        {
+          "id": "rebuy_widget_id",
+          "type": "text",
+          "label": "Rebuy Widget ID"
+        }
+      ]
     }
   ],
   "settings": [

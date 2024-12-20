@@ -7,7 +7,7 @@
  * made to this file may be overwritten.
  * ------------------------------------------------------------
  */
-{
+ {
   "sections": {
     "main": {
       "type": "main-product",
@@ -63,6 +63,12 @@
           "settings": {
             "title": ""
           }
+        },
+        "related_product_KPewWj": {
+          "type": "related-product",
+          "settings": {
+            "rebuy_widget_id": ""
+          }
         }
       },
       "block_order": [
@@ -73,7 +79,8 @@
         "pre_order_GPPtdW",
         "value_prop_reEq7B",
         "description_ADxwdh",
-        "gray_touch_AN6n7H"
+        "gray_touch_AN6n7H",
+        "related_product_KPewWj"
       ],
       "settings": {
         "enable_pdp_announcement": true,
@@ -91,8 +98,19 @@
         "padding_bottom": 12
       }
     },
+    "custom_gray_banner_P9748w": {
+      "type": "custom-gray-banner",
+      "settings": {}
+    },
+    "rebuy_recent_products_iVinrC": {
+      "type": "rebuy-recent-products",
+      "settings": {
+        "rebuy_widget_id": "182517"
+      }
+    },
     "product-tabs": {
       "type": "product-tabs",
+      "disabled": true,
       "settings": {}
     },
     "custom_liquid_7geipN": {
@@ -146,6 +164,7 @@
         "item_zVFdPW",
         "item_4t6jbY"
       ],
+      "disabled": true,
       "settings": {
         "headline": "THE",
         "headline2": "GRAY MALIN Difference",
@@ -240,6 +259,7 @@
         "featured_collection_Ny6WTr",
         "featured_collection_fTPyGz"
       ],
+      "disabled": true,
       "settings": {
         "title": "Explore our <em>favorite</em> products.",
         "heading_size": "h2",
@@ -252,14 +272,34 @@
         "padding_top": 36,
         "padding_bottom": 36
       }
+    },
+    "1734712476f5bf2a33": {
+      "type": "apps",
+      "blocks": {
+        "yotpo_product_reviews_reviews_PxtUKz": {
+          "type": "shopify://apps/yotpo-product-reviews/blocks/reviews/eb7dfd7d-db44-4334-bc49-c893b51b36cf",
+          "settings": {
+            "product": "{{product}}"
+          }
+        }
+      },
+      "block_order": [
+        "yotpo_product_reviews_reviews_PxtUKz"
+      ],
+      "settings": {
+        "include_margins": true
+      }
     }
   },
   "order": [
     "main",
+    "custom_gray_banner_P9748w",
+    "rebuy_recent_products_iVinrC",
     "product-tabs",
     "custom_liquid_7geipN",
     "the-graymalin-difference",
     "related-products",
-    "favorite_products_NiycMf"
+    "favorite_products_NiycMf",
+    "1734712476f5bf2a33"
   ]
 }

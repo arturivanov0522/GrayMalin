@@ -1,33 +1,37 @@
+{% assign section = shop.metaobjects['pdp_custom_banner']['photography-custom-banner'] %}
+{% assign show_section = false %}
+{% if product.tags contains section.product_tag_to_assign %}
+  {% assign show_section = true %}
+{% endif %}
+{% for collection in product.collections %}
+  {% if collection.id == section.collection_to_assign.value.id %}
+    {% assign show_section = true %}
+  {% endif %}
+{% endfor %}
+{% if product.id == section.product_to_assign.value.id %}
+  {% assign show_section = true %}
+{% endif %}
+
+{% if show_section %}
 <div class="gray-banner-container">
     <div class="gray-banner-title-wrapper">
         <div class="gray-banner-title">
-            {{ section.settings.banner_title }}
+            {{ section.banner_title }}
         </div>
     </div>
     <div class="gray-banner-image-wrapper">
         <div class="gray-banner-image">
-            <img src="{{ section.settings.banner_img |  img_url: 'master'}}" width="" height="" alt="">
+            <img src="{{ section.banner_image |  img_url: 'master'}}" width="" height="" alt="">
         </div>
     </div>
     <div class="gray-banner-overlay"><div></div></div>
 </div>
+{% endif %}
 
 {% schema %}
     {
         "name": "Gray Banner",
-        "class": "product product-section",
-        "settings": [
-            {
-              "type": "text",
-              "id": "banner_title",
-              "label": "Title"
-            },
-            {
-              "type": "image_picker",
-              "id": "banner_img",
-              "label": "Image"
-            }
-        ],
+        "class": "product product-section",        
         "presets": [
           {
             "name": "Custom Gray Banner",
