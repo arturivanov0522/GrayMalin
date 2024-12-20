@@ -778,15 +778,21 @@
                           {% endfor %}
                         </div>
                         <div class="size-and-more-detail-tab-item authenticity-editions ">
-                          <div class="size-and-more-detail-edition-img-zoom-in">
-                            <img src="{{ product.metafields.custom.authenticity_editions.value.edition_image_zoom_in |  img_url: 'master' }}" width="" height="" alt="">
-                          </div>
-                          <div class="size-and-more-detail-edition-img">
-                            <img src="{{ product.metafields.custom.authenticity_editions.value.edition_image |  img_url: 'master' }}" width="" height="" alt="">
-                          </div>
-                          <div class="size-and-more-detail-edition-description">
-                            {{ product.metafields.custom.authenticity_editions.value.edition_description |  metafield_tag }}
-                          </div>
+                          {%  if product.metafields.custom.authenticity_editions != blank %} 
+                            {%  if product.metafields.custom.authenticity_editions.value.edition_image_zoom_in != blank %}  
+                              <div class="size-and-more-detail-edition-img-zoom-in">
+                                <img src="{{ product.metafields.custom.authenticity_editions.value.edition_image_zoom_in |  img_url: 'master' }}" width="" height="" alt="">
+                              </div>
+                            {% endif %}
+                            {%  if product.metafields.custom.authenticity_editions.value.edition_image != blank %}  
+                              <div class="size-and-more-detail-edition-img">
+                                <img src="{{ product.metafields.custom.authenticity_editions.value.edition_image |  img_url: 'master' }}" width="" height="" alt="">
+                              </div>
+                            {% endif %}
+                            <div class="size-and-more-detail-edition-description">
+                              {{ product.metafields.custom.authenticity_editions.value.edition_description |  metafield_tag }}
+                            </div>
+                          {% endif %}
                         </div>
                         <div class="size-and-more-detail-tab-item shipping">
                             {{ product.metafields.custom.shipping_returns |  metafield_tag }}
