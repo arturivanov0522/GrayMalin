@@ -75,9 +75,9 @@
                   style="--animation-order: {{ forloop.index }};"
                 {% endif %}
               >
-                {%- if block.settings.heading != blank -%}
+                {% comment %} {%- if block.settings.heading != blank -%}
                   <h2 class="footer-block__heading inline-richtext">{{- block.settings.heading -}}</h2>
-                {%- endif -%}
+                {%- endif -%} {% endcomment %}
 
                 {%- case block.type -%}
                   {%- when '@app' -%}
@@ -87,20 +87,26 @@
                       {{ block.settings.subtext }}
                     </div>
                   {%- when 'link_list' -%}
-                    {%- if block.settings.menu != blank -%}
-                      <ul class="footer-block__details-content list-unstyled">
-                        {%- for link in block.settings.menu.links -%}
-                          <li>
-                            <a
-                              href="{{ link.url }}"
-                              class="link link--text list-menu__item list-menu__item--link{% if link.active %} list-menu__item--active{% endif %} {% if forloop.index == 1 or forloop.index == 5 or forloop.index == 9 %} item-link-title{% endif %}"
-                            >
-                              {{ link.title }}
-                            </a>
-                          </li>
-                        {%- endfor -%}
-                      </ul>
-                    {%- endif -%}
+                    <div class="footer-columns-wrap {% if block.settings.menu_mobile != blank %}desktop-only{% endif %}">
+                      <div class="footer-columns-flex">
+                        {% if block.settings.menu != blank %}
+                          {% include 'footer-menu' menu: block.settings.menu %}
+                        {% endif %}
+                        {% if block.settings.menu_2 != blank %}
+                          {% include 'footer-menu' menu: block.settings.menu_2 %}
+                        {% endif %}
+                        {% if block.settings.menu_3 != blank %}
+                          {% include 'footer-menu' menu: block.settings.menu_3 %}
+                        {% endif %}
+                      </div>
+                    </div>
+                    {% if block.settings.menu_mobile != blank  %}
+                      <div class="footer-columns-mobile">
+                        {% if block.settings.menu_mobile != blank %}
+                          {% include 'footer-menu' menu: block.settings.menu_mobile %}
+                        {% endif %}
+                      </div>
+                    {% endif %}
                   {%- when 'newsletter_column' -%}
                     <div class="newsletter_column">
                       {% if block.settings.title != blank %}
@@ -470,6 +476,27 @@
           "default": "footer",
           "label": "t:sections.footer.blocks.link_list.settings.menu.label",
           "info": "t:sections.footer.blocks.link_list.settings.menu.info"
+        },
+        {
+          "type": "link_list",
+          "id": "menu_2",
+          "default": "footer",
+          "label": "t:sections.footer.blocks.link_list.settings.menu2.label",
+          "info": "t:sections.footer.blocks.link_list.settings.menu2.info"
+        },
+        {
+          "type": "link_list",
+          "id": "menu_3",
+          "default": "footer",
+          "label": "t:sections.footer.blocks.link_list.settings.menu3.label",
+          "info": "t:sections.footer.blocks.link_list.settings.menu3.info"
+        },
+        {
+          "type": "link_list",
+          "id": "menu_mobile",
+          "default": "footer",
+          "label": "t:sections.footer.blocks.link_list.settings.menuMobile.label",
+          "info": "t:sections.footer.blocks.link_list.settings.menuMobile.info"
         }
       ]
     },
