@@ -499,6 +499,16 @@ cart-drawer-items::-webkit-scrollbar-track-piece {
   line-height: 1.44rem!important;
 }
 
+.cart-drawer-item .cart-item .cart-item__ship-status .h4 {
+  font-family: Gotham, sans-serif!important;
+  font-size: 1.2rem!important;
+  line-height: 1.2rem!important;
+  margin-bottom: 14px;
+  display: inline-block;
+  font-weight: 400;
+  letter-spacing: .02em;
+}
+
 .cart-drawer-item .cart-item .cart-item__price-wrapper {
   margin-top: 8px;
   margin-bottom: 12px;
@@ -685,5 +695,7 @@ cart-drawer-items::-webkit-scrollbar-track-piece {
   }
   .cart-drawer-item .cart-drawer-item-footer .cart-items-button-row .quantity__button {
     padding: 10px;
+    width: 30px;
+    height: 30px;
   }
 }
