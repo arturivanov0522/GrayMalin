@@ -47,7 +47,8 @@
             {%- continue -%}
         {%- endunless -%}
 
-        {%- render 'cart-item-item', item: item, is_made: true -%}
+        {% comment %} {%- render 'cart-item-item', item: item, is_made: true -%} {% endcomment %}
+        {%- render 'cart-item-drawer', item: item, is_made: true -%}
     {%- endfor -%}
     </tbody>
 </table>
