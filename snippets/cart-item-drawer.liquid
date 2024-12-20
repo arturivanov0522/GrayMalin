@@ -117,6 +117,35 @@
           <p class="caption-with-letter-spacing">{{ item.product.vendor }}</p>
         {%- endif -%}
 
+        {%- if is_ready or is_custom or is_made -%}
+          <div class="cart-item__ship-status">
+            <span class="h4">
+              {%- if is_ready -%}
+                <div class="hint-block">
+                  <div class="hint" data-hint="cart-item-ready">Ready To Ship</div>
+                </div>
+                <div class="hint-description" data-hint-desc="cart-item-ready">
+                  {{ tooltip }}
+                </div>
+              {%- elsif is_custom -%}
+                <div class="hint-block">
+                  <div class="hint" data-hint="cart-item-title_custom">Custom Print & Frame</div>
+                </div>
+                <div class="hint-description" data-hint-desc="cart-item-title_custom">
+                  {{ tooltip }}
+                </div>              
+              {%- elsif is_made -%}
+                <div class="hint-block">
+                    <div class="hint" data-hint="cart-item-made">Made to Order</div>
+                </div>
+                <div class="hint-description" data-hint-desc="cart-item-made">
+                  {{ tooltip }}
+                </div>
+              {%- endif -%}
+            </span>
+          </div>
+        {%- endif -%}
+
         <a href="{{ item.url }}" class="cart-item__name h4 break">{{ item.product.title | escape }}</a>
 
         <!-- price -->
