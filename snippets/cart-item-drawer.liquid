@@ -121,26 +121,11 @@
           <div class="cart-item__ship-status">
             <span class="h4">
               {%- if is_ready -%}
-                <div class="hint-block">
-                  <div class="hint" data-hint="cart-item-ready">Ready To Ship</div>
-                </div>
-                <div class="hint-description" data-hint-desc="cart-item-ready">
-                  {{ tooltip }}
-                </div>
+                <div role="button" tabindex="0" class="leadTimeTrigger lead-time-trigger" data-drawer-panel="lead-item-content-r">Ready To Ship</div>
               {%- elsif is_custom -%}
-                <div class="hint-block">
-                  <div class="hint" data-hint="cart-item-title_custom">Custom Print & Frame</div>
-                </div>
-                <div class="hint-description" data-hint-desc="cart-item-title_custom">
-                  {{ tooltip }}
-                </div>              
+                <div role="button" tabindex="0" class="leadTimeTrigger lead-time-trigger" data-drawer-panel="lead-item-content-co">Custom Print & Frame</div>
               {%- elsif is_made -%}
-                <div class="hint-block">
-                    <div class="hint" data-hint="cart-item-made">Made to Order</div>
-                </div>
-                <div class="hint-description" data-hint-desc="cart-item-made">
-                  {{ tooltip }}
-                </div>
+                <div role="button" tabindex="0" class="leadTimeTrigger lead-time-trigger" data-drawer-panel="lead-item-content-mto">Made to Order</div>
               {%- endif -%}
             </span>
           </div>

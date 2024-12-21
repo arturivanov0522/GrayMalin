@@ -257,9 +257,8 @@
       </div>
       
       <div class="drawer__scrolling-content">
-        <div class="scoll-content-wrap">
+        <div class="scroll-content-wrap">
 
-          {% comment %} Discount calculator {% endcomment %}
           {%- if settings.show_discount_calculator and settings.discount_calculator_values != '' -%}
             {% render 'discount-calculator', cart: cart %}
           {%- endif -%}
@@ -267,15 +266,6 @@
           <cart-drawer-items {% if cart == empty %}class="is-empty"{% endif %}>
             <form action="{{ routes.cart_url }}" id="CartDrawer-Form" class="cart__contents" method="post">
               <div id="CartDrawer-CartItems" class="js-contents">
-
-                {% comment %} {%- if cart != empty -%}
-                  <div class="cart-drawer-items-wrap">
-                    {%- for item in cart.items -%}
-                      {%- render 'cart-item-drawer', item: item -%}
-                    {%- endfor -%}
-                  </div>
-                {%- endif -%} {% endcomment %}
-
                 {%- if cart != empty -%}
                   <div class="cart-drawer-items-wrap">
                     {%- if ready_products != empty -%}
@@ -290,8 +280,7 @@
                       {%- render 'cart-items-custom', block_products: custom_products, note: custom_note, tooltip: custom_tooltip -%}
                     {%- endif -%}
                   </div>
-                {%- endif -%}        
-
+                {%- endif -%}
                 <p id="CartDrawer-LiveRegionText" class="visually-hidden" role="status"></p>
                 <p id="CartDrawer-LineItemStatus" class="visually-hidden" aria-hidden="true" role="status">{{ 'accessibility.loading' | t }}</p>
               </div>
@@ -376,13 +365,38 @@
             </div>
           </div>
 
-
           {% if settings.rebuy_cart_widget %}
             {% render 'rebuy-custom-template' %}
           {% endif %}
 
-          </div>
         </div>
+      </div>
+
+      <div class="drawer__lead-time" id="leadTimeDrawer">
+        <div class="drawer__lead-time-header">
+          <button id="closeLeadTimeDrawer">Back</button>
+        </div>
+
+        <div class="drawer__lead-time-body">
+          {% if settings.made_to_order_rich != blank %}
+            <div class="lead-time-content" id="lead-item-content-mto">
+              {{ settings.made_to_order_rich}}
+            </div>
+          {% endif %}
+          {% if settings.custom_order_rich != blank %}
+            <div class="lead-time-content" id="lead-item-content-co">
+              {{ settings.custom_order_rich}}
+            </div>
+          {% endif %}
+          {% if settings.ready_rich != blank %}
+            <div class="lead-time-content" id="lead-item-content-r">
+              {{ settings.ready_rich}}
+            </div>
+          {% endif %}
+        </div>
+
+      </div>
+
     </div>
     
   </div>
