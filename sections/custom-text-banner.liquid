@@ -1,0 +1,29 @@
+
+{%- if section.settings.section_text != blank -%}
+    
+<div class="text-banner-container">
+    <div class="text-banner-wrapper">
+        {{ section.settings.section_text }}
+    </div>
+</div>
+
+{%- endif -%}
+
+{% schema %}
+    {
+        "name": "Text Banner",
+        "class": "product product-section",
+        "settings": [
+            {
+              "type": "richtext",
+              "id": "section_text",
+              "label": "Text"
+            },
+        ],
+        "presets": [
+          {
+            "name": "Custom Text Banner"
+          }
+        ],
+    }
+{% endschema %}

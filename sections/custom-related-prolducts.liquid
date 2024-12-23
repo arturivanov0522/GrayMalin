@@ -1,0 +1,50 @@
+{% assign related_products = product.metafields['shopify--discovery--product_recommendation']['related_products'] %}
+
+<div class="related-products-container">
+    <div class="related-products-title-wrapper">
+        {{ section.settings.section_title }}
+    </div>
+    <div class="related-products-list-wrapper">
+        <div class="related-products-list-inner swiper-wrapper">
+            {% for variant_image in product.images %}
+                <div class="related-product-card swiper-slide">
+                    <div class="related-product-card-image">
+                        <img src="{{ variant_image |  img_url: 'master' }}" width="" height="" alt="">
+                    </div>
+                    <div class="related-product-card-text">
+                        <div class="related-product-card-heading">
+                            {{ product.title }}
+                        </div>
+                        <div class="related-product-card-title">
+                            {{ product.title }}
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        <div class="related-products-list-controller">
+            <div class="related-products-list-arrow-next swiper-button-prev"></div>
+            <div class="related-products-list-arrow-pagination swiper-pagination"></div>
+            <div class="related-products-list-arrow-prev swiper-button-next"></div>
+        </div>
+    </div>
+</div>
+
+{% schema %}
+    {
+        "name": "Related Products",
+        "class": "product product-section related-product-slider",
+        "settings": [
+            {
+              "type": "text",
+              "id": "section_title",
+              "label": "Title"
+            }
+        ],
+        "presets": [
+          {
+            "name": "Custom Related Products"
+          }
+        ],
+    }
+{% endschema %}

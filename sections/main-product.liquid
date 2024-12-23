@@ -130,6 +130,37 @@
           <img oncontextmenu="return false;" src="https://graymalin.com/cdn/shop/products/Ocean_Beach_Waves__San_Francisco_e50dff9a-68b8-438d-84ce-b3f933372604.jpg?v=1659981129">
           <div class="loading-spinner" style="display: none;">Loading...</div>
           </div>
+          <div class="product-images-zoom-slider">
+            <div class="product-images-zoom-slider-wrapper">
+              <div class="product-images-slider  gallery-slider">
+                <div class="swiper-wrapper">
+                  {%  for image in product.images  %} 
+                    <div class="swiper-slide">
+                      <img src="{{ image |  img_url: 'master' }}" width="" height="" alt="">
+                    </div>
+                  {% endfor %}
+                </div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+              </div>
+              <div class="product-images-slider gallery-thumbs">
+                <div class="swiper-wrapper">
+                  {%  for image in product.images  %} 
+                    <div class="swiper-slide">
+                      <img src="{{ image |  img_url: 'master' }}" width="" height="" alt="">
+                    </div>
+                  {% endfor %}
+                </div>
+              </div>
+              <div class="product-images-zoom-slider-close">
+                <a href="javascript:" class="product-images-zoom-slider-close-button">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 19 19" fill="none">
+                    <path d="M1.11719 18.3281C1.0625 18.2656 1.02344 18.1953 1 18.1172C0.976562 18.0469 0.976562 17.9727 1 17.8945C1.02344 17.8164 1.0625 17.75 1.11719 17.6953L9.23828 9.5625L1.11719 1.44141C1.0625 1.37891 1.02344 1.30859 1 1.23047C0.984375 1.15234 0.984375 1.07812 1 1.00781C1.02344 0.929687 1.0625 0.863281 1.11719 0.808594C1.17969 0.746094 1.24609 0.707031 1.31641 0.691406C1.39453 0.667969 1.47266 0.667969 1.55078 0.691406C1.62891 0.707031 1.69922 0.746094 1.76172 0.808594L9.89453 8.92969L18.0156 0.808594C18.0703 0.746094 18.1367 0.707031 18.2148 0.691406C18.293 0.667969 18.3672 0.667969 18.4375 0.691406C18.5156 0.707031 18.5859 0.746094 18.6484 0.808594C18.7109 0.863281 18.75 0.929687 18.7656 1.00781C18.7891 1.07812 18.7891 1.15234 18.7656 1.23047C18.75 1.30859 18.7109 1.37891 18.6484 1.44141L10.5273 9.5625L18.6484 17.6953C18.7109 17.75 18.75 17.8164 18.7656 17.8945C18.7891 17.9727 18.7891 18.0469 18.7656 18.1172C18.75 18.1953 18.7109 18.2656 18.6484 18.3281C18.5859 18.3906 18.5156 18.4297 18.4375 18.4453C18.3672 18.4688 18.293 18.4688 18.2148 18.4453C18.1367 18.4219 18.0703 18.3828 18.0156 18.3281L9.89453 10.207L1.76172 18.3281C1.69922 18.3828 1.62891 18.4219 1.55078 18.4453C1.48047 18.4688 1.40625 18.4688 1.32812 18.4453C1.25 18.4219 1.17969 18.3828 1.11719 18.3281Z" fill="#3E4856"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
       </div>
       
       <div class="product__info-wrapper grid__item{% if settings.page_width > 1400 and section.settings.media_size == "small" %} product__info-wrapper--extra-padding{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
