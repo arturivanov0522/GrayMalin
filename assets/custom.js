@@ -697,10 +697,15 @@
   });
 
   setTimeout(function(){
+
     $(".main-product-gallery").find(".slick-slide").find(".card__media img").click(function(e) {
-      var $slickSlide = $(this).closest(".slick-slide");
+      $('.product-images-zoom-slider').addClass('active');
+    })
+
+    $(".product-images-zoom-slider").find(".product-images-slider.gallery-slider").find(".swiper-slide img").click(function(e) {
+      var $swiperSlide = $(this).closest(".swiper-slide");
   
-      if ($slickSlide.hasClass("slick-active")) {
+      if ($swiperSlide.hasClass("swiper-slide-active")) {
           // Get the image source from the clicked image
           var imgSrc = $(this).attr("src");
   
@@ -766,27 +771,14 @@
         }
   }, 2000);
 
-
-
 })(jQuery)
 
 
 $(document).on('click', function (){
   if($('.variant_picer-container').hasClass('active')) {
     $('body').css({ overflow : 'hidden'});
-    if(window.screen.width >= 750) {
-      $('#MainContent').css({zIndex : 5});
-    }else {
-      $('#MainContent').css({zIndex : 0});
-    }
-
   }else if(!$('.variant_picer-container').hasClass('active')) {
     $('body').css({ overflow : 'scroll'});
-    if(window.screen.width >= 750) {
-      $('#MainContent').css({zIndex : 0});
-    }else {
-      $('#MainContent').css({zIndex : 0});
-    }
   }
 })
 
@@ -800,3 +792,93 @@ $(document).ready(function(){
     $(`.size-and-more-detail-tab-item.${$(this).attr('target')}`).addClass('active');
   });
 })
+
+
+// Related Products Section Script Start
+
+new Swiper('.related-products-list-wrapper', {
+  slidesPerView: 3.8,
+  spaceBetween: 64,
+  pagination: {
+    el: ".swiper-pagination",
+  },
+  navigation: {
+    nextEl: ".swiper-button-next",
+    prevEl: ".swiper-button-prev",
+  },
+  breakpoints : {
+    990 : {
+        slidesPerView: 3.85,
+        spaceBetween: 65,
+    },
+    650 : {
+        slidesPerView : 3,
+        spaceBetween : 40,
+    },
+    500 : {
+        slidesPerView : 2.5,
+        spaceBetween : 20,
+    },
+    320 : {
+        slidesPerView: 1.2,
+        spaceBetween: 30,
+    },
+  },
+})
+
+// Related Products Section Script End 
+
+// Related Products Section Script Start
+
+new Swiper('.images-banner-item-wrapper', {
+  slidesPerView: 4,
+  spaceBetween: 16,
+  breakpoints : {
+    990 : {
+        slidesPerView: 4,
+    },
+    650 : {
+        slidesPerView : 3.5,
+    },
+    500 : {
+        slidesPerView : 3,
+    },
+    320 : {
+        slidesPerView: 2.2,
+    },
+  },
+})
+
+// Related Products Section Script End 
+
+// Product Images Zoom Script Start
+
+var slider = new Swiper ('.product-images-zoom-slider-wrapper .gallery-slider', {
+  slidesPerView: 1,
+  centeredSlides: true,
+  loop: false,
+  navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev',
+  },
+});
+
+var thumbs = new Swiper ('.product-images-zoom-slider-wrapper .gallery-thumbs', {
+  slidesPerView: 'auto',
+  spaceBetween: 16,
+  centeredSlides: true,
+  loop: false,
+  slideToClickedSlide: true,
+});
+
+slider.controller.control = thumbs;
+thumbs.controller.control = slider;
+
+$(document).ready(function(){
+  $('.product-images-zoom-slider-close-button').on('click', function(event) {
+    event.preventDefault();
+    $(this).closest('.product-images-zoom-slider').removeClass('active')
+  });
+})
+
+// Product Images Zoom Script End
