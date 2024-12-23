@@ -698,9 +698,7 @@
 
   setTimeout(function(){
 
-    $(".main-product-gallery").find(".slick-slide").find(".card__media img").click(function(e) {
-      $('.product-images-zoom-slider').addClass('active');
-    })
+    
 
     $(".product-images-zoom-slider").find(".product-images-slider.gallery-slider").find(".swiper-slide img").click(function(e) {
       var $swiperSlide = $(this).closest(".swiper-slide");
@@ -879,6 +877,13 @@ $(document).ready(function(){
     event.preventDefault();
     $(this).closest('.product-images-zoom-slider').removeClass('active')
   });
+
+  $(".main-product-gallery").find(".slick-slide").find(".card__media img").click(function(e) {
+    $('.product-images-zoom-slider').addClass('active');
+    alert()
+  })
 })
+
+
 
 // Product Images Zoom Script End
