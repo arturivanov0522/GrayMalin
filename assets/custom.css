@@ -10151,6 +10151,17 @@ div.related-products-list-arrow-prev::after, div.related-products-list-arrow-nex
   height: 24px;
 }
 
+@media (max-width : 750px ) {
+  .product-images-zoom-slider-wrapper {
+    padding: 20px;
+  }
+
+  .product-images-zoom-slider-close {
+    top: 20px;
+    right: 20px;
+  }
+}
+
 /* Product Images Zoom Slider Style End */
 
 /* Product Text Baner Style Start */
@@ -10168,6 +10179,12 @@ div.related-products-list-arrow-prev::after, div.related-products-list-arrow-nex
   font-weight: 300;
   color: #121212;
   padding: 81px 0;
+}
+
+@media (max-width : 750px) {
+  .text-banner-wrapper {
+    padding: 48px 0;
+  }
 }
 
 /* Product Text Baner Style End */
