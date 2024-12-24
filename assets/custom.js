@@ -166,9 +166,10 @@
         $('.main-product-gallery').slick({
           slidesToShow: 1,
           slidesToScroll: 1,
-          arrows: false,
+          arrows: true,
           fade: false,
           asNavFor: '.main-thubnails',
+          dots: true,
           responsive: [
             {
               breakpoint: 767,
@@ -182,11 +183,12 @@
         });
         //Product page main slider thumbnails
         $('.main-thubnails').slick({
-          slidesToShow: 3,
+          slidesToShow: 7,
           slidesToScroll: 1,
           asNavFor: '.main-product-gallery',
           dots: false,
           arrows: true,
+          centerMode : true,
           prevArrow: $('.custom-slider-nav.slider-button--prev'),
           nextArrow: $('.custom-slider-nav.slider-button--next'),
           focusOnSelect: true

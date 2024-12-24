@@ -6,10 +6,10 @@
     </div>
     <div class="related-products-list-wrapper">
         <div class="related-products-list-inner swiper-wrapper">
-            {% for variant_image in product.images %}
+            {% for _product in (0..7) %}
                 <div class="related-product-card swiper-slide">
                     <div class="related-product-card-image">
-                        <img src="{{ variant_image |  img_url: 'master' }}" width="" height="" alt="">
+                        <img src="{{ product.featured_image |  img_url: 'master' }}" width="" height="" alt="">
                     </div>
                     <div class="related-product-card-text">
                         <div class="related-product-card-heading">

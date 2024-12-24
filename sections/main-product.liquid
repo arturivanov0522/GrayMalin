@@ -59,6 +59,11 @@
   <div class="full-width">
     <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
       <div class="product__info-wrapper mobile-title">
+        <div class="first-edition-indicator">
+          {% render 'icon-star' %}
+          <span>First Edition Available</span>
+        </div>
+
         <div class="product__info-container">
           <div class="product__title" {{ block.shopify_attributes }}>
             <h1>{{ product.title | escape }}</h1>
@@ -74,7 +79,7 @@
             role="status"
             {{ block.shopify_attributes }}
           >
-            {%- render 'price', product: product, use_variant: true, show_badges: true, price_class: 'price--large' -%}
+           
           </div>
           {%- if product.quantity_price_breaks_configured? -%}
             <div class="volume-pricing-note" id="Volume-Note-{{ section.id }}">
@@ -99,7 +104,7 @@
         </div>
       </div>
 
-      {% if section.settings.enable_pdp_announcement %}
+      {% comment %} {% if section.settings.enable_pdp_announcement %}
         <div class="mobile-only">
           {%- for pdp_announcement in shop.metaobjects.pdp_announcements.values -%}
             {%- if pdp_announcement.tag.value -%}
@@ -121,7 +126,7 @@
             {%- endif -%}
           {%- endfor -%}
         </div>
-      {% endif %}
+      {% endif %} {% endcomment %}
 
       <div class="grid__item product__media-wrapper {% if section.settings.media_position == 'right' %} medium-hide large-up-hide{% endif %}">
         {% render 'product-media-frames', variant_images: variant_images %}
@@ -139,6 +144,44 @@
                       <img src="{{ image |  img_url: 'master' }}" width="" height="" alt="">
                     </div>
                   {% endfor %}
+                  {%- unless product.tags contains 'Product | Limited' -%}
+                    <div class="swiper-slide">
+                      <div class="slide-wall-preview card card--standard card--media">
+                        <div class="card card--standard card--media">
+                          <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
+                            {%- for image in product.images limit: limit -%}
+                              <div class="card__media wall_table_preview">
+                                <div class="media media--transparent media--hover-effect">
+                                  <img
+                                    srcset="
+                                      {%- if image.width >= 165 -%}{{ image | image_url: width: 165 }} 165w,{%- endif -%}
+                                      {%- if image.width >= 360 -%}{{ image | image_url: width: 360 }} 360w,{%- endif -%}
+                                      {%- if image.width >= 533 -%}{{ image | image_url: width: 533 }} 533w,{%- endif -%}
+                                      {%- if image.width >= 720 -%}{{ image | image_url: width: 720 }} 720w,{%- endif -%}
+                                      {%- if image.width >= 940 -%}{{ image | image_url: width: 940 }} 940w,{%- endif -%}
+                                      {%- if image.width >= 1066 -%}{{ image | image_url: width: 1066 }} 1066w,{%- endif -%}
+                                      {{ image | image_url }} {{ image.width }}w
+                                    "
+                                    src="{{ image | image_url: width: image.width }}"
+                                    sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                                    alt="{{ image.alt | escape }}"
+                                    class="motion-reduce{% if section.settings.image_zoom %} zoom--enabled{% endif %}"
+                                    loading="lazy"
+                                    width="{{ image.width }}"
+                                    height="{{ image.height }}"
+                                    oncontextmenu="return false;"
+                                  >
+                                </div>
+                              </div>
+                            {%- endfor -%}
+                          </div>
+                        </div>
+                        <div class="table-legend">
+                          <div class="table-legend-text">60" WIDE</div>
+                        </div>
+                      </div>
+                    </div>
+                  {%- endunless -%}
                 </div>
                 <div class="swiper-button-next"></div>
                 <div class="swiper-button-prev"></div>
@@ -150,6 +193,44 @@
                       <img src="{{ image |  img_url: 'master' }}" width="" height="" alt="">
                     </div>
                   {% endfor %}
+                  {%- unless product.tags contains 'Product | Limited' -%}
+                    <div class="swiper-slide">
+                      <div class="slide-wall-preview card card--standard card--media">
+                        <div class="card card--standard card--media">
+                          <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
+                            {%- for image in product.images limit: limit -%}
+                              <div class="card__media wall_table_preview">
+                                <div class="media media--transparent media--hover-effect">
+                                  <img
+                                    srcset="
+                                      {%- if image.width >= 165 -%}{{ image | image_url: width: 165 }} 165w,{%- endif -%}
+                                      {%- if image.width >= 360 -%}{{ image | image_url: width: 360 }} 360w,{%- endif -%}
+                                      {%- if image.width >= 533 -%}{{ image | image_url: width: 533 }} 533w,{%- endif -%}
+                                      {%- if image.width >= 720 -%}{{ image | image_url: width: 720 }} 720w,{%- endif -%}
+                                      {%- if image.width >= 940 -%}{{ image | image_url: width: 940 }} 940w,{%- endif -%}
+                                      {%- if image.width >= 1066 -%}{{ image | image_url: width: 1066 }} 1066w,{%- endif -%}
+                                      {{ image | image_url }} {{ image.width }}w
+                                    "
+                                    src="{{ image | image_url: width: image.width }}"
+                                    sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                                    alt="{{ image.alt | escape }}"
+                                    class="motion-reduce{% if section.settings.image_zoom %} zoom--enabled{% endif %}"
+                                    loading="lazy"
+                                    width="{{ image.width }}"
+                                    height="{{ image.height }}"
+                                    oncontextmenu="return false;"
+                                  >
+                                </div>
+                              </div>
+                            {%- endfor -%}
+                          </div>
+                        </div>
+                        <div class="table-legend">
+                          <div class="table-legend-text">60" WIDE</div>
+                        </div>
+                      </div>
+                    </div>
+                  {%- endunless -%}
                 </div>
               </div>
               <div class="product-images-zoom-slider-close">
@@ -161,6 +242,7 @@
               </div>
             </div>
           </div>
+          
       </div>
       
       <div class="product__info-wrapper grid__item{% if settings.page_width > 1400 and section.settings.media_size == "small" %} product__info-wrapper--extra-padding{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
