@@ -183,15 +183,15 @@
         });
         //Product page main slider thumbnails
         $('.main-thubnails').slick({
-          slidesToShow: 7,
+          slidesToShow: 6,
           slidesToScroll: 1,
           asNavFor: '.main-product-gallery',
           dots: false,
-          arrows: true,
+          arrows: false,
           centerMode : true,
           prevArrow: $('.custom-slider-nav.slider-button--prev'),
           nextArrow: $('.custom-slider-nav.slider-button--next'),
-          focusOnSelect: true
+          focusOnSelect : true,
         });
 
         if (window.matchMedia("(max-width: 767px)").matches) {
