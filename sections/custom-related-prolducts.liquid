@@ -1,4 +1,11 @@
+
+{% if section.settings.review_widget_id != blank %}
+    <div data-rebuy-id="{{ section.settings.rebuy_widget_id }}" data-rebuy-shopify-product-ids="{{ product.id }}"></div>
+{% else %}
+
 {% assign related_products = product.metafields['shopify--discovery--product_recommendation']['related_products'] %}
+
+{% if related_products != blank %}
 
 <div class="related-products-container">
     <div class="related-products-title-wrapper">
@@ -6,18 +13,18 @@
     </div>
     <div class="related-products-list-wrapper">
         <div class="related-products-list-inner swiper-wrapper">
-            {% for _product in (0..7) %}
+            {% for _product in related_products.value %}
                 <div class="related-product-card swiper-slide">
-                    <div class="related-product-card-image">
-                        <img src="{{ product.featured_image |  img_url: 'master' }}" width="" height="" alt="">
-                    </div>
+                    <a href="{{ _product.url }}" class="related-product-card-image">
+                        <img src="{{ _product.featured_image |  img_url: 'master' }}" width="" height="" alt="">
+                    </a>
                     <div class="related-product-card-text">
-                        <div class="related-product-card-heading">
-                            {{ product.title }}
-                        </div>
-                        <div class="related-product-card-title">
-                            {{ product.title }}
-                        </div>
+                        <a href="{{ _product.url }}" class="related-product-card-heading">
+                            {{ _product.title }}
+                        </a>
+                        <a href="{{ _product.url }}" class="related-product-card-title">
+                            {{ _product.title }}
+                        </a>
                     </div>
                 </div>
             {% endfor %}
@@ -30,6 +37,9 @@
     </div>
 </div>
 
+{% endif %}
+{% endif %}
+
 {% schema %}
     {
         "name": "Related Products",
@@ -39,6 +49,11 @@
               "type": "text",
               "id": "section_title",
               "label": "Title"
+            },
+            {
+                "type": "text",
+                "id": "review_widget_id",
+                "label": "Review Widget ID"
             }
         ],
         "presets": [
