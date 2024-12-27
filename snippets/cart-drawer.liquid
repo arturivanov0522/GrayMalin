@@ -201,7 +201,10 @@
 
 -%}
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> b872ff15f5389de10feb437c243ed0b9e8167234
 <cart-drawer class="drawer{% if cart == empty %} is-empty{% endif %}">
   <div id="CartDrawer" class="cart-drawer">
 
@@ -258,10 +261,13 @@
       </div>
       
       <div class="drawer__scrolling-content">
+<<<<<<< HEAD
         {%- render 'cart-drawer-product-info' -%}
         <div class="scoll-content-wrap">
+=======
+        <div class="scroll-content-wrap">
+>>>>>>> b872ff15f5389de10feb437c243ed0b9e8167234
 
-          {% comment %} Discount calculator {% endcomment %}
           {%- if settings.show_discount_calculator and settings.discount_calculator_values != '' -%}
             {% render 'discount-calculator', cart: cart %}
           {%- endif -%}
@@ -269,9 +275,9 @@
           <cart-drawer-items {% if cart == empty %}class="is-empty"{% endif %}>
             <form action="{{ routes.cart_url }}" id="CartDrawer-Form" class="cart__contents" method="post">
               <div id="CartDrawer-CartItems" class="js-contents">
-
                 {%- if cart != empty -%}
                   <div class="cart-drawer-items-wrap">
+<<<<<<< HEAD
                     {%- for item in cart.items -%}
 
                       {%- if ready_products != empty -%}
@@ -287,9 +293,21 @@
                       {% endif %}
 
                     {%- endfor -%}
+=======
+                    {%- if ready_products != empty -%}
+                      {%- render 'cart-items-ready', block_products: ready_products, note: ready_note, tooltip: ready_tooltip -%}
+                    {%- endif -%}
+
+                    {%- if has_made and made_products != empty -%}
+                      {%- render 'cart-items-made', block_products: made_products, note: made_note, tooltip: made_tooltip -%}
+                    {%- endif -%}
+
+                    {%- if has_custom and custom_products != empty -%}
+                      {%- render 'cart-items-custom', block_products: custom_products, note: custom_note, tooltip: custom_tooltip -%}
+                    {%- endif -%}
+>>>>>>> b872ff15f5389de10feb437c243ed0b9e8167234
                   </div>
                 {%- endif -%}
-
                 <p id="CartDrawer-LiveRegionText" class="visually-hidden" role="status"></p>
                 <p id="CartDrawer-LineItemStatus" class="visually-hidden" aria-hidden="true" role="status">{{ 'accessibility.loading' | t }}</p>
               </div>
@@ -374,15 +392,38 @@
             </div>
           </div>
 
-          
-          
-
           {% if settings.rebuy_cart_widget %}
-            
             {% render 'rebuy-custom-template' %}
           {% endif %}
-          </div>
+
         </div>
+      </div>
+
+      <div class="drawer__lead-time" id="leadTimeDrawer">
+        <div class="drawer__lead-time-header">
+          <button id="closeLeadTimeDrawer">Back</button>
+        </div>
+
+        <div class="drawer__lead-time-body">
+          {% if settings.made_to_order_rich != blank %}
+            <div class="lead-time-content" id="lead-item-content-mto">
+              {{ settings.made_to_order_rich}}
+            </div>
+          {% endif %}
+          {% if settings.custom_order_rich != blank %}
+            <div class="lead-time-content" id="lead-item-content-co">
+              {{ settings.custom_order_rich}}
+            </div>
+          {% endif %}
+          {% if settings.ready_rich != blank %}
+            <div class="lead-time-content" id="lead-item-content-r">
+              {{ settings.ready_rich}}
+            </div>
+          {% endif %}
+        </div>
+
+      </div>
+
     </div>
     
   </div>
