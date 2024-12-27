@@ -9421,11 +9421,10 @@ div.cart-drawer .rebuy-button {
   overflow-x: hidden;
 }
 
-.scoll-content-wrap {
+.scroll-content-wrap {
   position: relative;
   border-top: 1px solid #CCCCCC;
 }
-
 
 .drawer__upsell-main {
   position: absolute;
@@ -9623,4 +9622,60 @@ div.cart-drawer .rebuy-button {
   align-items: center;
   justify-content: space-between;
   width: 100%;
+}
+
+
+.drawer__lead-time {
+  position: absolute;
+  width: 100%;
+  height: calc(100% - 88px);
+  top: 88px;
+  background: #fff;
+  z-index: 9;
+  transform: translateX(100%);
+  transition: transform var(--duration-default) ease;  
+}
+
+.drawer__lead-time.active {
+  transform: translateX(0);
+}
+
+.drawer__lead-time-header {
+  padding: 1.5rem 2.5rem;
+}
+
+#closeLeadTimeDrawer {
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  border: none;
+}
+
+.drawer__lead-time-body {
+  padding: 0 2.5rem;
+}
+
+.lead-time-content {
+  display: none;
+}
+
+.lead-time-content * {
+  font-size: 1rem;
+  line-height: 1.2rem;
+}
+
+.lead-time-content p {
+  margin: 0 0 10px;
+}
+
+.lead-time-content ul {
+  padding: 0 0 0 15px;
+  margin: 10px 0;
+}
+
+.lead-time-content ul li {
+
 }
