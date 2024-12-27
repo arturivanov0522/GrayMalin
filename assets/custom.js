@@ -883,6 +883,10 @@ $(document).ready(function(){
   $(".main-product-gallery").find(".slick-slide").find(".card__media img").click(function(e) {
     $('.product-images-zoom-slider').addClass('active');
   })
+
+  $('.product-image-zoom-button').on('click', function() {
+    $('.product-images-zoom-slider').addClass('active');
+  });
 })
 
 
