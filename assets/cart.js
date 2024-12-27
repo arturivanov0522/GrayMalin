@@ -623,3 +623,25 @@ if (!customElements.get('cart-note')) {
     }
   );
 }
+
+
+function drawerProductInfoView(_this) {
+
+  const drawer_product_main = document.querySelector('.drawer-product-main');
+  // const currentItemHandle = drawer_product_main.getAttribute('product-handle');
+
+  // if(productHandle != currentItemHandle) {
+  //   fetch(`/products/${productHandle}?view=drawer-product-info`)
+  //   .then((response) => response.text())
+  //   .then((responseText) => {
+  //     const responseHTML = new DOMParser().parseFromString(responseText, 'text/html');
+  //     drawer_product_main.innerHTML = responseHTML.querySelector('.drawer-product-main').innerHTML;
+  //     drawer_product_main.closest('.drawer-product-info').classList.add('active');
+  //     drawer_product_main.setAttribute('product-handle', productHandle);
+  //   })
+  // }else {
+
+    drawer_product_main.querySelector('.drawer-product-info-title').innerHTML = _this.innerHTML;
+    drawer_product_main.closest('.drawer-product-info').classList.add('active');
+  // }
+}

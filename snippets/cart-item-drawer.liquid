@@ -111,6 +111,22 @@
       </div>
 
       <div class="text-col">
+        
+
+        <div class="card-drawer-item-info">
+          <a href="#" onclick="drawerProductInfoView(this)" class="card-drawer-item-info-toggle">
+            {%- if is_ready or is_custom or is_made -%}
+              {%- if is_ready -%}
+                Ready To Ship
+              {%- elsif is_custom -%}
+                Custom Print & Frame
+              {%- elsif is_made -%}
+                Made to Order
+              {%- endif -%}
+            {%- endif -%}
+          </a>
+        </div>
+
         {%- if settings.show_vendor -%}
           <p class="caption-with-letter-spacing">{{ item.product.vendor }}</p>
         {%- endif -%}

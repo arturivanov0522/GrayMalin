@@ -9416,10 +9416,14 @@ div.cart-drawer .rebuy-button {
 
 .drawer__scrolling-content {
   overflow: auto;
+  position: relative;
+  height: 100%;
+  overflow-x: hidden;
 }
 
 .scoll-content-wrap {
   position: relative;
+  border-top: 1px solid #CCCCCC;
 }
 
 
