@@ -183,7 +183,7 @@
         });
         //Product page main slider thumbnails
         $('.main-thubnails').slick({
-          slidesToShow: 6,
+          slidesToShow: 7,
           slidesToScroll: 1,
           asNavFor: '.main-product-gallery',
           dots: false,
