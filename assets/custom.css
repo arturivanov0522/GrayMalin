@@ -9037,6 +9037,10 @@ body .cart-drawer .cart-drawer-collection-slider-items button.slick-arrow {
 .cart-drawer .drawer__footer {
   /* margin-top: 48px;
   padding-top: 38px; */
+  position: sticky;
+  bottom: 0;
+  background-color: white;
+  z-index: 1000;
 }
 
 .cart-drawer .totals {
@@ -9097,6 +9101,12 @@ body .cart-drawer .cart-drawer-collection-slider-items button.slick-arrow {
 
   .cart-drawer .drawer__inner {
     max-width: calc(100vw - 0rem);
+  }
+}
+
+@media (max-width : 510px) {
+  .quickshop-drawer .drawer__inner {
+    min-width: 100%;
   }
 }
 

@@ -21,7 +21,6 @@
               {% comment %} Leave empty space due to a:empty CSS display: none rule {% endcomment %}
               <a href="{{ item.url }}" class="cart-item__link" aria-hidden="true" tabindex="-1"> </a>
               <div class="cart-item__image-container has-one gradient">
-                <div>
                   <img
                     src="{{ item.image | image_url: width: 300 }}"
                     class="cart-item__image"
@@ -30,7 +29,6 @@
                     width="150"
                     height="{{ 150 | divided_by: item.image.aspect_ratio | ceil }}"
                   >
-                </div>
               </div>
             {% endif %}
 

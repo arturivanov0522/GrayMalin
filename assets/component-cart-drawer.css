@@ -475,14 +475,27 @@ cart-drawer-items::-webkit-scrollbar-track-piece {
 .cart-drawer-item .cart-item .cart-item__image-container {
   display: grid;
   grid-template-columns: 1fr;
+  height: 100%;
+}
+
+.cart-drawer-item .cart-item .cart-item__image-container div {
+  height: 100%;
+}
+
+.cart-drawer-item .cart-item .cart-item__image-container.has-one.gradient img.cart-item__image {
+  object-fit: contain;
+  height: auto;
+  max-height: 175px;
 }
 
 .cart-drawer-item .cart-item .cart-item__image-container.has-two {
   grid-template-columns: 1fr 1fr;
+  grid-column-gap: 5px;
 }
 
 .cart-drawer-item .cart-item .cart-item__image-container.has-three {
   grid-template-columns: 1fr 1fr 1fr;
+  grid-column-gap: 5px;
 }
 
 .cart-drawer-item .cart-item .cart-item__image-container img {

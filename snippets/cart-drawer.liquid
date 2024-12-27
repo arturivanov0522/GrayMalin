@@ -55,8 +55,8 @@
       {%- endif -%}
 
       {% if settings.enable_announcement_bar and settings.announcement_text != blank %}
-        <div class="drawer__announcement" style="background-color:{{settings.announcement_bg}};">
-          {{ settings.announcement_text }}
+        <div class="drawer__announcement" style="background-color:{{settings.announcement_bg}}; color : {{ settings.announcement_font_color }}">
+          <a href="{{ settings.announcement_link }}">{{ settings.announcement_text }}</a>
         </div>
       {% endif %}
 
