@@ -1,0 +1,23 @@
+
+<div class="drawer-product-info">
+    <div class="drawer-product-heading">
+        <a href="javascript:" onclick="this.closest('.drawer-product-info').classList.remove('active')" class="drawer-product-info-close">BACK</a>
+    </div>
+    <div class="drawer-product-inner">
+        <div class="drawer-product-main" product-handle="">
+            <div class="drawer-product-info-title">
+            </div>
+            <div class="drawer-product-info-content">
+                {% if settings.made_to_order_rich != blank %}
+                    {{ settings.made_to_order_rich}}
+                {% endif %}
+                {% if settings.custom_order_rich != blank %}
+                    {{ settings.custom_order_rich}}
+                {% endif %}
+                {% if settings.ready_rich != blank %}
+                    {{ settings.ready_rich}}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
