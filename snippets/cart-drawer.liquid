@@ -259,7 +259,6 @@
       <div class="drawer__scrolling-content">
         {%- render 'cart-drawer-product-info' -%}
         <div class="scoll-content-wrap">
-
           {%- if settings.show_discount_calculator and settings.discount_calculator_values != '' -%}
             {% render 'discount-calculator', cart: cart %}
           {%- endif -%}
@@ -282,7 +281,8 @@
                       {%- if has_custom and custom_products != empty -%}
                         {%- render 'cart-item-drawer', item: item , is_custom: true, -%}
                       {% endif %}
-                    {%- endfor -%}
+                      
+                    {% endfor %}
                   </div>
                 {%- endif -%}
                 <p id="CartDrawer-LiveRegionText" class="visually-hidden" role="status"></p>
