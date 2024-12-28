@@ -429,7 +429,7 @@ cart-drawer-items::-webkit-scrollbar-track-piece {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #CCCCCC;
+  /* border-bottom: 1px solid #CCCCCC; */
 }
 
 .cart-drawer-item {
@@ -510,6 +510,18 @@ cart-drawer-items::-webkit-scrollbar-track-piece {
   font-weight: 500!important;
   font-size: 1.2rem!important;
   line-height: 1.44rem!important;
+}
+
+.lead-time-trigger {
+  font-family: Gotham, sans-serif!important;
+  font-size: 1.2rem!important;
+  line-height: 1.2rem!important;
+  margin-bottom: 14px;
+  display: inline-block;
+  font-weight: 400;
+  letter-spacing: .02em;
+  border-bottom: 1px solid;
+  cursor: pointer;
 }
 
 .cart-drawer-item .cart-item .cart-item__price-wrapper {
@@ -702,3 +714,102 @@ cart-drawer-items::-webkit-scrollbar-track-piece {
     height: 30px;
   }
 }
+
+
+/* Card Drawer Product Info Style Start */
+
+.card-drawer-item-info-toggle {
+  color: #2E5C7C;
+  font-family: Gotham;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 12px; /* 100% */
+  text-decoration: underline;
+}
+
+.card-drawer-item-info {
+  margin-bottom: 8px;
+  line-height: 1;
+}
+
+.drawer-product-info {
+  width: 100%;
+  height: 100%;
+  padding: 16px 2.5rem;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateX(100%);
+  transition: .3s;
+  z-index: 100;
+  background-color: white;
+}
+
+.drawer-product-heading {
+  margin-bottom: 16px;
+}
+
+.drawer-product-info-close {
+  color: #3E4856;
+  font-family: Gotham;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 120%; /* 14.4px */
+  text-transform: uppercase;
+  position: relative;
+  padding-left: 15px;
+  text-decoration: none;
+}
+
+.drawer-product-info-close:before {
+  position: absolute;
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-bottom: 1px solid #3e4856;
+  border-left: 1px solid #3e4856;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.drawer-product-info-title {
+  color: #3E4856;
+  font-family: Gotham;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1;
+  text-transform: uppercase;
+  padding: 16px 0;
+}
+
+.drawer-product-info-content {
+  color: #3E4856;
+  font-family: 'Gotham';
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 12px;
+}
+
+@media screen and (min-width: 750px) {
+  .drawer-product-info {
+      padding: 16px 3rem;
+  }
+}
+
+.drawer-product-info.active {
+  transform: none;
+}
+
+.drawer__scrolling-content:has(.drawer-product-info.active) .scoll-content-wrap {
+  display: none;
+}
+
+.drawer-product-info-content ul {
+  padding-left: 25px;
+}
+
+/* Card Drawer Product Info Style End */
