@@ -272,13 +272,9 @@
 
                       {%- if ready_products != empty -%}
                         {%- render 'cart-item-drawer', item: item , is_ready: true, -%}
-                      {%- endif -%}
-  
-                      {%- if has_made and made_products != empty -%}
+                      {%- elsif  has_made and made_products != empty -%}
                         {%- render 'cart-item-drawer', item: item , is_made: true, -%}
-                      {%- endif -%}
-  
-                      {%- if has_custom and custom_products != empty -%}
+                      {%- elsif has_custom and custom_products != empty -%}
                         {%- render 'cart-item-drawer', item: item , is_custom: true, -%}
                       {% endif %}
                       
@@ -369,8 +365,51 @@
             </div>
           </div>
 
-          {% if settings.rebuy_cart_widget %}
+          {% if settings.rebuy_cart_widget != blank %}
             {% render 'rebuy-custom-template' %}
+          {%- else -%}
+            <div class="related-cart-products-container">
+              <div class="related-cart-products-header">
+                <div class="related-card-products-title">
+                  {{ settings.related_cart_collection_title }}
+                </div>
+                <div class="related-card-products-see_all">
+                  <a href="{{ settings.related_cart_collection.url }}">See All</a>
+                </div>
+              </div>
+              <div class="related-cart-products-main">
+                {% for _product in settings.related_cart_collection.products %}
+
+                  {%- if _product.available == false -%}
+                    {%  continue  %}
+                  {%- endif -%}
+
+                  {%- if forloop.index <= 2 -%}
+                    <div class="related-cart-product-card">
+                      <a href="{{ _product.url }}" class="related-cart-product-card_img">
+                        <img src="{{ _product.featured_image |  img_url: 'master' }}" width="" height="" alt="">
+                      </a>
+                      <div class="related-cart-product-card_info">
+                        <a href="{{ _product.url  }}" class="related-cart-product-card_title">
+                          {{ _product.title }}
+                        </a>
+                        <div class="related-cart-product-card_price">
+                          {{ _product.price | money }}
+                        </div>
+                      </div>
+                      <div class="related-cart-product-card_btn">
+                        <button
+                            class="related-cart-product-buy-button rebuy-button"
+                            onclick="cartDrawerQuickView('{{ _product.handle }}')"
+                            type="button">
+                                <span v-html="">quick shop</span>
+                        </button>
+                      </div>
+                    </div>
+                  {%- endif -%}
+                {% endfor %}
+              </div>
+            </div>
           {% endif %}
 
         </div>

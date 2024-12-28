@@ -577,9 +577,9 @@
           {% endunless %}
         </div>
       </div>
+      {% if print_only_variant and print_only_variant.metafields.editions.editionCount %}
       <div class="second-row">
         <div class="edition">
-          {% if print_only_variant %}
             {% if print_only_variant.metafields.editions.editionCount %}
               {% if print_only_variant.metafields.editions.editionType == 'Second' %}
                 {% render 'icon-star' %}
@@ -588,16 +588,15 @@
                 {% render 'icon-star' %}
                 <span>Edition of </span><span>{{ print_only_variant.metafields.editions.editionCount }}</span>
               {% endif %}
-  
               
             {% else %}
               {% if print_only_variant.metafields.editions.editionType and print_only_variant.metafields.editions.editionType == 'Second' %}
                 <span>Second Edition</span>
               {% endif %}
             {% endif %}
-          {% endif %}
         </div>
       </div>
+      {% endif %}
       <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
     </label>
   {% elsif option_downcased == 'framing' %}
