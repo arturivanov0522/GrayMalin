@@ -1,5 +1,5 @@
 
-{% if section.settings.review_widget_id != blank %}
+{% if section.settings.rebuy_widget_id != blank %}
     <div data-rebuy-id="{{ section.settings.rebuy_widget_id }}" data-rebuy-shopify-product-ids="{{ product.id }}"></div>
 {% else %}
 
@@ -43,7 +43,7 @@
 {% schema %}
     {
         "name": "Related Products",
-        "class": "product product-section related-product-slider",
+        "class": "product product-section related-product-slider recently-viewed-products",
         "settings": [
             {
               "type": "text",
@@ -52,8 +52,8 @@
             },
             {
                 "type": "text",
-                "id": "review_widget_id",
-                "label": "Review Widget ID"
+                "id": "rebuy_widget_id",
+                "label": "Rebuy Widget ID"
             }
         ],
         "presets": [
