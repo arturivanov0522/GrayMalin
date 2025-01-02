@@ -29,7 +29,7 @@
                 style="padding-bottom: {{ 1 | divided_by: article.image.aspect_ratio | times: 100 }}%;"
               {% endif %}
             >
-               {% comment %} <img
+              <img
                 srcset="
                   {% if article.image.width >= 350 %}{{ article.image | image_url: width: 450 }} 450w,{% endif %}
                   {% if article.image.width >= 750 %}{{ article.image | image_url: width: 850 }} 850w,{% endif %}
@@ -39,16 +39,14 @@
                   {% if article.image.width >= 3000 %}{{ article.image | image_url: width: 3100 }} 3100w,{% endif %}
                   {{ article.image | image_url }} {{ article.image.width }}w
                 "
-                sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 }}px, (min-width: 750px) calc(100vw - 10rem), 100vw"
-                src="{{ article.image | image_url: width: 1100 }}"
                 loading="eager"
                 fetchpriority="high"
                 width="{{ article.image.width }}"
                 height="{{ article.image.height }}"
                 alt="{{ article.image.alt | escape }}"
-              >  {% endcomment %}
+              >
 
-              <img
+              {% comment %} <img
                 src="{{ article.image |  img_url: 'master' }}"
                 sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 }}px, (min-width: 750px) calc(100vw - 10rem), 100vw"
                 loading="eager"
@@ -56,7 +54,7 @@
                 width="{{ article.image.width }}"
                 height="{{ article.image.height }}"
                 alt="{{ article.image.alt | escape }}"
-              >
+              > {% endcomment %}
             </div>
           </div>
         {%- endif -%}
