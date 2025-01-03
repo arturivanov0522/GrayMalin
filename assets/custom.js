@@ -800,6 +800,7 @@ new Swiper('.related-products-list-wrapper', {
   slidesPerView: 3.8,
   spaceBetween: 64,
   pagination: {
+    clickable: true,
     el: ".swiper-pagination",
   },
   navigation: {
