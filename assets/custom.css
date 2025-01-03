@@ -1129,7 +1129,7 @@ html {
 .product__title h1 {
   font-size: 22px;
   color: rgb(62, 72, 86);
-  font-family: Gotham, sans-serif;
+  font-family: var(--font-heading-family);
   letter-spacing: 0.55px;
   line-height: 100%;
   font-weight: 300;
@@ -1145,8 +1145,8 @@ html {
 }
 
 .product .option-glare {
-  padding-bottom: 15px;
-  padding-top: 8px;
+  padding-bottom: 16px;
+  padding-top: 16px;
 }
 
 .option-container.option-framing {
@@ -1175,7 +1175,7 @@ html {
   gap: 10px;
   outline-color: #3e4856;
   outline-width: 1px;
-  padding: 15px;
+  padding: 16px;
   outline-style: solid;
   font-size: 12px;
   font-weight: 325;
@@ -1674,11 +1674,16 @@ html {
 
 .option-glare .glare-price {
   text-align: right;
+  font-weight: 350;
 }
 
 .option-glare .input-block {
   position: relative;
   cursor: pointer;
+}
+
+.option-glare .input-block label {
+  font-weight: 350;
 }
 
 .option-glare .input-block input {
@@ -1820,8 +1825,9 @@ html {
   text-transform: uppercase;
   letter-spacing: 1.5px;
   line-height: 16px;
-  font-family: "SF Pro";
   font-weight: 510;
+  font-family: "SF Pro";
+  letter-spacing: 1.5px;
 }
 
 .product-form__submit.button:hover {
@@ -2228,7 +2234,9 @@ img.zoom-img {
 .main-product-gallery .slick-dots {
   display: flex;
   justify-content: center ;
-  width: 90% !important;
+  width: 60% !important;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 .product-section .main-product-gallery.slick-slider {
@@ -2284,10 +2292,10 @@ img.zoom-img {
 }
 
 .main-product-gallery .slick-dots li {
-  max-width: 45px;
   width: 100%;
   height: 1px;
   margin: 0 !important;
+  flex: 1;
 }
 
 .main-product-gallery .slick-dots li button {
@@ -5501,12 +5509,15 @@ details[open] .modal-overlay:after {
 
 /* pre-order */
 h4.product__description_heading {
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 350;
   letter-spacing: 0.48px;
   font-family: Gotham;
   margin-top: 0;
   margin-bottom: 16px;
+  line-height: 12px;
+  font-style: normal;
+  color: #3e4856;
 }
 
 body .pre-order-section {
@@ -7050,7 +7061,10 @@ body:has(.variant_picer-container.active) .section-header.shopify-section-group-
   }
 
   .product .product__info-wrapper .product__title h1 {
-    font-size: 18px;
+    font-size: 22px;
+    font-weight: 300;
+    font-family: "Sainte Colombe";
+    line-height: 18px
   }
 
   .product .product__info-wrapper .price__container span {
@@ -9702,6 +9716,7 @@ div.cart-drawer .rebuy-button {
   align-items: center;
   gap: 4px;
   margin-top: 16px;
+  font-weight: 325;
 }
 
 .drawer__upsell-mian-content .js-cb-framing-swatch-container .option-title {
@@ -9732,6 +9747,8 @@ product-info .first-edition-indicator {
   font-weight: 350;
   margin-bottom: 0 !important;
   font-size: 12px;
+  line-height: 18px;
+  font-style: normal;
 }
 
 .option-color-label {
@@ -9740,17 +9757,8 @@ product-info .first-edition-indicator {
   align-items: center;
   gap: 10px;
   font-size: 12px;
-  font-weight: 400;
-  font-family: Gotham;
-}
-
-@media (max-width : 768px ) {
-/* .drawer__upsell-mian-content .option-color-label .form__label {
-  font-weight: 350;
-}
-.drawer__upsell-mian-content .option-color-label {
   font-weight: 325;
-}  */
+  line-height: 18px;
 }
 
 .option-framing.product-form__input {
@@ -9988,8 +9996,9 @@ fieldset input {
 }
 
 .product__description-wrap {
-  margin-top: 70px !important;
+  margin-top: 76px !important;
   text-align: left;
+  margin-bottom: 0 !important;
 }
 
 .metafield-rich_text_field {
@@ -9997,7 +10006,36 @@ fieldset input {
 }
 
 .product__description {
-  line-height: 1.4;
+  color: #3e4856;
+  font-family: Gotham;
+  font-size: 12px;
+  font-weight: 325;
+  line-height: 16.8px;
+  letter-spacing: 0.5px;
+  margin: 0 !important;
+}
+
+.metafield-rich_text_field strong{
+  color: #3E4856;
+  font-family: Gotham;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 350;
+  line-height: 12px;
+  margin: 0;
+  margin-top: 32px;
+  display: block;
+}
+
+.metafield-rich_text_field p{
+  color: #3E4856;
+  font-family: Gotham;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 325;
+  line-height: 16.8px;
+  letter-spacing: 0.5px;
+  margin: 0;
 }
 
 [data-read-more], [data-read-less] {
@@ -10051,7 +10089,8 @@ fieldset input {
   display: block;
   padding: 15px 35px;
   font-size: 14px;
-  letter-spacing: 0.02rem;
+  letter-spacing: 0.28px;
+  font-weight: 500;
   color: #fff;
   background-color: #2E5C7C;
   font-family: inherit;
@@ -10059,11 +10098,18 @@ fieldset input {
   text-decoration: none;
   border-radius: 30px;
   line-height: normal;
+  font-family: Gotham;
 }
 
 @media (max-width : 1279px) {
   .related-product-bundle {
     padding-bottom: 0;
+  }
+}
+
+@media (max-width : 990px) {
+  .related-product-bundle {
+    padding-top: 80px;
   }
 }
 
@@ -10386,6 +10432,7 @@ div.recently-viewed-products .rebuy-widget .primary-title {
   font-size: 24px;
   font-family: var(--font-heading-family);
   color: var(--dark-blue);
+  font-weight: 300;
 }
 
 div.recently-viewed-products .rebuy-widget .rebuy-product-grid {
@@ -10464,6 +10511,10 @@ div.recently-viewed-products .rebuy-widget .rebuy-product-title {
 div.recently-viewed-products .rebuy-widget .rebuy-product-info {
   text-align: left;
   padding: 0 16px 20px;
+  font-family: Gotham;
+  font-weight: 350;
+  font-size: 12px;
+  text-transform: uppercase;
 }
 
 div.recently-viewed-products .rebuy-widget .rebuy-product-price {
@@ -10561,9 +10612,9 @@ ul.splide__pagination.rebuy-carousel__pagination.splide__pagination--ltr li {
 .related-product-card-heading {
   display: flex;
   color: #7394AB;
-  font-family: var(--font-heading-family);
+  font-family: Gotham;
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 350;
   text-transform: capitalize;
   margin-bottom: 10px;
   text-decoration: none;
@@ -10571,11 +10622,10 @@ ul.splide__pagination.rebuy-carousel__pagination.splide__pagination--ltr li {
 
 .related-product-card-title {
   display: flex;
-  font-family: var(--font-body-family);
+  font-family: Gotham;
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 350;
   text-transform: uppercase;
-  flex-direction: none;
   color: #3E4856;
   text-decoration: none;
 }
