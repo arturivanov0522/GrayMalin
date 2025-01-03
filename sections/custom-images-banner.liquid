@@ -1,0 +1,65 @@
+{% assign _section = shop.metaobjects['pdp_custom_banner']['photography-custom-images-banner'] %}
+{% assign show_section = false %}
+{% if product.tags contains _section.product_tag_to_assign %}
+  {% assign show_section = true %}
+{% endif %}
+{% for collection in product.collections %}
+  {% if collection.id == _section.collection_to_assign.value.id %}
+    {% assign show_section = true %}
+  {% endif %}
+{% endfor %}
+{% if product.id == _section.product_to_assign.value.id %}
+  {% assign show_section = true %}
+{% endif %}
+
+{% if true %}
+    
+  <div class="custom-images-banner-container">
+    <div class="images-banner-title-wrapper">
+      {{ section.settings.section_title |  capitalize}}
+    </div>
+    <div class="images-banner-item-wrapper">
+      <div class="images-banner-item-inner swiper-wrapper">
+        {% for block in section.blocks %}
+          <div class="images-banner-item-card swiper-slide">
+            <img src="{{ block.settings.block_image |  img_url: 'master' }}" width="" height="" alt="">
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+{% endif %}
+
+{% schema %}
+    {
+        "name": "Images Banner",
+        "class": "product product-section images-banner-slider",
+        "settings": [
+            {
+              "type": "text",
+              "id": "section_title",
+              "label": "Title"
+            }
+        ],
+        "blocks": [
+          {
+            "name": "Image",
+            "type": "banner_image",
+            "limit": 4,
+            "settings": [
+                {
+                  "type": "image_picker",
+                  "id": "block_image",
+                  "label": "Image"
+                }
+            ]
+          }
+        ],
+        "presets": [
+          {
+            "name": "Custom Images Banner"
+          }
+        ],
+    }
+{% endschema %}

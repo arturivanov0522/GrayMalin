@@ -34,15 +34,15 @@
           <fieldset class="js product-form__input option-container option-{{ option.name | replace: " ", "-" | downcase }}">
             {%- assign opt_name = option.name -%}
             {%- if option.name == 'Framing' -%}
-              {%- assign opt_name = 'Select a Frame or No Frame' -%}
+              {%- assign opt_name = 'CHOOSE FRAME OPTION' -%}
             {%- elsif option.name == 'Print Size' -%}
               {%- if product.selected_or_first_available_variant.option1 == 'Print Only'
                 or product.selected_or_first_available_variant.option2 == 'Print Only'
                 or product.selected_or_first_available_variant.option3 == 'Print Only'
               -%}
-                {%- assign opt_name = 'Select Final Paper Sizes' -%}
+                {%- assign opt_name = 'CHOOSE PRINT SIZE' -%}
               {%- else -%}
-                {%- assign opt_name = 'Select Final Frame Sizes' -%}
+                {%- assign opt_name = 'CHOOSE PRINT SIZE' -%}
               {%- endif -%}
             {% endif %}
             <legend class="form__label">Frame Size</legend>
@@ -53,18 +53,25 @@
         <fieldset class="js product-form__input option-container option-{{ option.name | replace: " ", "-" | downcase }}">
           {%- assign opt_name = option.name -%}
           {%- if option.name == 'Framing' -%}
-            {%- assign opt_name = 'Select a Frame or No Frame' -%}
+            {%- assign opt_name = 'CHOOSE FRAME OPTION' -%}
           {%- elsif option.name == 'Print Size' -%}
             {%- if product.selected_or_first_available_variant.option1 == 'Print Only'
               or product.selected_or_first_available_variant.option2 == 'Print Only'
               or product.selected_or_first_available_variant.option3 == 'Print Only'
             -%}
-              {%- assign opt_name = 'Select Final Paper Sizes' -%}
+              {%- assign opt_name = 'CHOOSE PRINT SIZE' -%}
             {%- else -%}
-              {%- assign opt_name = 'Select Final Frame Sizes' -%}
+              {%- assign opt_name = 'CHOOSE PRINT SIZE' -%}
             {%- endif -%}
           {% endif %}
-          <legend class="form__label">Step {{ product.options.size | minus: forloop.index0 }}: {{ opt_name }}</legend>
+          <div class="option-color-label">
+            <legend class="form__label">{{ opt_name }}{% unless option.name == 'Print Size' %}:{% endunless %}</legend>
+            {% unless option.name == 'Print Size' %}
+              <span class="option-title">{{ product.selected_or_first_available_variant.option2 }}</span>
+            {% else %}
+              <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">SIZING & MORE</a>
+            {% endunless %}
+          </div>
           {% render 'product-options-extended', product: product, option: option, block: block %}
         </fieldset>
       {%- endif -%}

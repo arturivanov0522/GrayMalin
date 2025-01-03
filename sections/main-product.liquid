@@ -53,6 +53,11 @@
   <div class="full-width">
     <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
       <div class="product__info-wrapper mobile-title">
+        <div class="first-edition-indicator">
+          {% render 'icon-star' %}
+          <span>First Edition Available</span>
+        </div>
+
         <div class="product__info-container">
           <div class="product__title" {{ block.shopify_attributes }}>
             <h1>{{ product.title | escape }}</h1>
@@ -67,8 +72,8 @@
             id="price-{{ section.id }}"
             role="status"
             {{ block.shopify_attributes }}
-          >
-            {%- render 'price', product: product, use_variant: true, show_badges: true, price_class: 'price--large' -%}
+          style="display:none">
+           {%- render 'price', product: product, use_variant: true, show_badges: true, price_class: 'price--large' -%}
           </div>
           {%- if product.quantity_price_breaks_configured? -%}
             <div class="volume-pricing-note" id="Volume-Note-{{ section.id }}">
@@ -93,7 +98,7 @@
         </div>
       </div>
 
-      {% if section.settings.enable_pdp_announcement %}
+      {% comment %} {% if section.settings.enable_pdp_announcement %}
         <div class="mobile-only">
           {%- for pdp_announcement in shop.metaobjects.pdp_announcements.values -%}
             {%- if pdp_announcement.tag.value -%}
@@ -115,7 +120,7 @@
             {%- endif -%}
           {%- endfor -%}
         </div>
-      {% endif %}
+      {% endif %} {% endcomment %}
 
       <div class="grid__item product__media-wrapper {% if section.settings.media_position == 'right' %} medium-hide large-up-hide{% endif %}">
         {% render 'product-media-frames', variant_images: variant_images %}
@@ -123,9 +128,122 @@
         <div class="product-zoom-wrapp">
           <img src="https://graymalin.com/cdn/shop/products/Ocean_Beach_Waves__San_Francisco_e50dff9a-68b8-438d-84ce-b3f933372604.jpg?v=1659981129" oncontextmenu="return false;" width="" height="">
           <div class="loading-spinner" style="display: none;">Loading...</div>
+        </div>
+        <div class="product-images-zoom-slider">
+          <div class="product-images-zoom-slider-wrapper">
+            <div class="product-images-slider  gallery-slider">
+              <div class="swiper-wrapper">
+                {%  for image in product.images  %} 
+                  <div class="swiper-slide">
+                    <img src="{{ image |  img_url: 'master' }}" width="" height="" alt="">
+                  </div>
+                {% endfor %}
+                {%- unless product.tags contains 'Product | Limited' -%}
+                  <div class="swiper-slide">
+                    <div class="slide-wall-preview card card--standard card--media">
+                      <div class="card card--standard card--media">
+                        <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
+                          {%- for image in product.images limit: limit -%}
+                            <div class="card__media wall_table_preview">
+                              <div class="media media--transparent media--hover-effect">
+                                <img
+                                  srcset="
+                                    {%- if image.width >= 165 -%}{{ image | image_url: width: 165 }} 165w,{%- endif -%}
+                                    {%- if image.width >= 360 -%}{{ image | image_url: width: 360 }} 360w,{%- endif -%}
+                                    {%- if image.width >= 533 -%}{{ image | image_url: width: 533 }} 533w,{%- endif -%}
+                                    {%- if image.width >= 720 -%}{{ image | image_url: width: 720 }} 720w,{%- endif -%}
+                                    {%- if image.width >= 940 -%}{{ image | image_url: width: 940 }} 940w,{%- endif -%}
+                                    {%- if image.width >= 1066 -%}{{ image | image_url: width: 1066 }} 1066w,{%- endif -%}
+                                    {{ image | image_url }} {{ image.width }}w
+                                  "
+                                  src="{{ image | image_url: width: image.width }}"
+                                  sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                                  alt="{{ image.alt | escape }}"
+                                  class="motion-reduce{% if section.settings.image_zoom %} zoom--enabled{% endif %}"
+                                  loading="lazy"
+                                  width="{{ image.width }}"
+                                  height="{{ image.height }}"
+                                  oncontextmenu="return false;"
+                                >
+                              </div>
+                            </div>
+                          {%- endfor -%}
+                        </div>
+                      </div>
+                      <div class="table-legend">
+                        <div class="table-legend-text">60" WIDE</div>
+                      </div>
+                    </div>
+                  </div>
+                {%- endunless -%}
+              </div>
+              <div class="swiper-button-next"></div>
+              <div class="swiper-button-prev"></div>
+            </div>
+            <div class="product-images-slider gallery-thumbs">
+              <div class="swiper-wrapper">
+                {%  for image in product.images  %} 
+                  <div class="swiper-slide">
+                    <img src="{{ image |  img_url: 'master' }}" width="" height="" alt="">
+                  </div>
+                {% endfor %}
+                {%- unless product.tags contains 'Product | Limited' -%}
+                  <div class="swiper-slide">
+                    <div class="slide-wall-preview card card--standard card--media">
+                      <div class="card card--standard card--media">
+                        <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
+                          {%- for image in product.images limit: limit -%}
+                            <div class="card__media wall_table_preview">
+                              <div class="media media--transparent media--hover-effect">
+                                <img
+                                  srcset="
+                                    {%- if image.width >= 165 -%}{{ image | image_url: width: 165 }} 165w,{%- endif -%}
+                                    {%- if image.width >= 360 -%}{{ image | image_url: width: 360 }} 360w,{%- endif -%}
+                                    {%- if image.width >= 533 -%}{{ image | image_url: width: 533 }} 533w,{%- endif -%}
+                                    {%- if image.width >= 720 -%}{{ image | image_url: width: 720 }} 720w,{%- endif -%}
+                                    {%- if image.width >= 940 -%}{{ image | image_url: width: 940 }} 940w,{%- endif -%}
+                                    {%- if image.width >= 1066 -%}{{ image | image_url: width: 1066 }} 1066w,{%- endif -%}
+                                    {{ image | image_url }} {{ image.width }}w
+                                  "
+                                  src="{{ image | image_url: width: image.width }}"
+                                  sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                                  alt="{{ image.alt | escape }}"
+                                  class="motion-reduce{% if section.settings.image_zoom %} zoom--enabled{% endif %}"
+                                  loading="lazy"
+                                  width="{{ image.width }}"
+                                  height="{{ image.height }}"
+                                  oncontextmenu="return false;"
+                                >
+                              </div>
+                            </div>
+                          {%- endfor -%}
+                        </div>
+                      </div>
+                      <div class="table-legend">
+                        <div class="table-legend-text">60" WIDE</div>
+                      </div>
+                    </div>
+                  </div>
+                {%- endunless -%}
+              </div>
+            </div>
+            <div class="product-images-zoom-slider-close">
+              <a href="javascript:" class="product-images-zoom-slider-close-button">
+                <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 19 19" fill="none">
+                  <path d="M1.11719 18.3281C1.0625 18.2656 1.02344 18.1953 1 18.1172C0.976562 18.0469 0.976562 17.9727 1 17.8945C1.02344 17.8164 1.0625 17.75 1.11719 17.6953L9.23828 9.5625L1.11719 1.44141C1.0625 1.37891 1.02344 1.30859 1 1.23047C0.984375 1.15234 0.984375 1.07812 1 1.00781C1.02344 0.929687 1.0625 0.863281 1.11719 0.808594C1.17969 0.746094 1.24609 0.707031 1.31641 0.691406C1.39453 0.667969 1.47266 0.667969 1.55078 0.691406C1.62891 0.707031 1.69922 0.746094 1.76172 0.808594L9.89453 8.92969L18.0156 0.808594C18.0703 0.746094 18.1367 0.707031 18.2148 0.691406C18.293 0.667969 18.3672 0.667969 18.4375 0.691406C18.5156 0.707031 18.5859 0.746094 18.6484 0.808594C18.7109 0.863281 18.75 0.929687 18.7656 1.00781C18.7891 1.07812 18.7891 1.15234 18.7656 1.23047C18.75 1.30859 18.7109 1.37891 18.6484 1.44141L10.5273 9.5625L18.6484 17.6953C18.7109 17.75 18.75 17.8164 18.7656 17.8945C18.7891 17.9727 18.7891 18.0469 18.7656 18.1172C18.75 18.1953 18.7109 18.2656 18.6484 18.3281C18.5859 18.3906 18.5156 18.4297 18.4375 18.4453C18.3672 18.4688 18.293 18.4688 18.2148 18.4453C18.1367 18.4219 18.0703 18.3828 18.0156 18.3281L9.89453 10.207L1.76172 18.3281C1.69922 18.3828 1.62891 18.4219 1.55078 18.4453C1.48047 18.4688 1.40625 18.4688 1.32812 18.4453C1.25 18.4219 1.17969 18.3828 1.11719 18.3281Z" fill="#3E4856"/>
+                </svg>
+              </a>
+            </div>
           </div>
+        </div>
+        <a class="product-image-zoom-button">
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 13 13" fill="none">
+            <path d="M0.847656 5.70312C0.847656 5.04688 0.970703 4.43164 1.2168 3.85742C1.4668 3.2793 1.81055 2.77148 2.24805 2.33398C2.68555 1.89258 3.19141 1.54883 3.76562 1.30273C4.34375 1.05664 4.96094 0.933594 5.61719 0.933594C6.27734 0.933594 6.89453 1.05664 7.46875 1.30273C8.04688 1.54883 8.55469 1.89258 8.99219 2.33398C9.42969 2.77148 9.77148 3.2793 10.0176 3.85742C10.2676 4.43164 10.3926 5.04688 10.3926 5.70312C10.3926 6.21875 10.3125 6.70898 10.1523 7.17383C9.99609 7.63867 9.7793 8.0625 9.50195 8.44531L12.1738 11.1289C12.2559 11.207 12.3164 11.2988 12.3555 11.4043C12.3984 11.5098 12.4199 11.6211 12.4199 11.7383C12.4199 11.9023 12.3828 12.0508 12.3086 12.1836C12.2344 12.3164 12.1328 12.4199 12.0039 12.4941C11.875 12.5723 11.7266 12.6113 11.5586 12.6113C11.4414 12.6113 11.3281 12.5898 11.2188 12.5469C11.1133 12.5078 11.0176 12.4453 10.9316 12.3594L8.24219 9.66992C7.86719 9.91992 7.45703 10.1172 7.01172 10.2617C6.57031 10.4023 6.10547 10.4727 5.61719 10.4727C4.96094 10.4727 4.34375 10.3496 3.76562 10.1035C3.19141 9.85742 2.68555 9.51562 2.24805 9.07812C1.81055 8.64062 1.4668 8.13477 1.2168 7.56055C0.970703 6.98242 0.847656 6.36328 0.847656 5.70312ZM2.0957 5.70312C2.0957 6.19141 2.18555 6.64844 2.36523 7.07422C2.54883 7.5 2.80273 7.875 3.12695 8.19922C3.45117 8.51953 3.82617 8.77148 4.25195 8.95508C4.67773 9.13867 5.13281 9.23047 5.61719 9.23047C6.10547 9.23047 6.5625 9.13867 6.98828 8.95508C7.41406 8.77148 7.78711 8.51953 8.10742 8.19922C8.43164 7.875 8.68555 7.5 8.86914 7.07422C9.05273 6.64844 9.14453 6.19141 9.14453 5.70312C9.14453 5.21875 9.05273 4.76367 8.86914 4.33789C8.68555 3.91211 8.43164 3.53711 8.10742 3.21289C7.78711 2.88867 7.41406 2.63672 6.98828 2.45703C6.5625 2.27344 6.10547 2.18164 5.61719 2.18164C5.13281 2.18164 4.67773 2.27344 4.25195 2.45703C3.82617 2.63672 3.45117 2.88867 3.12695 3.21289C2.80273 3.53711 2.54883 3.91211 2.36523 4.33789C2.18555 4.76367 2.0957 5.21875 2.0957 5.70312ZM3.64844 5.70312C3.64844 5.57422 3.69336 5.46484 3.7832 5.375C3.87305 5.28516 3.98047 5.24023 4.10547 5.24023H5.16016V4.19141C5.16016 4.0625 5.20508 3.95312 5.29492 3.86328C5.38477 3.77344 5.49219 3.72852 5.61719 3.72852C5.74609 3.72852 5.85547 3.77344 5.94531 3.86328C6.03516 3.95312 6.08008 4.0625 6.08008 4.19141V5.24023H7.12891C7.25781 5.24023 7.36523 5.28516 7.45117 5.375C7.54102 5.46484 7.58594 5.57422 7.58594 5.70312C7.58594 5.83203 7.54102 5.94141 7.45117 6.03125C7.36523 6.11719 7.25781 6.16016 7.12891 6.16016H6.08008V7.20898C6.08008 7.33789 6.03516 7.44727 5.94531 7.53711C5.85547 7.62695 5.74609 7.67188 5.61719 7.67188C5.49219 7.67188 5.38477 7.62695 5.29492 7.53711C5.20508 7.44727 5.16016 7.33789 5.16016 7.20898V6.16016H4.10547C3.98047 6.16016 3.87305 6.11719 3.7832 6.03125C3.69336 5.94141 3.64844 5.83203 3.64844 5.70312Z" fill="#3E4856"/>
+          </svg>
+          Click to Zoom
+        </a>
       </div>
-      
+
       <div class="product__info-wrapper grid__item{% if settings.page_width > 1400 and section.settings.media_size == "small" %} product__info-wrapper--extra-padding{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
         <product-info
           id="ProductInfo-{{ section.id }}"
@@ -134,6 +252,19 @@
           class="product__info-container{% if section.settings.enable_sticky_info %} product__column-sticky{% endif %}"
         >
           {%- assign product_form_id = 'product-form-' | append: section.id -%}
+
+          {% assign first_edition = false %}
+          {% for variant in product.variants %}
+              {% if variant.available and variant.metafields.editions.editionType %}
+                  {% assign first_edition = true %}
+              {% endif %}
+          {% endfor %}
+          {% if first_edition %}
+              <div class="first-edition-indicator">
+                  {% render 'icon-star' %}
+                  <span>First Edition Available</span>
+              </div>
+          {% endif %}
 
           {%- for block in section.blocks -%}
             {%- case block.type -%}
@@ -168,7 +299,7 @@
                 {% endif %}
               {%- when 'price' -%}
                 <div
-                  class="no-js-hidden price-{{ section.id }}"
+                  class="no-js-hidden price-{{ section.id }} product-main-price"
                   id="price-{{ section.id }}"
                   role="status"
                   {{ block.shopify_attributes }}
@@ -372,13 +503,37 @@
                     </div>
                   {% endif %}
               {% endif %}
+                
               {%- when 'description' -%}
                 {%- if product.description != blank -%}
-                  <h4 class="product__description_heading">{{ block.settings.des_title }}</h4>
-                  <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
-                    {{ product.description }}
+                  <div class="product__description-wrap">
+                    <h4 class="product__description_heading">{{ block.settings.des_title }}</h4>
+                    {% assign letter_limit = block.settings.letter_limit | plus: 0 %}
+                    {% assign short_description = product.description | truncate: letter_limit %}
+                    {% if short_description == product.description %}
+                      <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
+                        {{ product.description }}
+                      </div>
+                    {% else %}
+                      <div class="product__description product__description__short rte quick-add-hidden" {{ block.shopify_attributes }}>
+                        <span>
+                        {{ short_description }}
+                        </span>
+                        <span data-read-more>Read More</span>
+                      </div>
+                      <div class="product__description product__description__long rte quick-add-hidden" style="display: none;" {{ block.shopify_attributes }}>
+                        <span>
+                        {{ product.description }}
+                        </span>
+                        <span data-read-less>Read Less</span>
+                      </div>
+                    {% endif %}
+                    
+                    
                   </div>
                 {%- endif -%}
+              {% when 'gray_touch' %}
+                {{ shop.metaobjects.product_information_module['general-photography-module']['product_information_content'] | metafield_tag }}
               {%- when 'sku' -%}
                 <p
                   class="product__sku no-js-hidden{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}{% if product.selected_or_first_available_variant.sku.size == 0 %} visibility-hidden{% endif %}"
@@ -656,45 +811,159 @@
                 {% render 'share-button', block: block, share_link: share_url %}
 
               {%- when 'variant_picker' -%}
-                {% if template == 'product.pre-order' %}
-                  {% if product.metafields.graymalin.preorder_amazon_link.value != blank
-                    or product.metafields.graymalin.preorder_indigo_link.value != blank
-                    or product.metafields.graymalin.preorder_booksoup_link.value != blank
-                    or product.metafields.graymalin.preorder_barnesandnoble_link.value != blank
-                    or product.metafields.graymaliln.preorder_barnesandnoble_link.value != blank
-                    or product.metafields.graymalin.preorder_waterstones_link.value != blank
-                    or product.metafields.graymalin.preorder_book_depository_link.value != blank
-                    or product.metafields.graymalin.preorder_booktopia_link.value != blank
-                    or product.metafields.graymalin.preorder_bam_link.value != blank
-                  %}
+                <div class="variant_picer-container">
+                  {% if template == 'product.pre-order' %}
+                    {% if product.metafields.graymalin.preorder_amazon_link.value != blank
+                      or product.metafields.graymalin.preorder_indigo_link.value != blank
+                      or product.metafields.graymalin.preorder_booksoup_link.value != blank
+                      or product.metafields.graymalin.preorder_barnesandnoble_link.value != blank
+                      or product.metafields.graymaliln.preorder_barnesandnoble_link.value != blank
+                      or product.metafields.graymalin.preorder_waterstones_link.value != blank
+                      or product.metafields.graymalin.preorder_book_depository_link.value != blank
+                      or product.metafields.graymalin.preorder_booktopia_link.value != blank
+                      or product.metafields.graymalin.preorder_bam_link.value != blank
+                    %}
+                    {% endif %}
+                  {% else %}
+                    {%- if product.metafields.graymalin.pdp_announcement_bar and section.settings.enable_pdp_announcement -%}
+                      <div class="flag-sale">
+                        {{ product.metafields.graymalin.pdp_announcement_bar.value.text_content }}
+                      </div>
+                    {%- endif -%}
+
+                    {%- if product.selected_or_first_available_variant.price < product.selected_or_first_available_variant.compare_at_price and section.settings.enable_pdp_announcement-%}
+                      {% unless product.metafields.graymalin.pdp_announcement_bar.value %}
+                        <div class="flag-sale">ON SALE</div>
+                      {% endunless %}
+                    {%- endif -%}
+
+                    {%- if is_framing -%}
+                      {% render 'product-variant-extended',
+                        product: product,
+                        block: block,
+                        product_form_id: product_form_id
+                      %}
+                    {%- else -%}
+                      {% render 'product-variant-picker',
+                        product: product,
+                        block: block,
+                        product_form_id: product_form_id
+                      %}
+                    {%- endif -%}
                   {% endif %}
-                {% else %}
-                  {%- if product.metafields.graymalin.pdp_announcement_bar and section.settings.enable_pdp_announcement -%}
-                    <div class="flag-sale">
-                      {{ product.metafields.graymalin.pdp_announcement_bar.value.text_content }}
+                  <div class="size-and-more-datail-popup-wrapper">
+                    <div class="size-and-more-detail-popup-inner product product-section">
+                      <div class="size-and-more-detail-popup-header">
+                        <div class="size-and-more-detail-popup-close-button" onclick="this.closest('.variant_picer-container').classList.remove('active')">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 19 19" fill="none">
+                            <path d="M1.11719 18.3281C1.0625 18.2656 1.02344 18.1953 1 18.1172C0.976562 18.0469 0.976562 17.9727 1 17.8945C1.02344 17.8164 1.0625 17.75 1.11719 17.6953L9.23828 9.5625L1.11719 1.44141C1.0625 1.37891 1.02344 1.30859 1 1.23047C0.984375 1.15234 0.984375 1.07812 1 1.00781C1.02344 0.929687 1.0625 0.863281 1.11719 0.808594C1.17969 0.746094 1.24609 0.707031 1.31641 0.691406C1.39453 0.667969 1.47266 0.667969 1.55078 0.691406C1.62891 0.707031 1.69922 0.746094 1.76172 0.808594L9.89453 8.92969L18.0156 0.808594C18.0703 0.746094 18.1367 0.707031 18.2148 0.691406C18.293 0.667969 18.3672 0.667969 18.4375 0.691406C18.5156 0.707031 18.5859 0.746094 18.6484 0.808594C18.7109 0.863281 18.75 0.929687 18.7656 1.00781C18.7891 1.07812 18.7891 1.15234 18.7656 1.23047C18.75 1.30859 18.7109 1.37891 18.6484 1.44141L10.5273 9.5625L18.6484 17.6953C18.7109 17.75 18.75 17.8164 18.7656 17.8945C18.7891 17.9727 18.7891 18.0469 18.7656 18.1172C18.75 18.1953 18.7109 18.2656 18.6484 18.3281C18.5859 18.3906 18.5156 18.4297 18.4375 18.4453C18.3672 18.4688 18.293 18.4688 18.2148 18.4453C18.1367 18.4219 18.0703 18.3828 18.0156 18.3281L9.89453 10.207L1.76172 18.3281C1.69922 18.3828 1.62891 18.4219 1.55078 18.4453C1.48047 18.4688 1.40625 18.4688 1.32812 18.4453C1.25 18.4219 1.17969 18.3828 1.11719 18.3281Z" fill="#3E4856"/>
+                          </svg>
+                        </div>
+                        <div class="size-and-more-detail-popup-close-tab-buttons-group">
+                          <div class="size-and-more-detail-popup-close-tab-button active">
+                            <a href="javascript:" target="frames-sizes">Frames & Sizes</a>
+                          </div>
+                          <div class="size-and-more-detail-popup-close-tab-button">
+                            <a href="javascript:" target="authenticity-editions">Authenticity & Editions</a>
+                          </div>
+                          <div class="size-and-more-detail-popup-close-tab-button">
+                            <a href="javascript:" target="shipping" >Shipping</a>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="size-and-more-detail-popup-body">
+                        <div class="size-and-more-detail-tab-item frames-sizes active">
+                          <div class="size-and-more-detail-tab-item-card">
+                            <div class="card-item-image-wrapper size-guide-image">
+                              <img class="size-guide-small" src="{{ product.featured_image |  img_url: 'master' }}" width="" height="" alt="">
+                            </div>
+                            <div class="card-item-info-wrapper">
+                              <div class="card-item-info-size">SMALL</div>
+                              <div class="card-item-info-size-group">
+                                <div class="card-item-info-print-size">Print size: 11.5" x 17"</div>
+                                <div class="card-item-info-final-size">Final Framed Size: 15.5" x 21"</div>
+                              </div>
+                              <div class="card-item-info-design-tip">Design Tip: Small is perfect for a bathroom or gallery wall</div>
+                            </div>
+                          </div>
+                          <div class="size-and-more-detail-tab-item-card">
+                            <div class="card-item-image-wrapper size-guide-image">
+                              <img class="size-guide-medium" src="{{ product.featured_image |  img_url: 'master' }}" width="" height="" alt="">
+                            </div>
+                            <div class="card-item-info-wrapper">
+                              <div class="card-item-info-size">MEDIUM</div>
+                              <div class="card-item-info-size-group">
+                                <div class="card-item-info-print-size">Print size: 18" x 27"</div>
+                                <div class="card-item-info-final-size">Final Framed Size: 22" x 31"</div>
+                              </div>
+                              <div class="card-item-info-design-tip">Design Tip: Medium is perfect over a desk or bar cart</div>
+                            </div>
+                          </div>
+                          <div class="size-and-more-detail-tab-item-card">
+                            <div class="card-item-image-wrapper size-guide-image">
+                              <img class="size-guide-large" src="{{ product.featured_image |  img_url: 'master' }}" width="" height="" alt="">
+                            </div>
+                            <div class="card-item-info-wrapper">
+                              <div class="card-item-info-size">LARGE</div>
+                              <div class="card-item-info-size-group">
+                                <div class="card-item-info-print-size">Print size: 24" x 36"</div>
+                                <div class="card-item-info-final-size">Final Framed Size: 29.5" x 41.5"</div>
+                              </div>
+                              <div class="card-item-info-design-tip">Design Tip: Large is perfect above a dresser or crib</div>
+                            </div>
+                          </div>
+                          <div class="size-and-more-detail-tab-item-card">
+                            <div class="card-item-image-wrapper size-guide-image">
+                              <img class="size-guide-x-large" src="{{ product.featured_image |  img_url: 'master' }}" width="" height="" alt="">
+                            </div>
+                            <div class="card-item-info-wrapper">
+                              <div class="card-item-info-size">X-LARGE</div>
+                              <div class="card-item-info-size-group">
+                                <div class="card-item-info-print-size">Print size: 30" x 45"</div>
+                                <div class="card-item-info-final-size">Final Framed Size: 35.5" x 50.5"</div>
+                              </div>
+                              <div class="card-item-info-design-tip">Design Tip: X-Large is perfect above a dresser or crib</div>
+                            </div>
+                          </div>
+                          <div class="size-and-more-detail-tab-item-card">
+                            <div class="card-item-image-wrapper size-guide-image">
+                              <img class="size-guide-oversize" src="{{ product.featured_image |  img_url: 'master' }}" width="" height="" alt="">
+                            </div>
+                            <div class="card-item-info-wrapper">
+                              <div class="card-item-info-size">OVERSIZED</div>
+                              <div class="card-item-info-size-group">
+                                <div class="card-item-info-print-size">Print size: 36" x 54"</div>
+                                <div class="card-item-info-final-size">Final Framed Size: 43" x 61"</div>
+                              </div>
+                              <div class="card-item-info-design-tip">Design Tip: Oversized completes a dining or living room</div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="size-and-more-detail-tab-item authenticity-editions ">
+                          {%  if product.metafields.custom.authenticity_editions != blank %} 
+                            {%  if product.metafields.custom.authenticity_editions.value.edition_image_zoom_in != blank %}  
+                              <div class="size-and-more-detail-edition-img-zoom-in">
+                                <img src="{{ product.metafields.custom.authenticity_editions.value.edition_image_zoom_in |  img_url: 'master' }}" width="" height="" alt="">
+                              </div>
+                            {% endif %}
+                            {%  if product.metafields.custom.authenticity_editions.value.edition_image != blank %}  
+                              <div class="size-and-more-detail-edition-img">
+                                <img src="{{ product.metafields.custom.authenticity_editions.value.edition_image |  img_url: 'master' }}" width="" height="" alt="">
+                              </div>
+                            {% endif %}
+                            <div class="size-and-more-detail-edition-description">
+                              {{ product.metafields.custom.authenticity_editions.value.edition_description |  metafield_tag }}
+                            </div>
+                          {% endif %}
+                        </div>
+                        <div class="size-and-more-detail-tab-item shipping">
+                          {{ shop.metaobjects.product_information_module['general-photography-module']['shipping_policy_content'] | metafield_tag }}
+                        </div>
+                      </div>
                     </div>
-                  {%- endif -%}
-
-                  {%- if product.selected_or_first_available_variant.price < product.selected_or_first_available_variant.compare_at_price and section.settings.enable_pdp_announcement-%}
-                    {% unless product.metafields.graymalin.pdp_announcement_bar.value %}
-                      <div class="flag-sale">ON SALE</div>
-                    {% endunless %}
-                  {%- endif -%}
-
-                  {%- if is_framing -%}
-                    {% render 'product-variant-extended',
-                      product: product,
-                      block: block,
-                      product_form_id: product_form_id
-                    %}
-                  {%- else -%}
-                    {% render 'product-variant-picker',
-                      product: product,
-                      block: block,
-                      product_form_id: product_form_id
-                    %}
-                  {%- endif -%}
-                {% endif %}
+                    <div class="size-and-more-detail-overlay" onclick="this.closest('.variant_picer-container').classList.remove('active')"><span></span></div>
+                  </div>
+                </div>
               {%- when 'buy_buttons' -%}
                 {% if template == 'product.pre-order' %}
                   {% if product.metafields.graymalin.preorder_amazon_link.value != blank
@@ -717,6 +986,29 @@
                     show_pickup_availability: true
                   -%}
                 {% endif %}
+              {% when 'value_prop' %}
+                <div class="value-props">
+                  {% if block.settings.icon_html_1 and block.settings.text_1 %}
+                    <div class="value-prop-item">
+                      <div class="value-prop-item__icon">{{ block.settings.icon_html_1 }}</div>
+                      <div class="value-prop-item__text">{{ block.settings.text_1 }}</div>
+                    </div>
+                  {% endif %}
+                  
+                  {% if block.settings.icon_html_2 and block.settings.text_2 %}
+                    <div class="value-prop-item">
+                      <div class="value-prop-item__icon">{{ block.settings.icon_html_2 }}</div>
+                      <div class="value-prop-item__text">{{ block.settings.text_2 }}</div>
+                    </div>
+                  {% endif %}
+                  
+                  {% if block.settings.icon_html_3 and block.settings.text_3 %}
+                    <div class="value-prop-item">
+                      <div class="value-prop-item__icon">{{ block.settings.icon_html_3 }}</div>
+                      <div class="value-prop-item__text">{{ block.settings.text_3 }}</div>
+                    </div>
+                  {% endif %}
+                </div>
               {%- when 'rating' -%}
                 {%- if product.metafields.reviews.rating.value != blank -%}
                   {% liquid
@@ -890,7 +1182,33 @@
                 </product-recommendations>
               {%- when 'icon-with-text' -%}
                 {% render 'icon-with-text', block: block %}
-            {%- endcase -%}
+              {%- when 'related-product' -%}
+                {%  if block.settings.rebuy_widget_id != blank and block.settings.rebuy_widget_id != '' %}
+                  <div data-rebuy-id="{{ block.settings.rebuy_widget_id }}" data-rebuy-shopify-product-ids="{{ product.id }}"></div>
+                {% else %}                
+                  {% if product.metafields.custom.related_products != blank %}
+                    <div class="related-product-bundle">
+                      <div class="related-product-bundle-title">
+                        {{ product.metafields.custom.related_products.value.title }}
+                      </div>
+                      <div class="related-product-bundle-products">
+                        {% for related_product in product.metafields.custom.related_products.value.products.value %}
+                          {% if forloop.index <= 2 %}  
+                          <a href="{{ related_product.url }}" class="related-product-bundle-product">
+                            <div class="related-product-bundle-product-img">
+                              <img src="{{ related_product.featured_image |  img_url: 'master' }}" width="" height="" alt="">
+                            </div>  
+                          </a>
+                          {% endif %}
+                        {% endfor %}
+                      </div>
+                      <div class="related-product-bundle-button">
+                        <a href="{{ product.metafields.custom.related_products.value.button_url }}">{{ product.metafields.custom.related_products.value.button_title }}</a>
+                      </div>
+                    </div>
+                  {% endif %}
+                {% endif %}
+              {%- endcase -%}
           {%- endfor -%}
           <a
             href="#"
@@ -955,6 +1273,24 @@
 
     <script>
       document.addEventListener('DOMContentLoaded', function () {
+        const readMore = document.querySelector('[data-read-more]');
+        const readLess = document.querySelector('[data-read-less]');
+        if(readMore) {
+          console.log('herehere');
+          readMore.addEventListener('click', function(e){
+            const shortDescription = document.querySelector('.product__description__short');
+            const longDescription = document.querySelector('.product__description__long');
+            shortDescription.style.display = 'none';
+            longDescription.style.display = 'block';
+          })
+
+          readLess.addEventListener('click', function(e){
+            const shortDescription = document.querySelector('.product__description__short');
+            const longDescription = document.querySelector('.product__description__long');
+            shortDescription.style.display = 'block';
+            longDescription.style.display = 'none';
+          })
+        }
         function isIE() {
           const ua = window.navigator.userAgent;
           const msie = ua.indexOf('MSIE ');
@@ -977,6 +1313,8 @@
         document.querySelector('#Variants-{{ section.id }}').addEventListener('change', function (event) {
           hiddenInput.value = event.currentTarget.value;
         });
+
+        
       });
     </script>
 
@@ -1055,6 +1393,53 @@
   "blocks": [
     {
       "type": "@app"
+    },
+    {
+      "type": "value_prop",
+      "name": "Value Prop",
+      "settings": [
+        {
+          "type": "html",
+          "id": "icon_html_1",
+          "label": "Icon HTML 1"
+        },
+        {
+          "type": "text",
+          "id": "text_1",
+          "label": "Text 1"
+        },
+        {
+          "type": "html",
+          "id": "icon_html_2",
+          "label": "Icon HTML 2"
+        },
+        {
+          "type": "text",
+          "id": "text_2",
+          "label": "Text 2"
+        },
+        {
+          "type": "html",
+          "id": "icon_html_3",
+          "label": "Icon HTML 3"
+        },
+        {
+          "type": "text",
+          "id": "text_3",
+          "label": "Text 3"
+        }
+      ]
+    },
+    {
+      "type": "gray_touch",
+      "name": "Gray's Touch",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        }
+      ]
     },
     {
       "type": "pre-order",
@@ -1274,6 +1659,12 @@
           "id": "des_title",
           "default": "PRODUCT INFORMATION:",
           "label": "Heading"
+        },
+        {
+          "type": "text",
+          "id": "letter_limit",
+          "label": "Letter Limit",
+          "default": "100"
         }
       ]
     },
@@ -2429,6 +2820,17 @@
           "default": "Heading",
           "label": "t:sections.main-product.blocks.icon_with_text.settings.heading_3.label",
           "info": "t:sections.main-product.blocks.icon_with_text.settings.heading.info"
+        }
+      ]
+    },
+    {
+      "type": "related-product",
+      "name": "Related Product",
+      "settings": [
+        {
+          "id": "rebuy_widget_id",
+          "type": "text",
+          "label": "Rebuy Widget ID"
         }
       ]
     }
