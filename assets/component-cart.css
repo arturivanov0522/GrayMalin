@@ -238,13 +238,14 @@ cart-items {
   margin: 0;
   font-family: Gotham;
   font-size: 10px;  
-  font-weight: 500;  
+  font-weight: 350; 
   letter-spacing: .5px;
 }
 
 .discount-calculator progress {
   display: block;
   width: 100%;
+  max-width: 350px;
   height: 4px;
   -webkit-appearance: none;
   -moz-appearance: none;
@@ -253,6 +254,8 @@ cart-items {
   border: none;
   background-color: rgba(255,255,255,.6);
   margin-top: 12px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .discount-calculator progress::-webkit-progress-bar {
