@@ -1146,7 +1146,7 @@ html {
 }
 
 .option-container.option-framing {
-  margin-bottom: 20px;
+  margin-bottom: 12px;
 }
 
 .product .product-form__input.option-print-size {
@@ -1174,7 +1174,8 @@ html {
   padding: 15px;
   outline-style: solid;
   font-size: 12px;
-  font-weight: 325;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
   border: none;
   margin: .2rem .5rem 1.2rem 0;
   letter-spacing: 0;
@@ -1197,7 +1198,13 @@ html {
 
 .product-form__input input[type=radio]+label.frame-option .edition {
   font-style: italic;
-  text-transform: uppercase;
+  color: #2E5C7C;
+}
+
+@media screen and (min-width: 750px) {
+  .product-form__input input[type=radio]+label.frame-option .edition {
+    text-transform: uppercase;
+  }
 }
 
 .product-form__input input[type=radio]+label.frame-option .price {
@@ -1207,7 +1214,8 @@ html {
 
 .product-form__input input[type=radio]+label.frame-option .option-name .name,
 .product-form__input input[type=radio]+label.frame-option .option-price {
-  font-weight: 350;
+  font-weight: 450;
+  -webkit-font-smoothing: antialiased;
   text-transform: uppercase;
   font-size: 12px;
 }
@@ -7437,7 +7445,7 @@ header.header .header__icons {
   }
 
   .cb-product-card .quick-add {
-    display: none;
+    /* display: none; */
   }
 
   .hint-description:before {
@@ -9461,7 +9469,7 @@ div.cart-drawer .rebuy-button {
 .upsell-item-title .product__title {
   font-size: 24px;
   line-height: 28px;
-  margin: 24px 0;
+  margin: 15px 0 18px;
   padding: 0 20px;
   display: block;
 }
@@ -9481,7 +9489,7 @@ div.cart-drawer .rebuy-button {
 }
 
 .upsell-variant-options {
-  margin-top: 36px;
+  margin-top: 45px;
   margin-bottom: 24px;
 }
 
@@ -9500,7 +9508,8 @@ div.cart-drawer .rebuy-button {
   text-decoration: none;
   color: #3E4856;
   margin-top: -20px;
-  font-weight: 350;
+  font-weight: 450;
+  -webkit-font-smoothing: antialiased;
   font-size: 12px;
 }
 
@@ -9511,7 +9520,9 @@ div.cart-drawer .rebuy-button {
   align-items: center;
   gap: 4px;
   margin-top: 16px;
-  font-weight: 325;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  color: #2E5C7C;
 }
 
 .drawer__upsell-mian-content .js-cb-framing-swatch-container .option-title {
@@ -9529,7 +9540,7 @@ div.cart-drawer .rebuy-button {
   margin-bottom: 12px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
   font-size: 12px;
   font-weight: 400;
   font-family: Gotham;
@@ -9559,6 +9570,7 @@ div.cart-drawer .rebuy-button {
   color: #3E4856;
   font-weight: 500;
   font-size: 12px;
+  letter-spacing: .1px;
 }
 
 .drawer__upsell-mian-content .frame-option {
@@ -9612,8 +9624,9 @@ div.cart-drawer .rebuy-button {
 .upsell-item-title .product__title h2 {
   font-size: 24px;
   line-height: 28px;
-  font-weight: 300;
+  font-weight: 200;
   color: #3e4856;
+  -webkit-font-smoothing: antialiased;
 }
 
 .drawer__upsell-mian-content .slick-dots li button:before {
