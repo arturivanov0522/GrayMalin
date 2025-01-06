@@ -8628,7 +8628,7 @@ html {
   font-family: Gotham;
   font-size: 1.2rem;
   font-style: normal;
-  font-weight: 350;
+  font-weight: 450;
   line-height: normal;
   letter-spacing: .5px;
   text-transform: uppercase;
@@ -9062,7 +9062,9 @@ body .cart-drawer .cart-drawer-collection-slider-items button.slick-arrow {
   font-style: normal;
   line-height: 14.4px;
   text-transform: uppercase;
-  font-weight: 350;
+  font-weight: 450;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: .1px;
 }
 
 .cart-drawer .drawer__footer small.tax-note,
@@ -9077,6 +9079,7 @@ body .cart-drawer .cart-drawer-collection-slider-items button.slick-arrow {
   margin: 0px;
   padding: 2px 0px;
   letter-spacing: .1px;
+  -webkit-font-smoothing: antialiased;
 }
 
 .cart-drawer .drawer__footer .cart__ctas {
@@ -9093,9 +9096,11 @@ body .cart-drawer .cart-drawer-collection-slider-items button.slick-arrow {
   font-family: Gotham;
   font-size: 12px;
   font-style: normal;
-  font-weight: 350;
-  line-height: 120%;
+  font-weight: 450;
+  -webkit-font-smoothing: antialiased;
+  line-height: 118%;
   text-transform: uppercase;
+  letter-spacing: .1px;
 }
 
 
@@ -9417,6 +9422,8 @@ div.cart-drawer .rebuy-button {
   color: #3E4856;
   font-weight: 500 !important;
   font-family: var(--font-body-family);
+  padding-top: 7px!important;
+  padding-bottom: 7px!important;
 }
 
 .drawer__scrolling-content {
