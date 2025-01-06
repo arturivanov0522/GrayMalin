@@ -313,7 +313,7 @@
                 <p class="totals__total-value cart-font-accent">{{ cart.total_price | money_with_currency }}</p>
               </div>
 
-              <div>
+              <div class="tax-notes">
                 <small class="tax-note caption-large rte">
                   {%- if cart.taxes_included and shop.shipping_policy.body != blank -%}
                     {{ 'sections.cart.taxes_included_and_shipping_policy_html' | t: link: shop.shipping_policy.url }}

@@ -102,7 +102,7 @@ cart-drawer:not(.is-empty) .cart-drawer__collection {
 
 .drawer__footer {
   border-top: 0.1rem solid rgba(var(--color-foreground), 0.2);
-  padding: 3.2rem 2.5rem;
+  padding: 3rem 2.5rem 3.2rem;
 }
 
 cart-drawer-items.is-empty + .drawer__footer {
@@ -402,15 +402,16 @@ cart-drawer-items::-webkit-scrollbar-track-piece {
 /* Cart Drawer v2 */
 .drawer__announcement {
   text-align: center;
-  padding: 8px 5px;
+  padding: 8px 5px 9px;
 }
 
 .drawer__announcement p {
   margin: 0;
   font-size: 1.2rem;
   font-family: Gotham, sans-serif !important;
-  font-weight: 350;
-  letter-spacing: .5px;
+  font-weight: 450;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: .1px;
   color: #fff;
 }
 
@@ -430,12 +431,18 @@ cart-drawer-items::-webkit-scrollbar-track-piece {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  /* border-bottom: 1px solid #CCCCCC; */
+  border-bottom: 1px solid #CCCCCC;
 }
 
 .cart-drawer-item {
-  padding: 35px 15px 30px 35px;
+  padding: 32px 15px 28px 35px;
   border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.2);
+}
+
+@media screen and (min-width: 750px) {
+  .cart-drawer-item {
+    padding: 45px 25px 45px 35px;
+  }
 }
 
 .cart-drawer-item:last-child {
@@ -508,9 +515,11 @@ cart-drawer-items::-webkit-scrollbar-track-piece {
 .cart-drawer-item .cart-item .cart-item__price-wrapper * {
   text-transform: uppercase!important;
   font-family: Gotham, sans-serif!important;
-  font-weight: 350!important;
+  font-weight: 450!important;
+  -webkit-font-smoothing: antialiased;
   font-size: 1.2rem!important;
-  line-height: 1.44rem!important;
+  line-height: 1.4rem!important;
+  letter-spacing: .1px;
 }
 
 .lead-time-trigger {
@@ -527,14 +536,16 @@ cart-drawer-items::-webkit-scrollbar-track-piece {
 
 .cart-drawer-item .cart-item .cart-item__price-wrapper {
   margin-top: 8px;
-  margin-bottom: 16px;
+  margin-bottom: 10px;
 }
 
 .cart-drawer-item .cart-item .product-option {
   font-size: 1.2rem;
   letter-spacing: .2px;
   color: #3E4856;
-  font-weight: 325;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.7rem;
 }
 
 .cart-drawer-item .cart-item .product-option div:first-child {
@@ -576,6 +587,7 @@ cart-drawer-items::-webkit-scrollbar-track-piece {
   font-size: 1.2rem;
   width: 40px;
   font-weight: 350;
+  color: #3E4856;
 }
 
 .cart-drawer-item .cart-drawer-item-footer .cart-items-button-row .quantity__button {
@@ -596,12 +608,18 @@ cart-drawer-items::-webkit-scrollbar-track-piece {
   min-height: auto;
   padding: 0;
   margin: 0;
-  font-size: 1.2rem;
+  font-size: 1rem;
   letter-spacing: .5px;
   font-weight: 325;
-  letter-spacing: 0;
+  letter-spacing: .1px;
   color: #888;
   text-transform: initial;  
+}
+
+@media screen and (min-width: 750px) {
+  .cart-drawer-item .cart-drawer-item-footer .cart-items-button-row cart-remove-button .button {
+    font-size: 1.2rem;
+  }
 }
 
 .cart-drawer-item .cart-drawer-item-footer .cart-items-button-row .cart-item__error {
@@ -618,15 +636,21 @@ cart-drawer-items::-webkit-scrollbar-track-piece {
 
 .cart-drawer-item .cart-drawer-item-footer .gift-note-row .gift-collapse {
   text-align: center;
-  font-size: 1.2rem;
+  font-size: 1rem;
   letter-spacing: .5px;
   font-weight: 325;
-  letter-spacing: 0;
+  letter-spacing: .1px;
   color: #888;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
+}
+
+@media screen and (min-width: 750px) {
+  .cart-drawer-item .cart-drawer-item-footer .gift-note-row .gift-collapse {
+    font-size: 1.2rem;
+  }
 }
 
 .cart-drawer-item .cart-drawer-item-footer .gift-note-row .gift-collapse svg {
@@ -731,7 +755,7 @@ cart-drawer-items::-webkit-scrollbar-track-piece {
 }
 
 .card-drawer-item-info {
-  margin-bottom: 16px;
+  margin-bottom: 17px;
   line-height: 1;
 }
 
@@ -757,7 +781,8 @@ cart-drawer-items::-webkit-scrollbar-track-piece {
   font-family: Gotham;
   font-size: 12px;
   font-style: normal;
-  font-weight: 350;
+  font-weight: 450;
+  -webkit-font-smoothing: antialiased;
   line-height: 120%; /* 14.4px */
   text-transform: uppercase;
   position: relative;
@@ -782,7 +807,8 @@ cart-drawer-items::-webkit-scrollbar-track-piece {
   font-family: Gotham;
   font-size: 12px;
   font-style: normal;
-  font-weight: 350;
+  font-weight: 450;
+  -webkit-font-smoothing: antialiased;
   line-height: 1;
   text-transform: uppercase;
   padding: 16px 0;
@@ -793,7 +819,8 @@ cart-drawer-items::-webkit-scrollbar-track-piece {
   font-family: 'Gotham';
   font-size: 10px;
   font-style: normal;
-  font-weight: 325;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
   line-height: 12px;
 }
 
@@ -823,10 +850,10 @@ label.frame-option .second-row:empty {
 /*  */
 
 .related-cart-products-container {
-  padding: 24px;
+  padding: 28px 25px 30px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 8px;
   background: #E8EEF0;
 }
 
@@ -837,18 +864,20 @@ label.frame-option .second-row:empty {
 }
 
 .related-cart-products-header {
-  padding: 10px 0;
+  padding: 5px 0 12px;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   align-self: stretch;
+  align-items: center;
 }
 
 .related-card-products-title {
   font-family: Gotham;
   font-size: 16px;
   text-transform: uppercase;
-  line-height: 12px;
+  line-height: normal;
+  -webkit-font-smoothing: antialiased;
   font-weight: 500;
   color: #3E4856;
 }
@@ -857,7 +886,8 @@ label.frame-option .second-row:empty {
   display: flex;
   font-family: Gotham;
   font-size: 12px;
-  font-weight: 350;
+  font-weight: 450;
+  -webkit-font-smoothing: antialiased;
   color : #3E4856;
   text-transform: uppercase;
   line-height: 12px;
@@ -866,11 +896,11 @@ label.frame-option .second-row:empty {
 .related-cart-product-card {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 8px;
 }
 
 .related-cart-product-card_img {
-  height: 145px;
+  /* height: 108px; */
 }
 
 .related-cart-product-card_img img {
@@ -883,8 +913,10 @@ label.frame-option .second-row:empty {
   color: #3E4856;
   font-family: Gotham;
   font-size: 12px;
+  letter-spacing: .1px;
   font-style: normal;
-  font-weight: 350;
+  font-weight: 450;
+  -webkit-font-smoothing: antialiased;
   line-height: 14px;
   text-transform: uppercase;
   text-decoration: none;
@@ -895,8 +927,10 @@ label.frame-option .second-row:empty {
   color: #3E4856;
   font-family: Gotham;
   font-size: 12px;
+  letter-spacing: .1px;
   font-style: normal;
-  font-weight: 350;
+  font-weight: 450;
+  -webkit-font-smoothing: antialiased;
   line-height: 12px;
   text-transform: uppercase;
 }
@@ -929,4 +963,8 @@ label.frame-option .second-row:empty {
   }
 }
 
+
+.related-cart-product-card_btn {
+  margin-top: 12px;
+}
 /* Card End Style End */
