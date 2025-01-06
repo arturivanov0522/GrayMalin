@@ -6,7 +6,7 @@
     </a>
     {% assign first_edition = false %}
     {% for variant in product.variants %}
-        {% if variant.available && variant.metafields.editions.editionType %}
+        {% if variant.available and variant.metafields.editions.editionType %}
             {% assign first_edition = true %}
         {% endif %}
     {% endfor %}
