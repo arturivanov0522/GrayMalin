@@ -230,8 +230,8 @@
       {%- endif -%}
 
       {% if settings.enable_announcement_bar and settings.announcement_text != blank %}
-        <div class="drawer__announcement" style="background-color:{{settings.announcement_bg}};">
-          {{ settings.announcement_text }}
+        <div class="drawer__announcement" style="background-color:{{settings.announcement_bg}}; color : {{ settings.announcement_font_color }}">
+          <a href="{{ settings.announcement_link }}">{{ settings.announcement_text }}</a>
         </div>
       {% endif %}
 
@@ -257,8 +257,8 @@
       </div>
       
       <div class="drawer__scrolling-content">
-        <div class="scroll-content-wrap">
-
+        {%- render 'cart-drawer-product-info' -%}
+        <div class="scoll-content-wrap">
           {%- if settings.show_discount_calculator and settings.discount_calculator_values != '' -%}
             {% render 'discount-calculator', cart: cart %}
           {%- endif -%}
@@ -268,17 +268,17 @@
               <div id="CartDrawer-CartItems" class="js-contents">
                 {%- if cart != empty -%}
                   <div class="cart-drawer-items-wrap">
-                    {%- if ready_products != empty -%}
-                      {%- render 'cart-items-ready', block_products: ready_products, note: ready_note, tooltip: ready_tooltip -%}
-                    {%- endif -%}
+                    {%- for item in cart.items -%}
 
-                    {%- if has_made and made_products != empty -%}
-                      {%- render 'cart-items-made', block_products: made_products, note: made_note, tooltip: made_tooltip -%}
-                    {%- endif -%}
-
-                    {%- if has_custom and custom_products != empty -%}
-                      {%- render 'cart-items-custom', block_products: custom_products, note: custom_note, tooltip: custom_tooltip -%}
-                    {%- endif -%}
+                      {%- if ready_products != empty -%}
+                        {%- render 'cart-item-drawer', item: item , is_ready: true, -%}
+                      {%- elsif  has_made and made_products != empty -%}
+                        {%- render 'cart-item-drawer', item: item , is_made: true, -%}
+                      {%- elsif has_custom and custom_products != empty -%}
+                        {%- render 'cart-item-drawer', item: item , is_custom: true, -%}
+                      {% endif %}
+                      
+                    {% endfor %}
                   </div>
                 {%- endif -%}
                 <p id="CartDrawer-LiveRegionText" class="visually-hidden" role="status"></p>
@@ -365,36 +365,56 @@
             </div>
           </div>
 
-          {% if settings.rebuy_cart_widget %}
+          {% if settings.rebuy_cart_widget != blank %}
             {% render 'rebuy-custom-template' %}
+          {%- else -%}
+            {%- if settings.related_cart_collection != blank -%}
+              <div class="related-cart-products-container">
+                <div class="related-cart-products-header">
+                  <div class="related-card-products-title">
+                    {{ settings.related_cart_collection_title }}
+                  </div>
+                  <div class="related-card-products-see_all">
+                    <a href="{{ settings.related_cart_collection.url }}">See All</a>
+                  </div>
+                </div>
+                <div class="related-cart-products-main">
+                  {% for _product in settings.related_cart_collection.products %}
+
+                    {%- if _product.available == false -%}
+                      {%  continue  %}
+                    {%- endif -%}
+
+                    {%- if forloop.index <= 2 -%}
+                      <div class="related-cart-product-card">
+                        <a href="{{ _product.url }}" class="related-cart-product-card_img">
+                          <img src="{{ _product.featured_image |  img_url: 'master' }}" width="" height="" alt="">
+                        </a>
+                        <div class="related-cart-product-card_info">
+                          <a href="{{ _product.url  }}" class="related-cart-product-card_title">
+                            {{ _product.title }}
+                          </a>
+                          <div class="related-cart-product-card_price">
+                            {{ _product.price | money }}
+                          </div>
+                        </div>
+                        <div class="related-cart-product-card_btn">
+                          <button
+                              class="related-cart-product-buy-button rebuy-button"
+                              onclick="cartDrawerQuickView('{{ _product.handle }}')"
+                              type="button">
+                                  <span v-html="">quick shop</span>
+                          </button>
+                        </div>
+                      </div>
+                    {%- endif -%}
+                  {% endfor %}
+                </div>
+              </div>
+            {%- endif -%}
           {% endif %}
 
         </div>
-      </div>
-
-      <div class="drawer__lead-time" id="leadTimeDrawer">
-        <div class="drawer__lead-time-header">
-          <button id="closeLeadTimeDrawer">Back</button>
-        </div>
-
-        <div class="drawer__lead-time-body">
-          {% if settings.made_to_order_rich != blank %}
-            <div class="lead-time-content" id="lead-item-content-mto">
-              {{ settings.made_to_order_rich}}
-            </div>
-          {% endif %}
-          {% if settings.custom_order_rich != blank %}
-            <div class="lead-time-content" id="lead-item-content-co">
-              {{ settings.custom_order_rich}}
-            </div>
-          {% endif %}
-          {% if settings.ready_rich != blank %}
-            <div class="lead-time-content" id="lead-item-content-r">
-              {{ settings.ready_rich}}
-            </div>
-          {% endif %}
-        </div>
-
       </div>
 
     </div>
