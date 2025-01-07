@@ -1826,7 +1826,7 @@ html {
   letter-spacing: 1.5px;
   line-height: 16px;
   font-weight: 510;
-  font-family: "SF Pro";
+  font-family: "Gotham";
   letter-spacing: 1.5px;
 }
 
@@ -10927,3 +10927,52 @@ div.related-products-list-arrow-prev::after, div.related-products-list-arrow-nex
 }
 
 /* Product Text Baner Style End */
+
+
+/* Yotpo App Style Start */
+
+.yotpo-new-review-btn-wrapper button {
+  background-color: #2E5C7C !important;
+  font-family: var(--font-body-family) !important;
+  font-size: 12px !important;
+  font-weight: 510 !important;
+  height: 47px !important;
+  line-height: 16px !important;
+  text-transform: uppercase !important;
+  width: unset !important;
+  padding: 0 24px !important;
+}
+
+.yotpo-reviews-main-widget .yotpo-reviews-icon-text {
+  font-family: var(--font-body-family) !important;
+  font-weight: 325 !important;
+  font-size: 12px !important;
+  text-transform: capitalize !important;
+}
+
+.yotpo-head .yotpo-headline {
+  font-family: var(--font-heading-family) !important;
+  font-size: 24px !important;
+  font-weight: 300 !important;
+}
+
+.yotpo-title-text {
+  font-family: var(--font-heading-family) !important;
+  font-size: 24px !important;
+  font-weight: 300 !important;
+  color: #2e5c7c !important;
+}
+
+.yotpo-body-text {
+  font-family: var(--font-body-family) !important;
+  font-weight: 350 !important;
+  font-size: 12px !important;
+}
+
+@media (max-width: 768px) {
+  .yotpo-title-text, .yotpo-head .yotpo-headline {
+    font-size: 18px !important;
+  }
+}
+
+/* Yotpo App Style End */
