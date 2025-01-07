@@ -9579,18 +9579,26 @@ div.cart-drawer .rebuy-button {
 
 .drawer__upsell-mian-content .slick-dots {
   display: flex;
+  width: 100% !important;
+  bottom: -25px;
 }
 
 .drawer__upsell-mian-content .main-product-gallery .slick-dots li {
   flex-grow: 1;
   margin: 0;
+  max-width: unset;
+  height: 20px;
 }
 
 .drawer__upsell-mian-content .main-product-gallery .slick-dots li button {
   width: 100%;
-  padding: 1px;
+  padding: 1px !important;
   border-radius: 0;
   height: 0;
+}
+
+.drawer__upsell-mian-content .cb-product-card .main-product-gallery .card__media .media img {
+  cursor: pointer;
 }
 
 .upsell-item-title .product__title h2 {
