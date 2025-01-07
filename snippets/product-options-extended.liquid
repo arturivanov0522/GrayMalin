@@ -164,11 +164,7 @@
 {%- unless framing_option_position == false -%}
   <div id="cb-framing_option_position" style="display: none;" data-opt_pos="{{ framing_option_position }}"></div>
 {%- endunless -%}
-{%- if option_downcased == 'print size' -%}
-  <p id="design-tip-{{ section.id }}" class="design-tip">
-    <em>{{ size_tip_text }}</em>
-  </p>
-{%- endif -%}
+
 
 {% if option_downcased == 'framing' %}<div class="product-form-flex">{% endif %}
 {%- for value in option.values -%}
@@ -557,54 +553,60 @@
       {% endif %}
     >
     <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}" class="frame-option">
-      <div class="option-name">
-        <div class="name">
-          {{ size_title | capitalize }}
+      <div class="first-row">
+        <div class="option-name">
+          <div class="name">
+            {{ size_title | capitalize }}
+          </div>
+          
+          
         </div>
         <div class="value">
           {{ size_value -}}
+        </div>      
+        <div class="option-price">
+          {% unless current_variant_current_option == false %}
+            {% unless glare_variant == false %}
+              <div style="display:flex;flex-direction:column;align-items:flex-end;">
+                {% if glare_variant.compare_at_price and glare_variant.compare_at_price > glare_variant.price %}<s style="margin-bottom:10px;display:inline-block;">{{ glare_variant.compare_at_price | money_without_trailing_zeros }}</s>{% endif %}
+                <span class="{% if glare_variant.compare_at_price and glare_variant.compare_at_price > glare_variant.price %}orange{% endif %}">{{ glare_variant.price | money }}</span>
+              </div>
+            {% else %}
+              {{ current_variant_current_option.price | money }}
+            {% endunless %}
+          {% endunless %}
         </div>
       </div>
-      <div class="edition">
+      {% assign has_second_content = false %}
+      {% capture second_row_content %}
         {% if print_only_variant %}
           {% if print_only_variant.metafields.editions.editionCount %}
             {% if print_only_variant.metafields.editions.editionType == 'Second' %}
+              {% render 'icon-star' %}
               <span>Second Edition</span>
+              {% assign has_second_content = true %}
             {% else %}
+              {% render 'icon-star' %}
               <span>Edition of </span><span>{{ print_only_variant.metafields.editions.editionCount }}</span>
+              {% assign has_second_content = true %}
             {% endif %}
 
-            {% if print_only_variant.metafields.editions.editionCount
-              and print_only_variant.metafields.editions.editionCount != 'First'
-              and print_only_variant.metafields.editions.editionType == 'Second'
-            %}
-              <div class="hint-block">
-                <div class="hint" data-hint="some-option-id-01">?</div>
-              </div>
-              <div class="hint-description" data-hint-desc="some-option-id-01">
-                This print's first edition is sold out. For a limited time, you can purchase a second edition of this
-                print, which includes the signature of Gray Malin.
-              </div>
-            {% endif %}
+            
           {% else %}
             {% if print_only_variant.metafields.editions.editionType and print_only_variant.metafields.editions.editionType == 'Second' %}
               <span>Second Edition</span>
+              {% assign has_second_content = true %}
             {% endif %}
           {% endif %}
         {% endif %}
-      </div>
-      <div class="option-price">
-        {% unless current_variant_current_option == false %}
-          {% unless glare_variant == false %}
-            <div style="display:flex;flex-direction:column;align-items:flex-end;">
-              {% if glare_variant.compare_at_price and glare_variant.compare_at_price > glare_variant.price %}<s style="margin-bottom:10px;display:inline-block;">{{ glare_variant.compare_at_price | money_without_trailing_zeros }}</s>{% endif %}
-              <span class="{% if glare_variant.compare_at_price and glare_variant.compare_at_price > glare_variant.price %}orange{% endif %}">{{ glare_variant.price | money }}</span>
-            </div>
-          {% else %}
-            {{ current_variant_current_option.price | money }}
-          {% endunless %}
-        {% endunless %}
-      </div>
+      {% endcapture %}
+      {% if has_second_content %}
+        <div class="second-row">
+          <div class="edition">
+            {{ second_row_content }}
+          </div>
+        </div>
+      {% endif %}
       <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
     </label>
   {% elsif option_downcased == 'framing' %}

@@ -1,0 +1,20 @@
+<div data-rebuy-id="{{ section.settings.rebuy_widget_id }}" data-rebuy-shopify-product-ids="{{ product.id }}"></div>
+
+{% schema %}
+{
+    "name": "Recently Viewed Products",
+    "class": "product-section recently-viewed-products",
+    "settings": [
+        {
+            "type": "text",
+            "id": "rebuy_widget_id",
+            "label": "Rebuy Widget ID"
+        }
+    ],
+    "presets": [
+        {
+            "name": "Recently Viewed Products"
+        }
+    ]
+}
+{% endschema %}
