@@ -112,24 +112,26 @@
 
       <div class="text-col">
         
-
-        <div class="card-drawer-item-info">
-          <a href="#" onclick="drawerProductInfoView(this)" class="card-drawer-item-info-toggle">
-            {%- if is_ready or is_custom or is_made -%}
-              {%- if is_ready -%}
-                Ready To Ship
-              {%- elsif is_custom -%}
-                Custom Print & Frame
-              {%- elsif is_made -%}
-                Made to Order
-              {%- endif -%}
-            {%- endif -%}
-          </a>
-        </div>
-
         {%- if settings.show_vendor -%}
           <p class="caption-with-letter-spacing">{{ item.product.vendor }}</p>
         {%- endif -%}
+
+       {%- if is_ready or is_custom or is_made -%}
+          <div class="cart-item__ship-status">
+            <span class="h4">
+              {%- if is_ready -%}
+                <div role="button" tabindex="0" class="leadTimeTrigger lead-time-trigger" data-drawer-panel="lead-item-content-r">Ready To Ship</div>
+              {%- elsif is_custom -%}
+                <div role="button" tabindex="0" class="leadTimeTrigger lead-time-trigger" data-drawer-panel="lead-item-content-co">Custom Print & Frame</div>
+              {%- elsif is_made -%}
+                <div role="button" tabindex="0" class="leadTimeTrigger lead-time-trigger" data-drawer-panel="lead-item-content-mto">Made to Order</div>
+              {%- endif -%}
+            </span>
+          </div>
+        {%- endif -%}
+
+
+
 
         <a href="{{ item.url }}" class="cart-item__name h4 break">{{ item.product.title | escape }}</a>
 

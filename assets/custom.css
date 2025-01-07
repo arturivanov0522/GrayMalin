@@ -1196,6 +1196,10 @@ html {
   text-align: left;
 }
 
+.product__info-container .product-form__input input[type=radio]+label.frame-option .option-name .name {
+  margin-bottom: 10px;
+}
+
 .product-form__input input[type=radio]+label.frame-option .edition {
   font-style: italic;
   color: #2E5C7C;
@@ -9670,6 +9674,10 @@ div.cart-drawer .rebuy-button {
   gap: 16px;
 }
 
+.product__info-container .product-form__input input[type=radio]+label.frame-option {
+  flex-direction: row;
+}
+
 .product-form__input input[type=radio]+label.frame-option .first-row {
   display: flex;
   align-items: center;
@@ -9684,7 +9692,7 @@ div.cart-drawer .rebuy-button {
   height: calc(100% - 88px);
   top: 88px;
   background: #fff;
-  z-index: 9;
+  z-index: 9999;
   transform: translateX(100%);
   transition: transform var(--duration-default) ease;  
 }
@@ -9705,6 +9713,8 @@ div.cart-drawer .rebuy-button {
   -webkit-appearance: none;
   appearance: none;
   border: none;
+  text-indent: 12px;
+  cursor: pointer;
 }
 
 .drawer__lead-time-body {

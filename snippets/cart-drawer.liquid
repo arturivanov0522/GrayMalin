@@ -201,12 +201,15 @@
 
 -%}
 
+
+
 <cart-drawer class="drawer{% if cart == empty %} is-empty{% endif %}">
   <div id="CartDrawer" class="cart-drawer">
 
     <div id="CartDrawer-Overlay" class="cart-drawer__overlay"></div>
 
     <div class="drawer__inner gradient color-{{ settings.cart_color_scheme }}" role="dialog" aria-modal="true" aria-label="{{ 'sections.cart.title' | t }}" tabindex="-1">
+
       {%- if cart == empty -%}
         <div class="drawer__inner-empty">
           <div class="cart-drawer__warnings center{% if settings.cart_drawer_collection != blank %} cart-drawer__warnings--has-collection{% endif %}">
@@ -257,7 +260,6 @@
       </div>
       
       <div class="drawer__scrolling-content">
-        {%- render 'cart-drawer-product-info' -%}
         <div class="scoll-content-wrap">
           {%- if settings.show_discount_calculator and settings.discount_calculator_values != '' -%}
             {% render 'discount-calculator', cart: cart %}
@@ -268,17 +270,15 @@
               <div id="CartDrawer-CartItems" class="js-contents">
                 {%- if cart != empty -%}
                   <div class="cart-drawer-items-wrap">
-                    {%- for item in cart.items -%}
-
                       {%- if ready_products != empty -%}
-                        {%- render 'cart-item-drawer', item: item , is_ready: true, -%}
-                      {%- elsif  has_made and made_products != empty -%}
-                        {%- render 'cart-item-drawer', item: item , is_made: true, -%}
-                      {%- elsif has_custom and custom_products != empty -%}
-                        {%- render 'cart-item-drawer', item: item , is_custom: true, -%}
-                      {% endif %}
-                      
-                    {% endfor %}
+                        {%- render 'cart-items-ready', block_products: ready_products, note: ready_note, tooltip: ready_tooltip -%}
+                      {%- endif -%}
+                      {%- if has_made and made_products != empty -%}
+                        {%- render 'cart-items-made', block_products: made_products, note: made_note, tooltip: made_tooltip -%}
+                      {%- endif -%}
+                      {%- if has_custom and custom_products != empty -%}
+                        {%- render 'cart-items-custom', block_products: custom_products, note: custom_note, tooltip: custom_tooltip -%}
+                      {%- endif -%}
                   </div>
                 {%- endif -%}
                 <p id="CartDrawer-LiveRegionText" class="visually-hidden" role="status"></p>
@@ -286,7 +286,6 @@
               </div>
               <div id="CartDrawer-CartErrors" role="alert"></div>
             </form>
-            
           </cart-drawer-items>
 
           <div class="drawer__footer">
@@ -416,6 +415,8 @@
 
         </div>
       </div>
+
+      {%- render 'cart-drawer-product-info' -%}
 
     </div>
     
