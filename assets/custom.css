@@ -10602,6 +10602,8 @@ ul.splide__pagination.rebuy-carousel__pagination.splide__pagination--ltr li {
   text-transform: uppercase;
   color: #3E4856;
   text-decoration: none;
+  line-height: normal;
+  margin-top: 10px;
 }
 
 .related-products-list-controller {
@@ -10627,9 +10629,7 @@ div.related-products-list-arrow-prev, div.related-products-list-arrow-next {
   font-family: var(--font-heading-family);
 }
 
-div.related-products-list-arrow-prev.swiper-button-disabled, div.related-products-list-arrow-next.swiper-button-disabled {
-  visibility: hidden;
-}
+
 
 div.related-products-list-arrow-prev::after, div.related-products-list-arrow-next::after {
   font-size: 16px !important;
@@ -10950,3 +10950,14 @@ div.related-products-list-arrow-prev::after, div.related-products-list-arrow-nex
 }
 
 /* Yotpo App Style End */
+
+.rebuy-product-series {
+  color: #7394AB;
+  font-size: 12px;
+  font-weight: 350;
+  line-height: normal;
+}
+
+.rebuy-product-title {
+  line-height: 1;
+}
