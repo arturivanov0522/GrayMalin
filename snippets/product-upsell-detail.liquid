@@ -23,6 +23,14 @@
             </h2>
         </a>
     </div>
+    <div class="hidden" id="price-cart-drawer" role="status">
+        {%- render 'price',
+          product: product,
+          use_variant: true,
+          show_badges: true,
+          price_class: 'price--large'
+        -%}
+      </div>
     <div class="upsell-item-images">
         {% assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' %}
         {% render 'product-media-frames-cart', variant_images: variant_images %}

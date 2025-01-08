@@ -1200,10 +1200,6 @@ html {
   text-align: left;
 }
 
-.product__info-container .product-form__input input[type=radio]+label.frame-option .option-name .name {
-  margin-bottom: 10px;
-}
-
 .product-form__input input[type=radio]+label.frame-option .edition {
   font-style: italic;
   color: #2E5C7C;
@@ -1512,8 +1508,9 @@ html {
 }
 
 .main-thubnails .slide-main,
-.main-thubnails .slide-wall-preview {
-  cursor: pointer !important
+.main-thubnails .slide-wall-preview,
+.main-thubnails .slides-other {
+  cursor: pointer !important;
 }
 
 .product-frame .main-thubnails .card__inner {
@@ -8423,10 +8420,10 @@ html {
   display: block;
   content: "";
   position: absolute;
-  width: 48px;
-  height: 48px;
-  top: -5px;
-  left: -5px;
+  width: 36px;
+  height: 36px;
+  top: -4px;
+  left: -4px;
   border: 1px solid;
   border-color: #56678b;
   opacity: 1 !important;
@@ -9862,9 +9859,7 @@ fieldset input {
   gap: 16px;
 }
 
-.product__info-container .product-form__input input[type=radio]+label.frame-option {
-  flex-direction: row;
-}
+
 
 .product-form__input input[type=radio]+label.frame-option .first-row {
   display: flex;
