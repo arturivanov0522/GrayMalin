@@ -19,9 +19,9 @@
                         <img src="{{ _product.featured_image |  img_url: 'master' }}" width="" height="" alt="">
                     </a>
                     <div class="related-product-card-text">
-                        <a href="{{ _product.url }}" class="related-product-card-heading">
-                            {{ _product.title }}
-                        </a>
+                        <div class="rebuy-product-series">
+                            {{ _product.metafields["Series Data"]["Series Name"] }}
+                        </div>
                         <a href="{{ _product.url }}" class="related-product-card-title">
                             {{ _product.title }}
                         </a>
