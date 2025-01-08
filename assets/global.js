@@ -1237,7 +1237,8 @@ class VariantSelects extends HTMLElement {
         if (price) price.classList.remove('hidden');
 
         const priceVal = document.getElementById(`price-${this.dataset.section}`).querySelector('.price__regular .price-item').innerHTML;
-        const priceValDestination = document.querySelector('.cb-current-price');
+        const priceValDestination = document.querySelector(`[data-section="${this.dataset.section}"]`).querySelector('.cb-current-price');
+        
         if (priceVal && priceValDestination) priceValDestination.innerHTML = priceVal;
         // Updates wholesale price line item property
         if (priceVal && document.getElementById('wholesale_price')) document.getElementById('wholesale_price').value = priceVal;
