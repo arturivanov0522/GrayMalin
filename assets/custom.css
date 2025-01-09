@@ -1222,7 +1222,7 @@ html {
 
 .product-form__input input[type=radio]+label.frame-option .option-name .name,
 .product-form__input input[type=radio]+label.frame-option .option-price {
-  font-weight: 350;
+  font-weight: 450;
   -webkit-font-smoothing: antialiased;
   text-transform: uppercase;
   font-size: 12px;
@@ -1663,13 +1663,19 @@ html {
   display: block;
   content: '';
   position: absolute;
-  width: 36px;
-  height: 36px;
-  top: -4px;
-  left: -4px;
+  width: 32px;
+  height: 32px;
+  top: -3px;
+  left: -3px;
   border: 1px solid;
   border-color: #56678B;
   opacity: 1;
+}
+
+.option-framing.product-form__input input[type=radio]:checked+label,
+.option-framing.product-form__input input[type=radio]+label.pseudo-checked-swatch {
+  width: 28px;
+  height: 28px;
 }
 
 .option-glare {
@@ -1689,7 +1695,8 @@ html {
 
 .anti-glare-title {
   color: #3E4856;
-  font-weight: 500;
+  font-weight: 450;
+  -webkit-font-smoothing: antialiased;
 }
 
 .anti-glare-description {
@@ -5485,7 +5492,8 @@ details[open] .modal-overlay:after {
 /* pre-order */
 h4.product__description_heading {
   font-size: 12px;
-  font-weight: 350;
+  font-weight: 450;
+  -webkit-font-smoothing: antialiased;
   letter-spacing: 0.48px;
   font-family: Gotham;
   margin-top: 0;
@@ -6600,8 +6608,8 @@ body:has(.variant_picer-container.active) .section-header.shopify-section-group-
   }
 
   .product--large:not(.product--no-media) .product__media-wrapper {
-    max-width: 70% !important;
-    width: calc(65% - var(--grid-desktop-horizontal-spacing) / 2);
+    max-width: 63% !important;
+    width: calc(63% - var(--grid-desktop-horizontal-spacing) / 2);
     padding-top: 35px !important;
   }
 
@@ -6610,7 +6618,7 @@ body:has(.variant_picer-container.active) .section-header.shopify-section-group-
   }
 
   .product--large:not(.product--no-media) .product__info-wrapper {
-    max-width: 30% !important;
+    max-width: 37% !important;
     padding-top: 35px !important;
   }
 
@@ -8420,10 +8428,10 @@ html {
   display: block;
   content: "";
   position: absolute;
-  width: 36px;
-  height: 36px;
-  top: -4px;
-  left: -4px;
+  width: 32px;
+  height: 32px;
+  top: -3px;
+  left: -3px;
   border: 1px solid;
   border-color: #56678b;
   opacity: 1 !important;
@@ -9658,7 +9666,8 @@ div.cart-drawer .rebuy-button {
 }
 
 .drawer__upsell-mian-content .option-color-label .form__label {
-  font-weight: 500;
+  font-weight: 450;
+  -webkit-font-smoothing: antialiased;
   margin-bottom: 0 !important;
   font-size: 12px;
   font-family: Gotham;
@@ -9994,7 +10003,8 @@ fieldset input {
   font-family: Gotham;
   font-size: 12px;
   font-style: normal;
-  font-weight: 350;
+  font-weight: 450;
+  -webkit-font-smoothing: antialiased;
   line-height: 12px;
   margin: 0;
   margin-top: 32px;
@@ -10105,13 +10115,13 @@ fieldset input {
   font-size: 36px;
   font-family: var(--font-heading-family);
   color: #2E5C7C;
-  font-weight: 300;
+  font-weight: 200;
   text-align: center;
+  -webkit-font-smoothing: antialiased;
 }
 
 .gray-banner-image img {
   width: 100%;
-  aspect-ratio: 16 / 9;
 }
 
 .gray-banner-container {
@@ -10216,7 +10226,8 @@ fieldset input {
   text-transform: capitalize;
   text-decoration: none;
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 450;
+  -webkit-font-smoothing: antialiased;
   white-space: nowrap;
   font-family: inherit;
   color: #3E4856;
@@ -10319,7 +10330,8 @@ fieldset input {
 }
 
 .card-item-info-size {
-  font-weight: 500;
+  font-weight: 450;
+  -webkit-font-smoothing: antialiased;
   font-size: 12px;
   font-family: "Gotham";
   color: #3d4856;
@@ -10333,6 +10345,10 @@ fieldset input {
 
 .size-and-more-detail-popup-body {
   overflow-y: scroll;
+}
+
+.size-and-more-detail-edition-description .metafield-rich_text_field strong {
+  margin-bottom: 16px;
 }
 
 @media (max-width : 750px) {
@@ -10406,7 +10422,8 @@ div.recently-viewed-products .rebuy-widget .primary-title {
   font-size: 24px;
   font-family: var(--font-heading-family);
   color: var(--dark-blue);
-  font-weight: 300;
+  font-weight: 200;
+  -webkit-font-smoothing: antialiased;
 }
 
 div.recently-viewed-products .rebuy-widget .rebuy-product-grid {
@@ -10550,7 +10567,8 @@ ul.splide__pagination.rebuy-carousel__pagination.splide__pagination--ltr li {
   padding: 48px 0;
   font-family: var(--font-heading-family);
   font-size: 24px;
-  font-weight: 300;
+  font-weight: 200;
+  -webkit-font-smoothing: antialiased;
   color: #2E5C7C;
   letter-spacing: 0.6px;
 }
@@ -10675,7 +10693,8 @@ div.related-products-list-arrow-prev::after, div.related-products-list-arrow-nex
 .images-banner-title-wrapper {
   font-size: 36px;
   font-family: var(--font-heading-family);
-  font-weight: 300;
+  font-weight: 200;
+  -webkit-font-smoothing: antialiased;
   padding-top: 16px;
   text-align: center;
   color: #2E5C7C;
@@ -10883,7 +10902,8 @@ div.related-products-list-arrow-prev::after, div.related-products-list-arrow-nex
   font-family: var(--font-heading-family);
   font-size: 36px;
   line-height: 140%;
-  font-weight: 300;
+  font-weight: 200;
+  -webkit-font-smoothing: antialiased;
   color: #121212;
   padding: 81px 0;
 }
@@ -10927,7 +10947,8 @@ div.related-products-list-arrow-prev::after, div.related-products-list-arrow-nex
 .yotpo-head .yotpo-headline {
   font-family: var(--font-heading-family) !important;
   font-size: 24px !important;
-  font-weight: 300 !important;
+  font-weight: 200 !important;
+  -webkit-font-smoothing: antialiased;
 }
 
 .yotpo-title-text {
@@ -10992,4 +11013,13 @@ div.related-products-list-arrow-prev::after, div.related-products-list-arrow-nex
 
 .rebuy-product-title {
   line-height: 1;
+}
+
+.related-product-bundle .rebuy-widget .primary-title {
+  display: none;
+}
+
+.related-product-bundle .rebuy-widget .rebuy-product-actions,
+.related-product-bundle .rebuy-widget .rebuy-product-info {
+  display: none;
 }
