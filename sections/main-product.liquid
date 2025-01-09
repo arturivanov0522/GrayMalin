@@ -153,9 +153,9 @@
             assign framed = true
           endif
         -%}
-        <div class="product-images-zoom-slider cb-product-card {% if is_framing %}{% if is_vertical %}product-vertical vertical-type-{{ arrangement }} {% else %}horizontal-type-{{ arrangement }} {% endif %}{% endif %}">
+        <div class="product-images-zoom-slider">
           <div class="product-images-zoom-slider-wrapper">
-            <div class="product-images-slider  gallery-slider">
+            <div class="product-images-slider  gallery-slider cb-product-card {% if is_framing %}{% if is_vertical %}product-vertical vertical-type-{{ arrangement }} {% else %}horizontal-type-{{ arrangement }} {% endif %}{% endif %}">
               <div class="swiper-wrapper">
                 {%- if product.images.size > 0 -%}
                   {%- unless is_framing -%}
