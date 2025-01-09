@@ -999,7 +999,8 @@ class VariantSelects extends HTMLElement {
     const optionLabel = this.querySelector('.option-color-label .option-title');
     console.log('debug', optionLabel);
     if(optionLabel) {
-      optionLabel.innerHTML = this.currentVariant.option2
+      optionLabel.innerHTML = this.currentVariant.option2;
+      
     }
   }
   updateVariantDisplayProperty() {

@@ -137,7 +137,7 @@
               endfor
             endunless
           -%}
-          <div class="option-glare">
+          <div class="option-glare" {% if product.selected_or_first_available_variant.option2 == 'Print Only' %}style="display: none;"{% endif %}>
             <div class="input-block">
               <input
                 type="checkbox"
