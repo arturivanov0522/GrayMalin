@@ -900,11 +900,35 @@ $(document).ready(function(){
   });
 
   $(".main-product-gallery").find(".slick-slide").find(".card__media img").click(function(e) {
-    $('.product-images-zoom-slider').addClass('active');
+    if($(window).width() >= 1024) {
+      $('.product-images-zoom-slider').addClass('active');
+    }
   })
 
   $('.product-image-zoom-button').on('click', function() {
-    $('.product-images-zoom-slider').addClass('active');
+    var $swiperSlide = $('media-gallery .slick-slide.slick-current.slick-active .media img');
+    // Get the image source from the clicked image
+    var imgSrc = $swiperSlide.attr("src");
+
+    if (imgSrc) {
+        // Show a loading indicator while the image loads
+        $(".product-zoom-wrapp").find("img").hide();
+        $(".product-zoom-wrapp").css('display', 'flex');
+        $(".loading-spinner").show(); // Assuming you have a loading spinner element
+
+        // Preload the image
+        var img = new Image();
+        img.src = imgSrc;
+
+        // Once the image is fully loaded, set the source and show it
+        img.onload = function() {
+            $(".product-zoom-wrapp").find("img").attr("src", imgSrc);
+            $(".loading-spinner").hide(); // Hide the spinner once the image loads
+            $(".product-zoom-wrapp").find("img").fadeIn(); // Use fadeIn for a smooth transition
+            $("body").css('overflow', 'hidden');
+            update_popup_image(); // Call your function after the image is loaded
+        };
+    } 
   });
 })
 
