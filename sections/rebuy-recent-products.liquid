@@ -46,7 +46,7 @@
                             </a>
                         </div>
                         <div class="rebuy-product-info">
-                            <div class="rebuy-product-series" v-html="product.metafields[`Series Data`][`Series Name`]"></div>
+                            <div class="rebuy-product-series" v-html="product.metafields[`Series Data`][`Series Name`].split('|')[0]"></div>
                             <a
                                 class="rebuy-product-title"
                                 v-bind:href="learnMoreURL(product)"
