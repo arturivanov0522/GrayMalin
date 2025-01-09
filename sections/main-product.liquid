@@ -1183,31 +1183,45 @@
               {%- when 'icon-with-text' -%}
                 {% render 'icon-with-text', block: block %}
               {%- when 'related-product' -%}
-                {%  if block.settings.rebuy_widget_id != blank and block.settings.rebuy_widget_id != '' %}
-                  <div data-rebuy-id="{{ block.settings.rebuy_widget_id }}" data-rebuy-shopify-product-ids="{{ product.id }}"></div>
-                {% else %}                
-                  {% if product.metafields.custom.related_products != blank %}
+                {% for meta_object in shop.metaobjects['related_product_bundle'].values %}
+                  {% assign show_block = false %}
+                  {% if product.tags contains meta_object.product_tag_to_assign %}
+                    {% assign show_block = true %}
+                  {% endif %}
+                  {% for collection in product.collections %}
+                    {% if collection.id == meta_object.collection_to_assign.value.id %}
+                      {% assign show_block = true %}
+                    {% endif %}
+                  {% endfor %}
+                  {% if product.id == meta_object.product_to_assign.value.id %}
+                    {% assign show_block = true %}
+                  {% endif %}
+                  {% if show_block %}
                     <div class="related-product-bundle">
                       <div class="related-product-bundle-title">
-                        {{ product.metafields.custom.related_products.value.title }}
+                        {{ meta_object.title }}
                       </div>
-                      <div class="related-product-bundle-products">
-                        {% for related_product in product.metafields.custom.related_products.value.products.value %}
-                          {% if forloop.index <= 2 %}  
-                          <a href="{{ related_product.url }}" class="related-product-bundle-product">
-                            <div class="related-product-bundle-product-img">
-                              <img src="{{ related_product.featured_image |  img_url: 'master' }}" width="" height="" alt="">
-                            </div>  
-                          </a>
-                          {% endif %}
-                        {% endfor %}
-                      </div>
+                      {% if meta_object.rebuy_widget_id %}
+                        <div data-rebuy-id="{{ meta_object.rebuy_widget_id }}" data-rebuy-shopify-product-ids="{{ product.id }}"></div>
+                      {%  else %}
+                        <div class="related-product-bundle-products">
+                          {% for related_product in meta_object.products.value %}
+                            {% if forloop.index <= 2 %}  
+                            <a href="{{ related_product.url }}" class="related-product-bundle-product">
+                              <div class="related-product-bundle-product-img">
+                                <img src="{{ related_product.featured_image |  img_url: 'master' }}" width="" height="" alt="">
+                              </div>  
+                            </a>
+                            {% endif %}
+                          {% endfor %}
+                        </div>
+                      {% endif %}
                       <div class="related-product-bundle-button">
-                        <a href="{{ product.metafields.custom.related_products.value.button_url }}">{{ product.metafields.custom.related_products.value.button_title }}</a>
+                        <a href="{{ meta_object.button_url }}">{{ meta_object.button_title }}</a>
                       </div>
                     </div>
                   {% endif %}
-                {% endif %}
+                {% endfor %}
               {%- endcase -%}
           {%- endfor -%}
           <a
@@ -2827,11 +2841,7 @@
       "type": "related-product",
       "name": "Related Product",
       "settings": [
-        {
-          "id": "rebuy_widget_id",
-          "type": "text",
-          "label": "Rebuy Widget ID"
-        }
+        
       ]
     }
   ],
