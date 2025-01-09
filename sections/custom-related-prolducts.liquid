@@ -20,7 +20,8 @@
                     </a>
                     <div class="related-product-card-text">
                         <div class="rebuy-product-series">
-                            {{ _product.metafields["Series Data"]["Series Name"] }}
+                            {% assign series = _product.metafields["Series Data"]["Series Name"] | split : '|'%}
+                            {{ series[0] }}
                         </div>
                         <a href="{{ _product.url }}" class="related-product-card-title">
                             {{ _product.title }}
