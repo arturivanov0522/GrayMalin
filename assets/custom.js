@@ -424,6 +424,9 @@
           if (selectedFramingSwatch.length === 1) {
               let framingContainer = $(selectedFramingSwatch).parents('.js-cb-framing-swatch-container');
 
+              console.log('cdebug framingContainer', framingContainer);
+              console.log('cdebug selectedFramingSwatch', selectedFramingSwatch);
+
               if (framingContainer.length === 1) {
                   let framingHandle = $(framingContainer).data('framing_swatch');
 
@@ -433,7 +436,11 @@
                       $(selectedFramingSwatch).prop('checked', false);
 
                       $(antiGlareFramingContainer).find('label').click();
-                      $(framingContainer).find('label').addClass('pseudo-checked-swatch');
+                      setTimeout(() => {
+                        $(framingContainer).find('label').addClass('pseudo-checked-swatch');
+                      }, 100);
+                      
+                      
                   }
               }
           }
