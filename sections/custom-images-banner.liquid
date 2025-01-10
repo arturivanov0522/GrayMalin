@@ -1,3 +1,9 @@
+{% if section.settings.yotpo_widget_id != blank %}
+  <div
+    class="yotpo yotpo-pictures-widget"
+    data-gallery-id="{{ section.settings.yotpo_widget_id }}">
+  </div>
+{% else %}
 {% for meta_object in shop.metaobjects['see_what_others_have'].values %}
   {% assign show_section = false %}
   {% if product.tags contains meta_object.product_tag_to_assign %}
@@ -28,13 +34,18 @@
     </div>
   {% endif %}
 {% endfor %}
+{% endif %}
 
 {% schema %}
     {
         "name": "Images Banner",
         "class": "product product-section images-banner-slider",
         "settings": [
-           
+          {
+            "type": "text",
+            "id": "yotpo_widget_id",
+            "label": "Yotpo Widget Id"
+          }           
         ],
         "presets": [
           {
