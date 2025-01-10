@@ -21,7 +21,13 @@
       </div>
       <div class="gray-banner-image-wrapper">
           <div class="gray-banner-image">
-              <img src="{{ section.banner_image |  img_url: 'master'}}" width="" height="" alt="">
+            {% if section.video_url == blank %}
+              <img src="{{ section.banner_image |  img_url: 'master'}}">
+            {% else %}
+              <video autoplay="" loop="" muted="" playsinline="" poster="">
+                <source src="{{ section.video_url }}" type="video/mp4">
+              </video>
+            {% endif %}
           </div>
       </div>
       <div class="gray-banner-overlay"><div></div></div>
