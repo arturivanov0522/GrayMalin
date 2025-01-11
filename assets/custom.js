@@ -43,6 +43,22 @@
       }
     });
 
+  $('.value-prop-item-size').on('click', function(){
+    $('.variant_picer-container').addClass('active');
+    $('.size-and-more-detail-popup-close-tab-button').removeClass('active');
+    $('.size-and-more-detail-popup-close-tab-button:nth-child(1)').addClass('active');
+  })
+  $('.value-prop-item-authenticity').on('click', function(){
+    $('.variant_picer-container').addClass('active');
+    $('.size-and-more-detail-popup-close-tab-button').removeClass('active');
+    $('.size-and-more-detail-popup-close-tab-button:nth-child(2)').addClass('active');
+  })
+  $('.value-prop-item-shipping').on('click', function(){
+    $('.variant_picer-container').addClass('active');
+    $('.size-and-more-detail-popup-close-tab-button').removeClass('active');
+    $('.size-and-more-detail-popup-close-tab-button:nth-child(3)').addClass('active');
+  })
+
   /*Grid swatches oh hover changing*/
     $('.cb-product-card').each(function(){
 
