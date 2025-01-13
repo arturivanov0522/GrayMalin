@@ -1,5 +1,22 @@
-<div data-rebuy-id="{{ section.settings.rebuy_widget_id }}" data-rebuy-shopify-product-ids="{{ product.id }}"></div>
-<script id="rebuy-widget-{{ section.settings.rebuy_widget_id }}" type="text/template">
+
+{% for section in shop.metaobjects['recently_viewed_products_section'].values %}
+    {% assign show_section = false %}
+    {% if product.tags contains section.product_tag_to_assign %}
+      {% assign show_section = true %}
+    {% endif %}
+    {% for collection in product.collections %}
+      {% if collection.id == section.collection_to_assign.value.id %}
+        {% assign show_section = true %}
+      {% endif %}
+    {% endfor %}
+    {% if product.id == section.product_to_assign.value.id %}
+      {% assign show_section = true %}
+    {% endif %}
+  
+    {% if show_section %}
+        
+<div data-rebuy-id="{{ section.rebuy_widget_id }}" data-rebuy-shopify-product-ids="{{ product.id }}"></div>
+<script id="rebuy-widget-{{ section.rebuy_widget_id }}" type="text/template">
     {% raw %}
     <div class="rebuy-widget"
         v-cloak
@@ -191,18 +208,17 @@
         </div>
     </div>
     </script>
-    {% endraw %}
+    {% endraw %}    
+    {% endif %}
+  {% endfor %}
+
 
 {% schema %}
 {
     "name": "Recently Viewed Products",
     "class": "product-section recently-viewed-products",
     "settings": [
-        {
-            "type": "text",
-            "id": "rebuy_widget_id",
-            "label": "Rebuy Widget ID"
-        }
+        
     ],
     "presets": [
         {
