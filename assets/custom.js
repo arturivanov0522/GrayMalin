@@ -47,16 +47,22 @@
     $('.variant_picer-container').addClass('active');
     $('.size-and-more-detail-popup-close-tab-button').removeClass('active');
     $('.size-and-more-detail-popup-close-tab-button:nth-child(1)').addClass('active');
+    $('.size-and-more-detail-tab-item').removeClass('active');
+    $('.size-and-more-detail-tab-item.frames-sizes').addClass('active');
   })
   $('.value-prop-item-authenticity').on('click', function(){
     $('.variant_picer-container').addClass('active');
     $('.size-and-more-detail-popup-close-tab-button').removeClass('active');
     $('.size-and-more-detail-popup-close-tab-button:nth-child(2)').addClass('active');
+    $('.size-and-more-detail-tab-item').removeClass('active');
+    $('.size-and-more-detail-tab-item.authenticity-editions').addClass('active');
   })
   $('.value-prop-item-shipping').on('click', function(){
     $('.variant_picer-container').addClass('active');
     $('.size-and-more-detail-popup-close-tab-button').removeClass('active');
     $('.size-and-more-detail-popup-close-tab-button:nth-child(3)').addClass('active');
+    $('.size-and-more-detail-tab-item').removeClass('active');
+    $('.size-and-more-detail-tab-item.shipping').addClass('active');
   })
 
   /*Grid swatches oh hover changing*/

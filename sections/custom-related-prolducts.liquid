@@ -5,7 +5,10 @@
 
 {% assign related_products = product.metafields['shopify--discovery--product_recommendation']['related_products'] %}
 
-{% if related_products != blank %}
+
+{% if related_products.value.size %}
+
+
 
 <div class="related-products-container">
     <div class="related-products-title-wrapper">
@@ -37,6 +40,44 @@
         </div>
     </div>
 </div>
+{% else %}
+
+    {% assign shared_collection = product.collections[0] %}
+
+
+<div class="related-products-container">
+    <div class="related-products-title-wrapper">
+        {{ section.settings.section_title }}
+    </div>
+    <div class="related-products-list-wrapper">
+        <div class="related-products-list-inner swiper-wrapper">
+            {% for _product in shared_collection.products limit: 5 %}
+                {% unless _product.id == product.id %}
+                <div class="related-product-card swiper-slide">
+                    <a href="{{ _product.url }}" class="related-product-card-image">
+                        <img src="{{ _product.featured_image |  img_url: 'master' }}" width="" height="" alt="">
+                    </a>
+                    <div class="related-product-card-text">
+                        <div class="rebuy-product-series">
+                            {% assign series = _product.metafields["Series Data"]["Series Name"] | split : '|'%}
+                            {{ series[0] }}
+                        </div>
+                        <a href="{{ _product.url }}" class="related-product-card-title">
+                            {{ _product.title }}
+                        </a>
+                    </div>
+                </div>
+                {% endunless %}
+            {% endfor %}
+        </div>
+        <div class="related-products-list-controller">
+            <div class="related-products-list-arrow-next swiper-button-prev"></div>
+            <div class="related-products-list-arrow-pagination swiper-pagination"></div>
+            <div class="related-products-list-arrow-prev swiper-button-next"></div>
+        </div>
+    </div>
+</div>
+
 
 {% endif %}
 {% endif %}
