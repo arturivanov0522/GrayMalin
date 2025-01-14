@@ -87,12 +87,7 @@
 
     //Product page option frames changer
     $('.option-framing label').on('click',function(){
-      const selectedFrame = $(this).closest('.js-cb-framing-swatch-container').find('input').val();
-      if(selectedFrame == 'Print Only') {
-        $('product-info .option-glare').hide();
-      } else {
-        $('product-info .option-glare').show();
-      }
+      
 
         if ($('.main-product-gallery div:not(.other) .card__media').length > 1 ){
             $('.main-product-gallery div:not(.other) .card__media.main_product_card_media').css('background-image', "url(" +  $('.option-framing #' + $(this).attr('for')).data('url-ns') + ")");
@@ -479,7 +474,7 @@
                       $(antiGlareFramingContainer).find('label').click();
                       setTimeout(() => {
                         $(framingContainer).find('label').addClass('pseudo-checked-swatch');
-                      }, 100);
+                      }, 0);
                       
                       
                   }

@@ -1297,7 +1297,7 @@ class VariantSelects extends HTMLElement {
           }
         }
 
-        const sizePricesDestination = document.getElementsByClassName(`frame-option`);
+        const sizePricesDestination = document.querySelector('product-info').getElementsByClassName(`frame-option`);
         const sizePricesSource = html.getElementsByClassName(
             `frame-option`
         );
