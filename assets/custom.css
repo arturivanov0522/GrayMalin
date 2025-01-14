@@ -10886,12 +10886,12 @@ div.related-products-list-arrow-prev::after, div.related-products-list-arrow-nex
 .product-images-zoom-slider .main-view {
   width: 100%;
   height: 100%;
-  max-width: 800px;
+  max-width: 760px;
 }
 
 .product-images-zoom-slider .other {
   width: 100%;
-  max-width: 800px;
+  max-width: 760px;
 }
 
 .product-images-zoom-slider .other {
@@ -10914,6 +10914,11 @@ div.related-products-list-arrow-prev::after, div.related-products-list-arrow-nex
   object-fit: contain !important;
   cursor: zoom-in;
   width: 100%;
+}
+
+.product-images-zoom-slider .gallery-slider .main-view img,
+.product-images-zoom-slider .gallery-slider .slide-wall-preview img {
+  cursor: pointer;
 }
 
 .product-images-zoom-slider .gallery-thumbs {
