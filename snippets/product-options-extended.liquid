@@ -567,9 +567,9 @@
         <div class="option-price">
           {% unless current_variant_current_option == false %}
             {% unless glare_variant == false %}
-              <div style="display:flex;flex-direction:column;align-items:flex-end;">
+              <div style="display:flex;flex-direction:column;align-items:flex-end;" aaaa>
                 {% if glare_variant.compare_at_price and glare_variant.compare_at_price > glare_variant.price %}<s style="margin-bottom:10px;display:inline-block;">{{ glare_variant.compare_at_price | money_without_trailing_zeros }}</s>{% endif %}
-                <span class="{% if glare_variant.compare_at_price and glare_variant.compare_at_price > glare_variant.price %}orange{% endif %}">{{ glare_variant.price | money }}</span>
+                <span class="{% if glare_variant.compare_at_price and glare_variant.compare_at_price > glare_variant.price %}orange{% endif %}">{{ current_variant_current_option.price | money }}</span>
               </div>
             {% else %}
               {% if current_variant_current_option.compare_at_price > current_variant_current_option.price %}
@@ -668,7 +668,7 @@
       endfor
     -%}
     
-    <span class="js-cb-framing-swatch-container {{ value | handleize }}" data-framing_swatch="cb-framing-{{ value }}">
+    <span class="js-cb-framing-swatch-container {{ value | handleize }} {% if value contains 'Anti-Glare' %}anti-glare{% endif %}" data-framing_swatch="cb-framing-{{ value }}">
       <input
         data-url="{{ url | asset_url }}"
         data-url-ns="{{ url_ns |  asset_url }}"
