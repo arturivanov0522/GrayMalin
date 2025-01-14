@@ -1161,7 +1161,6 @@ html {
 
 .product .option-glare {
   padding-top: 0;
-  padding-bottom: 30px;
   transform: translateY(-10px);
 }
 
@@ -1726,8 +1725,8 @@ html {
 
 .option-glare .glare-price {
   text-align: right;
-  font-weight: 350;
-  display: none;
+  font-weight: 450;
+  -webkit-font-smoothing: antialiased;
 }
 
 .anti-glare-title {
@@ -11162,4 +11161,12 @@ div.related-products-list-arrow-prev::after, div.related-products-list-arrow-nex
 
 .card-item-info-design-tip {
   line-height: 1.2;
+}
+
+.js-cb-framing-swatch-container {
+  min-width: 40px;
+}
+
+.js-cb-framing-swatch-container.anti-glare {
+  min-width: unset;
 }
