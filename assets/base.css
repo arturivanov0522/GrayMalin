@@ -489,7 +489,7 @@ table:not([class]) th {
 a:empty,
 ul:empty,
 dl:empty,
-div:empty,
+div:not(.pswp__bg):empty,
 section:empty,
 article:empty,
 p:empty,
@@ -1288,7 +1288,7 @@ summary::-webkit-details-marker {
   background-color: transparent;
 }
 
-.media > *:not(.zoom):not(.deferred-media__poster-button),
+/* .media > *:not(.zoom):not(.deferred-media__poster-button),
 .media model-viewer {
   display: block;
   max-width: 100%;
@@ -1297,7 +1297,7 @@ summary::-webkit-details-marker {
   left: 0;
   height: 100%;
   width: 100%;
-}
+} */
 
 .media > img {
   object-fit: cover;
