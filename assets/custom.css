@@ -438,14 +438,8 @@
   background-size:41%;
 } */
 
-.zoom-wrap-anchor {
-  position: absolute;
-  transition: transform var(--duration-long) ease;
-}
-
 .cb-product-card .card__media .media img,
-.cb-product-card.product-vertical .card__media .media img,
-.zoom-wrap-anchor {
+.cb-product-card.product-vertical .card__media .media img {
   object-fit: contain;
   width: 80%;
   height: 80%;
@@ -454,20 +448,60 @@
   left: 50%;
 }
 
+.zoom-wrap-anchor {
+  position: absolute!important;
+  transition: transform var(--duration-long) ease!important;
+  width: 80%!important;
+  height: 80%!important;
+  transform: translate(-50%, -50%) !important;
+  top: 50%!important;
+  left: 50%!important;
+}
+
+.product .cb-product-card .main-product-gallery .card__media .media .zoom-wrap-anchor img,
+.product .cb-product-card.product-vertical .main-product-gallery .card__media .media .zoom-wrap-anchor img {
+  /* transform: none!important;
+  width: 100%!important;
+  height: 100%!important;
+  margin-left: auto;
+  margin-right: auto; */
+  position: absolute;
+  width: calc(100% - 3px);
+  height: calc(91%);
+}
+
+@media screen and (min-width:768px) {
+  .product .cb-product-card .main-product-gallery .card__media .media .zoom-wrap-anchor.vertical-image img,
+  .product .cb-product-card.product-vertical .main-product-gallery .card__media .media .zoom-wrap-anchor.vertical-image img {
+    width: 345px!important;
+    height: auto!important;
+    top: 50%!important;
+    left: 50%!important;
+    position: absolute!important;
+    transform: translate(-50%, -50%)!important;
+  }
+}
+
 /*Horizontal single private*/
 .cb-product-card.private.horizontal-type-default .card__media .media img {
   width: 60%;
 }
 
 /*Horizontal single*/
-.cb-product-card .card__media .media img,
-.zoom-wrap-anchor {
+.cb-product-card .card__media .media img {
   width: 80%;
 }
 
-/*Vertical diptych*/
-.cb-product-card.product-vertical .card__media .media img,
 .zoom-wrap-anchor {
+  width: 80%!important;
+}
+
+/*Vertical diptych*/
+.cb-product-card.product-vertical .card__media .media img {
+  width: 73%;
+}
+
+.cb-product-card.product-vertical .zoom-wrap-anchor {
   width: 73%;
 }
 
@@ -487,7 +521,15 @@
 .product .cb-product-card .card__media .media img,
 .product-images-zoom-slider .card__media .media img {
   width: 73%;
-  
+}
+
+.zoom-wrap-anchor {
+  width: 73%!important;
+  display: block;
+}
+
+.zoom-wrap-anchor img {
+  display:block;
 }
 
 .product-images-zoom-slider .card__media .media img {
@@ -8767,7 +8809,7 @@ html {
 }
 
 /* product page popup */
-.cb-product-card .main-product-gallery .card__media .media img {
+.cb-product-card .main-product-gallery .card__media .media .zoom-wrap-anchor img {
   cursor: zoom-in;
 }
 
@@ -11209,20 +11251,4 @@ div.related-products-list-arrow-prev::after, div.related-products-list-arrow-nex
 
 .js-cb-framing-swatch-container.anti-glare {
   min-width: unset;
-}
-
-.product .cb-product-card .card__media .media img,
-.product .cb-product-card.product-vertical .card__media .media img {
-  transform: none!important;
-  width: 100%!important;
-  height: 100%!important;
-}
-
-.pswp__bg {
-  background: #fff!important;
-}
-
-.pswp__button--close .pswp__icn {
-  fill: black;
-  stroke: black;
 }
