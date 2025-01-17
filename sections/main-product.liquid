@@ -42,8 +42,27 @@
     <script src="{{ 'price-per-item.js' | asset_url }}" defer="defer"></script>
   {%- endif -%}
 
+  {{ 'photoswipe.css' | asset_url | stylesheet_tag }}
+  {{ 'photoswipe-lightbox.umd.min.js' | asset_url | script_tag }}
+  {{ 'photoswipe.umd.min.js' | asset_url | script_tag }}
+  <script>
+  const closeSVGString = '<svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-close" viewBox="0 0 64 64"><path fill-rule="evenodd" d="M32 29.714L53.714 8 56 10.286 34.286 32 56 53.714 53.714 56 32 34.286 10.286 56 8 53.714 29.714 32 8 10.286 10.286 8 32 29.714z"></path></svg>';
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const lightbox = new PhotoSwipeLightbox({
+        gallery: '#zoom-gallery .zoom-wrap-anchor',
+        bgOpacity: 1,
+        padding: { top: 60, bottom: 60, left: 100, right: 100 },
+        pswpModule: PhotoSwipe,
+        closeSVG: closeSVGString
+      });
+      lightbox.init();
+    });
+    
+  </script>
+
   {% if section.settings.image_zoom %}
-    <script src="{{ 'gallery-zoom.js' | asset_url }}" defer="defer"></script>
+    {% comment %} <script src="{{ 'gallery-zoom.js' | asset_url }}" defer="defer"></script> {% endcomment %}
   {% endif %}
   {%- if request.design_mode -%}
     <script src="{{ 'theme-editor.js' | asset_url }}" defer="defer"></script>
@@ -153,6 +172,8 @@
             assign framed = true
           endif
         -%}
+
+        
 
 
 

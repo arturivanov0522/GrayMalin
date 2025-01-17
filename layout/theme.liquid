@@ -79,26 +79,6 @@
     <script src="{{ 'flickity.min.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'custom.js' | asset_url }}" defer="defer"></script>
 
-
-    {% if template == 'product' %}
-      <!-- CSS -->
-      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css">
-      {{ 'photoswipe-lightbox.umd.min.js' | asset_url | script_tag }}
-      {{ 'photoswipe.umd.min.js' | asset_url | script_tag }}
-      <script>
-        document.addEventListener('DOMContentLoaded', function () {
-          const lightbox = new PhotoSwipeLightbox({
-            gallery: '#my-gallery a',
-            bgOpacity: 1,
-            pswpModule: PhotoSwipe         
-          });
-          lightbox.init();
-        });
-        
-      </script>
-    {% endif %}
-
-
     {%- liquid
       assign body_font_bold = settings.type_body_font | font_modify: 'weight', 'bold'
       assign body_font_italic = settings.type_body_font | font_modify: 'style', 'italic'

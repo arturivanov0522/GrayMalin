@@ -79,7 +79,7 @@
 >
 
   <!-- Main slider -->
-  <div class="main-product-gallery pswp-gallery" id="my-gallery">
+  <div class="main-product-gallery pswp-gallery" id="zoom-gallery">
     {%- if product.images.size > 0 -%}
       {%- unless is_framing -%}
         <!-- Main  slide -->
@@ -172,9 +172,18 @@
               {%- for image in product.images limit: limit -%}
                 <div class="card__media main_product_card_media">
                   <div class="media media--transparent media--hover-effect">
-                    <a class="zoom-wrap-anchor" style="display:block;" data-pswp-width="2000" data-pswp-height="1333" target="_blank" href="{{ product.featured_image | image_url: width: product.featured_image.width  }}" data-size="1024x1024" data-caption="{{ product.title }}">
+                    {% if arrangement == 'default' %}
+                      <a
+                        class="zoom-wrap-anchor {% if is_vertical %}vertical-image{% endif %}"
+                        data-pswp-width="{% if is_vertical %}1000{% else %}2000{% endif%}"
+                        data-pswp-height="{% if is_vertical %}1500{% else %}1333{% endif%}"
+                        target="_blank"
+                        href="{{ product.featured_image | image_url: width: product.featured_image.width  }}"
+                        data-size="2048x2048"
+                        data-caption="{{ product.title }}"
+                      >
+                    {% endif %}
                       <img
-                        style="display:block;width:100%;"
                         srcset="
                           {%- if image.width >= 165 -%}{{ image | image_url: width: 165 }} 165w,{%- endif -%}
                           {%- if image.width >= 360 -%}{{ image | image_url: width: 360 }} 360w,{%- endif -%}
@@ -193,7 +202,7 @@
                         height="{{ image.height }}"
                         oncontextmenu="return false;"
                       >
-                    </a>
+                    {% if arrangement == 'default' %}</a>{% endif %}
                   </div>
                 </div>
               {%- endfor -%}
