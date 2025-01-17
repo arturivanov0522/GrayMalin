@@ -1,0 +1,79 @@
+{% comment %} Added to Cart Klaviyo tracking {% endcomment %}
+{%- if request.page_type == 'product' -%}
+  <script>
+    window.addEventListener('load', function () {
+      var _learnq = window._learnq || [];
+      var atcButtons = document.querySelectorAll("form[action*='/cart/add'] button[type='submit']");
+      var productData = {
+        collection: [
+          {% for collection in product.collections %}
+            "{{ collection.title }}"{% if forloop.last == false %},{% endif %}
+          {% endfor %}
+        ],
+        tags: [
+          {% for tag in product.tags %}
+            "{{ tag }}"{% if forloop.last == false %},{% endif %}
+          {% endfor %}
+        ],
+        variants: [
+          {% for option in product.options_with_values %}
+            {
+              name: "{{ option.name }}"
+            }{% if forloop.last == false %},{% endif %}
+          {% endfor %}
+        ]
+      };
+
+      for (var i = 0; i < atcButtons.length; i++) {
+        atcButtons[i].addEventListener('click', function () {
+          _learnq.push([
+            'track',
+            'Added to Cart', productData
+          ]);
+
+          console.log('Klaviyo added to cart', productData);
+        });
+      }
+    });
+  </script>
+{%- endif -%}
+
+{% comment %} Page Klaviyo tracking {% endcomment %}
+{%- if request.page_type == 'page' -%}
+  <script>
+    window.addEventListener('load', function () {
+      var _learnq = window._learnq || [];
+
+      _learnq.push([
+        'track',
+        'Viewed Page',
+        {
+          post_title: '{{ page.title }}',
+          slug: '{{ page.handle }}',
+        },
+      ]);
+
+      console.log('Klaviyo event: Viewed Page triggered');
+    })();
+  </script>
+{%- endif -%}
+
+{% comment %} Article Klaviyo tracking {% endcomment %}
+{%- if request.page_type == 'article' -%}
+  <script>
+    window.addEventListener('load', function () {
+      var _learnq = window._learnq || [];
+
+      _learnq.push([
+        'track',
+        'Blog Post Viewed',
+        {
+          post_title: '{{ article.title }}',
+          category: '{{ article.template_suffix }}',
+        },
+      ]);
+
+      console.log('Klaviyo event: Blog Post Viewed triggered');
+    })();
+  </script>
+{%- endif -%}
