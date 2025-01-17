@@ -1321,10 +1321,12 @@ class VariantSelects extends HTMLElement {
           }
         }
 
-        let sizePricesDestination = document.querySelector('product-info').getElementsByClassName(`frame-option`);
+        let sizePricesDestination
         if(this.dataset.section === 'cart-drawer') {
           sizePricesDestination = document.querySelector('.drawer__upsell-main').getElementsByClassName(`frame-option`);
           console.log('cart drawer price update');
+        } else {
+          sizePricesDestination = document.querySelector('product-info').getElementsByClassName(`frame-option`);
         }
         const sizePricesSource = html.getElementsByClassName(
             `frame-option`
