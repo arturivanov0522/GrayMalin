@@ -68,6 +68,11 @@
   if product.title contains 'Frame'
     assign framed = true
   endif
+
+  assign is_final_sale = false
+  if product.handle contains 'final-sale'
+    assign is_final_sale = true
+  endif 
 -%}
 
 <media-gallery
@@ -180,7 +185,7 @@
                       src="{{ image | image_url: width: image.width }}"
                       sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130}}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
                       alt="{{ image.alt | escape }}"
-                      class="motion-reduce{% if section.settings.image_zoom %} zoom--enabled{% endif %}"
+                      class="{% if is_final_sale %}final-sale {% if is_vertical %}vertical-final-sale{% endif %}{% endif %} motion-reduce{% if section.settings.image_zoom %} zoom--enabled{% endif %}"
                       loading="lazy"
                       width="{{ image.width }}"
                       height="{{ image.height }}"
