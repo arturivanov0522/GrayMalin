@@ -1,4 +1,4 @@
-<div class="drawer__upsell-mian-content product-frame">
+<div class="drawer__upsell-mian-content product-frame" data-section="cart-drawer">
     
     <a href="#" class="drawer__upsell-back" onclick="this.closest('.drawer').classList.remove('active')">
         {% render 'icon-chevron-left' %}
@@ -23,7 +23,7 @@
             </h2>
         </a>
     </div>
-    <div class="hidden" id="price-cart-drawer" role="status">
+    <div class="hidden" id="price-cart-drawer" style="display: none;" role="status">
         {%- render 'price',
           product: product,
           use_variant: true,

@@ -1237,7 +1237,8 @@ class VariantSelects extends HTMLElement {
         const price = document.getElementById(`price-${this.dataset.section}`);
         if (price) price.classList.remove('hidden');
 
-        const priceVal = document.getElementById(`price-${this.dataset.section}`).querySelector('.price__regular .price-item').innerHTML;
+        const priceVal = html.querySelector('.product-form__submit .cb-current-price').innerHTML;
+        console.log('cdebug priceval', priceVal);
         const priceValDestination = document.querySelector(`[data-section="${this.dataset.section}"]`).querySelector('.cb-current-price');
         
         if (priceVal && priceValDestination) priceValDestination.innerHTML = priceVal;
@@ -1274,10 +1275,33 @@ class VariantSelects extends HTMLElement {
             antiGlareDestination.setAttribute('checked', "true");
             $('#anti-glare').attr('checked', "true");
             $('#anti-glare').prop('checked', true);
+            
           } else {
             antiGlareDestination.removeAttribute('checked');
             $('#anti-glare').removeAttr('checked');
             $('#anti-glare').prop('checked', false);
+          }
+        }
+
+        if(this.dataset.section === 'cart-drawer') {
+          const antiGlareDestination = document.getElementById(`anti-glare-cart-drawer`);
+          const antiGlareSource = html.getElementById(`anti-glare-cart-drawer`);
+          if (antiGlareSource && antiGlareDestination) {
+            if (antiGlareSource.hasAttribute('disabled'))
+              antiGlareDestination.setAttribute('disabled', "true");
+            else
+              antiGlareDestination.removeAttribute('disabled');
+
+            if (antiGlareSource.hasAttribute('checked')) {
+              antiGlareDestination.setAttribute('checked', "true");
+              $('#anti-glare-cart-drawer').attr('checked', "true");
+              $('#anti-glare-cart-drawer').prop('checked', true);
+              
+            } else {
+              antiGlareDestination.removeAttribute('checked');
+              $('#anti-glare-cart-drawer').removeAttr('checked');
+              $('#anti-glare-cart-drawer').prop('checked', false);
+            }
           }
         }
 
@@ -1297,7 +1321,11 @@ class VariantSelects extends HTMLElement {
           }
         }
 
-        const sizePricesDestination = document.querySelector('product-info').getElementsByClassName(`frame-option`);
+        let sizePricesDestination = document.querySelector('product-info').getElementsByClassName(`frame-option`);
+        if(this.dataset.section === 'cart-drawer') {
+          sizePricesDestination = document.querySelector('.drawer__upsell-main').getElementsByClassName(`frame-option`);
+          console.log('cart drawer price update');
+        }
         const sizePricesSource = html.getElementsByClassName(
             `frame-option`
         );
