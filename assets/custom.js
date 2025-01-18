@@ -813,9 +813,9 @@
 
       var $swiperSlide = $(this).closest(".swiper-slide");
 
-      if($(this).closest('.main-view').length > 0 || $(this).closest('.slide-wall-preview').length > 0) {
-        return;
-      }
+      // if($(this).closest('.main-view').length > 0 || $(this).closest('.slide-wall-preview').length > 0) {
+      //   return;
+      // }
   
       if ($swiperSlide.hasClass("swiper-slide-active")) {
           // Get the image source from the clicked image
