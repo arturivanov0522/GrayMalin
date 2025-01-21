@@ -772,7 +772,7 @@
 
                     {%- if product.description != blank and product.type == 'general'-%}
                       <div class="product__description-wrap product__description-wrap--general">
-                        <h4 class="product__description_heading">{% if product.type == 'general' %}Description{% else %}{{ block.settings.des_title }}{% endif %}</h4>
+                        
                         {% assign letter_limit = 300 %}
                         {% assign short_description = product.description | truncate: letter_limit %}
                         {% if short_description == product.description %}
