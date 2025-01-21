@@ -434,7 +434,7 @@
               {% endif %}
                 
               {%- when 'description' -%}
-                {%- if product.description != blank -%}
+                {%- if product.description != blank and product.type != 'general' -%}
                   <div class="product__description-wrap">
                     <h4 class="product__description_heading">{% if product.type == 'general' %}Description{% else %}{{ block.settings.des_title }}{% endif %}</h4>
                     {% assign letter_limit = block.settings.letter_limit | plus: 0 %}
@@ -768,6 +768,34 @@
                       {% unless product.metafields.graymalin.pdp_announcement_bar.value %}
                         <div class="flag-sale">ON SALE</div>
                       {% endunless %}
+                    {%- endif -%}
+
+                    {%- if product.description != blank and product.type == 'general'-%}
+                      <div class="product__description-wrap product__description-wrap--general">
+                        <h4 class="product__description_heading">{% if product.type == 'general' %}Description{% else %}{{ block.settings.des_title }}{% endif %}</h4>
+                        {% assign letter_limit = 300 %}
+                        {% assign short_description = product.description | truncate: letter_limit %}
+                        {% if short_description == product.description %}
+                          <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
+                            {{ product.description }}
+                          </div>
+                        {% else %}
+                          <div class="product__description product__description__short rte quick-add-hidden" {{ block.shopify_attributes }}>
+                            <span>
+                            {{ short_description }}
+                            </span>
+                            <span data-read-more>Read More</span>
+                          </div>
+                          <div class="product__description product__description__long rte quick-add-hidden" style="display: none;" {{ block.shopify_attributes }}>
+                            <span>
+                            {{ product.description }}
+                            </span>
+                            <span data-read-less>Read Less</span>
+                          </div>
+                        {% endif %}
+                        
+                        
+                      </div>
                     {%- endif -%}
 
                     {%- if is_framing -%}
