@@ -585,8 +585,10 @@
                 {% render 'icon-star' %}
                 <span>Second Edition</span>
               {% else %}
+                {% if print_only_variant.metafields.editions.editionCount == '50' %}
                 {% render 'icon-star' %}
-                <span>Edition of </span><span>{{ print_only_variant.metafields.editions.editionCount }}</span>
+                {% endif %}
+                <span>{% if print_only_variant.metafields.editions.editionCount == '50' %}First{% endif %} Edition of </span><span>{{ print_only_variant.metafields.editions.editionCount }}</span>                
               {% endif %}
               
             {% else %}
