@@ -436,7 +436,7 @@
               {%- when 'description' -%}
                 {%- if product.description != blank -%}
                   <div class="product__description-wrap">
-                    <h4 class="product__description_heading">{{ block.settings.des_title }}</h4>
+                    <h4 class="product__description_heading">{% if product.type == 'general' %}Description{% else %}{{ block.settings.des_title }}{% endif %}</h4>
                     {% assign letter_limit = block.settings.letter_limit | plus: 0 %}
                     {% assign short_description = product.description | truncate: letter_limit %}
                     {% if short_description == product.description %}
@@ -462,9 +462,11 @@
                   </div>
                 {%- endif -%}
               {% when 'gray_touch' %}
-                <div class="gray-touch-description">
-                  {{ shop.metaobjects.product_information_module['general-photography-module']['product_information_content'] | metafield_tag }}
-                </div>
+                {% unless product.type == 'general' %}
+                  <div class="gray-touch-description">
+                    {{ shop.metaobjects.product_information_module['general-photography-module']['product_information_content'] | metafield_tag }}
+                  </div>
+                {% endunless %}
               {%- when 'sku' -%}
                 <p
                   class="product__sku no-js-hidden{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}{% if product.selected_or_first_available_variant.sku.size == 0 %} visibility-hidden{% endif %}"
@@ -876,21 +878,37 @@
                           </div>
                         </div>
                         <div class="size-and-more-detail-tab-item authenticity-editions ">
-                          {%  if product.metafields.custom.authenticity_editions != blank %} 
-                            {%  if product.metafields.custom.authenticity_editions.value.edition_image_zoom_in != blank %}  
-                              <div class="size-and-more-detail-edition-img-zoom-in">
-                                <img src="{{ product.metafields.custom.authenticity_editions.value.edition_image_zoom_in |  img_url: 'master' }}" width="" height="" alt="">
-                              </div>
+                          {% for section in shop.metaobjects['product_authenticity_editions'].values %}
+                            {% assign show_section = false %}
+                            {% if product.tags contains section.product_tag_to_assign %}
+                              {% assign show_section = true %}
                             {% endif %}
-                            {%  if product.metafields.custom.authenticity_editions.value.edition_image != blank %}  
-                              <div class="size-and-more-detail-edition-img">
-                                <img src="{{ product.metafields.custom.authenticity_editions.value.edition_image |  img_url: 'master' }}" width="" height="" alt="">
-                              </div>
+                            {% for collection in product.collections %}
+                              {% if collection.id == section.collection_to_assign.value.id %}
+                                {% assign show_section = true %}
+                              {% endif %}
+                            {% endfor %}
+                            {% if product.id == section.product_to_assign.value.id %}
+                              {% assign show_section = true %}
                             {% endif %}
-                            <div class="size-and-more-detail-edition-description">
-                              {{ product.metafields.custom.authenticity_editions.value.edition_description |  metafield_tag }}
-                            </div>
+                            {% if show_section %}
+                          
+                              {%  if section.edition_image_zoom_in != blank %}  
+                                <div class="size-and-more-detail-edition-img-zoom-in">
+                                  <img src="{{ section.edition_image_zoom_in |  img_url: 'master' }}" width="" height="" alt="">
+                                </div>
+                              {% endif %}
+                              {%  if section.edition_image != blank %}  
+                                <div class="size-and-more-detail-edition-img">
+                                  <img src="{{ section.edition_image |  img_url: 'master' }}" width="" height="" alt="">
+                                </div>
+                              {% endif %}
+                              <div class="size-and-more-detail-edition-description">
+                                {{ section.edition_description |  metafield_tag }}
+                              </div>
+                              {% break %}
                           {% endif %}
+                          {% endfor %}
                         </div>
                         <div class="size-and-more-detail-tab-item shipping">
                           {{ shop.metaobjects.product_information_module['general-photography-module']['shipping_policy_content'] | metafield_tag }}
@@ -937,13 +955,15 @@
                       <div class="value-prop-item__text">{{ block.settings.text_2 }}</div>
                     </div>
                   {% endif %}
-                  
-                  {% if block.settings.icon_html_3 and block.settings.text_3 %}
-                    <div class="value-prop-item value-prop-item-authenticity">
-                      <div class="value-prop-item__icon">{{ block.settings.icon_html_3 }}</div>
-                      <div class="value-prop-item__text">{{ block.settings.text_3 }}</div>
-                    </div>
-                  {% endif %}
+
+                  {% unless product.type == 'general' %}                  
+                    {% if block.settings.icon_html_3 and block.settings.text_3 %}
+                      <div class="value-prop-item value-prop-item-authenticity">
+                        <div class="value-prop-item__icon">{{ block.settings.icon_html_3 }}</div>
+                        <div class="value-prop-item__text">{{ block.settings.text_3 }}</div>
+                      </div>
+                    {% endif %}
+                  {%endunless %}
                 </div>
               {%- when 'rating' -%}
                 {%- if product.metafields.reviews.rating.value != blank -%}
