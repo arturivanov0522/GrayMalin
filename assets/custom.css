@@ -7603,7 +7603,7 @@ body:has(.variant_picer-container.active) .section-header.shopify-section-group-
     background-color: rgba(255, 255, 255, .8) !important;
   }
 
-  .cb-product-card .quick-add {
+  .cb-product-card .quick-add:not(.show-sold-out) {
     display: none;
   }
 
@@ -9478,7 +9478,7 @@ body .cart-drawer .cart-drawer-collection-slider-items button.slick-arrow {
   font-style: normal;
   font-weight: 350;
   line-height: normal;
-  letter-spacing: 2px;
+  letter-spacing: 1px;
   text-transform: uppercase;
 }
 /* Two Columns Callout With Slider */
@@ -9555,7 +9555,7 @@ body .cart-drawer .cart-drawer-collection-slider-items button.slick-arrow {
   font-style: normal;
   font-weight: 350;
   line-height: normal;
-  letter-spacing: 2px;
+  letter-spacing: 1px;
   text-transform: uppercase;
 }
 
