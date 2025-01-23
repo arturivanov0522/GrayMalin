@@ -69,7 +69,9 @@
             {% unless option.name == 'Print Size' %}
               <span class="option-title">{{ product.selected_or_first_available_variant.option2 }}</span>
             {% else %}
-              <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">SIZING & MORE</a>
+              {% unless product.type == 'general' %}
+                <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">SIZING & MORE</a>
+              {% endunless %}
             {% endunless %}
           </div>
           {% render 'product-options-extended', product: product, option: option, block: block %}

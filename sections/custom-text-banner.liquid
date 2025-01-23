@@ -1,13 +1,17 @@
-
-{%- if section.settings.section_text != blank -%}
-    
+{%- assign taggy = 'unofficial' -%}
 <div class="text-banner-container">
-    <div class="text-banner-wrapper">
-        {{ section.settings.section_text }}
-    </div>
+  <div class="text-banner-wrapper">
+    {%- if product.metafields['graymalin']['featured_testimonial'] -%}
+      {%- assign featured_testimonial = product.metafields['graymalin']['featured_testimonial'].value -%}
+      {%- if featured_testimonial and featured_testimonial.testimonial -%}
+        {{ featured_testimonial.testimonial | metafield_tag }}
+      {%- endif -%}
+    {%- elsif section.settings.section_text != blank -%}
+      {{ section.settings.section_text }}
+    {%- endif -%}
+  </div>
 </div>
 
-{%- endif -%}
 
 {% schema %}
     {
