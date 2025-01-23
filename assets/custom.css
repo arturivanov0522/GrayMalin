@@ -1197,7 +1197,7 @@ html {
   color: rgb(62, 72, 86);
   font-family: var(--font-heading-family);
   letter-spacing: 0.55px;
-  line-height: 100%;
+  line-height: normal;
   font-weight: 200;
   -webkit-font-smoothing: antialiased;
 }
@@ -1271,12 +1271,6 @@ html {
 .product-form__input input[type=radio]+label.frame-option .edition {
   font-style: italic;
   color: #2E5C7C;
-}
-
-@media screen and (min-width: 750px) {
-  .product-form__input input[type=radio]+label.frame-option .edition {
-    text-transform: uppercase;
-  }
 }
 
 .product-form__input input[type=radio]+label.frame-option .price {
@@ -7184,7 +7178,7 @@ body:has(.variant_picer-container.active) .section-header.shopify-section-group-
     font-size: 22px;
     font-weight: 300;
     font-family: "Sainte Colombe";
-    line-height: 18px
+    line-height: normal;
   }
 
   .product .product__info-wrapper .price__container span {
@@ -10153,6 +10147,17 @@ fieldset input {
   margin: 0;
 }
 
+.text-banner-wrapper .metafield-rich_text_field,
+.text-banner-wrapper .metafield-rich_text_field p {
+  font-family: var(--font-heading-family);
+  font-size: 36px;
+  line-height: 140%;
+  font-weight: 200;
+  -webkit-font-smoothing: antialiased;
+  color: #3e4856;
+  text-align: center;
+}
+
 [data-read-more], [data-read-less] {
   text-decoration: underline;
   cursor: pointer;
@@ -11123,6 +11128,15 @@ div.related-products-list-arrow-prev::after, div.related-products-list-arrow-nex
     font-size: 28px;
     font-weight: 300;
   }
+  .text-banner-wrapper .metafield-rich_text_field {
+    font-size: 28px;
+    font-weight: 300;
+  }
+
+  .text-banner-wrapper .metafield-rich_text_field p {
+    font-size: 28px;
+    font-weight: 300;
+  }  
 }
 
 /* Product Text Baner Style End */
