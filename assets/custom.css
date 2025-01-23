@@ -1810,7 +1810,7 @@ html {
 .option-glare .input-block label:before {
   width: 20px;
   height: 20px;
-  border: 1px solid #3E4856;
+  border: 1px solid #2e5c7c;
   border-radius: 50px;
   display: inline-block;
   vertical-align: middle;
@@ -1855,7 +1855,7 @@ html {
 
 .option-glare .input-block input:checked+label:before {
   /* background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24'%3E %3Cpath d='M15.88 8.29L10 14.17l-1.88-1.88a.996.996 0 1 0-1.41 1.41l2.59 2.59c.39.39 1.02.39 1.41 0L17.3 9.7a.996.996 0 0 0 0-1.41c-.39-.39-1.03-.39-1.42 0z' fill='%23fff'/%3E %3C/svg%3E"); */
-  background-color: #3E4856;
+  background-color: #2e5c7c;
   background-position: center;
 }
 
@@ -11275,4 +11275,12 @@ div.related-products-list-arrow-prev::after, div.related-products-list-arrow-nex
 
 .product__description-wrap--general {
   margin-top: 20px !important;
+}
+
+@media (max-width: 768px) {
+  .frame-sizes-content {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 24px;
+  }
 }
