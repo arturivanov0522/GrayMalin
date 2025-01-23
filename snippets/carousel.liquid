@@ -283,7 +283,7 @@
       
       {%- if section_settings.carousel_static_text -%}
         <div class="section-{{ section.id }}-static-text full-width slideshow__text-wrapper banner__content banner__content--{{ vertical_alignment | append: '-' | append: section_settings.alignment }} banner--desktop-transparent{% if settings.animations_reveal_on_scroll and index == 1 %} scroll-trigger animate--slide-in{% endif %}">
-          <div class="slideshow__text banner__box content-container content-container--full-width-mobile color-background-1 gradient slideshow__text--{{ section_settings.alignment }} slideshow__text-mobile--alignment">
+          <h1 class="slideshow__text banner__box content-container content-container--full-width-mobile color-background-1 gradient slideshow__text--{{ section_settings.alignment }} slideshow__text-mobile--alignment">
 
             {%- if section_settings.eyebrow != blank -%}
               <div class="banner__text rte caption-heading " style="font-size: {{ section_settings.eyebrow_size | divided_by: 10.0  }}rem">
@@ -292,9 +292,9 @@
             {%- endif -%}
 
             {%- if section_settings.heading != blank -%}
-              <h1 class="banner__heading inline-richtext h1" style="font-size: {{ section_settings.heading_size | divided_by: 10.0  }}rem">
+              <div class="banner__heading inline-richtext h1" style="font-size: {{ section_settings.heading_size | divided_by: 10.0  }}rem">
                 {{ section_settings.heading }}
-              </h1>
+              </div>
             {%- endif -%}
 
             {%- if section_settings.description != blank -%}
@@ -318,7 +318,7 @@
               </div>
             {%- endif -%}
 
-          </div>
+          </h1>
         </div>
       {%- endif -%}
 
