@@ -91,9 +91,7 @@
             <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
               <div class="card__media">
                 <div class="media media--transparent media--hover-effect">
-
                     <img
-                      style="display:block;width:100%;"
                       srcset="
                         {%- if product.featured_image.width >= 165 -%}{{ product.featured_image | image_url: width: 165 }} 165w,{%- endif -%}
                         {%- if product.featured_image.width >= 360 -%}{{ product.featured_image | image_url: width: 360 }} 360w,{%- endif -%}
@@ -112,8 +110,6 @@
                       height="{{ product.featured_image.height }}"
                       oncontextmenu="return false;"
                     >
-                  
-
                 </div>
               </div>
             </div>
