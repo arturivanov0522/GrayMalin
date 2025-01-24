@@ -187,7 +187,7 @@
         </a>           
       </div>
 
-      <div class="product__info-wrapper grid__item{% if settings.page_width > 1400 and section.settings.media_size == "small" %} product__info-wrapper--extra-padding{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+      <div class="product__info-wrapper grid__item{% if settings.page_width > 1400 and section.settings.media_size == 'small' %} product__info-wrapper--extra-padding{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
         <product-info
           id="ProductInfo-{{ section.id }}"
           data-section="{{ section.id }}"
@@ -849,9 +849,26 @@
                       <div class="size-and-more-detail-popup-body">
                         <div class="size-and-more-detail-tab-item frames-sizes active">
                           <div class="frame-sizes-content">
+
+                            {%- assign img_limit = 1 -%}
+                            {%- case arrangement -%}
+                              {%- when 'default' -%}
+                                {%- assign img_limit = 1 -%}
+                              {%- when 'diptych' -%}
+                                {%- assign img_limit = 2 -%}
+                              {%- when 'triptych' -%}
+                                {%- assign img_limit = 3 -%}
+                            {%- endcase -%}
+
                             <div class="size-and-more-detail-tab-item-card">
                               <div class="card-item-image-wrapper size-guide-image">
-                                <img class="size-guide-small" src="{{ product.featured_image |  img_url: 'master' }}" width="" height="" alt="">
+                                <div class="card-flex">
+                                  {%- for image in product.images limit: img_limit -%}
+                                    <div class="size-and-more-img-wrap {% if is_vertical %}size-guide-small-vertical{% else %}size-guide-small{% endif %}" style="background-image: url('https://graymalin.com/cdn/shop/t/94/assets/no-frame-hor-v1.webp');">
+                                      <img src="{{ image |  img_url: '200x' | format: 'pjpg' }}" width="" height="" alt="">
+                                    </div>
+                                  {% endfor %}
+                                </div>
                               </div>
                               <div class="card-item-info-wrapper">
                                 <div class="card-item-info-size">SMALL</div>
@@ -862,9 +879,16 @@
                                 <div class="card-item-info-design-tip">Design Tip: Small is perfect for a bathroom or gallery wall</div>
                               </div>
                             </div>
+
                             <div class="size-and-more-detail-tab-item-card">
                               <div class="card-item-image-wrapper size-guide-image">
-                                <img class="size-guide-medium" src="{{ product.featured_image |  img_url: 'master' }}" width="" height="" alt="">
+                                <div class="card-flex">
+                                  {%- for image in product.images limit: img_limit -%}
+                                    <div class="size-and-more-img-wrap {% if is_vertical %}size-guide-medium-vertical{% else %}size-guide-medium{% endif %}" style="background-image: url('https://graymalin.com/cdn/shop/t/94/assets/no-frame-hor-v1.webp');">
+                                      <img src="{{ product.featured_image | img_url: '200x' | format: 'pjpg' }}" width="" height="" alt="">
+                                    </div>
+                                  {%- endfor -%}
+                                </div>
                               </div>
                               <div class="card-item-info-wrapper">
                                 <div class="card-item-info-size">MEDIUM</div>
@@ -875,9 +899,16 @@
                                 <div class="card-item-info-design-tip">Design Tip: Medium is perfect over a desk or bar cart</div>
                               </div>
                             </div>
+
                             <div class="size-and-more-detail-tab-item-card">
                               <div class="card-item-image-wrapper size-guide-image">
-                                <img class="size-guide-large" src="{{ product.featured_image |  img_url: 'master' }}" width="" height="" alt="">
+                                <div class="card-flex">
+                                  {%- for image in product.images limit: img_limit -%}
+                                    <div class="size-and-more-img-wrap {% if is_vertical %}size-guide-large-vertical{% else %}size-guide-large{% endif %}" style="background-image: url('https://graymalin.com/cdn/shop/t/94/assets/no-frame-hor-v1.webp');">
+                                      <img src="{{ product.featured_image | img_url: '200x' | format: 'pjpg' }}" width="" height="" alt="">
+                                    </div>
+                                  {%- endfor -%}
+                                </div>
                               </div>
                               <div class="card-item-info-wrapper">
                                 <div class="card-item-info-size">LARGE</div>
@@ -888,9 +919,16 @@
                                 <div class="card-item-info-design-tip">Design Tip: Large is perfect above a dresser or crib</div>
                               </div>
                             </div>
+
                             <div class="size-and-more-detail-tab-item-card">
                               <div class="card-item-image-wrapper size-guide-image">
-                                <img class="size-guide-x-large" src="{{ product.featured_image |  img_url: 'master' }}" width="" height="" alt="">
+                                <div class="card-flex">
+                                  {%- for image in product.images limit: img_limit -%}
+                                    <div class="size-and-more-img-wrap {% if is_vertical %}size-guide-x-large-vertical{% else %}size-guide-x-large{% endif %}" style="background-image: url('https://graymalin.com/cdn/shop/t/94/assets/no-frame-hor-v1.webp');">
+                                      <img src="{{ product.featured_image | img_url: '200x' | format: 'pjpg' }}" width="" height="" alt="">
+                                    </div>
+                                  {%- endfor -%}
+                                </div>
                               </div>
                               <div class="card-item-info-wrapper">
                                 <div class="card-item-info-size">X-LARGE</div>
@@ -901,9 +939,16 @@
                                 <div class="card-item-info-design-tip">Design Tip: X-Large is perfect above a dresser or crib</div>
                               </div>
                             </div>
+
                             <div class="size-and-more-detail-tab-item-card">
                               <div class="card-item-image-wrapper size-guide-image">
-                                <img class="size-guide-oversize" src="{{ product.featured_image |  img_url: 'master' }}" width="" height="" alt="">
+                                <div class="card-flex">
+                                  {%- for image in product.images limit: img_limit -%}
+                                    <div class="size-and-more-img-wrap {% if is_vertical %}size-guide-oversize-vertical{% else %}size-guide-oversize{% endif %}" style="background-image: url('https://graymalin.com/cdn/shop/t/94/assets/no-frame-hor-v1.webp');">
+                                      <img src="{{ product.featured_image | img_url: '200x' | format: 'pjpg' }}" width="" height="" alt="">
+                                    </div>
+                                  {%- endfor -%}
+                                </div>
                               </div>
                               <div class="card-item-info-wrapper">
                                 <div class="card-item-info-size">OVERSIZED</div>
@@ -914,6 +959,7 @@
                                 <div class="card-item-info-design-tip">Design Tip: Oversized completes a dining or living room</div>
                               </div>
                             </div>
+
                           </div>
                           <div>
                             {{ shop.metaobjects.product_information_module['general-photography-module']['product_information_content'] | metafield_tag }}
@@ -1209,7 +1255,7 @@
                             {% if forloop.index <= 2 %}  
                             <a href="{{ related_product.url }}" class="related-product-bundle-product">
                               <div class="related-product-bundle-product-img">
-                                <img src="{{ related_product.featured_image |  img_url: 'master' }}" width="" height="" alt="">
+                                <img src="{{ related_product.featured_image |  img_url: '500x' }}" width="" height="" alt="">
                               </div>  
                             </a>
                             {% endif %}
