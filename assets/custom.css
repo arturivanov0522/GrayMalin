@@ -2841,6 +2841,8 @@ a.total-link:visited {
 
 .image-beside-title .additional_image {
   width: 45%;
+  display: flex;
+  align-items: center;
 }
 
 .image-beside-title .additional_image img {
@@ -3771,6 +3773,13 @@ header.header {
 }
 
 @media screen and (min-width: 750px) {
+  .two-column-callout .grid__item {
+    width: calc(45% - var(--grid-desktop-horizontal-spacing) / 2);
+    max-width: calc(50% - var(--grid-desktop-horizontal-spacing) / 2) !important;
+  }
+}
+
+@media screen and (min-width: 1280px) {
   .two-column-callout .grid__item {
     width: calc(25% - var(--grid-desktop-horizontal-spacing)* 3 / 4);
     max-width: calc(50% - var(--grid-desktop-horizontal-spacing) / 2) !important;
@@ -7405,6 +7414,10 @@ body:has(.variant_picer-container.active) .section-header.shopify-section-group-
 
 }
 
+.two-column-callout .image-with-text__text-item .image-with-text__heading {
+  margin-top: 0;
+}
+
 @media (max-width:1265px) {
   .two-column-callout .image-with-text__text-item .image-with-text__heading {
     font-size: 44px !important;
@@ -7413,10 +7426,6 @@ body:has(.variant_picer-container.active) .section-header.shopify-section-group-
   .two-column-callout .additional_image {
     position: relative;
     height: 100%;
-  }
-
-  .image-beside-title .additional_image img {
-    position: absolute;
   }
 
   .text-columns-items {
