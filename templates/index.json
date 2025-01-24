@@ -9,25 +9,6 @@
  */
 {
   "sections": {
-    "video_background_EJ7jge": {
-      "type": "video-background",
-      "disabled": true,
-      "settings": {
-        "video": "shopify://files/videos/Holiday 2024 Horizontal - for homepage.mp4",
-        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
-        "eyebrow": "Our largest sale",
-        "eyebrow_size": 14,
-        "heading": "30% Off",
-        "heading_size": 50,
-        "text_color": "#ffffff",
-        "mobile_text_color": "#3e4856",
-        "description": "",
-        "button_text": "Shop Now",
-        "button_url": "shopify://collections/holiday-limited-edition",
-        "alignment": "left",
-        "vertical_alignment": "middle"
-      }
-    },
     "carousel_wE7icV": {
       "type": "carousel",
       "blocks": {
@@ -44,8 +25,6 @@
             "description": "EXTENDED — SAVE UP TO 30% OFF",
             "button_text": "Shop Now",
             "button_url": "shopify://collections/most-popular",
-            "button_color": "#2E5C7C",
-            "button_color_hover": "#2E5C7C",
             "image": "shopify://shop_images/Banner_1_f536da59-6cea-4fd2-89ac-e1415af84f22.jpg",
             "mobile_image": "shopify://shop_images/Mobile_3e650f73-7208-470c-8b8b-91982d9d47ff.jpg",
             "display_mobile_image": true,
@@ -56,6 +35,7 @@
         },
         "slide_UHNa64": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "eyebrow": "",
             "eyebrow_size": 15,
@@ -66,8 +46,6 @@
             "description": "NOW AVAILABLE",
             "button_text": "SHOP NOW",
             "button_url": "shopify://products/gray-malin-dogs-book",
-            "button_color": "#2E5C7C",
-            "button_color_hover": "#2E5C7C",
             "image": "shopify://shop_images/Dogs-Book-with-Gray-at-Office-1_61a11bc3-986e-4373-bd21-cfd68af675b9.jpg",
             "mobile_image": "shopify://shop_images/Dogs-Book-with-Gray-at-Office1-4_d8813d14-6402-4fcb-99f3-ded5101af9a9.png",
             "display_mobile_image": true,
@@ -76,22 +54,21 @@
             "transparent_fill": false
           }
         },
-        "slide_L8AgGp": {
+        "slide_fnf8yb": {
           "type": "slide",
+          "disabled": true,
           "settings": {
-            "eyebrow": "OUR LARGEST SALE",
-            "eyebrow_size": 15,
-            "heading": "30% Off",
-            "heading_size": 56,
-            "text_color": "#ffffff",
+            "eyebrow": "A TREAT FROM US",
+            "eyebrow_size": 18,
+            "heading": "Free $100 <br> Gift Certificate",
+            "heading_size": 44,
+            "text_color": "#3e4856",
             "mobile_text_color": "#3e4856",
-            "description": "ORDERS ARRIVE BY CHRISTMAS",
+            "description": "When you purchase a $250 gift card",
             "button_text": "SHOP NOW",
-            "button_url": "shopify://collections/most-popular",
-            "button_color": "#a80d0d",
-            "button_color_hover": "#c84949",
-            "image": "shopify://shop_images/Holiday_Boat_Ride-extended-lower_tree_line_1.jpg",
-            "mobile_image": "shopify://shop_images/Mobile_c2002128-d397-4bfe-8b35-61287717d23a.jpg",
+            "button_url": "shopify://products/gift-card",
+            "image": "shopify://shop_images/Holiday_Gift_Card_1_-extended_for_banner_1.jpg",
+            "mobile_image": "shopify://shop_images/Holiday_Gift_Card_1_-extended_for_banner_1-1.jpg",
             "display_mobile_image": true,
             "alignment": "left",
             "vertical_alignment": "up",
@@ -115,7 +92,6 @@
             "display_mobile_image": true,
             "alignment": "left",
             "vertical_alignment": "middle",
-            "font_size": "extra-small",
             "transparent_fill": false
           }
         }
@@ -123,49 +99,18 @@
       "block_order": [
         "slide_WLi86t",
         "slide_UHNa64",
+        "slide_fnf8yb",
         "slide_L8AgGp"
       ],
       "custom_css": [],
       "settings": {
-        "padding_top": 0,
-        "padding_bottom": 0,
-        "autoplay": true,
-        "carousel_static_text": true,
-        "eyebrow": "",
-        "eyebrow_size": 18,
-        "heading": "Buy More, Save More",
-        "heading_size": 45,
-        "text_color": "#3e4856",
-        "mobile_text_color": "#3e4856",
-        "description": "Includes Prints & Products",
-        "button_text": "Shop Now",
-        "button_url": "shopify://collections/most-popular",
-        "button_color": "#2e5c7c",
-        "button_color_hover": "#2e5c7c",
-        "alignment": "left",
-        "vertical_alignment": "up",
-        "transparent_fill": false
+        "autoplay": true
       }
     },
-    "17307571535575a400": {
-      "type": "apps",
-      "blocks": {
-        "rebuy_personalization_engine_rebuy_widget_bzMRYN": {
-          "type": "shopify://apps/rebuy-personalization-engine/blocks/rebuy-widget/a26ae9b9-933b-40bf-bbc6-bf1220bbc4dc",
-          "settings": {
-            "enabled": true,
-            "id": "173474",
-            "product_id_enabled": true,
-            "collection_id_enabled": false
-          }
-        }
-      },
-      "block_order": [
-        "rebuy_personalization_engine_rebuy_widget_bzMRYN"
-      ],
-      "settings": {
-        "include_margins": false
-      }
+    "two_column_callout_a7TBgU": {
+      "type": "two-column-callout",
+      "disabled": true,
+      "settings": {}
     },
     "featured_collection_f4w3Ew": {
       "type": "featured-collection",
@@ -225,21 +170,21 @@
         "callout_pRNaJT": {
           "type": "callout",
           "settings": {
-            "image": "shopify://shop_images/Group_7552_7f95bcf5-64a3-4697-8a27-00e43a07b676.jpg",
-            "mobile_image": "shopify://shop_images/Group_7552_7f95bcf5-64a3-4697-8a27-00e43a07b676.jpg",
+            "image": "shopify://shop_images/Most_Popular_95d52fe7-3c05-4a44-b023-81525de81ef4.jpg",
+            "mobile_image": "shopify://shop_images/Most_Popular_95d52fe7-3c05-4a44-b023-81525de81ef4.jpg",
             "display_mobile_image": true,
-            "button_text": "FRIENDS AND FAMILY SALE",
-            "cta_type": "text",
-            "title": "Explore most popular photography",
+            "button_text": "SHOP DOGS",
+            "cta_type": "button",
+            "title": "MOST POPULAR",
             "button_url": "shopify://collections/most-popular"
           }
         },
         "callout_MhNkmE": {
           "type": "callout",
           "settings": {
-            "image": "shopify://shop_images/Lakeside-Holiday_1.png",
-            "mobile_image": "shopify://shop_images/Lakeside-Holiday_1.png",
-            "display_mobile_image": false,
+            "image": "shopify://shop_images/Mask_group_c4205a25-4036-41f8-8071-e8a426974ef6.jpg",
+            "mobile_image": "shopify://shop_images/Mask_group_c4205a25-4036-41f8-8071-e8a426974ef6.jpg",
+            "display_mobile_image": true,
             "button_text": "ALL PHOTOGRAPHY",
             "cta_type": "button",
             "title": "SHOP ALL",
@@ -252,66 +197,210 @@
         "callout_MhNkmE"
       ],
       "settings": {
-        "padding_top": 36,
-        "padding_bottom": 36,
         "style": "two-callouts",
-        "header": "This is an optional header"
+        "header": ""
       }
     },
-    "featured_products_list_yAfALE": {
-      "type": "featured-products-list",
+    "callout_row_container_e6rM4q": {
+      "type": "callout-row-container",
       "blocks": {
-        "featured_collection_ULzctR": {
-          "type": "featured_collection",
+        "callout_JN8Hgy": {
+          "type": "callout",
           "settings": {
-            "product": "chairlift-pups-aspen",
-            "title": "",
-            "link": ""
+            "image": "shopify://shop_images/Day_Trip_to_Capri_1.png",
+            "mobile_image": "shopify://shop_images/Day_Trip_to_Capri_1.png",
+            "display_mobile_image": false,
+            "button_text": "SHOP ITALY",
+            "cta_type": "button",
+            "title": "SHOP ITALY",
+            "button_url": "shopify://collections/italy"
           }
         },
-        "featured_collection_6AzRcg": {
-          "type": "featured_collection",
+        "callout_4jkdWj": {
+          "type": "callout",
           "settings": {
-            "product": "chairlift-pups-aspen",
-            "title": "",
-            "link": ""
-          }
-        },
-        "featured_collection_y4xycc": {
-          "type": "featured_collection",
-          "settings": {
-            "product": "chairlift-pups-aspen",
-            "title": "",
-            "link": ""
-          }
-        },
-        "featured_collection_MdUjdt": {
-          "type": "featured_collection",
-          "settings": {
-            "product": "chairlift-pups-aspen",
-            "title": "",
-            "link": ""
+            "image": "shopify://shop_images/Pool_Day_The_Colony_Hotel_1_1.png",
+            "mobile_image": "shopify://shop_images/Pool_Day_The_Colony_Hotel_1_1.png",
+            "display_mobile_image": false,
+            "button_text": "SHOP DOGS",
+            "cta_type": "button",
+            "title": "SHOP DOGS",
+            "button_url": "shopify://collections/dogs-1"
           }
         }
       },
       "block_order": [
-        "featured_collection_ULzctR",
-        "featured_collection_6AzRcg",
-        "featured_collection_y4xycc",
-        "featured_collection_MdUjdt"
+        "callout_JN8Hgy",
+        "callout_4jkdWj"
+      ],
+      "settings": {
+        "style": "two-callouts",
+        "header": ""
+      }
+    },
+    "two_column_callout_phUNFg": {
+      "type": "two-column-callout",
+      "blocks": {
+        "image_column_with_text_gWAnYk": {
+          "type": "image_column_with_text",
+          "settings": {
+            "eyebrow": "CAN'T DECIDE?",
+            "eyebrow_size": 14,
+            "header": "<p>E-Gift Card</p>",
+            "heading_size": 44,
+            "image": "shopify://shop_images/Gift_card_with_glitter_background-1_wht_copy_1_1.png",
+            "picture_alignment": false,
+            "body": "<p>Give the gift of escape. Let your loved ones choose exactly what they’d like to hang on their walls.</p>",
+            "button_text": "SHOP NOW",
+            "button_url": "shopify://products/gift-card",
+            "cta_type": "button"
+          }
+        }
+      },
+      "block_order": [
+        "image_column_with_text_gWAnYk"
       ],
       "disabled": true,
+      "settings": {}
+    },
+    "video_background_xEUnNN": {
+      "type": "video-background",
       "settings": {
-        "title": "Explore our favorite photography",
-        "text": "Our best-sell photography",
-        "button_text": "Shop Best Sellers",
-        "button_url": "",
-        "heading_size": "h1",
-        "image_ratio": "square",
-        "columns_desktop": 4,
+        "video": "shopify://files/videos/Swimmer_Desktop.mp4",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "eyebrow": "EXPLORE",
+        "eyebrow_size": 14,
+        "heading": "Dreamy Escapes",
+        "heading_size": 35,
+        "text_color": "#3e4856",
+        "mobile_text_color": "#3e4856",
+        "description": "",
+        "button_text": "SHOP NOW",
+        "button_url": "shopify://collections/vintage-vacation",
+        "alignment": "left",
+        "vertical_alignment": "up"
+      }
+    },
+    "section_banner_qPXKfh": {
+      "type": "section-banner",
+      "disabled": true,
+      "settings": {
+        "eyebrow": "EXPLORE",
+        "eyebrow_size": 18,
+        "heading": "<p>Dreamy Escapes</p>",
+        "heading_size": 44,
+        "description": "",
+        "heading_color": "#3e4856",
+        "button_text": "Shop now",
+        "button_url": "shopify://collections/alpine-chic",
+        "image": "shopify://shop_images/Group_8041.jpg",
+        "mobile_image": "shopify://shop_images/Top_of_Aspen_Mountain_Sun_Loungers_1_1.jpg",
+        "display_mobile_image": true,
+        "alignment": "left",
+        "vertical_alignment": "up",
+        "transparent_fill": false,
+        "box_overlay": false,
+        "padding_top": 12,
+        "padding_bottom": 12
+      }
+    },
+    "rich_text_exh4py": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_Wi7Xm4": {
+          "type": "heading",
+          "settings": {
+            "heading": "Best Selling Products",
+            "heading_size": "h1"
+          }
+        }
+      },
+      "block_order": [
+        "heading_Wi7Xm4"
+      ],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
         "color_scheme": "",
-        "show_view_all": false,
-        "columns_mobile": "1",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "callout_row_container_eiaiQi": {
+      "type": "callout-row-container",
+      "blocks": {
+        "callout_eCX63G": {
+          "type": "callout",
+          "settings": {
+            "image": "shopify://shop_images/6_cdadd18d-fd75-4a41-ab04-717036d0f013.jpg",
+            "mobile_image": "shopify://shop_images/6_cdadd18d-fd75-4a41-ab04-717036d0f013.jpg",
+            "display_mobile_image": false,
+            "button_text": "PUZZLES",
+            "cta_type": "text",
+            "title": "",
+            "button_url": "shopify://collections/puzzles-games-products"
+          }
+        },
+        "callout_kgC6CQ": {
+          "type": "callout",
+          "settings": {
+            "image": "shopify://shop_images/Candles_d1612c1f-4b6b-42bb-bd36-9bc3a1d7f26b.jpg",
+            "mobile_image": "shopify://shop_images/Candles_d1612c1f-4b6b-42bb-bd36-9bc3a1d7f26b.jpg",
+            "display_mobile_image": true,
+            "button_text": "CANDLES",
+            "cta_type": "text",
+            "title": "",
+            "button_url": "shopify://collections/candles-home-products"
+          }
+        },
+        "callout_EjFyg7": {
+          "type": "callout",
+          "settings": {
+            "image": "shopify://shop_images/Books_e06785b9-a908-4a30-a8cc-1c50aba41ad7.jpg",
+            "mobile_image": "shopify://shop_images/Books_e06785b9-a908-4a30-a8cc-1c50aba41ad7.jpg",
+            "display_mobile_image": false,
+            "button_text": "BOOKS",
+            "cta_type": "text",
+            "title": "",
+            "button_url": "shopify://collections/books-products"
+          }
+        }
+      },
+      "block_order": [
+        "callout_eCX63G",
+        "callout_kgC6CQ",
+        "callout_EjFyg7"
+      ],
+      "settings": {
+        "style": "three-callouts",
+        "header": ""
+      }
+    },
+    "featured_collection_EXQF4d": {
+      "type": "featured-collection",
+      "disabled": true,
+      "settings": {
+        "title": "<em>Oversized</em> Art",
+        "heading_size": "h1",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "collection": "oversized-photography-formats",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "enable_desktop_slider": false,
+        "color_scheme": "",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "enable_quick_add": false,
+        "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 36,
         "padding_bottom": 36
@@ -323,37 +412,37 @@
         "callout_3Hf4EV": {
           "type": "callout",
           "settings": {
-            "image": "shopify://shop_images/Mask_group_12.jpg",
-            "mobile_image": "shopify://shop_images/Mask_group_12.jpg",
+            "image": "shopify://shop_images/Mask_group_4db16f02-f217-43d0-9959-783a9368d88e.jpg",
+            "mobile_image": "shopify://shop_images/Mask_group_4db16f02-f217-43d0-9959-783a9368d88e.jpg",
             "display_mobile_image": true,
-            "button_text": "DOG PHOTOGRAPHY",
+            "button_text": "SNOW PHOTOGRAPHY",
             "cta_type": "text",
             "title": "",
-            "button_url": "https://graymalin.com/collections/dogs-1"
+            "button_url": "shopify://collections/snow"
           }
         },
         "callout_6Uiedc": {
           "type": "callout",
           "settings": {
-            "image": "shopify://shop_images/Ocean-Beach-Waves_-San-Francisco_3528ebac-3aa3-4b4a-859d-59779490d20b.jpg",
-            "mobile_image": "shopify://shop_images/Ocean-Beach-Waves_-San-Francisco_3528ebac-3aa3-4b4a-859d-59779490d20b.jpg",
+            "image": "shopify://shop_images/Mask_group_1.jpg",
+            "mobile_image": "shopify://shop_images/Mask_group_1.jpg",
             "display_mobile_image": false,
-            "button_text": "BEACH PHOTOGRAPHY",
+            "button_text": "BALLOON PHOTOGRAPHY",
             "cta_type": "text",
             "title": "",
-            "button_url": "shopify://collections/beach"
+            "button_url": "shopify://collections/balloons"
           }
         },
         "callout_pMF9nG": {
           "type": "callout",
           "settings": {
-            "image": "shopify://shop_images/Deer_Valley_Skiers_1.jpg",
-            "mobile_image": "shopify://shop_images/Deer_Valley_Skiers_1.jpg",
+            "image": "shopify://shop_images/Mask_group_2.jpg",
+            "mobile_image": "shopify://shop_images/Mask_group_2.jpg",
             "display_mobile_image": false,
-            "button_text": "MOST POPULAR PHOTOGRAPHY",
+            "button_text": "ANIMAL PHOTOGRAPHY",
             "cta_type": "text",
             "title": "",
-            "button_url": "shopify://collections/snow"
+            "button_url": "shopify://collections/animals"
           }
         }
       },
@@ -364,53 +453,8 @@
       ],
       "disabled": true,
       "settings": {
-        "padding_top": 36,
-        "padding_bottom": 36,
         "style": "three-callouts",
         "header": ""
-      }
-    },
-    "rich_text_HGNk94": {
-      "type": "rich-text",
-      "blocks": {
-        "text_AmzqAE": {
-          "type": "text",
-          "settings": {
-            "text": "<p>THIS WEEK ONLY</p>"
-          }
-        },
-        "heading_gMNpi7": {
-          "type": "heading",
-          "settings": {
-            "heading": "Free Framing",
-            "heading_size": "h0"
-          }
-        },
-        "button_PDiJLt": {
-          "type": "button",
-          "settings": {
-            "button_label": "SHOP NOW",
-            "button_link": "shopify://collections/most-popular",
-            "button_style_secondary": false,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
-          }
-        }
-      },
-      "block_order": [
-        "text_AmzqAE",
-        "heading_gMNpi7",
-        "button_PDiJLt"
-      ],
-      "disabled": true,
-      "settings": {
-        "desktop_content_position": "center",
-        "content_alignment": "center",
-        "color_scheme": "background-2",
-        "full_width": true,
-        "padding_top": 40,
-        "padding_bottom": 52
       }
     },
     "callout_RGUccH": {
@@ -421,26 +465,33 @@
         "line": false
       }
     },
-    "section_banner_qPXKfh": {
-      "type": "section-banner",
+    "featured_collection_QBqC8i": {
+      "type": "featured-collection",
+      "disabled": true,
       "settings": {
-        "eyebrow": "NEW",
-        "eyebrow_size": 15,
-        "heading": "<p>Photography</p>",
-        "heading_size": 48,
-        "description": "",
-        "heading_color": "#3e4856",
-        "button_text": "Shop now",
-        "button_url": "shopify://collections/new-photography",
-        "image": "shopify://shop_images/10-Morning_Cruise__Lake_Como_1.png",
-        "mobile_image": "shopify://shop_images/Mask_group_1_39b0ed83-cd82-46d7-b81f-4b07792e1b77.png",
-        "display_mobile_image": true,
-        "alignment": "left",
-        "vertical_alignment": "up",
-        "transparent_fill": false,
-        "box_overlay": false,
-        "padding_top": 12,
-        "padding_bottom": 12
+        "title": "Most <em>Popular</em>",
+        "heading_size": "h1",
+        "description": "<p>EXPLORE BESTSELLING PHOTOGRAPHY</p>",
+        "show_description": false,
+        "description_style": "uppercase",
+        "collection": "most-popular",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "enable_desktop_slider": false,
+        "color_scheme": "background-2",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "enable_quick_add": true,
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 28,
+        "padding_bottom": 36
       }
     },
     "callout_LxnLjp": {
@@ -451,225 +502,184 @@
         "line": false
       }
     },
-    "two_column_callout_rWDdRy": {
-      "type": "two-column-callout",
+    "featured_products_list_NDXmy4": {
+      "type": "featured-products-list",
       "blocks": {
-        "image_column_with_text_C7HBXx": {
-          "type": "image_column_with_text",
+        "featured_collection_xVVpW4": {
+          "type": "featured_collection",
           "settings": {
-            "eyebrow": "Let's Paw-ty!",
-            "eyebrow_size": 14,
-            "header": "<p>DOGS Book Tour</p>",
-            "heading_size": 58,
-            "image": "shopify://shop_images/Gray_Malin_1x1_crops_1.jpg",
-            "picture_alignment": false,
-            "body": "<p>Join Gray as he signs his new book, DOGS. See below for his tour dates near your city.</p>",
-            "button_text": "RSVP Now",
-            "button_url": "shopify://pages/dogs-book-tour",
-            "cta_type": "button"
+            "product": "the-winter-holiday-two-sided-puzzle",
+            "title": "",
+            "link": ""
           }
         },
-        "image_column_with_text_n77yQD": {
-          "type": "image_column_with_text",
+        "featured_collection_Y6VXjj": {
+          "type": "featured_collection",
           "settings": {
-            "eyebrow": "Let's Paw-ty!",
-            "eyebrow_size": 14,
-            "header": "<p>DOGS Book Tour</p>",
-            "heading_size": 58,
-            "image": "shopify://shop_images/Gray_Malin_1x1_crops_1.jpg",
-            "picture_alignment": false,
-            "body": "<p>Join Gray as he signs his new book, DOGS. See below for his tour dates near your city.</p>",
-            "button_text": "RSVP Now",
-            "button_url": "shopify://pages/dogs-book-tour",
-            "cta_type": "button"
+            "product": "gray-malin-the-dogs-of-new-york-city-1000-piece-puzzle",
+            "title": "",
+            "link": ""
           }
         },
-        "image_column_with_text_im3bTq": {
-          "type": "image_column_with_text",
+        "featured_collection_hRnRCm": {
+          "type": "featured_collection",
           "settings": {
-            "eyebrow": "Let's Paw-ty!",
-            "eyebrow_size": 14,
-            "header": "<p>DOGS Book Tour</p>",
-            "heading_size": 58,
-            "image": "shopify://shop_images/Gray_Malin_1x1_crops_1.jpg",
-            "picture_alignment": false,
-            "body": "<p>Join Gray as he signs his new book, DOGS. See below for his tour dates near your city.</p>",
-            "button_text": "RSVP Now",
-            "button_url": "shopify://pages/dogs-book-tour",
-            "cta_type": "button"
+            "product": "the-dogs-at-the-beverly-hills-hotel-two-sided-puzzle",
+            "title": "",
+            "link": ""
+          }
+        },
+        "featured_collection_3AxWJi": {
+          "type": "featured_collection",
+          "settings": {
+            "product": "the-new-york-city-two-sided-puzzle",
+            "title": "",
+            "link": ""
+          }
+        },
+        "featured_collection_arNjqQ": {
+          "type": "featured_collection",
+          "settings": {
+            "product": "the-holiday-puzzle-set",
+            "title": "",
+            "link": "shopify://products/the-holiday-puzzle-set"
           }
         }
       },
       "block_order": [
-        "image_column_with_text_C7HBXx",
-        "image_column_with_text_n77yQD",
-        "image_column_with_text_im3bTq"
-      ],
-      "settings": {
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
-    },
-    "sale_products_bCmpic": {
-      "type": "sale-products",
-      "blocks": {
-        "featured_collection_fFLjAm": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "umbrellas-home-products",
-            "image": "shopify://shop_images/12.webp",
-            "title": "Travel set",
-            "link": "shopify://collections/luggage-tags-travel-products"
-          }
-        },
-        "featured_collection_dywpWy": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "towels-apparel-products",
-            "image": "shopify://shop_images/Frame_1__4.webp",
-            "title": "Rain Umbrellas",
-            "link": "shopify://products/the-gray-malin-rain-umbrella"
-          }
-        },
-        "featured_collection_Ny6WTr": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "tote-bags-travel-products",
-            "image": "shopify://shop_images/towel.webp",
-            "title": "Beach Towels",
-            "link": "shopify://collections/towels-apparel-products"
-          }
-        },
-        "featured_collection_fTPyGz": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "pouch-travel-products",
-            "image": "shopify://shop_images/Frame_5.webp",
-            "title": "Tote Bags",
-            "link": "shopify://collections/tote-bags-travel-products"
-          }
-        }
-      },
-      "block_order": [
-        "featured_collection_fFLjAm",
-        "featured_collection_dywpWy",
-        "featured_collection_Ny6WTr",
-        "featured_collection_fTPyGz"
+        "featured_collection_xVVpW4",
+        "featured_collection_Y6VXjj",
+        "featured_collection_hRnRCm",
+        "featured_collection_3AxWJi",
+        "featured_collection_arNjqQ"
       ],
       "disabled": true,
       "settings": {
-        "title": "On Sale",
-        "text": "Up to 50% Off Select Products",
-        "button_text": "Shop Now",
-        "button_url": "https://graymalin.com/collections/new-products",
+        "title": "<em>Best Selling Puzzles</em>",
+        "text": "Discover Gray's favorite puzzles",
+        "button_text": "SHOP NOW",
+        "button_url": "shopify://collections/puzzles-games-products",
         "heading_size": "h2",
-        "image_ratio": "portrait",
+        "image_ratio": "square",
         "columns_desktop": 4,
-        "color_scheme": "background-2",
+        "color_scheme": "",
         "show_view_all": false,
         "columns_mobile": "1",
-        "swipe_on_mobile": true,
+        "swipe_on_mobile": false,
         "padding_top": 36,
         "padding_bottom": 36
       }
     },
-    "text_callout_eAWm3L": {
-      "type": "text-callout",
+    "two_column_callout_U9cpki": {
+      "type": "two-column-callout",
+      "blocks": {
+        "image_column_with_text_YCgnAN": {
+          "type": "image_column_with_text",
+          "settings": {
+            "eyebrow": "DISCOVER OUR",
+            "eyebrow_size": 14,
+            "header": "<p>Oversized Artwork</p>",
+            "heading_size": 44,
+            "image": "shopify://shop_images/oversizedart.jpg",
+            "picture_alignment": true,
+            "body": "<p>Large scale art offers a unique and captivating way to decorate your home. Two or three panels, seamlessly blend together, creating a visually striking composition.</p><p>Explore Gray's collection of triptychs and diptychs.</p>",
+            "button_text": "SHOP NOW",
+            "button_url": "shopify://collections/oversized-photography-formats",
+            "cta_type": "button"
+          }
+        }
+      },
+      "block_order": [
+        "image_column_with_text_YCgnAN"
+      ],
+      "settings": {}
+    },
+    "text_columns_Eidrj4": {
+      "type": "text-columns",
+      "blocks": {
+        "column_78gxBc": {
+          "type": "column",
+          "settings": {
+            "title": "TELL US MORE",
+            "body": "Work with a Gray Malin design consultant one on one and visit our studio in person to achieve your design goals. Answer some simple questions and request a time to visit us using our BOOK NOW link. We work with retailers, designers and anyone who is looking to make their home a getaway.",
+            "text_color": "#5a5a5a"
+          }
+        },
+        "column_KkN8MN": {
+          "type": "column",
+          "settings": {
+            "title": "BOOK WITH US",
+            "body": "We will be in touch within two business days to confirm your requested booking. All appointments are subject to availability and reserved for a 1 hour block of time. If you need additional time, please contact us at showroom@graymalin.com. Once your appointment is confirmed, you will be charged $99. This can be used towards any Gray Malin photography purchase within 90 days of your appointment.",
+            "text_color": "#5a5a5a"
+          }
+        },
+        "column_BAPDhw": {
+          "type": "column",
+          "settings": {
+            "title": "WHAT TO EXPECT",
+            "body": "In our showroom and studio, you will have the opportunity to touch and feel the Gray Malin difference with a selection of curated prints in all sizes and framing options. In addition to the photography, all of our home decor and lifestyle products will be on display. You can expect to leave your appointment with a plan for your space.",
+            "text_color": "#5a5a5a"
+          }
+        }
+      },
+      "block_order": [
+        "column_78gxBc",
+        "column_KkN8MN",
+        "column_BAPDhw"
+      ],
       "disabled": true,
       "settings": {
-        "title": "<p>Make Every Day a <em>Getaway</em></p>",
-        "body": "",
-        "button_text": "Button Text",
-        "button_url": "shopify://pages/faq"
+        "internal_label": "How it Works"
       }
     },
-    "callout_row_container_wYNf4C": {
-      "type": "callout-row-container",
-      "blocks": {
-        "callout_g4yBti": {
-          "type": "callout",
-          "settings": {
-            "image": "shopify://shop_images/Golf_09a09b8c-8965-4c4d-9d0e-799d21ba7f9e.jpg",
-            "mobile_image": "shopify://shop_images/Golf_09a09b8c-8965-4c4d-9d0e-799d21ba7f9e.jpg",
-            "display_mobile_image": false,
-            "button_text": "SHOP: GOLF",
-            "cta_type": "text",
-            "title": "",
-            "button_url": "shopify://collections/golf"
-          }
-        },
-        "callout_Kk8KPj": {
-          "type": "callout",
-          "settings": {
-            "image": "shopify://shop_images/Vintage_7475be75-e97a-4ee4-8f29-911417fdee43.jpg",
-            "mobile_image": "shopify://shop_images/Vintage_7475be75-e97a-4ee4-8f29-911417fdee43.jpg",
-            "display_mobile_image": false,
-            "button_text": "SHOP: VINTAGE",
-            "cta_type": "text",
-            "title": "",
-            "button_url": "shopify://collections/vintage-vacation"
-          }
-        },
-        "callout_Y6yDPY": {
-          "type": "callout",
-          "settings": {
-            "image": "shopify://shop_images/The_Legendary_Back_Bowls_Skiers_Vail_2.jpg",
-            "mobile_image": "shopify://shop_images/The_Legendary_Back_Bowls_Skiers_Vail_2.jpg",
-            "display_mobile_image": false,
-            "button_text": "SHOP: BEACH",
-            "cta_type": "text",
-            "title": "",
-            "button_url": "shopify://collections/a-la-plage-3"
-          }
-        }
-      },
-      "block_order": [
-        "callout_g4yBti",
-        "callout_Kk8KPj",
-        "callout_Y6yDPY"
-      ],
+    "featured_collection_j4zJ7i": {
+      "type": "featured-collection",
+      "disabled": true,
       "settings": {
-        "style": "three-callouts",
-        "header": ""
-      }
-    },
-    "rich_text_4LDznN": {
-      "type": "rich-text",
-      "blocks": {
-        "text_YVPcLa": {
-          "type": "text",
-          "settings": {
-            "text": "<p>FOLLOW ALONG WITH US</p>"
-          }
-        },
-        "heading_g3ft6h": {
-          "type": "heading",
-          "settings": {
-            "heading": "#GrayMalin",
-            "heading_size": "h1"
-          }
-        }
-      },
-      "block_order": [
-        "text_YVPcLa",
-        "heading_g3ft6h"
-      ],
-      "settings": {
-        "desktop_content_position": "left",
-        "content_alignment": "left",
-        "color_scheme": "",
-        "full_width": true,
+        "title": "<em>Oversized</em> Art",
+        "heading_size": "h0",
+        "description": "<p>Explore Gray's Collection of Triptychs and Diptychs</p>",
+        "show_description": false,
+        "description_style": "uppercase",
+        "collection": "oversized-photography-formats",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "enable_desktop_slider": false,
+        "color_scheme": "background-1",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "enable_quick_add": false,
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
         "padding_top": 36,
-        "padding_bottom": 24
+        "padding_bottom": 36
       }
     },
-    "custom_liquid_n4QmRw": {
-      "type": "custom-liquid",
+    "1733435607c7550bbb": {
+      "type": "apps",
+      "blocks": {
+        "rebuy_personalization_engine_rebuy_widget_MpR7Lt": {
+          "type": "shopify://apps/rebuy-personalization-engine/blocks/rebuy-widget/a26ae9b9-933b-40bf-bbc6-bf1220bbc4dc",
+          "settings": {
+            "enabled": true,
+            "id": "173474",
+            "product_id_enabled": true,
+            "collection_id_enabled": false
+          }
+        }
+      },
+      "block_order": [
+        "rebuy_personalization_engine_rebuy_widget_MpR7Lt"
+      ],
+      "disabled": true,
       "settings": {
-        "custom_liquid": "<script src=\"https://cdn.dashhudson.com/web/js/board-carousel-embed.js\" type=\"text/javascript\" data-name=\"dhboard-carousel\" data-gallery-id=\"4332288\" data-row-size=\"3\" data-gap-size=\"4\" data-mobile-row-size=\"1\"   data-mobile-gap-size=\"1\"></script>",
-        "color_scheme": "",
-        "padding_top": 24,
-        "padding_bottom": 40
+        "include_margins": true
       }
     },
     "featured_products_list_4z8NLx": {
@@ -775,9 +785,7 @@
         "buttons_XYtDMf"
       ],
       "settings": {
-        "padding_top": 36,
-        "padding_bottom": 36,
-        "image": "shopify://shop_images/Ocean-Beach-Waves_-San-Francisco_3528ebac-3aa3-4b4a-859d-59779490d20b.jpg",
+        "image": "shopify://shop_images/Jetset_Rewards.jpg",
         "image_overlay_opacity": 0,
         "image_height": "small",
         "desktop_content_position": "middle-center",
@@ -787,27 +795,33 @@
         "image_behavior": "none",
         "mobile_content_alignment": "center",
         "stack_images_on_mobile": true,
-        "show_text_below": true
+        "show_text_below": false
       }
     }
   },
   "order": [
-    "video_background_EJ7jge",
     "carousel_wE7icV",
-    "17307571535575a400",
+    "two_column_callout_a7TBgU",
+    "featured_collection_f4w3Ew",
+    "two_column_callout_MiXUDf",
     "callout_row_container_k68TJG",
-    "featured_products_list_yAfALE",
-    "callout_row_container_fTViFn",
-    "rich_text_HGNk94",
-    "callout_RGUccH",
+    "callout_row_container_e6rM4q",
+    "two_column_callout_phUNFg",
+    "video_background_xEUnNN",
     "section_banner_qPXKfh",
+    "rich_text_exh4py",
+    "callout_row_container_eiaiQi",
+    "featured_collection_EXQF4d",
+    "callout_row_container_fTViFn",
+    "callout_RGUccH",
+    "featured_collection_QBqC8i",
     "callout_LxnLjp",
-    "two_column_callout_rWDdRy",
-    "sale_products_bCmpic",
-    "text_callout_eAWm3L",
-    "callout_row_container_wYNf4C",
-    "rich_text_4LDznN",
-    "custom_liquid_n4QmRw",
+    "featured_products_list_NDXmy4",
+    "two_column_callout_U9cpki",
+    "text_columns_Eidrj4",
+    "featured_collection_j4zJ7i",
+    "1733435607c7550bbb",
+    "featured_products_list_4z8NLx",
     "image_banner_Qxt988"
   ]
 }
