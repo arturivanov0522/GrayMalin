@@ -658,7 +658,7 @@
   left: 50%;
   border-top: 1px solid #ccc;
   transform: translate(-50%, -50%) rotate(45deg);
-  z-index: 99;
+  z-index: 2;
 }
 
 .cb-swatches-container .cb-swatch-item.black-frame {
@@ -10020,6 +10020,13 @@ fieldset input {
   z-index: 9999;
   transform: translateX(100%);
   transition: transform var(--duration-default) ease;  
+}
+
+@media (max-width: 768px) {
+  .drawer__lead-time {
+    top: 52px;
+    height: calc(100% - 52px);
+  }
 }
 
 .drawer__lead-time.active {

@@ -1,5 +1,24 @@
 (function($) {
   $( document ).ready(function() {
+
+    $(document).on('click', '.leadTimeTrigger', function(e){
+      const panelID = $(this).attr('data-drawer-panel');
+      const thePanel = document.getElementById(panelID);
+      const theLeadTimeDrawer = document.getElementById('leadTimeDrawer');
+      if(thePanel){
+        $('.lead-time-content').hide();
+        thePanel.style.display = 'block';
+        theLeadTimeDrawer.classList.add('active');
+      }
+    })
+
+    $(document).on('click', '#closeLeadTimeDrawer', function(e){
+      const theLeadTimeDrawer = document.getElementById('leadTimeDrawer');
+      theLeadTimeDrawer.classList.remove('active');
+      $('.lead-time-content').hide();
+
+    })
+
   /*Product Hint*/
    $('.hint-description').appendTo('body')
 
