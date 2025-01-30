@@ -8013,14 +8013,27 @@ body:has(.variant_picer-container.active) .section-header.shopify-section-group-
   opacity: 1;
 }
 
+.template-travel-guide .article-template .tgi-products-flex .tgi-products .slick-next:before,
+.tgi-slider .slick-next:before {
+  content: url(arrow-icon.svg);
+  opacity: 1;
+  display: block;
+}
+
+@media only screen and (min-width: 769px) {
+  .template-travel-guide .article-template .tgi-products-flex .tgi-products .slick-next:before,
+  .tgi-slider .slick-next:before {
+    transform: rotate(180deg);
+  }
+}
+
 .template-travel-guide .article-template .tgi-products-flex .tgi-products .slick-prev {
   left: 20px;
 }
 
 .template-travel-guide .article-template .tgi-products-flex .tgi-products .slick-next,
 .tgi-slider .slick-next {
-  right: 0;
-  display: none !important;
+  right: 20px;
 }
 
 .template-travel-guide .article-template .tgi-flex .tgi-slider .slick-list {
