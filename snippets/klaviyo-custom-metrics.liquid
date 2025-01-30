@@ -1,0 +1,80 @@
+{% comment %} Added to Cart Klaviyo tracking {% endcomment %}
+{%- if request.page_type == 'product' -%}
+  <script>
+    window.addEventListener('load', function () {
+      var _learnq = window._learnq || [];
+      var atcButtons = document.querySelectorAll("form[action*='/cart/add'] button[type='submit']");
+      var productData = {
+        "Product Name": "{{ product.title }}",
+        "Collection": [
+          {% for collection in product.collections %}
+            "{{ collection.title }}"{% if forloop.last == false %},{% endif %}
+          {% endfor %}
+        ],
+        "tags": [
+          {% for tag in product.tags %}
+            "{{ tag }}"{% if forloop.last == false %},{% endif %}
+          {% endfor %}
+        ],
+        "Variants": [
+          {% for option in product.options_with_values %}
+            {
+              "Name": "{{ option.name }}"
+            }{% if forloop.last == false %},{% endif %}
+          {% endfor %}
+        ]
+      };
+
+      for (var i = 0; i < atcButtons.length; i++) {
+        atcButtons[i].addEventListener('click', function () {
+          _learnq.push([
+            'track',
+            'Add to Cart', productData
+          ]);
+
+          console.log('Klaviyo added to cart', productData);
+        });
+      }
+    });
+  </script>
+{%- endif -%}
+
+{% comment %} Page Klaviyo tracking {% endcomment %}
+{%- if request.page_type == 'page' -%}
+  <script>
+    window.addEventListener('load', function () {
+      var _learnq = window._learnq || [];
+
+      _learnq.push([
+        'track',
+        'Viewed Page',
+        {
+          "Page Title": '{{ page.title }}',
+          "Slug": '{{ page.handle }}',
+        },
+      ]);
+
+      console.log('Klaviyo event: Viewed Page triggered');
+    });
+  </script>
+{%- endif -%}
+
+{% comment %} Article Klaviyo tracking {% endcomment %}
+{%- if request.page_type == 'article' and blog.title == 'Lifestyle' or blog.title == 'Travel Guide' -%}
+  <script>
+    window.addEventListener('load', function () {
+      var _learnq = window._learnq || [];
+
+      _learnq.push([
+        'track',
+        'Lifestyle Post',
+        {
+          "Post Title": '{{ article.title }}',
+          "Type": '{{ blog.title }}',
+        },
+      ]);
+
+      console.log('Klaviyo event: Blog Post Viewed triggered');
+    });
+  </script>
+{%- endif -%}
