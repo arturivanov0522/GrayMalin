@@ -43,7 +43,7 @@
             {%- endif -%}
           {% endif %}
           <div class="option-color-label">
-            <legend class="form__label">{{ opt_name }}{% unless option.name == 'Print Size' %}:{% endunless %}</legend>
+            <legend class="form__label">Choose {{ opt_name }}:</legend>
             <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">SIZING & MORE</a>
           </div>
           {% render 'product-options-alternate', product: product, option: option, block: block %}
