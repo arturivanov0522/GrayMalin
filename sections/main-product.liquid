@@ -448,7 +448,7 @@
               {% endif %}
                 
               {%- when 'description' -%}
-                {%- if product.description != blank and product.type != 'general' -%}
+                {%- if product.description != blank and product.type != 'general' or template.suffix == 'alternate' -%}
                   <div class="product__description-wrap">
                     <h4 class="product__description_heading">{% if product.type == 'general' %}Description{% else %}{{ block.settings.des_title }}{% endif %}</h4>
                     {% assign letter_limit = block.settings.letter_limit | plus: 0 %}
@@ -475,6 +475,13 @@
                     
                   </div>
                 {%- endif -%}
+
+                {% if template.suffix == 'alternate' %}
+                  <div class="gray-touch-description">
+                    <h4 class="product__description_heading">About</h4>
+                    {{ product.metafields.custom.about | metafield_tag }}
+                  </div>
+                {% endif %}
               {% when 'gray_touch' %}
                 {% unless product.type == 'general' %}
                   <div class="gray-touch-description">
@@ -784,7 +791,7 @@
                       {% endunless %}
                     {%- endif -%}
 
-                    {%- if product.description != blank and product.type == 'general'-%}
+                    {%- if product.description != blank and product.type == 'general' and template.suffix != 'alternate'-%}
                       <div class="product__description-wrap product__description-wrap--general">
                         
                         {% assign letter_limit = 300 %}
@@ -819,7 +826,7 @@
                         product_form_id: product_form_id
                       %}
                     {%- else -%}
-                      {% render 'product-variant-picker',
+                      {% render 'product-variant-alternate',
                         product: product,
                         block: block,
                         product_form_id: product_form_id
@@ -836,7 +843,7 @@
                         </div>
                         <div class="size-and-more-detail-popup-close-tab-buttons-group">
                           <div class="size-and-more-detail-popup-close-tab-button active">
-                            <a href="javascript:" target="frames-sizes">Frames & Sizes</a>
+                            <a href="javascript:" target="frames-sizes">{% if template.suffix == 'alternate' %}Product Details{% else %}Frames & Sizes{% endif %}</a>
                           </div>
                           <div class="size-and-more-detail-popup-close-tab-button">
                             <a href="javascript:" target="authenticity-editions">Authenticity & Editions</a>
@@ -848,122 +855,155 @@
                       </div>
                       <div class="size-and-more-detail-popup-body">
                         <div class="size-and-more-detail-tab-item frames-sizes active">
-                          <div class="frame-sizes-content">
+                          {% if template.suffix != 'alternate' %}
+                            <div class="frame-sizes-content">
 
-                            {%- assign img_limit = 1 -%}
-                            {%- case arrangement -%}
-                              {%- when 'default' -%}
-                                {%- assign img_limit = 1 -%}
-                              {%- when 'diptych' -%}
-                                {%- assign img_limit = 2 -%}
-                              {%- when 'triptych' -%}
-                                {%- assign img_limit = 3 -%}
-                            {%- endcase -%}
+                              {%- assign img_limit = 1 -%}
+                              {%- case arrangement -%}
+                                {%- when 'default' -%}
+                                  {%- assign img_limit = 1 -%}
+                                {%- when 'diptych' -%}
+                                  {%- assign img_limit = 2 -%}
+                                {%- when 'triptych' -%}
+                                  {%- assign img_limit = 3 -%}
+                              {%- endcase -%}
 
-                            <div class="size-and-more-detail-tab-item-card">
-                              <div class="card-item-image-wrapper size-guide-image">
-                                <div class="card-flex">
-                                  {%- for image in product.images limit: img_limit -%}
-                                    <div class="size-and-more-img-wrap {% if is_vertical %}size-guide-small-vertical{% else %}size-guide-small{% endif %}" style="background-image: url('https://graymalin.com/cdn/shop/t/94/assets/no-frame-hor-v1.webp');">
-                                      <img src="{{ image |  img_url: '200x' | format: 'pjpg' }}" width="" height="" alt="">
-                                    </div>
-                                  {% endfor %}
+                              <div class="size-and-more-detail-tab-item-card">
+                                <div class="card-item-image-wrapper size-guide-image">
+                                  <div class="card-flex">
+                                    {%- for image in product.images limit: img_limit -%}
+                                      <div class="size-and-more-img-wrap {% if is_vertical %}size-guide-small-vertical{% else %}size-guide-small{% endif %}" style="background-image: url('https://graymalin.com/cdn/shop/t/94/assets/no-frame-hor-v1.webp');">
+                                        <img src="{{ image |  img_url: '200x' | format: 'pjpg' }}" width="" height="" alt="">
+                                      </div>
+                                    {% endfor %}
+                                  </div>
+                                </div>
+                                <div class="card-item-info-wrapper">
+                                  <div class="card-item-info-size">SMALL</div>
+                                  <div class="card-item-info-size-group">
+                                    <div class="card-item-info-print-size">Print size: 17" x 11.5"</div>
+                                    <div class="card-item-info-final-size">Final Framed Size: 21" x 15.5"</div>
+                                  </div>
+                                  <div class="card-item-info-design-tip">Design Tip: Small is perfect for a bathroom or gallery wall</div>
                                 </div>
                               </div>
-                              <div class="card-item-info-wrapper">
-                                <div class="card-item-info-size">SMALL</div>
-                                <div class="card-item-info-size-group">
-                                  <div class="card-item-info-print-size">Print size: 17" x 11.5"</div>
-                                  <div class="card-item-info-final-size">Final Framed Size: 21" x 15.5"</div>
+
+                              <div class="size-and-more-detail-tab-item-card">
+                                <div class="card-item-image-wrapper size-guide-image">
+                                  <div class="card-flex">
+                                    {%- for image in product.images limit: img_limit -%}
+                                      <div class="size-and-more-img-wrap {% if is_vertical %}size-guide-medium-vertical{% else %}size-guide-medium{% endif %}" style="background-image: url('https://graymalin.com/cdn/shop/t/94/assets/no-frame-hor-v1.webp');">
+                                        <img src="{{ product.featured_image | img_url: '200x' | format: 'pjpg' }}" width="" height="" alt="">
+                                      </div>
+                                    {%- endfor -%}
+                                  </div>
                                 </div>
-                                <div class="card-item-info-design-tip">Design Tip: Small is perfect for a bathroom or gallery wall</div>
+                                <div class="card-item-info-wrapper">
+                                  <div class="card-item-info-size">MEDIUM</div>
+                                  <div class="card-item-info-size-group">
+                                    <div class="card-item-info-print-size">Print size: 27" x 18"</div>
+                                    <div class="card-item-info-final-size">Final Framed Size: 31" x 22"</div>
+                                  </div>
+                                  <div class="card-item-info-design-tip">Design Tip: Medium is perfect over a desk or bar cart</div>
+                                </div>
                               </div>
+
+                              <div class="size-and-more-detail-tab-item-card">
+                                <div class="card-item-image-wrapper size-guide-image">
+                                  <div class="card-flex">
+                                    {%- for image in product.images limit: img_limit -%}
+                                      <div class="size-and-more-img-wrap {% if is_vertical %}size-guide-large-vertical{% else %}size-guide-large{% endif %}" style="background-image: url('https://graymalin.com/cdn/shop/t/94/assets/no-frame-hor-v1.webp');">
+                                        <img src="{{ product.featured_image | img_url: '200x' | format: 'pjpg' }}" width="" height="" alt="">
+                                      </div>
+                                    {%- endfor -%}
+                                  </div>
+                                </div>
+                                <div class="card-item-info-wrapper">
+                                  <div class="card-item-info-size">LARGE</div>
+                                  <div class="card-item-info-size-group">
+                                    <div class="card-item-info-print-size">Print size: 36" x 24"</div>
+                                    <div class="card-item-info-final-size">Final Framed Size: 41.5" x 29.5"</div>
+                                  </div>
+                                  <div class="card-item-info-design-tip">Design Tip: Large is perfect above a dresser or crib</div>
+                                </div>
+                              </div>
+
+                              <div class="size-and-more-detail-tab-item-card">
+                                <div class="card-item-image-wrapper size-guide-image">
+                                  <div class="card-flex">
+                                    {%- for image in product.images limit: img_limit -%}
+                                      <div class="size-and-more-img-wrap {% if is_vertical %}size-guide-x-large-vertical{% else %}size-guide-x-large{% endif %}" style="background-image: url('https://graymalin.com/cdn/shop/t/94/assets/no-frame-hor-v1.webp');">
+                                        <img src="{{ product.featured_image | img_url: '200x' | format: 'pjpg' }}" width="" height="" alt="">
+                                      </div>
+                                    {%- endfor -%}
+                                  </div>
+                                </div>
+                                <div class="card-item-info-wrapper">
+                                  <div class="card-item-info-size">X-LARGE</div>
+                                  <div class="card-item-info-size-group">
+                                    <div class="card-item-info-print-size">Print size: 45" x 30"</div>
+                                    <div class="card-item-info-final-size">Final Framed Size: 50.5" x 35.5"</div>
+                                  </div>
+                                  <div class="card-item-info-design-tip">Design Tip: X-Large is perfect above a dresser or crib</div>
+                                </div>
+                              </div>
+
+                              <div class="size-and-more-detail-tab-item-card">
+                                <div class="card-item-image-wrapper size-guide-image">
+                                  <div class="card-flex">
+                                    {%- for image in product.images limit: img_limit -%}
+                                      <div class="size-and-more-img-wrap {% if is_vertical %}size-guide-oversize-vertical{% else %}size-guide-oversize{% endif %}" style="background-image: url('https://graymalin.com/cdn/shop/t/94/assets/no-frame-hor-v1.webp');">
+                                        <img src="{{ product.featured_image | img_url: '200x' | format: 'pjpg' }}" width="" height="" alt="">
+                                      </div>
+                                    {%- endfor -%}
+                                  </div>
+                                </div>
+                                <div class="card-item-info-wrapper">
+                                  <div class="card-item-info-size">OVERSIZED</div>
+                                  <div class="card-item-info-size-group">
+                                    <div class="card-item-info-print-size">Print size: 54" x 36"</div>
+                                    <div class="card-item-info-final-size">Final Framed Size: 61" x 43"</div>
+                                  </div>
+                                  <div class="card-item-info-design-tip">Design Tip: Oversized completes a dining or living room</div>
+                                </div>
+                              </div>
+
                             </div>
-
-                            <div class="size-and-more-detail-tab-item-card">
-                              <div class="card-item-image-wrapper size-guide-image">
-                                <div class="card-flex">
-                                  {%- for image in product.images limit: img_limit -%}
-                                    <div class="size-and-more-img-wrap {% if is_vertical %}size-guide-medium-vertical{% else %}size-guide-medium{% endif %}" style="background-image: url('https://graymalin.com/cdn/shop/t/94/assets/no-frame-hor-v1.webp');">
-                                      <img src="{{ product.featured_image | img_url: '200x' | format: 'pjpg' }}" width="" height="" alt="">
-                                    </div>
-                                  {%- endfor -%}
-                                </div>
-                              </div>
-                              <div class="card-item-info-wrapper">
-                                <div class="card-item-info-size">MEDIUM</div>
-                                <div class="card-item-info-size-group">
-                                  <div class="card-item-info-print-size">Print size: 27" x 18"</div>
-                                  <div class="card-item-info-final-size">Final Framed Size: 31" x 22"</div>
-                                </div>
-                                <div class="card-item-info-design-tip">Design Tip: Medium is perfect over a desk or bar cart</div>
-                              </div>
+                            <div>
+                              {{ shop.metaobjects.product_information_module['general-photography-module']['product_information_content'] | metafield_tag }}
                             </div>
-
-                            <div class="size-and-more-detail-tab-item-card">
-                              <div class="card-item-image-wrapper size-guide-image">
-                                <div class="card-flex">
-                                  {%- for image in product.images limit: img_limit -%}
-                                    <div class="size-and-more-img-wrap {% if is_vertical %}size-guide-large-vertical{% else %}size-guide-large{% endif %}" style="background-image: url('https://graymalin.com/cdn/shop/t/94/assets/no-frame-hor-v1.webp');">
-                                      <img src="{{ product.featured_image | img_url: '200x' | format: 'pjpg' }}" width="" height="" alt="">
-                                    </div>
-                                  {%- endfor -%}
-                                </div>
+                          {% else %}
+                            
+                              <div class="product__description-wrap">
+                                <h4 class="product__description_heading">{% if product.type == 'general' %}Description{% else %}{{ block.settings.des_title }}{% endif %}</h4>
+                                {% assign letter_limit = 300 %}
+                                {% assign short_description = product.description | truncate: letter_limit %}
+                                {% if short_description == product.description %}
+                                  <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
+                                    {{ product.description }}
+                                  </div>
+                                {% else %}
+                                  <div class="product__description product__description__short rte quick-add-hidden" {{ block.shopify_attributes }}>
+                                    <span>
+                                    {{ short_description }}
+                                    </span>
+                                    <span data-read-more>Read More</span>
+                                  </div>
+                                  <div class="product__description product__description__long rte quick-add-hidden" style="display: none;" {{ block.shopify_attributes }}>
+                                    <span>
+                                    {{ product.description }}
+                                    </span>
+                                    <span data-read-less>Read Less</span>
+                                  </div>
+                                {% endif %}
+                                
+                                
                               </div>
-                              <div class="card-item-info-wrapper">
-                                <div class="card-item-info-size">LARGE</div>
-                                <div class="card-item-info-size-group">
-                                  <div class="card-item-info-print-size">Print size: 36" x 24"</div>
-                                  <div class="card-item-info-final-size">Final Framed Size: 41.5" x 29.5"</div>
-                                </div>
-                                <div class="card-item-info-design-tip">Design Tip: Large is perfect above a dresser or crib</div>
+                              <div class="gray-touch-description">
+                                <h4 class="product__description_heading">About</h4>
+                                {{ product.metafields.custom.about | metafield_tag }}
                               </div>
-                            </div>
-
-                            <div class="size-and-more-detail-tab-item-card">
-                              <div class="card-item-image-wrapper size-guide-image">
-                                <div class="card-flex">
-                                  {%- for image in product.images limit: img_limit -%}
-                                    <div class="size-and-more-img-wrap {% if is_vertical %}size-guide-x-large-vertical{% else %}size-guide-x-large{% endif %}" style="background-image: url('https://graymalin.com/cdn/shop/t/94/assets/no-frame-hor-v1.webp');">
-                                      <img src="{{ product.featured_image | img_url: '200x' | format: 'pjpg' }}" width="" height="" alt="">
-                                    </div>
-                                  {%- endfor -%}
-                                </div>
-                              </div>
-                              <div class="card-item-info-wrapper">
-                                <div class="card-item-info-size">X-LARGE</div>
-                                <div class="card-item-info-size-group">
-                                  <div class="card-item-info-print-size">Print size: 45" x 30"</div>
-                                  <div class="card-item-info-final-size">Final Framed Size: 50.5" x 35.5"</div>
-                                </div>
-                                <div class="card-item-info-design-tip">Design Tip: X-Large is perfect above a dresser or crib</div>
-                              </div>
-                            </div>
-
-                            <div class="size-and-more-detail-tab-item-card">
-                              <div class="card-item-image-wrapper size-guide-image">
-                                <div class="card-flex">
-                                  {%- for image in product.images limit: img_limit -%}
-                                    <div class="size-and-more-img-wrap {% if is_vertical %}size-guide-oversize-vertical{% else %}size-guide-oversize{% endif %}" style="background-image: url('https://graymalin.com/cdn/shop/t/94/assets/no-frame-hor-v1.webp');">
-                                      <img src="{{ product.featured_image | img_url: '200x' | format: 'pjpg' }}" width="" height="" alt="">
-                                    </div>
-                                  {%- endfor -%}
-                                </div>
-                              </div>
-                              <div class="card-item-info-wrapper">
-                                <div class="card-item-info-size">OVERSIZED</div>
-                                <div class="card-item-info-size-group">
-                                  <div class="card-item-info-print-size">Print size: 54" x 36"</div>
-                                  <div class="card-item-info-final-size">Final Framed Size: 61" x 43"</div>
-                                </div>
-                                <div class="card-item-info-design-tip">Design Tip: Oversized completes a dining or living room</div>
-                              </div>
-                            </div>
-
-                          </div>
-                          <div>
-                            {{ shop.metaobjects.product_information_module['general-photography-module']['product_information_content'] | metafield_tag }}
-                          </div>
+                          {% endif %}
                         </div>
                         <div class="size-and-more-detail-tab-item authenticity-editions ">
                           {% for section in shop.metaobjects['product_authenticity_editions'].values %}
@@ -1029,7 +1069,7 @@
                   -%}
                 {% endif %}
               {% when 'value_prop' %}
-                {% unless product.type == 'general' %}
+                {% unless product.type == 'general' and template.suffix != 'alternate' %}
                   <div class="value-props">
                     {% if block.settings.icon_html_1 and block.settings.text_1 %}
                       <div class="value-prop-item value-prop-item-size">
