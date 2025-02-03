@@ -5,11 +5,7 @@ class CartDrawer extends HTMLElement {
     this.addEventListener('keyup', (evt) => evt.code === 'Escape' && this.close());
     this.querySelector('#CartDrawer-Overlay').addEventListener('click', this.close.bind(this));
     this.setHeaderCartIconAccessibility();
-    const leadTimeTriggers = this.querySelectorAll('.leadTimeTrigger');
-    leadTimeTriggers.forEach(element => {
-      element.addEventListener('click', this.openLeadTimeDrawer.bind(this))
-    });
-    this.querySelector('#closeLeadTimeDrawer').addEventListener('click', this.closeLeadTimeDrawer.bind(this));
+    
   }
 
   setHeaderCartIconAccessibility() {
