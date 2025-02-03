@@ -845,9 +845,11 @@
                           <div class="size-and-more-detail-popup-close-tab-button active">
                             <a href="javascript:" target="frames-sizes">{% if template.suffix == 'alternate' %}Product Details{% else %}Frames & Sizes{% endif %}</a>
                           </div>
-                          <div class="size-and-more-detail-popup-close-tab-button">
-                            <a href="javascript:" target="authenticity-editions">Authenticity & Editions</a>
-                          </div>
+                          {% unless template.suffix == 'alternate' %}
+                            <div class="size-and-more-detail-popup-close-tab-button">
+                              <a href="javascript:" target="authenticity-editions">Authenticity & Editions</a>
+                            </div>
+                          {% endunless %}
                           <div class="size-and-more-detail-popup-close-tab-button">
                             <a href="javascript:" target="shipping" >Shipping</a>
                           </div>
@@ -1373,24 +1375,28 @@
 
     <script>
       document.addEventListener('DOMContentLoaded', function () {
-        const readMore = document.querySelector('[data-read-more]');
-        const readLess = document.querySelector('[data-read-less]');
-        if(readMore) {
-          console.log('herehere');
+        const readMoreAll = document.querySelectorAll('[data-read-more]');
+        const readLessAll = document.querySelectorAll('[data-read-less]');
+        readMoreAll.forEach((readMore) => {
           readMore.addEventListener('click', function(e){
-            const shortDescription = document.querySelector('.product__description__short');
-            const longDescription = document.querySelector('.product__description__long');
+            const shortDescription = readMore.closest('.product__description-wrap').querySelector('.product__description__short');
+            const longDescription = readMore.closest('.product__description-wrap').querySelector('.product__description__long');
             shortDescription.style.display = 'none';
             longDescription.style.display = 'block';
           })
+        })
 
+        readLessAll.forEach((readLess) => {
           readLess.addEventListener('click', function(e){
-            const shortDescription = document.querySelector('.product__description__short');
-            const longDescription = document.querySelector('.product__description__long');
+            const shortDescription = readLess.closest('.product__description-wrap').querySelector('.product__description__short');
+            const longDescription = readLess.closest('.product__description-wrap').querySelector('.product__description__long');
             shortDescription.style.display = 'block';
             longDescription.style.display = 'none';
           })
-        }
+        })
+        
+
+        
         function isIE() {
           const ua = window.navigator.userAgent;
           const msie = ua.indexOf('MSIE ');
