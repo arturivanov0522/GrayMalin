@@ -4,6 +4,13 @@
   if product.metafields['Photography Data'].Orientation
     assign is_framing = true
   endif
+
+  assign first_edition = false
+  for variant in product.variants
+    if variant.available and variant.metafields.editions.editionType
+      assign first_edition = true
+    endif
+  endfor
 -%}
 
 <section
@@ -83,10 +90,12 @@
   <div class="full-width">
     <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
       <div class="product__info-wrapper mobile-title">
-        <div class="first-edition-indicator">
-          {% render 'icon-first-edition' %}
-          <span>First Edition Available</span>
-        </div>
+        {% if first_edition %}
+          <div class="first-edition-indicator">
+            {% render 'icon-first-edition' %}
+            <span>First Edition Available</span>
+          </div>
+        {% endif %}
 
         <div class="product__info-container">
           <div class="product__title" {{ block.shopify_attributes }}>
@@ -196,12 +205,6 @@
         >
           {%- assign product_form_id = 'product-form-' | append: section.id -%}
 
-          {% assign first_edition = false %}
-          {% for variant in product.variants %}
-              {% if variant.available and variant.metafields.editions.editionType %}
-                  {% assign first_edition = true %}
-              {% endif %}
-          {% endfor %}
           {% if first_edition %}
               <div class="first-edition-indicator">
                 {% render 'icon-first-edition' %}
