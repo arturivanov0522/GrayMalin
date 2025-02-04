@@ -454,9 +454,9 @@
                 {%- if product.description != blank and product.type != 'general' or template.suffix == 'alternate' -%}
                   <div class="product__description-wrap">
                     <h4 class="product__description_heading">{% if product.type == 'general' %}Description{% else %}{{ block.settings.des_title }}{% endif %}</h4>
-                    {% assign letter_limit = block.settings.letter_limit | plus: 0 %}
-                    {% assign short_description = product.description | truncate: letter_limit %}
-                    {% if short_description == product.description %}
+                    {% assign paragraphs = product.description | split: '</p>' %}
+                    {% assign short_description = paragraphs[0] %}
+                    {% if short_description == product.description or paragraphs.size < 2 %}
                       <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
                         {{ product.description }}
                       </div>
@@ -796,10 +796,9 @@
 
                     {%- if product.description != blank and product.type == 'general' and template.suffix != 'alternate'-%}
                       <div class="product__description-wrap product__description-wrap--general">
-                        
-                        {% assign letter_limit = 300 %}
-                        {% assign short_description = product.description | truncate: letter_limit %}
-                        {% if short_description == product.description %}
+                        {% assign paragraphs = product.description | split: '</p>' %}
+                        {% assign short_description = paragraphs[0] %}
+                        {% if short_description == product.description or paragraphs.size < 2 %}
                           <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
                             {{ product.description }}
                           </div>
@@ -978,32 +977,16 @@
                               {{ shop.metaobjects.product_information_module['general-photography-module']['product_information_content'] | metafield_tag }}
                             </div>
                           {% else %}
-                            
-                              <div class="product__description-wrap">
-                                <h4 class="product__description_heading">{% if product.type == 'general' %}Description{% else %}{{ block.settings.des_title }}{% endif %}</h4>
-                                {% assign letter_limit = 300 %}
-                                {% assign short_description = product.description | truncate: letter_limit %}
-                                {% if short_description == product.description %}
-                                  <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
-                                    {{ product.description }}
-                                  </div>
-                                {% else %}
-                                  <div class="product__description product__description__short rte quick-add-hidden" {{ block.shopify_attributes }}>
+                              {% if product.description != blank %}
+                                <div class="product__description-wrap">
+                                  <h4 class="product__description_heading">{% if product.type == 'general' %}Description{% else %}{{ block.settings.des_title }}{% endif %}</h4>
+                                  <div class="product__description product__description__long rte quick-add-hidden" {{ block.shopify_attributes }}>
                                     <span>
-                                    {{ short_description }}
+                                      {{ product.description }}
                                     </span>
-                                    <span data-read-more>Read More</span>
                                   </div>
-                                  <div class="product__description product__description__long rte quick-add-hidden" style="display: none;" {{ block.shopify_attributes }}>
-                                    <span>
-                                    {{ product.description }}
-                                    </span>
-                                    <span data-read-less>Read Less</span>
-                                  </div>
-                                {% endif %}
-                                
-                                
-                              </div>
+                                </div>
+                              {% endif %}
                               <div class="gray-touch-description">
                                 <h4 class="product__description_heading">About</h4>
                                 {{ product.metafields.custom.about | metafield_tag }}
@@ -1768,12 +1751,6 @@
           "id": "des_title",
           "default": "PRODUCT INFORMATION:",
           "label": "Heading"
-        },
-        {
-          "type": "text",
-          "id": "letter_limit",
-          "label": "Letter Limit",
-          "default": "100"
         }
       ]
     },
