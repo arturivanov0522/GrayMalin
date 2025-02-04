@@ -558,8 +558,6 @@
           <div class="name">
             {{ size_title | capitalize }}
           </div>
-          
-          
         </div>
         <div class="value">
           {{ size_value -}}
@@ -700,7 +698,57 @@
       </label>
       <span class="option-title">{{ value | replace: ' Anti-Glare', '' }}</span>
     </span>
-    
+  {% elsif option_downcased == 'tray size' %}
+    {%- for variant in product.variants -%}
+      {% if variant.option1 contains '17' %}
+        {% assign optionPrice = variant.price  %}
+      {% endif %}
+      {% if variant.option1 contains '22.5' %}
+        {% assign option2Price = variant.price  %}
+      {% endif %}
+    {%- endfor -%}
+    <input
+      type="radio"
+      id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+      name="{{ option.name }}"
+      value="{{ value | escape }}"
+      form="{{ product_form_id }}"
+      {% if option.selected_value == value %}
+        checked
+      {% endif %}
+      {% if option_disabled %}
+        class="disabled"
+      {% endif %}
+    >
+    <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}" class="frame-option">
+      {%- liquid
+        assign size_class = 'size-large'
+        assign size_title = ''
+        assign size_value = value
+        assign value_split = value | split: ' '
+        assign size_title = value_split[0]
+        assign size_value = value | replace_first: size_title, ''
+      -%}
+      <div class="first-row">
+        <div class="option-name">
+          <div class="name">
+            {{ size_title | capitalize }}
+          </div>
+        </div>
+        <div class="value">
+          {{ size_value -}}
+        </div>      
+        <div class="option-price">
+        
+          {% if size_value contains '17' %}
+            {{ optionPrice | money }}
+          {% elsif size_value contains '22.5' %}
+            {{ option2Price | money }}
+          {% endif %}
+        </div>
+      </div>
+      <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
+    </label>  
   {% else %}
     {%- if block.settings.picker_type == 'button' -%}
       <input
