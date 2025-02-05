@@ -460,7 +460,7 @@
                     {% else %}
                       <div class="product__description product__description__short rte quick-add-hidden" {{ block.shopify_attributes }}>
                         <span>
-                        {{ short_description }}
+                        {{ short_description | replace: '<div', '<span' | replace: '</div>', '</span>' }}
                         </span>
                         <span data-read-more>Read More</span>
                       </div>
