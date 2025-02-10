@@ -110,8 +110,7 @@
             class="no-js-hidden price-{{ section.id }}"
             id="price-{{ section.id }}"
             role="status"
-            {{ block.shopify_attributes }}
-          style="display:none">
+            {{ block.shopify_attributes }}>
            {%- render 'price', product: product, use_variant: true, show_badges: true, price_class: 'price--large' -%}
           </div>
           {%- if product.quantity_price_breaks_configured? -%}
@@ -232,7 +231,6 @@
                     </h2>
                   </a>
                 </div>
-
                 {% if customer %}
                   {% if product.tags contains 'Wholesale Only' %}
                     {% unless customer.b2b? %}
