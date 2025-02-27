@@ -65,7 +65,7 @@
             {%- endif -%}
           {% endif %}
           <div class="option-color-label">
-            <legend class="form__label">{{ opt_name }}{% unless option.name == 'Print Size' %}:{% endunless %}</legend>
+            <legend class="form__label">{% if product.type == 'Clothing' or product.type == 'Apparel' %}Choose Shirt {% endif %}{{ opt_name }}{% unless option.name == 'Print Size' %}:{% endunless %}</legend>
             {% unless option.name == 'Print Size' %}
               <span class="option-title">{{ product.selected_or_first_available_variant.option2 }}</span>
             {% else %}
@@ -74,7 +74,7 @@
               {% endunless %}
             {% endunless %}
           </div>
-          {% render 'product-options-extended', product: product, option: option, block: block %}
+          {% render 'product-options-extended', product: product, option: option, block: block, clothing: clothing %}
         </fieldset>
         {% if option.name == 'Print Size' and product_limited == false %}
           <!-- option GLare -->

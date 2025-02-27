@@ -165,7 +165,6 @@
   <div id="cb-framing_option_position" style="display: none;" data-opt_pos="{{ framing_option_position }}"></div>
 {%- endunless -%}
 
-
 {% if option_downcased == 'framing' %}<div class="product-form-flex">{% endif %}
 {%- for value in option.values -%}
   {%- liquid
@@ -764,7 +763,7 @@
           class="disabled"
         {% endif %}
       >
-      <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}">
+      <label {% if clothing %}class="round-selector"{% endif %} for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}">
         {{ value -}}
         <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
       </label>

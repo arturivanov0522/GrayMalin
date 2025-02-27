@@ -81,7 +81,7 @@
   <!-- Main slider -->
   <div class="main-product-gallery pswp-gallery" id="zoom-gallery">
     {% if template.suffix == 'alternate' %}
-      {%- for image in  product.selected_or_first_available_variant.metafields.custom.image_gallery.value -%}        
+      {%- for image in product.selected_or_first_available_variant.metafields.custom.image_gallery.value -%}
         <div class="other">
           <div class="card card--standard card--media">
             <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
@@ -112,7 +112,6 @@
             </div>
           </div>
         </div>
-      
       {%- endfor -%}
     {% else %}
       {%- if product.images.size > 0 -%}

@@ -168,7 +168,7 @@
   max-width: 44rem;
   min-width: fit-content;
   border: none;
-}
+} 
 
 .product-form-flex {
   display: flex;
@@ -222,6 +222,26 @@ fieldset.product-form__input .form__label {
   transition: border var(--duration-short) ease;
   cursor: pointer;
   position: relative;
+}
+
+.product-form__input input[type='radio'] + label.round-selector {
+  width: 44px;
+  height: 44px;
+  line-height: 41px;
+  padding: 0;
+  text-align: center;
+  justify-content: center;
+  border-color: #3E4856;
+  color: #3E4856;
+  font-weight: 450;
+  -webkit-font-smoothing: antialiased;
+  border-radius: 44px; 
+  letter-spacing: 0;
+}
+
+.product-form__input input[type='radio']:checked + label.round-selector {
+  background: #3E4856;
+  color: #fff;
 }
 
 .product-form__input input[type='radio'] + label:before {
