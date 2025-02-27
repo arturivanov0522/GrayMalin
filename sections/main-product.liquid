@@ -11,6 +11,10 @@
       assign first_edition = true
     endif
   endfor
+  assign is_clothing = false
+  if product.type == 'Clothing' or product.type == 'Apparel'
+    assign is_clothing = true
+  endif
 -%}
 
 <section
@@ -824,6 +828,7 @@
                         product: product,
                         block: block,
                         product_form_id: product_form_id
+                        clothing: is_clothing
                       %}
                     {%- else -%}
                       {% render 'product-variant-alternate',

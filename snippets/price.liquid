@@ -84,6 +84,19 @@
             {% assign msrp_price = price_in_cents | times: 200 %}
             B2B Price: {{ money_price }} <br/>
             MSRP: {{ msrp_price |  money }}
+          {% elsif product.type == 'Clothing' or product.type == 'Apparel' %}
+            {{ money_price }}
+            {% if show_compare_at_price and compare_at_price %}
+              <span>
+                <s class="price-item price-item--regular variant-item__old-price">
+                  {% if settings.currency_code_enabled %}
+                    {{ compare_at_price | money_with_currency }}
+                  {% else %}
+                    {{ compare_at_price | money_without_trailing_zeros }}
+                  {% endif %}
+                </s>
+              </span>              
+            {% endif %}
           {% endif %}
         </span>
       {%- endif -%}
