@@ -369,7 +369,7 @@
 
   <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
 
-  <body class="{% if template == 'cart' and cart.item_count != 0 %} template-cart-items{% else %} template-empty-cart-items{% endif %} type-{{ template | split: '.' | slice: 0 }} template-{{ template | split: '.' | slice: 1 }} page-{{page.handle}} gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
+  <body class="{% if product.type == 'Clothing' or product.type == 'clothing' or product.type == 'Apparel' or product.type == 'apparel' %}clothing{% endif %} {% if template == 'cart' and cart.item_count != 0 %} template-cart-items{% else %} template-empty-cart-items{% endif %} type-{{ template | split: '.' | slice: 0 }} template-{{ template | split: '.' | slice: 1 }} page-{{page.handle}} gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
     {% if settings.enable_tracking and settings.tracking_id != blank %}
       <!-- Google Tag Manager (noscript) -->
       <noscript

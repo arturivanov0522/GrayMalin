@@ -5643,6 +5643,10 @@ h4.product__description_heading {
   color: #3e4856;
 }
 
+h4.product__description_heading.uppercase {
+  text-transform: uppercase;
+}
+
 body .pre-order-section {
   border-top: 1px solid rgb(204 204 204);
   margin-top: 15px !important;
@@ -6028,12 +6032,12 @@ body:has(.variant_picer-container.active) .section-header.shopify-section-group-
   border-right: 1px solid #959ba2;
 }
 
-.template-alternate .main-thubnails {
+.template-alternate .main-thubnails:not(.clothing) {
   border-top: none;
   padding-top: 0px;
 }
 
-.template-alternate .main-thubnails .card {
+.template-alternate .main-thubnails:not(.clothing) .card {
   margin: 0 10px;
 }
 
@@ -6764,6 +6768,10 @@ body:has(.variant_picer-container.active) .section-header.shopify-section-group-
   .product--large:not(.product--no-media) .product__info-wrapper {
     max-width: 37% !important;
     padding-top: 35px !important;
+  }
+
+  .product--large:not(.product--no-media) .product__info-wrapper.more-narrow {
+    max-width: 32%!important;
   }
 
   .type-product .pdp-gift-card .product__media-wrapper {
@@ -10115,6 +10123,11 @@ fieldset input {
   text-align: center;
 }
 
+.value-props.tight {
+  justify-content: center;
+  gap: 25px;
+}
+
 .value-prop-item__icon {
   line-height: 0;
 }
@@ -10647,7 +10660,6 @@ fieldset input {
 @media (min-width: 768px) {
   .recently-viewed-products {
     padding-left: 32px;
-    padding-top: 16px;
   }
 }
 

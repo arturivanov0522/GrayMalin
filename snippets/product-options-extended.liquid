@@ -763,7 +763,7 @@
           class="disabled"
         {% endif %}
       >
-      <label {% if clothing %}class="round-selector"{% endif %} for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}">
+      <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}">
         {{ value -}}
         <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
       </label>

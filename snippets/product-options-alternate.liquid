@@ -221,25 +221,29 @@
         class="disabled"
       {% endif %}
     >
-    <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}" class="frame-option">
-      <div class="first-row">
-        <div class="option-name">
-          <div class="name">
-            {{ size_title | capitalize }}
+    <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}" class="{% if clothing %}clothing-selector{% endif %} frame-option">
+      {% if clothing %}
+        {{ size_title | uppercase }}
+      {% else %}
+        <div class="first-row">
+          <div class="option-name">
+            <div class="name">
+              {{ size_title | capitalize }}
+            </div>
+          </div>          
+          <div class="value">
+            {{ size_value -}}
+          </div>      
+          <div class="option-price">
+            {% if current_variant_current_option.compare_at_price > current_variant_current_option.price %}
+              <span class="old-price">{{ current_variant_current_option.compare_at_price | money }}</span>
+              <span class="new-price">{{ current_variant_current_option.price | money }}</span>
+            {% else %}
+              {{ current_variant_current_option.price | money }}
+            {% endif %}
           </div>
         </div>
-        <div class="value">
-          {{ size_value -}}
-        </div>      
-        <div class="option-price">
-          {% if current_variant_current_option.compare_at_price > current_variant_current_option.price %}
-            <span class="old-price">{{ current_variant_current_option.compare_at_price | money }}</span>
-            <span class="new-price">{{ current_variant_current_option.price | money }}</span>
-          {% else %}
-            {{ current_variant_current_option.price | money }}
-          {% endif %}
-        </div>
-      </div>
+      {% endif %}
       {% assign has_second_content = false %}
       {% capture second_row_content %}
         {% if print_only_variant %}

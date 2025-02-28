@@ -12,7 +12,8 @@
     endif
   endfor
   assign is_clothing = false
-  if product.type == 'Clothing' or product.type == 'Apparel'
+  assign product_type_downcase = product.type | downcase
+  if product_type_downcase == 'clothing' or product_type_downcase == 'apparel'
     assign is_clothing = true
   endif
 -%}
@@ -165,7 +166,7 @@
       {% endif %} {% endcomment %}
 
       <div class="grid__item product__media-wrapper {% if section.settings.media_position == 'right' %} medium-hide large-up-hide{% endif %}">
-        {% render 'product-media-frames', variant_images: variant_images %}
+        {% render 'product-media-frames', variant_images: variant_images, is_clothing: is_clothing %}
         {% comment %}{% render 'product-media-gallery', variant_images: variant_images %}{% endcomment %}
         {%- liquid
           assign is_framing = false
@@ -199,12 +200,12 @@
         </a>           
       </div>
 
-      <div class="product__info-wrapper grid__item{% if settings.page_width > 1400 and section.settings.media_size == 'small' %} product__info-wrapper--extra-padding{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+      <div class="{% if is_clothing%}more-narrow{% endif %} product__info-wrapper grid__item{% if settings.page_width > 1400 and section.settings.media_size == 'small' %} product__info-wrapper--extra-padding{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
         <product-info
           id="ProductInfo-{{ section.id }}"
           data-section="{{ section.id }}"
           data-url="{{ product.url }}"
-          class="product__info-container{% if section.settings.enable_sticky_info %} product__column-sticky{% endif %}"
+          class="product__info-container {% if is_clothing %}clothing{% endif %}{% if section.settings.enable_sticky_info %} product__column-sticky{% endif %}"
         >
           {%- assign product_form_id = 'product-form-' | append: section.id -%}
 
@@ -455,7 +456,7 @@
               {%- when 'description' -%}
                 {%- if product.description != blank and product.type != 'general' or template.suffix == 'alternate' -%}
                   <div class="product__description-wrap">
-                    <h4 class="product__description_heading">{% if product.type == 'general' %}Description{% else %}{{ block.settings.des_title }}{% endif %}</h4>
+                    <h4 class="product__description_heading">{% if product.type == 'general' or is_clothing %}{% if is_clothing %}DESCRIPTION{% else %}Description{% endif %}{% else %}{{ block.settings.des_title }}{% endif %}</h4>
                     {% assign paragraphs = product.description | split: '</p>' %}
                     {% assign short_description = paragraphs[0] %}
                     {% if short_description == product.description or paragraphs.size < 2 %}
@@ -481,17 +482,21 @@
                   </div>
                 {%- endif -%}
 
-                {% if template.suffix == 'alternate' %}
+                {% if template.suffix == 'alternate' and product.metafields.custom.about != blank %}
                   <div class="gray-touch-description">
-                    <h4 class="product__description_heading">About</h4>
+                    {% unless is_clothing %}
+                      <h4 class="product__description_heading {% if product_type_downcase == 'clothing' or product_type_downcase == 'apparel' %}uppercase{% endif %}">About</h4>
+                    {% endunless %}
                     {{ product.metafields.custom.about | metafield_tag }}
                   </div>
                 {% endif %}
               {% when 'gray_touch' %}
-                {% unless product.type == 'general' %}
-                  <div class="gray-touch-description">
-                    {{ shop.metaobjects.product_information_module['general-photography-module']['product_information_content'] | metafield_tag }}
-                  </div>
+                {% unless is_clothing %}
+                  {% unless product.type == 'general' %}
+                    <div class="gray-touch-description">
+                      {{ shop.metaobjects.product_information_module['general-photography-module']['product_information_content'] | metafield_tag }}
+                    </div>
+                  {% endunless %}
                 {% endunless %}
               {%- when 'sku' -%}
                 <p
@@ -828,13 +833,13 @@
                         product: product,
                         block: block,
                         product_form_id: product_form_id
-                        clothing: is_clothing
                       %}
                     {%- else -%}
                       {% render 'product-variant-alternate',
                         product: product,
                         block: block,
                         product_form_id: product_form_id
+                        clothing: is_clothing
                       %}
                     {%- endif -%}
                   {% endif %}
@@ -1061,11 +1066,12 @@
                 {% endif %}
               {% when 'value_prop' %}
                 {% unless product.type == 'general' and template.suffix != 'alternate' %}
-                  <div class="value-props">
+                  <div class="value-props {% if is_clothing %}tight{% endif %}">
                     {% if block.settings.icon_html_1 and block.settings.text_1 %}
+                      {% assign text_downcase = block.settings.text_1 | downcase %}
                       <div class="value-prop-item value-prop-item-size">
                         <div class="value-prop-item__icon">{{ block.settings.icon_html_1 }}</div>
-                        <div class="value-prop-item__text">{{ block.settings.text_1 }}</div>
+                        <div class="value-prop-item__text">{{ block.settings.text_1 }} {% if is_clothing and text_downcase == 'sizing' %} & CARE{% endif %}</div>
                       </div>
                     {% endif %}
                     
@@ -1076,14 +1082,16 @@
                       </div>
                     {% endif %}
 
-                    {% unless product.type == 'general' %}                  
-                      {% if block.settings.icon_html_3 and block.settings.text_3 %}
-                        <div class="value-prop-item value-prop-item-authenticity">
-                          <div class="value-prop-item__icon">{{ block.settings.icon_html_3 }}</div>
-                          <div class="value-prop-item__text">{{ block.settings.text_3 }}</div>
-                        </div>
-                      {% endif %}
-                    {%endunless %}
+                    {% unless is_clothing %}
+                      {% unless product.type == 'general' %}                  
+                        {% if block.settings.icon_html_3 and block.settings.text_3 %}
+                          <div class="value-prop-item value-prop-item-authenticity">
+                            <div class="value-prop-item__icon">{{ block.settings.icon_html_3 }}</div>
+                            <div class="value-prop-item__text">{{ block.settings.text_3 }}</div>
+                          </div>
+                        {% endif %}
+                      {% endunless %}
+                    {% endunless %}
                   </div>
                 {% endunless %}
               {%- when 'rating' -%}
