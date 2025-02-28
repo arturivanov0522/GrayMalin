@@ -1,9 +1,8 @@
-
 {%- case template.name -%}
     {%- when 'product' -%}
         {% comment %} {%- assign has_breadcrumbs = false -%} {% endcomment %}
         {% assign seriesName = product.metafields['Series Data']['Series Name'] | split: '|' %}
-
+        {% assign product_type_downcase = product.type | downcase %}
         {% if product.type == 'photography' %}
           <div class="breadcrumbs">
             <div class="bread-item">
@@ -18,6 +17,16 @@
             {% endif %}
             <div class="bread-current">
               <a>{{ product.title | truncate: 55 }}</a>
+            </div>
+          </div>
+        {% elsif product_type_downcase == 'clothing' or product_type_downcase == 'apparel' %}
+          <div class="breadcrumbs">
+            <div class="bread-item">
+              <a href="/collections/products">Products</a>
+            </div>
+            <span>|</span>
+            <div class="bread-item">
+              {% if product_type_downcase == 'clothing' %}Clothing{% elsif product_type_downcase == 'apparel' %}Apparel{% endif %}
             </div>
           </div>
         {% elsif product.type == 'general' %}

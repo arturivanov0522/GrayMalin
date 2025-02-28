@@ -1366,7 +1366,7 @@ class VariantSelects extends HTMLElement {
           }
         }        
 
-        if(document.querySelector('body').classList.contains('template-alternate')) {
+        if(document.querySelector('body').classList.contains('template-alternate') && document.querySelector('body').classList.contains('clothing') == false) {
           document.querySelector('.product__media-wrapper').innerHTML = html.querySelector('.product__media-wrapper').innerHTML;
           
           setTimeout(function(){

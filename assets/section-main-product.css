@@ -66,6 +66,10 @@
     padding: 16px 16px 32px 16px;
   }
 
+  .product--large:not(.product--no-media) .product__info-wrapper.more-narrow {
+    padding-right: 0;
+  }
+
   .product--large:not(.product--no-media).product--right .product__info-wrapper {
     padding: 0 4rem 0 0;
   }
@@ -170,6 +174,10 @@
   border: none;
 } 
 
+.product-form__input.clothing {
+  margin-bottom: .8rem;
+}
+
 .product-form-flex {
   display: flex;
   flex: 0 0 100%;
@@ -224,22 +232,25 @@ fieldset.product-form__input .form__label {
   position: relative;
 }
 
-.product-form__input input[type='radio'] + label.round-selector {
+.product-form__input input[type='radio'] + label.clothing-selector {
   width: 44px;
   height: 44px;
-  line-height: 41px;
+  line-height: 44px;
   padding: 0;
   text-align: center;
   justify-content: center;
-  border-color: #3E4856;
-  color: #3E4856;
+  border-color: #3E4856!important;
+  color: #3E4856!important;
   font-weight: 450;
   -webkit-font-smoothing: antialiased;
-  border-radius: 44px; 
+  border-radius: 44px!important; 
   letter-spacing: 0;
+  font-size: 1.2rem;
+  display: inline-block!important;
+  margin-right: .8rem;
 }
 
-.product-form__input input[type='radio']:checked + label.round-selector {
+.product-form__input input[type='radio']:checked + label.clothing-selector {
   background: #3E4856;
   color: #fff;
 }
@@ -356,6 +367,13 @@ fieldset.product-form__input .form__label {
 .product__info-container .product__description,
 .product__info-container .icon-with-text {
   margin: 32px 0;
+}
+
+
+.product__info-container.clothing .product-form,
+.product__info-container.clothing .product__description,
+.product__info-container.clothing .icon-with-text {
+  margin: 0 0 32px;
 }
 
 .product__text {
