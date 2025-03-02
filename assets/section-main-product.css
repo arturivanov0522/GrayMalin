@@ -66,6 +66,10 @@
     padding: 16px 16px 32px 16px;
   }
 
+  .product--large:not(.product--no-media).clothing .product__info-wrapper {
+    padding-top: 0!important;
+  }
+
   .product--large:not(.product--no-media) .product__info-wrapper.more-narrow {
     padding-right: 0;
   }
@@ -175,7 +179,7 @@
 } 
 
 .product-form__input.clothing {
-  margin-bottom: .8rem;
+  margin-bottom: 1.7rem;
 }
 
 .product-form-flex {
@@ -233,9 +237,9 @@ fieldset.product-form__input .form__label {
 }
 
 .product-form__input input[type='radio'] + label.clothing-selector {
-  width: 44px;
-  height: 44px;
-  line-height: 44px;
+  width: 42px;
+  height: 42px;
+  line-height: 42px;
   padding: 0;
   text-align: center;
   justify-content: center;
@@ -243,7 +247,7 @@ fieldset.product-form__input .form__label {
   color: #3E4856!important;
   font-weight: 450;
   -webkit-font-smoothing: antialiased;
-  border-radius: 44px!important; 
+  border-radius: 42px!important; 
   letter-spacing: 0;
   font-size: 1.2rem;
   display: inline-block!important;
@@ -435,6 +439,11 @@ a.product__text {
 @media screen and (min-width: 750px) {
   .product__info-container {
     max-width: 60rem;
+  }
+
+  .product__info-container.clothing .metafield-rich_text_field strong {
+    margin-bottom: 2rem;
+    margin-top: 2rem;
   }
 
   .product__info-container .price--on-sale .price-item--regular {

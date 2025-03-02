@@ -744,6 +744,10 @@
   aspect-ratio: 416 / 305;
 }
 
+.cb-product-card .card .card__inner.clothing {
+  aspect-ratio: 485 / 537;
+}
+
 /*YOABAN PIZDA */
 .product-frame .cb-product-card .card .card__inner .card__media {
   width: 100%;
@@ -6770,6 +6774,14 @@ body:has(.variant_picer-container.active) .section-header.shopify-section-group-
     padding-top: 35px !important;
   }
 
+  .product--large:not(.product--no-media) .product__media-wrapper {
+    padding-top: 0!important;
+  }
+
+  .product--large:not(.product--no-media).clothing .product__info-wrapper {
+    padding-top: 0!important;
+  }
+
   .product--large:not(.product--no-media) .product__info-wrapper.more-narrow {
     max-width: 32%!important;
   }
@@ -6923,10 +6935,18 @@ body:has(.variant_picer-container.active) .section-header.shopify-section-group-
     margin-top: 48px !important;
   }
 
+  .type-product.clothing .product__media-wrapper {
+    margin-top: 0!important;
+  }
+
   .type-product .product__info-wrapper {
     margin-top: 50px !important;
     padding-left: 28px !important;
     margin-left: 8px !important;
+  }
+
+  .type-product.clothing .product__info-wrapper {
+    margin-top: 0!important;
   }
 }
 
@@ -7171,6 +7191,10 @@ body:has(.variant_picer-container.active) .section-header.shopify-section-group-
     max-width: 100% !important;
   }
 
+  .product.clothing .product__info-wrapper {
+    padding-bottom: 0;
+  }
+
   .product .product__media-wrapper{
     padding-bottom: 65px;
   }
@@ -7208,6 +7232,7 @@ body:has(.variant_picer-container.active) .section-header.shopify-section-group-
 
   .product-section {
     padding-top: 10px !important;
+    padding-top: 0 !important;
   }
 
   .destination-section {
@@ -10182,6 +10207,10 @@ fieldset input {
   display: block;
 }
 
+.clothing .metafield-rich_text_field strong {
+  margin-bottom: 16px;
+}
+
 .metafield-rich_text_field p{
   color: #3E4856;
   font-family: Gotham;
@@ -11388,6 +11417,10 @@ div.related-products-list-arrow-prev::after, div.related-products-list-arrow-nex
 
 .template-alternate .gray-touch-description {
   margin-top: 32px !important;
+}
+
+.template-alternate .clothing .gray-touch-description {
+  margin-top: 2rem!important;
 }
 
 .size-and-more-detail-popup-body .product__description-wrap {
