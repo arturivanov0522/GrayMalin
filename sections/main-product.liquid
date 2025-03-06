@@ -987,7 +987,7 @@
                           {% else %}
                               {% if product.description != blank %}
                                 <div class="product__description-wrap">
-                                  <h4 class="product__description_heading">{% if product.type == 'general' %}Description{% else %}{{ block.settings.des_title }}{% endif %}</h4>
+                                  <h4 class="product__description_heading uppercase">{% if product.type == 'general' or is_clothing %}Description{% else %}{{ block.settings.des_title }}{% endif %}</h4>
                                   <div class="product__description product__description__long rte quick-add-hidden" {{ block.shopify_attributes }}>
                                     <span>
                                       {{ product.description }}
