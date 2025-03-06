@@ -852,15 +852,15 @@
                           </svg>
                         </div>
                         <div class="size-and-more-detail-popup-close-tab-buttons-group">
-                          <div class="size-and-more-detail-popup-close-tab-button active">
+                          <div class="size-and-more-detail-popup-close-tab-button active detailsButton">
                             <a href="javascript:" target="frames-sizes">{% if template.suffix == 'alternate' %}Product Details{% else %}Frames & Sizes{% endif %}</a>
                           </div>
                           {% unless template.suffix == 'alternate' %}
-                            <div class="size-and-more-detail-popup-close-tab-button">
+                            <div class="size-and-more-detail-popup-close-tab-button authenticityButton">
                               <a href="javascript:" target="authenticity-editions">Authenticity & Editions</a>
                             </div>
                           {% endunless %}
-                          <div class="size-and-more-detail-popup-close-tab-button">
+                          <div class="size-and-more-detail-popup-close-tab-button shippingButton">
                             <a href="javascript:" target="shipping" >Shipping</a>
                           </div>
                         </div>
@@ -996,12 +996,14 @@
                                 </div>
                               {% endif %}
                               <div class="gray-touch-description">
-                                <h4 class="product__description_heading">About</h4>
+                                {% unless is_clothing %}
+                                  <h4 class="product__description_heading">About</h4>
+                                {% endunless %}
                                 {{ product.metafields.custom.about | metafield_tag }}
                               </div>
                           {% endif %}
                         </div>
-                        <div class="size-and-more-detail-tab-item authenticity-editions ">
+                        <div class="size-and-more-detail-tab-item authenticity-editions">
                           {% for section in shop.metaobjects['product_authenticity_editions'].values %}
                             {% assign show_section = false %}
                             {% if product.tags contains section.product_tag_to_assign %}
@@ -1016,7 +1018,6 @@
                               {% assign show_section = true %}
                             {% endif %}
                             {% if show_section %}
-                          
                               {%  if section.edition_image_zoom_in != blank %}  
                                 <div class="size-and-more-detail-edition-img-zoom-in">
                                   <img src="{{ section.edition_image_zoom_in |  img_url: 'master' }}" width="" height="" alt="">
@@ -1035,7 +1036,11 @@
                           {% endfor %}
                         </div>
                         <div class="size-and-more-detail-tab-item shipping">
-                          {{ shop.metaobjects.product_information_module['general-photography-module']['shipping_policy_content'] | metafield_tag }}
+                          {% if template.suffix != 'alternate' %}
+                            {{ shop.metaobjects.product_information_module['general-photography-module']['shipping_policy_content'] | metafield_tag }}
+                          {% else %}
+                            {{ shop.metaobjects.product_information_module['general-products-module']['shipping_policy_content'] | metafield_tag }}
+                          {% endif %}
                         </div>
                       </div>
                     </div>
