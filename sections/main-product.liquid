@@ -450,7 +450,7 @@
               {%- when 'description' -%}
                 {%- if product.description != blank and product.type != 'general' -%}
                   <div class="product__description-wrap">
-                    <h4 class="product__description_heading">{% if product.type == 'general' %}Description{% else %}{{ block.settings.des_title }}{% endif %}</h4>
+                    <h2 class="product__description_heading">{% if product.type == 'general' %}Description{% else %}{{ block.settings.des_title }}{% endif %}</h2>
                     {% assign letter_limit = block.settings.letter_limit | plus: 0 %}
                     {% assign short_description = product.description | truncate: letter_limit %}
                     {% if short_description == product.description %}
@@ -458,21 +458,15 @@
                         {{ product.description }}
                       </div>
                     {% else %}
-                      <h2 class="product__description product__description__short rte quick-add-hidden" {{ block.shopify_attributes }}>
-                        <span>
+                      <div class="product__description product__description__short rte quick-add-hidden" {{ block.shopify_attributes }}>
                         {{ short_description }}
-                        </span>
                         <span data-read-more>Read More</span>
-                      </h2>
+                      </div>
                       <div class="product__description product__description__long rte quick-add-hidden" style="display: none;" {{ block.shopify_attributes }}>
-                        <span>
                         {{ product.description }}
-                        </span>
                         <span data-read-less>Read Less</span>
                       </div>
                     {% endif %}
-                    
-                    
                   </div>
                 {%- endif -%}
               {% when 'gray_touch' %}
