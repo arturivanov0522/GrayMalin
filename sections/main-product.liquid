@@ -462,20 +462,14 @@
                       </div>
                     {% else %}
                       <div class="product__description product__description__short rte quick-add-hidden" {{ block.shopify_attributes }}>
-                        <span>
-                        {{ short_description | replace: '<div', '<span' | replace: '</div>', '</span>' }}
-                        </span>
+                        {{ short_description }}
                         <span data-read-more>Read More</span>
                       </div>
                       <div class="product__description product__description__long rte quick-add-hidden" style="display: none;" {{ block.shopify_attributes }}>
-                        <span>
                         {{ product.description }}
-                        </span>
                         <span data-read-less>Read Less</span>
                       </div>
                     {% endif %}
-                    
-                    
                   </div>
                 {%- endif -%}
 
@@ -809,7 +803,11 @@
                               {{ short_description | replace: '<div', '<span' | replace: '</div>', '</span>' }}
                             </span>
                             <span data-read-more>Read More</span>
+<<<<<<< HEAD
                           </div>
+=======
+                          </h2>
+>>>>>>> 1e62cb79efe33c4f6be186e121678376bfda3f50
                           <div class="product__description product__description__long rte quick-add-hidden" style="display: none;" {{ block.shopify_attributes }}>
                             <span>
                             {{ product.description }}
