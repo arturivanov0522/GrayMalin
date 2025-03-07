@@ -800,22 +800,22 @@
                         {% assign letter_limit = 300 %}
                         {% assign short_description = product.description | truncate: letter_limit %}
                         {% if short_description == product.description %}
-                          <h2 class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
+                          <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
                             {{ product.description }}
-                          </h2>
+                          </div>
                         {% else %}
-                          <h2 class="product__description product__description__short rte quick-add-hidden" {{ block.shopify_attributes }}>
+                          <div class="product__description product__description__short rte quick-add-hidden" {{ block.shopify_attributes }}>
                             <span>
                               {{ short_description | replace: '<div', '<span' | replace: '</div>', '</span>' }}
                             </span>
                             <span data-read-more>Read More</span>
-                          </h2>
-                          <h2 class="product__description product__description__long rte quick-add-hidden" style="display: none;" {{ block.shopify_attributes }}>
+                          </div>
+                          <div class="product__description product__description__long rte quick-add-hidden" style="display: none;" {{ block.shopify_attributes }}>
                             <span>
                             {{ product.description }}
                             </span>
                             <span data-read-less>Read Less</span>
-                          </h2>
+                          </div>
                         {% endif %}
                         
                         
