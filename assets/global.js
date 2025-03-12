@@ -1305,6 +1305,12 @@ class VariantSelects extends HTMLElement {
           }
         }
 
+        const noFramePriceDestination = document.querySelector(`[data-section="${ this.dataset.section }"] #no_frame_price`);
+        const noFramePriceSource = html.getElementById('no_frame_price');
+        if(noFramePriceDestination && noFramePriceSource) {
+          noFramePriceDestination.value = noFramePriceSource.value;
+        }
+
         const cartUpdateBtnDestination = document.getElementsByClassName(`cart-update-product-btn`);
         const cartUpdateBtnSource = html.getElementsByClassName(`cart-update-product-btn`);
         if (cartUpdateBtnSource.length > 0 && cartUpdateBtnDestination.length > 0 && (cartUpdateBtnSource.length === cartUpdateBtnDestination.length)) {
