@@ -68,6 +68,11 @@
   if product.title contains 'Frame'
     assign framed = true
   endif
+
+  assign is_final_sale = false
+  if product.handle contains 'final-sale'
+    assign is_final_sale = true
+  endif   
 -%}
 
 <media-gallery
