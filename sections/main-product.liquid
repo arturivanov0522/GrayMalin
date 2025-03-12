@@ -1039,7 +1039,11 @@
                           {% if template.suffix != 'alternate' %}
                             {{ shop.metaobjects.product_information_module['general-photography-module']['shipping_policy_content'] | metafield_tag }}
                           {% else %}
-                            {{ shop.metaobjects.product_information_module['general-products-module']['shipping_policy_content'] | metafield_tag }}
+                            {% if is_clothing %}
+                              {{ shop.metaobjects.product_information_module['apparel-products-module']['shipping_policy_content'] | metafield_tag }}
+                            {% else %}
+                              {{ shop.metaobjects.product_information_module['general-products-module']['shipping_policy_content'] | metafield_tag }}
+                            {% endif %}
                           {% endif %}
                         </div>
                       </div>
