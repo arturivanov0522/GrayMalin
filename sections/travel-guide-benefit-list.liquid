@@ -48,8 +48,6 @@
                                         {%- if list_item.image.value.width >= 1500 -%}{{ list_item.image.value | image_url: width: 1500 }} 1500w,{%- endif -%}
                                         {%- if list_item.image.value.width >= 1780 -%}{{ list_item.image.value | image_url: width: 1780 }} 1780w,{%- endif -%}
                                         {%- if list_item.image.value.width >= 2000 -%}{{ list_item.image.value | image_url: width: 2000 }} 2000w,{%- endif -%}
-                                        {%- if list_item.image.value.width >= 3000 -%}{{ list_item.image.value | image_url: width: 3000 }} 3000w,{%- endif -%}
-                                        {%- if list_item.image.value.width >= 3840 -%}{{ list_item.image.value | image_url: width: 3840 }} 3840w,{%- endif -%}
                                         {{ list_item.image.value | image_url }} {{ list_item.image.value.width }}w
                                     "
                                     sizes="(min-width: 1250px) 575px, (min-width: 750px) calc((100vw - 130px) / 2), calc((100vw - 50px) / 2)"
