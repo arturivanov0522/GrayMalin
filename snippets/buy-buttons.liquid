@@ -341,6 +341,12 @@
     </div>
   {%- endif -%}
 
+  {% if product_form_id == 'product-form-cart-drawer' %}
+    <div id="view-product-details-wrap">
+      <a href="{{ product.url }}" id="view-product-details">{{ 'products.product.view_product_details' | t }}</a>
+    </div>
+  {% endif %}
+
   {%- if show_pickup_availability -%}
     {{ 'component-pickup-availability.css' | asset_url | stylesheet_tag }}
 

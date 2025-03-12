@@ -11,6 +11,11 @@
       assign first_edition = true
     endif
   endfor
+  assign is_clothing = false
+  assign product_type_downcase = product.type | downcase
+  if product_type_downcase == 'clothing' or product_type_downcase == 'apparel'
+    assign is_clothing = true
+  endif
 -%}
 
 <section
@@ -88,7 +93,7 @@
 
   {% assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' %}
   <div class="full-width">
-    <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
+    <div class="{% if is_clothing %}clothing{% endif %} product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
       <div class="product__info-wrapper mobile-title">
         {% if first_edition %}
           <div class="first-edition-indicator">
@@ -110,8 +115,7 @@
             class="no-js-hidden price-{{ section.id }}"
             id="price-{{ section.id }}"
             role="status"
-            {{ block.shopify_attributes }}
-          style="display:none">
+            {{ block.shopify_attributes }}>
            {%- render 'price', product: product, use_variant: true, show_badges: true, price_class: 'price--large' -%}
           </div>
           {%- if product.quantity_price_breaks_configured? -%}
@@ -162,7 +166,7 @@
       {% endif %} {% endcomment %}
 
       <div class="grid__item product__media-wrapper {% if section.settings.media_position == 'right' %} medium-hide large-up-hide{% endif %}">
-        {% render 'product-media-frames', variant_images: variant_images %}
+        {% render 'product-media-frames', variant_images: variant_images, is_clothing: is_clothing %}
         {% comment %}{% render 'product-media-gallery', variant_images: variant_images %}{% endcomment %}
         {%- liquid
           assign is_framing = false
@@ -196,12 +200,12 @@
         </a>           
       </div>
 
-      <div class="product__info-wrapper grid__item{% if settings.page_width > 1400 and section.settings.media_size == 'small' %} product__info-wrapper--extra-padding{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+      <div class="{% if is_clothing%}more-narrow{% endif %} product__info-wrapper grid__item{% if settings.page_width > 1400 and section.settings.media_size == 'small' %} product__info-wrapper--extra-padding{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
         <product-info
           id="ProductInfo-{{ section.id }}"
           data-section="{{ section.id }}"
           data-url="{{ product.url }}"
-          class="product__info-container{% if section.settings.enable_sticky_info %} product__column-sticky{% endif %}"
+          class="product__info-container {% if is_clothing %}clothing{% endif %}{% if section.settings.enable_sticky_info %} product__column-sticky{% endif %}"
         >
           {%- assign product_form_id = 'product-form-' | append: section.id -%}
 
@@ -232,7 +236,6 @@
                     </h2>
                   </a>
                 </div>
-
                 {% if customer %}
                   {% if product.tags contains 'Wholesale Only' %}
                     {% unless customer.b2b? %}
@@ -453,10 +456,16 @@
               {%- when 'description' -%}
                 {%- if product.description != blank and product.type != 'general' or template.suffix == 'alternate' -%}
                   <div class="product__description-wrap">
-                    <h2 class="product__description_heading h4">{% if product.type == 'general' %}Description{% else %}{{ block.settings.des_title }}{% endif %}</h2>
+
+                    {% comment %} <h2 class="product__description_heading h4">{% if product.type == 'general' %}Description{% else %}{{ block.settings.des_title }}{% endif %}</h2>
                     {% assign letter_limit = block.settings.letter_limit | plus: 0 %}
                     {% assign short_description = product.description | truncate: letter_limit %}
-                    {% if short_description == product.description %}
+                    {% if short_description == product.description %} {% endcomment %}
+                    
+                    <h2 class="product__description_heading h4">{% if product.type == 'general' or is_clothing %}{% if is_clothing %}DESCRIPTION{% else %}Description{% endif %}{% else %}{{ block.settings.des_title }}{% endif %}</h2>
+                    {% assign paragraphs = product.description | split: '</p>' %}
+                    {% assign short_description = paragraphs[0] %}
+                    {% if short_description == product.description or paragraphs.size < 2 %}
                       <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
                         {{ product.description }}
                       </div>
@@ -473,17 +482,21 @@
                   </div>
                 {%- endif -%}
 
-                {% if template.suffix == 'alternate' %}
+                {% if template.suffix == 'alternate' and product.metafields.custom.about != blank %}
                   <div class="gray-touch-description">
-                    <h4 class="product__description_heading">About</h4>
+                    {% unless is_clothing %}
+                      <h4 class="product__description_heading {% if product_type_downcase == 'clothing' or product_type_downcase == 'apparel' %}uppercase{% endif %}">About</h4>
+                    {% endunless %}
                     {{ product.metafields.custom.about | metafield_tag }}
                   </div>
                 {% endif %}
               {% when 'gray_touch' %}
-                {% unless product.type == 'general' %}
-                  <div class="gray-touch-description">
-                    {{ shop.metaobjects.product_information_module['general-photography-module']['product_information_content'] | metafield_tag }}
-                  </div>
+                {% unless is_clothing %}
+                  {% unless product.type == 'general' %}
+                    <div class="gray-touch-description">
+                      {{ shop.metaobjects.product_information_module['general-photography-module']['product_information_content'] | metafield_tag }}
+                    </div>
+                  {% endunless %}
                 {% endunless %}
               {%- when 'sku' -%}
                 <p
@@ -790,10 +803,9 @@
 
                     {%- if product.description != blank and product.type == 'general' and template.suffix != 'alternate'-%}
                       <div class="product__description-wrap product__description-wrap--general">
-                        
-                        {% assign letter_limit = 300 %}
-                        {% assign short_description = product.description | truncate: letter_limit %}
-                        {% if short_description == product.description %}
+                        {% assign paragraphs = product.description | split: '</p>' %}
+                        {% assign short_description = paragraphs[0] %}
+                        {% if short_description == product.description or paragraphs.size < 2 %}
                           <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
                             {{ product.description }}
                           </div>
@@ -803,11 +815,7 @@
                               {{ short_description | replace: '<div', '<span' | replace: '</div>', '</span>' }}
                             </span>
                             <span data-read-more>Read More</span>
-<<<<<<< HEAD
                           </div>
-=======
-                          </h2>
->>>>>>> 1e62cb79efe33c4f6be186e121678376bfda3f50
                           <div class="product__description product__description__long rte quick-add-hidden" style="display: none;" {{ block.shopify_attributes }}>
                             <span>
                             {{ product.description }}
@@ -831,6 +839,7 @@
                         product: product,
                         block: block,
                         product_form_id: product_form_id
+                        clothing: is_clothing
                       %}
                     {%- endif -%}
                   {% endif %}
@@ -843,15 +852,15 @@
                           </svg>
                         </div>
                         <div class="size-and-more-detail-popup-close-tab-buttons-group">
-                          <div class="size-and-more-detail-popup-close-tab-button active">
+                          <div class="size-and-more-detail-popup-close-tab-button active detailsButton">
                             <a href="javascript:" target="frames-sizes">{% if template.suffix == 'alternate' %}Product Details{% else %}Frames & Sizes{% endif %}</a>
                           </div>
                           {% unless template.suffix == 'alternate' %}
-                            <div class="size-and-more-detail-popup-close-tab-button">
+                            <div class="size-and-more-detail-popup-close-tab-button authenticityButton">
                               <a href="javascript:" target="authenticity-editions">Authenticity & Editions</a>
                             </div>
                           {% endunless %}
-                          <div class="size-and-more-detail-popup-close-tab-button">
+                          <div class="size-and-more-detail-popup-close-tab-button shippingButton">
                             <a href="javascript:" target="shipping" >Shipping</a>
                           </div>
                         </div>
@@ -976,9 +985,8 @@
                               {{ shop.metaobjects.product_information_module['general-photography-module']['product_information_content'] | metafield_tag }}
                             </div>
                           {% else %}
-                            
                               <div class="product__description-wrap">
-                                <h2 class="product__description_heading h4">{% if product.type == 'general' %}Description{% else %}{{ block.settings.des_title }}{% endif %}</h2>
+                                <h2 class="product__description_heading h4 uppercase">{% if product.type == 'general' or is_clothing %}Description{% else %}{{ block.settings.des_title }}{% endif %}</h2>
                                 {% assign letter_limit = 300 %}
                                 {% assign short_description = product.description | truncate: letter_limit %}
                                 {% if short_description == product.description %}
@@ -990,25 +998,18 @@
                                     <span>
                                       {{ short_description | replace: '<div', '<span' | replace: '</div>', '</span>' }}
                                     </span>
-                                    <span data-read-more>Read More</span>
                                   </div>
-                                  <div class="product__description product__description__long rte quick-add-hidden" style="display: none;" {{ block.shopify_attributes }}>
-                                    <span>
-                                    {{ product.description }}
-                                    </span>
-                                    <span data-read-less>Read Less</span>
-                                  </div>
-                                {% endif %}
-                                
-                                
-                              </div>
+                                </div>
+                              {% endif %}
                               <div class="gray-touch-description">
-                                <h4 class="product__description_heading">About</h4>
+                                {% unless is_clothing %}
+                                  <h4 class="product__description_heading">About</h4>
+                                {% endunless %}
                                 {{ product.metafields.custom.about | metafield_tag }}
                               </div>
                           {% endif %}
                         </div>
-                        <div class="size-and-more-detail-tab-item authenticity-editions ">
+                        <div class="size-and-more-detail-tab-item authenticity-editions">
                           {% for section in shop.metaobjects['product_authenticity_editions'].values %}
                             {% assign show_section = false %}
                             {% if product.tags contains section.product_tag_to_assign %}
@@ -1023,7 +1024,6 @@
                               {% assign show_section = true %}
                             {% endif %}
                             {% if show_section %}
-                          
                               {%  if section.edition_image_zoom_in != blank %}  
                                 <div class="size-and-more-detail-edition-img-zoom-in">
                                   <img src="{{ section.edition_image_zoom_in |  img_url: 'master' }}" width="" height="" alt="">
@@ -1042,7 +1042,15 @@
                           {% endfor %}
                         </div>
                         <div class="size-and-more-detail-tab-item shipping">
-                          {{ shop.metaobjects.product_information_module['general-photography-module']['shipping_policy_content'] | metafield_tag }}
+                          {% if template.suffix != 'alternate' %}
+                            {{ shop.metaobjects.product_information_module['general-photography-module']['shipping_policy_content'] | metafield_tag }}
+                          {% else %}
+                            {% if is_clothing %}
+                              {{ shop.metaobjects.product_information_module['apparel-products-module']['shipping_policy_content'] | metafield_tag }}
+                            {% else %}
+                              {{ shop.metaobjects.product_information_module['general-products-module']['shipping_policy_content'] | metafield_tag }}
+                            {% endif %}
+                          {% endif %}
                         </div>
                       </div>
                     </div>
@@ -1073,11 +1081,12 @@
                 {% endif %}
               {% when 'value_prop' %}
                 {% unless product.type == 'general' and template.suffix != 'alternate' %}
-                  <div class="value-props">
+                  <div class="value-props {% if is_clothing %}tight{% endif %}">
                     {% if block.settings.icon_html_1 and block.settings.text_1 %}
+                      {% assign text_downcase = block.settings.text_1 | downcase %}
                       <div class="value-prop-item value-prop-item-size">
                         <div class="value-prop-item__icon">{{ block.settings.icon_html_1 }}</div>
-                        <div class="value-prop-item__text">{{ block.settings.text_1 }}</div>
+                        <div class="value-prop-item__text">{{ block.settings.text_1 }} {% if is_clothing and text_downcase == 'sizing' %} & CARE{% endif %}</div>
                       </div>
                     {% endif %}
                     
@@ -1088,14 +1097,16 @@
                       </div>
                     {% endif %}
 
-                    {% unless product.type == 'general' %}                  
-                      {% if block.settings.icon_html_3 and block.settings.text_3 %}
-                        <div class="value-prop-item value-prop-item-authenticity">
-                          <div class="value-prop-item__icon">{{ block.settings.icon_html_3 }}</div>
-                          <div class="value-prop-item__text">{{ block.settings.text_3 }}</div>
-                        </div>
-                      {% endif %}
-                    {%endunless %}
+                    {% unless is_clothing %}
+                      {% unless product.type == 'general' %}                  
+                        {% if block.settings.icon_html_3 and block.settings.text_3 %}
+                          <div class="value-prop-item value-prop-item-authenticity">
+                            <div class="value-prop-item__icon">{{ block.settings.icon_html_3 }}</div>
+                            <div class="value-prop-item__text">{{ block.settings.text_3 }}</div>
+                          </div>
+                        {% endif %}
+                      {% endunless %}
+                    {% endunless %}
                   </div>
                 {% endunless %}
               {%- when 'rating' -%}
@@ -1766,12 +1777,6 @@
           "id": "des_title",
           "default": "PRODUCT INFORMATION:",
           "label": "Heading"
-        },
-        {
-          "type": "text",
-          "id": "letter_limit",
-          "label": "Letter Limit",
-          "default": "100"
         }
       ]
     },

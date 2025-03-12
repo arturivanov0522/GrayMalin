@@ -14,21 +14,28 @@
   },
   "sections": {
     "announcement-bar": {
-      "disabled": false,
+      "disabled": true,
       "settings": {
-        "announcement_bar_background": "color",
-        "announcement_bar_type": "wholesale"
+        "announcement_bar_type": "wholesale",
+        "announcement_bar_background": "color"
       },
       "blocks": {
+        "announcement_UyHyHk": {
+          "disabled": true,
+          "settings": {}
+        },
         "announcement-bar-0": {
           "settings": {
-            "text": "<p>Welome to the Gray Malin Wholesale Portal<\/p>"
+            "text": "<p>Welome to the Gray Malin Wholesale Portal</p>"
           }
         }
       }
     },
     "header": {
-      "settings": {},
+      "disabled": false,
+      "settings": {
+        "secondary_announcement_bar_checkbox": false
+      },
       "blocks": {
         "column_KV4nwV": {
           "settings": {
