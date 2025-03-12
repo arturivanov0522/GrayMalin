@@ -146,6 +146,17 @@
 
         <input id="product_handle" type="hidden" name="properties[__product_handle]" value="{{ product.handle }}">
 
+        {% assign no_frame_variant = blank %}
+        {% for variant in product.variants %}
+          {% if variant.option2 == 'Print Only' and variant.option1 == product.selected_or_first_available_variant.option1 %}
+            {% assign no_frame_variant = variant %}
+          {% endif %}
+        {% endfor %}
+
+        {% if no_frame_variant != blank %}
+          <input id="no_frame_price" type="hidden" name="properties[__no_frame_price]" value="{{ no_frame_variant.price }}">
+        {% endif %}
+
         {%- if product.selected_or_first_available_variant.option1 == 'Print Only'
           or product.selected_or_first_available_variant.option2 == 'Print Only'
         -%}
