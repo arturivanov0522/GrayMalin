@@ -744,6 +744,10 @@
   aspect-ratio: 416 / 305;
 }
 
+.cb-product-card .card .card__inner.clothing {
+  aspect-ratio: 485 / 537;
+}
+
 /*YOABAN PIZDA */
 .product-frame .cb-product-card .card .card__inner .card__media {
   width: 100%;
@@ -5645,6 +5649,10 @@ h4.product__description_heading {
   color: #3e4856;
 }
 
+h4.product__description_heading.uppercase {
+  text-transform: uppercase;
+}
+
 body .pre-order-section {
   border-top: 1px solid rgb(204 204 204);
   margin-top: 15px !important;
@@ -5940,7 +5948,6 @@ body:has(.variant_picer-container.active) .section-header.shopify-section-group-
 
 .template-alternate .price__regular .price-item--regular {
   margin-top: 10px;
-  font-weight: 500;
   letter-spacing: normal;
 }
 
@@ -6031,12 +6038,12 @@ body:has(.variant_picer-container.active) .section-header.shopify-section-group-
   border-right: 1px solid #959ba2;
 }
 
-.template-alternate .main-thubnails {
+.template-alternate .main-thubnails:not(.clothing) {
   border-top: none;
   padding-top: 0px;
 }
 
-.template-alternate .main-thubnails .card {
+.template-alternate .main-thubnails:not(.clothing) .card {
   margin: 0 10px;
 }
 
@@ -6769,6 +6776,18 @@ body:has(.variant_picer-container.active) .section-header.shopify-section-group-
     padding-top: 35px !important;
   }
 
+  .product--large:not(.product--no-media) .product__media-wrapper {
+    padding-top: 0!important;
+  }
+
+  .product--large:not(.product--no-media).clothing .product__info-wrapper {
+    padding-top: 0!important;
+  }
+
+  .product--large:not(.product--no-media) .product__info-wrapper.more-narrow {
+    max-width: 32%!important;
+  }
+
   .type-product .pdp-gift-card .product__media-wrapper {
     margin: 0 !important;
   }
@@ -6918,10 +6937,18 @@ body:has(.variant_picer-container.active) .section-header.shopify-section-group-
     margin-top: 48px !important;
   }
 
+  .type-product.clothing .product__media-wrapper {
+    margin-top: 0!important;
+  }
+
   .type-product .product__info-wrapper {
     margin-top: 50px !important;
     padding-left: 28px !important;
     margin-left: 8px !important;
+  }
+
+  .type-product.clothing .product__info-wrapper {
+    margin-top: 0!important;
   }
 }
 
@@ -7166,6 +7193,10 @@ body:has(.variant_picer-container.active) .section-header.shopify-section-group-
     max-width: 100% !important;
   }
 
+  .product.clothing .product__info-wrapper {
+    padding-bottom: 0;
+  }
+
   .product .product__media-wrapper{
     padding-bottom: 65px;
   }
@@ -7203,6 +7234,7 @@ body:has(.variant_picer-container.active) .section-header.shopify-section-group-
 
   .product-section {
     padding-top: 10px !important;
+    padding-top: 0 !important;
   }
 
   .destination-section {
@@ -10118,6 +10150,11 @@ fieldset input {
   text-align: center;
 }
 
+.value-props.tight {
+  justify-content: center;
+  gap: 25px;
+}
+
 .value-prop-item__icon {
   line-height: 0;
 }
@@ -10172,7 +10209,17 @@ fieldset input {
   display: block;
 }
 
-.metafield-rich_text_field p{
+.clothing .metafield-rich_text_field strong {
+  margin-bottom: 16px;
+}
+
+.metafield-rich_text_field ul,
+.metafield-rich_text_field ol {
+  padding-left: 15px;
+}
+
+.metafield-rich_text_field p,
+.metafield-rich_text_field li {
   color: #3E4856;
   font-family: Gotham;
   font-size: 12px;
@@ -10221,14 +10268,6 @@ fieldset input {
   letter-spacing: 0.6px;
   color: #2E5C7C;
   text-align: center;
-}
-
-.gray-touch-description .metafield-rich_text_field p {
-  display: none;
-}
-
-.gray-touch-description .metafield-rich_text_field p:first-child {
-  display: block;
 }
 
 .related-product-bundle-products {
@@ -10658,7 +10697,6 @@ fieldset input {
 @media (min-width: 768px) {
   .recently-viewed-products {
     padding-left: 32px;
-    padding-top: 16px;
   }
 }
 
@@ -11408,6 +11446,10 @@ h1.slideshow__text  .banner__text {
   margin-top: 32px !important;
 }
 
+.template-alternate .clothing .gray-touch-description {
+  margin-top: 2rem!important;
+}
+
 .size-and-more-detail-popup-body .product__description-wrap {
   margin-top: 0 !important;
 }
@@ -11418,4 +11460,23 @@ h1.slideshow__text  .banner__text {
 
 .template-alternate .product-form__input {
   max-width: unset;
+}
+
+#view-product-details-wrap {
+  text-align: center;
+  margin-top: 15px;
+}
+
+#view-product-details {
+  font-size: 1.2rem;
+  color: #3E4856;
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: 0;
+}
+
+#view-product-details:hover {
+  color: rgb(62, 72, 86);
 }
