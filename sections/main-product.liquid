@@ -451,8 +451,7 @@
                       </div>
                     </div>
                   {% endif %}
-              {% endif %}
-                
+                {% endif %}
               {%- when 'description' -%}
                 {%- if product.description != blank and product.type != 'general' or template.suffix == 'alternate' -%}
                   <div class="product__description-wrap">
@@ -789,6 +788,7 @@
                     %}
                     {% endif %}
                   {% else %}
+
                     {%- if product.metafields.graymalin.pdp_announcement_bar and section.settings.enable_pdp_announcement -%}
                       <div class="flag-sale">
                         {{ product.metafields.graymalin.pdp_announcement_bar.value.text_content }}
@@ -985,20 +985,19 @@
                               {{ shop.metaobjects.product_information_module['general-photography-module']['product_information_content'] | metafield_tag }}
                             </div>
                           {% else %}
-                              <div class="product__description-wrap">
-                                <h2 class="product__description_heading h4 uppercase">{% if product.type == 'general' or is_clothing %}Description{% else %}{{ block.settings.des_title }}{% endif %}</h2>
-                                {% assign letter_limit = 300 %}
-                                {% assign short_description = product.description | truncate: letter_limit %}
-                                {% if short_description == product.description %}
-                                  <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
-                                    {{ product.description }}
-                                  </div>
-                                {% else %}
-                                  <div class="product__description product__description__short rte quick-add-hidden" {{ block.shopify_attributes }}>
-                                    <span>
-                                      {{ short_description | replace: '<div', '<span' | replace: '</div>', '</span>' }}
-                                    </span>
-                                  </div>
+                            <div class="product__description-wrap">
+                              <h2 class="product__description_heading h4 uppercase">{% if product.type == 'general' or is_clothing %}Description{% else %}{{ block.settings.des_title }}{% endif %}</h2>
+                              {% assign letter_limit = 300 %}
+                              {% assign short_description = product.description | truncate: letter_limit %}
+                              {% if short_description == product.description %}
+                                <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
+                                  {{ product.description }}
+                                </div>
+                              {% else %}
+                                <div class="product__description product__description__short rte quick-add-hidden" {{ block.shopify_attributes }}>
+                                  <span>
+                                    {{ short_description | replace: '<div', '<span' | replace: '</div>', '</span>' }}
+                                  </span>
                                 </div>
                               {% endif %}
                               <div class="gray-touch-description">
@@ -1007,6 +1006,7 @@
                                 {% endunless %}
                                 {{ product.metafields.custom.about | metafield_tag }}
                               </div>
+                            </div>
                           {% endif %}
                         </div>
                         <div class="size-and-more-detail-tab-item authenticity-editions">
@@ -1322,7 +1322,7 @@
                     </div>
                   {% endif %}
                 {% endfor %}
-              {%- endcase -%}
+            {%- endcase -%}
           {%- endfor -%}
           <a
             href="#"
