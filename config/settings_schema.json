@@ -1772,5 +1772,89 @@
         "label": "Ready to shop"
       }      
     ]
+  },
+  {
+    "name": "No Frame Discount",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Tag Settings"
+      },
+      {
+        "type": "checkbox",
+        "id": "need_customer_tag",
+        "label": "Need Customer Tag"
+      },
+      {
+        "type": "text",
+        "id": "discount_customer_tag1",
+        "label": "Eligible Customer Tag 1"
+      },
+      {
+        "type": "text",
+        "id": "discount_customer_tag2",
+        "label": "Eligible Customer Tag 2"
+      },
+      {
+        "type": "text",
+        "id": "discount_customer_tag3",
+        "label": "Eligible Customer Tag 3"
+      },
+      {
+        "type": "text",
+        "id": "discount_customer_tag4",
+        "label": "Eligible Customer Tag 4"
+      },
+      {
+        "type": "text",
+        "id": "discount_customer_tag5",
+        "label": "Eligible Customer Tag 5"
+      },
+      {
+        "type": "header",
+        "content": "Frame Option Settings"
+      },
+      {
+        "type": "checkbox",
+        "id": "allow_all_frame",
+        "label": "Allow All Options"
+      },
+      {
+        "type": "checkbox",
+        "id": "allow_black_frame",
+        "label": "Allow Black Option"
+      },
+      {
+        "type": "checkbox",
+        "id": "allow_white_frame",
+        "label": "Allow White Frame"
+      },
+      {
+        "type": "checkbox",
+        "id": "allow_natural_frame",
+        "label": "Allow Natural Frame"
+      },
+      {
+        "type": "checkbox",
+        "id": "allow_blue_frame",
+        "label": "Allow Blue Frame"
+      },
+      {
+        "type": "header",
+        "content": "Allow Editions"
+      },
+      {
+        "type": "checkbox",
+        "id": "allow_standard_editions",
+        "label": "Allow Standard Editions",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "allow_limited_editions",
+        "label": "Allow Limited Editions",
+        "default": true
+      }
+    ]
   }
 ]
