@@ -1,5 +1,24 @@
 (function($) {
   $( document ).ready(function() {
+
+    $(document).on('click', '.leadTimeTrigger', function(e){
+      const panelID = $(this).attr('data-drawer-panel');
+      const thePanel = document.getElementById(panelID);
+      const theLeadTimeDrawer = document.getElementById('leadTimeDrawer');
+      if(thePanel){
+        $('.lead-time-content').hide();
+        thePanel.style.display = 'block';
+        theLeadTimeDrawer.classList.add('active');
+      }
+    })
+
+    $(document).on('click', '#closeLeadTimeDrawer', function(e){
+      const theLeadTimeDrawer = document.getElementById('leadTimeDrawer');
+      theLeadTimeDrawer.classList.remove('active');
+      $('.lead-time-content').hide();
+
+    })
+
   /*Product Hint*/
    $('.hint-description').appendTo('body')
 
@@ -46,21 +65,21 @@
   $('.value-prop-item-size').on('click', function(){
     $('.variant_picer-container').addClass('active');
     $('.size-and-more-detail-popup-close-tab-button').removeClass('active');
-    $('.size-and-more-detail-popup-close-tab-button:nth-child(1)').addClass('active');
+    $('.size-and-more-detail-popup-close-tab-button.detailsButton').addClass('active');
     $('.size-and-more-detail-tab-item').removeClass('active');
     $('.size-and-more-detail-tab-item.frames-sizes').addClass('active');
   })
   $('.value-prop-item-authenticity').on('click', function(){
     $('.variant_picer-container').addClass('active');
     $('.size-and-more-detail-popup-close-tab-button').removeClass('active');
-    $('.size-and-more-detail-popup-close-tab-button:nth-child(2)').addClass('active');
+    $('.size-and-more-detail-popup-close-tab-button.authenticityButton').addClass('active');
     $('.size-and-more-detail-tab-item').removeClass('active');
     $('.size-and-more-detail-tab-item.authenticity-editions').addClass('active');
   })
   $('.value-prop-item-shipping').on('click', function(){
     $('.variant_picer-container').addClass('active');
     $('.size-and-more-detail-popup-close-tab-button').removeClass('active');
-    $('.size-and-more-detail-popup-close-tab-button:nth-child(3)').addClass('active');
+    $('.size-and-more-detail-popup-close-tab-button.shippingButton').addClass('active');
     $('.size-and-more-detail-tab-item').removeClass('active');
     $('.size-and-more-detail-tab-item.shipping').addClass('active');
   })

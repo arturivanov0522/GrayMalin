@@ -1378,6 +1378,53 @@ class VariantSelects extends HTMLElement {
           }
         }        
 
+        if(document.querySelector('body').classList.contains('template-alternate') && document.querySelector('body').classList.contains('clothing') == false) {
+          document.querySelector('.product__media-wrapper').innerHTML = html.querySelector('.product__media-wrapper').innerHTML;
+          
+          setTimeout(function(){
+            if ($('.product__media-wrapper .main-product-gallery').length > 0) {
+              console.log('main product gallery');
+              //Product page main slider
+              $('.product__media-wrapper .main-product-gallery').slick({
+                slidesToShow: 1,
+                slidesToScroll: 1,
+                arrows: true,
+                fade: false,
+                asNavFor: '.main-thubnails',
+                dots: true,
+                responsive: [
+                  {
+                    breakpoint: 767,
+                    settings: {
+                      slidesToShow: 1,
+                      dots: true,
+                      arrows: false
+                    }
+                  }
+                ]
+              });
+              //Product page main slider thumbnails
+              $('.product__media-wrapper .main-thubnails').slick({
+                slidesToShow: 7,
+                slidesToScroll: 1,
+                asNavFor: '.main-product-gallery',
+                dots: false,
+                arrows: false,
+                centerMode : true,
+                prevArrow: $('.custom-slider-nav.slider-button--prev'),
+                nextArrow: $('.custom-slider-nav.slider-button--next'),
+                focusOnSelect : true,
+              });
+      
+              if (window.matchMedia("(max-width: 767px)").matches) {
+                $('.product__media-wrapper .main-thubnails').slick('unslick');
+              }
+      
+            }
+          }, 0);
+          
+        }
+
         publish(PUB_SUB_EVENTS.variantChange, {
           data: {
             sectionId,

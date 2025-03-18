@@ -469,6 +469,10 @@
   height: 91%;
 }
 
+.product .cb-product-card .main-product-gallery .card__media .media .zoom-wrap-anchor.clothing img {
+  height: 100%;
+}
+
 .product .cb-product-card.product-vertical .main-product-gallery .card__media .media .zoom-wrap-anchor img {
   position: absolute;
   height: 100%;
@@ -529,6 +533,10 @@
   display: block;
 }
 
+.clothing .zoom-wrap-anchor {
+  width: 65%!important;
+}
+
 .zoom-wrap-anchor img {
   display:block;
 }
@@ -555,6 +563,16 @@
 .product .cb-product-card.framed .card__media .media img {
   width: 100%;
   height: 100%;
+}
+
+.product .cb-product-card.framed .card__media .media img.final-sale {
+  width: 73%;
+  height: 73%;
+}
+
+.product .cb-product-card.framed .card__media .media img.final-sale.vertical-final-sale {
+  width: 100%;
+  height: 80%;
 }
 
 .grid-lines.multicolumn-list {
@@ -658,7 +676,7 @@
   left: 50%;
   border-top: 1px solid #ccc;
   transform: translate(-50%, -50%) rotate(45deg);
-  z-index: 99;
+  z-index: 2;
 }
 
 .cb-swatches-container .cb-swatch-item.black-frame {
@@ -742,6 +760,10 @@
 .cb-product-card .card .card__inner {
   /* aspect-ratio:  2 / 1.5; */
   aspect-ratio: 416 / 305;
+}
+
+.cb-product-card .card .card__inner.clothing {
+  aspect-ratio: 504 / 453;
 }
 
 /*YOABAN PIZDA */
@@ -1588,6 +1610,10 @@ html {
   padding-top: 40px;
   margin-left: 56px;
   margin-right: 56px;
+}
+
+.clothing .main-thubnails {
+  padding-top: 0;
 }
 
 .main-thubnails .slide-main,
@@ -3175,7 +3201,8 @@ a.total-link:visited {
   padding: 40px 20px;
 }
 
-.cta-container h2 {
+.cta-container h2,
+.cta-container h1 {
   font-size: 36px;
   margin-bottom: 35px;
   letter-spacing: 0;
@@ -5630,6 +5657,7 @@ details[open] .modal-overlay:after {
 }
 
 /* pre-order */
+h2.product__description_heading,
 h4.product__description_heading {
   font-size: 12px;
   font-weight: 450;
@@ -5641,6 +5669,10 @@ h4.product__description_heading {
   line-height: 12px;
   font-style: normal;
   color: #3e4856;
+}
+
+h4.product__description_heading.uppercase {
+  text-transform: uppercase;
 }
 
 body .pre-order-section {
@@ -5930,15 +5962,14 @@ body:has(.variant_picer-container.active) .section-header.shopify-section-group-
   padding-left: 0 !important;
 }
 
-.template-alternate .product__info-wrapper h1 {
+/* .template-alternate .product__info-wrapper h1 {
   font-weight: 200;
   font-size: 20px;
   letter-spacing: normal;
-}
+} */
 
 .template-alternate .price__regular .price-item--regular {
   margin-top: 10px;
-  font-weight: 500;
   letter-spacing: normal;
 }
 
@@ -5952,11 +5983,16 @@ body:has(.variant_picer-container.active) .section-header.shopify-section-group-
   margin-top: 35px !important;
 }
 
-.template-alternate variant-radios fieldset label {
+/* .template-alternate variant-radios fieldset label {
   font-weight: 400;
   text-transform: uppercase;
   padding: 22px !important;
   margin: 7px 10px 10px 0 !important;
+} */
+
+.template-alternate .variant_picer-container {
+  margin-bottom: -10px !important;
+  margin-top: 40px !important;
 }
 
 .template-alternate .product-form__input input[type=radio]:checked+label {
@@ -5973,14 +6009,14 @@ body:has(.variant_picer-container.active) .section-header.shopify-section-group-
   border-radius: 100px;
 }
 
-.product-image-swatches span.active:after,
+/* .product-image-swatches span.active:after,
 .template-alternate .product-form__input input[type=radio]:checked+label:after {
   content: "";
   position: absolute;
   inset: -4px;
   display: block;
   border: 3px solid #56678b;
-}
+} */
 
 .template-alternate .swatches-title {
   margin-top: 20px;
@@ -6024,12 +6060,12 @@ body:has(.variant_picer-container.active) .section-header.shopify-section-group-
   border-right: 1px solid #959ba2;
 }
 
-.template-alternate .main-thubnails {
+.template-alternate .main-thubnails:not(.clothing) {
   border-top: none;
   padding-top: 0px;
 }
 
-.template-alternate .main-thubnails .card {
+.template-alternate .main-thubnails:not(.clothing) .card {
   margin: 0 10px;
 }
 
@@ -6753,13 +6789,25 @@ body:has(.variant_picer-container.active) .section-header.shopify-section-group-
     padding-top: 35px !important;
   }
 
-  .template-alternate .product--large:not(.product--no-media) .product__media-wrapper {
+  /* .template-alternate .product--large:not(.product--no-media) .product__media-wrapper {
     max-width: 66.66666% !important;
-  }
+  } */
 
   .product--large:not(.product--no-media) .product__info-wrapper {
     max-width: 37% !important;
     padding-top: 35px !important;
+  }
+
+  .product--large:not(.product--no-media) .product__media-wrapper {
+    padding-top: 0!important;
+  }
+
+  .product--large:not(.product--no-media).clothing .product__info-wrapper {
+    padding-top: 0!important;
+  }
+
+  .product--large:not(.product--no-media) .product__info-wrapper.more-narrow {
+    max-width: 32%!important;
   }
 
   .type-product .pdp-gift-card .product__media-wrapper {
@@ -6911,10 +6959,18 @@ body:has(.variant_picer-container.active) .section-header.shopify-section-group-
     margin-top: 48px !important;
   }
 
+  .type-product.clothing .product__media-wrapper {
+    margin-top: 0!important;
+  }
+
   .type-product .product__info-wrapper {
     margin-top: 50px !important;
     padding-left: 28px !important;
     margin-left: 8px !important;
+  }
+
+  .type-product.clothing .product__info-wrapper {
+    margin-top: 0!important;
   }
 }
 
@@ -7159,6 +7215,10 @@ body:has(.variant_picer-container.active) .section-header.shopify-section-group-
     max-width: 100% !important;
   }
 
+  .product.clothing .product__info-wrapper {
+    padding-bottom: 0;
+  }
+
   .product .product__media-wrapper{
     padding-bottom: 65px;
   }
@@ -7196,6 +7256,7 @@ body:has(.variant_picer-container.active) .section-header.shopify-section-group-
 
   .product-section {
     padding-top: 10px !important;
+    padding-top: 0 !important;
   }
 
   .destination-section {
@@ -8013,14 +8074,27 @@ body:has(.variant_picer-container.active) .section-header.shopify-section-group-
   opacity: 1;
 }
 
+.template-travel-guide .article-template .tgi-products-flex .tgi-products .slick-next:before,
+.tgi-slider .slick-next:before {
+  content: url(arrow-icon.svg);
+  opacity: 1;
+  display: block;
+}
+
+@media only screen and (min-width: 769px) {
+  .template-travel-guide .article-template .tgi-products-flex .tgi-products .slick-next:before,
+  .tgi-slider .slick-next:before {
+    transform: rotate(180deg);
+  }
+}
+
 .template-travel-guide .article-template .tgi-products-flex .tgi-products .slick-prev {
   left: 20px;
 }
 
 .template-travel-guide .article-template .tgi-products-flex .tgi-products .slick-next,
 .tgi-slider .slick-next {
-  right: 0;
-  display: none !important;
+  right: 20px;
 }
 
 .template-travel-guide .article-template .tgi-flex .tgi-slider .slick-list {
@@ -10022,6 +10096,13 @@ fieldset input {
   transition: transform var(--duration-default) ease;  
 }
 
+@media (max-width: 768px) {
+  .drawer__lead-time {
+    top: 52px;
+    height: calc(100% - 52px);
+  }
+}
+
 .drawer__lead-time.active {
   transform: translateX(0);
 }
@@ -10091,6 +10172,11 @@ fieldset input {
   text-align: center;
 }
 
+.value-props.tight {
+  justify-content: center;
+  gap: 25px;
+}
+
 .value-prop-item__icon {
   line-height: 0;
 }
@@ -10145,7 +10231,17 @@ fieldset input {
   display: block;
 }
 
-.metafield-rich_text_field p{
+.clothing .metafield-rich_text_field strong {
+  margin-bottom: 16px;
+}
+
+.metafield-rich_text_field ul,
+.metafield-rich_text_field ol {
+  padding-left: 15px;
+}
+
+.metafield-rich_text_field p,
+.metafield-rich_text_field li {
   color: #3E4856;
   font-family: Gotham;
   font-size: 12px;
@@ -10194,14 +10290,6 @@ fieldset input {
   letter-spacing: 0.6px;
   color: #2E5C7C;
   text-align: center;
-}
-
-.gray-touch-description .metafield-rich_text_field p {
-  display: none;
-}
-
-.gray-touch-description .metafield-rich_text_field p:first-child {
-  display: block;
 }
 
 .related-product-bundle-products {
@@ -10631,7 +10719,6 @@ fieldset input {
 @media (min-width: 768px) {
   .recently-viewed-products {
     padding-left: 32px;
-    padding-top: 16px;
   }
 }
 
@@ -11350,10 +11437,68 @@ div.related-products-list-arrow-prev::after, div.related-products-list-arrow-nex
   margin-top: 20px !important;
 }
 
+h1.slideshow__text .inline-richtext {
+  font-size: 14px;
+  font-family: var(--font-body-family);
+}
+
+h1.slideshow__text .banner__buttons {
+  font-size: 1.4rem;
+  font-family: var(--font-body-family);
+}
+
+h1.slideshow__text  .banner__text {
+  font-size: 1.5rem;
+  font-family: var(--font-body-family);
+}
+
+.slideshow__text.banner__box .banner__heading.inline-richtext {
+  font-family: var(--font-heading-family);
+}
+
 @media (max-width: 768px) {
   .frame-sizes-content {
     grid-template-columns: 1fr;
     gap: 24px;
     padding: 24px;
   }
+}
+
+.template-alternate .gray-touch-description {
+  margin-top: 32px !important;
+}
+
+.template-alternate .clothing .gray-touch-description {
+  margin-top: 2rem!important;
+}
+
+.size-and-more-detail-popup-body .product__description-wrap {
+  margin-top: 0 !important;
+}
+
+.template-alternate .thumbnails-container .custom-slider-nav {
+  display: none !important;
+}
+
+.template-alternate .product-form__input {
+  max-width: unset;
+}
+
+#view-product-details-wrap {
+  text-align: center;
+  margin-top: 15px;
+}
+
+#view-product-details {
+  font-size: 1.2rem;
+  color: #3E4856;
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: 0;
+}
+
+#view-product-details:hover {
+  color: rgb(62, 72, 86);
 }
