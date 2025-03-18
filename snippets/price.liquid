@@ -35,6 +35,7 @@
   if target == product and product.price_varies
     assign money_price = 'products.product.price.from_price_html' | t: price: money_price
   endif
+  assign product_type_downcase = product.type | downcase
 -%}
 
 <div
@@ -79,17 +80,24 @@
       {%- else -%}
         <span class="visually-hidden visually-hidden--inline">{{ 'products.product.price.regular_price' | t }}</span>
         <span class="price-item price-item--regular">
-          {% if customer %}
-            {% if customer.b2b? %}
-              {% assign price_in_cents = price | money_without_currency | remove: ',' %}
-              {% assign msrp_price = price_in_cents | times: 200 %}
-              B2B price: {{ money_price }} <br/>
-              MSRP: {{ msrp_price |  money }}
-            {% else %}
-              {{ money_price }}
-            {% endif %}
-          {% else %}
+          {% if customer.b2b? %}
+            {% assign price_in_cents = price | money_without_currency | remove: ',' %}
+            {% assign msrp_price = price_in_cents | times: 200 %}
+            B2B Price: {{ money_price }} <br/>
+            MSRP: {{ msrp_price |  money }}
+          {% elsif product_type_downcase == 'clothing' or product_type_downcase == 'apparel' %}
             {{ money_price }}
+            {% if show_compare_at_price and compare_at_price %}
+              <span>
+                <s class="price-item price-item--regular variant-item__old-price">
+                  {% if settings.currency_code_enabled %}
+                    {{ compare_at_price | money_with_currency }}
+                  {% else %}
+                    {{ compare_at_price | money_without_trailing_zeros }}
+                  {% endif %}
+                </s>
+              </span>              
+            {% endif %}
           {% endif %}
         </span>
       {%- endif -%}
