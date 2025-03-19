@@ -978,6 +978,14 @@ class VariantSelects extends HTMLElement {
     console.log('debug this', this);
     this.updateSelectedOptionValue();
 
+    // Begin: The following code is responsible for setting the scroll position of Frames & Sizes panel to the image that correlates to the size user currently has selected.
+    const currentSizeSelected = 'size-'+this.currentVariant.option1;
+    const targetElement = document.getElementById(currentSizeSelected);
+    if(targetElement && window.innerWidth < 769){
+      targetElement.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    // End
+
     if (!this.currentVariant) {
       this.toggleAddButton(true, '', true);
       this.setUnavailable();
