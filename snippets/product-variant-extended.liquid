@@ -27,7 +27,7 @@
       data-update-url="false"
     {% endif %}
     {{ block.shopify_attributes }}
-    style="display: flex;flex-flow: column-reverse;"
+    style="display: flex;flex-flow: column;"
   >
     {%- assign product_options_reversed = product.options_with_values | reverse -%}
     {%- for option in product.options_with_values -%}
@@ -37,6 +37,8 @@
             {%- assign opt_name = option.name -%}
             {%- if option.name == 'Framing' -%}
               {%- assign opt_name = 'CHOOSE FRAME OPTION' -%}
+            {%- elsif option.name == 'Frame Color' -%}
+              {%- assign opt_name = 'CHOOSE FRAME COLOR' -%}
             {%- elsif option.name == 'Print Size' -%}
               {%- if product.selected_or_first_available_variant.option1 == 'Print Only'
                 or product.selected_or_first_available_variant.option2 == 'Print Only'
@@ -52,10 +54,14 @@
           </fieldset>
         {%- endunless -%}
       {%- else -%}
-        <fieldset class="js product-form__input option-container option-{{ option.name | replace: " ", "-" | downcase }}">
+        <fieldset class="js product-form__input option-container {% if option.name == 'Frame Color' %}option-framing{% endif%} option-{{ option.name | replace: " ", "-" | downcase }}">
           {%- assign opt_name = option.name -%}
-          {%- if option.name == 'Framing' -%}
+          {%- if option.name == 'Frame Color' -%}
+            {%- assign opt_name = 'CHOOSE FRAME COLOR' -%}
+          {%- elsif option.name == 'Framing' -%}
             {%- assign opt_name = 'CHOOSE FRAME OPTION' -%}
+          {%- elsif option.name == 'Frame Style' -%}
+            {%- assign opt_name = 'CHOOSE FRAME STYLE' -%}
           {%- elsif option.name == 'Print Size' -%}
             {%- if product.selected_or_first_available_variant.option1 == 'Print Only'
               or product.selected_or_first_available_variant.option2 == 'Print Only'
