@@ -101,6 +101,12 @@
             endfor
 
             assign current_variant = product.selected_or_first_available_variant
+            unless product.selected_variant
+              if first_variant_option2 
+                assign current_variant = first_variant_option2
+              endif 
+            endunless
+
             assign current_is_anti_glare = false
             assign anti_glare_variant = false
             assign glare_variant = false
