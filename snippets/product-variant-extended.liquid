@@ -32,14 +32,16 @@
     {%- assign product_options_reversed = product.options_with_values | reverse -%}
 
     {% assign first_variant_option2 = product.selected_or_first_available_variant.option2 %}
-    {% for var in product.variants %}
-      {% if var.title contains 'White' %}
-        {% unless var.title contains 'Anti-Glare' %}
-          {% assign first_variant_option2 = var %}
-          {% break %}
-        {% endunless %}
-      {% endif %}
-    {% endfor %}
+    {% if settings.enable_frame_default_selected %}
+      {% for var in product.variants %}
+        {% if var.title contains 'White' %}
+          {% unless var.title contains 'Anti-Glare' %}
+            {% assign first_variant_option2 = var %}
+            {% break %}
+          {% endunless %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
 
     {%- for option in product.options_with_values -%}
       {%- if product_limited -%}
@@ -101,6 +103,14 @@
             endfor
 
             assign current_variant = product.selected_or_first_available_variant
+            if settings.enable_frame_default_selected
+              unless product.selected_variant
+                if first_variant_option2 
+                  assign current_variant = first_variant_option2
+                endif 
+              endunless
+            endif 
+
             assign current_is_anti_glare = false
             assign anti_glare_variant = false
             assign glare_variant = false
