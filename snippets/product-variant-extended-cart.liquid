@@ -28,6 +28,17 @@
     style="display: flex;flex-flow: column-reverse;"
   >
     {%- assign product_options_reversed = product.options_with_values | reverse -%}
+
+    {% assign first_variant_option2 = product.selected_or_first_available_variant.option2 %}
+    {% for var in product.variants %}
+      {% if var.title contains 'White' %}
+        {% unless var.title contains 'Anti-Glare' %}
+          {% assign first_variant_option2 = var %}
+          {% break %}
+        {% endunless %}
+      {% endif %}
+    {% endfor %}
+
     {%- for option in product.options_with_values -%}
       {%- if product_limited -%}
         {%- unless option.name == 'Framing' or option.name == 'Color' -%}
@@ -67,7 +78,7 @@
           <div class="option-color-label">
             <legend class="form__label">{{ opt_name }}{% unless option.name == 'Print Size' %}:{% endunless %}</legend>
             {% unless option.name == 'Print Size' %}
-              <span class="option-title">{{ product.selected_or_first_available_variant.option2 }}</span>
+              <span class="option-title">{{ first_variant_option2.option2 }}</span>
             {% else %}
               {% unless product.type == 'general' %}
                 <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">SIZING & MORE</a>

@@ -166,7 +166,7 @@
 {%- endunless -%}
 
 
-{% if option_downcased == 'framing' %}<div class="product-form-flex">{% endif %}
+{% if option_downcased == 'framing' or option_downcased == 'frame color' %}<div class="product-form-flex">{% endif %}
 {%- for value in option.values -%}
   {%- liquid
     assign value_downcased = value | downcase
@@ -600,7 +600,7 @@
       {% endif %}
       <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
     </label>
-  {% elsif option_downcased == 'framing' %}
+  {% elsif option_downcased == 'framing' or option_downcased == 'frame color' %}
     {%- assign is_anti_glare = false -%}
     {%- if value_downcased contains 'anti-glare' -%}
       {% comment %}{%- continue -%}{% endcomment %}
@@ -663,7 +663,7 @@
         name="{{ option.name }}-cart-drawer"
         value="{{ value | escape }}"
         form="{{ product_form_id }}"
-        {% if option.selected_value == value %}
+        {% if value == 'White' %}
           checked
         {% endif %}
         {% if option_disabled %}
@@ -722,4 +722,4 @@
     {%- endif -%}
   {% endif %}
 {%- endfor -%}
-{% if option_downcased == 'framing' %}</div>{% endif %}
+{% if option_downcased == 'framing' or option_downcased == 'frame color' %}</div>{% endif %}
