@@ -1225,16 +1225,6 @@ html {
   /* margin-bottom: 20px; */
 }
 
-.product .option-glare {
-  padding-top: 0;
-  transform: translateY(-10px);
-}
-
-.product .product-form__input.option-print-size {
-  margin-bottom: 0;
-  margin-top: 16px;
-}
-
 .slick-no-slide .slick-track {
   width: 100% !important;
   text-align: center;
@@ -1259,7 +1249,7 @@ html {
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
   border: none;
-  margin: .2rem .5rem 1.2rem 0;
+  margin: .2rem 0 1.2rem 0;
   letter-spacing: 0;
 }
 
@@ -1727,6 +1717,7 @@ html {
   padding: 0;
   margin: 0 5px;
   line-height: 100%;
+  display: block;
 }
 
 .option-framing.product-form__input input[type=radio]+label+.option-title {
