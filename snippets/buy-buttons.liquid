@@ -69,11 +69,22 @@
         novalidate: 'novalidate',
         data-type: 'add-to-cart-form'
       -%}
+        
+        {% assign first_variant = product.selected_or_first_available_variant.id %}
+        {% for var in product.variants %}
+          {% if var.title contains 'White' %}
+            {% unless var.title contains 'Anti-Glare' %}
+              {% assign first_variant = var %}
+              {% break %}
+            {% endunless %}
+          {% endif %}
+        {% endfor %}
+
         <input
           type="hidden"
           name="id"
-          value="{{ product.selected_or_first_available_variant.id }}"
-          {% if product.selected_or_first_available_variant.available == false or quantity_rule_soldout %}
+          value="{{ first_variant.id }}"
+          {% if first_variant.available == false or quantity_rule_soldout %}
             disabled
           {% endif %}
           class="product-variant-id"
