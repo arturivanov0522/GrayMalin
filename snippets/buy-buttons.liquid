@@ -70,15 +70,17 @@
         data-type: 'add-to-cart-form'
       -%}
         
-        {% assign first_variant = product.selected_or_first_available_variant.id %}
-        {% for var in product.variants %}
-          {% if var.title contains 'White' %}
-            {% unless var.title contains 'Anti-Glare' %}
-              {% assign first_variant = var %}
-              {% break %}
-            {% endunless %}
-          {% endif %}
-        {% endfor %}
+        {% assign first_variant = product.selected_or_first_available_variant %}
+        {% if settings.enable_frame_default_selected %}
+          {% for var in product.variants %}
+            {% if var.title contains 'White' %}
+              {% unless var.title contains 'Anti-Glare' %}
+                {% assign first_variant = var %}
+                {% break %}
+              {% endunless %}
+            {% endif %}
+          {% endfor %}
+        {% endif %}
 
         <input
           type="hidden"

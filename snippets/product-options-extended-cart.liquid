@@ -654,7 +654,7 @@
       endfor
     -%}
     
-    <span class="js-cb-framing-swatch-container {{ value | handleize }} {% if value contains 'Anti-Glare' %}anti-glare{% endif %}" data-framing_swatch="cb-framing-{{ value }}">
+    <span class="{% if settings.enable_frame_default_selected %}set-order{% endif %} js-cb-framing-swatch-container {{ value | handleize }} {% if value contains 'Anti-Glare' %}anti-glare{% endif %}" data-framing_swatch="cb-framing-{{ value }}">
       <input
         data-url="{{ url | asset_url }}"
         data-url-ns="{{ url_ns |  asset_url }}"
@@ -663,8 +663,14 @@
         name="{{ option.name }}-cart-drawer"
         value="{{ value | escape }}"
         form="{{ product_form_id }}"
-        {% if value == 'White' %}
-          checked
+        {% if settings.enable_frame_default_selected %}
+          {% if value == 'White' %}
+            checked
+          {% endif %}
+        {% else %}
+          {% if option.selected_value == value %}
+            checked
+          {% endif %}
         {% endif %}
         {% if option_disabled %}
           class="disabled"
