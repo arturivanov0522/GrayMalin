@@ -307,10 +307,10 @@
 
           <div class="card-footer">
             {%- unless card_product.tags contains 'Product | Limited' -%}
-              {%- if card_product.options contains 'Framing' -%}
+              {%- if card_product.options contains 'Framing' or card_product.options contains 'Frame Color' -%}
                 {%- for option in card_product.options_with_values -%}
                   {%- assign option_downcase = option.name | downcase -%}
-                  {%- if option_downcase == 'framing' -%}
+                  {%- if option_downcase == 'framing' or option_downcase == 'frame color' -%}
                     {%- if vertical_image -%}
                       <div class="cb-swatches-container vertical-images vertical-images-ns">
                         {%- for option_value in option.values -%}
