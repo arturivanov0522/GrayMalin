@@ -693,7 +693,7 @@
       <label
         for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
         data-value="{{ value }}"
-        class="{{ swatch_class }} {% unless current_not_anti_glare_name == false %}{% if current_not_anti_glare_name == value %}pseudo-checked-swatch{% endif %}{% endunless %}"
+        class="{{ swatch_class }} "
         {% if is_anti_glare %}
           style="display: none;"
         {% endif %}
