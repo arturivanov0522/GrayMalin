@@ -747,7 +747,7 @@
         </div>
       </div>
       <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
-    </label>  
+    </label>
   {% else %}
     {%- if block.settings.picker_type == 'button' -%}
       <input
@@ -763,7 +763,7 @@
           class="disabled"
         {% endif %}
       >
-      <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}" class="hello">
+      <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}" {% if option_downcased == 'frame style' %}class="frame-style {% if value contains 'No Frame' %}noframe{% endif %}"{% endif %}>
         {{ value -}}
         <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
       </label>
@@ -780,6 +780,24 @@
           {{- value -}}
         {%- endif %}
       </option>
+    {%- else -%}
+      <input
+        type="radio"
+        id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+        name="{{ option.name }}"
+        value="{{ value | escape }}"
+        form="{{ product_form_id }}"
+        {% if option.selected_value == value %}
+          checked
+        {% endif %}
+        {% if option_disabled %}
+          class="disabled"
+        {% endif %}
+      >
+      <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}" {% if option_downcased == 'frame style' %}class="frame-style {% if value contains 'No Frame' %}noframe{% endif %}"{% endif %}>
+        {{ value -}}
+        <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
+      </label>    
     {%- endif -%}
   {% endif %}
 {%- endfor -%}
