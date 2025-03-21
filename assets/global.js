@@ -1004,11 +1004,17 @@ class VariantSelects extends HTMLElement {
   }
 
   updateSelectedOptionValue() {
-    const optionLabel = this.querySelector('.option-color-label .option-title');
-    console.log('debug', optionLabel);
+    const optionLabel = this.querySelector('.option-label .option-title');
+    const has3Options = this.currentVariant.option3 ? true : false;
     if(optionLabel) {
-      optionLabel.innerHTML = this.currentVariant.option2;
-      
+      if(has3Options){
+        const frameStyleLabel = this.querySelector('.frame-style .option-title');
+        const frameColorLabel = this.querySelector('.frame-color .option-title');
+        frameStyleLabel.innerHTML = this.currentVariant.option1;
+        frameColorLabel.innerHTML = this.currentVariant.option2;
+      } else {
+        optionLabel.innerHTML = this.currentVariant.option2;
+      }
     }
   }
   updateVariantDisplayProperty() {
