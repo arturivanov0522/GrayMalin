@@ -37,7 +37,6 @@
     {%- assign product_options_reversed = product.options_with_values | reverse -%}
 
     {% assign first_variant_option2 = product.selected_or_first_available_variant %}
-    I am here: {{first_variant_option2}}
     {% if settings.enable_frame_default_selected and product.selected_variant == nil %}
       {% for var in product.variants %}
         {% if var.title contains 'White' %}
@@ -220,7 +219,6 @@
     </script>
   </variant-radios>
 {%- endunless -%}
-
 
 
 <noscript class="product-form__noscript-wrapper-{{ section.id }}">
