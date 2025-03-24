@@ -674,8 +674,8 @@
         name="{{ option.name }}"
         value="{{ value | escape }}"
         form="{{ product_form_id }}"
-        {% if settings.enable_frame_default_selected %}
-          {% if value == 'Whitey' %}
+        {% if settings.enable_frame_default_selected and product.selected_variant == false%}
+          {% if value == 'White' %}
             checked
           {% endif %}
         {% else %}
