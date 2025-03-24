@@ -168,6 +168,7 @@
 
     // Product page option frames changer default without click
     if ($('product-info .option-framing input:checked').length > 0 && $('.option-frame-style').find('input:checked').val() != 'No Frame') {
+      alert('here')
       if ($('.main-product-gallery div:not(.other) .card__media').length > 1 ){
         console.log('>1');
         $('.size-and-more-detail-tab-item-card').find('.size-and-more-img-wrap').css('background-image', "url(" +  $('.product-section .option-framing input:checked').data('url') + ")");
