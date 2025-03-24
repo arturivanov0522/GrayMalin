@@ -38,7 +38,7 @@
 
     {% assign first_variant_option2 = product.selected_or_first_available_variant.option2 %}
     I am here: {{first_variant_option2}}
-    {% if settings.enable_frame_default_selected %}
+    {% if settings.enable_frame_default_selected and product.selected_variant == nil %}
       {% for var in product.variants %}
         {% if var.title contains 'White' %}
           {% unless var.title contains 'Anti-Glare' %}
