@@ -86,7 +86,6 @@
           <div class="option-label {{ option.name | handleize }}" id="{{ option.name | handleize }}">
             <legend class="form__label">{{ opt_name }}{% unless option.name == 'Print Size' %}:{% endunless %}</legend>
             {% if product_has_3_options %}
-            here it its
               <span class="option-title">
                 {% if option.name == 'Frame Style' %}
                   {{ product.selected_or_first_available_variant.option1 }}
@@ -101,6 +100,7 @@
                 <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">SIZING & MORE</a>
               {% endif %}
             {% else %}
+            no there
               {% unless option.name == 'Print Size' %}
                 <span class="option-title">{{ product.selected_or_first_available_variant.option2 }}</span>
               {% else %}
