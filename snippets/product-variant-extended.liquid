@@ -36,7 +36,7 @@
   >
     {%- assign product_options_reversed = product.options_with_values | reverse -%}
 
-    {% assign first_variant_option2 = product.selected_or_first_available_variant.option2 %}
+    {% assign first_variant_option2 = product.selected_or_first_available_variant %}
     I am here: {{first_variant_option2}}
     {% if settings.enable_frame_default_selected and product.selected_variant == nil %}
       {% for var in product.variants %}
