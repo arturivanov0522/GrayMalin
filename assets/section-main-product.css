@@ -1679,12 +1679,28 @@ a.product__text {
   }  
 }
 
-.js-cb-framing-swatch-container {
+.js-cb-framing-swatch-container.set-order {
+  order: 6;
+}
+
+.js-cb-framing-swatch-container.set-order.print-only {
+  order: 5;
+}
+
+.js-cb-framing-swatch-container.set-order.black {
+  order: 2;
+}
+
+.js-cb-framing-swatch-container.set-order.white {
   order: 1;
 }
 
-.js-cb-framing-swatch-container.print-only {
-  order: 0;
+.js-cb-framing-swatch-container.set-order.natural {
+  order: 3;
+}
+
+.js-cb-framing-swatch-container.set-order.blue {
+  order: 4;
 }
 
 /* Cuatom variants ('Pillow Types') */
