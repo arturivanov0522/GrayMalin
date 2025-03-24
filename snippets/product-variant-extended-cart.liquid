@@ -96,7 +96,7 @@
               {% endif %}
             {% else %}
               {% unless option.name == 'Print Size' %}
-                <span class="option-title">{{ product.selected_or_first_available_variant.option2 }}</span>
+                <span class="option-title">{{ first_variant_option2.title }}</span>
               {% else %}
                 {% unless product.type == 'general' %}
                   <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">SIZING & MORE</a>
