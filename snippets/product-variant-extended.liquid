@@ -37,6 +37,7 @@
     {%- assign product_options_reversed = product.options_with_values | reverse -%}
 
     {% assign first_variant_option2 = product.selected_or_first_available_variant.option2 %}
+    {{first_variant_option2.title}}
     {% if settings.enable_frame_default_selected %}
       {% for var in product.variants %}
         {% if var.title contains 'White' %}
