@@ -978,6 +978,11 @@ class VariantSelects extends HTMLElement {
     console.log('debug this', this);
     this.updateSelectedOptionValue();
 
+    const ga_variant_title_input = document.getElementById('ga-variant-name')
+    if(ga_variant_title_input){
+      ga_variant_title_input.value = this.currentVariant.title;
+    }
+
     // Begin: The following code is responsible for setting the scroll position of Frames & Sizes panel to the image that correlates to the size user currently has selected.
     const currentSizeSelected = 'size-'+this.currentVariant.option1;
     const targetElement = document.getElementById(currentSizeSelected);
