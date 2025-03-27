@@ -92,6 +92,8 @@
           class="product-variant-id"
         >
 
+        <input type="hidden" name="variant_name" value="{{ first_variant.title }}" id="ga-variant-name" />
+
         {%- if gift_card_recipient_feature_active -%}
           {%- render 'gift-card-recipient-form', product: product, form: form, section: section -%}
 
@@ -169,6 +171,78 @@
         {% if no_frame_variant != blank %}
           <input id="no_frame_price" type="hidden" name="properties[__no_frame_price]" value="{{ no_frame_variant.price }}">
         {% endif %}
+
+        {% assign eligible_customer = true %}
+        {% if settings.need_customer_tag %}
+          {% assign eligible_customer = false %}
+        {% endif %}
+        {% if customer.tags contains settings.discount_customer_tag1 %}
+          {% assign eligible_customer = true %}
+        {% endif %}
+        {% if customer.tags contains settings.discount_customer_tag2 %}
+          {% assign eligible_customer = true %}
+        {% endif %}
+        {% if customer.tags contains settings.discount_customer_tag3 %}
+          
+          {% assign eligible_customer = true %}
+        {% endif %}
+        {% if customer.tags contains settings.discount_customer_tag4 %}
+          {% assign eligible_customer = true %}
+        {% endif %}
+        {% if customer.tags contains settings.discount_customer_tag5 %}
+          {% assign eligible_customer = true %}
+        {% endif %}
+
+        {% assign eligible_frame = false %}
+        {% if settings.allow_all_frame %}
+          {% assign eligible_frame = true %}
+        {% endif %}
+        {%- if product.selected_or_first_available_variant.option1 == 'Black'
+          or product.selected_or_first_available_variant.option2 == 'Black'
+        -%}
+          {% if settings.allow_black_frame %}
+            {% assign eligible_frame = true %}
+          {%endif %}
+        {% endif %}
+        {%- if product.selected_or_first_available_variant.option1 == 'White'
+          or product.selected_or_first_available_variant.option2 == 'White'
+        -%}
+          {% if settings.allow_white_frame %}
+            {% assign eligible_frame = true %}
+          {%endif %}
+        {% endif %}
+        {%- if product.selected_or_first_available_variant.option1 == 'Natural'
+          or product.selected_or_first_available_variant.option2 == 'Natural'
+        -%}        
+          {% if settings.allow_natural_frame %}
+            {% assign eligible_frame = true %}
+          {%endif %}
+        {% endif %}
+        {%- if product.selected_or_first_available_variant.option1 == 'Blue'
+          or product.selected_or_first_available_variant.option2 == 'Blue'
+        -%}
+          {% if settings.allow_blue_frame %}
+            {% assign eligible_frame = true %}
+          {%endif %}
+        {% endif %}
+
+        {%  assign allow_editions = false %}
+        {% if product.tags contains 'Product | Limited' and settings.allow_limited_editions %}
+          {% assign allow_editions = true %}
+        {% endif %}
+        {% unless product.tags contains 'Product | Limited' %}
+          {% if settings.allow_standard_editions %}
+            {% assign allow_editions = true %}
+          {% endif %}
+        {% endunless %}
+
+        {% if eligible_customer and eligible_frame and allow_editions %}
+          <input id="no_frame_eligible" type="hidden" name="properties[__no_frame_eligible]" value="Yes">
+        {% else %}
+          <input id="no_frame_eligible" type="hidden" name="properties[__no_frame_eligible]" value="No">
+        {% endif %}
+
+
 
         {%- if product.selected_or_first_available_variant.option1 == 'Print Only'
           or product.selected_or_first_available_variant.option2 == 'Print Only'
