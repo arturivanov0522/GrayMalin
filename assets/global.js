@@ -978,11 +978,6 @@ class VariantSelects extends HTMLElement {
     console.log('debug this', this);
     this.updateSelectedOptionValue();
 
-    const ga_variant_title_input = document.getElementById('ga-variant-name')
-    if(ga_variant_title_input){
-      ga_variant_title_input.value = this.currentVariant.title;
-    }
-
     // Begin: The following code is responsible for setting the scroll position of Frames & Sizes panel to the image that correlates to the size user currently has selected.
     const currentSizeSelected = 'size-'+this.currentVariant.option1;
     const targetElement = document.getElementById(currentSizeSelected);
@@ -1120,7 +1115,13 @@ class VariantSelects extends HTMLElement {
     );
     productForms.forEach((productForm) => {
       const input = productForm.querySelector('input[name="id"]');
+      const inputName = productForm.querySelector('input[name="variant_name"]');
+      const inputSku = productForm.querySelector('input[name="sku"]');
+      const inputPrice = productForm.querySelector('input[name="price"]');      
       input.value = this.currentVariant.id;
+      inputName.value = this.currentVariant.title;
+      inputSku.value = this.currentVariant.sku;
+      inputPrice.value = this.currentVariant.price;
       input.dispatchEvent(new Event('change', { bubbles: true }));
     });
   }
