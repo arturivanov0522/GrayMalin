@@ -557,56 +557,7 @@
 
     {{ 'sso.js' | asset_url | script_tag | replace: 'src', 'defer src' }}
 
-    {% if template contains 'product' %}
-      <script>
-        document.addEventListener('DOMContentLoaded', function () {
-          function getShopifyClientId() {
-            const match = document.cookie.match(/(?:^|; )_shopify_y=([^;]*)/);
-            return match ? decodeURIComponent(match[1]) : null;
-          }
-          const shopifyClientId = getShopifyClientId();
 
-          // Select all Add to Cart buttons inside forms that post to /cart/add
-          const addToCartButtons = document.querySelectorAll('form[action^="/cart/add"] button[type="submit"]');
-
-          addToCartButtons.forEach(function (button) {
-            button.addEventListener('click', function () {
-              // Find the parent form to get the product data
-              const form = button.closest('form');
-              const quantityInput = form.querySelector('input[name="quantity"]');
-              const variantInput = form.querySelector('input[name="id"]');
-              const variantTitle = form.querySelector('input[name="variant_name"]');
-              const timestamp = new Date().toISOString(); // ISO format for clarity
-              const currentUrl = window.location.href;
-
-              // Push to dataLayer
-              window.dataLayer = window.dataLayer || [];
-
-              window.dataLayer.push({
-                event: 'add_to_cart',
-                ecommerce: {
-                  currency: '{{ shop.currency }}',
-                  value: {{ product.price | money_without_currency | remove: ',' }},
-                  items: [{
-                    item_id: variantInput ? variantInput.value : '{{ product.id }}',
-                    item_name: '{{ product.title | escape }}',
-                    item_brand: '{{ product.vendor | escape }}',
-                    item_variant: variantTitle.value,
-                    price: {{ product.price | money_without_currency | remove: ',' }},
-                    quantity: quantityInput ? parseInt(quantityInput.value, 10) : 1
-                  }],
-                  timestamp: timestamp,
-                  client_id: shopifyClientId,
-                  url: currentUrl,
-                  price: {{ product.price | money_without_currency | remove: ',' }},
-                  product_title: '{{ product.title | escape }}',
-                }
-              });
-            });
-          });
-        });
-      </script>
-    {% endif %}
 
   </body>
 </html>
