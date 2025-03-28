@@ -92,6 +92,26 @@
           class="product-variant-id"
         >
 
+        <input
+          type="hidden"
+          name="sku"
+          value="{{ first_variant.sku }}"
+          {% if first_variant.available == false or quantity_rule_soldout %}
+            disabled
+          {% endif %}
+        > 
+
+        <input
+          type="hidden"
+          name="price"
+          value="{{ first_variant.price }}"
+          {% if first_variant.available == false or quantity_rule_soldout %}
+            disabled
+          {% endif %}
+        > 
+
+        <input type="hidden" name="variant_name" value="{{ first_variant.title }}" id="ga-variant-name" />
+
         {%- if gift_card_recipient_feature_active -%}
           {%- render 'gift-card-recipient-form', product: product, form: form, section: section -%}
 
@@ -295,6 +315,7 @@
             %}
               disabled
             {% endif %}
+            onClick="gaAddToCartEvent(this);"
           >
             <svg
               class="w-5 h-5 mb-1 stroke-1 current-color"
@@ -404,3 +425,50 @@
     <script src="{{ 'pickup-availability.js' | asset_url }}" defer="defer"></script>
   {%- endif -%}
 </div>
+
+{% comment %} GA add_to_cart event {% endcomment %}
+<script>
+  function gaAddToCartEvent($this){
+    
+    function getShopifyClientId() {
+      const match = document.cookie.match(/(?:^|; )_shopify_y=([^;]*)/);
+      return match ? decodeURIComponent(match[1]) : null;
+    }
+
+    const shopifyClientId = getShopifyClientId();
+    const form = $this.closest('form');
+    const quantityInput = form.querySelector('input[name="quantity"]');
+    const variantInput = form.querySelector('input[name="id"]');
+    const variantSku = form.querySelector('input[name="sku"]');
+    const variantTitle = form.querySelector('input[name="variant_name"]');
+    const variantPrice = form.querySelector('input[name="price"]');
+    const timestamp = new Date().toISOString(); // ISO format for clarity
+    const currentUrl = window.location.href;
+    const cleanedPrice = variantPrice.value.replace(/00+$/, ''); // Remove trailing '00', '0000', etc.
+    const priceNumber = Number(cleanedPrice);
+
+    // Push to dataLayer
+    window.dataLayer = window.dataLayer || [];
+
+    window.dataLayer.push({
+      event: 'add_to_cart',
+      ecommerce: {
+        currency: '{{ shop.currency }}',
+        value: priceNumber ? priceNumber : "{{ first_variant.price | remove: '.00' }}",
+        items: [{
+          item_id: variantSku ? variantSku.value : '{{ first_variant.sku }}',
+          item_name: '{{ product.title | escape }}',
+          item_brand: '{{ product.vendor | escape }}',
+          item_variant: variantTitle.value,
+          price: priceNumber ? priceNumber : "{{ first_variant.price | remove: '.00' }}",
+          quantity: quantityInput ? parseInt(quantityInput.value, 10) : 1
+        }],
+        timestamp: timestamp,
+        client_id: shopifyClientId,
+        url: currentUrl,
+        price: priceNumber ? priceNumber : "{{ first_variant.price | remove: '.00' }}",
+        product_title: '{{ product.title | escape }}',
+      }
+    });
+  }
+</script>
