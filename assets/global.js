@@ -1107,9 +1107,16 @@ class VariantSelects extends HTMLElement {
     const productForms = document.querySelectorAll(
       `#product-form-${this.dataset.section}, #product-form-installment-${this.dataset.section}`
     );
+
     productForms.forEach((productForm) => {
       const input = productForm.querySelector('input[name="id"]');
+      const inputName = productForm.querySelector('input[name="variant_name"]');
+      const inputSku = productForm.querySelector('input[name="sku"]');
+      const inputPrice = productForm.querySelector('input[name="price"]');
       input.value = this.currentVariant.id;
+      inputName.value = this.currentVariant.title;
+      inputSku.value = this.currentVariant.sku;
+      inputPrice.value = this.currentVariant.price;
       input.dispatchEvent(new Event('change', { bubbles: true }));
     });
   }
