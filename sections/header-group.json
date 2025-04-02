@@ -34,7 +34,7 @@
           "type": "announcement",
           "settings": {
             "text": "<p>TODAY: FREE FRAMING & SHIPPING</p>",
-            "link": "https://graymalin.com/collections/explore"
+            "link": ""
           }
         },
         "announcement_VpLaMe": {
@@ -156,47 +156,18 @@
         "enable_country_selector": false,
         "enable_language_selector": false,
         "mobile_logo_position": "center",
-        "secondary_announcement_bar_checkbox": false,
+        "secondary_announcement_bar_checkbox": true,
         "secondary_announcement_bar_bg_color": "#e8eef0",
-        "secondary_announcement_bar_text": "Last Chance For Gift With Purchase",
-        "secondary_announcement_bar_link": "shopify://collections/most-popular",
+        "secondary_announcement_bar_text": "GIFT WITH FIRST 100 ART PURCHASES",
+        "secondary_announcement_bar_link": "https://graymalin.com/collections/explore",
         "margin_bottom": 0,
         "padding_top": 0,
         "padding_bottom": 0
-      }
-    },
-    "secondary_announcement_bar_pC7HKL": {
-      "type": "secondary-announcement-bar",
-      "blocks": {
-        "announcement_wjLxAb": {
-          "type": "announcement",
-          "settings": {
-            "text": "<p>GIFT WITH FIRST 100 ART PURCHASES</p>",
-            "link": "https://graymalin.com/collections/explore"
-          }
-        }
-      },
-      "block_order": [
-        "announcement_wjLxAb"
-      ],
-      "settings": {
-        "announcement_bar_enable": false,
-        "announcement_bar_type": "general",
-        "announcement_bar_background": "color",
-        "color": "#e8eef0",
-        "color_scheme": "",
-        "show_line_separator": true,
-        "show_social": false,
-        "auto_rotate": false,
-        "change_slides_speed": 5,
-        "enable_country_selector": false,
-        "enable_language_selector": false
       }
     }
   },
   "order": [
     "announcement-bar",
-    "header",
-    "secondary_announcement_bar_pC7HKL"
+    "header"
   ]
 }
