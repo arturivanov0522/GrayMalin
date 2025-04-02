@@ -37,6 +37,14 @@
             "link": "https://graymalin.com/collections/explore"
           }
         },
+        "announcement_VpLaMe": {
+          "type": "announcement",
+          "disabled": true,
+          "settings": {
+            "text": "<p>Welcome to our store</p>",
+            "link": ""
+          }
+        },
         "announcement_7gWH8j": {
           "type": "announcement",
           "disabled": true,
@@ -50,6 +58,7 @@
         "announcement_UyHyHk",
         "announcement_YjYFhP",
         "announcement-bar-0",
+        "announcement_VpLaMe",
         "announcement_7gWH8j"
       ],
       "settings": {
@@ -155,10 +164,39 @@
         "padding_top": 0,
         "padding_bottom": 0
       }
+    },
+    "secondary_announcement_bar_pC7HKL": {
+      "type": "secondary-announcement-bar",
+      "blocks": {
+        "announcement_wjLxAb": {
+          "type": "announcement",
+          "settings": {
+            "text": "<p>GIFT WITH FIRST 100 ART PURCHASES</p>",
+            "link": "https://graymalin.com/collections/explore"
+          }
+        }
+      },
+      "block_order": [
+        "announcement_wjLxAb"
+      ],
+      "settings": {
+        "announcement_bar_enable": false,
+        "announcement_bar_type": "general",
+        "announcement_bar_background": "color",
+        "color": "#e8eef0",
+        "color_scheme": "",
+        "show_line_separator": true,
+        "show_social": false,
+        "auto_rotate": false,
+        "change_slides_speed": 5,
+        "enable_country_selector": false,
+        "enable_language_selector": false
+      }
     }
   },
   "order": [
     "announcement-bar",
-    "header"
+    "header",
+    "secondary_announcement_bar_pC7HKL"
   ]
 }
