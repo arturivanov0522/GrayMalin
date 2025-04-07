@@ -1,0 +1,109 @@
+{% comment %}
+  Renders product variant-picker
+
+  Accepts:
+  - product: {Object} product object.
+  - block: {Object} passing the block information.
+  - product_form_id: {String} Id of the product form to which the variant picker is associated.
+  - update_url: {Boolean} whether or not to update url when changing variants. If false, the url isn't updated. Default: true (optional).
+  Usage:
+  {% render 'product-variant-picker', product: product, block: block, product_form_id: product_form_id %}
+{% endcomment %}
+
+{%- assign product_limited = false -%}
+{%- if product.tags contains 'Product | Limited' -%}
+  {%- assign product_limited = true -%}
+{%- endif -%}
+
+{%- unless product.has_only_default_variant -%}
+  <variant-radios
+    id="variant-radios-cart-drawer"
+    class="no-js-hidden"
+    data-section="cart-drawer"
+    data-url="{{ product.url }}"
+    {% if update_url == false %}
+      data-update-url="false"
+    {% endif %}
+    {{ block.shopify_attributes }}
+    style="display: flex;flex-flow: column-reverse;"
+  >
+    {%- for option in product.options_with_values -%}
+      <fieldset class="js product-form__input option-container option-{{ option.name | replace: ' ', '-' | downcase }} {% if clothing %}clothing{% endif %}">
+        {%- assign opt_name = option.name -%}
+        {%- if option.name == 'Framing' -%}            
+          {%- if product.selected_or_first_available_variant.option1 == 'Print Only'
+            or product.selected_or_first_available_variant.option2 == 'Print Only'
+            or product.selected_or_first_available_variant.option3 == 'Print Only'
+          -%}
+            {%- assign opt_name = 'CHOOSE PRINT SIZE' -%}
+          {%- else -%}
+            {%- assign opt_name = 'CHOOSE PRINT SIZE' -%}
+          {%- endif -%}
+        {% endif %}
+        <div class="option-color-label">
+          <legend class="form__label">Choose {{ opt_name }}:</legend>
+          {% unless clothing %}
+            <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">SIZING & MORE</a>
+          {% endunless %}
+        </div>
+        {% render 'product-options-alternate-cart', product: product, option: option, block: block, clothing: clothing %}
+      </fieldset>
+    {%- endfor -%}
+    <script type="application/json">
+      {{ product.variants | json }}
+    </script>
+  </variant-radios>
+{%- endunless -%}
+
+<noscript class="product-form__noscript-wrapper-cart-drawer">
+  <div class="product-form__input{% if product.has_only_default_variant %} hidden{% endif %}">
+    <label class="form__label" for="Variants-cart-drawer">
+      {{- 'products.product.product_variants' | t -}}
+    </label>
+    <div class="select">
+      <select
+        name="id"
+        id="Variants-cart-drawer"
+        class="select__select"
+        form="{{ product_form_id }}"
+      >
+        {%- for variant in product.variants -%}
+          <option
+            {% if variant == product.selected_or_first_available_variant %}
+              selected="selected"
+            {% endif %}
+            {% if variant.available == false %}
+              disabled
+            {% endif %}
+            value="{{ variant.id }}"
+          >
+            {%- liquid
+              echo variant.title
+              echo variant.price | money | strip_html | prepend: ' - '
+              if variant.available == false
+                echo 'products.product.sold_out' | t | prepend: ' - '
+              endif
+              if variant.quantity_rule.increment > 1
+                echo 'products.product.quantity.multiples_of' | t: quantity: variant.quantity_rule.increment | prepend: ' - '
+              endif
+              if variant.quantity_rule.min > 1
+                echo 'products.product.quantity.minimum_of' | t: quantity: variant.quantity_rule.min | prepend: ' - '
+              endif
+              if variant.quantity_rule.max != null
+                echo 'products.product.quantity.maximum_of' | t: quantity: variant.quantity_rule.max | prepend: ' - '
+              endif
+              # TODO: enable theme-check once `item_count_for_variant` is accepted as valid filter
+              # theme-check-disable
+              assign cart_quantity = cart | item_count_for_variant: variant.id
+              # theme-check-enable
+              if cart_quantity > 0
+                echo 'products.product.quantity.in_cart_html' | t: quantity: cart_quantity | prepend: ' - '
+              endif
+            -%}
+          </option>
+        {%- endfor -%}
+      </select>
+      {% render 'icon-caret' %}
+    </div>
+  </div>
+</noscript>
