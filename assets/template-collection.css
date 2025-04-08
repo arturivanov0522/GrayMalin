@@ -74,10 +74,14 @@
   }
 
   .collection .slider--tablet.product-grid .slider__slide {
-  flex: 0 0 auto;
-  scroll-snap-align: center;
-  margin: 0 10px; /* Spacing between slides */
-  width: 70vw; /* Adjust width to allow peeking */
+    flex: 0 0 auto;
+    scroll-snap-align: center;
+    margin: 0 10px; /* Spacing between slides */
+    width: 70vw; /* Adjust width to allow peeking */
+  }
+
+  .collection .slider--tablet.product-grid .slider__slide .cb-product-card.product-vertical .card__media .media img {
+    width: 100%;
   }
 
 
