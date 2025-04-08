@@ -68,34 +68,16 @@
     overflow-x: auto;
     scroll-behavior: smooth;
     padding: 0 4vw; /* Adjust for peek size */
-    scroll-padding: 0 10vw; /* Required for scroll snapping to account for padding */
     scroll-padding-left: 0;
     column-gap: 0!important;
     row-gap: 0!important;
-    gap: 1rem; /* Optional space between slides */
-
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: 10%; /* Ensures centered snap respects padding */
-    padding-inline: 10%; /* Creates peek space on both ends */
-    scroll-behavior: smooth;
-    gap: 1rem;
   }
 
   .collection .slider--tablet.product-grid .slider__slide {
     flex: 0 0 auto;
     scroll-snap-align: center;
     margin: 0 10px; /* Spacing between slides */
-    /* width: 70vw; */
-
-    flex: 0 0 80vw; /* Each slide is 80% of viewport width */
-    
-
-    flex: 0 0 80%; /* Smaller than 100% to allow peeks */
-    scroll-snap-align: center;
-    scroll-snap-stop: always; /* Optional for stronger snap */    
-
+    width: 70vw; /* Adjust width to allow peeking */
   }
 
   .collection .slider--tablet.product-grid .slider__slide .cb-product-card.product-vertical .card__media .media img {
