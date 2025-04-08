@@ -68,9 +68,11 @@
     overflow-x: auto;
     scroll-behavior: smooth;
     padding: 0 4vw; /* Adjust for peek size */
+    scroll-padding: 0 10vw; /* Required for scroll snapping to account for padding */
     scroll-padding-left: 0;
     column-gap: 0!important;
     row-gap: 0!important;
+    gap: 1rem; /* Optional space between slides */
   }
 
   .collection .slider--tablet.product-grid .slider__slide {
@@ -78,6 +80,10 @@
     scroll-snap-align: center;
     margin: 0 10px; /* Spacing between slides */
     width: 70vw; /* Adjust width to allow peeking */
+
+    flex: 0 0 80vw; /* Each slide is 80% of viewport width */
+    
+
   }
 
   .collection .slider--tablet.product-grid .slider__slide .cb-product-card.product-vertical .card__media .media img {
