@@ -200,7 +200,8 @@
                           {% else %}
                             {{ product.title }} by Gray Malin
                           {% endif %}
-                        {% else  %}
+                        {% else %}
+                        here it is
                           {{ image.alt | escape }}
                         {% endif %}"
                       class="{% if is_final_sale %}final-sale {% if is_vertical %}vertical-final-sale{% endif %}{% endif %} motion-reduce{% if section.settings.image_zoom %} zoom--enabled{% endif %}"
