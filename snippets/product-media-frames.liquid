@@ -176,6 +176,7 @@
             {%- endunless -%}
           {%- endfor -%}
       {% else %}
+      its here
         {%- for image in product.selected_or_first_available_variant.metafields.custom.image_gallery.value -%}
           <div class="other">
             <div class="card card--standard card--media">
