@@ -85,7 +85,7 @@
   data-desktop-layout="{{ section.settings.gallery_layout }}"
 >
   <!-- Main slider -->
-  <div class="main-product-gallery pswp-gallery hey" id="zoom-gallery">
+  <div class="main-product-gallery pswp-gallery" id="zoom-gallery">
     {% if template.suffix == 'alternate' %}
       {% if is_clothing %}
           <div
@@ -208,6 +208,7 @@
         {%- endfor -%}
       {% endif %}
     {% else %}
+    herer itis
       {%- if product.images.size > 0 -%}
         {%- unless is_framing -%}
         
