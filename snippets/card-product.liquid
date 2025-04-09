@@ -77,7 +77,7 @@
     {% endif %}
   {% endif %}
 
-  <div class="geki card-wrapper cb-product-card product-card-wrapper underline-links-hover {% if is_private %} private {% endif %} {% if vertical_image %}product-vertical vertical-type-{{ arrangement }} {% else %}horizontal-type-{{ arrangement }} {% endif %} ">
+  <div class="card-wrapper cb-product-card product-card-wrapper underline-links-hover {% if is_private %} private {% endif %} {% if vertical_image %}product-vertical vertical-type-{{ arrangement }} {% else %}horizontal-type-{{ arrangement }} {% endif %} ">
     <div
       class="
         card card--{{ settings.card_style }}
@@ -125,6 +125,7 @@
                       {%- endunless -%}
 
                       {%- if insert -%}
+                      ALT: {{card_image.alt }}
                         <img
                           srcset="
                             {%- if card_image.width >= 165 -%}{{ card_image | image_url: width: 365 }} 165w,{%- endif -%}
