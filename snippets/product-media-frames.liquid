@@ -308,7 +308,7 @@
                           data-caption="{{ product.title }}"
                         >
                       {% endif %}
-                      {{ image }}
+                      {{ image.alt }}
                         <img
                           srcset="
                             {%- if image.width >= 165 -%}{{ image | image_url: width: 165 }} 165w,{%- endif -%}
