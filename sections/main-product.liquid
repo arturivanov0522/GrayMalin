@@ -1481,11 +1481,11 @@
             }{% unless forloop.last %},{% endunless %}
           {%- endfor -%}
         ],
-        {% if product.metafields.reviews.rating_count and product.metafields.reviews.rating_value %}
+        {% if product.metafields.yotpo.reviews_count and product.metafields.yotpo.reviews_average %}
           "aggregateRating": {
             "@type": "AggregateRating",
-            "ratingValue": "{{ product.metafields.reviews.rating_value }}",
-            "reviewCount": "{{ product.metafields.reviews.rating_count }}"
+            "ratingValue": "{{ product.metafields.yotpo.reviews_average }}",
+            "reviewCount": "{{ product.metafields.yotpo.reviews_count }}"
           }
         {% endif %}        
       }
