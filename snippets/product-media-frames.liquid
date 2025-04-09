@@ -86,8 +86,8 @@
 >
   <!-- Main slider -->
   <div class="main-product-gallery pswp-gallery" id="zoom-gallery">
-  {{ template.suffix}}
     {% if template.suffix == 'alternate' %}
+    {{ is_clothing}}
       {% if is_clothing %}
           <div
             class="main-view slide-main {{product.type | handleize}}"
