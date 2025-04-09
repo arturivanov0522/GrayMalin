@@ -75,8 +75,6 @@
   endif   
 -%}
 
-{{ product.type}}
-
 <media-gallery
   id="MediaGallery-{{ section.id }}{{ id_append }}"
   role="region"
@@ -84,7 +82,6 @@
   aria-label="{{ 'products.product.media.gallery_viewer' | t }}"
   data-desktop-layout="{{ section.settings.gallery_layout }}"
 >
-
   <!-- Main slider -->
   <div class="main-product-gallery pswp-gallery" id="zoom-gallery">
     {% if template.suffix == 'alternate' %}
