@@ -1466,18 +1466,18 @@
             "reviewCount": "{{ product.metafields.yotpo.reviews_count }}"
           },
         {% endif %}
-"review": {
-  "@type": "Review",
-  "reviewRating": {
-    "@type": "Rating",
-    "ratingValue": "{{ product.metafields.yotpo.latest_rating }}",
-    "bestRating": "5"
-  },
-  "author": {
-    "@type": "Person",
-    "name": "{{ product.metafields.yotpo.latest_reviewer }}"
-  }
-}        
+        "review": {
+          "@type": "Review",
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": "{{ product.metafields.yotpo.latest_rating }}",
+            "bestRating": "5"
+          },
+          "author": {
+            "@type": "Person",
+            "name": "{{ product.metafields.yotpo.latest_reviewer }}"
+          }
+        },
         "offers": [
           {%- for variant in product.variants -%}
             {
