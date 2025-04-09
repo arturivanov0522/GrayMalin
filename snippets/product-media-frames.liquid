@@ -402,6 +402,7 @@
 
                           alt="
                             {% if product.type == 'photography' %}
+                            hello
                               {% if image.alt == product.title %}Photography by Gray Malin of {{ product.title }}{% elsif image.alt %}{{ image.alt | escape }}{% endif %}
                             {% else %}
                               {% if image.alt == product.title %}{{ product.title }} by Gray Malin{% elsif image.alt %}{{ image.alt | escape }}{% endif %}
