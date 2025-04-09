@@ -1485,7 +1485,8 @@
               "availability" : "http://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}",
               "price" : {{ variant.price | divided_by: 100.00 | json }},
               "priceCurrency" : {{ cart.currency.iso_code | json }},
-              "url" : {{ request.origin | append: variant.url | json }}
+              "url" : {{ request.origin | append: variant.url | json }},
+              "priceValidUntil": "2025-09-01"
             }{% unless forloop.last %},{% endunless %}
           {%- endfor -%}
         ]
