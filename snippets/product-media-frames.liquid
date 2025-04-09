@@ -86,6 +86,7 @@
 >
   <!-- Main slider -->
   <div class="main-product-gallery pswp-gallery" id="zoom-gallery">
+  {{ template.suffix}}
     {% if template.suffix == 'alternate' %}
       {% if is_clothing %}
           <div
@@ -176,7 +177,6 @@
             {%- endunless -%}
           {%- endfor -%}
       {% else %}
-      its here
         {%- for image in product.selected_or_first_available_variant.metafields.custom.image_gallery.value -%}
           <div class="other">
             <div class="card card--standard card--media">
