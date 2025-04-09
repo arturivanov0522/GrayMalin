@@ -138,7 +138,17 @@
                           "
                           src="{{ card_image | image_url: width: 1066 }}"
                           sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
-                          alt="{{ card_image.alt | escape | prepend: 'Product image for '}}"
+                          alt="
+                            {% if card_image.alt == card_product.title %}
+                              {% if card_product.type == 'photography' %}
+                                Photography by Gray Malin of {{ card_product.title }}
+                              {% else %}
+                                {{ card_product.title }} by Gray Malin
+                              {% endif %}
+                            {% elsif card_image.alt %}
+                              {{ card_image.alt | escape }}
+                            {% endif %}
+                          "
                           class="motion-reduce"
                           {% unless lazy_load == false %}
                             loading="lazy"
@@ -175,7 +185,17 @@
                       "
                       src="{{ card_image | image_url: width: 1066 }}"
                       sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
-                      alt="{{ card_image.alt | escape }}"
+                      alt="
+                        {% if card_image.alt == card_product.title %}
+                          {% if card_product.type == 'photography' %}
+                            Photography by Gray Malin of {{ card_product.title }}
+                          {% else %}
+                            {{ card_product.title }} by Gray Malin
+                          {% endif %}
+                        {% elsif card_image.alt %}
+                          {{ card_image.alt | escape }}
+                        {% endif %}
+                      "
                       class="motion-reduce"
                       {% unless lazy_load == false %}
                         loading="lazy"
@@ -208,7 +228,17 @@
                       "
                       src="{{ card_image | image_url: width: 1066 }}"
                       sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
-                      alt="{{ card_image.alt | escape }}"
+                      alt="
+                        {% if card_image.alt == card_product.title %}
+                          {% if card_product.type == 'photography' %}
+                            Photography by Gray Malin of {{ card_product.title }}
+                          {% else %}
+                            {{ card_product.title }} by Gray Malin
+                          {% endif %}
+                        {% elsif card_image.alt %}
+                          {{ card_image.alt | escape }}
+                        {% endif %}
+                      "                      
                       class="motion-reduce"
                       {% unless lazy_load == false %}
                         loading="lazy"
