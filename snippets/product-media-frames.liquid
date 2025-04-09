@@ -326,7 +326,6 @@
                             {% else %}
                               {% if image.alt == product.title %}{{ product.title }} by Gray Malin{% elsif image.alt %}{{ image.alt | escape }}{% endif %}
                             {% endif %}
-                            
                           "
                           class="motion-reduce{% if section.settings.image_zoom %} zoom--enabled{% endif %}"
                           loading="lazy"
