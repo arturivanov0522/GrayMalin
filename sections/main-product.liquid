@@ -1482,13 +1482,13 @@
             }{% unless forloop.last %},{% endunless %}
           {%- endfor -%}
         ],
-        {% if product.metafields.yotpo.reviews_count and product.metafields.yotpo.reviews_average %}
+        
           "aggregateRating": {
             "@type": "AggregateRating",
             "ratingValue": "{{ product.metafields.yotpo.reviews_average }}",
             "reviewCount": "{{ product.metafields.yotpo.reviews_count }}"
           }
-        {% endif %}        
+        {% if product.metafields.yotpo.reviews_count and product.metafields.yotpo.reviews_average %}{% endif %}        
       }
     </script>
 
