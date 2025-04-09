@@ -193,16 +193,7 @@
                       "
                       src="{{ image | image_url: width: image.width }}"
                       sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
-                      alt="
-                        {% if image.alt %}
-                          {{ image.alt | escape }}
-                        {% else %}
-                          {% if handleizedProductType == 'photography' %}
-                            Photography by Gray Malin of {{ product.title }}
-                          {% else %}
-                            {{ product.title }} by Gray Malin
-                          {% endif %}
-                        {% endif %}"
+                      alt="{% if image.alt %}{{ image.alt | escape }}{% else %}{% if handleizedProductType == 'photography' %}Photography by Gray Malin of {{ product.title }}{% else %}{{ product.title }} by Gray Malin{% endif %}{% endif %}"
                       class="{% if is_final_sale %}final-sale {% if is_vertical %}vertical-final-sale{% endif %}{% endif %} motion-reduce{% if section.settings.image_zoom %} zoom--enabled{% endif %}"
                       loading="lazy"
                       width="{{ image.width }}"
@@ -507,7 +498,7 @@
                         "
                         src="{{ image | image_url: width: 533 }}"
                         sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
-                        alt="{% if image.alt == product.title %}{% if handleizedProductType == 'photography' %}Photography by Gray Malin of {{ product.title }}{% else %}{{ product.title }} by Gray Malin{% endif %}{% elsif image.alt %}{{ image.alt | escape }}{% endif %}"
+                        alt="{% if image.alt %}{{ image.alt | escape }}{% else %}{% if handleizedProductType == 'photography' %}Photography by Gray Malin of {{ product.title }}{% else %}{{ product.title }} by Gray Malin{% endif %}{% endif %}"
                         class="motion-reduce"
                         loading="lazy"
                         width="{{ image.width }}"
