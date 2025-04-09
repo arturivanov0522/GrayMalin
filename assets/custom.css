@@ -6020,7 +6020,13 @@ body:has(.variant_picer-container.active) .section-header.shopify-section-group-
 
 .template-alternate .variant_picer-container {
   margin-bottom: -10px !important;
-  margin-top: 40px !important;
+  margin-top: 32px !important;
+}
+
+@media screen and (max-width:767px) {
+  .template-alternate .variant_picer-container {
+    margin-top: 5px !important;
+  }
 }
 
 .template-alternate .product-form__input input[type=radio]:checked+label {
@@ -9941,6 +9947,16 @@ product-info .first-edition-indicator {
 
 .product__info-wrapper product-info variant-radios {
   margin-top: 32px !important;
+}
+
+.template-alternate .product__info-wrapper product-info variant-radios {
+  margin-top: 32px !important;
+}
+
+@media screen and (max-width:767px) {
+  .template-alternate .product__info-wrapper product-info variant-radios {
+    margin-top: 5px !important;
+  }  
 }
 
 .js-cb-framing-swatch-container .option-title {
