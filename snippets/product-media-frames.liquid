@@ -86,6 +86,7 @@
   <!-- Main slider -->
   <div class="main-product-gallery pswp-gallery" id="zoom-gallery">
     {% if template.suffix == 'alternate' %}
+    here is is
       {% if is_clothing %}
           <div
             class="main-view slide-main {{product.type | handleize}}"
@@ -320,7 +321,14 @@
                           "
                           src="{{ image | image_url: width: image.width }}"
                           sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130}}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
-                          alt="{% if image.alt == product.title %}Photography by Gray Malin of {{ product.title }}{% elsif image.alt %}{{ image.alt | escape }}{% endif %}"
+                          alt="
+                            {% if product.type == 'photography' %}
+                              {% if image.alt == product.title %}Photography by Gray Malin of {{ product.title }}{% elsif image.alt %}{{ image.alt | escape }}{% endif %}
+                            {% else %}
+                              {% if image.alt == product.title %}{{ product.title }} by Gray Malin{% elsif image.alt %}{{ image.alt | escape }}{% endif %}
+                            {% endif %}
+                            
+                          "
                           class="motion-reduce{% if section.settings.image_zoom %} zoom--enabled{% endif %}"
                           loading="lazy"
                           width="{{ image.width }}"
