@@ -94,7 +94,7 @@
   {% assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' %}
 
   {% for pic in product.images %}
-    alt: {{ pic.alt }}
+    <div>ALT: {{ pic.alt }}</div>
   {% endfor %}
   
   <div class="full-width">
