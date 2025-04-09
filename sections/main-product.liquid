@@ -1459,6 +1459,11 @@
           "@type": "Brand",
           "name": {{ product.vendor | json }}
         },
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "{{ product.metafields.yotpo.reviews_average }}",
+            "reviewCount": "{{ product.metafields.yotpo.reviews_count }}"
+          },        
         "offers": [
           {%- for variant in product.variants -%}
             {
@@ -1481,13 +1486,9 @@
               "url" : {{ request.origin | append: variant.url | json }}
             }{% unless forloop.last %},{% endunless %}
           {%- endfor -%}
-        ],
+        ]
         
-          "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "{{ product.metafields.yotpo.reviews_average }}",
-            "reviewCount": "{{ product.metafields.yotpo.reviews_count }}"
-          }
+
         {% if product.metafields.yotpo.reviews_count and product.metafields.yotpo.reviews_average %}{% endif %}        
       }
     </script>
