@@ -125,7 +125,6 @@
                       {%- endunless -%}
 
                       {%- if insert -%}
-                      ALT: {{card_image.alt }}
                         <img
                           srcset="
                             {%- if card_image.width >= 165 -%}{{ card_image | image_url: width: 365 }} 165w,{%- endif -%}
