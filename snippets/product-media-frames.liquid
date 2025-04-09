@@ -266,8 +266,6 @@
                           src="{{ image | image_url: width: image.width }}"
                           sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
                           alt="{% if image.alt == product.title %}{{ product.title }} by Gray Malin{% elsif image.alt %}{{ image.alt | escape }}{% endif %}"
-                          alt="{{ image.alt | escape }}"
-                          class="motion-reduce"
                           class="motion-reduce{% if section.settings.image_zoom %} zoom--enabled{% endif %}"
                           loading="lazy"
                           width="{{ image.width }}"
