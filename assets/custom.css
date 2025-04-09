@@ -2398,6 +2398,10 @@ img.zoom-img {
   position: unset !important;
 }
 
+media-gallery.product__column-sticky {
+  display: block;
+}
+
 @media (max-width : 750px) {
   media-gallery.product__column-sticky {
     position: relative;
@@ -11256,8 +11260,6 @@ div.related-products-list-arrow-prev::after, div.related-products-list-arrow-nex
   align-items: center;
   gap: 4px;
   text-decoration: none;
-  justify-content: center;
-  width: 110px;
 }
 
 
