@@ -76,7 +76,7 @@
 
   assign handleizedProductType = product.type | handleize
 -%}
-{{ template}}
+
 <media-gallery
   id="MediaGallery-{{ section.id }}{{ id_append }}"
   role="region"
@@ -209,7 +209,7 @@
         {%- endfor -%}
       {% endif %}
     {% else %}
-
+I should be here
       {%- if product.images.size > 0 -%}
         {%- unless is_framing -%}
         
