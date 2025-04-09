@@ -1113,11 +1113,12 @@ class VariantSelects extends HTMLElement {
     const productForms = document.querySelectorAll(
       `#product-form-${this.dataset.section}, #product-form-installment-${this.dataset.section}`
     );
+
     productForms.forEach((productForm) => {
       const input = productForm.querySelector('input[name="id"]');
       const inputName = productForm.querySelector('input[name="variant_name"]');
       const inputSku = productForm.querySelector('input[name="sku"]');
-      const inputPrice = productForm.querySelector('input[name="price"]');      
+      const inputPrice = productForm.querySelector('input[name="price"]');
       input.value = this.currentVariant.id;
       inputName.value = this.currentVariant.title;
       inputSku.value = this.currentVariant.sku;
@@ -1329,6 +1330,12 @@ class VariantSelects extends HTMLElement {
         const noFramePriceSource = html.getElementById('no_frame_price');
         if(noFramePriceDestination && noFramePriceSource) {
           noFramePriceDestination.value = noFramePriceSource.value;
+        }
+
+        const noFrameEligibleDestination = document.querySelector(`[data-section="${ this.dataset.section }"] #no_frame_eligible`);
+        const noFrameEligibleSource = html.getElementById('no_frame_eligible');
+        if(noFrameEligibleDestination && noFrameEligibleSource) {
+          noFrameEligibleDestination.value = noFrameEligibleSource.value;
         }
 
         const cartUpdateBtnDestination = document.getElementsByClassName(`cart-update-product-btn`);
