@@ -1458,7 +1458,14 @@
         "brand": {
           "@type": "Brand",
           "name": {{ product.vendor | json }}
-        },      
+        },
+        {% if product.metafields.yotpo.reviews_count and product.metafields.yotpo.reviews_average %}
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "{{ product.metafields.yotpo.reviews_average }}",
+            "reviewCount": "{{ product.metafields.yotpo.reviews_count }}"
+          }
+        {% endif %},        
         "offers": [
           {%- for variant in product.variants -%}
             {
@@ -1481,14 +1488,7 @@
               "url" : {{ request.origin | append: variant.url | json }}
             }{% unless forloop.last %},{% endunless %}
           {%- endfor -%}
-        ],
-        {% if product.metafields.yotpo.reviews_count and product.metafields.yotpo.reviews_average %}
-          "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "{{ product.metafields.yotpo.reviews_average }}",
-            "reviewCount": "{{ product.metafields.yotpo.reviews_count }}"
-          }
-        {% endif %}
+        ]
       }
     </script>
 
