@@ -1,5 +1,13 @@
 <div class="drawer__upsell-mian-content product-frame" data-section="cart-drawer">
-    
+
+    {%- liquid
+      assign is_clothing = false
+      assign product_type_downcase = product.type | downcase
+      if product_type_downcase == 'clothing' or product_type_downcase == 'apparel'
+        assign is_clothing = true
+      endif
+    -%}
+
     <a href="#" class="drawer__upsell-back" onclick="this.closest('.drawer').classList.remove('active')">
         {% render 'icon-chevron-left' %}
         <span>BACK</span>
@@ -36,11 +44,20 @@
         {% render 'product-media-frames-cart', variant_images: variant_images %}
     </div>
     <div class="upsell-variant-options">
+      {% if is_clothing %}
+        {% render 'product-variant-alternate-cart',
+            product: product,
+            block: block,
+            product_form_id: 'product-form-cart-drawer',
+            clothing: is_clothing
+        %}
+      {% else %}
         {% render 'product-variant-extended-cart',
             product: product,
             block: block,
             product_form_id: 'product-form-cart-drawer'
         %}
+      {% endif %}
     </div>
     <div class="upsell-item-action">
         {%- render 'buy-buttons',

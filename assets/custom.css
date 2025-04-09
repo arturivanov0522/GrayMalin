@@ -469,6 +469,10 @@
   height: 91%;
 }
 
+.product .cb-product-card .main-product-gallery .card__media .media .zoom-wrap-anchor.clothing img {
+  height: 100%;
+}
+
 .product .cb-product-card.product-vertical .main-product-gallery .card__media .media .zoom-wrap-anchor img {
   position: absolute;
   height: 100%;
@@ -528,6 +532,20 @@
   width: 73%!important;
   display: block;
 }
+
+
+
+.clothing .zoom-wrap-anchor {
+  width: 100%!important;
+  height: 100%!important;
+}
+
+/* @media screen and (min-width:768px) {
+  .clothing .zoom-wrap-anchor {
+    width: 61.9%!important;
+    height: 80%!important;
+  }
+} */
 
 .zoom-wrap-anchor img {
   display:block;
@@ -755,7 +773,10 @@
 }
 
 .cb-product-card .card .card__inner.clothing {
-  aspect-ratio: 485 / 537;
+  /* aspect-ratio: 504 / 453; */
+  /* aspect-ratio: 504 / 404; */
+  /* aspect-ratio: 495 / 308; */
+  aspect-ratio: 3663 / 2948;
 }
 
 /*YOABAN PIZDA */
@@ -1616,6 +1637,10 @@ html {
   margin-right: 56px;
 }
 
+.clothing .main-thubnails {
+  padding-top: 0;
+}
+
 .main-thubnails .slide-main,
 .main-thubnails .slide-wall-preview,
 .main-thubnails .slides-other {
@@ -2193,6 +2218,10 @@ body {
     position: relative;
   }
 
+  .clothing .grid__item.product__media-wrapper {
+    padding-bottom: 45px !important;
+  }
+
   .product.product--left {
     justify-content: space-between;
   }
@@ -2387,6 +2416,10 @@ img.zoom-img {
   position: unset !important;
 }
 
+media-gallery.product__column-sticky {
+  display: block;
+}
+
 @media (max-width : 750px) {
   media-gallery.product__column-sticky {
     position: relative;
@@ -2412,6 +2445,10 @@ img.zoom-img {
     z-index: 9999;
   }
 
+  .clothing .main-product-gallery .slick-prev, .main-product-gallery .slick-next {
+    bottom: -10px;
+  }
+
   .main-product-gallery .slick-prev::before {
     content: 'prev' !important;
   }
@@ -2432,6 +2469,9 @@ img.zoom-img {
   .main-product-gallery .slick-dots {
     bottom: -20px;
     z-index: 100;
+  }
+  .clothing .main-product-gallery .slick-dots {
+    bottom: 0;
   }
 }
 
@@ -5997,7 +6037,13 @@ body:has(.variant_picer-container.active) .section-header.shopify-section-group-
 
 .template-alternate .variant_picer-container {
   margin-bottom: -10px !important;
-  margin-top: 40px !important;
+  margin-top: 32px !important;
+}
+
+@media screen and (max-width:767px) {
+  .template-alternate .variant_picer-container {
+    margin-top: 5px !important;
+  }
 }
 
 .template-alternate .product-form__input input[type=radio]:checked+label {
@@ -6965,7 +7011,7 @@ body:has(.variant_picer-container.active) .section-header.shopify-section-group-
   }
 
   .type-product.clothing .product__media-wrapper {
-    margin-top: 0!important;
+    margin-top: 30px!important;
   }
 
   .type-product .product__info-wrapper {
@@ -8575,6 +8621,10 @@ html {
     width: 90%;
     margin: 0 auto;
   }
+  .product-section .clothing .main-product-gallery.slick-slider {
+    width: 100%;
+    padding: 0 16%;
+  }
 }
 
 
@@ -9918,6 +9968,15 @@ product-info .first-edition-indicator {
 .product__info-wrapper.has-3 product-info variant-radios {
   margin-top: 60px !important;
 }
+.template-alternate .product__info-wrapper product-info variant-radios {
+  margin-top: 32px !important;
+}
+
+@media screen and (max-width:767px) {
+  .template-alternate .product__info-wrapper product-info variant-radios {
+    margin-top: 5px !important;
+  }  
+}
 
 .js-cb-framing-swatch-container .option-title {
   display: none !important;
@@ -11227,7 +11286,7 @@ div.related-products-list-arrow-prev::after, div.related-products-list-arrow-nex
 
 .product-image-zoom-button {
   position: absolute;
-  bottom: 0;
+  bottom: -40px;
   left: 50%;
   transform: translateX(-50%);
   color: #3E4856;
@@ -11240,7 +11299,10 @@ div.related-products-list-arrow-prev::after, div.related-products-list-arrow-nex
   display: flex;
   align-items: center;
   gap: 4px;
+  text-decoration: none;
 }
+
+
 
 @media (max-width : 750px ) {
   .product-images-zoom-slider-wrapper {
@@ -11255,6 +11317,10 @@ div.related-products-list-arrow-prev::after, div.related-products-list-arrow-nex
     top: 20px;
     right: 20px;
   }
+
+  .product-image-zoom-button {
+    bottom: -60px;
+  }  
 }
 
 /* Product Images Zoom Slider Style End */

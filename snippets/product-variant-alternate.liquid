@@ -29,36 +29,32 @@
   >
     {%- assign product_options_reversed = product.options_with_values | reverse -%}
     {%- for option in product.options_with_values -%}
-      
-        <fieldset class="js product-form__input option-container option-{{ option.name | replace: " ", "-" | downcase }} {% if clothing %}clothing{% endif %}">
-          {%- assign opt_name = option.name -%}
-          {%- if option.name == 'Framing' -%}            
-            {%- if product.selected_or_first_available_variant.option1 == 'Print Only'
-              or product.selected_or_first_available_variant.option2 == 'Print Only'
-              or product.selected_or_first_available_variant.option3 == 'Print Only'
-            -%}
-              {%- assign opt_name = 'CHOOSE PRINT SIZE' -%}
-            {%- else -%}
-              {%- assign opt_name = 'CHOOSE PRINT SIZE' -%}
-            {%- endif -%}
-          {% endif %}
-          <div class="option-label">
-            <legend class="form__label">Choose {{ opt_name }}:</legend>
-            {% unless clothing %}
-              <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">SIZING & MORE</a>
-            {% endunless %}
-          </div>
-          {% render 'product-options-alternate', product: product, option: option, block: block, clothing: clothing %}
-        </fieldset>
-        
+      <fieldset class="js product-form__input option-container option-{{ option.name | replace: ' ', '-' | downcase }} {% if clothing %}clothing{% endif %}">
+        {%- assign opt_name = option.name -%}
+        {%- if option.name == 'Framing' -%}            
+          {%- if product.selected_or_first_available_variant.option1 == 'Print Only'
+            or product.selected_or_first_available_variant.option2 == 'Print Only'
+            or product.selected_or_first_available_variant.option3 == 'Print Only'
+          -%}
+            {%- assign opt_name = 'CHOOSE PRINT SIZE' -%}
+          {%- else -%}
+            {%- assign opt_name = 'CHOOSE PRINT SIZE' -%}
+          {%- endif -%}
+        {% endif %}
+        <div class="option-label">
+          <legend class="form__label">Choose {{ opt_name }}:</legend>
+          {% unless clothing %}
+            <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">SIZING & MORE</a>
+          {% endunless %}
+        </div>
+        {% render 'product-options-alternate', product: product, option: option, block: block, clothing: clothing %}
+      </fieldset>
     {%- endfor -%}
     <script type="application/json">
       {{ product.variants | json }}
     </script>
   </variant-radios>
 {%- endunless -%}
-
-
 
 <noscript class="product-form__noscript-wrapper-{{ section.id }}">
   <div class="product-form__input{% if product.has_only_default_variant %} hidden{% endif %}">
