@@ -209,6 +209,7 @@
         {%- endfor -%}
       {% endif %}
     {% else %}
+    should be here
       {%- if product.images.size > 0 -%}
         {%- unless is_framing -%}
         
@@ -376,7 +377,7 @@
           <!-- Other/additional product images -->
           {%- for image in product.images -%}
             {%- if image.position > limit -%}
-              <div class="other hello">
+              <div class="other">
                 <div class="card card--standard card--media">
                   <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
                     <div class="card__media additional__card_media">
