@@ -381,7 +381,7 @@
           <!-- Other/additional product images -->
           {%- for image in product.images -%}
             {%- if image.position > limit -%}
-              <div class="other">
+              <div class="other please">
                 <div class="card card--standard card--media">
                   <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
                     <div class="card__media additional__card_media">
@@ -398,8 +398,6 @@
                           "
                           src="{{ image | image_url: width: image.width }}"
                           sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
-                          alt="{% if image.alt %}{{ image.alt | escape }}{% else %}{% endif %}"
-
                           alt="
                             {% if product.type == 'photography' %}
                             hello
