@@ -1437,7 +1437,8 @@
       endif
     -%}
 
-    hello: {{ product.metafields.yotpo }}
+    hello: {{ product.metafields.yotpo.reviews_count }}
+    hello: {{ product.metafields.yotpo.reviews_average }}
 
     <script type="application/ld+json">
       {
