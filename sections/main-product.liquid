@@ -167,7 +167,7 @@
       {% endif %} {% endcomment %}
 
       <div class="grid__item product__media-wrapper {% if section.settings.media_position == 'right' %} medium-hide large-up-hide{% endif %}">
-        {% comment %} {% render 'product-media-frames', variant_images: variant_images, is_clothing: is_clothing %} {% endcomment %}
+        {% render 'product-media-frames', variant_images: variant_images, is_clothing: is_clothing %}
         {% comment %}{% render 'product-media-gallery', variant_images: variant_images %}{% endcomment %}
         {%- liquid
           assign is_framing = false
