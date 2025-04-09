@@ -308,8 +308,7 @@
                           data-caption="{{ product.title }}"
                         >
                       {% endif %}
-                      {{ image.alt }}
-                        <img
+                        {% comment %} <img
                           srcset="
                             {%- if image.width >= 165 -%}{{ image | image_url: width: 165 }} 165w,{%- endif -%}
                             {%- if image.width >= 360 -%}{{ image | image_url: width: 360 }} 360w,{%- endif -%}
@@ -327,7 +326,7 @@
                           width="{{ image.width }}"
                           height="{{ image.height }}"
                           oncontextmenu="return false;"
-                        >
+                        > {% endcomment %}
                       {% if arrangement == 'default' %}</a>{% endif %}
                     </div>
                   </div>
