@@ -84,6 +84,8 @@
   aria-label="{{ 'products.product.media.gallery_viewer' | t }}"
   data-desktop-layout="{{ section.settings.gallery_layout }}"
 >
+
+{{ template.suffix}}
   <!-- Main slider -->
   <div class="main-product-gallery pswp-gallery" id="zoom-gallery">
     {% if template.suffix == 'alternate' %}
@@ -209,7 +211,7 @@
         {%- endfor -%}
       {% endif %}
     {% else %}
-    should be here
+
       {%- if product.images.size > 0 -%}
         {%- unless is_framing -%}
         
