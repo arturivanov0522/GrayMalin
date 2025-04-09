@@ -1478,7 +1478,14 @@
               "url" : {{ request.origin | append: variant.url | json }}
             }{% unless forloop.last %},{% endunless %}
           {%- endfor -%}
-        ]
+        ],
+        {% if product.metafields.reviews.rating_count and product.metafields.reviews.rating_value %}
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "{{ product.metafields.reviews.rating_value }}",
+            "reviewCount": "{{ product.metafields.reviews.rating_count }}"
+          }
+        {% endif %}        
       }
     </script>
 
