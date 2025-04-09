@@ -220,9 +220,7 @@
       {% endif %}
     {% else %}
       {%- if product.images.size > 0 -%}
-      {{ product.featured_image.alt }}
         {%- unless is_framing -%}
-        
           <!-- Main  slide -->
           <div
             class="main-view slide-main {{product.type | handleize}}"
