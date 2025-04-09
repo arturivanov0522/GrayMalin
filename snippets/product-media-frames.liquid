@@ -308,7 +308,7 @@
                           data-caption="{{ product.title }}"
                         >
                       {% endif %}
-                        {% comment %} <img
+                        <img
                           srcset="
                             {%- if image.width >= 165 -%}{{ image | image_url: width: 165 }} 165w,{%- endif -%}
                             {%- if image.width >= 360 -%}{{ image | image_url: width: 360 }} 360w,{%- endif -%}
@@ -321,12 +321,12 @@
                           src="{{ image | image_url: width: image.width }}"
                           sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130}}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
                           alt="{% if image.alt %}{{ image.alt | escape }}{% else %}hello{% endif %}"
-                          class="hello motion-reduce{% if section.settings.image_zoom %} zoom--enabled{% endif %}"
+                          class="motion-reduce{% if section.settings.image_zoom %} zoom--enabled{% endif %}"
                           loading="lazy"
                           width="{{ image.width }}"
                           height="{{ image.height }}"
                           oncontextmenu="return false;"
-                        > {% endcomment %}
+                        >
                       {% if arrangement == 'default' %}</a>{% endif %}
                     </div>
                   </div>
