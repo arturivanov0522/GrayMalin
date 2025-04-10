@@ -563,7 +563,7 @@
                 <div class="grid-block full-width">
                   <div class="csf">
                     {%- assign metaobject_carousel_element = shop.metaobjects['collection_seo_description']['test-seo-text'] -%}
-                    {{ metaobject_carousel_element.description.value | render }}
+                    {{ metaobject_carousel_element.description.rich_text_field.value | render }}
                     
                   </div>
                 </div>
