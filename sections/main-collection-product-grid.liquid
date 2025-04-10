@@ -562,8 +562,8 @@
               <div id="collection-seo-footer">
                 <div class="grid-block full-width">
                   <div class="csf">
-                    {%- assign metaobject_carousel_element = shop.metaobjects['collection_seo_description']['test-seo-text'] -%}
-                    {{ metaobject_carousel_element.description | render }}
+{%- assign metaobject_carousel_element = shop.metaobjects['collection_seo_description']['test-seo-text'] -%}
+{{ metaobject_carousel_element.description.value | render }}
                     
                   </div>
                 </div>
