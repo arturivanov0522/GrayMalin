@@ -574,7 +574,7 @@
                     {% for block in content.children %}
 
                       {% if paragraph_count == 1 and in_accordion == false %}
-                        <span style="cursor:pointer;" class="acc-trigger">READ MORE</span>
+                        <span style="cursor:pointer; display:inline-block;" class="acc-trigger">READ MORE</span>
                         <div class="acc-content" style="overflow:hidden;">
                         {% assign in_accordion = true %}
                       {% endif %}
