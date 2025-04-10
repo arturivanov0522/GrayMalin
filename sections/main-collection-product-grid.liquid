@@ -569,7 +569,7 @@
                     {{ metaobject_seo_description.value.description }}
                     
                     {% comment %} {{ metaobject_seo_description.description | metafield_tag }} {% endcomment %}
-                    {% assign content = metaobject_seo_description.value.description %}
+                    {% assign content = metaobject_seo_description.value.description.value %}
                     {% assign paragraph_count = 0 %}
                     {% assign in_accordion = false %}
 
