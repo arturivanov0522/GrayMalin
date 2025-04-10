@@ -565,6 +565,54 @@
                     {%- assign metaobject_carousel_element = shop.metaobjects['collection_seo_description']['test-seo-text'] -%}
                     {{ metaobject_carousel_element.description }}
                     {{ metaobject_carousel_element.description | metafield_tag }}
+
+
+{% assign content = metaobject_carousel_element.description.value %}
+{% assign paragraph_count = 0 %}
+{% assign in_accordion = false %}
+
+{% for block in content.children %}
+  
+  {% if paragraph_count == 1 and in_accordion == false %}
+    <button class="acc-trigger">READ MORE</button>
+    <div class="acc-content">
+    {% assign in_accordion = true %}
+  {% endif %}
+
+  {% if block.type == 'heading' %}
+    <h{{ block.level }}>
+      {% for child in block.children %}
+        {% if child.type == 'text' %}
+          {{ child.value }}
+        {% endif %}
+      {% endfor %}
+    </h{{ block.level }}>
+
+  {% elsif block.type == 'paragraph' %}
+    <p>
+      {% for child in block.children %}
+        {% if child.type == 'text' %}
+          {{ child.value }}
+        {% elsif child.type == 'link' %}
+          <a href="{{ child.url }}" target="{{ child.target }}">
+            {% for link_child in child.children %}
+              {{ link_child.value }}
+            {% endfor %}
+          </a>
+        {% endif %}
+      {% endfor %}
+    </p>
+    {% assign paragraph_count = paragraph_count | plus: 1 %}
+  {% endif %}
+
+{% endfor %}
+
+{% if in_accordion %}
+  </div>
+{% endif %}
+
+
+
                   </div>
                 </div>
               </div>
