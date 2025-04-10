@@ -562,9 +562,9 @@
               <div id="collection-seo-footer">
                 <div class="grid-block full-width">
                   <div class="csf">
-                    {%- assign metaobject_carousel_element = shop.metaobjects['collection_seo_description']['test-seo-text'] -%}
-                    {% comment %} {{ metaobject_carousel_element.description | metafield_tag }} {% endcomment %}
-                    {% assign content = metaobject_carousel_element.description.value %}
+                    {%- assign metaobject_seo_description = shop.metaobjects['collection_seo_description']['test-seo-text'] -%}
+                    {% comment %} {{ metaobject_seo_description.description | metafield_tag }} {% endcomment %}
+                    {% assign content = metaobject_seo_description.description.value %}
                     {% assign paragraph_count = 0 %}
                     {% assign in_accordion = false %}
 
