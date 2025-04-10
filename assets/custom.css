@@ -11576,3 +11576,39 @@ h1.slideshow__text  .banner__text {
 #view-product-details:hover {
   color: rgb(62, 72, 86);
 }
+
+/* Collection page SEO Description */
+#collection-seo-footer {
+  padding: 70px 0;
+}
+.csf {
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  font-size: 12px;
+  line-height: 16px;
+}
+.csf h1,
+.csf h2,
+.csf h3,
+.csf h4,
+.csf h5,
+.csf h6 {
+  font-family: 'Gotham';
+}
+.csf p {
+  margin-bottom: 20px;
+}
+.csf a {
+  color: #2e5c7c;
+}
+.csf .acc-trigger svg {
+  transform: rotate(90deg);
+}
+.csf .acc-trigger.active svg {
+  transform: rotate(-90deg);
+}
+.csf .acc-content {
+  overflow: hidden;
+  max-height: 0;
+}
