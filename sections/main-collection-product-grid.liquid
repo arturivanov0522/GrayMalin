@@ -545,6 +545,7 @@
                       {% if new_attachment_position == 0 %}
                         {% assign is_first = true %}
                       {% endif %}
+                      {{gc}}
                       {%-
                         render 'collection-grid-callout',
                         grid_callout: gc,
