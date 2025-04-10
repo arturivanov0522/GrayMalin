@@ -635,42 +635,6 @@
   {%- endif -%}
 </div>
 
-<style>
-  #collection-seo-footer {
-    padding: 70px 0;
-  }
-  .csf {
-    max-width: 800px;
-    margin-left: auto;
-    margin-right: auto;
-    font-size: 12px;
-    line-height: 16px;
-  }
-  .csf h1,
-  .csf h2,
-  .csf h3,
-  .csf h4,
-  .csf h5,
-  .csf h6 {
-    font-family: 'Gotham';
-  }
-  .csf p {
-    margin-bottom: 20px;
-  }
-  .csf a {
-    color: #2e5c7c;
-  }
-  .acc-trigger svg {
-transform: rotate(90deg);
-  }
-  .acc-trigger.active svg {
-    transform: rotate(-90deg);
-  }
-  .acc-content {
-    overflow: hidden;
-    max-height: 0;
-  }
-</style>
 
 <script>
   document.addEventListener('DOMContentLoaded', function () {
@@ -699,9 +663,7 @@ transform: rotate(90deg);
       });
     });
   });
-</script>
 
-<script>
   let url = window.location.href;
   const clear_filters = document.querySelectorAll('.active-list-js');
   if (url.includes('?filter')) {
