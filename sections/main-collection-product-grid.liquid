@@ -672,20 +672,23 @@
     const triggers = document.querySelectorAll('.acc-trigger');
 
     triggers.forEach(function (trigger) {
+      const content = trigger.previousElementSibling;
+
+      if (!content || !content.classList.contains('acc-content')) return;
+
+      // Initialize collapsed
+      content.style.maxHeight = '0px';
+
       trigger.addEventListener('click', function () {
-        const content = trigger.nextElementSibling;
+        const isExpanded = content.classList.toggle('active');
+        trigger.classList.toggle('active');
 
-        if (content && content.classList.contains('acc-content')) {
-          content.classList.toggle('active');
-          trigger.classList.toggle('active');
-          console.log(content.style.maxHeight)
-
-          // Optional: smooth slide effect
-          if (content.style.maxHeight != '0px') {
-            content.style.maxHeight = '0px';
-          } else {
-            content.style.maxHeight = content.scrollHeight + 'px';
-          }
+        if (isExpanded) {
+          content.style.maxHeight = content.scrollHeight + 'px';
+          trigger.textContent = 'READ LESS';
+        } else {
+          content.style.maxHeight = '0px';
+          trigger.textContent = 'READ MORE';
         }
       });
     });
