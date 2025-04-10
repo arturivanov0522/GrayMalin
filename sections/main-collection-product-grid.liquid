@@ -562,8 +562,12 @@
               <div id="collection-seo-footer">
                 <div class="grid-block full-width">
                   <div class="csf">
-                    {%- assign metaobject_seo_description = shop.metaobjects['collection_seo_description']['test-seo-text'] -%}
-                    {{ metafields_graymalin }}
+                    
+                    {%- assign metaobject_seo_description = metafields_graymalin['seo_description_metafield'] -%}
+                    {% comment %} shop.metaobjects['collection_seo_description']['test-seo-text'] {% endcomment %}
+
+                    {{ metaobject_seo_description }}
+                    
                     {% comment %} {{ metaobject_seo_description.description | metafield_tag }} {% endcomment %}
                     {% assign content = metaobject_seo_description.description.value %}
                     {% assign paragraph_count = 0 %}
