@@ -561,7 +561,9 @@
 
               <div id="collection-seo-footer">
                 <div class="grid-block full-width">
-                  hello
+                  <div class="csf">
+                    hello
+                  </div>
                 </div>
               </div>
 
@@ -578,6 +580,14 @@
     {% render 'mask-arch' %}
   {%- endif -%}
 </div>
+
+<style>
+  .csf {
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+</style>
 
 <script>
   let url = window.location.href;
