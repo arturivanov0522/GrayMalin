@@ -542,10 +542,9 @@
                       or page_for == current_page
                       and loop_index_zero == new_attachment_position
                     %}
-                      {% if new_attachment_position == 0 %}
+                      {% if new_attachment_position == 0 or gc.title == 'Dutch Tulip Fields' %}
                         {% assign is_first = true %}
                       {% endif %}
-                      {{gc.title}}
                       {%-
                         render 'collection-grid-callout',
                         grid_callout: gc,
