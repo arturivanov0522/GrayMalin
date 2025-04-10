@@ -27,13 +27,14 @@
         render 'page-header',
         image: collection.image,
         title: title,
-        subheader: subheader
+        subheader: subheader,
+        collection_description: collection.description
       -%}
     {%- elsif section.settings.show_collection_description -%}
     whow it
     {%- endif -%}
 
-    {{section.settings.show_collection_description}}
+    
 
   </div>
 </div>
