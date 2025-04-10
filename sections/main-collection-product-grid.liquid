@@ -562,10 +562,8 @@
               <div id="collection-seo-footer">
                 <div class="grid-block full-width">
                   <div class="csf">
-{%- assign metaobject_carousel_element = shop.metaobjects['collection_seo_description']['test-seo-text'] -%}
-
-{{ metaobject_carousel_element.description | metafield_tag }}
-                    
+                    {%- assign metaobject_carousel_element = shop.metaobjects['collection_seo_description']['test-seo-text'] -%}
+                    {{ metaobject_carousel_element.description | metafield_tag }}
                   </div>
                 </div>
               </div>
@@ -586,7 +584,7 @@
 
 <style>
   #collection-seo-footer {
-    padding: 100px 0;
+    padding: 70px 0;
   }
   .csf {
     max-width: 800px;
