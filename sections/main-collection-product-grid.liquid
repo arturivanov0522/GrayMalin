@@ -665,6 +665,30 @@
 </style>
 
 <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const triggers = document.querySelectorAll('.acc-trigger');
+
+    triggers.forEach(function (trigger) {
+      trigger.addEventListener('click', function () {
+        const content = trigger.nextElementSibling;
+
+        if (content && content.classList.contains('acc-content')) {
+          content.classList.toggle('active');
+          trigger.classList.toggle('active');
+
+          // Optional: smooth slide effect
+          if (content.style.maxHeight) {
+            content.style.maxHeight = null;
+          } else {
+            content.style.maxHeight = content.scrollHeight + 'px';
+          }
+        }
+      });
+    });
+  });
+</script>
+
+<script>
   let url = window.location.href;
   const clear_filters = document.querySelectorAll('.active-list-js');
   if (url.includes('?filter')) {
