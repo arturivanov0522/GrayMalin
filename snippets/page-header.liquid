@@ -54,7 +54,7 @@
         </div>
     </div>
 
-    {% if collection_description %}
+    {% if show_collection_description and collection_description != blank %}
       <div class="collection-header-description">
         {{ collection_description }}
       </div>
