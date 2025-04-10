@@ -575,7 +575,7 @@
 
                       {% if paragraph_count == 1 and in_accordion == false %}
                         <span style="cursor:pointer; display:inline-block;" class="acc-trigger">READ MORE</span>
-                        <div class="acc-content" style="overflow:hidden;">
+                        <div class="acc-content">
                         {% assign in_accordion = true %}
                       {% endif %}
 
@@ -661,6 +661,10 @@
   }
   .csf a {
     color: #2e5c7c;
+  }
+  .acc-content {
+    overflow: hidden;
+    max-height: 0;
   }
 </style>
 
