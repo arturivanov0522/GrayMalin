@@ -567,49 +567,57 @@
                     {% comment %} {{ metaobject_carousel_element.description | metafield_tag }} {% endcomment %}
 
 
-                    {% assign content = metaobject_carousel_element.description.value %}
-                    {% assign paragraph_count = 0 %}
-                    {% assign in_accordion = false %}
+{% assign content = metaobject_carousel_element.description.value %}
+{% assign paragraph_count = 0 %}
+{% assign in_accordion = false %}
 
-                    {% for block in content.children %}
-                      
-                      {% if paragraph_count == 1 and in_accordion == false %}
-                        <button class="acc-trigger">READ MORE</button>
-                        <div class="acc-content">
-                        {% assign in_accordion = true %}
-                      {% endif %}
+{% for block in content.children %}
 
-                      {% if block.type == 'heading' %}
-                        <h{{ block.level }}>
-                          {% for child in block.children %}
-                            {% if child.type == 'text' %}
-                              {{ child.value }}
-                            {% endif %}
-                          {% endfor %}
-                        </h{{ block.level }}>
+  {% if paragraph_count == 1 and in_accordion == false %}
+    <button class="acc-trigger">READ MORE</button>
+    <div class="acc-content">
+    {% assign in_accordion = true %}
+  {% endif %}
 
-                      {% elsif block.type == 'paragraph' %}
-                        <p>
-                          {% for child in block.children %}
-                            {% if child.type == 'text' %}
-                              {{ child.value }}
-                            {% elsif child.type == 'link' %}
-                              <a href="{{ child.url }}" target="{{ child.target }}">
-                                {% for link_child in child.children %}
-                                  {{ link_child.value }}
-                                {% endfor %}
-                              </a>
-                            {% endif %}
-                          {% endfor %}
-                        </p>
-                        {% assign paragraph_count = paragraph_count | plus: 1 %}
-                      {% endif %}
+  {% if block.type == 'heading' %}
+    <h{{ block.level }}>
+      {% for child in block.children %}
+        {% if child.type == 'text' %}
+          {% if child.bold %}
+            <strong>{{ child.value }}</strong>
+          {% else %}
+            {{ child.value }}
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+    </h{{ block.level }}>
 
-                    {% endfor %}
+  {% elsif block.type == 'paragraph' %}
+    <p>
+      {% for child in block.children %}
+        {% if child.type == 'text' %}
+          {{ child.value }}
+        {% elsif child.type == 'link' %}
+          <a href="{{ child.url }}" target="{{ child.target }}">
+            {% for link_child in child.children %}
+              {% if link_child.bold %}
+                <strong>{{ link_child.value }}</strong>
+              {% else %}
+                {{ link_child.value }}
+              {% endif %}
+            {% endfor %}
+          </a>
+        {% endif %}
+      {% endfor %}
+    </p>
+    {% assign paragraph_count = paragraph_count | plus: 1 %}
+  {% endif %}
 
-                    {% if in_accordion %}
-                      </div>
-                    {% endif %}
+{% endfor %}
+
+{% if in_accordion %}
+  </div>
+{% endif %}
 
 
 
