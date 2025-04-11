@@ -15,6 +15,8 @@
   {%- assign product_limited = true -%}
 {%- endif -%}
 
+{% assign product_type_downcase = product.type | downcase %}
+
 {%- unless product.has_only_default_variant -%}
   <variant-radios
     id="variant-radios-cart-drawer"
@@ -29,7 +31,7 @@
   >
     {%- assign product_options_reversed = product.options_with_values | reverse -%}
 
-    {% assign first_variant_option2 = product.selected_or_first_available_variant.option2 %}
+    {% assign first_variant_option2 = product.selected_or_first_available_variant %}
     {% if settings.enable_frame_default_selected %}
       {% for var in product.variants %}
         {% if var.title contains 'White' %}
@@ -59,7 +61,7 @@
               {%- endif -%}
             {% endif %}
             <legend class="form__label">Frame Size</legend>
-            {% render 'product-options-extended-cart', product: product, option: option, block: block %}
+            {% render 'product-options-extended-cart', product: product, first_variant: first_variant_option2, option: option, block: block %}
           </fieldset>
         {%- endunless -%}
       {%- else -%}
@@ -87,7 +89,7 @@
               {% endunless %}
             {% endunless %}
           </div>
-          {% render 'product-options-extended', product: product, option: option, block: block %}
+          {% render 'product-options-extended-cart', product: product, first_variant: first_variant_option2, option: option, block: block %}
         </fieldset>
         {% if option.name == 'Print Size' and product_limited == false %}
           <!-- option GLare -->

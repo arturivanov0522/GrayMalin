@@ -484,14 +484,19 @@
             if variant.option1 == option_val1 and variant.option2 == 'White'
               assign current_variant_current_option = variant
               break
-            endif
+            endif 
+          else 
+            if variant.option1 == option_val1 and variant.option2 == option_val2 and variant.option3 == option_val3
+              assign current_variant_current_option = variant
+              break
+            endif          
           endif
-        else
+        else 
           if variant.option1 == option_val1 and variant.option2 == option_val2 and variant.option3 == option_val3
             assign current_variant_current_option = variant
             break
           endif
-        endif
+        endif 
       endfor
 
       unless current_variant_current_option == false
@@ -561,14 +566,12 @@
         class="disabled"
       {% endif %}
     >
-    <label for="cart-drawer-{{ option.position }}-{{ forloop.index0 }}" class="frame-option">
+    <label for="cart-drawer-{{ option.position }}-{{ forloop.index0 }}" class="frame-option" id="size-{{ size_title | handleize }}-trigger">
       <div class="first-row">
         <div class="option-name">
           <div class="name">
             {{ size_title | capitalize }}
           </div>
-          
-          
         </div>
         <div class="value">
           {{ size_value -}}
@@ -673,7 +676,9 @@
         value="{{ value | escape }}"
         form="{{ product_form_id }}"
         {% if settings.enable_frame_default_selected %}
-          {% if value == 'White' %}
+          {% if product.selected_variant == nil and value == 'White' %}
+            checked
+          {% elsif option.selected_value == value %}
             checked
           {% endif %}
         {% else %}

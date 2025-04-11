@@ -22,7 +22,7 @@
 
   assign product_form_id = 'product-form-' | append: section.id
 
-  assign current_variant = product.selected_or_first_available_variant
+  assign current_variant = first_variant
   assign current_is_anti_glare = false
   assign current_not_anti_glare_name = false
   assign option_downcased = option.name | downcase
@@ -32,9 +32,9 @@
   assign is_art_of_living = false
   assign is_private_gallery = false
 
-  assign po_option1 = product.selected_or_first_available_variant.option1 | downcase
-  assign po_option2 = product.selected_or_first_available_variant.option2 | downcase
-  assign po_option3 = product.selected_or_first_available_variant.option3 | downcase
+  assign po_option1 = first_variant.option1 | downcase
+  assign po_option2 = first_variant.option2 | downcase
+  assign po_option3 = first_variant.option3 | downcase
   if po_option1 contains 'print only' or po_option2 contains 'print only' or po_option3 contains 'print only'
     assign is_printonly = true
   endif
@@ -160,6 +160,7 @@
     endif
   endif
 -%}
+
 
 {%- unless framing_option_position == false -%}
   <div id="cb-framing_option_position" style="display: none;" data-opt_pos="{{ framing_option_position }}"></div>
