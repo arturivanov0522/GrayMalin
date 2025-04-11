@@ -1129,11 +1129,13 @@ html {
   letter-spacing: 0;
 }
 
-.collection-header-description {
+.collection-header-description,
+.collection-header-description p {
   margin: 40px auto;
   max-width: 800px;
   font-size: 1.6rem;
   line-height: 2.2rem;
+  -webkit-font-smoothing: antialiased;
 }
 
 .hero-banner {
