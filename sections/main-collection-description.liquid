@@ -3,9 +3,9 @@
 <div class="collection-hero color-{{ section.settings.color_scheme }} gradient">
   <div class="{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
 
-    {% if show_collection_description and collection_description != blank %}
+    {% if show_collection_description and collection.description != blank %}
       <div class="collection-header-description">
-        {{ collection_description }}
+        {{ collection.description }}
       </div>
     {% endif %}
 
