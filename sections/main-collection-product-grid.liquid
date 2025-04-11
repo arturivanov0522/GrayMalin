@@ -560,8 +560,7 @@
               </ul>
 
               {%- assign metaobject_seo_description = metafields_graymalin.seo_description -%}
-              {{ metaobject_seo_description }}
-              {% assign content = metaobject_seo_description.description.value %}
+              {% assign content = metaobject_seo_description.value %}
               {% if content %}
                 <div id="collection-seo-footer">
                   <div class="grid-block full-width">
