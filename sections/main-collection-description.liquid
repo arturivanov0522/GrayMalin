@@ -2,21 +2,20 @@
 {{ 'component-collection-hero.css' | asset_url | stylesheet_tag }}
 
 
-helo
+{% unless metafields_cd.Series and metafields_cd['Video URL'] != blank or metafields_cd.Series and metafields_cd['Series Detail Image'] != blank %}
   <div class="collection-hero color-{{ section.settings.color_scheme }} gradient">
     <div class="{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
 
-      {% if section.settings.show_collection_description and collection.description != blank %}
+      {% comment %} {% if section.settings.show_collection_description and collection.description != blank %} {% endcomment %}
         <div class="collection-header-description">
           {% comment %} {{ collection.description }} {% endcomment %}
           Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras dolor magna, imperdiet non pellentesque vel, molestie non nulla. In hac habitasse platea dictumst. Suspendisse venenatis a odio in elementum. Proin ultrices mi sit amet tincidunt ultrices. Curabitur et mi vitae massa molestie finibus sit amet ut orci. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Nulla id dui ac augue blandit lacinia. Suspendisse scelerisque.
         </div>
-      {% endif %}
+      {% comment %} {% endif %} {% endcomment %}
 
     </div>
   </div>
-
-{% unless metafields_cd.Series and metafields_cd['Video URL'] != blank or metafields_cd.Series and metafields_cd['Series Detail Image'] != blank %}{% endunless %}
+{% endunless %}
 
 {% schema %}
 {
