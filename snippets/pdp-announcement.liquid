@@ -7,6 +7,7 @@
     .flag {
       position: relative;
       display: inline-block;
+      margin-top: 12px;
     }
     .flag:before {
       content: '';
@@ -21,6 +22,13 @@
     } 
     .flag p {
       margin: 0;
+    }
+    .flag .metafield-rich_text_field p,
+    .flag .metafield-rich_text_field li {
+      line-height: 26px;
+      font-size: 14px;
+      background-color: {{ announcement.background_color }};
+      color: {{ announcement.text_color }};
     }
   </style>
 {%- endif -%}

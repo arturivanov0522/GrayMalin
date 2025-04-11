@@ -112,6 +112,31 @@
               </h2>
             </a>
           </div>
+
+          {% if section.settings.enable_pdp_announcement %}
+            <div class="mobile-only">
+              {%- for pdp_announcement in shop.metaobjects.pdp_announcements.values -%}
+                {%- if pdp_announcement.tag.value -%}
+                  {%- for pa_tag in pdp_announcement.tag.value -%}
+                    {%- if product.tags contains pa_tag -%}
+                      {% render 'pdp-announcement', announcement: pdp_announcement %}
+                      {% break %}
+                    {%- endif -%}
+                  {%- endfor -%}
+                {%- elsif pdp_announcement.collection.value -%}
+                  {%- for pa_collection in pdp_announcement.collection.value -%}
+                    {%- for product_collection in product.collections -%}
+                      {%- if product_collection.title contains pa_collection.title -%}
+                        {% render 'pdp-announcement', announcement: pdp_announcement %}
+                        {% break %}
+                      {%- endif -%}
+                    {%- endfor -%}
+                  {%- endfor -%}
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          {% endif %}
+
           <div
             class="no-js-hidden price-{{ section.id }}"
             id="price-{{ section.id }}"
@@ -231,6 +256,29 @@
                     </h2>
                   </a>
                 </div>
+                {% if section.settings.enable_pdp_announcement %}
+                  <div class="desktop-only">
+                    {%- for pdp_announcement in shop.metaobjects.pdp_announcements.values -%}
+                      {%- if pdp_announcement.tag.value -%}
+                        {%- for pa_tag in pdp_announcement.tag.value -%}
+                          {%- if product.tags contains pa_tag -%}
+                            {% render 'pdp-announcement', announcement: pdp_announcement %}
+                            {% break %}
+                          {%- endif -%}
+                        {%- endfor -%}
+                      {%- elsif pdp_announcement.collection.value -%}
+                        {%- for pa_collection in pdp_announcement.collection.value -%}
+                          {%- for product_collection in product.collections -%}
+                            {%- if product_collection.title contains pa_collection.title -%}
+                              {% render 'pdp-announcement', announcement: pdp_announcement %}
+                              {% break %}
+                            {%- endif -%}
+                          {%- endfor -%}
+                        {%- endfor -%}
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </div>
+                {% endif %}
                 {% if customer %}
                   {% if product.tags contains 'Wholesale Only' %}
                     {% unless customer.b2b? %}
@@ -260,46 +308,6 @@
                     <span>{{ 'products.product.volume_pricing.note' | t }}</span>
                   </div>
                 {%- endif -%}
-                {% comment %} <div class="product__tax caption rte">
-                  {%- if cart.taxes_included -%}
-                    {{ 'products.product.include_taxes' | t }}
-                  {%- endif -%}
-                  {%- if shop.shipping_policy.body != blank -%}
-                    {{ 'products.product.shipping_policy_html' | t: link: shop.shipping_policy.url }}
-                  {%- endif -%}
-                </div>
-                <div {{ block.shopify_attributes }}>
-                  {%- assign product_form_installment_id = 'product-form-installment-' | append: section.id -%}
-                  {%- form 'product', product, id: product_form_installment_id, class: 'installment caption-large' -%}
-                    <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
-                    {{ form | payment_terms }}
-                  {%- endform -%}
-                </div> {% endcomment %}
-
-                {% if section.settings.enable_pdp_announcement %}
-                  <div class="desktop-only">
-                    {%- for pdp_announcement in shop.metaobjects.pdp_announcements.values -%}
-                      {%- if pdp_announcement.tag.value -%}
-                        {%- for pa_tag in pdp_announcement.tag.value -%}
-                          {%- if product.tags contains pa_tag -%}
-                            {% render 'pdp-announcement', announcement: pdp_announcement %}
-                            {% break %}
-                          {%- endif -%}
-                        {%- endfor -%}
-                      {%- elsif pdp_announcement.collection.value -%}
-                        {%- for pa_collection in pdp_announcement.collection.value -%}
-                          {%- for product_collection in product.collections -%}
-                            {%- if product_collection.title contains pa_collection.title -%}
-                              {% render 'pdp-announcement', announcement: pdp_announcement %}
-                              {% break %}
-                            {%- endif -%}
-                          {%- endfor -%}
-                        {%- endfor -%}
-                      {%- endif -%}
-                    {%- endfor -%}
-                  </div>
-                {% endif %}
-
               {%- when 'inventory' -%}
                 <p
                   class="product__inventory no-js-hidden{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}{% if product.selected_or_first_available_variant.inventory_management != 'shopify' %} visibility-hidden{% endif %}"
