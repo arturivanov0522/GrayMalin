@@ -61,7 +61,7 @@
               {%- endif -%}
             {% endif %}
             <legend class="form__label">Frame Size</legend>
-            {% render 'product-options-extended', product: product, option: option, block: block %}
+            {% render 'product-options-extended', product: product, first_variant: first_variant_option2, option: option, block: block %}
           </fieldset>
         {%- endunless -%}
       {%- else -%}
@@ -89,7 +89,7 @@
               {% endunless %}
             {% endunless %}
           </div>
-          {% render 'product-options-extended', product: product, option: option, block: block %}
+          {% render 'product-options-extended', product: product, first_variant: first_variant_option2, option: option, block: block %}
         </fieldset>
         {% if option.name == 'Print Size' and product_limited == false %}
           <!-- option GLare -->
