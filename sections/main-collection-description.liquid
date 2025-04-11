@@ -1,5 +1,5 @@
 {%- assign metafields_cd = collection.metafields['Collection Data'] -%}
-{{ 'component-collection-hero.css' | asset_url | stylesheet_tag }}
+{% comment %} {{ 'component-collection-hero.css' | asset_url | stylesheet_tag }} {% endcomment %}
 
 {% unless metafields_cd.Series and metafields_cd['Video URL'] != blank or metafields_cd.Series and metafields_cd['Series Detail Image'] != blank %}
   <div class="collection-hero color-{{ section.settings.color_scheme }} gradient">
