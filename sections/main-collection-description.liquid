@@ -1,7 +1,8 @@
 {%- assign metafields_graymalin = collection.metafields.graymalin -%}
+{%- assign metafields_cd = collection.metafields['Collection Data'] -%}
 {{ 'component-collection-hero.css' | asset_url | stylesheet_tag }}
 
-{{ metafields_graymalin }}
+{{ metafields_cd }}
 
 <div class="collection-hero color-{{ section.settings.color_scheme }} gradient">
   <div class="{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
