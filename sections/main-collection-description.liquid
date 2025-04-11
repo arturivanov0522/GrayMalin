@@ -1,20 +1,19 @@
-{%- assign metafields_graymalin = collection.metafields.graymalin -%}
 {%- assign metafields_cd = collection.metafields['Collection Data'] -%}
 {{ 'component-collection-hero.css' | asset_url | stylesheet_tag }}
 
-{{ metafields_cd }}
+{% unless metafields_cd.Series and metafields_cd['Video URL'] != blank or metafiels_cd.Series and metafields_cd['Series Detail Image'] != blank %}
+  <div class="collection-hero color-{{ section.settings.color_scheme }} gradient">
+    <div class="{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
 
-<div class="collection-hero color-{{ section.settings.color_scheme }} gradient">
-  <div class="{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
+      {% if section.settings.show_collection_description and collection.description != blank %}
+        <div class="collection-header-description">
+          {{ collection.description }}
+        </div>
+      {% endif %}
 
-    {% if section.settings.show_collection_description and collection.description != blank %}
-      <div class="collection-header-description">
-        {{ collection.description }}
-      </div>
-    {% endif %}
-
+    </div>
   </div>
-</div>
+{% endunless %}
 
 {% schema %}
 {
