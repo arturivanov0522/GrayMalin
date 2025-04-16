@@ -60,7 +60,8 @@ function cartDrawerQuickView(productHandle) {
             upsellMainContent.innerHTML = responseHTML.querySelector('.drawer__upsell-main').innerHTML;
             quickShopDrawer.classList.add('active');
             upsellMainContent.setAttribute('data-handle', productHandle);
-
+            
+            $('.option-frame-color').find('input:checked+label').trigger('click');
 
             })
             .finally(() => {

@@ -140,7 +140,7 @@
     if option_det_name == 'print size'
       assign print_size_option_position = forloop.index
     endif
-    if option_det_name == 'framing'
+    if option_det_name == 'framing' or option_det_name == 'frame color'
       assign framing_option_position = forloop.index
 
       if current_is_anti_glare
@@ -679,6 +679,7 @@
         endif
       endfor
     -%}
+    
     <span class="{% if settings.enable_frame_default_selected %}set-order{% endif %} js-cb-framing-swatch-container {{ value | handleize }} {% if value contains 'Anti-Glare' %}anti-glare{% endif %}" data-framing_swatch="cb-framing-{{ value }}">
       <input
         data-url="{{ url | asset_url }}"
@@ -710,7 +711,7 @@
       <label
         for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
         data-value="{{ value }}"
-        class="{{ swatch_class }} {% unless current_not_anti_glare_name == false %}{% if current_not_anti_glare_name == value %}pseudo-checked-swatch{% endif %}{% endunless %}"
+        class="{{ swatch_class }} "
         {% if is_anti_glare %}
           style="display: none;"
         {% endif %}
@@ -769,7 +770,7 @@
         </div>
       </div>
       <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
-    </label>  
+    </label>
   {% else %}
     {%- if block.settings.picker_type == 'button' -%}
       <input
@@ -785,7 +786,7 @@
           class="disabled"
         {% endif %}
       >
-      <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}">
+      <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}" {% if option_downcased == 'frame style' %}class="frame-style {% if value contains 'No Frame' %}noframe{% endif %}"{% endif %}>
         {{ value -}}
         <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
       </label>
@@ -802,6 +803,24 @@
           {{- value -}}
         {%- endif %}
       </option>
+    {%- else -%}
+      <input
+        type="radio"
+        id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+        name="{{ option.name }}"
+        value="{{ value | escape }}"
+        form="{{ product_form_id }}"
+        {% if option.selected_value == value %}
+          checked
+        {% endif %}
+        {% if option_disabled %}
+          class="disabled"
+        {% endif %}
+      >
+      <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}" {% if option_downcased == 'frame style' %}class="frame-style {% if value contains 'No Frame' %}noframe{% endif %}"{% endif %}>
+        {{ value -}}
+        <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
+      </label>    
     {%- endif -%}
   {% endif %}
 {%- endfor -%}
