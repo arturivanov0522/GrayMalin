@@ -6768,9 +6768,17 @@ body:has(.variant_picer-container.active) .section-header.shopify-section-group-
   max-width: 100%;
 }
 
-.grid-block .grid.use-grid .grid__item.first {
+.grid-block .grid.use-grid .grid__item.first,
+.grid-block .grid.use-grid .grid__item.second {
   grid-row-start: 1;
 }
+
+@media screen and (max-width: 768px) {
+  .grid-block .grid.use-grid .grid__item.second {
+    grid-row-start: 2;
+  }
+}
+
 
 @media (min-width: 1280px) {
   .hidden-1280 {
