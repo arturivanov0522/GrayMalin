@@ -19,6 +19,7 @@
 {%- if product.options.size > 2 -%}
   {%- assign product_has_3_options = true -%}
 {%- endif -%}
+{% assign product_type_downcase = product.type | downcase %}
 
 {%- unless product.has_only_default_variant -%}
   <variant-radios
@@ -34,8 +35,8 @@
   >
     {%- assign product_options_reversed = product.options_with_values | reverse -%}
 
-    {% assign first_variant_option2 = product.selected_or_first_available_variant.option2 %}
-    {% if settings.enable_frame_default_selected %}
+    {% assign first_variant_option2 = product.selected_or_first_available_variant %}
+    {% if settings.enable_frame_default_selected and product.selected_variant == nil %}
       {% for var in product.variants %}
         {% if var.title contains 'White' %}
           {% unless var.title contains 'Anti-Glare' %}
@@ -64,7 +65,7 @@
               {%- endif -%}
             {% endif %}
             <legend class="form__label">Frame Size</legend>
-            {% render 'product-options-extended-cart', product: product, option: option, block: block %}
+            {% render 'product-options-extended-cart', product: product, first_variant: first_variant_option2, option: option, block: block %}
           </fieldset>
         {%- endunless -%}
       {%- else -%}
@@ -104,7 +105,7 @@
               {% endunless %}
             {% endif %}
           </div>
-          {% render 'product-options-extended', product: product, option: option, block: block %}
+          {% render 'product-options-extended-cart', product: product, first_variant: first_variant_option2, option: option, block: block %}
         </fieldset>
         {% if option.name == 'Print Size' and product_limited == false %}
           <!-- option GLare -->
