@@ -22,7 +22,7 @@
 
   assign product_form_id = 'product-form-' | append: 'cart-drawer'
 
-  assign current_variant = product.selected_or_first_available_variant
+  assign current_variant = first_variant
   assign current_is_anti_glare = false
   assign current_not_anti_glare_name = false
   assign option_downcased = option.name | downcase
@@ -32,9 +32,10 @@
   assign is_art_of_living = false
   assign is_private_gallery = false
 
-  assign po_option1 = product.selected_or_first_available_variant.option1 | downcase
-  assign po_option2 = product.selected_or_first_available_variant.option2 | downcase
-  assign po_option3 = product.selected_or_first_available_variant.option3 | downcase
+
+  assign po_option1 = first_variant.option1 | downcase
+  assign po_option2 = first_variant.option2 | downcase
+  assign po_option3 = first_variant.option3 | downcase  
   if po_option1 contains 'print only' or po_option2 contains 'print only' or po_option3 contains 'print only'
     assign is_printonly = true
   endif
@@ -484,14 +485,19 @@
             if variant.option1 == option_val1 and variant.option2 == 'White'
               assign current_variant_current_option = variant
               break
-            endif
+            endif 
+          else 
+            if variant.option1 == option_val1 and variant.option2 == option_val2 and variant.option3 == option_val3
+              assign current_variant_current_option = variant
+              break
+            endif          
           endif
-        else
+        else 
           if variant.option1 == option_val1 and variant.option2 == option_val2 and variant.option3 == option_val3
             assign current_variant_current_option = variant
             break
           endif
-        endif
+        endif 
       endfor
 
       unless current_variant_current_option == false
@@ -561,14 +567,12 @@
         class="disabled"
       {% endif %}
     >
-    <label for="cart-drawer-{{ option.position }}-{{ forloop.index0 }}" class="frame-option">
+    <label for="cart-drawer-{{ option.position }}-{{ forloop.index0 }}" class="frame-option" id="size-{{ size_title | handleize }}-trigger">
       <div class="first-row">
         <div class="option-name">
           <div class="name">
             {{ size_title | capitalize }}
           </div>
-          
-          
         </div>
         <div class="value">
           {{ size_value -}}
@@ -673,7 +677,9 @@
         value="{{ value | escape }}"
         form="{{ product_form_id }}"
         {% if settings.enable_frame_default_selected %}
-          {% if value == 'White' %}
+          {% if product.selected_variant == nil and value == 'White' %}
+            checked
+          {% elsif option.selected_value == value %}
             checked
           {% endif %}
         {% else %}
