@@ -184,12 +184,17 @@
 
 .product-form-flex {
   display: flex;
-  flex: 0 0 100%;
+  flex-direction: column;
   padding: 0;
   margin: 0;
-  max-width: 44rem;
-  min-width: fit-content;
   border: none;
+}
+
+.product-form-flex.framing {
+  min-width: fit-content;
+  max-width: 44rem;
+  flex-direction: row;
+  flex: 0 0 100%;
 }
 
 variant-radios,
@@ -230,7 +235,6 @@ fieldset.product-form__input .form__label {
   font-size: 1.4rem;
   letter-spacing: 0.1rem;
   line-height: 1;
-  text-align: center;
   transition: border var(--duration-short) ease;
   cursor: pointer;
   position: relative;
