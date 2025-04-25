@@ -6,13 +6,6 @@
   - option: {Object} current product_option object.
   - block: {Object} block object.
 
-
-  Usage:
-  {% render 'product-variant-options',
-    product: product,
-    option: option,
-    block: block
-  %}
 {% endcomment %}
 {%- liquid
   assign variants_available_arr = product.variants | map: 'available'
@@ -536,81 +529,82 @@
           endunless
         endunless
       -%}
-
-      <input
-        data-frame-size="{{ size_class }}"
-        type="radio"
-        id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
-        name="{{ option.name }}"
-        value="{{ value | escape }}"
-        form="{{ product_form_id }}"
-        {% if option.selected_value == value %}
-          checked
-        {% endif %}
-        {% if option_disabled %}
-          class="disabled"
-        {% endif %}
-      >
-      <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}" class="frame-option">
-        <div class="first-row">
-          <div class="option-name">
-            <div class="name">
-              {{ size_title | capitalize }}
+      <div class="input-label-wrap">
+        <input
+          data-frame-size="{{ size_class }}"
+          type="radio"
+          id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+          name="{{ option.name }}"
+          value="{{ value | escape }}"
+          form="{{ product_form_id }}"
+          {% if option.selected_value == value %}
+            checked
+          {% endif %}
+          {% if option_disabled %}
+            class="disabled"
+          {% endif %}
+        >
+        <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}" class="frame-option">
+          <div class="first-row">
+            <div class="option-name">
+              <div class="name">
+                {{ size_title | capitalize }}
+              </div>
+            </div>
+            <div class="value">
+              {{ size_value -}}
+            </div>      
+            <div class="option-price">
+              {% unless current_variant_current_option == false %}
+                {% unless glare_variant == false %}
+                  <div style="display:flex;flex-direction:column;align-items:flex-end;" aaaa>
+                    {% if glare_variant.compare_at_price and glare_variant.compare_at_price > glare_variant.price %}<s style="margin-bottom:10px;display:inline-block;">{{ glare_variant.compare_at_price | money_without_trailing_zeros }}</s>{% endif %}
+                    <span class="{% if glare_variant.compare_at_price and glare_variant.compare_at_price > glare_variant.price %}orange{% endif %}">{{ current_variant_current_option.price | money }}</span>
+                  </div>
+                {% else %}
+                  {% if current_variant_current_option.compare_at_price > current_variant_current_option.price %}
+                    <span class="old-price">{{ current_variant_current_option.compare_at_price | money }}</span>
+                    <span class="new-price">{{ current_variant_current_option.price | money }}</span>
+                  {% else %}
+                    {{ current_variant_current_option.price | money }}
+                  {% endif %}
+                {% endunless %}
+              {% endunless %}
             </div>
           </div>
-          <div class="value">
-            {{ size_value -}}
-          </div>      
-          <div class="option-price">
-            {% unless current_variant_current_option == false %}
-              {% unless glare_variant == false %}
-                <div style="display:flex;flex-direction:column;align-items:flex-end;" aaaa>
-                  {% if glare_variant.compare_at_price and glare_variant.compare_at_price > glare_variant.price %}<s style="margin-bottom:10px;display:inline-block;">{{ glare_variant.compare_at_price | money_without_trailing_zeros }}</s>{% endif %}
-                  <span class="{% if glare_variant.compare_at_price and glare_variant.compare_at_price > glare_variant.price %}orange{% endif %}">{{ current_variant_current_option.price | money }}</span>
-                </div>
-              {% else %}
-                {% if current_variant_current_option.compare_at_price > current_variant_current_option.price %}
-                  <span class="old-price">{{ current_variant_current_option.compare_at_price | money }}</span>
-                  <span class="new-price">{{ current_variant_current_option.price | money }}</span>
+          {% assign has_second_content = false %}
+          {% capture second_row_content %}
+            {% if print_only_variant %}
+              {% if print_only_variant.metafields.editions.editionCount %}
+                {% if print_only_variant.metafields.editions.editionType == 'Second' %}
+                  
+                  <span>Second Edition</span>
+                  {% assign has_second_content = true %}
                 {% else %}
-                  {{ current_variant_current_option.price | money }}
+                  {% render 'icon-star' %}
+                  <span>First Edition of </span><span>{{ print_only_variant.metafields.editions.editionCount }}</span>
+                  {% assign has_second_content = true %}
                 {% endif %}
-              {% endunless %}
-            {% endunless %}
-          </div>
-        </div>
-        {% assign has_second_content = false %}
-        {% capture second_row_content %}
-          {% if print_only_variant %}
-            {% if print_only_variant.metafields.editions.editionCount %}
-              {% if print_only_variant.metafields.editions.editionType == 'Second' %}
-                
-                <span>Second Edition</span>
-                {% assign has_second_content = true %}
-              {% else %}
-                {% render 'icon-star' %}
-                <span>First Edition of </span><span>{{ print_only_variant.metafields.editions.editionCount }}</span>
-                {% assign has_second_content = true %}
-              {% endif %}
 
-              
-            {% else %}
-              {% if print_only_variant.metafields.editions.editionType and print_only_variant.metafields.editions.editionType == 'Second' %}
-                <span>Second Edition</span>
-                {% assign has_second_content = true %}
+                
+              {% else %}
+                {% if print_only_variant.metafields.editions.editionType and print_only_variant.metafields.editions.editionType == 'Second' %}
+                  <span>Second Edition</span>
+                  {% assign has_second_content = true %}
+                {% endif %}
               {% endif %}
             {% endif %}
-          {% endif %}
-        {% endcapture %}
-        {% if has_second_content %}
-          <div class="second-row">
-            <div class="edition">
-              {{ second_row_content }}
+          {% endcapture %}
+          {% if has_second_content %}
+            <div class="second-row">
+              <div class="edition">
+                {{ second_row_content }}
+              </div>
             </div>
-          </div>
-        {% endif %}
-        <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
-      </label>
+          {% endif %}
+          <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
+        </label>
+      </div>
     {% elsif option_downcased == 'framing' or option_downcased == 'frame color' %}
       {%- assign is_anti_glare = false -%}
       {%- if value_downcased contains 'anti-glare' -%}
@@ -665,7 +659,7 @@
         endfor
       -%}
       
-      <span class="js-cb-framing-swatch-container {{ value | handleize }} {% if value contains 'Anti-Glare' %}anti-glare{% endif %}" data-framing_swatch="cb-framing-{{ value }}">
+      <div class="js-cb-framing-swatch-container {{ value | handleize }} {% if value contains 'Anti-Glare' %}anti-glare{% endif %}" data-framing_swatch="cb-framing-{{ value }}">
         <input
           data-url="{{ url | asset_url }}"
           data-url-ns="{{ url_ns |  asset_url }}"
@@ -696,7 +690,7 @@
           <span class="visually-hidden">{{ value }}</span>
         </label>
         <span class="option-title">{{ value | replace: ' Anti-Glare', '' }}</span>
-      </span>
+      </div>
     {% elsif option_downcased == 'tray size' %}
       {%- for variant in product.variants -%}
         {% if variant.option1 contains '17' %}
@@ -706,81 +700,52 @@
           {% assign option2Price = variant.price  %}
         {% endif %}
       {%- endfor -%}
-      <input
-        type="radio"
-        id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
-        name="{{ option.name }}"
-        value="{{ value | escape }}"
-        form="{{ product_form_id }}"
-        {% if option.selected_value == value %}
-          checked
-        {% endif %}
-        {% if option_disabled %}
-          class="disabled"
-        {% endif %}
-      >
-      <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}" class="frame-option">
-        {%- liquid
-          assign size_class = 'size-large'
-          assign size_title = ''
-          assign size_value = value
-          assign value_split = value | split: ' '
-          assign size_title = value_split[0]
-          assign size_value = value | replace_first: size_title, ''
-        -%}
-        <div class="first-row">
-          <div class="option-name">
-            <div class="name">
-              {{ size_title | capitalize }}
+      <div class="input-label-wrap">
+        <input
+          type="radio"
+          id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+          name="{{ option.name }}"
+          value="{{ value | escape }}"
+          form="{{ product_form_id }}"
+          {% if option.selected_value == value %}
+            checked
+          {% endif %}
+          {% if option_disabled %}
+            class="disabled"
+          {% endif %}
+        >
+        <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}" class="frame-option">
+          {%- liquid
+            assign size_class = 'size-large'
+            assign size_title = ''
+            assign size_value = value
+            assign value_split = value | split: ' '
+            assign size_title = value_split[0]
+            assign size_value = value | replace_first: size_title, ''
+          -%}
+          <div class="first-row">
+            <div class="option-name">
+              <div class="name">
+                {{ size_title | capitalize }}
+              </div>
+            </div>
+            <div class="value">
+              {{ size_value -}}
+            </div>      
+            <div class="option-price">
+            
+              {% if size_value contains '17' %}
+                {{ optionPrice | money }}
+              {% elsif size_value contains '22.5' %}
+                {{ option2Price | money }}
+              {% endif %}
             </div>
           </div>
-          <div class="value">
-            {{ size_value -}}
-          </div>      
-          <div class="option-price">
-          
-            {% if size_value contains '17' %}
-              {{ optionPrice | money }}
-            {% elsif size_value contains '22.5' %}
-              {{ option2Price | money }}
-            {% endif %}
-          </div>
-        </div>
-        <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
-      </label>
-    {% else %}
-      {%- if block.settings.picker_type == 'button' -%}
-        <input
-          type="radio"
-          id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
-          name="{{ option.name }}"
-          value="{{ value | escape }}"
-          form="{{ product_form_id }}"
-          {% if option.selected_value == value %}
-            checked
-          {% endif %}
-          {% if option_disabled %}
-            class="disabled"
-          {% endif %}
-        >
-        <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}" {% if option_downcased == 'frame style' %}class="frame-style {% if value contains 'No Frame' %}noframe{% endif %}"{% endif %}>
-          {{ value -}}
           <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
         </label>
-      {%- elsif block.settings.picker_type == 'dropdown' -%}
-        <option
-          value="{{ value | escape }}"
-          {% if option.selected_value == value %}
-            selected="selected"
-          {% endif %}
-        >
-          {% if option_disabled -%}
-            {{- 'products.product.value_unavailable' | t: option_value: value -}}
-          {%- else -%}
-            {{- value -}}
-          {%- endif %}
-        </option>
-      {%- else -%}
+      </div>
+    {% else %}
+      <div class="input-label-wrap">
         <input
           type="radio"
           id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
@@ -790,15 +755,55 @@
           {% if option.selected_value == value %}
             checked
           {% endif %}
-          {% if option_disabled %}
-            class="disabled"
-          {% endif %}
+          class="{% if option_disabled %}disabled{% endif %} {% if option_downcased == 'frame style' and value contains 'No Frame' %}noframe-input{% endif %}"
         >
-        <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}" {% if option_downcased == 'frame style' %}class="frame-style {% if value contains 'No Frame' %}noframe{% endif %}"{% endif %}>
-          {{ value -}}
+        <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}" class="{% if option_downcased == 'frame style' %}{% if value contains 'No Frame' %}noframe{% else %}frame-style{% endif %}{% endif %}">
+          <span class="label-title">
+            {{ value -}} {% if value contains 'No Frame' %} <span>Print Only</span>{% endif %}
+          </span>
+          {% if value contains 'Premium Archival' or value contains 'Shadow Box' %}
+            <span class="label-description">
+              {% if value contains 'Premium Archival' %}
+                Short Frame Description
+                <div class="tool-tip-wrap">
+                  <span class="tool-tip-icon" tabindex="0" aria-describedby="tooltip-premium-archival" aria-label="Premium Archival Tool Tip" id="premium-archival-tool-tip-trigger">i</span>
+                  <div id="frame-style-tool-tip" role="tooltip" class="tool-tip-content">
+                    <div class="tool-tip-close" role="button" aria-label="Close Premium Archival Frame Style Tool Tip" aria-controls="">
+                      <svg class="icon icon-close" aria-hidden="true" focusable="false">
+                        <use href="#icon-close">
+                      </svg>                    
+                    </div>
+                    <div class="tool-tip-body">
+                      <span class="h4" role="heading">{{ value }}</span>
+                      <p>This is the tooltip text</p>
+                    </div>
+                  </div>
+                </div>
+              {% else %}
+                Short Frame Description
+                <div class="tool-tip-wrap">
+                  <span class="tool-tip-icon" tabindex="0" aria-describedby="tooltip-shadowbox" aria-label="Shadow Box Tool Tip" id="shadow-box-tool-tip-trigger">i</span>
+                  <div id="frame-style-tool-tip" role="tooltip" class="tool-tip-content">
+                    <div class="tool-tip-close" role="button" aria-label="Close Shadow Box Frame Style Tool Tip" aria-controls="">
+                      <svg class="icon icon-close" aria-hidden="true" focusable="false">
+                        <use href="#icon-close">
+                      </svg>                    
+                    </div>
+                    <div class="tool-tip-body">
+                      <span class="h4" role="heading">{{ value }}</span>
+                      <p>This is the tooltip text</p>
+                    </div>
+                  </div>
+                </div>                
+              {% endif %}
+            </span>
+          {% endif %}
+          {% if value contains 'Shadow Box' %}
+            <span class="new-option" role="button" aria-label="New product option" tabindex="0">New</span>
+          {% endif %}
           <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
-        </label>    
-      {%- endif -%}
+        </label>
+      </div>
     {% endif %}
   {%- endfor -%}
 </div>

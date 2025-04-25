@@ -1250,8 +1250,13 @@ html {
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
   border: none;
-  margin: .2rem 0 1.2rem 0;
   letter-spacing: 0;
+}
+
+.input-label-wrap {
+  margin: .2rem 0 1.2rem 0;
+  display: flex;
+  align-items: center;
 }
 
 .product-form__input input[type=radio]+label.frame-style {
@@ -1263,15 +1268,65 @@ html {
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
   border: none;
-  margin: 0 1.5rem 1.5rem 0;
   letter-spacing: 0;
   font-weight: 450;
   text-transform: uppercase;  
+  display: flex;
+  flex-direction: column;
+}
+
+.product-form__input input[type=radio]+label.frame-style .label-description {
+  text-transform: none;
+  font-weight: 400;
+  margin-top: 10px;
+  color: #2E5C7C;
+  display: flex;
+  align-items: center;
+}
+
+.product-form__input .tool-tip-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 18px;
+  border: 1px solid #E8EEF0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  background: #E8EEF0;
+}
+
+.product-form__input input[type=radio]+label.frame-style .label-description .tool-tip-icon {
+  margin-left: 10px;
+}
+
+.product-form__input input[type=radio]+label.frame-style .new-option {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background-color: #2E5C7C;
+  border-radius: 4px;
+  padding: 8px 12px;
+  color: white;
+  font-size: 8px;
+}
+
+.product-form__input input[type=radio]+label.noframe {
+  font-size: 12px;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: 0;
+  font-weight: 450;
+}
+
+.product-form__input input[type=radio]+label.noframe .label-title span {
+  font-style: italic;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
 }
 
 @media (max-width: 1279px) {
   .product-form__input input[type=radio]+label.frame-style {
-    margin: 0 .5rem 1rem .5rem;
     padding: 16px 9px;
     font-size: 11px;
   }
@@ -1279,10 +1334,15 @@ html {
 
 .product-form__input input[type=radio]:checked+label.frame-option,
 .product-form__input input[type=radio]:checked+label.frame-style {
-  outline-color: rgb(var(--color-button));
+  outline-color: #3e4856;
   background-color: #e8eef0 !important;
-  color: rgb(var(--color-button));
+  color: #3e4856;
   outline-width: 1px;
+}
+
+.product-form__input input[type=radio]:checked+label.frame-style .label-description .tool-tip-icon {
+  background: transparent;
+  border-color: #3E4856;
 }
 
 .product-form__input input[type=radio]+label.frame-option:hover,
@@ -1351,7 +1411,7 @@ html {
   letter-spacing: .04em
 }
 
-.product-form__input input[type=radio]+label.frame-option:last-child {
+.input-label-wrap:last-child {
   margin-bottom: 0;
 
 }
@@ -9943,6 +10003,36 @@ product-info .first-edition-indicator {
   line-height: 18px;
 }
 
+.tool-tip-wrap {
+  position: relative;
+}
+
+.option-label .tool-tip-wrap {
+  margin-left: auto;
+}
+
+.tool-tip-content {
+  position: absolute;
+  left: 40px;
+  bottom: 0;
+  min-width: 180px;
+  padding: 10px;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0px 2px 8px 0px rgba(62, 72, 86, 0.20);
+  z-index: 9;
+}
+
+.tool-tip-content .tool-tip-close {
+  text-align: right;
+  cursor: pointer;
+}
+
+.tool-tip-content .tool-tip-close svg {
+  width: 10px;
+  height: 10px;
+}
+
 .option-label.print-size .option-title {
   display: none;
 }
@@ -10064,7 +10154,7 @@ product-info .first-edition-indicator {
   }
 }
 
-fieldset input {
+fieldset input:not(.noframe-input) {
   display: none;
 }
 
@@ -10084,13 +10174,14 @@ fieldset input {
   }
 }
 
-.product-form__input input[type=radio]+label.frame-option {
-  flex-direction: column;
-  gap: 16px;
+.input-label-wrap {
   margin-bottom: 16px;
 }
 
-
+.product-form__input input[type=radio]+label.frame-option {
+  flex-direction: column;
+  gap: 16px;
+}
 
 .product-form__input input[type=radio]+label.frame-option .first-row {
   display: flex;

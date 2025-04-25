@@ -6,13 +6,6 @@
   - option: {Object} current product_option object.
   - block: {Object} block object.
 
-
-  Usage:
-  {% render 'product-variant-options',
-    product: product,
-    option: option,
-    block: block
-  %}
 {% endcomment %}
 {%- liquid
   assign variants_available_arr = product.variants | map: 'available'
@@ -688,38 +681,23 @@
     </span>
     
   {% else %}
-    {%- if block.settings.picker_type == 'button' -%}
-      <input
-        type="radio"
-        id="cart-drawer-{{ option.position }}-{{ forloop.index0 }}"
-        name="{{ option.name }}"
-        value="{{ value | escape }}"
-        form="{{ product_form_id }}"
-        {% if option.selected_value == value %}
-          checked
-        {% endif %}
-        {% if option_disabled %}
-          class="disabled"
-        {% endif %}
-      >
-      <label for="cart-drawer-{{ option.position }}-{{ forloop.index0 }}">
-        {{ value -}}
-        <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
-      </label>
-    {%- elsif block.settings.picker_type == 'dropdown' -%}
-      <option
-        value="{{ value | escape }}"
-        {% if option.selected_value == value %}
-          selected="selected"
-        {% endif %}
-      >
-        {% if option_disabled -%}
-          {{- 'products.product.value_unavailable' | t: option_value: value -}}
-        {%- else -%}
-          {{- value -}}
-        {%- endif %}
-      </option>
-    {%- endif -%}
+    <input
+      type="radio"
+      id="cart-drawer-{{ option.position }}-{{ forloop.index0 }}"
+      name="{{ option.name }}"
+      value="{{ value | escape }}"
+      form="{{ product_form_id }}"
+      {% if option.selected_value == value %}
+        checked
+      {% endif %}
+      {% if option_disabled %}
+        class="disabled"
+      {% endif %}
+    >
+    <label for="cart-drawer-{{ option.position }}-{{ forloop.index0 }}">
+      {{ value -}}
+      <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
+    </label>
   {% endif %}
 {%- endfor -%}
 </div>

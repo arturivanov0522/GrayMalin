@@ -215,12 +215,18 @@ fieldset.product-form__input .form__label {
   text-transform: uppercase;
 }
 
-.product-form__input input[type='radio'] {
+.product-form__input input[type='radio']:not(.noframe-input) {
   clip: rect(0, 0, 0, 0);
   overflow: hidden;
   position: absolute;
   height: 1px;
   width: 1px;
+}
+
+.product-form__input input[type='radio'].noframe-input {
+  margin: 0;
+  width: 16px;
+  height: 16px;
 }
 
 .product-form__input input[type='radio'] + label {
@@ -230,7 +236,6 @@ fieldset.product-form__input .form__label {
   border-radius: var(--variant-pills-radius);
   color: rgb(var(--color-foreground));
   display: inline-block;
-  margin: 0 0.5rem 0.2rem 0;
   padding: 1rem 2rem;
   font-size: 1.4rem;
   letter-spacing: 0.1rem;
@@ -238,6 +243,13 @@ fieldset.product-form__input .form__label {
   transition: border var(--duration-short) ease;
   cursor: pointer;
   position: relative;
+  width: 100%;
+}
+
+.product-form__input input[type='radio'] + label.noframe {
+  border: none;
+  padding: 0;
+  margin: 0 0 0 5px;
 }
 
 .product-form__input input[type='radio'] + label.clothing-selector {
@@ -303,6 +315,10 @@ fieldset.product-form__input .form__label {
 .product-form__input input[type='radio'].disabled + label {
   border-color: rgba(var(--color-foreground), 0.1);
   color: rgba(var(--color-foreground), 0.6);
+}
+
+.product-form__input input[type='radio']:disabled + label .label-title,
+.product-form__input input[type='radio'].disabled + label .label-title {
   text-decoration: line-through;
 }
 
