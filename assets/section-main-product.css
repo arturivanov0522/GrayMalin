@@ -292,9 +292,22 @@ fieldset.product-form__input .form__label {
   border-color: rgb(var(--color-foreground));
 }
 
-.product-form__input input[type='radio']:checked + label {
+.product-form__input input[type='radio']:checked + label:not(.noframe) {
   background-color: rgb(var(--color-foreground));
   color: rgb(var(--color-background));
+  color: #3E4856;
+}
+
+.product-form__input .noframe-input {
+  -webkit-appearance: none;
+  border-radius: 16px;
+  min-width: 16px;
+  display: block;
+  border: 1px solid #2E5C7C;
+}
+
+.product-form__input .noframe-input:checked {
+  background: #2E5C7C;
 }
 
 .product-form__input input[type='radio']:not(.disabled) + label > .visually-hidden {

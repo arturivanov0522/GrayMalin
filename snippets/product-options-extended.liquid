@@ -163,6 +163,8 @@
     {%- liquid
       assign value_downcased = value | downcase
       assign option_disabled = true
+      assign value_handle = value | handleize
+      assign option_metaobject = shop.metaobjects.frame_style[value_handle]
 
       for option1_name in variants_option1_arr
         case option.position
@@ -761,45 +763,31 @@
           <span class="label-title">
             {{ value -}} {% if value contains 'No Frame' %} <span>Print Only</span>{% endif %}
           </span>
-          {% if value contains 'Premium Archival' or value contains 'Shadow Box' %}
+          {% if option_metaobject %}
             <span class="label-description">
-              {% if value contains 'Premium Archival' %}
-                Short Frame Description
+              {% if option_metaobject.description != blank %}
+                {{ option_metaobject.description }}
+              {% endif %}
+              {% if option_metaobject.tool_tip != blank %}
                 <div class="tool-tip-wrap">
-                  <span class="tool-tip-icon" tabindex="0" aria-describedby="tooltip-premium-archival" aria-label="Premium Archival Tool Tip" id="premium-archival-tool-tip-trigger">i</span>
+                  <span class="tool-tip-icon" tabindex="0" aria-describedby="tooltip-{{ option_metaobject.title | handleize }}" aria-label="{{ option_metaobject.title }} Tool Tip" id="{{ option_metaobject.title | handleize }}-tool-tip-trigger">i</span>
                   <div id="frame-style-tool-tip" role="tooltip" class="tool-tip-content">
-                    <div class="tool-tip-close" role="button" aria-label="Close Premium Archival Frame Style Tool Tip" aria-controls="">
+                    <div class="tool-tip-close" role="button" aria-label="Close {{ option_metaobject.title }} Frame Style Tool Tip" aria-controls="">
                       <svg class="icon icon-close" aria-hidden="true" focusable="false">
                         <use href="#icon-close">
                       </svg>                    
                     </div>
                     <div class="tool-tip-body">
-                      <span class="h4" role="heading">{{ value }}</span>
-                      <p>This is the tooltip text</p>
+                      <span class="h4" role="heading">{{ option_metaobject.title }}</span>
+                      <p>{{ option_metaobject.tool_tip }}</p>
                     </div>
                   </div>
                 </div>
-              {% else %}
-                Short Frame Description
-                <div class="tool-tip-wrap">
-                  <span class="tool-tip-icon" tabindex="0" aria-describedby="tooltip-shadowbox" aria-label="Shadow Box Tool Tip" id="shadow-box-tool-tip-trigger">i</span>
-                  <div id="frame-style-tool-tip" role="tooltip" class="tool-tip-content">
-                    <div class="tool-tip-close" role="button" aria-label="Close Shadow Box Frame Style Tool Tip" aria-controls="">
-                      <svg class="icon icon-close" aria-hidden="true" focusable="false">
-                        <use href="#icon-close">
-                      </svg>                    
-                    </div>
-                    <div class="tool-tip-body">
-                      <span class="h4" role="heading">{{ value }}</span>
-                      <p>This is the tooltip text</p>
-                    </div>
-                  </div>
-                </div>                
               {% endif %}
             </span>
-          {% endif %}
-          {% if value contains 'Shadow Box' %}
-            <span class="new-option" role="button" aria-label="New product option" tabindex="0">New</span>
+            {% if option_metaobject.callout != blank %}
+              <span class="option-callout">{{ option_metaobject.callout }}</span>
+            {% endif %}
           {% endif %}
           <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
         </label>
