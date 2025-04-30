@@ -1439,7 +1439,7 @@ html {
   letter-spacing: .04em
 }
 
-.product-form__input input[type=radio]+label.frame-option:last-child {
+.input-label-wrap:last-child {
   margin-bottom: 0;
 
 }
@@ -10066,6 +10066,36 @@ product-info .first-edition-indicator {
   line-height: 18px;
 }
 
+.tool-tip-wrap {
+  position: relative;
+}
+
+.option-label .tool-tip-wrap {
+  margin-left: auto;
+}
+
+.tool-tip-content {
+  position: absolute;
+  left: 40px;
+  bottom: 0;
+  min-width: 180px;
+  padding: 10px;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0px 2px 8px 0px rgba(62, 72, 86, 0.20);
+  z-index: 9;
+}
+
+.tool-tip-content .tool-tip-close {
+  text-align: right;
+  cursor: pointer;
+}
+
+.tool-tip-content .tool-tip-close svg {
+  width: 10px;
+  height: 10px;
+}
+
 .option-label.print-size .option-title {
   display: none;
 }
@@ -10187,7 +10217,7 @@ product-info .first-edition-indicator {
   }
 }
 
-fieldset input {
+fieldset input:not(.noframe-input) {
   display: none;
 }
 
