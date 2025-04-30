@@ -249,6 +249,13 @@ fieldset.product-form__input .form__label {
   transition: border var(--duration-short) ease;
   cursor: pointer;
   position: relative;
+  width: 100%;
+}
+
+.product-form__input input[type='radio'] + label.noframe {
+  border: none;
+  padding: 0;
+  margin: 0 0 0 5px;
 }
 
 .product-form__input input[type='radio'] + label.clothing-selector {
