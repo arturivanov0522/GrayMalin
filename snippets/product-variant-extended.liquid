@@ -94,6 +94,11 @@
                   {{ product.selected_or_first_available_variant.option3 }}
                 {% endif %}
               </span>
+              {% if option.name == 'Frame Style' %}
+                <div class="tool-tip-wrap">
+                  <span class="tool-tip-icon" aria-label="Frame Style Tool Tip" tabindex="0" aria-describedby="frame-style-tooltip">i</span>
+                </div>
+              {% endif %}              
               {% if product.type != 'general' and option.name == 'Print Size' %}
                 <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">SIZING & MORE</a>
               {% endif %}
