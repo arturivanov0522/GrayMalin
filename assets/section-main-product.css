@@ -324,6 +324,11 @@ fieldset.product-form__input .form__label {
   text-decoration: line-through;
 }
 
+.product-form__input input[type='radio']:disabled + label .label-title,
+.product-form__input input[type='radio'].disabled + label .label-title {
+  text-decoration: line-through;
+}
+
 .product-form__input input[type='radio'].disabled:checked + label,
 .product-form__input input[type='radio']:disabled:checked + label {
   /* color: rgba(var(--color-background), 0.6); */
