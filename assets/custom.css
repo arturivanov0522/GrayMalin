@@ -1327,6 +1327,10 @@ html {
   text-decoration: none;
 }
 
+.product-form__input .tool-tip-icon:active {
+  color: initial;
+}
+
 .product-form__input input[type=radio]+label.frame-style .label-description .tool-tip-icon {
   margin-left: 10px;
 }
@@ -1348,6 +1352,7 @@ html {
   -webkit-font-smoothing: antialiased;
   letter-spacing: 0;
   font-weight: 450;
+  text-align: left;
 }
 
 .product-form__input input[type=radio]+label.noframe .label-title span {
@@ -1358,9 +1363,14 @@ html {
 
 @media (max-width: 1279px) {
   .product-form__input input[type=radio]+label.frame-style {
-    margin: 0 .5rem 1rem .5rem;
-    padding: 16px 9px;
-    font-size: 11px;
+    padding: 15px;
+    font-size: 12px;
+  }
+  .product-form__input input[type=radio]+label.frame-style .label-description {
+    font-size: 12px;
+  }
+  .product-form__input input[type=radio]+label.frame-style .label-description .tool-tip-wrap {
+    display: none;
   }
 }
 
@@ -1384,6 +1394,8 @@ html {
 
 .product-form__input input[type=radio]+label.frame-option .option-name {
   text-align: left;
+  display: flex;
+  align-items: center;
 }
 
 .product-form__input input[type=radio]+label.frame-option .edition {
