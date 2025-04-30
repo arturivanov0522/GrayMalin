@@ -1302,6 +1302,56 @@ html {
   flex-direction: column;
 }
 
+.product-form__input input[type=radio]+label.frame-style .label-description {
+  text-transform: none;
+  font-weight: 400;
+  margin-top: 10px;
+  color: #2E5C7C;
+  display: flex;
+  align-items: center;
+}
+
+.product-form__input .tool-tip-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 18px;
+  border: 1px solid #E8EEF0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  background: #E8EEF0;
+}
+
+.product-form__input input[type=radio]+label.frame-style .label-description .tool-tip-icon {
+  margin-left: 10px;
+}
+
+.product-form__input input[type=radio]+label.frame-style .new-option {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background-color: #2E5C7C;
+  border-radius: 4px;
+  padding: 8px 12px;
+  color: white;
+  font-size: 8px;
+}
+
+.product-form__input input[type=radio]+label.noframe {
+  font-size: 12px;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: 0;
+  font-weight: 450;
+}
+
+.product-form__input input[type=radio]+label.noframe .label-title span {
+  font-style: italic;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
 @media (max-width: 1279px) {
   .product-form__input input[type=radio]+label.frame-style {
     margin: 0 .5rem 1rem .5rem;
@@ -1312,10 +1362,15 @@ html {
 
 .product-form__input input[type=radio]:checked+label.frame-option,
 .product-form__input input[type=radio]:checked+label.frame-style {
-  outline-color: rgb(var(--color-button));
+  outline-color: #3e4856;
   background-color: #e8eef0 !important;
-  color: rgb(var(--color-button));
+  color: #3e4856;
   outline-width: 1px;
+}
+
+.product-form__input input[type=radio]:checked+label.frame-style .label-description .tool-tip-icon {
+  background: transparent;
+  border-color: #3E4856;
 }
 
 .product-form__input input[type=radio]+label.frame-option:hover,
