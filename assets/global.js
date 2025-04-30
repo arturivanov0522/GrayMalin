@@ -962,9 +962,38 @@ customElements.define('slideshow-component', SlideshowComponent);
 class VariantSelects extends HTMLElement {
   constructor() {
     super();
+    const custom_dropdown = this.querySelector('.custom-select-dropdown');
+    const custom_dropdown_triggers = this.querySelectorAll('.custom-select-dropdown-header');    
     this.addEventListener('change', this.onVariantChange);        
     this.updateVariantDisplayProperty()    
+    this.clickOnSizeOption(custom_dropdown, custom_dropdown_triggers);
+
+    // Custom select dropdowns
+    custom_dropdown_triggers.forEach(dropdownTrigger => {
+      dropdownTrigger.addEventListener('click', function(e){
+        e.stopPropagation();
+        custom_dropdown.classList.contains('active') ? custom_dropdown.classList.remove('active') : custom_dropdown.classList.add('active');
+      });      
+    });    
   }
+
+  clickOnSizeOption(dropdown, dropdown_header) {
+    const sizeOptions = this.querySelectorAll('.input-label-wrap');
+
+    sizeOptions.forEach(option => {
+      option.addEventListener('click', function () {
+        const valueType = this.getAttribute('data-value-type');
+        const valueName = this.getAttribute('data-value-handle');
+        const valueSize = this.getAttribute('data-value-size');
+        if(valueType == 'print-size') {
+          dropdown_header.forEach(header => {
+            header.querySelector('.select-header-text').innerHTML = `${valueName}` + `<span class="option-dimensions">${valueSize}</span>`;
+          });
+          dropdown.classList.remove('active');
+        }
+      });
+    });
+  }  
 
   onVariantChange() {    
     this.updateOptions();
@@ -978,8 +1007,10 @@ class VariantSelects extends HTMLElement {
     console.log('debug this', this);
     this.updateSelectedOptionValue();
 
+    const currentVariantName = this.currentVariant.option1;
+
     // Begin: The following code is responsible for setting the scroll position of Frames & Sizes panel to the image that correlates to the size user currently has selected.
-    const currentSizeSelected = 'size-'+this.currentVariant.option1;
+    const currentSizeSelected = 'size-'+currentVariantName;
     const targetElement = document.getElementById(currentSizeSelected);
     if(targetElement && window.innerWidth < 769){
       targetElement.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1002,6 +1033,10 @@ class VariantSelects extends HTMLElement {
     this.updateLineItemProperties();    
     this.updateVariantDisplayProperty()    
   }
+
+  updateColorSwatchSelectionAbility() {
+    this.currentVariant.option1 == 'No Frame' || this.currentVariant.option2 == 'No Frame' || this.currentVariant.option3 == 'No Frame' ? this.querySelector('.product-form-flex.framing').classList.add('disable') : this.querySelector('.product-form-flex.framing').classList.remove('disable')
+  }  
 
   updateSelectedOptionValue() {
     const optionLabel = this.querySelector('.option-label .option-title');
