@@ -56,7 +56,7 @@
             {%- if option.name == 'Framing' -%}
               {%- assign opt_name = 'CHOOSE FRAME OPTION' -%}
             {%- elsif option.name == 'Frame Color' -%}
-              {%- assign opt_name = 'CHOOSE FRAME COLOR' -%}
+              {%- assign opt_name = 'FRAME COLOR' -%}
             {%- elsif option.name == 'Print Size' -%}
               {%- if product.selected_or_first_available_variant.option1 == 'Print Only'
                 or product.selected_or_first_available_variant.option2 == 'Print Only'
@@ -75,9 +75,9 @@
         <fieldset class="js product-form__input option-container {% if option.name == 'Frame Color' %}option-framing{% endif%} option-{{ option.name | replace: " ", "-" | downcase }}">
           {%- assign opt_name = option.name -%}
           {%- if option.name == 'Frame Style' -%}
-            {%- assign opt_name = 'CHOOSE FRAME STYLE' -%}
+            {%- assign opt_name = 'FRAME STYLE' -%}
           {%- elsif option.name == 'Frame Color' -%}
-            {%- assign opt_name = 'CHOOSE FRAME COLOR' -%}
+            {%- assign opt_name = 'FRAME COLOR' -%}
           {%- elsif option.name == 'Print Size' -%}
             {%- assign opt_name = 'CHOOSE PRINT SIZE' -%}
           {%- elsif option.name == 'Framing' -%}
