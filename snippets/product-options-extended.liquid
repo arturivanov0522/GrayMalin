@@ -783,7 +783,35 @@
           {% endif %}
         >
         <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}" {% if option_downcased == 'frame style' %}class="frame-style {% if value contains 'No Frame' %}noframe{% endif %}"{% endif %}>
-          {{ value -}}
+          <span class="label-title">
+            {{ value -}} {% if value contains 'No Frame' %} <span>Print Only</span>{% endif %}
+          </span>
+          {% if option_metaobject %}
+            <span class="label-description">
+              {% if option_metaobject.description != blank %}
+                {{ option_metaobject.description }}
+              {% endif %}
+              {% if option_metaobject.tool_tip != blank %}
+                <div class="tool-tip-wrap">
+                  <span class="tool-tip-icon" tabindex="0" aria-describedby="tooltip-{{ option_metaobject.title | handleize }}" aria-label="{{ option_metaobject.title }} Tool Tip" id="{{ option_metaobject.title | handleize }}-tool-tip-trigger">i</span>
+                  <div id="frame-style-tool-tip" role="tooltip" class="tool-tip-content">
+                    <div class="tool-tip-close" role="button" aria-label="Close {{ option_metaobject.title }} Frame Style Tool Tip" aria-controls="">
+                      <svg class="icon icon-close" aria-hidden="true" focusable="false">
+                        <use href="#icon-close">
+                      </svg>                    
+                    </div>
+                    <div class="tool-tip-body">
+                      <span class="h4" role="heading">{{ option_metaobject.title }}</span>
+                      <p>{{ option_metaobject.tool_tip }}</p>
+                    </div>
+                  </div>
+                </div>
+              {% endif %}
+            </span>
+            {% if option_metaobject.callout != blank %}
+              <span class="option-callout">{{ option_metaobject.callout }}</span>
+            {% endif %}
+          {% endif %}
           <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
         </label>
       </div>
