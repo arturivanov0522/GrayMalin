@@ -221,12 +221,18 @@ fieldset.product-form__input .form__label {
   text-transform: uppercase;
 }
 
-.product-form__input input[type='radio'] {
+.product-form__input input[type='radio']:not(.noframe-input) {
   clip: rect(0, 0, 0, 0);
   overflow: hidden;
   position: absolute;
   height: 1px;
   width: 1px;
+}
+
+.product-form__input input[type='radio'].noframe-input {
+  margin: 0;
+  width: 16px;
+  height: 16px;
 }
 
 .product-form__input input[type='radio'] + label {
