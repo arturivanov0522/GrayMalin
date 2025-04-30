@@ -170,13 +170,18 @@
 
 /* Form Elements */
 .product-form__input {
-  flex: 0 0 100%;
+  flex-direction: column;
   padding: 0;
-  margin: 0 0 3.8rem 0;
-  max-width: 44rem;
-  min-width: fit-content;
+  margin: 0;
   border: none;
 } 
+
+.product-form-flex.framing {
+  min-width: fit-content;
+  max-width: 44rem;
+  flex-direction: row;
+  flex: 0 0 100%;
+}
 
 .product-form__input.clothing {
   margin-bottom: 1.7rem;
