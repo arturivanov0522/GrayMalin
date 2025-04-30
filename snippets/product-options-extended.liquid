@@ -158,7 +158,37 @@
   <div id="cb-framing_option_position" style="display: none;" data-opt_pos="{{ framing_option_position }}"></div>
 {%- endunless -%}
 
-<div class="product-form-flex {% if option_downcased == 'framing' or option_downcased == 'frame color' %}framing{% endif %}">
+{% capture select_trigger %}
+  <div class="custom-select-dropdown-header">
+    <span class="select-header-text">Select Size</span>
+    <span class="select-header-text-mobile">Select Size</span>
+    <span class="icon-close">
+      <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-close" viewBox="0 0 64 64"><path fill-rule="evenodd" d="M32 29.714L53.714 8 56 10.286 34.286 32 56 53.714 53.714 56 32 34.286 10.286 56 8 53.714 29.714 32 8 10.286 10.286 8 32 29.714z"></path></svg>
+    </span>
+    <span class="icon-arrow-down">
+      <svg 
+        aria-hidden="true"
+        focusable="false"
+        class="icon icon-arrow"
+        width="10" height="17" viewBox="0 0 10 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M9.34863 8.6543C9.34863 8.80664 9.31934 8.94727 9.26074 9.07617C9.20215 9.20508 9.11426 9.32812 8.99707 9.44531L2.15039 16.1426C1.95703 16.3418 1.7168 16.4414 1.42969 16.4414C1.24219 16.4414 1.06934 16.3945 0.911133 16.3008C0.75293 16.2129 0.626953 16.0898 0.533203 15.9316C0.445312 15.7793 0.401367 15.6094 0.401367 15.4219C0.401367 15.1406 0.506836 14.8916 0.717773 14.6748L6.8877 8.6543L0.717773 2.63379C0.506836 2.41699 0.401367 2.1709 0.401367 1.89551C0.401367 1.70215 0.445312 1.5293 0.533203 1.37695C0.626953 1.22461 0.75293 1.10449 0.911133 1.0166C1.06934 0.922852 1.24219 0.875977 1.42969 0.875977C1.7168 0.875977 1.95703 0.972656 2.15039 1.16602L8.99707 7.86328C9.11426 7.98047 9.20215 8.10352 9.26074 8.23242C9.31934 8.36133 9.34863 8.50195 9.34863 8.6543Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/>
+      </svg>
+    </span>
+  </div>
+{% endcapture %}
+
+{% if option_downcased == 'print size' %}
+  <div class="custom-select-dropdown" role="button" tabindex="0" aria-expanded="false" aria-controls="product-select-{{ option_downcased | handleize }}">
+  {{ select_trigger }}
+{% endif %}
+
+<div id="product-select-{{ option_downcased | handleize }}" class="product-form-flex {% if option_downcased == 'framing' or option_downcased == 'frame color' %}framing{% endif %}">
+  {% if option_downcased == 'print size' %}
+    <div class="mobile-show">
+      {{ select_trigger }}
+    </div>
+  {% endif %}
+
   {%- for value in option.values -%}
     {%- liquid
       assign value_downcased = value | downcase
@@ -531,7 +561,7 @@
           endunless
         endunless
       -%}
-      <div class="input-label-wrap">
+      <div class="input-label-wrap" data-value-type="print-size" data-value-handle="{{ size_title }}" data-value-size='{{ size_value }}'>
         <input
           data-frame-size="{{ size_class }}"
           type="radio"
@@ -547,11 +577,38 @@
           {% endif %}
         >
         <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}" class="frame-option">
+          {% assign has_second_content = false %}
+          {% capture second_row_content %}
+            {% if print_only_variant %}
+              <div style="margin-left: 8px;display:flex;align-items:center;">
+                {% if print_only_variant.metafields.editions.editionCount %}
+                  {% if print_only_variant.metafields.editions.editionType == 'Second' %}
+                    {% render 'icon-star' %}
+                    <span style="margin-left: 4px;display:inline-block;">{{ print_only_variant.metafields.editions.editionCount }}</span>
+                    {% assign has_second_content = true %}
+                  {% else %}
+                    {% render 'icon-star' %}
+                    <span style="margin-left: 4px;display:inline-block;">{{ print_only_variant.metafields.editions.editionCount }}</span>
+                    {% assign has_second_content = true %}
+                  {% endif %}
+                {% else %}
+                  {% if print_only_variant.metafields.editions.editionType and print_only_variant.metafields.editions.editionType == 'Second' %}
+                    {% render 'icon-star' %}
+                    <span style="margin-left: 4px;display:inline-block;">{{ print_only_variant.metafields.editions.editionCount }}</span>
+                    {% assign has_second_content = true %}
+                  {% endif %}
+                {% endif %}
+              </div>
+            {% endif %}
+          {% endcapture %}
           <div class="first-row">
             <div class="option-name">
               <div class="name">
                 {{ size_title | capitalize }}
               </div>
+              {% if has_second_content %}
+                {{ second_row_content }}
+              {% endif %}
             </div>
             <div class="value">
               {{ size_value -}}
@@ -560,8 +617,8 @@
               {% unless current_variant_current_option == false %}
                 {% unless glare_variant == false %}
                   <div style="display:flex;flex-direction:column;align-items:flex-end;" aaaa>
-                    {% if glare_variant.compare_at_price and glare_variant.compare_at_price > glare_variant.price %}<s style="margin-bottom:10px;display:inline-block;">{{ glare_variant.compare_at_price | money_without_trailing_zeros }}</s>{% endif %}
-                    <span class="{% if glare_variant.compare_at_price and glare_variant.compare_at_price > glare_variant.price %}orange{% endif %}">{{ current_variant_current_option.price | money }}</span>
+                    {% if glare_variant.compare_at_price and glare_variant.compare_at_price > glare_variant.price %}<s style="opacity:.5;margin-bottom:3px;display:inline-block;">{{ glare_variant.compare_at_price | money_without_trailing_zeros }}</s>{% endif %}
+                    <span class="{% if glare_variant.compare_at_price and glare_variant.compare_at_price > glare_variant.price %}{% endif %}">{{ current_variant_current_option.price | money }}</span>
                   </div>
                 {% else %}
                   {% if current_variant_current_option.compare_at_price > current_variant_current_option.price %}
@@ -574,36 +631,6 @@
               {% endunless %}
             </div>
           </div>
-          {% assign has_second_content = false %}
-          {% capture second_row_content %}
-            {% if print_only_variant %}
-              {% if print_only_variant.metafields.editions.editionCount %}
-                {% if print_only_variant.metafields.editions.editionType == 'Second' %}
-                  
-                  <span>Second Edition</span>
-                  {% assign has_second_content = true %}
-                {% else %}
-                  {% render 'icon-star' %}
-                  <span>First Edition of </span><span>{{ print_only_variant.metafields.editions.editionCount }}</span>
-                  {% assign has_second_content = true %}
-                {% endif %}
-
-                
-              {% else %}
-                {% if print_only_variant.metafields.editions.editionType and print_only_variant.metafields.editions.editionType == 'Second' %}
-                  <span>Second Edition</span>
-                  {% assign has_second_content = true %}
-                {% endif %}
-              {% endif %}
-            {% endif %}
-          {% endcapture %}
-          {% if has_second_content %}
-            <div class="second-row">
-              <div class="edition">
-                {{ second_row_content }}
-              </div>
-            </div>
-          {% endif %}
           <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
         </label>
       </div>
@@ -794,4 +821,41 @@
       </div>
     {% endif %}
   {%- endfor -%}
+
+  {% if option_downcased == 'print size' %}
+    <div class="input-label-wrap selection-footer">
+      <div class="size-more-button-wrap">
+        {% if product.type != 'general' and option.name == 'Print Size' %}
+          <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">Sizing & More</a>
+        {% endif %}
+      </div>
+      {% if has_second_content %}
+        {% if print_only_variant %}
+          <div class="edition-print">
+            {% if print_only_variant.metafields.editions.editionCount %}
+              {% if print_only_variant.metafields.editions.editionType == 'Second' %}
+                {% render 'icon-star' %}
+                <span style="margin-left: 4px;display:inline-block;">Second Edition Print</span>
+                {% assign has_second_content = true %}
+              {% else %}
+                {% render 'icon-star' %}
+                <span style="margin-left: 4px;display:inline-block;">First Edition Print</span>
+                {% assign has_second_content = true %}
+              {% endif %}
+            {% else %}
+              {% if print_only_variant.metafields.editions.editionType and print_only_variant.metafields.editions.editionType == 'Second' %}
+                {% render 'icon-star' %}
+                <span style="margin-left: 4px;display:inline-block;">Second Edition Print</span>
+                {% assign has_second_content = true %}
+              {% endif %}
+            {% endif %}
+          </div>
+        {% endif %}
+      {% endif %}
+    </div>
+  {% endif %}
 </div>
+
+{% if option_downcased == 'print size' %}
+  </div>
+{% endif %}
