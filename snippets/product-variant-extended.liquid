@@ -51,7 +51,7 @@
     {%- for option in product.options_with_values -%}
       {%- if product_limited -%}
         {%- unless option.name == 'Framing' or option.name == 'Color' -%}
-          <fieldset class="js product-form__input option-container option-{{ option.name | replace: " ", "-" | downcase }}">
+          <fieldset class="js product-form__input option-container {% if option.name == 'Frame Color' %}option-framing{% endif%} option-{{ option.name | replace: ' ' , '-' | downcase }}">
             {%- assign opt_name = option.name -%}
             {%- if option.name == 'Framing' -%}
               {%- assign opt_name = 'CHOOSE FRAME OPTION' -%}
