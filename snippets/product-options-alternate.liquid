@@ -166,8 +166,8 @@
 {%- endunless -%}
 
 
-{% if option_downcased == 'framing' %}<div class="product-form-flex">{% endif %}
-{%- for value in option.values -%}
+<div class="product-form-flex {% if option_downcased == 'framing' %}framing{% endif %}">
+  {%- for value in option.values -%}
   {%- liquid
     assign value_downcased = value | downcase
     assign option_disabled = true
@@ -277,4 +277,4 @@
       <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
     </label>
 {%- endfor -%}
-{% if option_downcased == 'framing' %}</div>{% endif %}
+</div>
