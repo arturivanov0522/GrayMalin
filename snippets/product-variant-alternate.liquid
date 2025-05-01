@@ -34,13 +34,13 @@
             or product.selected_or_first_available_variant.option2 == 'Print Only'
             or product.selected_or_first_available_variant.option3 == 'Print Only'
           -%}
-            {%- assign opt_name = 'CHOOSE PRINT SIZE' -%}
+            {%- assign opt_name = 'PRINT SIZE' -%}
           {%- else -%}
-            {%- assign opt_name = 'CHOOSE PRINT SIZE' -%}
+            {%- assign opt_name = 'PRINT SIZE' -%}
           {%- endif -%}
         {% endif %}
         <div class="option-label">
-          <legend class="form__label">Choose {{ opt_name }}:</legend>
+          <legend class="form__label">{{ opt_name }}:</legend>
           {% unless clothing %}
             <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">SIZING & MORE</a>
           {% endunless %}
