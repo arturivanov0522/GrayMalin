@@ -963,9 +963,9 @@ class VariantSelects extends HTMLElement {
   constructor() {
     super();
     const custom_dropdown = this.querySelector('.custom-select-dropdown');
-    const custom_dropdown_triggers = this.querySelectorAll('.custom-select-dropdown-header');    
+    const custom_dropdown_triggers = this.querySelectorAll('.custom-select-dropdown-header');
     this.addEventListener('change', this.onVariantChange);        
-    this.updateVariantDisplayProperty()    
+    this.updateVariantDisplayProperty();
     this.clickOnSizeOption(custom_dropdown, custom_dropdown_triggers);
 
     // Custom select dropdowns
@@ -974,7 +974,8 @@ class VariantSelects extends HTMLElement {
         e.stopPropagation();
         custom_dropdown.classList.contains('active') ? custom_dropdown.classList.remove('active') : custom_dropdown.classList.add('active');
       });      
-    });    
+    });
+
   }
 
   clickOnSizeOption(dropdown, dropdown_header) {
@@ -993,7 +994,7 @@ class VariantSelects extends HTMLElement {
         }
       });
     });
-  }  
+  }
 
   onVariantChange() {    
     this.updateOptions();
@@ -1016,7 +1017,7 @@ class VariantSelects extends HTMLElement {
       targetElement.scrollIntoView({ behavior: "smooth", block: "start" });
     }
     // End
-
+    
     if (!this.currentVariant) {
       this.toggleAddButton(true, '', true);
       this.setUnavailable();
@@ -1032,12 +1033,13 @@ class VariantSelects extends HTMLElement {
     } 
     
     this.updateLineItemProperties();    
-    this.updateVariantDisplayProperty()    
+    this.updateVariantDisplayProperty();
+
   }
 
   updateColorSwatchSelectionAbility() {
     this.currentVariant.option1 == 'No Frame' || this.currentVariant.option2 == 'No Frame' || this.currentVariant.option3 == 'No Frame' ? this.querySelector('.product-form-flex.framing').classList.add('disable') : this.querySelector('.product-form-flex.framing').classList.remove('disable')
-  }  
+  }
 
   updateSelectedOptionValue() {
     const optionLabel = this.querySelector('.option-label .option-title');
@@ -1053,12 +1055,13 @@ class VariantSelects extends HTMLElement {
       }
     }
   }
+
   updateVariantDisplayProperty() {
     const variantDisplay = document.getElementById('variant-display');
     if(!variantDisplay) return;    
 
-    const selectedSize = this.querySelector('.option-print-size input:checked + label .name').textContent?.trim().replace(/\s+/g, ' ');
-    const selectedFrame = this.querySelector('.option-framing input:checked + label + .option-title').textContent?.trim().replace(/\s+/g, ' ');
+    const selectedSize = this.querySelector('.option-print-size input:checked + label .name')?.textContent?.trim().replace(/\s+/g, ' ');
+    const selectedFrame = this.querySelector('.option-framing input:checked + label + .option-title')?.textContent?.trim().replace(/\s+/g, ' ');
 
     variantDisplay.setAttribute('name', 'properties[__variant_display]');
     variantDisplay.value = `${selectedSize}/${selectedFrame}`;    
@@ -1149,16 +1152,9 @@ class VariantSelects extends HTMLElement {
     const productForms = document.querySelectorAll(
       `#product-form-${this.dataset.section}, #product-form-installment-${this.dataset.section}`
     );
-
     productForms.forEach((productForm) => {
       const input = productForm.querySelector('input[name="id"]');
-      const inputName = productForm.querySelector('input[name="variant_name"]');
-      const inputSku = productForm.querySelector('input[name="sku"]');
-      const inputPrice = productForm.querySelector('input[name="price"]');
       input.value = this.currentVariant.id;
-      inputName.value = this.currentVariant.title;
-      inputSku.value = this.currentVariant.sku;
-      inputPrice.value = this.currentVariant.price;
       input.dispatchEvent(new Event('change', { bubbles: true }));
     });
   }
@@ -1366,12 +1362,6 @@ class VariantSelects extends HTMLElement {
         const noFramePriceSource = html.getElementById('no_frame_price');
         if(noFramePriceDestination && noFramePriceSource) {
           noFramePriceDestination.value = noFramePriceSource.value;
-        }
-
-        const noFrameEligibleDestination = document.querySelector(`[data-section="${ this.dataset.section }"] #no_frame_eligible`);
-        const noFrameEligibleSource = html.getElementById('no_frame_eligible');
-        if(noFrameEligibleDestination && noFrameEligibleSource) {
-          noFrameEligibleDestination.value = noFrameEligibleSource.value;
         }
 
         const cartUpdateBtnDestination = document.getElementsByClassName(`cart-update-product-btn`);
