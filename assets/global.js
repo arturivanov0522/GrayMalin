@@ -977,11 +977,11 @@ class VariantSelects extends HTMLElement {
     });   
     
     // Handle outside clicks to close all dropdowns
-    window.addEventListener('click', function () {
-      document.querySelectorAll('.custom-select-dropdown.active').forEach(dropdown => {
-        dropdown.classList.remove('active');
-      });
-    });    
+    // window.addEventListener('click', function () {
+    //   document.querySelectorAll('.custom-select-dropdown.active').forEach(dropdown => {
+    //     dropdown.classList.remove('active');
+    //   });
+    // });
   }
 
   clickOnSizeOption(dropdown, dropdown_header) {
@@ -1051,10 +1051,10 @@ class VariantSelects extends HTMLElement {
     const has3Options = this.currentVariant.option3 ? true : false;
     if(optionLabel) {
       if(has3Options){
-        //const frameStyleLabel = this.querySelector('.frame-style .option-title');
-        //const frameColorLabel = this.querySelector('.frame-color .option-title');
-        //frameStyleLabel.innerHTML = this.currentVariant.option1;
-        //frameColorLabel.innerHTML = this.currentVariant.option2;
+        const frameStyleLabel = this.querySelector('.frame-style .option-title');
+        const frameColorLabel = this.querySelector('.frame-color .option-title');
+        frameStyleLabel.innerHTML = this.currentVariant.option1;
+        frameColorLabel.innerHTML = this.currentVariant.option2;
       } else {
         optionLabel.innerHTML = this.currentVariant.option2;
       }
@@ -1065,11 +1065,11 @@ class VariantSelects extends HTMLElement {
     const variantDisplay = document.getElementById('variant-display');
     if(!variantDisplay) return;    
 
-    //const selectedSize = this.querySelector('.option-print-size input:checked + label .name').textContent?.trim().replace(/\s+/g, ' ');
-    //const selectedFrame = this.querySelector('.option-framing input:checked + label + .option-title').textContent?.trim().replace(/\s+/g, ' ');
+    const selectedSize = this.querySelector('.option-print-size input:checked + label .name').textContent?.trim().replace(/\s+/g, ' ');
+    const selectedFrame = this.querySelector('.option-framing input:checked + label + .option-title').textContent?.trim().replace(/\s+/g, ' ');
 
-    //variantDisplay.setAttribute('name', 'properties[__variant_display]');
-    //variantDisplay.value = `${selectedSize}/${selectedFrame}`;    
+    variantDisplay.setAttribute('name', 'properties[__variant_display]');
+    variantDisplay.value = `${selectedSize}/${selectedFrame}`;    
   }
 
   updateLineItemProperties() {
@@ -1302,7 +1302,7 @@ class VariantSelects extends HTMLElement {
         const price = document.getElementById(`price-${this.dataset.section}`);
         if (price) price.classList.remove('hidden');
 
-        const priceVal = html.querySelector('.product-form__submit .cb-current-price')?.innerHTML;
+        const priceVal = html.querySelector('.product-form__submit .cb-current-price').innerHTML;
         console.log('cdebug priceval', priceVal);
         const priceValDestination = document.querySelector(`[data-section="${this.dataset.section}"]`).querySelector('.cb-current-price');
         
