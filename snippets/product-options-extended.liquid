@@ -16,6 +16,7 @@
   assign product_form_id = 'product-form-' | append: section_id
 
   assign current_variant = first_variant
+  assign current_variant = product.selected_or_first_available_variant
   assign current_is_anti_glare = false
   assign current_not_anti_glare_name = false
   assign option_downcased = option.name | downcase
@@ -128,7 +129,6 @@
 
   assign print_size_option_position = false
   assign framing_option_position = false
-
   for option_det in product.options_with_values
     assign option_det_name = option_det.name | downcase
     if option_det_name == 'print size'
@@ -136,6 +136,7 @@
     endif
     if option_det_name == 'framing' or option_det_name == 'frame color'
       assign framing_option_position = forloop.index
+
       if current_is_anti_glare
         for option_val_det_name in option_det.values
           if current_variant.option1 == option_val_det_name or current_variant.option2 == option_val_det_name or current_variant.option3 == option_val_det_name
@@ -160,16 +161,8 @@
 
 {% capture select_trigger %}
   <div class="custom-select-dropdown-header">
-    <span class="select-header-text">
-      {% if product.selected_variant %}
-        {{ product.selected_variant.option1 }} {{size_value}}
-      {% else %}
-        Select Size
-      {% endif %}
-    </span>
-    <span class="select-header-text-mobile">
-      Select Size
-    </span>
+    <span class="select-header-text">Select Size</span>
+    <span class="select-header-text-mobile">Select Size</span>
     <span class="icon-close">
       <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-close" viewBox="0 0 64 64"><path fill-rule="evenodd" d="M32 29.714L53.714 8 56 10.286 34.286 32 56 53.714 53.714 56 32 34.286 10.286 56 8 53.714 29.714 32 8 10.286 10.286 8 32 29.714z"></path></svg>
     </span>
