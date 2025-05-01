@@ -51,15 +51,15 @@
           <fieldset class="js product-form__input option-container option-{{ option.name | replace: " ", "-" | downcase }}">
             {%- assign opt_name = option.name -%}
             {%- if option.name == 'Framing' -%}
-              {%- assign opt_name = 'CHOOSE FRAME OPTION' -%}
+              {%- assign opt_name = 'FRAME OPTION' -%}
             {%- elsif option.name == 'Print Size' -%}
               {%- if product.selected_or_first_available_variant.option1 == 'Print Only'
                 or product.selected_or_first_available_variant.option2 == 'Print Only'
                 or product.selected_or_first_available_variant.option3 == 'Print Only'
               -%}
-                {%- assign opt_name = 'CHOOSE PRINT SIZE' -%}
+                {%- assign opt_name = 'PRINT SIZE' -%}
               {%- else -%}
-                {%- assign opt_name = 'CHOOSE PRINT SIZE' -%}
+                {%- assign opt_name = 'PRINT SIZE' -%}
               {%- endif -%}
             {% endif %}
             <legend class="form__label">Frame Size</legend>
@@ -74,9 +74,9 @@
           {%- elsif option.name == 'Frame Color' -%}
             {%- assign opt_name = 'FRAME COLOR' -%}
           {%- elsif option.name == 'Print Size' -%}
-            {%- assign opt_name = 'CHOOSE PRINT SIZE' -%}
+            {%- assign opt_name = 'PRINT SIZE' -%}
           {%- elsif option.name == 'Framing' -%}
-            {%- assign opt_name = 'CHOOSE FRAME OPTION' -%}
+            {%- assign opt_name = 'FRAME OPTION' -%}
           {% endif %}
           <div class="option-label {{ option.name | handleize }}" id="{{ option.name | handleize }}">
             <legend class="form__label">{{ opt_name }}{% unless option.name == 'Print Size' %}:{% endunless %}</legend>
