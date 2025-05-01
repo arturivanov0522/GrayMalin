@@ -594,27 +594,27 @@
         <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}" class="frame-option">
           {% assign has_second_content = false %}
           {% capture second_row_content %}
-            
+            {% if print_only_variant %}
               <div style="margin-left: 8px;display:flex;align-items:center;">
-                {% if variant.metafields.editions.editionCount %}
-                  {% if variant.metafields.editions.editionType == 'Second' %}
+                {% if print_only_variant.metafields.editions.editionCount %}
+                  {% if print_only_variant.metafields.editions.editionType == 'Second' %}
                     {% render 'icon-star' %}
-                    <span style="margin-left: 4px;display:inline-block;">{{ variant.metafields.editions.editionCount }}</span>
+                    <span style="margin-left: 4px;display:inline-block;">{{ print_only_variant.metafields.editions.editionCount }}</span>
                     {% assign has_second_content = true %}
                   {% else %}
                     {% render 'icon-star' %}
-                    <span style="margin-left: 4px;display:inline-block;">{{ variant.metafields.editions.editionCount }}</span>
+                    <span style="margin-left: 4px;display:inline-block;">{{ print_only_variant.metafields.editions.editionCount }}</span>
                     {% assign has_second_content = true %}
                   {% endif %}
                 {% else %}
-                  {% if variant.metafields.editions.editionType and variant.metafields.editions.editionType == 'Second' %}
+                  {% if print_only_variant.metafields.editions.editionType and print_only_variant.metafields.editions.editionType == 'Second' %}
                     {% render 'icon-star' %}
-                    <span style="margin-left: 4px;display:inline-block;">{{ variant.metafields.editions.editionCount }}</span>
+                    <span style="margin-left: 4px;display:inline-block;">{{ print_only_variant.metafields.editions.editionCount }}</span>
                     {% assign has_second_content = true %}
                   {% endif %}
                 {% endif %}
               </div>
-            {% if print_only_variant %}{% endif %}
+            {% endif %}
           {% endcapture %}
           <div class="first-row">
             <div class="option-name">
