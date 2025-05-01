@@ -204,8 +204,8 @@
             </div>
             <div id="glare-price-{{ section_id }}" class="glare-price">
               {% unless glare_variant == false %}
-              anti: {{ anti_glare_variant }}
-              glare: {{ glare_variant }}
+              anti: {{ anti_glare_variant.title }}
+              glare: {{ glare_variant.title }}
                 {% if anti_glare_variant.price > glare_variant.price %}
                   {% assign diff_price = anti_glare_variant.price | minus: glare_variant.price %}
                   + {{ diff_price | money }}
