@@ -1065,11 +1065,11 @@ class VariantSelects extends HTMLElement {
     const variantDisplay = document.getElementById('variant-display');
     if(!variantDisplay) return;    
 
-    const selectedSize = this.querySelector('.option-print-size input:checked + label .name').textContent?.trim().replace(/\s+/g, ' ');
-    const selectedFrame = this.querySelector('.option-framing input:checked + label + .option-title').textContent?.trim().replace(/\s+/g, ' ');
+    //const selectedSize = this.querySelector('.option-print-size input:checked + label .name').textContent?.trim().replace(/\s+/g, ' ');
+    //const selectedFrame = this.querySelector('.option-framing input:checked + label + .option-title').textContent?.trim().replace(/\s+/g, ' ');
 
-    variantDisplay.setAttribute('name', 'properties[__variant_display]');
-    variantDisplay.value = `${selectedSize}/${selectedFrame}`;    
+    //variantDisplay.setAttribute('name', 'properties[__variant_display]');
+    //variantDisplay.value = `${selectedSize}/${selectedFrame}`;    
   }
 
   updateLineItemProperties() {
