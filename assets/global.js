@@ -969,12 +969,46 @@ class VariantSelects extends HTMLElement {
     this.clickOnSizeOption(custom_dropdown, custom_dropdown_triggers);
 
     // Custom select dropdowns
+    // custom_dropdown_triggers.forEach(dropdownTrigger => {
+    //   dropdownTrigger.addEventListener('click', function(e){
+    //     e.stopPropagation();
+    //     custom_dropdown.classList.contains('active') ? custom_dropdown.classList.remove('active') : custom_dropdown.classList.add('active');        
+    //   });      
+    // }); 
+    
+    
+    // Attach click listener to each dropdown trigger
     custom_dropdown_triggers.forEach(dropdownTrigger => {
-      dropdownTrigger.addEventListener('click', function(e){
+      dropdownTrigger.addEventListener('click', function (e) {
         e.stopPropagation();
-        custom_dropdown.classList.contains('active') ? custom_dropdown.classList.remove('active') : custom_dropdown.classList.add('active');        
-      });      
-    });    
+
+        const custom_dropdown = this.querySelector('.custom-select-dropdown');
+
+        // Close all other dropdowns first
+        document.querySelectorAll('.custom-select-dropdown.active').forEach(dropdown => {
+          if (dropdown !== custom_dropdown) {
+            dropdown.classList.remove('active');
+          }
+        });
+
+        // Toggle the current dropdown
+        custom_dropdown.classList.toggle('active');
+      });
+    });
+
+    // Close dropdown if clicking anywhere outside
+    document.addEventListener('click', function (e) {
+      document.querySelectorAll('.custom-select-dropdown.active').forEach(dropdown => {
+        if (!dropdown.contains(e.target)) {
+          dropdown.classList.remove('active');
+        }
+      });
+    });
+
+
+
+
+
   }
 
   clickOnSizeOption(dropdown, dropdown_header) {
