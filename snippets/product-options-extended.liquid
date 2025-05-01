@@ -182,6 +182,8 @@
   {{ select_trigger }}
 {% endif %}
 
+this is the ID: {{ id }}
+
 <div id="product-select-{{ option_downcased | handleize }}" class="product-form-flex {% if option_downcased == 'framing' or option_downcased == 'frame color' %}framing{% endif %}">
   {% if option_downcased == 'print size' %}
     <div class="mobile-show">
