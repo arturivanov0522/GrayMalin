@@ -972,7 +972,7 @@ class VariantSelects extends HTMLElement {
     custom_dropdown_triggers.forEach(dropdownTrigger => {
       dropdownTrigger.addEventListener('click', function(e){
         e.stopPropagation();
-        custom_dropdown.classList.contains('active') ? custom_dropdown.classList.remove('active') : custom_dropdown.classList.add('active');
+        custom_dropdown.classList.contains('active') ? custom_dropdown.classList.remove('active') : custom_dropdown.classList.add('active');        
       });      
     });    
   }
@@ -1053,7 +1053,7 @@ class VariantSelects extends HTMLElement {
       }
     }
   }
-  
+
   updateVariantDisplayProperty() {
     const variantDisplay = document.getElementById('variant-display');
     if(!variantDisplay) return;    
