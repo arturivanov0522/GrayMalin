@@ -1302,7 +1302,7 @@ class VariantSelects extends HTMLElement {
         const price = document.getElementById(`price-${this.dataset.section}`);
         if (price) price.classList.remove('hidden');
 
-        const priceVal = html.querySelector('.product-form__submit .cb-current-price').innerHTML;
+        const priceVal = html.querySelector('.product-form__submit .cb-current-price')?.innerHTML;
         console.log('cdebug priceval', priceVal);
         const priceValDestination = document.querySelector(`[data-section="${this.dataset.section}"]`).querySelector('.cb-current-price');
         
