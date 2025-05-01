@@ -110,6 +110,7 @@
               {% endif %}
             </div>
           {% endunless %}
+          hellO {{first_variant_option2}}
           {% render 'product-options-extended', product: product, first_variant: first_variant_option2, option: option, block: block %}
         </fieldset>
         {% if option.name == 'Print Size' and product_limited == false %}
