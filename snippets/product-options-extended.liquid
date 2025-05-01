@@ -607,9 +607,9 @@
                     {% assign has_second_content = true %}
                   {% endif %}
                 {% else %}
-                  {% if print_only_variant.metafields.editions.editionType and print_only_variant.metafields.editions.editionType == 'Second' %}
+                  {% if variant.metafields.editions.editionType and variant.metafields.editions.editionType == 'Second' %}
                     {% render 'icon-star' %}
-                    <span style="margin-left: 4px;display:inline-block;">{{ print_only_variant.metafields.editions.editionCount }}</span>
+                    <span style="margin-left: 4px;display:inline-block;">{{ variant.metafields.editions.editionCount }}</span>
                     {% assign has_second_content = true %}
                   {% endif %}
                 {% endif %}
