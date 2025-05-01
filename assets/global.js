@@ -974,7 +974,14 @@ class VariantSelects extends HTMLElement {
         e.stopPropagation();
         custom_dropdown.classList.contains('active') ? custom_dropdown.classList.remove('active') : custom_dropdown.classList.add('active');        
       });      
-    });    
+    });   
+    
+// Handle outside clicks to close all dropdowns
+window.addEventListener('click', function () {
+  document.querySelectorAll('.custom-select-dropdown.active').forEach(dropdown => {
+    dropdown.classList.remove('active');
+  });
+});    
   }
 
   clickOnSizeOption(dropdown, dropdown_header) {
