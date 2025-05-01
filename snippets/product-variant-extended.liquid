@@ -51,6 +51,7 @@
         {%- unless option.name == 'Framing' or option.name == 'Color' -%}
           <fieldset class="js product-form__input option-container option-{{ option.name | replace: " ", "-" | downcase }}">
             {%- assign opt_name = option.name -%}
+            {{ opt_name }}
             {%- if option.name == 'Framing' -%}
               {%- assign opt_name = 'FRAME OPTION' -%}
             {%- elsif option.name == 'Frame Color' -%}
