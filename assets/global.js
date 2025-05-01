@@ -1028,6 +1028,7 @@ class VariantSelects extends HTMLElement {
         this.updateURL();      
         this.updateShareUrl();
       }
+      this.updateColorSwatchSelectionAbility();
     } 
     
     this.updateLineItemProperties();    
