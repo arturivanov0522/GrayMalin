@@ -183,10 +183,7 @@
               endfor
             endunless
           -%}
-          hello:{{glare_variant.price}}
-          {% comment %} {{current_variant.option1}}
-          {{current_variant.option2}}
-          {{current_variant.option3}} {% endcomment %}
+
           <div class="option-glare">
             <div class="input-block">
               <input
@@ -207,6 +204,7 @@
             </div>
             <div id="glare-price-{{ section_id }}" class="glare-price">
               {% unless glare_variant == false %}
+              hello
                 {% if anti_glare_variant.price > glare_variant.price %}
                   {% assign diff_price = anti_glare_variant.price | minus: glare_variant.price %}
                   + {{ diff_price | money }}
