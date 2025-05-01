@@ -85,15 +85,15 @@
             <div class="option-label {{ option.name | handleize }}" id="{{ option.name | handleize }}">
               <legend class="form__label">{{ opt_name }}{% unless option.name == 'Print Size' or option.name == 'Frame Style' %}:{% endunless %}</legend>
               {% if product_has_3_options %}
-                <span class="option-title">
-                  {% if option.name == 'Frame Style' %}
-                    {{ product.selected_or_first_available_variant.option1 }}
-                  {% elsif option.name == 'Frame Color' %}
-                    {{ first_variant_option2.option2 }}
-                  {% elsif option.name == 'Print Size' %}
-                    {{ product.selected_or_first_available_variant.option3 }}
-                  {% endif %}
-                </span>
+                {% unless option.name == 'Frame Style' %}
+                  <span class="option-title">
+                    {% if option.name == 'Frame Color' %}
+                      {{ first_variant_option2.option2 }}
+                    {% elsif option.name == 'Print Size' %}
+                      {{ product.selected_or_first_available_variant.option3 }}
+                    {% endif %}
+                  </span>
+                {% endunless %}
                 {% if option.name == 'Frame Style' %}
                   <div class="tool-tip-wrap">
                     <a href="javascript:" class="tool-tip-icon" onclick="this.closest('.variant_picer-container').classList.add('active')" aria-label="Open Frame Styles Information Drawer">i</a>
