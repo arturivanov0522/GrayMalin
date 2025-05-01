@@ -112,7 +112,7 @@
           {% endunless %}
           {% render 'product-options-extended', product: product, first_variant: first_variant_option2, option: option, block: block %}
         </fieldset>
-        {% if option.name == 'Frame Color' or option.name == 'Frame Option' and product_limited == false %}
+        {% if option.name == 'Frame Color' or option.name == 'Framing' and product_limited == false %}
           <!-- option GLare -->
           {%- liquid
             assign framing_option_position = false
