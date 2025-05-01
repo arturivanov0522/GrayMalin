@@ -16,6 +16,7 @@
   assign product_form_id = 'product-form-' | append: section.id
 
   assign current_variant = product.selected_or_first_available_variant
+  assign current_variant = first_variant
   assign current_is_anti_glare = false
   assign current_not_anti_glare_name = false
   assign option_downcased = option.name | downcase
