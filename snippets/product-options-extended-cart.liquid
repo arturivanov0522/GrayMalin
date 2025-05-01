@@ -188,6 +188,7 @@
       {{ select_trigger }}
     </div>
   {% endif %}
+  
   {%- for value in option.values -%}
     {%- liquid
       assign value_downcased = value | downcase
