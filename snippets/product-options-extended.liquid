@@ -26,14 +26,9 @@
   assign is_art_of_living = false
   assign is_private_gallery = false
 
-  assign po_option1 = product.selected_or_first_available_variant.option1 | downcase
-  assign po_option2 = product.selected_or_first_available_variant.option2 | downcase
-  assign po_option3 = product.selected_or_first_available_variant.option3 | downcase
-
   assign po_option1 = current_variant.option1 | downcase
   assign po_option2 = current_variant.option2 | downcase
   assign po_option3 = current_variant.option3 | downcase  
-
   if po_option1 contains 'print only' or po_option2 contains 'print only' or po_option3 contains 'print only'
     assign is_printonly = true
   endif
