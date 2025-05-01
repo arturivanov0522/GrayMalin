@@ -162,7 +162,7 @@
   <div class="custom-select-dropdown-header">
     <span class="select-header-text">
       {% if product.selected_variant %}
-        {{ product.selected_variant.option1 }} {{size_value}}
+        {{ product.selected_variant.option1 }} {{size_value}} {{ option.selected_value }}
       {% else %}
         Select Size
       {% endif %}
