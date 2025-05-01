@@ -598,6 +598,7 @@
         >
         <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}" class="frame-option">
           {% assign has_second_content = false %}
+          {{print_only_variant }}
           {% capture second_row_content %}
             {% if print_only_variant %}
               <div style="margin-left: 8px;display:flex;align-items:center;">
