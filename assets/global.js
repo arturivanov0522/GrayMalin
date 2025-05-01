@@ -972,16 +972,9 @@ class VariantSelects extends HTMLElement {
     custom_dropdown_triggers.forEach(dropdownTrigger => {
       dropdownTrigger.addEventListener('click', function(e){
         e.stopPropagation();
-        custom_dropdown.classList.contains('active') ? custom_dropdown.classList.remove('active') : custom_dropdown.classList.add('active');        
+        custom_dropdown.classList.contains('active') ? custom_dropdown.classList.remove('active') : custom_dropdown.classList.add('active');
       });      
-    });   
-    
-    // Handle outside clicks to close all dropdowns
-    // window.addEventListener('click', function () {
-    //   document.querySelectorAll('.custom-select-dropdown.active').forEach(dropdown => {
-    //     dropdown.classList.remove('active');
-    //   });
-    // });
+    });    
   }
 
   clickOnSizeOption(dropdown, dropdown_header) {
@@ -1060,7 +1053,6 @@ class VariantSelects extends HTMLElement {
       }
     }
   }
-
   updateVariantDisplayProperty() {
     const variantDisplay = document.getElementById('variant-display');
     if(!variantDisplay) return;    
