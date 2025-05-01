@@ -183,10 +183,10 @@
               endfor
             endunless
           -%}
-          hello:{{glare_variant}}
-          {{current_variant.option1}}
+          hello:{{glare_variant.price}}
+          {% comment %} {{current_variant.option1}}
           {{current_variant.option2}}
-          {{current_variant.option3}}
+          {{current_variant.option3}} {% endcomment %}
           <div class="option-glare">
             <div class="input-block">
               <input
