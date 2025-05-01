@@ -183,7 +183,7 @@
               endfor
             endunless
           -%}
-          {% unless product_has_3_options %}
+          
             <div class="option-glare {% unless product_has_3_options %}push-up{% endunless %}">
               <div class="input-block">
                 <input
@@ -211,7 +211,7 @@
                 {% endunless %}
               </div>
             </div>
-          {% endunless %}
+          {% unless product_has_3_options %}{% endunless %}
         {% endif %}
       {%- endif -%}
     {%- endfor -%}
