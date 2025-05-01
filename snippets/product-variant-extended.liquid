@@ -183,35 +183,33 @@
               endfor
             endunless
           -%}
-          
-            <div class="option-glare">
-              <div class="input-block">
-                <input
-                  type="checkbox"
-                  id="anti-glare"
-                  name="anti-glare"
-                  {% if current_is_anti_glare %}
-                    checked
-                  {% else %}
-                    {%- unless anti_glare_variant %}disabled{% endunless -%}
-                  {% endif %}
-                >
-                <label for="anti-glare">
-                  <span class="visually-hidden">Anti-glare option</span>
-                  <span class="anti-glare-title">Add Anti-Glare</span>
-                  <span class="anti-glare-description">Ideal for bright rooms</span>
-                </label>
-              </div>
-              <div id="glare-price-{{ section.id }}" class="glare-price">
-                {% unless glare_variant == false %}
-                  {% if anti_glare_variant.price > glare_variant.price %}
-                    {% assign diff_price = anti_glare_variant.price | minus: glare_variant.price %}
-                    + {{ diff_price | money }}
-                  {% endif %}
-                {% endunless %}
-              </div>
+          <div class="option-glare">
+            <div class="input-block">
+              <input
+                type="checkbox"
+                id="anti-glare"
+                name="anti-glare"
+                {% if current_is_anti_glare %}
+                  checked
+                {% else %}
+                  {%- unless anti_glare_variant %}disabled{% endunless -%}
+                {% endif %}
+              >
+              <label for="anti-glare">
+                <span class="visually-hidden">Anti-glare option</span>
+                <span class="anti-glare-title">Add Anti-Glare</span>
+                <span class="anti-glare-description">Ideal for bright rooms</span>
+              </label>
             </div>
-          {% unless product_has_3_options %}{% endunless %}
+            <div id="glare-price-{{ section.id }}" class="glare-price">
+              {% unless glare_variant == false %}
+                {% if anti_glare_variant.price > glare_variant.price %}
+                  {% assign diff_price = anti_glare_variant.price | minus: glare_variant.price %}
+                  + {{ diff_price | money }}
+                {% endif %}
+              {% endunless %}
+            </div>
+          </div>
         {% endif %}
       {%- endif -%}
     {%- endfor -%}
