@@ -825,7 +825,8 @@
                       {% render 'product-variant-extended',
                         product: product,
                         block: block,
-                        product_form_id: product_form_id
+                        product_form_id: product_form_id,
+                        section_id: section.id
                       %}
                     {%- else -%}
                       {% render 'product-variant-alternate',
