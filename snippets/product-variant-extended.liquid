@@ -30,7 +30,7 @@
       data-update-url="false"
     {% endif %}
     {{ block.shopify_attributes }}
-    style="display: flex;flex-flow: {% if product_has_3_options %}column{% else %}column-reverse{% endif %};"
+    style="display: flex;flex-flow:column;"
   >
     {%- assign product_options_reversed = product.options_with_values | reverse -%}
 
