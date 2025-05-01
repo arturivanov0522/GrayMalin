@@ -183,7 +183,7 @@
               endfor
             endunless
           -%}
-          <div class="option-glare">
+          <div class="{% if product_has_3_options %}has-3{% endif %}  option-glare">
             <div class="input-block">
               <input
                 type="checkbox"
