@@ -15,7 +15,7 @@
 
   assign product_form_id = 'product-form-' | append: section.id
 
-  assign current_variant = first_variant
+  assign current_variant = product.selected_or_first_available_variant
   assign current_is_anti_glare = false
   assign current_not_anti_glare_name = false
   assign option_downcased = option.name | downcase
@@ -25,9 +25,9 @@
   assign is_art_of_living = false
   assign is_private_gallery = false
 
-  assign po_option1 = first_variant.option1 | downcase
-  assign po_option2 = first_variant.option2 | downcase
-  assign po_option3 = first_variant.option3 | downcase
+  assign po_option1 = product.selected_or_first_available_variant.option1 | downcase
+  assign po_option2 = product.selected_or_first_available_variant.option2 | downcase
+  assign po_option3 = product.selected_or_first_available_variant.option3 | downcase
   if po_option1 contains 'print only' or po_option2 contains 'print only' or po_option3 contains 'print only'
     assign is_printonly = true
   endif
@@ -520,7 +520,7 @@
               assign current_variant_current_option = variant
               break
             endif
-          endif 
+          endif           
         endfor
 
         unless current_variant_current_option == false
@@ -539,7 +539,7 @@
             endcase
 
             if variant.option1 == option_val1 and variant.option2 == option_val2 and variant.option3 == option_val3
-              assign current_variant_current_option = variant
+              assign anti_glare_variant = variant
               break
             endif
           endfor
@@ -550,17 +550,17 @@
 
           unless anti_glare_variant == false
             for variant in product.variants
-              assign option_val1 = current_variant_current_option.option1
-              assign option_val2 = current_variant_current_option.option2
-              assign option_val3 = current_variant_current_option.option3
+              assign option_val1 = anti_glare_variant.option1
+              assign option_val2 = anti_glare_variant.option2
+              assign option_val3 = anti_glare_variant.option3
 
               case framing_option_position
                 when 1
-                  assign option_val1 = current_variant_current_option.option1 | replace: ' Anti-Glare', ''
+                  assign option_val1 = anti_glare_variant.option1 | replace: ' Anti-Glare', ''
                 when 2
-                  assign option_val2 = current_variant_current_option.option2 | replace: ' Anti-Glare', ''
+                  assign option_val2 = anti_glare_variant.option2 | replace: ' Anti-Glare', ''
                 when 3
-                  assign option_val3 = current_variant_current_option.option3 | replace: ' Anti-Glare', ''
+                  assign option_val3 = anti_glare_variant.option3 | replace: ' Anti-Glare', ''
               endcase
 
               if variant.option1 contains 'Print Only' or variant.option2 contains 'Print Only' or variant.option3 contains 'Print Only'
@@ -575,7 +575,7 @@
           endunless
         endunless
       -%}
-      <div class="input-label-wrap">
+      <div class="input-label-wrap" data-value-type="print-size" data-value-handle="{{ size_title }}" data-value-size='{{ size_value }}'>
         <input
           data-frame-size="{{ size_class }}"
           type="radio"
@@ -590,12 +590,39 @@
             class="disabled"
           {% endif %}
         >
-        <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}" class="frame-option" id="size-{{ size_title | handleize }}-trigger">
+        <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}" class="frame-option">
+          {% assign has_second_content = false %}
+          {% capture second_row_content %}
+            {% if print_only_variant %}
+              <div style="margin-left: 8px;display:flex;align-items:center;">
+                {% if print_only_variant.metafields.editions.editionCount %}
+                  {% if print_only_variant.metafields.editions.editionType == 'Second' %}
+                    {% render 'icon-star' %}
+                    <span style="margin-left: 4px;display:inline-block;">{{ print_only_variant.metafields.editions.editionCount }}</span>
+                    {% assign has_second_content = true %}
+                  {% else %}
+                    {% render 'icon-star' %}
+                    <span style="margin-left: 4px;display:inline-block;">{{ print_only_variant.metafields.editions.editionCount }}</span>
+                    {% assign has_second_content = true %}
+                  {% endif %}
+                {% else %}
+                  {% if print_only_variant.metafields.editions.editionType and print_only_variant.metafields.editions.editionType == 'Second' %}
+                    {% render 'icon-star' %}
+                    <span style="margin-left: 4px;display:inline-block;">{{ print_only_variant.metafields.editions.editionCount }}</span>
+                    {% assign has_second_content = true %}
+                  {% endif %}
+                {% endif %}
+              </div>
+            {% endif %}
+          {% endcapture %}
           <div class="first-row">
             <div class="option-name">
               <div class="name">
                 {{ size_title | capitalize }}
               </div>
+              {% if has_second_content %}
+                {{ second_row_content }}
+              {% endif %}
             </div>
             <div class="value">
               {{ size_value -}}
@@ -603,9 +630,9 @@
             <div class="option-price">
               {% unless current_variant_current_option == false %}
                 {% unless glare_variant == false %}
-                  <div style="display:flex;flex-direction:column;align-items:flex-end;">
-                    {% if glare_variant.compare_at_price and glare_variant.compare_at_price > glare_variant.price %}<s style="margin-bottom:10px;display:inline-block;">{{ glare_variant.compare_at_price | money_without_trailing_zeros }}</s>{% endif %}
-                    <span class="{% if glare_variant.compare_at_price and glare_variant.compare_at_price > glare_variant.price %}orange{% endif %}">{{ current_variant_current_option.price | money }}</span>
+                  <div style="display:flex;flex-direction:column;align-items:flex-end;" aaaa>
+                    {% if glare_variant.compare_at_price and glare_variant.compare_at_price > glare_variant.price %}<s style="opacity:.5;margin-bottom:3px;display:inline-block;">{{ glare_variant.compare_at_price | money_without_trailing_zeros }}</s>{% endif %}
+                    <span class="{% if glare_variant.compare_at_price and glare_variant.compare_at_price > glare_variant.price %}{% endif %}">{{ current_variant_current_option.price | money }}</span>
                   </div>
                 {% else %}
                   {% if current_variant_current_option.compare_at_price > current_variant_current_option.price %}
@@ -618,36 +645,6 @@
               {% endunless %}
             </div>
           </div>
-          {% assign has_second_content = false %}
-          {% capture second_row_content %}
-            {% if print_only_variant %}
-              {% if print_only_variant.metafields.editions.editionCount %}
-                {% if print_only_variant.metafields.editions.editionType == 'Second' %}
-                  
-                  <span>Second Edition</span>
-                  {% assign has_second_content = true %}
-                {% else %}
-                  {% render 'icon-star' %}
-                  <span>First Edition of </span><span>{{ print_only_variant.metafields.editions.editionCount }}</span>
-                  {% assign has_second_content = true %}
-                {% endif %}
-
-                
-              {% else %}
-                {% if print_only_variant.metafields.editions.editionType and print_only_variant.metafields.editions.editionType == 'Second' %}
-                  <span>Second Edition</span>
-                  {% assign has_second_content = true %}
-                {% endif %}
-              {% endif %}
-            {% endif %}
-          {% endcapture %}
-          {% if has_second_content %}
-            <div class="second-row">
-              <div class="edition">
-                {{ second_row_content }}
-              </div>
-            </div>
-          {% endif %}
           <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
         </label>
       </div>
@@ -736,7 +733,7 @@
         <label
           for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
           data-value="{{ value }}"
-          class="{{ swatch_class }} "
+          class="{{ swatch_class }} {% unless current_not_anti_glare_name == false %}{% if current_not_anti_glare_name == value %}pseudo-checked-swatch{% endif %}{% endunless %}"
           {% if is_anti_glare %}
             style="display: none;"
           {% endif %}
@@ -809,11 +806,9 @@
           {% if option.selected_value == value %}
             checked
           {% endif %}
-          {% if option_disabled %}
-            class="disabled"
-          {% endif %}
+          class="{% if option_disabled %}disabled{% endif %} {% if option_downcased == 'frame style' and value contains 'No Frame' %}noframe-input{% endif %}"
         >
-        <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}" {% if option_downcased == 'frame style' %}class="frame-style {% if value contains 'No Frame' %}noframe{% endif %}"{% endif %}>
+        <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}" class="{% if option_downcased == 'frame style' %}{% if value contains 'No Frame' %}noframe{% else %}frame-style{% endif %}{% endif %}">
           <span class="label-title">
             {{ value -}} {% if value contains 'No Frame' %} <span>Print Only</span>{% endif %}
           </span>
@@ -848,6 +843,39 @@
       </div>
     {% endif %}
   {%- endfor -%}
+
+  {% if option_downcased == 'print size' %}
+    <div class="input-label-wrap selection-footer">
+      <div class="size-more-button-wrap">
+        {% if product.type != 'general' and option.name == 'Print Size' %}
+          <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">Sizing & More</a>
+        {% endif %}
+      </div>
+      {% if has_second_content %}
+        {% if print_only_variant %}
+          <div class="edition-print">
+            {% if print_only_variant.metafields.editions.editionCount %}
+              {% if print_only_variant.metafields.editions.editionType == 'Second' %}
+                {% render 'icon-star' %}
+                <span style="margin-left: 4px;display:inline-block;">Second Edition Print</span>
+                {% assign has_second_content = true %}
+              {% else %}
+                {% render 'icon-star' %}
+                <span style="margin-left: 4px;display:inline-block;">First Edition Print</span>
+                {% assign has_second_content = true %}
+              {% endif %}
+            {% else %}
+              {% if print_only_variant.metafields.editions.editionType and print_only_variant.metafields.editions.editionType == 'Second' %}
+                {% render 'icon-star' %}
+                <span style="margin-left: 4px;display:inline-block;">Second Edition Print</span>
+                {% assign has_second_content = true %}
+              {% endif %}
+            {% endif %}
+          </div>
+        {% endif %}
+      {% endif %}
+    </div>
+  {% endif %}
 </div>
 
 {% if option_downcased == 'print size' %}
