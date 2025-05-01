@@ -177,8 +177,12 @@
   </div>
 {% endcapture %}
 
+{% if option_downcased == 'print size' %}
+  <div class="custom-select-dropdown" role="button" tabindex="0" aria-expanded="false" aria-controls="product-select-{{ option_downcased | handleize }}">
+  {{ select_trigger }}
+{% endif %}
 
-<div class="product-form-flex {% if option_downcased == 'framing' %}framing{% endif %}">
+<div id="product-select-{{ option_downcased | handleize }}" class="product-form-flex {% if option_downcased == 'framing' or option_downcased == 'frame color' %}framing{% endif %}">
   {%- for value in option.values -%}
     {%- liquid
       assign value_downcased = value | downcase
@@ -740,3 +744,7 @@
     {% endif %}
   {%- endfor -%}
 </div>
+
+{% if option_downcased == 'print size' %}
+  </div>
+{% endif %}
