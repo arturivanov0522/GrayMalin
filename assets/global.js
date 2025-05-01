@@ -1053,6 +1053,7 @@ class VariantSelects extends HTMLElement {
       }
     }
   }
+  
   updateVariantDisplayProperty() {
     const variantDisplay = document.getElementById('variant-display');
     if(!variantDisplay) return;    
