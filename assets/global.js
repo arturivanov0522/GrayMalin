@@ -976,12 +976,12 @@ class VariantSelects extends HTMLElement {
       });      
     });   
     
-// Handle outside clicks to close all dropdowns
-window.addEventListener('click', function () {
-  document.querySelectorAll('.custom-select-dropdown.active').forEach(dropdown => {
-    dropdown.classList.remove('active');
-  });
-});    
+    // Handle outside clicks to close all dropdowns
+    window.addEventListener('click', function () {
+      document.querySelectorAll('.custom-select-dropdown.active').forEach(dropdown => {
+        dropdown.classList.remove('active');
+      });
+    });    
   }
 
   clickOnSizeOption(dropdown, dropdown_header) {
