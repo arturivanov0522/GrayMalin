@@ -188,11 +188,13 @@
       {{ select_trigger }}
     </div>
   {% endif %}
-  
+
   {%- for value in option.values -%}
     {%- liquid
       assign value_downcased = value | downcase
       assign option_disabled = true
+      assign value_handle = value | handleize
+      assign option_metaobject = shop.metaobjects.frame_style[value_handle]
 
       for option1_name in variants_option1_arr
         case option.position
