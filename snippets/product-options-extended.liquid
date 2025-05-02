@@ -13,10 +13,10 @@
   assign variants_option2_arr = product.variants | map: 'option2'
   assign variants_option3_arr = product.variants | map: 'option3'
 
-  assign product_form_id = 'product-form-' | append: section.id
+  assign product_form_id = 'product-form-' | append: section_id
 
   assign current_variant = product.selected_or_first_available_variant
-  
+  assign current_variant = first_variant
   assign current_is_anti_glare = false
   assign current_not_anti_glare_name = false
   assign option_downcased = option.name | downcase
@@ -802,7 +802,7 @@
         <input
           data-frame-size="{{ size_class }}"
           type="radio"
-          id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+          id="{{ section_id }}-{{ option.position }}-{{ forloop.index0 }}"
           name="{{ option.name }}"
           value="{{ value | escape }}"
           form="{{ product_form_id }}"
@@ -813,7 +813,7 @@
             class="disabled"
           {% endif %}
         >
-        <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}" class="frame-option">
+        <label for="{{ section_id }}-{{ option.position }}-{{ forloop.index0 }}" class="frame-option">
           {% assign has_second_content = false %}
           {% capture second_row_content %}
             {% if print_only_variant %}
@@ -930,7 +930,7 @@
           data-url="{{ url | asset_url }}"
           data-url-ns="{{ url_ns |  asset_url }}"
           type="radio"
-          id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+          id="{{ section_id }}-{{ option.position }}-{{ forloop.index0 }}"
           name="{{ option.name }}"
           value="{{ value | escape }}"
           form="{{ product_form_id }}"
@@ -954,7 +954,7 @@
           title="{{ value }}"
         >
         <label
-          for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+          for="{{ section_id }}-{{ option.position }}-{{ forloop.index0 }}"
           data-value="{{ value }}"
           class="{{ swatch_class }} {% unless current_not_anti_glare_name == false %}{% if current_not_anti_glare_name == value %}pseudo-checked-swatch{% endif %}{% endunless %}"
           {% if is_anti_glare %}
@@ -977,7 +977,7 @@
       <div class="input-label-wrap">
         <input
           type="radio"
-          id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+          id="{{ section_id }}-{{ option.position }}-{{ forloop.index0 }}"
           name="{{ option.name }}"
           value="{{ value | escape }}"
           form="{{ product_form_id }}"
@@ -988,7 +988,7 @@
             class="disabled"
           {% endif %}
         >
-        <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}" class="frame-option">
+        <label for="{{ section_id }}-{{ option.position }}-{{ forloop.index0 }}" class="frame-option">
           {%- liquid
             assign size_class = 'size-large'
             assign size_title = ''
@@ -1022,7 +1022,7 @@
       <div class="input-label-wrap">
         <input
           type="radio"
-          id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+          id="{{ section_id }}-{{ option.position }}-{{ forloop.index0 }}"
           name="{{ option.name }}"
           value="{{ value | escape }}"
           form="{{ product_form_id }}"
@@ -1031,7 +1031,7 @@
           {% endif %}
           class="{% if option_disabled %}disabled{% endif %} {% if option_downcased == 'frame style' and value contains 'No Frame' %}noframe-input{% endif %}"
         >
-        <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}" class="{% if option_downcased == 'frame style' %}{% if value contains 'No Frame' %}noframe{% else %}frame-style{% endif %}{% endif %}">
+        <label for="{{ section_id }}-{{ option.position }}-{{ forloop.index0 }}" class="{% if option_downcased == 'frame style' %}{% if value contains 'No Frame' %}noframe{% else %}frame-style{% endif %}{% endif %}">
           <span class="label-title">
             {{ value -}} {% if value contains 'No Frame' %} <span>Print Only</span>{% endif %}
           </span>
