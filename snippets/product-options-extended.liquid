@@ -191,6 +191,7 @@
   {% endif %}
 
   {%- for value in option.values -%}
+    {% assign has_button = false %}
     {%- liquid
       assign value_downcased = value | downcase
       assign option_disabled = true
@@ -877,14 +878,15 @@
           {% endif %}
         {% endif %}
       </div>
-      {% if forloop.index.first %}
-      {%- render 'buy-buttons',
-        block: block,
-        product: product,
-        product_form_id: product_form_id,
-        section_id: section.id,
-        show_pickup_availability: true
-      -%}
+      {% if has_button == false %}
+        {%- render 'buy-buttons',
+          block: block,
+          product: product,
+          product_form_id: product_form_id,
+          section_id: section.id,
+          show_pickup_availability: true
+        -%}
+        {% assign has_button = true %}
       {% endif %}
     </div>
   {% endif %}
