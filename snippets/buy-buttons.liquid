@@ -28,7 +28,7 @@
   {% endif %}
 {% endif %}
 
-<div {{ block.shopify_attributes }}>
+<div class="mobile-fixed" {{ block.shopify_attributes }}>
   {%- if product != blank -%}
     {%- liquid
       assign gift_card_recipient_feature_active = false
