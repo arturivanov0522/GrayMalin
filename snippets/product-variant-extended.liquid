@@ -81,7 +81,11 @@
           {%- elsif option.name == 'Framing' -%}
             {%- assign opt_name = 'FRAME COLOR' -%}
           {% endif %}
-          {% unless option.name == 'Print Size' %}
+          {% if option.name == 'Print Size' %}
+            <div class="tool-tip-wrap">
+              <a href="javascript:" class="tool-tip-icon" onclick="this.closest('.variant_picer-container').classList.add('active')" aria-label="Open Print Size Information Drawer">i</a>
+            </div>
+          {% else %}
             <div class="option-label {{ option.name | handleize }}" id="{{ option.name | handleize }}">
               <legend class="form__label">{{ opt_name }}{% unless option.name == 'Print Size' or option.name == 'Frame Style' %}:{% endunless %}</legend>
               {% if product_has_3_options %}
@@ -109,7 +113,7 @@
                 {% endunless %}
               {% endif %}
             </div>
-          {% endunless %}
+          {% endif  %}
           {% render 'product-options-extended', product: product, first_variant: first_variant_option2, option: option, block: block %}
         </fieldset>
         {% if option.name == 'Frame Color' or option.name == 'Framing' and product_limited == false %}
