@@ -301,7 +301,7 @@
                     endcase
                   endif
                 %}
-                {% if option.name != 'Frame Color' and is_no_frame_variant == false %}
+                {% if option.name != 'Frame Color'  %}
                   <div class="product-option">
                     {%- assign size_option_name = option.name | handleize -%}
                     <div>{{ option.name }}:</div>
