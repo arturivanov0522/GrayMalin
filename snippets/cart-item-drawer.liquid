@@ -200,6 +200,9 @@
                 endif
               -%}
 
+              {% comment %}
+                If this is a No Frame Style we need to suppress Frame Color from UI
+              {% endcomment %}
               {% assign is_frame_variant = true %}
               {%- for option in item.options_with_values -%}
                 {% if option.value == 'No Frame' %}
@@ -207,9 +210,6 @@
                   {% break %}
                 {% endif %}
               {%- endfor -%}
-
-              {{ is_frame_variant }}
-              
 
               {%- for option in item.options_with_values -%}
                 {% liquid
