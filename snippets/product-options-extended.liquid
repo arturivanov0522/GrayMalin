@@ -877,6 +877,7 @@
           {% endif %}
         {% endif %}
       </div>
+      {% if forloop.index.first %}
       {%- render 'buy-buttons',
         block: block,
         product: product,
@@ -884,6 +885,7 @@
         section_id: section.id,
         show_pickup_availability: true
       -%}
+      {% endif %}
     </div>
   {% endif %}
 </div>
