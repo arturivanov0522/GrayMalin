@@ -990,7 +990,7 @@ class VariantSelects extends HTMLElement {
           dropdown_header.forEach(header => {
             header.querySelector('.select-header-text').innerHTML = `${valueName}` + `<span class="option-dimensions">${valueSize}</span>`;
           });
-          //dropdown.classList.remove('active');
+          if(window.innerWidth > 749) dropdown.classList.remove('active');
         }
       });
     });
