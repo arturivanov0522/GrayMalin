@@ -304,8 +304,7 @@
                     endcase
                   endif
                 %}
-                {% if option.name != 'Frame Color' and is_no_frame_variant == false %}
-                  <div class="product-option">
+                  <div class="product-option {% if option.name == 'Frame Color' and is_frame_variant == false %}hide{% endif %}">
                     {%- assign size_option_name = option.name | handleize -%}
                     <div>{{ option.name }}:</div>
                     {%- if size_option_name == 'print-size' -%}
@@ -314,7 +313,6 @@
                       <div>{{ option.value }}</div>
                     {%- endif -%}
                   </div>
-                {% endif %}
               {%- endfor -%}
             {%- endif -%}
 
