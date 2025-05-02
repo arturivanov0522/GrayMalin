@@ -200,9 +200,12 @@
                 endif
               -%}
 
+              {% assign is_no_frame_variant = false %}
               {%- for option in item.options_with_values -%}
-                {{ option.name }}
-                {{ option.value }}
+                {% if option.name == 'Frame Style' and option.value == 'No Frame' %}
+                  {% assign is_no_frame_variant = true %}
+                  {% break %}
+                {% endif %}
               {%- endfor -%}
 
               {%- for option in item.options_with_values -%}
@@ -298,7 +301,7 @@
                     endcase
                   endif
                 %}
-                {% unless option.name == 'Frame Color' %}
+                {% unless is_no_frame_variant %}
                   <div class="product-option">
                     {%- assign size_option_name = option.name | handleize -%}
                     <div>{{ option.name }}:</div>
