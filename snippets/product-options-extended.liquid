@@ -847,41 +847,43 @@
 
   {% if option_downcased == 'print size' %}
     <div class="input-label-wrap selection-footer">
-      <div class="size-more-button-wrap">
-        {% if product.type != 'general' and option.name == 'Print Size' %}
-          <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">Sizing & More</a>
+      <div class="flex">
+        <div class="size-more-button-wrap">
+          {% if product.type != 'general' and option.name == 'Print Size' %}
+            <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">Sizing & More</a>
+          {% endif %}
+        </div>
+        {% if has_second_content %}
+          {% if print_only_variant %}
+            <div class="edition-print">
+              {% if print_only_variant.metafields.editions.editionCount %}
+                {% if print_only_variant.metafields.editions.editionType == 'Second' %}
+                  {% render 'icon-star' %}
+                  <span style="margin-left: 4px;display:inline-block;">Second Edition Print</span>
+                  {% assign has_second_content = true %}
+                {% else %}
+                  {% render 'icon-star' %}
+                  <span style="margin-left: 4px;display:inline-block;">First Edition Print</span>
+                  {% assign has_second_content = true %}
+                {% endif %}
+              {% else %}
+                {% if print_only_variant.metafields.editions.editionType and print_only_variant.metafields.editions.editionType == 'Second' %}
+                  {% render 'icon-star' %}
+                  <span style="margin-left: 4px;display:inline-block;">Second Edition Print</span>
+                  {% assign has_second_content = true %}
+                {% endif %}
+              {% endif %}
+            </div>
+          {% endif %}
         {% endif %}
       </div>
-      {% if has_second_content %}
-        {% if print_only_variant %}
-          <div class="edition-print">
-            {% if print_only_variant.metafields.editions.editionCount %}
-              {% if print_only_variant.metafields.editions.editionType == 'Second' %}
-                {% render 'icon-star' %}
-                <span style="margin-left: 4px;display:inline-block;">Second Edition Print</span>
-                {% assign has_second_content = true %}
-              {% else %}
-                {% render 'icon-star' %}
-                <span style="margin-left: 4px;display:inline-block;">First Edition Print</span>
-                {% assign has_second_content = true %}
-              {% endif %}
-            {% else %}
-              {% if print_only_variant.metafields.editions.editionType and print_only_variant.metafields.editions.editionType == 'Second' %}
-                {% render 'icon-star' %}
-                <span style="margin-left: 4px;display:inline-block;">Second Edition Print</span>
-                {% assign has_second_content = true %}
-              {% endif %}
-            {% endif %}
-          </div>
-        {% endif %}
-      {% endif %}
-                  {%- render 'buy-buttons',
-                    block: block,
-                    product: product,
-                    product_form_id: product_form_id,
-                    section_id: section.id,
-                    show_pickup_availability: true
-                  -%}      
+      {%- render 'buy-buttons',
+        block: block,
+        product: product,
+        product_form_id: product_form_id,
+        section_id: section.id,
+        show_pickup_availability: true
+      -%}
     </div>
   {% endif %}
 </div>
