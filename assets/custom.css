@@ -1255,7 +1255,7 @@ html {
 }
 
 .input-label-wrap {
-  margin: .2rem 0 1.2rem 0;
+  margin: .2rem 0 1.6rem 0;
   display: flex;
   align-items: center;
 }
@@ -1285,7 +1285,7 @@ html {
 .product-form__input input[type=radio]+label.frame-style {
   outline-color: #3e4856;
   outline-width: 1px;
-  padding: 14px 16px 14px;
+  padding: 14px 16px 13px;
   outline-style: solid;
   font-size: 12px;
   font-weight: 400;
@@ -10076,6 +10076,7 @@ product-info .first-edition-indicator {
 @media (max-width: 1279px) {
   .option-label {
     gap: 5px;
+    margin-bottom: 16px;
   }
 }
 
@@ -10257,10 +10258,6 @@ product-info .first-edition-indicator {
 
 fieldset input:not(.noframe-input) {
   display: none;
-}
-
-.input-label-wrap {
-  margin-bottom: 15px;
 }
 
 .product__title h2 {
