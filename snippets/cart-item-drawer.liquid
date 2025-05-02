@@ -200,15 +200,16 @@
                 endif
               -%}
 
-              {% assign is_no_frame_variant = false %}
+              {% assign is_frame_variant = true %}
               {%- for option in item.options_with_values -%}
-                {% if option.name == 'Frame Style' and option.value == 'No Frame' %}
-                  {% assign is_no_frame_variant = true %}
+                {% if option.value == 'No Frame' %}
+                  {% assign is_frame_variant = false %}
                   {% break %}
                 {% endif %}
               {%- endfor -%}
 
-              {{ is_no_frame_variant }}
+              {{ is_frame_variant }}
+              
 
               {%- for option in item.options_with_values -%}
                 {% liquid
