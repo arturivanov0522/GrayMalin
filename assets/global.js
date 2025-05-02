@@ -1536,6 +1536,7 @@ class VariantSelects extends HTMLElement {
 
     if(addButton.classList.contains('no-size-selected')){
       addButton.addEventListener('click', function(e){
+        alert('hello')
         e.preventDefault();
       })
     }
