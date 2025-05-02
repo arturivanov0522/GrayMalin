@@ -2079,7 +2079,7 @@ fieldset.product-form__input .custom-option-label {
     box-shadow: none;
     outline: none;
     transform: translateY(10px);
-    bottom: 0;
+    bottom: 135px;
   }
 
   .custom-select-dropdown.active .product-form-flex {
@@ -2088,5 +2088,13 @@ fieldset.product-form__input .custom-option-label {
 
   .custom-select-dropdown.active {
     outline: 1px solid #3e4856;
+  }
+
+  .mobile-fixed {
+    position: fixed;
+    width: calc(100vw - 30px);
+    left: 15px;
+    z-index: 9;
+    bottom: 70px;
   }
 }
