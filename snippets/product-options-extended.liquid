@@ -878,7 +878,7 @@
           {% endif %}
         {% endif %}
       </div>
-      {% if has_button == false %}
+      {% comment %} {% if has_button == false %}
         {%- render 'buy-buttons',
           block: block,
           product: product,
@@ -887,7 +887,7 @@
           show_pickup_availability: true
         -%}
         {% assign has_button = true %}
-      {% endif %}
+      {% endif %} {% endcomment %}
     </div>
   {% endif %}
 </div>
