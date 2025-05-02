@@ -724,6 +724,8 @@
             assign print_only_variant = variant
           endif
 
+          render variant
+
           if settings.enable_frame_default_selected
             if product.selected_variant == nil
               if variant.option1 == option_val1 and variant.option2 == 'White'
