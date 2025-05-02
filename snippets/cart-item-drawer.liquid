@@ -208,6 +208,8 @@
                 {% endif %}
               {%- endfor -%}
 
+              {{ is_no_frame_variant }}
+
               {%- for option in item.options_with_values -%}
                 {% liquid
                   assign size_title = option.value
