@@ -2036,6 +2036,13 @@ fieldset.product-form__input .custom-option-label {
   display: block;
 }
 
+.custom-select-dropdown .product-form-flex  .open-show .custom-select-dropdown-header .select-header-text-mobile {
+  display: block;
+}
+
+.custom-select-dropdown .product-form-flex  .open-show .custom-select-dropdown-header .select-header-text {
+  display: none;
+}
 
 @media (max-width: 1279px) {
   .custom-select-dropdown .product-form-flex  {
@@ -2067,18 +2074,6 @@ fieldset.product-form__input .custom-option-label {
 
   .product-form__input .custom-select-dropdown input[type=radio]+label.frame-option {
     padding: 12px 16px;
-  }
-
-  .custom-select-dropdown .product-form-flex  .open-show {
-    display: block;
-  }
-
-  .custom-select-dropdown.active .custom-select-dropdown-header .select-header-text {
-    display: none;
-  }
-  
-  .custom-select-dropdown.active .custom-select-dropdown-header .select-header-text-mobile {
-    display: block;
   }
 
 }
