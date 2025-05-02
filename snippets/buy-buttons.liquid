@@ -387,7 +387,7 @@
             %}
               disabled
             {% endif %}
-            onClick="gaAddToCartEvent(this);"
+            onClick="needSize(this, event)"
           >
             <svg
               class="w-5 h-5 mb-1 stroke-1 current-color"
@@ -543,7 +543,7 @@
       }
     });
   }
-  function needSize(e){
+  function needSize($this, e){
     e.preventDefault();
   }
 </script>
