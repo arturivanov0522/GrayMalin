@@ -52,12 +52,12 @@
             clothing: is_clothing
         %}
       {% else %}
-        {% render 'product-variant-extended',
+        {% comment %} {% render 'product-variant-extended',
             product: product,
             block: block,
             product_form_id: 'product-form-cart-drawer',
             section_id: 'cart-drawer'
-        %}
+        %} {% endcomment %}
       {% endif %}
     </div>
     <div class="upsell-item-action">
