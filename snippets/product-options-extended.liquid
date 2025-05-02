@@ -849,6 +849,7 @@
               {{ size_value -}}
             </div>
             <div class="option-price">
+            {{ current_variant_current_option }}
               {% unless current_variant_current_option == false %}
                 {% unless glare_variant == false %}
                   <div style="display:flex;flex-direction:column;align-items:flex-end;">
