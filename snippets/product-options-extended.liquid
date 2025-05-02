@@ -744,8 +744,60 @@
           endif 
         endfor
 
+        unless current_variant_current_option == false
+          for variant in product.variants
+            assign option_val1 = current_variant_current_option.option1
+            assign option_val2 = current_variant_current_option.option2
+            assign option_val3 = current_variant_current_option.option3
 
+            case framing_option_position
+              when 1
+                assign option_val1 = current_variant_current_option.option1 | append: ' Anti-Glare'
+              when 2
+                assign option_val2 = current_variant_current_option.option2 | append: ' Anti-Glare'
+              when 3
+                assign option_val3 = current_variant_current_option.option3 | append: ' Anti-Glare'
+            endcase
+
+            if variant.option1 == option_val1 and variant.option2 == option_val2 and variant.option3 == option_val3
+              assign anti_glare_variant = variant
+              break
+            endif
+          endfor
+
+          if current_variant_current_option.option1 contains ' Anti-Glare' or current_variant_current_option.option2 contains ' Anti-Glare' or current_variant_current_option.option3 contains ' Anti-Glare'
+            assign anti_glare_variant = current_variant_current_option
+          endif
+
+          unless anti_glare_variant == false
+            for variant in product.variants
+              assign option_val1 = anti_glare_variant.option1
+              assign option_val2 = anti_glare_variant.option2
+              assign option_val3 = anti_glare_variant.option3
+
+              case framing_option_position
+                when 1
+                  assign option_val1 = anti_glare_variant.option1 | replace: ' Anti-Glare', ''
+                when 2
+                  assign option_val2 = anti_glare_variant.option2 | replace: ' Anti-Glare', ''
+                when 3
+                  assign option_val3 = anti_glare_variant.option3 | replace: ' Anti-Glare', ''
+              endcase
+
+              if variant.option1 contains 'Print Only' or variant.option2 contains 'Print Only' or variant.option3 contains 'Print Only'
+                assign print_only_variant = variant
+              endif
+
+              if variant.option1 == option_val1 and variant.option2 == option_val2 and variant.option3 == option_val3
+                assign glare_variant = variant
+                break
+              endif
+            endfor
+          endunless
+        endunless
       -%}
+
+      {{current_variant }}
       <div class="input-label-wrap" data-value-type="print-size" data-value-handle="{{ size_title }}" data-value-size='{{ size_value }}'>
         <input
           data-frame-size="{{ size_class }}"
