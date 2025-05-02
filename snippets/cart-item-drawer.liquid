@@ -130,9 +130,6 @@
           </div>
         {%- endif -%}
 
-
-
-
         <a href="{{ item.url }}" class="cart-item__name h4 break">{{ item.product.title | escape }}</a>
 
         <!-- price -->
@@ -296,7 +293,7 @@
                     endcase
                   endif
                 %}
-                <div class="product-option">
+                <div class="product-option hkello">
                   {%- assign size_option_name = option.name | handleize -%}
                   <div>{{ option.name }}:</div>
                   {%- if size_option_name == 'print-size' -%}
