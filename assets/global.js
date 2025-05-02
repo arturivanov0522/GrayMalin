@@ -1534,6 +1534,12 @@ class VariantSelects extends HTMLElement {
     const addButtonText = productForm.querySelector('[name="add"] > span');
     if (!addButton) return;
 
+    if(addButton.classList.contains('no-size-selected')){
+      addButton.addEventListener('click', function(e){
+        e.preventDefault();
+      })
+    }
+
     if (disable) {
       addButton.setAttribute('disabled', 'disabled');
       if (text) addButtonText.textContent = text;
