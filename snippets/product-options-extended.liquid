@@ -164,7 +164,7 @@
 
 
 
-     {%- liquid
+     {% comment %} {%- liquid
         assign size_class = ''
         assign size_title = ''
         assign size_value = option.selected_value
@@ -378,7 +378,7 @@
               assign size_value = '36” x 52” (x3)'
           endcase
         endif
-      -%}
+      -%} {% endcomment %}
 
 
   <div class="custom-select-dropdown-header">
