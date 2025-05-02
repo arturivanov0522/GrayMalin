@@ -116,7 +116,7 @@
               {% endif %}
             </div>
           {% endif  %}
-          {% render 'product-options-extended', product: product, first_variant: first_variant_option2, option: option, block: block %}
+          {% render 'product-options-extended', product: product, first_variant: first_variant_option2, option: option, block: block, section_id: section.id %}
         </fieldset>
         {% if option.name == 'Frame Color' or option.name == 'Framing' and product_limited == false %}
           <!-- option GLare -->
