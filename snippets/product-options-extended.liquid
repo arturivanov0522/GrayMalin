@@ -726,7 +726,7 @@
 
           if settings.enable_frame_default_selected
             if product.selected_variant == nil
-              if variant.option1 == option_val1 and variant.option2 == 'White'
+              if variant.option1 == option_val1 and variant.option3 == 'White'
                 assign current_variant_current_option = variant
                 break
               endif 
@@ -797,11 +797,7 @@
         endunless
       -%}
 
-      {% for variant in product.variants %}
-        {{ variant.option1 }}
-        {{ variant.option2 }}
-        {{ variant.option3 }}
-      {% endfor %}
+
       <div class="input-label-wrap" data-value-type="print-size" data-value-handle="{{ size_title }}" data-value-size='{{ size_value }}'>
         <input
           data-frame-size="{{ size_class }}"
