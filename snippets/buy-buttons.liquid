@@ -387,7 +387,7 @@
             %}
               disabled
             {% endif %}
-            onClick="needSize(this, event)"
+            onClick="gaAddToCartEvent(this);"
           >
             <svg
               class="w-5 h-5 mb-1 stroke-1 current-color"
@@ -542,9 +542,5 @@
         product_title: '{{ product.title | escape }}',
       }
     });
-  }
-  function needSize($this, e){
-    e.preventDefault();
-    console.log($('.custom-select-dropdown'))
   }
 </script>
