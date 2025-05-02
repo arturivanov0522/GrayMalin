@@ -82,8 +82,10 @@
             {%- assign opt_name = 'FRAME COLOR' -%}
           {% endif %}
           {% if option.name == 'Print Size' %}
-            <div class="tool-tip-wrap">
-              <a href="javascript:" class="tool-tip-icon" onclick="this.closest('.variant_picer-container').classList.add('active')" aria-label="Open Print Size Information Drawer">i</a>
+            <div class="option-label {{ option.name | handleize }}" id="{{ option.name | handleize }}">
+              <div class="tool-tip-wrap">
+                <a href="javascript:" class="tool-tip-icon" onclick="this.closest('.variant_picer-container').classList.add('active')" aria-label="Open Print Size Information Drawer">i</a>
+              </div>
             </div>
           {% else %}
             <div class="option-label {{ option.name | handleize }}" id="{{ option.name | handleize }}">
