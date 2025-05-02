@@ -378,18 +378,11 @@
               assign size_value = '36” x 52” (x3)'
           endcase
         endif
-
-
-
       -%}
 
 
-
-
-
-
-
   <div class="custom-select-dropdown-header">
+  {{ option }}
     <span class="select-header-text">
       {% if option.selected_value %}
         {{ option.selected_value }}<span class="option-dimensions">{{ size_value }}</span>
