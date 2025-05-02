@@ -201,6 +201,11 @@
               -%}
 
               {%- for option in item.options_with_values -%}
+                {{ option.name }}
+                {{ option.value }}
+              {%- endfor -%}
+
+              {%- for option in item.options_with_values -%}
                 {% liquid
                   assign size_title = option.value
 
@@ -294,15 +299,15 @@
                   endif
                 %}
                 {% unless option.name == 'Frame Color' %}
-                <div class="product-option">
-                  {%- assign size_option_name = option.name | handleize -%}
-                  <div>{{ option.name }}:</div>
-                  {%- if size_option_name == 'print-size' -%}
-                    <div>{{ size_title }}</div>
-                  {%- else -%}
-                    <div>{{ option.value }}</div>
-                  {%- endif -%}
-                </div>
+                  <div class="product-option">
+                    {%- assign size_option_name = option.name | handleize -%}
+                    <div>{{ option.name }}:</div>
+                    {%- if size_option_name == 'print-size' -%}
+                      <div>{{ size_title }}</div>
+                    {%- else -%}
+                      <div>{{ option.value }}</div>
+                    {%- endif -%}
+                  </div>
                 {% endunless %}
               {%- endfor -%}
             {%- endif -%}
