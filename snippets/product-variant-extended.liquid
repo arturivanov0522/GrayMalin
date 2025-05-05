@@ -93,7 +93,6 @@
             <div class="option-label {{ option.name | handleize }}" id="{{ option.name | handleize }}">
               <legend class="form__label">{{ opt_name }}{% unless option.name == 'Print Size' or option.name == 'Frame Style' %}:{% endunless %}</legend>
               {% if product_has_3_options %}
-              here
                 {% unless option.name == 'Frame Style' %}
                   <span class="option-title">
                     {% if option.name == 'Frame Color' %}
@@ -109,6 +108,7 @@
                   </div>
                 {% endif %}
               {% else %}
+              here
                 {% unless option.name == 'Print Size' %}
                   <span class="option-title">{{ first_variant_option2.option2 }}</span>
                 {% else %}
