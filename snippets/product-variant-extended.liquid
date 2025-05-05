@@ -108,11 +108,11 @@
                   </div>
                 {% endif %}
               {% else %}
-              here
+              {{ product.type}}
                 {% unless option.name == 'Print Size' %}
                   <span class="option-title">{{ first_variant_option2.option2 }}</span>
                 {% else %}
-                  {% unless product.type == 'general' %}
+                  {% unless product.type == 'general' or product.type == 'tray' %}
                     <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">Sizing & More</a>
                   {% endunless %}
                 {% endunless %}
