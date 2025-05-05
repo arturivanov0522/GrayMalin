@@ -1526,7 +1526,8 @@ class VariantSelects extends HTMLElement {
 
   toggleAddButton(disable = true, text, modifyClass = true) {
     console.log('debug section', this.dataset.section);
-    console.log('this' + this);
+    console.log('this');
+    console.log(this);
     const productForm = document.getElementById(`product-form-${this.dataset.section}`);
     console.log('debug productForm', productForm);
 
