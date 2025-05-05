@@ -403,6 +403,9 @@
 {% endif %}
 
 <div id="product-select-{{ option_downcased | handleize }}" class="product-form-flex {% if option_downcased == 'framing' or option_downcased == 'frame color' %}framing{% endif %}">
+
+  {% assign any_has_edition = false %}
+
   {% if option_downcased == 'print size' %}
     <div class="open-show">
       {{ select_trigger }}
@@ -814,6 +817,7 @@
         <label for="{{ section_id }}-{{ option.position }}-{{ forloop.index0 }}" class="frame-option">
           {% assign has_second_content = false %}
           {% capture second_row_content %}
+            {% assign any_has_edition = true %}
             <div style="margin-left: 8px;display:flex;align-items:center;">
               {% if current_variant_current_option.metafields.editions.editionCount %}
                 {% if current_variant_current_option.metafields.editions.editionType == 'Second' %}
@@ -1071,7 +1075,7 @@
             <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">Sizing & More</a>
           {% endif %}
         </div>
-        {% if has_second_content %}
+        {% if any_has_edition %}
           <div class="edition-print">
             {% if current_variant_current_option.metafields.editions.editionCount %}
               {% if current_variant_current_option.metafields.editions.editionType == 'Second' %}
