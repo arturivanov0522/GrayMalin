@@ -982,7 +982,7 @@ class VariantSelects extends HTMLElement {
     const sizeOptions = this.querySelectorAll('.input-label-wrap');
     const selector_footer = this.querySelector('.selection-footer .edition-footer');
 
-    console.log(selector_footer);
+    console.log(this);
 
     sizeOptions.forEach(option => {
       option.addEventListener('click', function () {
@@ -998,7 +998,7 @@ class VariantSelects extends HTMLElement {
           if(window.innerWidth > 749) dropdown.classList.remove('active');
         }
         if(editionCount && editionType){
-          selector_footer.innerHTML = editionType;
+          //selector_footer.innerHTML = editionType;
         }
       });
     });
