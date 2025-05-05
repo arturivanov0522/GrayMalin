@@ -22,9 +22,9 @@
 
 {%- unless product.has_only_default_variant -%}
   <variant-radios
-    id="variant-radios-{{ section.id }}"
+    id="variant-radios-{{ section_id }}"
     class="no-js-hidden"
-    data-section="{{ section.id }}"
+    data-section="{{ section_id }}"
     data-url="{{ product.url }}"
     {% if update_url == false %}
       data-update-url="false"
@@ -66,7 +66,7 @@
               {%- endif -%}
             {% endif %}
             <legend class="form__label">Frame Size</legend>
-            {% render 'product-options-extended', product: product, first_variant: first_variant_option2, option: option, block: block, section.id: section.id %}
+            {% render 'product-options-extended', product: product, first_variant: first_variant_option2, option: option, block: block, section_id: section_id %}
           </fieldset>
         {%- endunless -%}
       {%- else -%}
@@ -116,7 +116,7 @@
               {% endif %}
             </div>
           {% endif  %}
-          {% render 'product-options-extended', product: product, first_variant: first_variant_option2, option: option, block: block, section.id: section.id %}
+          {% render 'product-options-extended', product: product, first_variant: first_variant_option2, option: option, block: block, section_id: section_id %}
         </fieldset>
         {% if option.name == 'Frame Color' or option.name == 'Framing' and product_limited == false %}
           <!-- option GLare -->
@@ -207,7 +207,7 @@
                 <span class="anti-glare-description">Ideal for bright rooms</span>
               </label>
             </div>
-            <div id="glare-price-{{ section.id }}" class="glare-price">
+            <div id="glare-price-{{ section_id }}" class="glare-price">
               {% unless glare_variant == false %}
                 {% if anti_glare_variant.price > glare_variant.price %}
                   {% assign diff_price = anti_glare_variant.price | minus: glare_variant.price %}
@@ -225,15 +225,15 @@
   </variant-radios>
 {%- endunless -%}
 
-<noscript class="product-form__noscript-wrapper-{{ section.id }}">
+<noscript class="product-form__noscript-wrapper-{{ section_id }}">
   <div class="product-form__input{% if product.has_only_default_variant %} hidden{% endif %}">
-    <label class="form__label" for="Variants-{{ section.id }}">
+    <label class="form__label" for="Variants-{{ section_id }}">
       {{- 'products.product.product_variants' | t -}}
     </label>
     <div class="select">
       <select
         name="id"
-        id="Variants-{{ section.id }}"
+        id="Variants-{{ section_id }}"
         class="select__select"
         form="{{ product_form_id }}"
       >
