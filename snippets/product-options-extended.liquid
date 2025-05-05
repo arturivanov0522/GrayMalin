@@ -1087,23 +1087,21 @@
         </div>
         {% if has_second_content %}
           <div class="edition-print">
-            {% if current_variant_current_option.metafields.editions.editionCount %}
-              {% if current_variant_current_option.metafields.editions.editionType == 'Second' %}
+            
+              
                 {% render 'icon-star' %}
                 <span class="edition-footer">Second Edition Print</span>
-                {% assign has_second_content = true %}
-              {% else %}
-                {% render 'icon-star' %}
-                <span class="edition-footer">First Edition Print</span>
-                {% assign has_second_content = true %}
-              {% endif %}
-            {% else %}
-              {% if current_variant_current_option.metafields.editions.editionType and current_variant_current_option.metafields.editions.editionType == 'Second' %}
-                {% render 'icon-star' %}
-                <span class="edition-footer">Second Edition Print</span>
-                {% assign has_second_content = true %}
-              {% endif %}
-            {% endif %}
+            
+              
+              
+              
+              
+              
+            
+            
+            
+            
+            
           </div>
         {% endif %}
       </div>
