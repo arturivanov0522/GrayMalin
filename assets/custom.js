@@ -565,8 +565,8 @@
           $(this).attr('checked', "true");
           $(this).prop('checked', true);
 
-          let selectedFramingSwatch = $(this).closest('product-info').find('input[type="radio"][name="Framing"]:checked');
-          console.log(selectedFramingSwatch)
+          let selectedFramingSwatch = $(this).closest('product-info').find('input[type="radio"][name="Framing"]:checked') || $(this).closest('product-info').find('input[type="radio"][name="Frame Color"]:checked');
+          
           if (selectedFramingSwatch.length === 1) {
               let framingContainer = $(selectedFramingSwatch).parents('.js-cb-framing-swatch-container');
 
