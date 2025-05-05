@@ -814,7 +814,7 @@
         <label for="{{ section_id }}-{{ option.position }}-{{ forloop.index0 }}" class="frame-option">
           {% assign has_second_content = false %}
           {% capture second_row_content %}
-            
+            {{ current_variant_current_option.metafields }}
               <div style="margin-left: 8px;display:flex;align-items:center;">
                 {% if print_only_variant.metafields.editions.editionCount %}
                   {% if print_only_variant.metafields.editions.editionType == 'Second' %}
@@ -834,7 +834,7 @@
                   {% endif %}
                 {% endif %}
               </div>
-              
+
             {% if print_only_variant %}{% endif %}
           {% endcapture %}
           <div class="first-row">
