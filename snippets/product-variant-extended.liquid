@@ -156,10 +156,25 @@
                   assign option_val3 = current_variant.option3 | append: ' Anti-Glare'
               endcase
 
-              if variant.option1 == option_val1 and variant.option2 == option_val2 and variant.option3 == option_val3
-                assign anti_glare_variant = variant
-                break
-              endif
+              if settings.enable_frame_default_selected
+                if product.selected_variant == nil
+                  if variant.option1 == option_val1 and variant.option2 == 'White' and variant.option3 == option_val3
+                    assign current_variant_current_option = variant
+                    break
+                  endif 
+                else 
+                  if variant.option1 == option_val1 and variant.option2 == option_val2 and variant.option3 == option_val3
+                    assign current_variant_current_option = variant
+                    break
+                  endif
+                endif
+              else 
+                if variant.option1 == option_val1 and variant.option2 == option_val2 and variant.option3 == option_val3
+                  assign anti_glare_variant = variant
+                  break
+                endif
+              endif 
+
             endfor
 
             if current_variant.option1 contains ' Anti-Glare' or current_variant.option2 contains ' Anti-Glare' or current_variant.option3 contains ' Anti-Glare'
@@ -189,8 +204,6 @@
               endfor
             endunless
           -%}
-
-          {% assign glare_variant = 44677159878853 %}
           
           <div class="option-glare {% if product_has_3_options %}has-3{% endif %}">
             <div class="input-block">
