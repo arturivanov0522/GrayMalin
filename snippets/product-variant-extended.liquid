@@ -125,7 +125,7 @@
             assign framing_option_position = false
             for option_det in product.options_with_values
               assign option_det_name = option_det.name | downcase
-              if option_det_name == 'framing'
+              if option_det_name == 'framing' or option_det_name == 'frame color'
                 assign framing_option_position = forloop.index
               endif
             endfor
