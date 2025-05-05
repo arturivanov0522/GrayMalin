@@ -1072,7 +1072,8 @@
           {% endif %}
         </div>
         
-        {% if has_second_content %}          
+        current: {{ current_variant_current_option }}
+        {% if has_second_content %}
           <div class="edition-print">
             {% if current_variant_current_option.metafields.editions.editionCount %}
               {% if current_variant_current_option.metafields.editions.editionType == 'Second' %}
@@ -1093,34 +1094,6 @@
             {% endif %}
           </div>
         {% endif %}
-
-
-          
-            
-        {% if current_variant_current_option.metafields.editions.editionCount %}
-          {% if current_variant_current_option.metafields.editions.editionType == 'Second' %}
-            {% render 'icon-star' %}
-            <span style="margin-left: 4px;display:inline-block;">{{ current_variant_current_option.metafields.editions.editionCount }}</span>
-            {% assign has_second_content = true %}
-          {% else %}
-            {% render 'icon-star' %}
-            <span style="margin-left: 4px;display:inline-block;">{{ current_variant_current_option.metafields.editions.editionCount }}</span>
-            {% assign has_second_content = true %}
-          {% endif %}
-        {% else %}
-          {% if current_variant_current_option.metafields.editions.editionType and current_variant_current_option.metafields.editions.editionType == 'Second' %}
-            {% render 'icon-star' %}
-            <span style="margin-left: 4px;display:inline-block;">{{ current_variant_current_option.metafields.editions.editionCount }}</span>
-            {% assign has_second_content = true %}
-          {% endif %}
-        {% endif %}
-            
-          
-
-
-
-
-
 
       </div>
     </div>
