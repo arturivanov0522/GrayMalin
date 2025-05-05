@@ -982,6 +982,8 @@ class VariantSelects extends HTMLElement {
     const sizeOptions = this.querySelectorAll('.input-label-wrap');
     const selector_footer = this.querySelector('.selection-footer .edition-footer');
 
+    console.log(selector_footer);
+
     sizeOptions.forEach(option => {
       option.addEventListener('click', function () {
         const valueType = this.getAttribute('data-value-type');
