@@ -276,6 +276,10 @@ fieldset.product-form__input .form__label {
   width: 1px;
 }
 
+.product-form__input input[type='radio'].disabled + label {
+  opacity: .4;
+}
+
 .product-form__input input[type='radio'].noframe-input {
   margin: 0;
   width: 16px;
