@@ -869,41 +869,8 @@
             </div>
           </div>
           <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
-
-          <div class="selection-footer">
-            <div class="flex">
-              <div class="size-more-button-wrap">
-                {% if product.type != 'general' and option.name == 'Print Size' %}
-                  <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">Sizing & More</a>
-                {% endif %}
-              </div>
-              {% if has_second_content %}
-                <div class="edition-print">
-                  {% if current_variant_current_option.metafields.editions.editionCount %}
-                    {% if current_variant_current_option.metafields.editions.editionType == 'Second' %}
-                      {% render 'icon-star' %}
-                      <span style="margin-left: 4px;display:inline-block;">Second Edition Print</span>
-                      {% assign has_second_content = true %}
-                    {% else %}
-                      {% render 'icon-star' %}
-                      <span style="margin-left: 4px;display:inline-block;">First Edition Print</span>
-                      {% assign has_second_content = true %}
-                    {% endif %}
-                  {% else %}
-                    {% if current_variant_current_option.metafields.editions.editionType and current_variant_current_option.metafields.editions.editionType == 'Second' %}
-                      {% render 'icon-star' %}
-                      <span style="margin-left: 4px;display:inline-block;">Second Edition Print</span>
-                      {% assign has_second_content = true %}
-                    {% endif %}
-                  {% endif %}
-                </div>
-              {% endif %}
-            </div>
-          </div>
-
         </label>
-
-
+        
       </div>
     {% elsif option_downcased == 'framing' or option_downcased == 'frame color' %}
       {%- assign is_anti_glare = false -%}
