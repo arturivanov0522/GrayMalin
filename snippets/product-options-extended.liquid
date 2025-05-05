@@ -812,25 +812,23 @@
           {% endif %}
         >
         <label for="{{ section_id }}-{{ option.position }}-{{ forloop.index0 }}" class="frame-option">
-          {% assign has_second_content = true %}
+          {% assign has_second_content = false %}
           {% capture second_row_content %}
-            hello there
-            {{ current_variant_current_option.metafields }}
               <div style="margin-left: 8px;display:flex;align-items:center;">
-                {% if print_only_variant.metafields.editions.editionCount %}
-                  {% if print_only_variant.metafields.editions.editionType == 'Second' %}
+                {% if current_variant_current_option.metafields.editions.editionCount %}
+                  {% if current_variant_current_option.metafields.editions.editionType == 'Second' %}
                     {% render 'icon-star' %}
-                    <span style="margin-left: 4px;display:inline-block;">{{ print_only_variant.metafields.editions.editionCount }}</span>
+                    <span style="margin-left: 4px;display:inline-block;">{{ current_variant_current_option.metafields.editions.editionCount }}</span>
                     {% assign has_second_content = true %}
                   {% else %}
                     {% render 'icon-star' %}
-                    <span style="margin-left: 4px;display:inline-block;">{{ print_only_variant.metafields.editions.editionCount }}</span>
+                    <span style="margin-left: 4px;display:inline-block;">{{ current_variant_current_option.metafields.editions.editionCount }}</span>
                     {% assign has_second_content = true %}
                   {% endif %}
                 {% else %}
-                  {% if print_only_variant.metafields.editions.editionType and print_only_variant.metafields.editions.editionType == 'Second' %}
+                  {% if current_variant_current_option.metafields.editions.editionType and current_variant_current_option.metafields.editions.editionType == 'Second' %}
                     {% render 'icon-star' %}
-                    <span style="margin-left: 4px;display:inline-block;">{{ print_only_variant.metafields.editions.editionCount }}</span>
+                    <span style="margin-left: 4px;display:inline-block;">{{ current_variant_current_option.metafields.editions.editionCount }}</span>
                     {% assign has_second_content = true %}
                   {% endif %}
                 {% endif %}
