@@ -189,12 +189,13 @@
               endfor
             endunless
           -%}
-          <div class="{% if product_has_3_options %}has-3{% endif %}  option-glare">
+
+
+          <div class="option-glare {% if product_has_3_options %}has-3{% endif %}">
             <div class="input-block">
               <input
                 type="checkbox"
-                id="anti-glare"
-                class="anti-glare-checkbox"
+                id="{% if section_id == 'cart-drawer' %}anti-glare-cart-drawer{% else %}anti-glare{% endif %}"
                 name="anti-glare"
                 {% if current_is_anti_glare %}
                   checked
@@ -202,7 +203,7 @@
                   {%- unless anti_glare_variant %}disabled{% endunless -%}
                 {% endif %}
               >
-              <label for="anti-glare">
+              <label for="{% if section_id == 'cart-drawer' %}anti-glare-cart-drawer{% else %}anti-glare{% endif %}">
                 <span class="visually-hidden">Anti-glare option</span>
                 <span class="anti-glare-title">Add Anti-Glare</span>
                 <span class="anti-glare-description">Ideal for bright rooms</span>
@@ -217,6 +218,7 @@
               {% endunless %}
             </div>
           </div>
+
         {% endif %}
       {%- endif -%}
     {%- endfor -%}
