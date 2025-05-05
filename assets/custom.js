@@ -560,9 +560,9 @@
 
     $('#anti-glare').change(function() {
       $(this).closest('product-info').find('.js-cb-framing-swatch-container label').removeClass('pseudo-checked-swatch');
-      alert('yest')
 
       if (this.checked) {
+        console.log('checkit it')
           $(this).attr('checked', "true");
           $(this).prop('checked', true);
 
