@@ -516,7 +516,7 @@
             $('#anti-glare-cart-drawer').attr('checked', "true");
             $('#anti-glare-cart-drawer').prop('checked', true);
 
-            let selectedFramingSwatch = $(this).closest('.drawer__upsell-main').find('input[type="radio"][name="Framing"]:checked');
+            let selectedFramingSwatch = $(this).closest('.drawer__upsell-main').find('input[type="radio"][name="Framing"]:checked').length ? $(this).closest('.drawer__upsell-main').find('input[type="radio"][name="Framing"]:checked') : $(this).closest('.drawer__upsell-main').find('input[type="radio"][name="Frame Color"]:checked');
             if (selectedFramingSwatch.length === 1) {
                 let framingContainer = $(selectedFramingSwatch).parents('.js-cb-framing-swatch-container');
 
@@ -538,7 +538,7 @@
             $('#anti-glare-cart-drawer').removeAttr('checked');
             $('#anti-glare-cart-drawer').prop('checked', false);
 
-            let selectedFramingSwatch = $(this).closest('.drawer__upsell-main').find('input[type="radio"][name="Framing"]:checked');
+            let selectedFramingSwatch = $(this).closest('.drawer__upsell-main').find('input[type="radio"][name="Framing"]:checked').length ? $(this).closest('.drawer__upsell-main').find('input[type="radio"][name="Framing"]:checked') : $(this).closest('.drawer__upsell-main').find('input[type="radio"][name="Frame Color"]:checked');
             if (selectedFramingSwatch.length === 1) {
                 let framingContainer = $(selectedFramingSwatch).parents('.js-cb-framing-swatch-container');
 
