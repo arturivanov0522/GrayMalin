@@ -1017,6 +1017,8 @@ class VariantSelects extends HTMLElement {
       targetElement.scrollIntoView({ behavior: "smooth", block: "start" });
     }
     // End
+
+    console.log(this.currentVariant)
     
     if (!this.currentVariant) {
       this.toggleAddButton(true, '', true);
