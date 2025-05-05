@@ -562,11 +562,11 @@
       $(this).closest('product-info').find('.js-cb-framing-swatch-container label').removeClass('pseudo-checked-swatch');
 
       if (this.checked) {
-        console.log('checkit it')
           $(this).attr('checked', "true");
           $(this).prop('checked', true);
 
           let selectedFramingSwatch = $(this).closest('product-info').find('input[type="radio"][name="Framing"]:checked');
+          console.log(selectedFramingSwatch)
           if (selectedFramingSwatch.length === 1) {
               let framingContainer = $(selectedFramingSwatch).parents('.js-cb-framing-swatch-container');
 
