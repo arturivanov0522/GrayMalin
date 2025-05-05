@@ -797,8 +797,6 @@
         endunless
       -%}
 
-{{ current_variant_current_option }}
-
       <div class="input-label-wrap" data-value-type="print-size" data-value-handle="{{ size_title }}" data-value-size='{{ size_value }}'>
         <input
           data-frame-size="{{ size_class }}"
@@ -954,8 +952,6 @@
           {% endif %}
           title="{{ value }}"
         >
-        <div>current: {{ current_variant_current_option }}</div>
-        <div>value: {{ value }}</div>
         <label
           for="{{ section_id }}-{{ option.position }}-{{ forloop.index0 }}"
           data-value="{{ value }}"
