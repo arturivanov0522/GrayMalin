@@ -29,6 +29,7 @@
     {%- for option in product.options_with_values -%}
       <fieldset class="js product-form__input option-container option-{{ option.name | replace: ' ', '-' | downcase }} {% if clothing %}clothing{% endif %}">
         {%- assign opt_name = option.name -%}
+        
         {%- if option.name == 'Framing' -%}            
           {%- if product.selected_or_first_available_variant.option1 == 'Print Only'
             or product.selected_or_first_available_variant.option2 == 'Print Only'
@@ -40,7 +41,7 @@
           {%- endif -%}
         {% elsif option.name == 'Tray Size' %}
           {%- assign opt_name = 'CHOOSE TRAY SIZE' -%}
-        {% elsif option.anem == 'Size' %}
+        {% elsif option.name == 'Size' %}
           {%- assign opt_name = 'CHOOSE SIZE' -%}
         {% endif %}
         <div class="option-label">
