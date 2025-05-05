@@ -1403,10 +1403,10 @@ class VariantSelects extends HTMLElement {
         const addButtonUpdated = html.querySelector('.product-form__submit');
         console.log('debug add button', addButtonUpdated);
         console.log('debug addbutton selector', `ProductSubmitButton-${sectionId}`)
-        this.toggleAddButton(
-          addButtonUpdated ? addButtonUpdated.hasAttribute('disabled') : true,
-          window.variantStrings.soldOut
-        );
+        // this.toggleAddButton(
+        //   addButtonUpdated ? addButtonUpdated.hasAttribute('disabled') : true,
+        //   window.variantStrings.soldOut
+        // );
 
         // Update compare at price line item property
         if(document.getElementById('compare_price')){
