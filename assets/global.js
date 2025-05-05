@@ -986,6 +986,10 @@ class VariantSelects extends HTMLElement {
         const valueType = this.getAttribute('data-value-type');
         const valueName = this.getAttribute('data-value-handle');
         const valueSize = this.getAttribute('data-value-size');
+        const editionCount = this.getAttribute('data-value-edition-count');
+        const editionType = this.getAttribute('data-value-edition-type');
+        console.log(editionCount)
+        console.log(editionType)
         if(valueType == 'print-size') {
           dropdown_header.forEach(header => {
             header.querySelector('.select-header-text').innerHTML = `${valueName}` + `<span class="option-dimensions">${valueSize}</span>`;
