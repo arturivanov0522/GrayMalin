@@ -1077,7 +1077,7 @@
     {% endif %}
   {%- endfor -%}
 
-  {% comment %} {% if option_downcased == 'print size' %}
+  {% if option_downcased == 'print size' %}
     <div class="input-label-wrap selection-footer">
       <div class="flex">
         <div class="size-more-button-wrap">
@@ -1089,9 +1089,10 @@
           {% render 'icon-star' %}
           <span class="edition-footer">Second Edition Print</span>
         </div>
+        
       </div>
     </div>
-  {% endif %} {% endcomment %}
+  {% endif %}
 </div>
 
 {% if option_downcased == 'print size' %}
