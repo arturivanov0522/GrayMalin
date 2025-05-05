@@ -41,7 +41,7 @@
         {% endif %}
         <div class="option-label">
           <legend class="form__label">{{ opt_name }}:</legend>
-          {% unless clothing or product.type == 'general' %}
+          {% unless clothing %}
             <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">SIZING & MORE</a>
           {% endunless %}
         </div>
