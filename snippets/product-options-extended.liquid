@@ -1071,28 +1071,26 @@
             <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">Sizing & More</a>
           {% endif %}
         </div>
-        {% if has_second_content %}
-          {% if print_only_variant %}
-            <div class="edition-print">
-              {% if print_only_variant.metafields.editions.editionCount %}
-                {% if print_only_variant.metafields.editions.editionType == 'Second' %}
-                  {% render 'icon-star' %}
-                  <span style="margin-left: 4px;display:inline-block;">Second Edition Print</span>
-                  {% assign has_second_content = true %}
-                {% else %}
-                  {% render 'icon-star' %}
-                  <span style="margin-left: 4px;display:inline-block;">First Edition Print</span>
-                  {% assign has_second_content = true %}
-                {% endif %}
+        {% if has_second_content %}          
+          <div class="edition-print">
+            {% if current_variant_current_option.metafields.editions.editionCount %}
+              {% if current_variant_current_option.metafields.editions.editionType == 'Second' %}
+                {% render 'icon-star' %}
+                <span style="margin-left: 4px;display:inline-block;">Second Edition Print</span>
+                {% assign has_second_content = true %}
               {% else %}
-                {% if print_only_variant.metafields.editions.editionType and print_only_variant.metafields.editions.editionType == 'Second' %}
-                  {% render 'icon-star' %}
-                  <span style="margin-left: 4px;display:inline-block;">Second Edition Print</span>
-                  {% assign has_second_content = true %}
-                {% endif %}
+                {% render 'icon-star' %}
+                <span style="margin-left: 4px;display:inline-block;">First Edition Print</span>
+                {% assign has_second_content = true %}
               {% endif %}
-            </div>
-          {% endif %}
+            {% else %}
+              {% if current_variant_current_option.metafields.editions.editionType and current_variant_current_option.metafields.editions.editionType == 'Second' %}
+                {% render 'icon-star' %}
+                <span style="margin-left: 4px;display:inline-block;">Second Edition Print</span>
+                {% assign has_second_content = true %}
+              {% endif %}
+            {% endif %}
+          </div>
         {% endif %}
       </div>
     </div>
