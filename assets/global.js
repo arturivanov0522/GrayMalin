@@ -997,9 +997,9 @@ class VariantSelects extends HTMLElement {
           });
           if(window.innerWidth > 749) dropdown.classList.remove('active');
         }
-        if(editionCount && editionType){
-          selector_footer.innerHTML = editionType + ' Edition';
-        }
+        // if(editionCount && editionType){
+        //   selector_footer.innerHTML = editionType + ' Edition';
+        // }
       });
     });
   }
