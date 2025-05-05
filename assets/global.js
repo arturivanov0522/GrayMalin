@@ -1019,7 +1019,7 @@ class VariantSelects extends HTMLElement {
     // End
     
     if (!this.currentVariant) {
-      this.toggleAddButton(true, '', true);
+      //this.toggleAddButton(true, '', true);
       this.setUnavailable();
     } else {
       this.updateMedia();
