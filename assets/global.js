@@ -999,6 +999,8 @@ class VariantSelects extends HTMLElement {
         }
         if(editionCount && editionType){
           selector_footer.innerHTML = editionType + ' Edition Print';
+        } else {
+          selector_footer.innerHTML = '';
         }
       });
     });
