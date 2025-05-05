@@ -45,12 +45,12 @@
     </div>
     <div class="upsell-variant-options">
       {% if is_clothing %}
-        {% render 'product-variant-alternate-cart',
+        {% comment %} {% render 'product-variant-alternate-cart',
             product: product,
             block: block,
             product_form_id: 'product-form-cart-drawer',
             clothing: is_clothing
-        %}
+        %} {% endcomment %}
       {% else %}
         {% render 'product-variant-extended',
             product: product,
