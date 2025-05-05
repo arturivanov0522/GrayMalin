@@ -374,6 +374,7 @@
     endif
   -%}
   <div class="custom-select-dropdown-header">
+    {{ product_form_id }}
     <span class="select-header-text">
       {% if option.selected_value %}
         {{ option.selected_value }}<span class="option-dimensions">{{ size_value }}</span>
