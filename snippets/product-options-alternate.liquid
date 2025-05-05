@@ -199,7 +199,7 @@
         {% assign current_variant_current_option = variant %}
       {% endif %}
     {% endfor %}
-    <div class="input-label-wrap">
+    {% unless clothing %}<div class="input-label-wrap">{% endunless %}
       <input
         data-frame-size="{{ size_class }}"
         type="radio"
@@ -269,6 +269,6 @@
         {% endif %}
         <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
       </label>
-    </div>
+    {% unless clothing %}</div>{% endunless %}
   {%- endfor -%}
 </div>
