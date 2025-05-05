@@ -381,11 +381,11 @@
             id="ProductSubmitButton-{{ section_id }}"
             type="submit"
             name="add"
-            class="{% if product_type == 'photography' %}no-size-selected-yet{% endif %} {{ productClass }} product-form__submit button button--full-width {% if show_dynamic_checkout %}button--secondary{% else %}button--primary{% endif %}"
+            class="{% if product_type == 'photography' and product.selected_variant == nil %}no-size-selected-yet{% endif %} {{ productClass }} product-form__submit button button--full-width {% if show_dynamic_checkout %}button--secondary{% else %}button--primary{% endif %}"
             {% if product.selected_or_first_available_variant.available == false
               or quantity_rule_soldout
               or check_gwp
-              or product.selected_variant == nil
+              or product.selected_variant == nil and product_type == 'photography'
             %}
               disabled
             {% endif %}
