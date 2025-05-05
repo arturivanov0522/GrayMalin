@@ -159,7 +159,7 @@
 {%- endunless -%}
 
 
-<div class="product-form-flex alternate{% if option_downcased == 'framing' %}framing{% endif %}">
+<div class="product-form-flex {% if clothing %}alternate{% endif %} {% if option_downcased == 'framing' %}framing{% endif %}">
   {%- for value in option.values -%}
     {%- liquid
       assign value_downcased = value | downcase
