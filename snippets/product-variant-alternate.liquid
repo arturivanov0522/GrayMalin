@@ -40,8 +40,9 @@
           {%- endif -%}
         {% elsif option.name == 'Tray Size' %}
           {%- assign opt_name = 'CHOOSE TRAY SIZE' -%}
+        {% elsif option.anem == 'Size' %}
+          {%- assign opt_name = 'CHOOSE SIZE' -%}
         {% endif %}
-        heloo
         <div class="option-label">
           <legend class="form__label">{{ opt_name }}:</legend>
           {% unless clothing %}
