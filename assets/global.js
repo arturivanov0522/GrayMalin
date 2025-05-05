@@ -995,7 +995,7 @@ class VariantSelects extends HTMLElement {
           if(window.innerWidth > 749) dropdown.classList.remove('active');
         }
         if(editionCount && editionType){
-          const selector_footer = this.querySelector('.selection-footer .edition-footer');
+          const selector_footer = this.querySelector('.selection-footer');
           selector_footer.innerHTML = editionType;
         }
       });
