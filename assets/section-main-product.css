@@ -422,6 +422,11 @@ fieldset.product-form__input .form__label {
   margin-bottom: 1rem;
 }
 
+.product-form__submit.no-size-selected-yet {
+  cursor: not-allowed;
+  opacity: .5;
+}
+
 .no-js .product-form__submit.button--secondary {
   --color-button: inherit;
   --color-button-text: inherit;
