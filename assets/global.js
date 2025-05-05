@@ -982,8 +982,10 @@ class VariantSelects extends HTMLElement {
     const sizeOptions = this.querySelectorAll('.input-label-wrap');
     const selector_footer = this.querySelector('.selection-footer .edition-footer');
     const print_edition_badge = this.querySelector('.selection-footer .edition-badge');
-    console.log('here')
-    console.log(this);
+
+    const addToCartButton = document.getElementById('ProductSubmitButton-template--18767948579013__main')
+    addToCartButton.classList.remove('no-size-selected-yet');
+    
 
     sizeOptions.forEach(option => {
       option.addEventListener('click', function () {
