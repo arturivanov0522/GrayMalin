@@ -981,8 +981,7 @@ class VariantSelects extends HTMLElement {
   clickOnSizeOption(dropdown, dropdown_header) {
     const sizeOptions = this.querySelectorAll('.input-label-wrap');
     const selector_footer = this.querySelector('.selection-footer .edition-footer');
-    console.log('hello')
-    console.log(this);
+    const print_edition_badge = this.querySelector('.selection-footer .edition-badge');
 
     sizeOptions.forEach(option => {
       option.addEventListener('click', function () {
@@ -999,8 +998,10 @@ class VariantSelects extends HTMLElement {
         }
         if(editionCount && editionType){
           selector_footer.innerHTML = editionType + ' Edition Print';
+          print_edition_badge.style.display = 'block';
         } else {
           selector_footer.innerHTML = '';
+          print_edition_badge.style.display = 'hide';
         }
       });
     });
