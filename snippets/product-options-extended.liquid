@@ -953,8 +953,8 @@
           {% endif %}
           title="{{ value }}"
         >
-        {{ current_variant_current_option }}
-        {{ value }}
+        <div>current: {{ current_variant_current_option }}</div>
+        <div>value: {{ value }}</div>
         <label
           for="{{ section_id }}-{{ option.position }}-{{ forloop.index0 }}"
           data-value="{{ value }}"
