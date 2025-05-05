@@ -1001,7 +1001,7 @@ class VariantSelects extends HTMLElement {
           print_edition_badge.style.display = 'block';
         } else {
           selector_footer.innerHTML = '';
-          print_edition_badge.style.display = 'hide';
+          print_edition_badge.style.display = 'none';
         }
       });
     });
