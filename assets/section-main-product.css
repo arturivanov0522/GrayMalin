@@ -234,7 +234,8 @@
   pointer-events: none;
 }
 
-.option-framing.product-form__input .product-form-flex.framing.disable input[type=radio]+label:after {
+.option-framing.product-form__input .product-form-flex.framing.disable input[type=radio]+label:after,
+.option-framing.product-form__input .product-form-flex.framing input[type=radio].disabled+label:after {
   content: '';
   width: 1px;
   height: 38px;
