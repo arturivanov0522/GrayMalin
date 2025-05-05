@@ -812,7 +812,7 @@
           {% endif %}
         >
         <label for="{{ section_id }}-{{ option.position }}-{{ forloop.index0 }}" class="frame-option">
-          {% assign has_second_content = false %}
+          {% assign has_second_content = true %}
           {% capture second_row_content %}
             hello there
             {{ current_variant_current_option.metafields }}
