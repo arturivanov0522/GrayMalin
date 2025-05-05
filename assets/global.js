@@ -988,13 +988,15 @@ class VariantSelects extends HTMLElement {
         const valueSize = this.getAttribute('data-value-size');
         const editionCount = this.getAttribute('data-value-edition-count');
         const editionType = this.getAttribute('data-value-edition-type');
-        console.log(editionCount)
-        console.log(editionType)
         if(valueType == 'print-size') {
           dropdown_header.forEach(header => {
             header.querySelector('.select-header-text').innerHTML = `${valueName}` + `<span class="option-dimensions">${valueSize}</span>`;
           });
           if(window.innerWidth > 749) dropdown.classList.remove('active');
+        }
+        if(editionCount && editionType){
+          const selector_footer = this.querySelector('.selection-footer .edition-footer');
+          selector_footer.innerHTML = editionType;
         }
       });
     });
