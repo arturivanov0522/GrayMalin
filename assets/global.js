@@ -1004,8 +1004,6 @@ class VariantSelects extends HTMLElement {
     this.removeErrorMessage();
     this.updateVariantStatuses();
 
-    alert('helloe')
-
     console.log('debug variant', this.currentVariant);
     console.log('debug this', this);
     this.updateSelectedOptionValue();
