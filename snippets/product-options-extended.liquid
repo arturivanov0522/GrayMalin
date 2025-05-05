@@ -1071,8 +1071,8 @@
             <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">Sizing & More</a>
           {% endif %}
         </div>
+        {{ has_second_content }}
         {% if has_second_content %}          
-        hello
           <div class="edition-print">
             {% if current_variant_current_option.metafields.editions.editionCount %}
               {% if current_variant_current_option.metafields.editions.editionType == 'Second' %}
