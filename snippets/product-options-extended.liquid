@@ -814,25 +814,25 @@
         <label for="{{ section_id }}-{{ option.position }}-{{ forloop.index0 }}" class="frame-option">
           {% assign has_second_content = false %}
           {% capture second_row_content %}
-              <div style="margin-left: 8px;display:flex;align-items:center;">
-                {% if current_variant_current_option.metafields.editions.editionCount %}
-                  {% if current_variant_current_option.metafields.editions.editionType == 'Second' %}
-                    {% render 'icon-star' %}
-                    <span style="margin-left: 4px;display:inline-block;">{{ current_variant_current_option.metafields.editions.editionCount }}</span>
-                    {% assign has_second_content = true %}
-                  {% else %}
-                    {% render 'icon-star' %}
-                    <span style="margin-left: 4px;display:inline-block;">{{ current_variant_current_option.metafields.editions.editionCount }}</span>
-                    {% assign has_second_content = true %}
-                  {% endif %}
+            <div style="margin-left: 8px;display:flex;align-items:center;">
+              {% if current_variant_current_option.metafields.editions.editionCount %}
+                {% if current_variant_current_option.metafields.editions.editionType == 'Second' %}
+                  {% render 'icon-star' %}
+                  <span style="margin-left: 4px;display:inline-block;">{{ current_variant_current_option.metafields.editions.editionCount }}</span>
+                  {% assign has_second_content = true %}
                 {% else %}
-                  {% if current_variant_current_option.metafields.editions.editionType and current_variant_current_option.metafields.editions.editionType == 'Second' %}
-                    {% render 'icon-star' %}
-                    <span style="margin-left: 4px;display:inline-block;">{{ current_variant_current_option.metafields.editions.editionCount }}</span>
-                    {% assign has_second_content = true %}
-                  {% endif %}
+                  {% render 'icon-star' %}
+                  <span style="margin-left: 4px;display:inline-block;">{{ current_variant_current_option.metafields.editions.editionCount }}</span>
+                  {% assign has_second_content = true %}
                 {% endif %}
-              </div>
+              {% else %}
+                {% if current_variant_current_option.metafields.editions.editionType and current_variant_current_option.metafields.editions.editionType == 'Second' %}
+                  {% render 'icon-star' %}
+                  <span style="margin-left: 4px;display:inline-block;">{{ current_variant_current_option.metafields.editions.editionCount }}</span>
+                  {% assign has_second_content = true %}
+                {% endif %}
+              {% endif %}
+            </div>
           {% endcapture %}
           <div class="first-row">
             <div class="option-name">
@@ -1071,7 +1071,7 @@
             <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">Sizing & More</a>
           {% endif %}
         </div>
-        {{ has_second_content }}
+        
         {% if has_second_content %}          
           <div class="edition-print">
             {% if current_variant_current_option.metafields.editions.editionCount %}
@@ -1093,6 +1093,35 @@
             {% endif %}
           </div>
         {% endif %}
+
+
+          
+            
+        {% if current_variant_current_option.metafields.editions.editionCount %}
+          {% if current_variant_current_option.metafields.editions.editionType == 'Second' %}
+            {% render 'icon-star' %}
+            <span style="margin-left: 4px;display:inline-block;">{{ current_variant_current_option.metafields.editions.editionCount }}</span>
+            {% assign has_second_content = true %}
+          {% else %}
+            {% render 'icon-star' %}
+            <span style="margin-left: 4px;display:inline-block;">{{ current_variant_current_option.metafields.editions.editionCount }}</span>
+            {% assign has_second_content = true %}
+          {% endif %}
+        {% else %}
+          {% if current_variant_current_option.metafields.editions.editionType and current_variant_current_option.metafields.editions.editionType == 'Second' %}
+            {% render 'icon-star' %}
+            <span style="margin-left: 4px;display:inline-block;">{{ current_variant_current_option.metafields.editions.editionCount }}</span>
+            {% assign has_second_content = true %}
+          {% endif %}
+        {% endif %}
+            
+          
+
+
+
+
+
+
       </div>
     </div>
   {% endif %}
