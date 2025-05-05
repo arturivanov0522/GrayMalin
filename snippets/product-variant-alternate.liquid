@@ -38,6 +38,8 @@
           {%- else -%}
             {%- assign opt_name = 'PRINT SIZE' -%}
           {%- endif -%}
+        {% elsif option.name == 'Tray Size' %}
+          {%- assign opt_name = 'CHOOSE TRAY SIZE' -%}
         {% endif %}
         <div class="option-label">
           <legend class="form__label">{{ opt_name }}:</legend>
