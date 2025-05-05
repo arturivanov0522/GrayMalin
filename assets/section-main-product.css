@@ -277,7 +277,8 @@ fieldset.product-form__input .form__label {
 }
 
 .product-form__input input[type='radio'].disabled + label {
-  display: none;
+  opacity: .5;
+  pointer-events: none;
 }
 
 .product-form__input input[type='radio'].noframe-input {
