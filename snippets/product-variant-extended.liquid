@@ -80,6 +80,8 @@
             {%- assign opt_name = 'PRINT SIZE' -%}
           {%- elsif option.name == 'Framing' -%}
             {%- assign opt_name = 'FRAME COLOR' -%}
+          {%- elsif option.name == 'Tray Size' -%}
+            {%- assign opt_name = 'Choose Tray Size' -%}
           {% endif %}
           {% if option.name == 'Print Size' %}
             <div class="option-label {{ option.name | handleize }}" id="{{ option.name | handleize }}">
