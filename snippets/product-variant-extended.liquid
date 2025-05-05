@@ -108,14 +108,22 @@
                   </div>
                 {% endif %}
               {% else %}
-              {{ product.type}}
-                {% unless option.name == 'Print Size' %}
+
+              {% if option.name == 'Print Size' %}
+                <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">Sizing & More</a>
+              {% else %}
+                <span class="option-title">{{ first_variant_option2.option2 }}</span>
+                <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">Sizing & More</a>
+
+              {% endif %}
+
+                {% comment %} {% unless option.name == 'Print Size' %}
                   <span class="option-title">{{ first_variant_option2.option2 }}</span>
                 {% else %}
-                  
+                  {% unless product.type == 'general' %}
                     <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">Sizing & More</a>
-                  
-                {% endunless %}
+                  {% endunless %}
+                {% endunless %} {% endcomment %}
               {% endif %}
             </div>
           {% endif  %}
