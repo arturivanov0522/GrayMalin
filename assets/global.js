@@ -1071,7 +1071,7 @@ class VariantSelects extends HTMLElement {
       }
     });
 
-    console.log(here);
+    console.log('here');
     console.log(selectedEditionType)
 
     if (selectedEditionType) {
