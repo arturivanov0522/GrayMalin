@@ -1088,7 +1088,11 @@ class VariantSelects extends HTMLElement {
   }
 
   updateColorSwatchSelectionAbility() {
-    this.currentVariant.option1 == 'No Frame' || this.currentVariant.option2 == 'No Frame' || this.currentVariant.option3 == 'No Frame' ? this.querySelector('.product-form-flex.framing').classList.add('disable') : this.querySelector('.product-form-flex.framing').classList.remove('disable')
+    if(this.currentVariant.option1 == 'No Frame' || this.currentVariant.option2 == 'No Frame' || this.currentVariant.option3 == 'No Frame'){
+      this.querySelector('.product-form-flex.framing').classList.add('disable');
+    } else {
+      this.querySelector('.product-form-flex.framing').classList.remove('disable');
+    }
   }
 
   updateSelectedOptionValue() {
