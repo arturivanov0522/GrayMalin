@@ -1076,8 +1076,8 @@ class VariantSelects extends HTMLElement {
 
     if (selectedEditionType) {
       setTimeout(function(){
-        const me = selectedEditionType.querySelector('.edition-type-note').innerHTML;
-        editionPrint.innerHTML = me;
+        const editionTypeText = selectedEditionType.querySelector('.edition-type-note')?.innerHTML;
+        editionPrint.innerHTML = editionTypeText;
         print_edition_badge.style.display = 'block';
       }, 500);
     }
