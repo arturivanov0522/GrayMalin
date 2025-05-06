@@ -1060,12 +1060,12 @@ class VariantSelects extends HTMLElement {
     this.updateVariantDisplayProperty();
 
     const sizeOptions = this.querySelectorAll('.input-label-wrap.print-size');
-    const editionPrint = this.querySelector('.edition-note');
-    const print_edition_badge = this.querySelector('.selection-footer .edition-badge');
-    let selectedEditionType = null;
+
 
     setTimeout(function(){
-
+      const editionPrint = this.querySelector('.edition-note');
+      const print_edition_badge = this.querySelector('.selection-footer .edition-badge');
+      let selectedEditionType = null;
       sizeOptions.forEach(option => {
         const radio = option.querySelector('input[type="radio"]');
         if (radio && radio.checked) {
