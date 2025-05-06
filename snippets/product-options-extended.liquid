@@ -1095,7 +1095,7 @@
     </div>
 
 
-    {% assign mobile_submit_section_id = section.id | append: '-mobile'%}
+    {% comment %} {% assign mobile_submit_section_id = section.id | append: '-mobile'%}
     {%- render 'buy-buttons',
       block: block,
       product: product,
@@ -1103,7 +1103,7 @@
       section_id: mobile_submit_section_id,
       show_pickup_availability: true,
       product_type: product.type
-    -%}
+    -%} {% endcomment %}
     
 
 
