@@ -1063,8 +1063,9 @@ class VariantSelects extends HTMLElement {
     let selectedEditionType = null;
 
     sizeOptions.forEach(option => {
-      console.log(option)
+      
       const radio = option.querySelector('input[type="radio"]');
+      console.log(radio)
       if (radio && radio.checked) {
         selectedEditionType = option.getAttribute('data-edition-type');
       }
