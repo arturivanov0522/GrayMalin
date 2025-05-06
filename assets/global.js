@@ -1077,8 +1077,10 @@ class VariantSelects extends HTMLElement {
     if (selectedEditionType) {
       setTimeout(function(){
         const editionTypeText = selectedEditionType.querySelector('.edition-type-note')?.innerHTML;
-        editionPrint.innerHTML = editionTypeText;
-        print_edition_badge.style.display = 'block';
+        if(editionTypeText){
+          editionPrint.innerHTML = editionTypeText;
+          print_edition_badge.style.display = 'block';
+        }
       }, 500);
     }
     // End: Manage the Edition Type in the size select dropdown
