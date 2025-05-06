@@ -1071,14 +1071,13 @@ class VariantSelects extends HTMLElement {
       }
     });
 
+    print_edition_badge.style.display = 'none';
+
     
     if (selectedEditionType) {
       editionPrint.innerHTML = selectedEditionType + ' Edition Print';
       print_edition_badge.style.display = 'block';
-    } else {
-      print_edition_badge.style.display = 'none';
     }
-
 
   }
 
