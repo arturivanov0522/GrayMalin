@@ -1059,6 +1059,7 @@ class VariantSelects extends HTMLElement {
     this.updateLineItemProperties();    
     this.updateVariantDisplayProperty();
 
+    // Begin: Manage the Edition Type in the size select dropdown
     const sizeOptions = this.querySelectorAll('.input-label-wrap.print-size');
     const editionPrint = this.querySelector('.edition-note');
     const print_edition_badge = this.querySelector('.selection-footer .edition-badge');
@@ -1080,6 +1081,7 @@ class VariantSelects extends HTMLElement {
         print_edition_badge.style.display = 'block';
       }, 500);
     }
+    // End: Manage the Edition Type in the size select dropdown
 
   }
 
