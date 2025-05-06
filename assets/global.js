@@ -1093,7 +1093,9 @@ class VariantSelects extends HTMLElement {
       this.querySelector('.product-form-flex.framing').classList.add('disable');
       if (glareInput && glareInput.checked) {
         //glareInput.click();
-        console.log('this is checked')
+        console.log('this is checked');
+      } else {
+        console.log('not checked');
       }
       glareInput.setAttribute('disabled', 'true');
     } else {
