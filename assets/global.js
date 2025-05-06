@@ -991,6 +991,7 @@ class VariantSelects extends HTMLElement {
     const print_edition_badge = this.querySelector('.selection-footer .edition-badge');
 
     sizeOptions.forEach(option => {
+      console.log(option);
       option.addEventListener('click', function () {
         const valueType = this.getAttribute('data-value-type');
         const valueName = this.getAttribute('data-value-handle');
@@ -1016,7 +1017,6 @@ class VariantSelects extends HTMLElement {
           }
         }
 
-        
       });
     });
   }
