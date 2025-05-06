@@ -1061,18 +1061,19 @@ class VariantSelects extends HTMLElement {
 
     const sizeOptions = this.querySelectorAll('.input-label-wrap.print-size');
     const editionPrint = this.querySelector('.edition-note');
+    const print_edition_badge = this.querySelector('.selection-footer .edition-badge');
     let selectedEditionType = null;
 
     sizeOptions.forEach(option => {
       const radio = option.querySelector('input[type="radio"]');
       if (radio && radio.checked) {
-        console.log('found one')
         selectedEditionType = option.getAttribute('data-value-edition-type');
       }
     });
 
     if (selectedEditionType) {
       editionPrint.innerHTML = selectedEditionType + ' Edition Print';
+      print_edition_badge.style.display = 'block';
     }
 
 
