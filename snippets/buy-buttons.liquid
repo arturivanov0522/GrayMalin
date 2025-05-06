@@ -28,6 +28,7 @@
   {% endif %}
 {% endif %}
 
+<div class="button-wrapper">
 <div {% unless section_id == 'cart-drawer' %}class="mobile-fix-addtocart"{% endunless %} {{ block.shopify_attributes }}>
   {%- if product != blank -%}
     {%- liquid
@@ -497,6 +498,7 @@
 
     <script src="{{ 'pickup-availability.js' | asset_url }}" defer="defer"></script>
   {%- endif -%}
+</div>
 </div>
 
 {% comment %} GA add_to_cart event {% endcomment %}
