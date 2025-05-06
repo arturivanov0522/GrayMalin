@@ -830,17 +830,17 @@
               {% if current_variant_current_option.metafields.editions.editionCount %}
                 {% if current_variant_current_option.metafields.editions.editionType == 'Second' %}
                   {% render 'icon-star' %}
-                  <span class="edition-footer">{{ current_variant_current_option.metafields.editions.editionCount }}</span>
+                  <span class="edition-note">{{ current_variant_current_option.metafields.editions.editionCount }}</span>
                   {% assign has_second_content = true %}
                 {% else %}
                   {% render 'icon-star' %}
-                  <span class="edition-footer">{{ current_variant_current_option.metafields.editions.editionCount }}</span>
+                  <span class="edition-note">{{ current_variant_current_option.metafields.editions.editionCount }}</span>
                   {% assign has_second_content = true %}
                 {% endif %}
               {% else %}
                 {% if current_variant_current_option.metafields.editions.editionType and current_variant_current_option.metafields.editions.editionType == 'Second' %}
                   {% render 'icon-star' %}
-                  <span class="edition-footer">{{ current_variant_current_option.metafields.editions.editionCount }}</span>
+                  <span class="edition-note">{{ current_variant_current_option.metafields.editions.editionCount }}</span>
                   {% assign has_second_content = true %}
                 {% endif %}
               {% endif %}
@@ -1087,7 +1087,7 @@
           <span class="edition-badge {% if current_variant.metafields.editions.editionCount and current_variant.metafields.editions.editionType %}show{% endif %}">
             {% render 'icon-star' %}
           </span>
-          <span class="edition-footer">{% if current_variant.metafields.editions.editionCount and current_variant.metafields.editions.editionType %}{{ current_variant.metafields.editions.editionType }} Edition print{% endif %}</span>
+          <span class="edition-note">{% if current_variant.metafields.editions.editionCount and current_variant.metafields.editions.editionType %}{{ current_variant.metafields.editions.editionType }} Edition print{% endif %}</span>
         </div>
       </div>
     </div>
