@@ -377,7 +377,7 @@
             endif
           -%}
           <button
-            id="ProductSubmitButton-{{ section_id }}-hello"
+            id="ProductSubmitButton-{{ section_id }}"
             type="submit"
             name="add"
             class="{% if product_type == 'photography' and product.selected_variant == nil %}no-size-selected-yet{% endif %} {{ productClass }} product-form__submit button button--full-width {% if show_dynamic_checkout %}button--secondary{% else %}button--primary{% endif %}"
