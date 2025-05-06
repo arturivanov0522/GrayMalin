@@ -1008,9 +1008,6 @@ class VariantSelects extends HTMLElement {
           addToCartButton.classList.remove('no-size-selected-yet');
         }
 
-        console.log(editionCount)
-        console.log(editionType)
-
         if(editionCount && editionType){
           selector_footer.innerHTML = editionType + ' Edition Print';
           print_edition_badge.style.display = 'block';
