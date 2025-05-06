@@ -1072,6 +1072,8 @@ class VariantSelects extends HTMLElement {
       }
     });
 
+    console.log(selectedEditionType)
+
     
     // You can now use `selectedOption` if one is checked
     if (selectedEditionType) {
