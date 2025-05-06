@@ -973,8 +973,13 @@ class VariantSelects extends HTMLElement {
     custom_dropdown_triggers.forEach(dropdownTrigger => {
       dropdownTrigger.addEventListener('click', function(e){
         e.stopPropagation();
-        mobileAddToCart.classList.add('stick');
-        custom_dropdown.classList.contains('active') ? custom_dropdown.classList.remove('active') : custom_dropdown.classList.add('active');
+        if(custom_dropdown.classList.contains('active')){
+          custom_dropdown.classList.remove('active');
+          mobileAddToCart.classList.remove('stick');
+        } else {
+          custom_dropdown.classList.add('active');
+          mobileAddToCart.classList.add('stick');
+        }
       });      
     });
 
