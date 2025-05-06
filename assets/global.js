@@ -1073,14 +1073,12 @@ class VariantSelects extends HTMLElement {
 
     print_edition_badge.style.display = 'none';
 
-  
     if (selectedEditionType) {
       setTimeout(function(){
-        console.log(selectedEditionType);
         const me = selectedEditionType.querySelector('.edition-type-note').innerHTML;
         editionPrint.innerHTML = me;
         print_edition_badge.style.display = 'block';
-      }, 1000);
+      }, 500);
     }
 
   }
