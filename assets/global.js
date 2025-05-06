@@ -1068,7 +1068,7 @@ class VariantSelects extends HTMLElement {
       
       if (radio && radio.checked) {
         console.log('found one')
-        selectedEditionType = option.getAttribute('data-edition-type');
+        selectedEditionType = option.getAttribute('data-value-edition-type');
       }
     });
 
