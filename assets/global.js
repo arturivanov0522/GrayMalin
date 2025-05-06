@@ -1076,8 +1076,8 @@ class VariantSelects extends HTMLElement {
   
     if (selectedEditionType) {
       const me = selectedEditionType.querySelector('.edition-type-note').innerHTML;
-      console.log(me)
-      editionPrint.innerHTML = selectedEditionType + ' Edition Print';
+      
+      editionPrint.innerHTML = me;
       print_edition_badge.style.display = 'block';
     }
 
