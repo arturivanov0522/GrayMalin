@@ -178,7 +178,6 @@
             endunless
           -%}
           {% unless product_has_3_options %}
-          {{ current_variant_current_option }}
             <div class="option-glare {% unless product_has_3_options %}push-up{% endunless %}">
               <div class="input-block">
                 <input
@@ -188,12 +187,8 @@
                   {% if current_is_anti_glare %}
                     checked
                   {% else %}
-                    {% if current_variant_current_option %}
-                      disabled
-                    {% endif %}                  
                     {%- unless anti_glare_variant %}disabled{% endunless -%}
                   {% endif %}
-
                 >
                 <label for="anti-glare-cart-drawer">
                   <span class="visually-hidden">Anti-glare option</span>
