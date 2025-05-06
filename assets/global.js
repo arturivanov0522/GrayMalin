@@ -1007,15 +1007,16 @@ class VariantSelects extends HTMLElement {
           // A Size has been selected. Allow add to cart now.
           addToCartButton.classList.remove('no-size-selected-yet');
         }
-        console.log(editionType)
-        console.log(editionCount)
+        
+        
         if(editionCount && editionType){
           selector_footer.innerHTML = editionType + ' Edition Print';
           print_edition_badge.style.display = 'block';
-        } else {
-          selector_footer.innerHTML = '';
-          print_edition_badge.style.display = 'none';
         }
+        // else {
+        //   selector_footer.innerHTML = '';
+        //   print_edition_badge.style.display = 'none';
+        // }
       });
     });
   }
