@@ -804,10 +804,8 @@
         data-value-type="print-size"
         data-value-handle="{{ size_title }}"
         data-value-size='{{ size_value }}'
-        {% if current_variant_current_option.metafields.editions.editionCount %}
-          data-value-edition-count="{{ current_variant_current_option.metafields.editions.editionCount }}"
-          data-value-edition-type="{{ current_variant_current_option.metafields.editions.editionType }}"
-        {% endif %}
+        data-value-edition-count="{{ current_variant_current_option.metafields.editions.editionCount }}"
+        data-value-edition-type="{{ current_variant_current_option.metafields.editions.editionType }}"
         data-add-to-cart-form="ProductSubmitButton-{{ section_id }}"
       >
         <input
