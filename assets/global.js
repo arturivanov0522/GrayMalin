@@ -1073,10 +1073,10 @@ class VariantSelects extends HTMLElement {
 
     print_edition_badge.style.display = 'none';
 
-    console.log(selectedEditionType)
-
-    
+  
     if (selectedEditionType) {
+      const me = selectedEditionType.querySelector('.edition-type-note').innerHTML;
+      console.log(me)
       editionPrint.innerHTML = selectedEditionType + ' Edition Print';
       print_edition_badge.style.display = 'block';
     }
