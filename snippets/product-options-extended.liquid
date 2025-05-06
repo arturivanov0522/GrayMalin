@@ -823,7 +823,7 @@
           {% endif %}
         >
         {{current_variant_current_option.title}}
-        <label {% if current_variant_current_option.metafields.editions.editionType %}data-edition="{{current_variant_current_option.metafields.editions.editionType}}"{% endif %} for="{{ section_id }}-{{ option.position }}-{{ forloop.index0 }}" class="frame-option">
+        <label data-edition="{{current_variant_current_option.metafields.editions.editionType}}" for="{{ section_id }}-{{ option.position }}-{{ forloop.index0 }}" class="frame-option">
           {% assign has_second_content = false %}
           {% capture second_row_content %}
             {% assign any_has_edition = true %}
