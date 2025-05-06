@@ -1072,7 +1072,7 @@ class VariantSelects extends HTMLElement {
     });
 
     if (selectedEditionType) {
-      editionPrint.innerHTML = selectedEditionType + 'Edition Print';
+      editionPrint.innerHTML = selectedEditionType + ' Edition Print';
     }
 
 
