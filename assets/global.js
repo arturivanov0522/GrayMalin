@@ -1071,9 +1071,7 @@ class VariantSelects extends HTMLElement {
       }
     });
 
-    console.log('here');
-    console.log(selectedEditionType)
-
+    
     if (selectedEditionType) {
       editionPrint.innerHTML = selectedEditionType + ' Edition Print';
       print_edition_badge.style.display = 'block';
