@@ -28,7 +28,7 @@
   {% endif %}
 {% endif %}
 
-<div class="mobile-fix-addtocart" {{ block.shopify_attributes }}>
+<div {% unless section_id == 'cart-drawer' %}class="mobile-fix-addtocart"{% endunless %} {{ block.shopify_attributes }}>
   {%- if product != blank -%}
     {%- liquid
       assign gift_card_recipient_feature_active = false
