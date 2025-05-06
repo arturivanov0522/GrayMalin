@@ -1061,7 +1061,6 @@ class VariantSelects extends HTMLElement {
 
     const sizeOptions = this.querySelectorAll('.input-label-wrap.print-size');
 
-
     setTimeout(function(){
       const editionPrint = this.querySelector('.edition-note');
       const print_edition_badge = this.querySelector('.selection-footer .edition-badge');
