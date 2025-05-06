@@ -1073,6 +1073,8 @@ class VariantSelects extends HTMLElement {
 
     print_edition_badge.style.display = 'none';
 
+    console.log(selectedEditionType)
+
     
     if (selectedEditionType) {
       editionPrint.innerHTML = selectedEditionType + ' Edition Print';
