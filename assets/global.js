@@ -1090,6 +1090,7 @@ class VariantSelects extends HTMLElement {
   updateColorSwatchSelectionAbility() {
     if(this.currentVariant.option1 == 'No Frame' || this.currentVariant.option2 == 'No Frame' || this.currentVariant.option3 == 'No Frame'){
       this.querySelector('.product-form-flex.framing').classList.add('disable');
+      this.querySelector('.option-glare input').setAttribute('disabled', 'true');
     } else {
       this.querySelector('.product-form-flex.framing').classList.remove('disable');
     }
