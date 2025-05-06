@@ -1094,7 +1094,7 @@
       </div>
     </div>
 
-    {% if forloop.first %}
+    
     {% assign mobile_submit_section_id = section.id | append: '-mobile'%}
     {%- render 'buy-buttons',
       block: block,
@@ -1104,7 +1104,7 @@
       show_pickup_availability: true,
       product_type: product.type
     -%}
-    {% endif %}
+    
 
 
     {% comment %} <button class="no-size-selected-yet  product-form__submit button button--full-width button--primary">
