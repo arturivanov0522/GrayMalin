@@ -1000,8 +1000,8 @@ class VariantSelects extends HTMLElement {
         const formId = this.getAttribute('data-add-to-cart-form');
         const addToCartButton = document.getElementById(formId);
 
-        selector_footer.innerHTML = '';
-        print_edition_badge.style.display = 'none';
+        // selector_footer.innerHTML = '';
+        // print_edition_badge.style.display = 'none';
 
         if(valueType == 'print-size') {
           dropdown_header.forEach(header => {
