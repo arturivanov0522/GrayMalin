@@ -1060,25 +1060,26 @@ class VariantSelects extends HTMLElement {
     this.updateVariantDisplayProperty();
 
     const sizeOptions = this.querySelectorAll('.input-label-wrap.print-size');
+    const editionPrint = this.querySelector('.edition-note');
+    const print_edition_badge = this.querySelector('.selection-footer .edition-badge');
+    let selectedEditionType = null;
 
-    setTimeout(function(){
-      const editionPrint = this.querySelector('.edition-note');
-      const print_edition_badge = this.querySelector('.selection-footer .edition-badge');
-      let selectedEditionType = null;
-      sizeOptions.forEach(option => {
-        const radio = option.querySelector('input[type="radio"]');
-        if (radio && radio.checked) {
-          selectedEditionType = option.getAttribute('data-value-edition-type');
-        }
-      });
-
-      if (selectedEditionType) {
-        editionPrint.innerHTML = selectedEditionType + ' Edition Print';
-        print_edition_badge.style.display = 'block';
-      } else {
-        print_edition_badge.style.display = 'none';
+    sizeOptions.forEach(option => {
+      const radio = option.querySelector('input[type="radio"]');
+      if (radio && radio.checked) {
+        selectedEditionType = option.getAttribute('data-value-edition-type');
       }
-    }, 3000)
+    });
+
+    console.log('here');
+    console.log(selectedEditionType)
+
+    if (selectedEditionType) {
+      editionPrint.innerHTML = selectedEditionType + ' Edition Print';
+      print_edition_badge.style.display = 'block';
+    } else {
+      print_edition_badge.style.display = 'none';
+    }
 
 
   }
