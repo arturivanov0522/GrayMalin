@@ -1093,6 +1093,7 @@ class VariantSelects extends HTMLElement {
       this.querySelector('.option-glare input').setAttribute('disabled', 'true');
     } else {
       this.querySelector('.product-form-flex.framing').classList.remove('disable');
+      this.querySelector('.option-glare input').removeAttribute('disabled');
     }
   }
 
