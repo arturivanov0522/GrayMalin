@@ -977,11 +977,11 @@ class VariantSelects extends HTMLElement {
     });
 
     // Add a one-time global click listener to close dropdown when clicking outside
-    document.addEventListener('click', function(event) {
-      if (!custom_dropdown.contains(event.target) && !custom_dropdown.matches(':hover')) {
-        custom_dropdown.classList.remove('active');
-      }
-    });    
+    // document.addEventListener('click', function(event) {
+    //   if (!custom_dropdown.contains(event.target) && !custom_dropdown.matches(':hover')) {
+    //     custom_dropdown.classList.remove('active');
+    //   }
+    // });    
 
   }
 
