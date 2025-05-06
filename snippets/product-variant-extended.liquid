@@ -193,7 +193,7 @@
           -%}
 
           <div class="option-glare {% if product_has_3_options %}has-3{% endif %}">
-          {{ current_variant }}
+          
             <div class="input-block">
               <input
                 type="checkbox"
@@ -202,6 +202,7 @@
                 {% if current_is_anti_glare %}
                   checked
                 {% else %}
+                  {% if current_variant.title contains 'No Frame' %}disabled{% endif %}
                   {%- unless anti_glare_variant %}disabled{% endunless -%}
                 {% endif %}
               >
