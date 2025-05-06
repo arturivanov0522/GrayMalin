@@ -986,7 +986,7 @@ class VariantSelects extends HTMLElement {
   }
 
   clickOnSizeOption(dropdown, dropdown_header) {
-    const sizeOptions = this.querySelectorAll('.input-label-wrap.print-size');
+    const sizeOptions = this.querySelectorAll('.input-label-wrap');
     const selector_footer = this.querySelector('.selection-footer .edition-footer');
     const print_edition_badge = this.querySelector('.selection-footer .edition-badge');
 
@@ -999,6 +999,10 @@ class VariantSelects extends HTMLElement {
         const editionType = this.getAttribute('data-value-edition-type');
         const formId = this.getAttribute('data-add-to-cart-form');
         const addToCartButton = document.getElementById(formId);
+
+        selector_footer.innerHTML = '';
+        print_edition_badge.style.display = 'none';
+
         if(valueType == 'print-size') {
           dropdown_header.forEach(header => {
             header.querySelector('.select-header-text').innerHTML = `${valueName}` + `<span class="option-dimensions">${valueSize}</span>`;
@@ -1006,15 +1010,13 @@ class VariantSelects extends HTMLElement {
           if(window.innerWidth > 749) dropdown.classList.remove('active');
           // A Size has been selected. Allow add to cart now.
           addToCartButton.classList.remove('no-size-selected-yet');
+          if(editionCount && editionType){
+            selector_footer.innerHTML = editionType + ' Edition Print';
+            print_edition_badge.style.display = 'block';
+          }
         }
 
-        if(editionCount && editionType){
-          selector_footer.innerHTML = editionType + ' Edition Print';
-          print_edition_badge.style.display = 'block';
-        } else {
-          selector_footer.innerHTML = '';
-          print_edition_badge.style.display = 'none';
-        }
+        
       });
     });
   }
