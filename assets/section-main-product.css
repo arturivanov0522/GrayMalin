@@ -2105,7 +2105,13 @@ fieldset.product-form__input .custom-option-label {
 
   .custom-select-dropdown .product-form-flex .input-label-wrap.selection-footer {
     /* padding-bottom: 133px; */
-    padding-bottom: 83px;
+    /* padding-bottom: 83px; */
+  }
+
+  .custom-select-dropdown.active .product-form-flex .input-label-wrap.selection-footer {
+    outline: none;
+    border-bottom-left-radius: none!important;
+    border-bottom-right-radius: none!important;
   }
 
   .value-props {
