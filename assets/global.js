@@ -1064,22 +1064,25 @@ class VariantSelects extends HTMLElement {
     const print_edition_badge = this.querySelector('.selection-footer .edition-badge');
     let selectedEditionType = null;
 
-    sizeOptions.forEach(option => {
-      const radio = option.querySelector('input[type="radio"]');
-      if (radio && radio.checked) {
-        selectedEditionType = option.getAttribute('data-value-edition-type');
+    setTimeout(function(){
+
+      sizeOptions.forEach(option => {
+        const radio = option.querySelector('input[type="radio"]');
+        if (radio && radio.checked) {
+          selectedEditionType = option.getAttribute('data-value-edition-type');
+        }
+      });
+
+      console.log('here');
+      console.log(selectedEditionType)
+
+      if (selectedEditionType) {
+        editionPrint.innerHTML = selectedEditionType + ' Edition Print';
+        print_edition_badge.style.display = 'block';
+      } else {
+        print_edition_badge.style.display = 'none';
       }
-    });
-
-    console.log('here');
-    console.log(selectedEditionType)
-
-    if (selectedEditionType) {
-      editionPrint.innerHTML = selectedEditionType + ' Edition Print';
-      print_edition_badge.style.display = 'block';
-    } else {
-      print_edition_badge.style.display = 'none';
-    }
+    }, 3000)
 
 
   }
