@@ -1080,7 +1080,7 @@ class VariantSelects extends HTMLElement {
         const me = selectedEditionType.querySelector('.edition-type-note').innerHTML;
         editionPrint.innerHTML = me;
         print_edition_badge.style.display = 'block';
-      }, 2000);
+      }, 1000);
     }
 
   }
