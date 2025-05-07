@@ -729,7 +729,7 @@
             endif
           endcomment
 
-          if variant.option1 contains 'Premium Archival' and variant.option2 contains 'Black Anti-Glare'
+          if variant.option1 contains 'Premium Archival' and variant.option2 contains 'Black Anti-Glare' and print_only_variant == null
             assign print_only_variant = variant
           endif          
 
