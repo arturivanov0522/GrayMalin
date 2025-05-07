@@ -1025,6 +1025,7 @@ class VariantSelects extends HTMLElement {
             header.querySelector('.select-header-text').innerHTML = `${valueName}` + `<span class="option-dimensions">${valueSize}</span>`;
           });
           dropdown.classList.remove('active');
+          bodyOverlay.classList.remove('show');
           // A Size has been selected. Allow add to cart now.
           addToCartButton.classList.remove('no-size-selected-yet');
           if(editionCount && editionType){
