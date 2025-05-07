@@ -1109,8 +1109,12 @@
 
   {% if option_downcased == 'print size' %}
     {% assign current_option_1 = current_variant %}
-    {{ current_option_1.title }}
-    {{ print_only_variant.title }}
+    {% for variant in product.variants %}
+      {% if variant.option1 contains 'Premium Archival' and variant.option2 contains 'Black Anti-Glare' and variant.option3 == current_variant_current_option.option3 %}
+        {% assign print_only_variant = variant %}
+      {% endif %}
+    {% endfor %}
+
     <div class="input-label-wrap selection-footer">
       <div class="flex">
         <div class="size-more-button-wrap">
@@ -1119,6 +1123,7 @@
           {% endif %}
         </div>
 
+{{print_only_variant.title}}
         <div class="edition-print">
           <span class="edition-badge {% if current_variant.metafields.editions.editionCount and current_variant.metafields.editions.editionType %}show{% endif %}">
             {% render 'icon-star' %}
