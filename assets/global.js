@@ -988,6 +988,7 @@ class VariantSelects extends HTMLElement {
     document.addEventListener('click', function(event) {
       if (!custom_dropdown.contains(event.target) && !custom_dropdown.matches(':hover')) {
         custom_dropdown.classList.remove('active');
+        bodyOverlay.classList.remove('show');
       }
     });    
 
