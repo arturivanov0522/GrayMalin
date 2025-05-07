@@ -1060,29 +1060,29 @@ class VariantSelects extends HTMLElement {
     this.updateVariantDisplayProperty();
 
     // Begin: Manage the Edition Type in the size select dropdown
-    const sizeOptions = this.querySelectorAll('.input-label-wrap.print-size');
-    const editionPrint = this.querySelector('.edition-note');
-    const print_edition_badge = this.querySelector('.selection-footer .edition-badge');
-    let selectedEditionType = null;
+    // const sizeOptions = this.querySelectorAll('.input-label-wrap.print-size');
+    // const editionPrint = this.querySelector('.edition-note');
+    // const print_edition_badge = this.querySelector('.selection-footer .edition-badge');
+    // let selectedEditionType = null;
 
-    sizeOptions.forEach(option => {
-      const radio = option.querySelector('input[type="radio"]');
-      if (radio && radio.checked) {
-        selectedEditionType = option;
-      }
-    });
+    // sizeOptions.forEach(option => {
+    //   const radio = option.querySelector('input[type="radio"]');
+    //   if (radio && radio.checked) {
+    //     selectedEditionType = option;
+    //   }
+    // });
 
-    print_edition_badge.style.display = 'none';
+    // print_edition_badge.style.display = 'none';
 
-    if (selectedEditionType) {
-      setTimeout(function(){
-        const editionTypeText = selectedEditionType.querySelector('.edition-type-note')?.innerHTML;
-        if(editionTypeText){
-          editionPrint.innerHTML = editionTypeText;
-          print_edition_badge.style.display = 'block';
-        }
-      }, 1000);
-    }
+    // if (selectedEditionType) {
+    //   setTimeout(function(){
+    //     const editionTypeText = selectedEditionType.querySelector('.edition-type-note')?.innerHTML;
+    //     if(editionTypeText){
+    //       editionPrint.innerHTML = editionTypeText;
+    //       print_edition_badge.style.display = 'block';
+    //     }
+    //   }, 1000);
+    // }
     // End: Manage the Edition Type in the size select dropdown
 
   }
