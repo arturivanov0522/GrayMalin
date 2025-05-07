@@ -104,7 +104,7 @@
     })
 
     function changeTheFrameImages($this){
-      console.log($this);
+      console.log($('.option-framing #' + $this.attr('for')).data('url'));
       if($this){
         if ($('.main-product-gallery div:not(.other) .card__media').length > 1 ){
           $('.size-and-more-detail-tab-item-card').find('.size-and-more-img-wrap').css('background-image', "url(" +  $('.option-framing #' + $this.attr('for')).data('url') + ")");
