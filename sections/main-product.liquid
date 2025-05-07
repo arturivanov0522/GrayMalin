@@ -1013,15 +1013,26 @@
                                   <div class="metafield-rich_text_field">
                                     <p><strong>First Edition Availability For {{ product.title }}</strong></p>
                                     {% assign current_size_edition = null %}
-                                    {% for variant in product.variants %}
-                                      {% assign drawer_edition_variant = variant %}
-                                      {% if drawer_edition_variant.metafields.editions.editionCount and drawer_edition_variant.metafields.editions.editionType and drawer_edition_variant.id != current_size_edition  %}
-                                        <div>
-                                          <p>Size {% if product.options.size > 2 %}{{ drawer_edition_variant.option3 }}{% else %}{{ drawer_edition_variant.option1 }}{% endif %} has a {{ drawer_edition_variant.metafields.editions.editionType }} Edition Availability of {{ drawer_edition_variant.metafields.editions.editionCount }}</p>
-                                        </div>
-                                      {% endif %}
-                                      {% assign current_size_edition = variant.id %}
-                                    {% endfor %}
+                                    {% if product.options.size > 2 %}
+                                      {% for variant in product.variants %}
+
+                                        {% if drawer_edition_variant.metafields.editions.editionCount and drawer_edition_variant.metafields.editions.editionType %}
+                                          <div>
+                                            <p>Size {% if product.options.size > 2 %}{{ drawer_edition_variant.option3 }}{% else %}{{ drawer_edition_variant.option1 }}{% endif %} has a {{ drawer_edition_variant.metafields.editions.editionType }} Edition Availability of {{ drawer_edition_variant.metafields.editions.editionCount }}</p>
+                                          </div>
+                                        {% endif %}
+
+                                      {% endfor %}
+                                    {% else %}
+                                      {% for variant in product.variants %}
+                                        {% if drawer_edition_variant.metafields.editions.editionCount and drawer_edition_variant.metafields.editions.editionType %}
+                                          <div>
+                                            <p>Size {{ drawer_edition_variant.option1 }} has a {{ drawer_edition_variant.metafields.editions.editionType }} Edition Availability of {{ drawer_edition_variant.metafields.editions.editionCount }}</p>
+                                          </div>
+                                        {% endif %}
+                                      {% endfor %}
+                                    {% endif %}
+
                                   </div>
                                 </div>
                                 <div class="size-and-more-detail-edition-description">
