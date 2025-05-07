@@ -1034,9 +1034,6 @@
         endif
 
         assign value_downcased = value_downcased | replace: ' anti-glare', ''
-
-        render value_downcased
-
         assign swatch_class = value_downcased | append: '-frame'
 
         if is_vertical
@@ -1069,6 +1066,8 @@
 
         
       -%}
+
+      {{ value_downcased }}
 
       <div class="input-label-wrap">
         <input
