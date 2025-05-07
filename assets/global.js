@@ -967,12 +967,20 @@ class VariantSelects extends HTMLElement {
     this.addEventListener('change', this.onVariantChange);        
     this.updateVariantDisplayProperty();
     this.clickOnSizeOption(custom_dropdown, custom_dropdown_triggers);
+    const bodyOverlay = document.getElementById('body-overlay');
 
     // Custom select dropdowns
     custom_dropdown_triggers.forEach(dropdownTrigger => {
       dropdownTrigger.addEventListener('click', function(e){
         e.stopPropagation();
-        custom_dropdown.classList.contains('active') ? custom_dropdown.classList.remove('active') : custom_dropdown.classList.add('active');
+        if(custom_dropdown.classList.contains('active')){
+          custom_dropdown.classList.remove('active')
+          bodyOverlay.classList.remove('show');
+        } else {
+          bodyOverlay
+          custom_dropdown.classList.add('active');
+          bodyOverlay.classList.add('show');
+        }  
       });      
     });
 
