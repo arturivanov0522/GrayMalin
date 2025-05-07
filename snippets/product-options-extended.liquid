@@ -1109,6 +1109,8 @@
   {%- endfor -%}
 
   {% if option_downcased == 'print size' %}
+    {% assign current_option_1 = current_variant %}
+    {{ current_option_1.title }}
     <div class="input-label-wrap selection-footer">
       <div class="flex">
         <div class="size-more-button-wrap">
@@ -1116,12 +1118,22 @@
             <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">Sizing & More</a>
           {% endif %}
         </div>
+
         <div class="edition-print">
           <span class="edition-badge {% if current_variant.metafields.editions.editionCount and current_variant.metafields.editions.editionType %}show{% endif %}">
             {% render 'icon-star' %}
           </span>
           <span class="edition-note">{% if current_variant.metafields.editions.editionCount and current_variant.metafields.editions.editionType %}{{ current_variant.metafields.editions.editionType }} Edition print{% endif %}</span>
         </div>
+
+
+
+        {% comment %} <div class="edition-print">
+          <span class="edition-badge {% if current_variant.metafields.editions.editionCount and current_variant.metafields.editions.editionType %}show{% endif %}">
+            {% render 'icon-star' %}
+          </span>
+          <span class="edition-note">{% if current_variant.metafields.editions.editionCount and current_variant.metafields.editions.editionType %}{{ current_variant.metafields.editions.editionType }} Edition print{% endif %}</span>
+        </div> {% endcomment %}
       </div>
     </div>
   {% endif %}
