@@ -1014,8 +1014,9 @@
                                 </div>
                                 {% for variant in product.variants %}
                                   {% if variant.metafields.editions.editionCount and variant.metafields.editions.editionType %}
-                                    {{ variant.metafields.editions.editionCount }}
-                                    {{ variant.metafields.editions.editionType }}
+                                    <div>
+                                      {{ variant.title }} has a {{ variant.metafields.editions.editionType }} Edition Availability of {{ variant.metafields.editions.editionCount }}
+                                    </div>
                                   {% endif %}
                                 {% endfor %}
                                 <div class="size-and-more-detail-edition-description">
