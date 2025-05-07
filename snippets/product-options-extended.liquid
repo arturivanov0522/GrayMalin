@@ -1106,8 +1106,7 @@
         endif
      endfor
     -%}
-
-{{ footer_print_only_variant.title }}
+{{ footer_print_only_variant.metafields.editions}}
     <div class="input-label-wrap selection-footer">
       <div class="flex">
         <div class="size-more-button-wrap">
@@ -1115,7 +1114,7 @@
             <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">Sizing & More</a>
           {% endif %}
         </div>
-        <div class="edition-print">
+        <div class="edition-print" {% if footer_print_only_variant.metafields.editions.editionCount and footer_print_only_variant.metafields.editions.editionType %}{% endif %}>
           <span class="edition-badge">
             {% render 'icon-star' %}
           </span>
