@@ -809,6 +809,46 @@
             endfor
           endunless
         endunless
+
+        assign value_downcased = value | downcase
+        if value_downcased == 'print only'
+          assign value_downcased = 'no'
+        endif
+
+        assign value_downcased = value_downcased | replace: ' anti-glare', ''
+
+        assign swatch_class = value_downcased | append: '-frame'
+
+        if is_vertical
+          assign url = value_downcased | append: '-vert-v1.webp'
+          assign url_ns = value_downcased | append: '-vert-ns-v1.webp'
+
+          if value_downcased == 'no'
+            assign url = value_downcased | append: '-frame-vert-v1.webp'
+            assign url_ns = value_downcased | append: '-frame-vert-ns-v1.webp'
+          endif
+
+          if is_private
+            assign url = 'private-' | append: url
+            assign url_ns = 'private-' | append: url_ns
+          endif
+        else
+          assign url = value_downcased | append: '-hor-v1.webp'
+          assign url_ns = value_downcased | append: '-hor-ns-v1.webp'
+
+          if value_downcased == 'no'
+            assign url = value_downcased | append: '-frame-hor-v1.webp'
+            assign url_ns = value_downcased | append: '-frame-hor-ns-v1.webp'
+          endif
+
+          if is_private
+            assign url = 'private-' | append: url
+            assign url_ns = 'private-' | append: url_ns
+          endif
+        endif
+
+        assign url = 'black-shadowbox-hor-v1.webp'
+
       -%}
       
       <div
@@ -821,6 +861,8 @@
         data-add-to-cart-form="ProductSubmitButton-{{ section_id }}"
       >
         <input
+          data-url="{{ url | asset_url }}"
+          data-url-ns="{{ url_ns |  asset_url }}"        
           data-frame-size="{{ size_class }}"
           type="radio"
           id="{{ section_id }}-{{ option.position }}-{{ forloop.index0 }}"
@@ -834,30 +876,11 @@
             class="disabled"
           {% endif %}
         >
-        
         <label for="{{ section_id }}-{{ option.position }}-{{ forloop.index0 }}" class="frame-option">
           {% assign has_second_content = false %}
           {% capture second_row_content %}
             {% assign any_has_edition = true %}
             <div style="margin-left: 8px;display:flex;align-items:center;">
-              
-              {% comment %} {% if current_variant_current_option.metafields.editions.editionCount %}
-                {% if current_variant_current_option.metafields.editions.editionType == 'Second' %}
-                  {% render 'icon-star' %}
-                  <span class="edition-note"><span class="edition-type-note">{{current_variant_current_option.metafields.editions.editionType}} Edition Print</span>{{ current_variant_current_option.metafields.editions.editionCount }}</span>
-                  {% assign has_second_content = true %}
-                {% else %}
-                  {% render 'icon-star' %}
-                  <span class="edition-note"><span class="edition-type-note">{{current_variant_current_option.metafields.editions.editionType}} Edition Print</span>{{ current_variant_current_option.metafields.editions.editionCount }}</span>
-                  {% assign has_second_content = true %}
-                {% endif %}
-              {% else %}
-                {% if current_variant_current_option.metafields.editions.editionType and current_variant_current_option.metafields.editions.editionType == 'Second' %}
-                  {% render 'icon-star' %}
-                  <span class="edition-note"><span class="edition-type-note">{{current_variant_current_option.metafields.editions.editionType}} Edition Print</span>{{ current_variant_current_option.metafields.editions.editionCount }}</span>
-                  {% assign has_second_content = true %}
-                {% endif %}
-              {% endif %} {% endcomment %}
               {% if print_only_variant.metafields.editions.editionCount %}
                 {% render 'icon-star' %}
                 <span class="edition-note"><span class="edition-type-note">{{print_only_variant.metafields.editions.editionType}} Edition Print</span>{{ print_only_variant.metafields.editions.editionCount }}</span>
