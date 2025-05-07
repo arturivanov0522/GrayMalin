@@ -712,6 +712,7 @@
         assign small_count = null
         assign xl_count = null
 
+        comment
         for variant in product.variants
           assign option_val1 = current_variant.option1
           assign option_val2 = current_variant.option2
@@ -755,6 +756,54 @@
             endif
           endif 
         endfor
+        endcomment
+
+
+
+      for variant in product.variants
+        assign option_val1 = current_variant.option1
+        assign option_val2 = current_variant.option2
+        assign option_val3 = current_variant.option3
+
+        case print_size_option_position
+          when 1
+            assign option_val1 = value
+          when 2
+            assign option_val2 = value
+          when 3
+            assign option_val3 = value
+        endcase
+
+        if variant.option1 contains 'Premium Archival' and variant.option2 contains 'Black Anti-Glare'
+          assign print_only_variant = variant
+        endif
+
+        if settings.enable_frame_default_selected
+          if product.selected_variant == nil
+            if variant.option1 == option_val1 and variant.option2 == 'White'
+              assign current_variant_current_option = variant
+              break
+            endif 
+          else 
+            if variant.option1 == option_val1 and variant.option2 == option_val2 and variant.option3 == option_val3
+              assign current_variant_current_option = variant
+              break
+            endif          
+          endif
+        else 
+          if variant.option1 == option_val1 and variant.option2 == option_val2 and variant.option3 == option_val3
+            assign current_variant_current_option = variant
+            break
+          endif
+        endif 
+      endfor
+
+
+
+
+
+
+
 
         unless current_variant_current_option == false
           for variant in product.variants
