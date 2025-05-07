@@ -1012,32 +1012,13 @@
                                 <div class="size-and-more-detail-edition-availability">
                                   <div class="metafield-rich_text_field">
                                     <p><strong>First Edition Availability For {{ product.title }}</strong></p>
-                                    {% assign current_variant = null %}
-                                    {% assign current_variant = product.selected_or_first_available_variant %}
                                     {% for variant in product.variants %}
-                                        <div>opt 3: {{ variant.option3}}</div>
-                                        <div>current: {{ current_variant }}</div>
-                                      {%- liquid
-                                          if has_3_options
-                                            if variant.option1 contains 'Premium Archival' and variant.option2 contains 'Black Anti-Glare' and variant.option3 != current_variant.option3
-                                              assign drawer_edition_variant = variant
-                                              
-                                            endif
-                                          else
-                                            if variant.option1 contains 'Print Only' or variant.option2 contains 'Print Only' or variant.option3 contains 'Print Only'
-                                              assign drawer_edition_variant = variant
-                                            endif
-                                          endif
-                                      -%}
-
-                                      {{drawer_edition_variant.title}}
-
+                                      {% assign drawer_edition_variant = variant %}
                                       {% if drawer_edition_variant.metafields.editions.editionCount and drawer_edition_variant.metafields.editions.editionType %}
                                         <div>
                                           <p>{{ drawer_edition_variant.title }} has a {{ drawer_edition_variant.metafields.editions.editionType }} Edition Availability of {{ drawer_edition_variant.metafields.editions.editionCount }}</p>
                                         </div>
                                       {% endif %}
-                                      {% assign current_variant = variant %}
                                     {% endfor %}
                                   </div>
                                 </div>
