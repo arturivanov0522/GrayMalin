@@ -1013,6 +1013,7 @@
                                   <div class="metafield-rich_text_field">
                                     <p><strong>First Edition Availability For {{ product.title }}</strong></p>
                                     {% assign current_variant = null %}
+                                    {% assign current_variant = product.selected_or_first_available_variant %}
                                     {% for variant in product.variants %}
                                         
                                       {%- liquid
