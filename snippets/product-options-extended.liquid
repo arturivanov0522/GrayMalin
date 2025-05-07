@@ -727,6 +727,10 @@
             assign print_only_variant = variant
           endif
 
+          if variant.option1 contains 'No Frame' or variant.option2 contains 'No Frame' or variant.option3 contains 'No Frame'
+            assign print_only_variant = variant
+          endif          
+
           if settings.enable_frame_default_selected
             if product.selected_variant == nil
               if variant.option1 == option_val1 and variant.option2 == 'White' and variant.option3 == option_val3
@@ -791,6 +795,10 @@
                 assign print_only_variant = variant
               endif
 
+              if variant.option1 contains 'No Frame' or variant.option2 contains 'No Frame' or variant.option3 contains 'No Frame'
+                assign print_only_variant = variant
+              endif              
+
               if variant.option1 == option_val1 and variant.option2 == option_val2 and variant.option3 == option_val3
                 assign glare_variant = variant
                 break
@@ -828,6 +836,7 @@
           {% capture second_row_content %}
             {% assign any_has_edition = true %}
             <div style="margin-left: 8px;display:flex;align-items:center;">
+              {{ print_only_variant.title }}
               {% if current_variant_current_option.metafields.editions.editionCount %}
                 {% if current_variant_current_option.metafields.editions.editionType == 'Second' %}
                   {% render 'icon-star' %}
