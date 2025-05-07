@@ -1027,7 +1027,6 @@
       </div>
     {% else %}
 
-
       {%- liquid
         assign value_downcased = value | downcase
         if value_downcased == 'print only'
@@ -1035,6 +1034,8 @@
         endif
 
         assign value_downcased = value_downcased | replace: ' anti-glare', ''
+
+        render value_downcased
 
         assign swatch_class = value_downcased | append: '-frame'
 
@@ -1066,7 +1067,7 @@
           endif
         endif
 
-        assign url = 'black-shadowbox-hor-v1.webp'
+        
       -%}
 
       <div class="input-label-wrap">
