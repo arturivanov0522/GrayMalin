@@ -1016,7 +1016,7 @@
                                       {% assign drawer_edition_variant = variant %}
                                       {% if drawer_edition_variant.metafields.editions.editionCount and drawer_edition_variant.metafields.editions.editionType %}
                                         <div>
-                                          <p>Size {{ drawer_edition_variant.option1 }} has a {{ drawer_edition_variant.metafields.editions.editionType }} Edition Availability of {{ drawer_edition_variant.metafields.editions.editionCount }}</p>
+                                          <p>Size {% if has_3_options %}{{ drawer_edition_variant.option3 }}{% else %}{{ drawer_edition_variant.option1 }}{% endif %} has a {{ drawer_edition_variant.metafields.editions.editionType }} Edition Availability of {{ drawer_edition_variant.metafields.editions.editionCount }}</p>
                                         </div>
                                       {% endif %}
                                     {% endfor %}
