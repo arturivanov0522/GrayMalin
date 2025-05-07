@@ -722,7 +722,7 @@
               assign option_val3 = value
           endcase
 
-          if product_has_3_options
+          if has_3_options
             if variant.option1 contains 'Premium Archival' and variant.option2 contains 'Black Anti-Glare' and variant.option3 == current_variant_current_option.option3
               assign print_only_variant = variant
             endif
@@ -792,7 +792,7 @@
                   assign option_val3 = anti_glare_variant.option3 | replace: ' Anti-Glare', ''
               endcase
 
-              if product_has_3_options
+              if has_3_options
                 if variant.option1 contains 'Premium Archival' and variant.option2 contains 'Black Anti-Glare' and variant.option3 == current_variant_current_option.option3
                   assign print_only_variant = variant
                 endif
@@ -1110,7 +1110,7 @@
   {% if option_downcased == 'print size' %}
     {%- liquid
       for variant in product.variants
-        if product_has_3_options
+        if has_3_options
           if variant.option1 contains 'Premium Archival' and variant.option2 contains 'Black Anti-Glare' and variant.option3 == current_variant_current_option.option3
             assign footer_print_only_variant = variant
           endif
@@ -1122,7 +1122,7 @@
      endfor
     -%}
 
-    here: {{ product_has_3_options }}
+    here: {{ has_3_options }}
 
     <div class="input-label-wrap selection-footer">
       <div class="flex">
