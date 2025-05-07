@@ -161,6 +161,7 @@
         //$('.option-frame-color').find('input:checked').prop('checked', false);
         
       } else {
+        console.log('hello');
         // When toggling between No Frame and Frame style options, go back to the currently selected frame color option and images
         $('.option-frame-color').find('input:checked+label').trigger('click');
       }
