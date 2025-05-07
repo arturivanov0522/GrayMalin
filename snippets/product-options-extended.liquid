@@ -1123,7 +1123,8 @@
           {% endif %}
         </div>
 
-{{print_only_variant.title}}
+        {{print_only_variant.metafields.editions.editionCount}}
+
         <div class="edition-print">
           <span class="edition-badge {% if current_variant.metafields.editions.editionCount and current_variant.metafields.editions.editionType %}show{% endif %}">
             {% render 'icon-star' %}
