@@ -1111,7 +1111,7 @@
     {%- liquid
       for variant in product.variants
         if has_3_options
-          if variant.option1 contains 'Premium Archival' and variant.option2 contains 'Black Anti-Glare' and variant.option3 == current_variant_current_option.option3
+          if variant.option1 contains 'Premium Archival' and variant.option2 contains 'Black Anti-Glare' and variant.option3 == current_variant.option3
             assign footer_print_only_variant = variant
           endif
         else
