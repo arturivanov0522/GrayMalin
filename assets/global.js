@@ -1037,6 +1037,7 @@ class VariantSelects extends HTMLElement {
     // Begin: The following code is responsible for setting the scroll position of Frames & Sizes panel to the image that correlates to the size user currently has selected.
     const currentSizeSelected = 'size-'+currentVariantName;
     const targetElement = document.getElementById(currentSizeSelected);
+    const currentSection = this.dataset.section;
     if(targetElement && window.innerWidth < 769){
       targetElement.scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -1079,8 +1080,7 @@ class VariantSelects extends HTMLElement {
       setTimeout(function(){
         const editionTypeText = selectedEditionType.querySelector('.edition-type-note')?.innerHTML;
         if(editionTypeText){
-          this.dataset.section == 'cart-drawer' ? editionPrintDrawer.innerHTML = editionTypeText : editionPrint.innerHTML = editionTypeText;
-          editionPrint.innerHTML = editionTypeText;  
+          currentSection == 'cart-drawer' ? editionPrintDrawer.innerHTML = editionTypeText : editionPrint.innerHTML = editionTypeText;
           //editionPrint.innerHTML = editionTypeText;
           print_edition_badge.style.display = 'block';
         }
