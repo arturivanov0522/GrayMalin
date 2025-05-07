@@ -1111,7 +1111,7 @@
     {{current_variant.title }}
     {% for variant in product.variants %}
       {% if variant.option1 contains 'Premium Archival' and variant.option2 contains 'Black Anti-Glare' and variant.option3 == current_variant.option3 %}
-        {% assign print_only_variant = variant %}
+        {% assign footer_print_only_variant = variant %}
       {% endif %}
     {% endfor %}
 
@@ -1123,13 +1123,13 @@
           {% endif %}
         </div>
 
-        {{print_only_variant.metafields.editions.editionCount}}
+        {{footer_print_only_variant.metafields.editions.editionCount}}
 
         <div class="edition-print">
-          <span class="edition-badge {% if current_variant.metafields.editions.editionCount and current_variant.metafields.editions.editionType %}show{% endif %}">
+          <span class="edition-badge">
             {% render 'icon-star' %}
           </span>
-          <span class="edition-note">{% if current_variant.metafields.editions.editionCount and current_variant.metafields.editions.editionType %}{{ current_variant.metafields.editions.editionType }} Edition print{% endif %}</span>
+          <span class="edition-note">{% if footer_print_only_variant.metafields.editions.editionCount and footer_print_only_variant.metafields.editions.editionType %}{{ footer_print_only_variant.metafields.editions.editionType }} Edition print{% endif %}</span>
         </div>
 
 
