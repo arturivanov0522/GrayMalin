@@ -1011,14 +1011,14 @@
                                 {% endif %}
                                 <div class="metafield-rich_text_field">
                                   <p><strong>First Edition Availability For {{ product.title }}</strong></p>
+                                  {% for variant in product.variants %}
+                                    {% if variant.metafields.editions.editionCount and variant.metafields.editions.editionType %}
+                                      <div>
+                                        <p>{{ variant.title }} has a {{ variant.metafields.editions.editionType }} Edition Availability of {{ variant.metafields.editions.editionCount }}</p>
+                                      </div>
+                                    {% endif %}
+                                  {% endfor %}
                                 </div>
-                                {% for variant in product.variants %}
-                                  {% if variant.metafields.editions.editionCount and variant.metafields.editions.editionType %}
-                                    <div>
-                                      <p>{{ variant.title }} has a {{ variant.metafields.editions.editionType }} Edition Availability of {{ variant.metafields.editions.editionCount }}</p>
-                                    </div>
-                                  {% endif %}
-                                {% endfor %}
                                 <div class="size-and-more-detail-edition-description">
                                   {{ section.edition_description |  metafield_tag }}
                                 </div>
