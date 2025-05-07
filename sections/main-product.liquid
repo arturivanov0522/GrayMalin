@@ -1012,8 +1012,9 @@
                                 <div class="size-and-more-detail-edition-availability">
                                   <div class="metafield-rich_text_field">
                                     <p><strong>First Edition Availability For {{ product.title }}</strong></p>
+                                    {% assign current_variant = null %}
                                     {% for variant in product.variants %}
-
+                                        
                                       {%- liquid
                                           if has_3_options
                                             if variant.option1 contains 'Premium Archival' and variant.option2 contains 'Black Anti-Glare' and variant.option3 == current_variant.option3
@@ -1035,6 +1036,7 @@
                                           <p>{{ drawer_edition_variant.title }} has a {{ drawer_edition_variant.metafields.editions.editionType }} Edition Availability of {{ drawer_edition_variant.metafields.editions.editionCount }}</p>
                                         </div>
                                       {% endif %}
+                                      {% assign current_variant = variant %}
                                     {% endfor %}
                                   </div>
                                 </div>
