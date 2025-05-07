@@ -858,13 +858,11 @@
                   {% assign has_second_content = true %}
                 {% endif %}
               {% endif %} {% endcomment %}
-              
               {% if print_only_variant.metafields.editions.editionCount %}
                 {% render 'icon-star' %}
                 <span class="edition-note"><span class="edition-type-note">{{print_only_variant.metafields.editions.editionType}} Edition Print</span>{{ print_only_variant.metafields.editions.editionCount }}</span>
                 {% assign has_second_content = true %}
               {% endif %}
-
             </div>
           {% endcapture %}
           <div class="first-row">
