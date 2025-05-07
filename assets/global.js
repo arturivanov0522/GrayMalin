@@ -1064,8 +1064,8 @@ class VariantSelects extends HTMLElement {
     const sizeOptions = this.querySelectorAll('.input-label-wrap.print-size');
     const editionPrint = this.querySelector('.selection-footer .edition-note');
     const editionPrintDrawer = this.querySelector('.upsell-variant-options .selection-footer .edition-note');
-    const print_edition_badge = this.querySelector('.selection-footer .edition-badge');
-    const print_edition_badge_drawer = this.querySelector('.upsell-variant-options .selection-footer .edition-badge');
+    //const print_edition_badge = this.querySelector('.selection-footer .edition-badge');
+    //const print_edition_badge_drawer = this.querySelector('.upsell-variant-options .selection-footer .edition-badge');
     let selectedEditionType = null;
 
     sizeOptions.forEach(option => {
@@ -1080,13 +1080,13 @@ class VariantSelects extends HTMLElement {
         const editionTypeText = selectedEditionType.querySelector('.edition-type-note')?.innerHTML;
         if(editionTypeText){
           if(currentSection == 'cart-drawer'){
-            print_edition_badge_drawer.style.display = 'none';
+            //print_edition_badge_drawer.style.display = 'none';
             editionPrintDrawer.innerHTML = editionTypeText;
-            print_edition_badge_drawer.style.display = 'block';
+            //print_edition_badge_drawer.style.display = 'block';
           } else {
-            print_edition_badge.style.display = 'none';
+            //print_edition_badge.style.display = 'none';
             editionPrint.innerHTML = editionTypeText;
-            print_edition_badge.style.display = 'block';
+            //print_edition_badge.style.display = 'block';
           }   
         }
       }, 1000);
