@@ -1030,6 +1030,8 @@
                                           endif
                                       -%}
 
+                                      {{drawer_edition_variant.title}}
+
                                       {% if drawer_edition_variant.metafields.editions.editionCount and drawer_edition_variant.metafields.editions.editionType %}
                                         <div>
                                           <p>{{ drawer_edition_variant.title }} has a {{ drawer_edition_variant.metafields.editions.editionType }} Edition Availability of {{ drawer_edition_variant.metafields.editions.editionCount }}</p>
