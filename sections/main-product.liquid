@@ -1018,7 +1018,7 @@
 
                                         {% if drawer_edition_variant.metafields.editions.editionCount and drawer_edition_variant.metafields.editions.editionType %}
                                           <div>
-                                            <p>Size {% if product.options.size > 2 %}{{ drawer_edition_variant.option3 }}{% else %}{{ drawer_edition_variant.option1 }}{% endif %} has a {{ drawer_edition_variant.metafields.editions.editionType }} Edition Availability of {{ drawer_edition_variant.metafields.editions.editionCount }}</p>
+                                            <p>Size {{ drawer_edition_variant.option3 }} has a {{ drawer_edition_variant.metafields.editions.editionType }} Edition Availability of {{ drawer_edition_variant.metafields.editions.editionCount }}</p>
                                           </div>
                                         {% endif %}
 
