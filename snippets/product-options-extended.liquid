@@ -722,12 +722,6 @@
               assign option_val3 = value
           endcase
 
-          comment 
-            if variant.option1 contains 'Print Only' or variant.option2 contains 'Print Only' or variant.option3 contains 'Print Only'
-              assign print_only_variant = variant
-            endif
-          endcomment
-
           if has_3_options
             if variant.option1 contains 'Premium Archival' and variant.option2 contains 'Black Anti-Glare' and variant.option3 == current_variant_current_option.option3
               assign print_only_variant = variant
@@ -797,12 +791,6 @@
                 when 3
                   assign option_val3 = anti_glare_variant.option3 | replace: ' Anti-Glare', ''
               endcase
-
-              comment 
-              if variant.option1 contains 'Print Only' or variant.option2 contains 'Print Only' or variant.option3 contains 'Print Only'
-                assign print_only_variant = variant
-              endif
-              endcomment
 
               if has_3_options
                 if variant.option1 contains 'Premium Archival' and variant.option2 contains 'Black Anti-Glare' and variant.option3 == current_variant_current_option.option3
