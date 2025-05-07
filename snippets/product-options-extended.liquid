@@ -1101,15 +1101,11 @@
           endif
         else
           if variant.option1 contains 'Print Only' or variant.option2 contains 'Print Only' or variant.option3 contains 'Print Only'
-            assign footer_print_only_variant = variant
+            assign footer_print_only_variant = current_variant
           endif
         endif
      endfor
     -%}
-
-    {% assign footer_print_only_variant = product.selected_or_first_available_variant %}
-
-    {{ footer_print_only_variant.metafields.editions }}
 
     <div class="input-label-wrap selection-footer">
       <div class="flex">
