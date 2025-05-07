@@ -136,7 +136,7 @@
     }
 
     //Product page option frames changer
-    $(document).on('click', '.option-framing label',function(){
+    $(document).on('click', '.option-frame-style label',function(){
       if($(this).closest('.drawer__upsell-mian-content').length) {
         if ($('.drawer__upsell-mian-content div:not(.other) .card__media').length > 1 ){
           $('.size-and-more-detail-tab-item-card').find('.size-and-more-img-wrap').css('background-image', "url(" +  $('.option-framing #' + $(this).attr('for')).data('url') + ")");
@@ -161,6 +161,7 @@
         //$('.option-frame-color').find('input:checked').prop('checked', false);
         
       } else {
+        console.log($(this))
         changeTheFrameImages($(this));
         // When toggling between No Frame and Frame style options, go back to the currently selected frame color option and images
         //$('.option-frame-color').find('input:checked+label').trigger('click');
