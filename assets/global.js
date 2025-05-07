@@ -1065,8 +1065,8 @@ class VariantSelects extends HTMLElement {
     const editionPrint = this.querySelector('.selection-footer .edition-note');
     const editionPrintDrawer = this.querySelector('.upsell-variant-options .selection-footer .edition-note');
 
-    const editionPrintWrap = the.querySelector('.selection-footer .edition-print');
-    const editionPrintWrapDrawer = the.querySelector('.upsell-variant-options .selection-footer .edition-print');
+    const editionPrintWrap = this.querySelector('.selection-footer .edition-print');
+    const editionPrintWrapDrawer = this.querySelector('.upsell-variant-options .selection-footer .edition-print');
 
     //const print_edition_badge = this.querySelector('.selection-footer .edition-badge');
     //const print_edition_badge_drawer = this.querySelector('.upsell-variant-options .selection-footer .edition-badge');
