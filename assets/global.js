@@ -1081,7 +1081,7 @@ class VariantSelects extends HTMLElement {
           editionPrint.innerHTML = editionTypeText;
           print_edition_badge.style.display = 'block';
         }
-      }, 500);
+      }, 1000);
     }
     // End: Manage the Edition Type in the size select dropdown
 
