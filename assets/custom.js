@@ -148,7 +148,6 @@
           $('.drawer__upsell-mian-content div:not(.other) .card__media').css('background-image', "url(" +  $('.option-framing #' + $(this).attr('for')).data('url') + ")");
         }
       } else {
-        console.log($(this));
         changeTheFrameImages($(this));
       }
     });
@@ -165,8 +164,7 @@
           $('.drawer__upsell-mian-content div:not(.other) .card__media').css('background-image', "url(" +  $('.option-framing #' + $(this).attr('for')).data('url') + ")");
         }
       } else {
-        console.log($(this));
-        //changeTheFrameImages($(this));
+        changeTheFrameImages($(this));
       }
     });    
 
