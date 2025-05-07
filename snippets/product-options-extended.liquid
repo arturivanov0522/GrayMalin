@@ -832,6 +832,36 @@
         >
         
         <label for="{{ section_id }}-{{ option.position }}-{{ forloop.index0 }}" class="frame-option">
+
+
+      {% assign has_second_content = false %}
+      {% capture second_row_content %}
+        {% if print_only_variant %}
+          {% if print_only_variant.metafields.editions.editionCount %}
+            {% if print_only_variant.metafields.editions.editionType == 'Second' %}
+              
+              <span>Second Edition</span>
+              {% assign has_second_content = true %}
+            {% else %}
+              {% render 'icon-star' %}
+              <span>First Edition of </span><span>{{ print_only_variant.metafields.editions.editionCount }}</span>
+              {% assign has_second_content = true %}
+            {% endif %}
+
+            
+          {% else %}
+            {% if print_only_variant.metafields.editions.editionType and print_only_variant.metafields.editions.editionType == 'Second' %}
+              <span>Second Edition</span>
+              {% assign has_second_content = true %}
+            {% endif %}
+          {% endif %}
+        {% endif %}
+      {% endcapture %}
+
+
+
+
+
           {% assign has_second_content = false %}
           
           {% capture second_row_content %}
