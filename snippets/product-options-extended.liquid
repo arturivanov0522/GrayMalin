@@ -1109,8 +1109,8 @@
 
   {% if option_downcased == 'print size' %}
     {% assign current_option_1 = current_variant %}
-    {{ current_option_1 }}
-    {{ print_only_variant }}
+    {{ current_option_1.title }}
+    {{ print_only_variant.title }}
     <div class="input-label-wrap selection-footer">
       <div class="flex">
         <div class="size-more-button-wrap">
