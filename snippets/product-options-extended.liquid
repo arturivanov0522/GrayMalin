@@ -1140,14 +1140,12 @@
           <span class="edition-note">{% if footer_print_only_variant.metafields.editions.editionCount and footer_print_only_variant.metafields.editions.editionType %}{{ footer_print_only_variant.metafields.editions.editionType }} Edition print{% endif %}</span>
         </div> {% endcomment %}
 
-        {% if current_variant.metafields.editions.editionCount %}
         <div class="edition-print">
           <span class="edition-badge {% if footer_print_only_variant.metafields.editions.editionCount and footer_print_only_variant.metafields.editions.editionType %}show{% endif %}">
             {% render 'icon-star' %}
           </span>
           <span class="edition-note">{% if footer_print_only_variant.metafields.editions.editionCount and footer_print_only_variant.metafields.editions.editionType %}{{ footer_print_only_variant.metafields.editions.editionType }} Edition print{% endif %}</span>
         </div> 
-        {% endif %}
       </div>
     </div>
   {% endif %}
