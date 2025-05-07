@@ -830,7 +830,7 @@
             class="disabled"
           {% endif %}
         >
-        {{ print_only_variant }}
+        {{ print_only_variant.metafields.editions }}
         <label for="{{ section_id }}-{{ option.position }}-{{ forloop.index0 }}" class="frame-option">
           {% assign has_second_content = false %}
           
