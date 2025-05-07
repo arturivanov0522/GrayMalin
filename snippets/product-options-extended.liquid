@@ -1035,7 +1035,6 @@
               {{ size_value -}}
             </div>      
             <div class="option-price">
-            
               {% if size_value contains '17' %}
                 {{ optionPrice | money }}
               {% elsif size_value contains '22.5' %}
@@ -1110,7 +1109,6 @@
      endfor
     -%}
 
- 
     <div class="input-label-wrap selection-footer">
       <div class="flex">
         <div class="size-more-button-wrap">
@@ -1118,16 +1116,6 @@
             <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">Sizing & More</a>
           {% endif %}
         </div>
-
-        {% comment %} {{footer_print_only_variant.metafields.editions.editionCount}}
-
-        <div class="edition-print">
-          <span class="edition-badge">
-            {% render 'icon-star' %}
-          </span>
-          <span class="edition-note">{% if footer_print_only_variant.metafields.editions.editionCount and footer_print_only_variant.metafields.editions.editionType %}{{ footer_print_only_variant.metafields.editions.editionType }} Edition print{% endif %}</span>
-        </div> {% endcomment %}
-
         <div class="edition-print">
           <span class="edition-badge {% if footer_print_only_variant.metafields.editions.editionCount and footer_print_only_variant.metafields.editions.editionType %}show{% endif %}">
             {% render 'icon-star' %}
