@@ -1012,6 +1012,7 @@
                                 <div class="size-and-more-detail-edition-availability">
                                   <div class="metafield-rich_text_field">
                                     <p><strong>First Edition Availability For {{ product.title }}</strong></p>
+                                    3: {{ has_3_options }}
                                     {% for variant in product.variants %}
                                       {% assign drawer_edition_variant = variant %}
                                       {% if drawer_edition_variant.metafields.editions.editionCount and drawer_edition_variant.metafields.editions.editionType %}
