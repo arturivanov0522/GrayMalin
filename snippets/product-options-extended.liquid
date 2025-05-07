@@ -830,9 +830,10 @@
             class="disabled"
           {% endif %}
         >
-        {{ print_only_variant.title }}
+        
         <label for="{{ section_id }}-{{ option.position }}-{{ forloop.index0 }}" class="frame-option">
           {% assign has_second_content = false %}
+          {{ print_only_variant.title }}
           
           {% capture second_row_content %}
             {% assign any_has_edition = true %}
