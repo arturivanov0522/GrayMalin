@@ -1123,23 +1123,23 @@
           {% endif %}
         </div>
 
-        {{footer_print_only_variant.metafields.editions.editionCount}}
+        {% comment %} {{footer_print_only_variant.metafields.editions.editionCount}}
 
         <div class="edition-print">
           <span class="edition-badge">
             {% render 'icon-star' %}
           </span>
           <span class="edition-note">{% if footer_print_only_variant.metafields.editions.editionCount and footer_print_only_variant.metafields.editions.editionType %}{{ footer_print_only_variant.metafields.editions.editionType }} Edition print{% endif %}</span>
-        </div>
+        </div> {% endcomment %}
 
 
 
-        {% comment %} <div class="edition-print">
-          <span class="edition-badge {% if current_variant.metafields.editions.editionCount and current_variant.metafields.editions.editionType %}show{% endif %}">
+        <div class="edition-print">
+          <span class="edition-badge {% if footer_print_only_variant.metafields.editions.editionCount and footer_print_only_variant.metafields.editions.editionType %}show{% endif %}">
             {% render 'icon-star' %}
           </span>
-          <span class="edition-note">{% if current_variant.metafields.editions.editionCount and current_variant.metafields.editions.editionType %}{{ current_variant.metafields.editions.editionType }} Edition print{% endif %}</span>
-        </div> {% endcomment %}
+          <span class="edition-note">{% if footer_print_only_variant.metafields.editions.editionCount and footer_print_only_variant.metafields.editions.editionType %}{{ footer_print_only_variant.metafields.editions.editionType }} Edition print{% endif %}</span>
+        </div> 
       </div>
     </div>
   {% endif %}
