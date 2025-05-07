@@ -1064,12 +1064,8 @@ class VariantSelects extends HTMLElement {
     const sizeOptions = this.querySelectorAll('.input-label-wrap.print-size');
     const editionPrint = this.querySelector('.selection-footer .edition-note');
     const editionPrintDrawer = this.querySelector('.upsell-variant-options .selection-footer .edition-note');
-
     const editionPrintWrap = this.querySelector('.selection-footer .edition-print');
     const editionPrintWrapDrawer = this.querySelector('.upsell-variant-options .selection-footer .edition-print');
-
-    //const print_edition_badge = this.querySelector('.selection-footer .edition-badge');
-    //const print_edition_badge_drawer = this.querySelector('.upsell-variant-options .selection-footer .edition-badge');
     let selectedEditionType = null;
 
     sizeOptions.forEach(option => {
@@ -1086,11 +1082,11 @@ class VariantSelects extends HTMLElement {
           if(currentSection == 'cart-drawer'){
             editionPrintWrapDrawer.style.display = 'none';
             editionPrintDrawer.innerHTML = editionTypeText;
-            editionPrintWrapDrawer.style.display = 'block';
+            editionPrintWrapDrawer.style.display = 'flex';
           } else {
             editionPrintWrap.style.display = 'none';
             editionPrint.innerHTML = editionTypeText;
-            editionPrintWrap.style.display = 'block';
+            editionPrintWrap.style.display = 'flex';
           }   
         }
       }, 1000);
