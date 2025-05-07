@@ -830,9 +830,10 @@
             class="disabled"
           {% endif %}
         >
-        
+        {{ print_only_variant }}
         <label for="{{ section_id }}-{{ option.position }}-{{ forloop.index0 }}" class="frame-option">
           {% assign has_second_content = false %}
+          
           {% capture second_row_content %}
             {% assign any_has_edition = true %}
             <div style="margin-left: 8px;display:flex;align-items:center;">
@@ -855,7 +856,7 @@
                 {% endif %}
               {% endif %} {% endcomment %}
 
-              {{ print_only_variant.title }}
+              
               {% if print_only_variant.metafields.editions.editionCount %}
                 {% if print_only_variant.metafields.editions.editionType == 'Second' %}
                   {% render 'icon-star' %}
