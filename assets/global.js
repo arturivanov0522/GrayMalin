@@ -1081,7 +1081,6 @@ class VariantSelects extends HTMLElement {
         const editionTypeText = selectedEditionType.querySelector('.edition-type-note')?.innerHTML;
         if(editionTypeText){
           currentSection == 'cart-drawer' ? editionPrintDrawer.innerHTML = editionTypeText : editionPrint.innerHTML = editionTypeText;
-          //editionPrint.innerHTML = editionTypeText;
           print_edition_badge.style.display = 'block';
         }
       }, 1000);
