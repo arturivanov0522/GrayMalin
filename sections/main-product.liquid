@@ -1015,7 +1015,7 @@
                                 {% for variant in product.variants %}
                                   {% if variant.metafields.editions.editionCount and variant.metafields.editions.editionType %}
                                     <div>
-                                      {{ variant.title }} has a {{ variant.metafields.editions.editionType }} Edition Availability of {{ variant.metafields.editions.editionCount }}
+                                      <p>{{ variant.title }} has a {{ variant.metafields.editions.editionType }} Edition Availability of {{ variant.metafields.editions.editionCount }}</p>
                                     </div>
                                   {% endif %}
                                 {% endfor %}
