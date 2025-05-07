@@ -171,20 +171,18 @@
     });    
 
     // Update the frame images when clicking frame style options
-    $(document).on('click', '.option-frame-style label',function(){
-      // If the No Frame option was clicked update the frame image (will always remove the images)
-      if($(this).hasClass('noframe')){
-        //$('.option-frame-color').find('.option-label .option-title').text('');
-        changeTheFrameImages();
-        //$('.option-frame-color').find('input:checked').prop('checked', false);
+    // $(document).on('click', '.option-frame-style label',function(){
+    //   // If the No Frame option was clicked update the frame image (will always remove the images)
+    //   if($(this).hasClass('noframe')){
+    //     //$('.option-frame-color').find('.option-label .option-title').text('');
+    //     changeTheFrameImages();
+    //     //$('.option-frame-color').find('input:checked').prop('checked', false);
         
-      } else {
-        console.log($(this))
-        changeTheFrameImages($(this));
-        // When toggling between No Frame and Frame style options, go back to the currently selected frame color option and images
-        //$('.option-frame-color').find('input:checked+label').trigger('click');
-      }
-    });
+    //   } else {
+    //     // When toggling between No Frame and Frame style options, go back to the currently selected frame color option and images
+    //     $('.option-frame-color').find('input:checked+label').trigger('click');
+    //   }
+    // });
 
     // Product page option frames changer default without click
     if ($('product-info .option-framing input:checked').length > 0 && $('.option-frame-style').find('input:checked').val() != 'No Frame') {
