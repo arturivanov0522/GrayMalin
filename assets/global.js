@@ -1075,13 +1075,11 @@ class VariantSelects extends HTMLElement {
 
     print_edition_badge.style.display = 'none';
 
-    console.log(this.dataset,section)
-
     if (selectedEditionType) {
       setTimeout(function(){
         const editionTypeText = selectedEditionType.querySelector('.edition-type-note')?.innerHTML;
         if(editionTypeText){
-          this.dataset.section == 'cart-drawer' ?  editionPrintDrawer.innerHTML = editionTypeText : editionPrint.innerHTML = editionTypeText;
+          this.dataset.section == 'cart-drawer' ? editionPrintDrawer.innerHTML = editionTypeText : editionPrint.innerHTML = editionTypeText;
           editionPrint.innerHTML = editionTypeText;  
           //editionPrint.innerHTML = editionTypeText;
           print_edition_badge.style.display = 'block';
