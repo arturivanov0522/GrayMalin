@@ -988,8 +988,7 @@ class VariantSelects extends HTMLElement {
   clickOnSizeOption(dropdown, dropdown_header) {
     const sizeOptions = this.querySelectorAll('.input-label-wrap');
     const selector_footer = this.querySelector('.selection-footer .edition-note');
-    const print_edition_badge = this.querySelector('.selection-footer .edition-badge');
-
+    const selector_footer_drawer = this.querySelector('.upsell-variant-options .selection-footer .edition-note');
     const editionPrintWrap = this.querySelector('.selection-footer .edition-print');
     const editionPrintWrapDrawer = this.querySelector('.upsell-variant-options .selection-footer .edition-print');
 
@@ -1002,9 +1001,15 @@ class VariantSelects extends HTMLElement {
         const editionType = this.getAttribute('data-value-edition-type');
         const formId = this.getAttribute('data-add-to-cart-form');
         const addToCartButton = document.getElementById(formId);
+        const currentSection = this.dataset.section;
 
-        selector_footer.innerHTML = '';
-        editionPrintWrap.style.display = 'none';
+        if(currentSection == 'cart-drawer'){
+          selector_footer_drawer.innerHTML = '';
+          editionPrintWrapDrawer.style.display = 'none';
+        } else {
+          selector_footer.innerHTML = '';
+          editionPrintWrap.style.display = 'none';
+        }
 
         if(valueType == 'print-size') {
           dropdown_header.forEach(header => {
@@ -1015,7 +1020,12 @@ class VariantSelects extends HTMLElement {
           addToCartButton.classList.remove('no-size-selected-yet');
           if(editionCount && editionType){
             selector_footer.innerHTML = editionType + ' Edition Print';
-            editionPrintWrap.style.display = 'flex';
+            if(currentSection == 'cart-drawer'){
+              editionPrintWrapDrawer.style.display = 'flex';
+            } else {
+              editionPrintWrap.style.display = 'flex';
+            }
+            
           }
         }
 
