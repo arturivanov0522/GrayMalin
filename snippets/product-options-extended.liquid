@@ -965,7 +965,6 @@
           endif
         endfor
       -%}
-      
       <span class="{% if settings.enable_frame_default_selected %}set-order{% endif %} js-cb-framing-swatch-container {{ value | handleize }} {% if value contains 'Anti-Glare' %}anti-glare{% endif %}" data-framing_swatch="cb-framing-{{ value }}">
         <input
           data-url="{{ url | asset_url }}"
@@ -1110,7 +1109,8 @@
 
   {% if option_downcased == 'print size' %}
     {% assign current_option_1 = current_variant %}
-    {{ current_option_1.title }}
+    {{ current_option_1 }}
+    {{ print_only_variant }}
     <div class="input-label-wrap selection-footer">
       <div class="flex">
         <div class="size-more-button-wrap">
