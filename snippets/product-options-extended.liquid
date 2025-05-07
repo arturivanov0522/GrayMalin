@@ -1064,16 +1064,19 @@
           endif
         endif
 
-        assign value_downcased = value_downcased | handleize
+        assign value_downcased = current_variant.option1 | handleize
+        assign value_downcased2 = current_variant.option2 | handleize
+
+        assign value_downcased_final = value_downcased | append: value_downcased2
 
         
       -%}
 
-      {{ value_downcased }}
+      {{ value_downcased_final }}
 
-      {{ current_variant.option1 }}
-      {{ current_variant.option2 }}
-      {{ current_variant.option3 }}
+      
+      
+      
 
       <div class="input-label-wrap">
         <input
