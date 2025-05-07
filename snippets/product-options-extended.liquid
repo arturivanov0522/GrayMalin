@@ -1067,11 +1067,10 @@
         assign value_downcased = value_downcased | handleize
         assign value_downcased2 = current_variant.option2 | handleize | append: '-'
         assign value_downcased2 = value_downcased | prepend: value_downcased2
+        assign url = value_downcased2 | append: '-hor-v1.webp'  
 
         
       -%}
-
-      {{ value_downcased2 }}
 
 
       <div class="input-label-wrap">
