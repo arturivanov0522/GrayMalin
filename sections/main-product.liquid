@@ -1010,12 +1010,25 @@
                                   </div>
                                 {% endif %}
                                 {% assign has_any_editions = false %}
-                                {% for variant in product.variants %}
-                                  {% if variant.metafields.editions.editionCount and variant.metafields.editions.editionType %}
-                                    {% assign has_any_editions = true %}
-                                    {% break %}
-                                  {% endif %}
-                                {% endfor %}
+                                {% if product.options.size > 2 %}
+                                  {% assign current_option_size = null %}
+                                  {% for variant in product.variants %}
+                                    {% assign drawer_edition_variant = variant %}
+                                    {% if variant.option1 contains 'No Frame' and variant.option2 contains 'White' and variant.option3 != current_option_size %}
+                                      {% if drawer_edition_variant.metafields.editions.editionCount and drawer_edition_variant.metafields.editions.editionType %}
+                                        {% assign current_option_size = variant.option3 %}
+                                        {% assign has_any_editions = true %}
+                                      {% endif %}
+                                    {% endif %}
+                                  {% endfor %}
+                                {% else %}
+                                  {% for variant in product.variants %}
+                                    {% if variant.metafields.editions.editionCount and variant.metafields.editions.editionType %}
+                                      {% assign has_any_editions = true %}
+                                      {% break %}
+                                    {% endif %}
+                                  {% endfor %}
+                                {% endif %}
                                 {% if has_any_editions %}
                                   <div class="size-and-more-detail-edition-availability">
                                     <div class="metafield-rich_text_field">
