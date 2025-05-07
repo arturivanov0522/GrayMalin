@@ -1061,7 +1061,7 @@ class VariantSelects extends HTMLElement {
 
     // Begin: Manage the Edition Type in the size select dropdown
     const sizeOptions = this.querySelectorAll('.input-label-wrap.print-size');
-    const editionPrint = this.querySelector('.edition-note');
+    const editionPrint = this.querySelectorAll('.edition-note');
     const print_edition_badge = this.querySelector('.selection-footer .edition-badge');
     let selectedEditionType = null;
 
@@ -1081,7 +1081,10 @@ class VariantSelects extends HTMLElement {
         const editionTypeText = selectedEditionType.querySelector('.edition-type-note')?.innerHTML;
         console.log(editionNote);
         if(editionTypeText){
-          editionPrint.innerHTML = editionTypeText;
+          editionPrint.forEach(note => {
+            note.innerHTML = editionTypeText;  
+          })
+          //editionPrint.innerHTML = editionTypeText;
           print_edition_badge.style.display = 'block';
         }
       }, 1000);
