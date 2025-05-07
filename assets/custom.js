@@ -152,6 +152,22 @@
       }
     });
 
+    $(document).on('click', '.option-frame-style label',function(){
+      if($(this).closest('.drawer__upsell-mian-content').length) {
+        if ($('.drawer__upsell-mian-content div:not(.other) .card__media').length > 1 ){
+          $('.size-and-more-detail-tab-item-card').find('.size-and-more-img-wrap').css('background-image', "url(" +  $('.option-framing #' + $(this).attr('for')).data('url') + ")");
+          $('.drawer__upsell-mian-content div:not(.other) .card__media.main_product_card_media').css('background-image', "url(" +  $('.option-framing #' + $(this).attr('for')).data('url-ns') + ")");
+          $('.drawer__upsell-mian-content div:not(.other) .card__media.main_product_card_media:last-child').css('background-image', "url(" +  $('.option-framing #' + $(this).attr('for')).data('url') + ")");
+          $('.drawer__upsell-mian-content div:not(.other) .card__media.wall_table_preview').css('background-image', "url(" +  $('.option-framing #' + $(this).attr('for')).data('url-ns') + ")");
+          $('.drawer__upsell-mian-content div:not(.other) .card__media.wall_table_preview:last-child').css('background-image', "url(" +  $('.option-framing #' + $(this).attr('for')).data('url') + ")");
+        } else {
+          $('.drawer__upsell-mian-content div:not(.other) .card__media').css('background-image', "url(" +  $('.option-framing #' + $(this).attr('for')).data('url') + ")");
+        }
+      } else {
+        changeTheFrameImages($(this));
+      }
+    });    
+
     // Update the frame images when clicking frame style options
     $(document).on('click', '.option-frame-style label',function(){
       // If the No Frame option was clicked update the frame image (will always remove the images)
