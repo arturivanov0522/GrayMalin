@@ -1017,6 +1017,7 @@
                                       {% for variant in product.variants %}
 
                                         {% if variant.option3 != current_option_size %}
+                                        hello
                                         {% if drawer_edition_variant.metafields.editions.editionCount and drawer_edition_variant.metafields.editions.editionType %}
                                           {% assign current_option_size = variant.option3 %}
                                           <div>
