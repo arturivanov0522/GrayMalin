@@ -1064,8 +1064,8 @@ class VariantSelects extends HTMLElement {
     const sizeOptions = this.querySelectorAll('.input-label-wrap.print-size');
     const editionPrint = this.querySelector('.selection-footer .edition-note');
     const editionPrintDrawer = this.querySelector('.upsell-variant-options .selection-footer .edition-note');
-    const print_edition_badge = this.querySelector('.selection-footer .edition-badge');
-    const print_edition_badge_drawer = this.querySelector('.upsell-variant-options .selection-footer .edition-badge');
+    const print_edition_badge = this.querySelector('.selection-footer .edition-print');
+    const print_edition_badge_drawer = this.querySelector('.upsell-variant-options .selection-footer .edition-print');
     let selectedEditionType = null;
 
     sizeOptions.forEach(option => {
