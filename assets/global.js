@@ -1079,7 +1079,6 @@ class VariantSelects extends HTMLElement {
     if (selectedEditionType) {
       setTimeout(function(){
         const editionTypeText = selectedEditionType.querySelector('.edition-type-note')?.innerHTML;
-        console.log(editionNote);
         if(editionTypeText){
           editionPrint.forEach(note => {
             note.innerHTML = editionTypeText;  
