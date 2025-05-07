@@ -413,7 +413,6 @@
   {% endif %}
 
   {%- for value in option.values -%}
-    {% assign has_button = false %}
     {%- liquid
       assign value_downcased = value | downcase
       assign option_disabled = true
@@ -811,7 +810,7 @@
           endunless
         endunless
       -%}
-      
+      {{print_only_variant.title}}
       <div
         class="input-label-wrap print-size"
         data-value-type="print-size"
