@@ -1027,7 +1027,7 @@
                                           endif
                                       -%}
 
-
+                                    {% endfor %}
 
 
 
@@ -1036,8 +1036,7 @@
                                           <p>{{ drawer_edition_variant.title }} has a {{ drawer_edition_variant.metafields.editions.editionType }} Edition Availability of {{ drawer_edition_variant.metafields.editions.editionCount }}</p>
                                         </div>
                                       {% endif %}
-                                      {% assign current_variant = variant %}
-                                    {% endfor %}
+                                    
                                   </div>
                                 </div>
                                 <div class="size-and-more-detail-edition-description">
