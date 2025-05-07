@@ -1015,6 +1015,7 @@
                                     {% assign current_option_size = null %}
                                     {% if product.options.size > 2 %}
                                       {% for variant in product.variants %}
+                                        {% assign drawer_edition_variant = variant %}
 
                                         {% if variant.option1 contains 'Premium Archival' and variant.option2 contains 'Black Anti-Glare' and variant.option3 != current_option_size %}
                                         
@@ -1029,6 +1030,7 @@
                                       {% endfor %}
                                     {% else %}
                                       {% for variant in product.variants %}
+                                        {% assign drawer_edition_variant = variant %}
                                         {% if drawer_edition_variant.metafields.editions.editionCount and drawer_edition_variant.metafields.editions.editionType %}
                                           <div>
                                             <p>Size {{ drawer_edition_variant.option1 }} has a {{ drawer_edition_variant.metafields.editions.editionType }} Edition Availability of {{ drawer_edition_variant.metafields.editions.editionCount }}</p>
