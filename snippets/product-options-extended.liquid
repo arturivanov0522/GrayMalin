@@ -860,21 +860,9 @@
               {% endif %} {% endcomment %}
               
               {% if print_only_variant.metafields.editions.editionCount %}
-                {% if print_only_variant.metafields.editions.editionType == 'Second' %}
-                  {% render 'icon-star' %}
-                  <span class="edition-note"><span class="edition-type-note">{{print_only_variant.metafields.editions.editionType}} Edition Print</span>{{ print_only_variant.metafields.editions.editionCount }}</span>
-                  {% assign has_second_content = true %}
-                {% else %}
-                  {% render 'icon-star' %}
-                  <span class="edition-note"><span class="edition-type-note">{{print_only_variant.metafields.editions.editionType}} Edition Print</span>{{ print_only_variant.metafields.editions.editionCount }}</span>
-                  {% assign has_second_content = true %}
-                {% endif %}
-              {% else %}
-                {% if print_only_variant.metafields.editions.editionType and print_only_variant.metafields.editions.editionType == 'Second' %}
-                  {% render 'icon-star' %}
-                  <span class="edition-note"><span class="edition-type-note">{{print_only_variant.metafields.editions.editionType}} Edition Print</span>{{ print_only_variant.metafields.editions.editionCount }}</span>
-                  {% assign has_second_content = true %}
-                {% endif %}
+                {% render 'icon-star' %}
+                <span class="edition-note"><span class="edition-type-note">{{print_only_variant.metafields.editions.editionType}} Edition Print</span>{{ print_only_variant.metafields.editions.editionCount }}</span>
+                {% assign has_second_content = true %}
               {% endif %}
 
             </div>
