@@ -2120,6 +2120,10 @@ fieldset.product-form__input .custom-option-label {
     height: 100%;
     background: rgba(0,0,0,.2);
     z-index: 3;
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    transition: all .4s cubic-bezier(0.25, 0.46, 0.45, 0.94);    
   }
 
 }
