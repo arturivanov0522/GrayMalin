@@ -1066,7 +1066,7 @@
 
         assign value_downcased = value_downcased | handleize
         assign value_downcased2 = current_variant.option2 | handleize
-        assign value_downcased2 = value_downcased | append: value_downcased2
+        assign value_downcased2 = value_downcased | prepend: value_downcased2
 
         
       -%}
