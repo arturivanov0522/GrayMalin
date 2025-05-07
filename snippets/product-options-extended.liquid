@@ -728,9 +728,15 @@
             endif
           endcomment
 
-          if variant.option1 contains 'Premium Archival' and variant.option2 contains 'Black Anti-Glare' and variant.option3 == current_variant_current_option.option3
-            assign print_only_variant = variant
-          endif          
+          if has_3_options
+            if variant.option1 contains 'Premium Archival' and variant.option2 contains 'Black Anti-Glare' and variant.option3 == current_variant_current_option.option3
+              assign print_only_variant = variant
+            endif
+          else
+            if variant.option1 contains 'Print Only' or variant.option2 contains 'Print Only' or variant.option3 contains 'Print Only'
+              assign print_only_variant = variant
+            endif
+          endif
 
           if settings.enable_frame_default_selected
             if product.selected_variant == nil
@@ -798,9 +804,15 @@
               endif
               endcomment
 
-              if variant.option1 contains 'Premium Archival' and variant.option2 contains 'Black Anti-Glare' and variant.option3 == current_variant_current_option.option3
-                assign print_only_variant = variant
-              endif              
+              if has_3_options
+                if variant.option1 contains 'Premium Archival' and variant.option2 contains 'Black Anti-Glare' and variant.option3 == current_variant_current_option.option3
+                  assign print_only_variant = variant
+                endif
+              else 
+                if variant.option1 contains 'Print Only' or variant.option2 contains 'Print Only' or variant.option3 contains 'Print Only'
+                  assign print_only_variant = variant
+                endif
+              endif
 
               if variant.option1 == option_val1 and variant.option2 == option_val2 and variant.option3 == option_val3
                 assign glare_variant = variant
