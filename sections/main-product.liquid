@@ -1009,6 +1009,7 @@
                                     <img src="{{ section.edition_image |  img_url: 'master' }}" width="" height="" alt="">
                                   </div>
                                 {% endif %}
+
                                 {% assign has_any_editions = false %}
                                 {% if product.options.size > 2 %}
                                   {% assign current_option_size = null %}
@@ -1059,6 +1060,7 @@
                                     </div>
                                   </div>
                                 {% endif %}
+                                
                                 <div class="size-and-more-detail-edition-description">
                                   {{ section.edition_description |  metafield_tag }}
                                 </div>
