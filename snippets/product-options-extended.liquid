@@ -709,11 +709,13 @@
         assign anti_glare_variant = false
         assign glare_variant = false
 
+        assign small_count = null
+        assign xl_count = null
+
         for variant in product.variants
           assign option_val1 = current_variant.option1
           assign option_val2 = current_variant.option2
           assign option_val3 = current_variant.option3
-          assign print_only_variant = null 
 
           case print_size_option_position
             when 1
@@ -730,7 +732,7 @@
             endif
           endcomment
 
-          if variant.option1 contains 'Premium Archival' and variant.option2 contains 'Black Anti-Glare' and print_only_variant == null
+          if variant.option1 contains 'Premium Archival' and variant.option2 contains 'Black Anti-Glare'
             assign print_only_variant = variant
           endif          
 
