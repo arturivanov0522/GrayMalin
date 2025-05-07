@@ -855,7 +855,7 @@
                 {% endif %}
               {% endif %} {% endcomment %}
 
-
+              {{ print_only_variant.title }}
               {% if print_only_variant.metafields.editions.editionCount %}
                 {% if print_only_variant.metafields.editions.editionType == 'Second' %}
                   {% render 'icon-star' %}
