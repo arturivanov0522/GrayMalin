@@ -1109,6 +1109,8 @@
 
     {% assign footer_print_only_variant = product.selected_or_first_available_variant %}
 
+    {{ footer_print_only_variant.metafields.editions }}
+
     <div class="input-label-wrap selection-footer">
       <div class="flex">
         <div class="size-more-button-wrap">
