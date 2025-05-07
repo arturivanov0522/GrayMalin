@@ -1015,8 +1015,8 @@
                                     {% assign current_variant = null %}
                                     {% assign current_variant = product.selected_or_first_available_variant %}
                                     {% for variant in product.variants %}
-                                        opt 3: {{ variant.option3}}
-                                        current: {{ current_variant }}
+                                        <div>opt 3: {{ variant.option3}}</div>
+                                        <div>current: {{ current_variant }}</div>
                                       {%- liquid
                                           if has_3_options
                                             if variant.option1 contains 'Premium Archival' and variant.option2 contains 'Black Anti-Glare' and variant.option3 != current_variant
