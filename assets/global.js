@@ -1062,6 +1062,8 @@ class VariantSelects extends HTMLElement {
     console.log('debug this', this);
     this.updateSelectedOptionValue();
 
+    if(!this.currentVariant) return false;
+    
     const currentVariantName = this.currentVariant.option1;
 
     // Begin: The following code is responsible for setting the scroll position of Frames & Sizes panel to the image that correlates to the size user currently has selected.
