@@ -1144,7 +1144,7 @@ class VariantSelects extends HTMLElement {
     }
 
     console.log('hello');
-    console.log(this.currentVariant)
+    console.log(this.currentVariant.option1)
       
     
   }
