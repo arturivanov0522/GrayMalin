@@ -1060,9 +1060,7 @@ class VariantSelects extends HTMLElement {
     console.log('debug this', this);
     this.updateSelectedOptionValue();
 
-    const currentVariantName = this.currentVariant ? this.currentVariant.option1 : null;
-
-    if(!this.currentVariant) return false;
+    const currentVariantName = this.currentVariant.option1;
 
     // Begin: The following code is responsible for setting the scroll position of Frames & Sizes panel to the image that correlates to the size user currently has selected.
     const currentSizeSelected = 'size-'+currentVariantName;
@@ -1092,11 +1090,15 @@ class VariantSelects extends HTMLElement {
 
     // Begin: Manage the Edition Type in the size select dropdown
     const sizeOptions = this.querySelectorAll('.input-label-wrap.print-size');
+
     const editionPrint = this.querySelector('.selection-footer .edition-note');
     const editionPrintDrawer = this.querySelector('.upsell-variant-options .selection-footer .edition-note');
+
     const editionPrintWrap = this.querySelector('.selection-footer .edition-print');
     const editionPrintWrapDrawer = this.querySelector('.upsell-variant-options .selection-footer .edition-print');
+
     const antiGlareInput = this.querySelector('.option-glare input');
+
 
     let selectedEditionType = null;
 
@@ -1156,9 +1158,8 @@ class VariantSelects extends HTMLElement {
 
   updateSelectedOptionValue() {
     const optionLabel = this.querySelector('.option-label .option-title');
-    console.log(this.currentVariant);
-    const has3Options = this.currentVariant && this.currentVariant.option3 ? true : false;
-    if(this.currentVariant && optionLabel) {
+    const has3Options = this.currentVariant.option3 ? true : false;
+    if(optionLabel) {
       if(has3Options){
         //const frameStyleLabel = this.querySelector('.frame-style .option-title');
         const frameColorLabel = this.querySelector('.frame-color .option-title');
@@ -1281,8 +1282,7 @@ class VariantSelects extends HTMLElement {
     inputWrappers.forEach((option, index) => {
       if (index === 0) return;
       const optionInputs = [...option.querySelectorAll('input[type="radio"], option')];
-      const previousOptionSelectedAny = inputWrappers[index - 1].querySelector(':checked'); 
-      const previousOptionSelected = previousOptionSelectedAny ? previousOptionSelectedAny.value : null;
+      const previousOptionSelected = inputWrappers[index - 1].querySelector(':checked').value;
       const availableOptionInputsValue = selectedOptionOneVariants
         .filter((variant) => variant.available && variant[`option${index}`] === previousOptionSelected)
         .map((variantOption) => variantOption[`option${index + 1}`]);
@@ -1709,8 +1709,7 @@ class VariantRadios extends VariantSelects {
   updateOptions() {
     const fieldsets = Array.from(this.querySelectorAll('fieldset'));
     this.options = fieldsets.map((fieldset) => {
-      const checkedRadio = Array.from(fieldset.querySelectorAll('input')).find((radio) => radio.checked);
-      const checkVal = checkedRadio ? checkedRadio.value : undefined;
+      const checkVal = Array.from(fieldset.querySelectorAll('input')).find((radio) => radio.checked).value ? Array.from(fieldset.querySelectorAll('input')).find((radio) => radio.checked).value : null;
       const antiGlareDestination = document.getElementById(`anti-glare`);
       if (antiGlareDestination) {
         if (antiGlareDestination.hasAttribute('checked')) {
