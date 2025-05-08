@@ -1055,6 +1055,7 @@ class VariantSelects extends HTMLElement {
     this.updatePickupAvailability();
     this.removeErrorMessage();
     this.updateVariantStatuses();
+    console.log('hello')
 
     console.log('debug variant', this.currentVariant);
     console.log('debug this', this);
