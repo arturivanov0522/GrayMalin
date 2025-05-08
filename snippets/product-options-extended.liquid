@@ -1070,6 +1070,8 @@
         assign url = value_downcased2 | append: '-hor-v1.webp'  
 
       -%}
+
+      {{value_downcased}}
       <div class="input-label-wrap">
         <input
           data-url="{{ url | asset_url }}"
