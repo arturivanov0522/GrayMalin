@@ -1029,34 +1029,28 @@
 
       {%- liquid
         assign value_downcased = value | handleize
+        assign value_downcased = value_downcased | replace: ' anti-glare', ''
+
         if value_downcased == 'print only'
           assign value_downcased = 'no'
         endif
 
-        assign value_downcased_color = current_variant.option2 | handleize | append: '-'
-
-        comment
-        assign value_downcased2 = current_variant.option2 | handleize | append: '-'
-        assign value_downcased2 = value_downcased | prepend: value_downcased2
-
         if value_downcased == 'shadow-box'
-          assign url = url
-        elsif value_downcased == 'premium-archival'
-          assign url = value_downcased2 | append: '-hor-v1.webp'
+          assign value_downcased_color = current_variant.option2 | handleize | append: '-'
+          assign value_downcased_combined = value_downcased | prepend: value_downcased_color
+          assign url = value_downcased_combined
+        else
+          assign url = value_downcased_color | append: '-hor-v1.webp'
         endif
 
-        
-        assign value_downcased = value_downcased | replace: ' anti-glare', ''
-        assign swatch_class = value_downcased | append: '-frame'
-        endcomment
 
         if is_vertical
-          assign url = value_downcased | append: '-vert-v1.webp'
-          assign url_ns = value_downcased | append: '-vert-ns-v1.webp'
+          assign url = url | append: '-vert-v1.webp'
+          assign url_ns = url | append: '-vert-ns-v1.webp'
 
           if value_downcased == 'no'
-            assign url = value_downcased | append: '-frame-vert-v1.webp'
-            assign url_ns = value_downcased | append: '-frame-vert-ns-v1.webp'
+            assign url = url | append: '-frame-vert-v1.webp'
+            assign url_ns = url | append: '-frame-vert-ns-v1.webp'
           endif
 
           if is_private
@@ -1064,12 +1058,12 @@
             assign url_ns = 'private-' | append: url_ns
           endif
         else
-          assign url = value_downcased | append: '-hor-v1.webp'
-          assign url_ns = value_downcased | append: '-hor-ns-v1.webp'
+          assign url = url | append: '-hor-v1.webp'
+          assign url_ns = url | append: '-hor-ns-v1.webp'
 
           if value_downcased == 'no'
-            assign url = value_downcased | append: '-frame-hor-v1.webp'
-            assign url_ns = value_downcased | append: '-frame-hor-ns-v1.webp'
+            assign url = url | append: '-frame-hor-v1.webp'
+            assign url_ns = url | append: '-frame-hor-ns-v1.webp'
           endif
 
           if is_private
@@ -1080,6 +1074,8 @@
 
 
       -%}
+
+      {{url}}
 
       <div class="input-label-wrap">
         <input
