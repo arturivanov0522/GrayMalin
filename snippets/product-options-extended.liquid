@@ -828,9 +828,7 @@
           name="{{ option.name }}"
           value="{{ value | escape }}"
           form="{{ product_form_id }}"
-          {% if option.selected_value == value %}
-            
-          {% endif %}
+          {% if option.selected_value == value %}{% endif %}
           {% if option_disabled %}
             class="disabled"
           {% endif %}
