@@ -1711,7 +1711,7 @@ class VariantRadios extends VariantSelects {
   updateOptions() {
     const fieldsets = Array.from(this.querySelectorAll('fieldset'));
     this.options = fieldsets.map((fieldset) => {
-      const checkedRadio = Array.from(fieldset.querySelectorAll('input')).find((radio) => radio.checked).value;
+      const checkedRadio = Array.from(fieldset.querySelectorAll('input')).find((radio) => radio.checked);
       const checkVal = checkedRadio ? checkedRadio.value : undefined;
       const antiGlareDestination = document.getElementById(`anti-glare`);
       if (antiGlareDestination) {
