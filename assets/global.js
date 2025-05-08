@@ -1446,27 +1446,27 @@ class VariantSelects extends HTMLElement {
         //   }
         // }
 
-        if(this.dataset.section === 'cart-drawer') {
-          const antiGlareDestination = document.getElementById(`anti-glare-cart-drawer`);
-          const antiGlareSource = html.getElementById(`anti-glare-cart-drawer`);
-          if (antiGlareSource && antiGlareDestination) {
-            if (antiGlareSource.hasAttribute('disabled'))
-              antiGlareDestination.setAttribute('disabled', "true");
-            else
-              antiGlareDestination.removeAttribute('disabled');
+        // if(this.dataset.section === 'cart-drawer') {
+        //   const antiGlareDestination = document.getElementById(`anti-glare-cart-drawer`);
+        //   const antiGlareSource = html.getElementById(`anti-glare-cart-drawer`);
+        //   if (antiGlareSource && antiGlareDestination) {
+        //     if (antiGlareSource.hasAttribute('disabled'))
+        //       antiGlareDestination.setAttribute('disabled', "true");
+        //     else
+        //       antiGlareDestination.removeAttribute('disabled');
 
-            if (antiGlareSource.hasAttribute('checked')) {
-              antiGlareDestination.setAttribute('checked', "true");
-              $('#anti-glare-cart-drawer').attr('checked', "true");
-              $('#anti-glare-cart-drawer').prop('checked', true);
+        //     if (antiGlareSource.hasAttribute('checked')) {
+        //       antiGlareDestination.setAttribute('checked', "true");
+        //       $('#anti-glare-cart-drawer').attr('checked', "true");
+        //       $('#anti-glare-cart-drawer').prop('checked', true);
               
-            } else {
-              antiGlareDestination.removeAttribute('checked');
-              $('#anti-glare-cart-drawer').removeAttr('checked');
-              $('#anti-glare-cart-drawer').prop('checked', false);
-            }
-          }
-        }
+        //     } else {
+        //       antiGlareDestination.removeAttribute('checked');
+        //       $('#anti-glare-cart-drawer').removeAttr('checked');
+        //       $('#anti-glare-cart-drawer').prop('checked', false);
+        //     }
+        //   }
+        // }
 
         const noFramePriceDestination = document.querySelector(`[data-section="${ this.dataset.section }"] #no_frame_price`);
         const noFramePriceSource = html.getElementById('no_frame_price');
