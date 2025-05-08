@@ -1131,7 +1131,7 @@ class VariantSelects extends HTMLElement {
     
     if(this.currentVariant.title.includes('Shadow Box')){
       if(!antiGlareInput.checked){
-        antiGlareInput.setAttribute('disabled', 'true');
+        //antiGlareInput.setAttribute('disabled', 'true');
       }
       //antiGlareInput.removeAttribute('checked');
       //antiGlareInput.prop('checked', false);
