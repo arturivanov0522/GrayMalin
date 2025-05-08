@@ -1033,8 +1033,9 @@
           assign value_downcased = 'no'
         endif
 
-        comment
         assign value_downcased = value_downcased | handleize
+
+        comment
         assign value_downcased2 = current_variant.option2 | handleize | append: '-'
         assign value_downcased2 = value_downcased | prepend: value_downcased2
 
