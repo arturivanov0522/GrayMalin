@@ -1149,7 +1149,7 @@ class VariantSelects extends HTMLElement {
       colorOptions.forEach(swatch => {
         const swatch_input = swatch.querySelector('input');
         const swatch_img_url = swatch_input.getAttribute('data-url');
-        const input = "swatch_img_url"; // or any string
+        const input = swatch_img_url; // or any string
         const insertText = "shadow-box";
         const insertAfter = "/assets/";
         const index = input.indexOf(insertAfter);
