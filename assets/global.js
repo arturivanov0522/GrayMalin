@@ -1120,6 +1120,7 @@ class VariantSelects extends HTMLElement {
     }
     // End: Manage the Edition Type in the size select dropdown
 
+    console.log(this.currentVariant)
   }
 
   updateColorSwatchSelectionAbility() {
