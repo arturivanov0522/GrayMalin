@@ -1170,7 +1170,7 @@ class VariantSelects extends HTMLElement {
     if(optionLabel) {
       if(has3Options){
         //const frameStyleLabel = this.querySelector('.frame-style .option-title');
-        const frameColorLabel = this.querySelector('.frame-color .option-title');
+        const frameColorLabel = this.querySelector('.frame-color .option-title .option-title-text');
         //frameStyleLabel.innerHTML = this.currentVariant.option1;
         frameColorLabel.innerHTML = this.currentVariant.option2;
       } else {
