@@ -1063,7 +1063,7 @@ class VariantSelects extends HTMLElement {
     this.updateSelectedOptionValue();
 
     if(!this.currentVariant) return false;
-    
+
     const currentVariantName = this.currentVariant.option1;
 
     // Begin: The following code is responsible for setting the scroll position of Frames & Sizes panel to the image that correlates to the size user currently has selected.
@@ -1717,7 +1717,9 @@ class VariantRadios extends VariantSelects {
     const fieldsets = Array.from(this.querySelectorAll('fieldset'));
     this.options = fieldsets.map((fieldset) => {
       const checkValRadio = Array.from(fieldset.querySelectorAll('input')).find((radio) => radio.checked);
+      console.log(checkValRadio);
       const checkVal = checkValRadio ? checkValRadio.value : null;
+      console.log(checkVal);
       const antiGlareDestination = document.getElementById(`anti-glare`);
       if (antiGlareDestination) {
         if (antiGlareDestination.hasAttribute('checked')) {
