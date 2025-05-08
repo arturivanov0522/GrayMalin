@@ -1043,9 +1043,10 @@
           assign url = value_downcased2 | append: '-hor-v1.webp'
         endif
 
-
+        comment
         assign value_downcased = value_downcased | replace: ' anti-glare', ''
         assign swatch_class = value_downcased | append: '-frame'
+        endcomment
 
         if is_vertical
           assign url = value_downcased | append: '-vert-v1.webp'
