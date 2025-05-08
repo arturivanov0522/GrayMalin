@@ -968,6 +968,7 @@ class VariantSelects extends HTMLElement {
     this.updateVariantDisplayProperty();
     this.clickOnSizeOption(custom_dropdown, custom_dropdown_triggers);
     const bodyOverlay = document.getElementById('body-overlay');
+    const body = document.querySelector('body');
 
     // Custom select dropdowns
     custom_dropdown_triggers.forEach(dropdownTrigger => {
@@ -976,10 +977,12 @@ class VariantSelects extends HTMLElement {
         if(custom_dropdown.classList.contains('active')){
           custom_dropdown.classList.remove('active')
           bodyOverlay.classList.remove('show');
+          body.classList.remove('no-scroll');
         } else {
           bodyOverlay
           custom_dropdown.classList.add('active');
           bodyOverlay.classList.add('show');
+          body.classList.add('no-scroll');
         }  
       });      
     });
