@@ -1426,25 +1426,25 @@ class VariantSelects extends HTMLElement {
           glarePriceDestination.classList.toggle('hidden', glarePriceSource.classList.contains('hidden'));
         }
 
-        const antiGlareDestination = document.getElementById(`anti-glare`);
-        const antiGlareSource = html.getElementById(`anti-glare`);
-        if (antiGlareSource && antiGlareDestination) {
-          if (antiGlareSource.hasAttribute('disabled'))
-            antiGlareDestination.setAttribute('disabled', "true");
-          else
-            antiGlareDestination.removeAttribute('disabled');
+        // const antiGlareDestination = document.getElementById(`anti-glare`);
+        // const antiGlareSource = html.getElementById(`anti-glare`);
+        // if (antiGlareSource && antiGlareDestination) {
+        //   if (antiGlareSource.hasAttribute('disabled'))
+        //     antiGlareDestination.setAttribute('disabled', "true");
+        //   else
+        //     antiGlareDestination.removeAttribute('disabled');
 
-          if (antiGlareSource.hasAttribute('checked')) {
-            antiGlareDestination.setAttribute('checked', "true");
-            $('#anti-glare').attr('checked', "true");
-            $('#anti-glare').prop('checked', true);
+        //   if (antiGlareSource.hasAttribute('checked')) {
+        //     antiGlareDestination.setAttribute('checked', "true");
+        //     $('#anti-glare').attr('checked', "true");
+        //     $('#anti-glare').prop('checked', true);
             
-          } else {
-            antiGlareDestination.removeAttribute('checked');
-            $('#anti-glare').removeAttr('checked');
-            $('#anti-glare').prop('checked', false);
-          }
-        }
+        //   } else {
+        //     antiGlareDestination.removeAttribute('checked');
+        //     $('#anti-glare').removeAttr('checked');
+        //     $('#anti-glare').prop('checked', false);
+        //   }
+        // }
 
         if(this.dataset.section === 'cart-drawer') {
           const antiGlareDestination = document.getElementById(`anti-glare-cart-drawer`);
