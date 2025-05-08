@@ -1029,6 +1029,7 @@
 
       {%- liquid
         assign value_downcased = value | handleize
+        assign value_downcased_color = current_variant.option2 | handleize | append: '-'
         assign value_downcased = value_downcased | replace: ' anti-glare', ''
 
         if value_downcased == 'print only'
@@ -1036,7 +1037,6 @@
         endif
 
         if value_downcased == 'shadow-box'
-          assign value_downcased_color = current_variant.option2 | handleize | append: '-'
           assign value_downcased_combined = value_downcased | prepend: value_downcased_color
           assign url = value_downcased_combined
         else
