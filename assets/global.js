@@ -1281,7 +1281,8 @@ class VariantSelects extends HTMLElement {
     inputWrappers.forEach((option, index) => {
       if (index === 0) return;
       const optionInputs = [...option.querySelectorAll('input[type="radio"], option')];
-      const previousOptionSelected = inputWrappers[index - 1].querySelector(':checked').value;
+      const previousOptionSelectedAny = inputWrappers[index - 1].querySelector(':checked'); 
+      const previousOptionSelected = previousOptionSelectedAny ? previousOptionSelectedAny.value : null;
       const availableOptionInputsValue = selectedOptionOneVariants
         .filter((variant) => variant.available && variant[`option${index}`] === previousOptionSelected)
         .map((variantOption) => variantOption[`option${index + 1}`]);
