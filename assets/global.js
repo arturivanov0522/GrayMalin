@@ -969,7 +969,7 @@ class VariantSelects extends HTMLElement {
 
     this.addEventListener('change', this.onVariantChange);        
     this.updateVariantDisplayProperty();
-    this.clickOnSizeOption(custom_dropdown, custom_dropdown_triggers);
+    this.clickOnSizeOption(custom_dropdown, custom_dropdown_triggers, this.onVariantChange);
 
     // Custom select dropdowns
     custom_dropdown_triggers.forEach(dropdownTrigger => {
@@ -999,13 +999,15 @@ class VariantSelects extends HTMLElement {
 
   }
 
-  clickOnSizeOption(dropdown, dropdown_header) {
+  clickOnSizeOption(dropdown, dropdown_header, variantChange) {
     const bodyOverlay = document.getElementById('body-overlay');
     const sizeOptions = this.querySelectorAll('.input-label-wrap');
     const selector_footer = this.querySelector('.selection-footer .edition-note');
     const selector_footer_drawer = this.querySelector('.upsell-variant-options .selection-footer .edition-note');
     const editionPrintWrap = this.querySelector('.selection-footer .edition-print');
     const editionPrintWrapDrawer = this.querySelector('.upsell-variant-options .selection-footer .edition-print');
+
+    console.log(variantChange);
 
     sizeOptions.forEach(option => {
       option.addEventListener('click', function () {
@@ -1017,6 +1019,8 @@ class VariantSelects extends HTMLElement {
         const formId = this.getAttribute('data-add-to-cart-form');
         const addToCartButton = document.getElementById(formId);
         const currentSection = this.dataset.section;
+
+
 
         if(currentSection == 'cart-drawer'){
           selector_footer_drawer.innerHTML = '';
