@@ -1143,6 +1143,7 @@ class VariantSelects extends HTMLElement {
       antiGlareInput.removeAttribute('disabled');
     }
 
+    console.log('hello');
     console.log(this.currentVariant)
       
     
