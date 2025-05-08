@@ -1069,10 +1069,7 @@
         assign value_downcased2 = value_downcased | prepend: value_downcased2
         assign url = value_downcased2 | append: '-hor-v1.webp'  
 
-        
       -%}
-
-
       <div class="input-label-wrap">
         <input
           data-url="{{ url | asset_url }}"
@@ -1128,7 +1125,7 @@
     assign footer_print_only_variant = current_variant
     if has_3_options
       for variant in product.variants
-        if variant.option1 contains 'No Frame' and variant.option2 contains 'White' and variant.option3 == current_variant.option3
+        if variant.option1 contains 'Premium Archival' and variant.option2 contains 'White' and variant.option3 == current_variant.option3
           assign footer_print_only_variant = variant
         endif
       endfor
