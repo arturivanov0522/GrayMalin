@@ -1161,7 +1161,7 @@ class VariantSelects extends HTMLElement {
         }
         
         swatch_input.setAttribute('data-url', '');
-        swatch_input.addAttribute('data-url', result);
+        swatch_input.setAttribute('data-url', result);
 
 
         //console.log(swatch_img_url);
