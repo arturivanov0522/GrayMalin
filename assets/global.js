@@ -1100,6 +1100,7 @@ class VariantSelects extends HTMLElement {
     const editionPrintWrap = this.querySelector('.selection-footer .edition-print');
     const editionPrintWrapDrawer = this.querySelector('.upsell-variant-options .selection-footer .edition-print');
     const antiGlareInput = this.querySelector('.option-glare input');
+    const onlyPA = this.querySelector('.only-pa');
 
     let selectedEditionType = null;
 
@@ -1136,9 +1137,9 @@ class VariantSelects extends HTMLElement {
         //this.toggleAddButton(true, '', true);
       }
       if(this.currentVariant.option2.includes('Blue') || this.currentVariant.option2.includes('Natural')){
-        this.querySelector('.only-pa').classList.add('show');
+        onlyPA.classList.add('show');
       } else {
-        this.querySelector('.only-pa').classList.remove('show');
+        onlyPA.classList.remove('show');
       }
       //antiGlareInput.removeAttribute('checked');
       //antiGlareInput.prop('checked', false);
