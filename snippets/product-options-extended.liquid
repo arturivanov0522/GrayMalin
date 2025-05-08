@@ -1028,12 +1028,12 @@
     {% else %}
 
       {%- liquid
-        assign value_downcased = value | downcase
+        assign value_downcased = value | handleize
         if value_downcased == 'print only'
           assign value_downcased = 'no'
         endif
 
-        assign value_downcased = value_downcased | handleize
+        assign value_downcased_color = current_variant.option2 | handleize | append: '-'
 
         comment
         assign value_downcased2 = current_variant.option2 | handleize | append: '-'
@@ -1082,6 +1082,7 @@
       -%}
 
       {{value_downcased}}
+      {{value_downcased_color}}
 
       <div class="input-label-wrap">
         <input
