@@ -1135,6 +1135,9 @@ class VariantSelects extends HTMLElement {
         antiGlareInput.setAttribute('disabled', 'true');
         //this.toggleAddButton(true, '', true);
       }
+      console.log(this.currentVariant.option1)
+      console.log(this.currentVariant.option2)
+      console.log(this.currentVariant.option3)
       //antiGlareInput.removeAttribute('checked');
       //antiGlareInput.prop('checked', false);
     } else {
