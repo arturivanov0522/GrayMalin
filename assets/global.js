@@ -962,13 +962,14 @@ customElements.define('slideshow-component', SlideshowComponent);
 class VariantSelects extends HTMLElement {
   constructor() {
     super();
+    const body = document.querySelector('body');
+    const bodyOverlay = document.getElementById('body-overlay');
     const custom_dropdown = this.querySelector('.custom-select-dropdown');
     const custom_dropdown_triggers = this.querySelectorAll('.custom-select-dropdown-header');
+
     this.addEventListener('change', this.onVariantChange);        
     this.updateVariantDisplayProperty();
     this.clickOnSizeOption(custom_dropdown, custom_dropdown_triggers);
-    const bodyOverlay = document.getElementById('body-overlay');
-    const body = document.querySelector('body');
 
     // Custom select dropdowns
     custom_dropdown_triggers.forEach(dropdownTrigger => {
@@ -992,6 +993,7 @@ class VariantSelects extends HTMLElement {
       if (!custom_dropdown.contains(event.target) && !custom_dropdown.matches(':hover')) {
         custom_dropdown.classList.remove('active');
         bodyOverlay.classList.remove('show');
+        body.classList.remove('no-scroll');
       }
     });    
 
@@ -1038,7 +1040,6 @@ class VariantSelects extends HTMLElement {
             } else {
               editionPrintWrap.style.display = 'flex';
             }
-            
           }
         }
 
