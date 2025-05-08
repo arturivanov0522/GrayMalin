@@ -1144,28 +1144,37 @@ class VariantSelects extends HTMLElement {
       antiGlareInput.removeAttribute('disabled');
     }
 
-    
-    if(this.currentVariant.option1 == 'Premium Archival'){
+    if (this.currentVariant.option1 === 'Shadow Box') {
       colorOptions.forEach(swatch => {
         const swatch_input = swatch.querySelector('input');
-        const swatch_img_url = swatch_input.getAttribute('data-url');
-        const input = swatch_img_url; // or any string
-        const insertText = "premium-archival-";
+        let swatch_img_url = swatch_input.getAttribute('data-url');
+        const insertText = "shadow-box-";
         const insertAfter = "/assets/";
-        const index = input.indexOf(insertAfter);
-        
-        let result = input;
+    
+        // Remove any existing prefix (defensive)
+        const prefixRegex = new RegExp(`(${insertAfter})(?:${insertText})?`);
+        swatch_img_url = swatch_img_url.replace(prefixRegex, `$1`);
+    
+        // Insert the shadow-box- prefix
+        const index = swatch_img_url.indexOf(insertAfter);
         if (index !== -1) {
           const insertPos = index + insertAfter.length;
-          result = input.slice(0, insertPos) + insertText + input.slice(insertPos);
+          const result = swatch_img_url.slice(0, insertPos) + insertText + swatch_img_url.slice(insertPos);
+          swatch_input.setAttribute('data-url', result);
         }
-        
-        swatch_input.setAttribute('data-url', '');
-        swatch_input.setAttribute('data-url', result);
-
-
-        //console.log(swatch_img_url);
-      })
+      });
+    
+    } else if (this.currentVariant.option1 === 'Premium Archival') {
+      colorOptions.forEach(swatch => {
+        const swatch_input = swatch.querySelector('input');
+        let swatch_img_url = swatch_input.getAttribute('data-url');
+    
+        // Remove only the 'shadow-box-' substring if present after /assets/
+        const cleanupRegex = new RegExp(`(/assets/)shadow-box-`);
+        const cleanedUrl = swatch_img_url.replace(cleanupRegex, '$1');
+    
+        swatch_input.setAttribute('data-url', cleanedUrl);
+      });
     }
       
     
