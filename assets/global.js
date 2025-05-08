@@ -1160,8 +1160,8 @@ class VariantSelects extends HTMLElement {
           result = input.slice(0, insertPos) + insertText + input.slice(insertPos);
         }
         
-        console.log(result);
-        swatch_input.removeAttribute('data-url').addAttribute('data-url', result);
+        swatch_input.removeAttribute('data-url')
+        swatch_input.addAttribute('data-url', result);
 
 
         //console.log(swatch_img_url);
