@@ -1176,7 +1176,7 @@ class VariantSelects extends HTMLElement {
         swatch_input.setAttribute('data-url', cleanedUrl);
       });
     }
-      
+
     
   }
 
