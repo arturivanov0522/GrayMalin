@@ -1055,7 +1055,6 @@ class VariantSelects extends HTMLElement {
     this.updatePickupAvailability();
     this.removeErrorMessage();
     this.updateVariantStatuses();
-    console.log('hello')
 
     console.log('debug variant', this.currentVariant);
     console.log('debug this', this);
@@ -1132,7 +1131,7 @@ class VariantSelects extends HTMLElement {
     
     if(this.currentVariant.title.includes('Shadow Box')){
       if(!antiGlareInput.checked){
-        //antiGlareInput.setAttribute('disabled', 'true');
+        antiGlareInput.setAttribute('disabled', 'true');
       }
       //antiGlareInput.removeAttribute('checked');
       //antiGlareInput.prop('checked', false);
