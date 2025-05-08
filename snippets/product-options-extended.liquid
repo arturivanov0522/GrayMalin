@@ -921,12 +921,12 @@
             assign url_ns = 'private-' | append: url_ns
           endif
         else
-          assign url = value_downcased | append: '-hor-v1.webp'
-          assign url_ns = value_downcased | append: '-hor-ns-v1.webp'
+          assign url = url | append: '-hor-v1.webp'
+          assign url_ns = url | append: '-hor-ns-v1.webp'
 
           if value_downcased == 'no'
-            assign url = value_downcased | append: '-frame-hor-v1.webp'
-            assign url_ns = value_downcased | append: '-frame-hor-ns-v1.webp'
+            assign url = url | append: '-frame-hor-v1.webp'
+            assign url_ns = url | append: '-frame-hor-ns-v1.webp'
           endif
 
           if is_private
@@ -1056,7 +1056,6 @@
         else
           assign url = value_downcased_color
         endif
-
 
         if is_vertical
           assign url = url | append: '-vert-v1.webp'
