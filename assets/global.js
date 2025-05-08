@@ -1023,8 +1023,6 @@ class VariantSelects extends HTMLElement {
         const addToCartButton = document.getElementById(formId);
         const currentSection = this.dataset.section;
 
-        if(valueName == 'Small') variantChange();
-
         if(currentSection == 'cart-drawer'){
           selector_footer_drawer.innerHTML = '';
           editionPrintWrapDrawer.style.display = 'none';
