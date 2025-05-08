@@ -1136,7 +1136,9 @@ class VariantSelects extends HTMLElement {
         //this.toggleAddButton(true, '', true);
       }
       if(this.currentVariant.option2.includes('Blue') || this.currentVariant.option2.includes('Natural')){
-        console.log('show the message')
+        this.querySelector('.only-pa').classList.add('show');
+      } else {
+        this.querySelector('.only-pa').classList.remove('show');
       }
       //antiGlareInput.removeAttribute('checked');
       //antiGlareInput.prop('checked', false);
