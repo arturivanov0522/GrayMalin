@@ -1120,7 +1120,7 @@ class VariantSelects extends HTMLElement {
     }
     // End: Manage the Edition Type in the size select dropdown
 
-    if(this.currentVariant.title.contains('Shadow Box')){
+    if(this.currentVariant.title.includes('Shadow Box')){
       console.log('has shadow')
     }
   }
