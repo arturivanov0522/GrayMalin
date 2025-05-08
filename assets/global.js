@@ -1120,9 +1120,11 @@ class VariantSelects extends HTMLElement {
     }
     // End: Manage the Edition Type in the size select dropdown
 
-    if(this.currentVariant.title.includes('Shadow Box')){
-      console.log('has shadow')
-    }
+    // If Shadow Box Frame is selected disable Anti Glare
+    console.log(this.dataset.section);
+    if(this.currentVariant.title.includes('Shadow Box')) console.log('has shadow')
+      
+    
   }
 
   updateColorSwatchSelectionAbility() {
