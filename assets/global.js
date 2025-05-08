@@ -1129,7 +1129,6 @@ class VariantSelects extends HTMLElement {
     // End: Manage the Edition Type in the size select dropdown
 
     // If Shadow Box Frame is selected disable Anti Glare
-    
     if(this.currentVariant.title.includes('Shadow Box')){
       if(!antiGlareInput.checked){
         antiGlareInput.setAttribute('disabled', 'true');
@@ -1140,11 +1139,11 @@ class VariantSelects extends HTMLElement {
       } else {
         onlyPA.classList.remove('show');
       }
-      //antiGlareInput.removeAttribute('checked');
-      //antiGlareInput.prop('checked', false);
     } else {
       antiGlareInput.removeAttribute('disabled');
     }
+
+    console.log(this.currentVariant)
       
     
   }
