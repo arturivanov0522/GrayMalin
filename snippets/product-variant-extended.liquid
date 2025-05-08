@@ -97,6 +97,7 @@
                   <span class="option-title">
                     {% if option.name == 'Frame Color' %}
                       {{ first_variant_option2.option2 }}
+                      {{current_variant.option1}}
                       {% if current_variant.option1 != 'Premium Archival' and current_variant.option2 contains 'Blue' or current_variant.option2 contains 'Natural' %}
                         <span class="only-pa">(Only available in Premium Archival)</span>
                       {% endif %}
