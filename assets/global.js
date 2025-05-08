@@ -1000,6 +1000,7 @@ class VariantSelects extends HTMLElement {
   }
 
   clickOnSizeOption(dropdown, dropdown_header) {
+    const bodyOverlay = document.getElementById('body-overlay');
     const sizeOptions = this.querySelectorAll('.input-label-wrap');
     const selector_footer = this.querySelector('.selection-footer .edition-note');
     const selector_footer_drawer = this.querySelector('.upsell-variant-options .selection-footer .edition-note');
