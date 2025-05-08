@@ -1062,6 +1062,8 @@ class VariantSelects extends HTMLElement {
 
     const currentVariantName = this.currentVariant ? this.currentVariant.option1 : null;
 
+    if(!this.currentVariant) return false;
+
     // Begin: The following code is responsible for setting the scroll position of Frames & Sizes panel to the image that correlates to the size user currently has selected.
     const currentSizeSelected = 'size-'+currentVariantName;
     const targetElement = document.getElementById(currentSizeSelected);
