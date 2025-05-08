@@ -1160,7 +1160,7 @@ class VariantSelects extends HTMLElement {
           result = input.slice(0, insertPos) + insertText + input.slice(insertPos);
         }
         
-        swatch_input.removeAttribute('data-url')
+        swatch_input.setAttribute('data-url', '');
         swatch_input.addAttribute('data-url', result);
 
 
