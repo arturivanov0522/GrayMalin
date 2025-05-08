@@ -890,7 +890,7 @@
       {%- liquid
         assign value_downcased = value | handleize
         assign value_downcased_frame = current_variant.option1 | handleize
-        assign value_downcased_color = current_variant.option2 | handleize
+        assign value_downcased_color = value_downcased | handleize
         assign value_downcased = value_downcased | replace: ' anti-glare', ''
 
         if value_downcased == 'print only'
@@ -944,6 +944,7 @@
           endif
         endfor
       -%}
+      {{ value_downcased_color }}
       
       <span class="{% if settings.enable_frame_default_selected %}set-order{% endif %} js-cb-framing-swatch-container {{ value | handleize }} {% if value contains 'Anti-Glare' %}anti-glare{% endif %}" data-framing_swatch="cb-framing-{{ value }}">
         <input
