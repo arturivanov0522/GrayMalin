@@ -1007,6 +1007,7 @@ class VariantSelects extends HTMLElement {
     const editionPrintWrap = this.querySelector('.selection-footer .edition-print');
     const editionPrintWrapDrawer = this.querySelector('.upsell-variant-options .selection-footer .edition-print');
 
+    console.log('here');
     console.log(variantChange);
 
     sizeOptions.forEach(option => {
