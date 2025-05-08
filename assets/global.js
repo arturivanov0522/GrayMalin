@@ -1146,7 +1146,11 @@ class VariantSelects extends HTMLElement {
 
     
     if(this.currentVariant.option1 == 'Premium Archival'){
-      console.log(colorOptions)
+      colorOptions.forEach(swatch => {
+        const swatch_input = swatch.querySelector('input');
+        let swatch_img_url = swatch_input.getAttribute('data-url');
+        console.log(swatch_img_url);
+      })
     }
       
     
