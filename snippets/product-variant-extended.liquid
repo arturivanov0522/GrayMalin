@@ -97,10 +97,7 @@
                   <span class="option-title">
                     {% if option.name == 'Frame Color' %}
                       {{ first_variant_option2.option2 }}
-                      {{current_variant.option1}}
-                      {% if product.selected_or_first_available_variant != 'Premium Archival' and product.selected_or_first_available_variant.option2 contains 'Blue' or product.selected_or_first_available_variant.option2 contains 'Natural' %}
-                        <span class="only-pa">(Only available in Premium Archival)</span>
-                      {% endif %}
+                      <span class="only-pa {% if product.selected_or_first_available_variant != 'Premium Archival' and product.selected_or_first_available_variant.option2 contains 'Blue' or product.selected_or_first_available_variant.option2 contains 'Natural' %}hide{% endif %}">(Only available in Premium Archival)</span>
                     {% elsif option.name == 'Print Size' %}
                       {{ product.selected_or_first_available_variant.option3 }}
                     {% endif %}
