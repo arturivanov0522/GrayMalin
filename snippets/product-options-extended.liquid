@@ -1033,6 +1033,17 @@
           assign value_downcased = 'no'
         endif
 
+        assign value_downcased = value_downcased | handleize
+        assign value_downcased2 = current_variant.option2 | handleize | append: '-'
+        assign value_downcased2 = value_downcased | prepend: value_downcased2
+
+        if value_downcased == 'shadow-box'
+          assign url = url
+        elsif value_downcased == 'premium-archival'
+          assign url = value_downcased2 | append: '-hor-v1.webp'
+        endif
+
+
         assign value_downcased = value_downcased | replace: ' anti-glare', ''
         assign swatch_class = value_downcased | append: '-frame'
 
@@ -1064,16 +1075,10 @@
           endif
         endif
 
-        assign value_downcased = value_downcased | handleize
-        assign value_downcased2 = current_variant.option2 | handleize | append: '-'
-        assign value_downcased2 = value_downcased | prepend: value_downcased2
 
-        if value_downcased == 'shadow-box'
-          assign url = url
-        elsif value_downcased == 'premium-archival'
-          assign url = value_downcased2 | append: '-hor-v1.webp'
-        endif
       -%}
+
+      {{value_downcased}}
 
       
       <div class="input-label-wrap">
