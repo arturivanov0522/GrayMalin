@@ -1091,6 +1091,8 @@ class VariantSelects extends HTMLElement {
     // Begin: Manage the Edition Type in the size select dropdown
     const sizeOptions = this.querySelectorAll('.input-label-wrap.print-size');
 
+    console.log(this.querySelector('.edition-note'));
+
     const editionPrint = this.querySelector('.selection-footer .edition-note');
     const editionPrintDrawer = this.querySelector('.upsell-variant-options .selection-footer .edition-note');
 
