@@ -1129,7 +1129,7 @@ class VariantSelects extends HTMLElement {
     // If Shadow Box Frame is selected disable Anti Glare
     
     if(this.currentVariant.title.includes('Shadow Box')){
-      antiGlareInput.setAttribute('disabled');
+      antiGlareInput.setAttribute('disabled', 'true');
     }
       
     
