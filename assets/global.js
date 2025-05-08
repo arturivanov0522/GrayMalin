@@ -1148,8 +1148,22 @@ class VariantSelects extends HTMLElement {
     if(this.currentVariant.option1 == 'Premium Archival'){
       colorOptions.forEach(swatch => {
         const swatch_input = swatch.querySelector('input');
-        let swatch_img_url = swatch_input.getAttribute('data-url');
-        console.log(swatch_img_url);
+        const swatch_img_url = swatch_input.getAttribute('data-url');
+        const input = "swatch_img_url"; // or any string
+        const insertText = "shadow-box";
+        const insertAfter = "/assets/";
+        const index = input.indexOf(insertAfter);
+        
+        let result = input;
+        if (index !== -1) {
+          const insertPos = index + insertAfter.length;
+          result = input.slice(0, insertPos) + insertText + input.slice(insertPos);
+        }
+        
+        console.log(result);
+
+
+        //console.log(swatch_img_url);
       })
     }
       
