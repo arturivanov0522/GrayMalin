@@ -1094,6 +1094,7 @@ class VariantSelects extends HTMLElement {
 
     // Begin: Manage the Edition Type in the size select dropdown
     const sizeOptions = this.querySelectorAll('.input-label-wrap.print-size');
+    const colorOptions = this.querySelectorAll('.color-swatch');
     const editionPrint = this.querySelector('.selection-footer .edition-note');
     const editionPrintDrawer = this.querySelector('.upsell-variant-options .selection-footer .edition-note');
     const editionPrintWrap = this.querySelector('.selection-footer .edition-print');
@@ -1143,8 +1144,10 @@ class VariantSelects extends HTMLElement {
       antiGlareInput.removeAttribute('disabled');
     }
 
-    console.log('hello');
-    console.log(this.currentVariant.option1)
+    
+    if(this.currentVariant.option1 == 'Premium Archival'){
+      console.log(colorOptions)
+    }
       
     
   }
