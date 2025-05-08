@@ -1029,7 +1029,7 @@
 
       {%- liquid
         assign value_downcased = value | handleize
-        assign value_downcased_color = current_variant.option2 | handleize
+        assign value_downcased_color = current_variant.option2 | handleize | prepend: '-'
         assign value_downcased = value_downcased | replace: ' anti-glare', ''
 
         if value_downcased == 'print only'
