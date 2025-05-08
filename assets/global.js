@@ -1093,6 +1093,10 @@ class VariantSelects extends HTMLElement {
     const editionPrintDrawer = this.querySelector('.upsell-variant-options .selection-footer .edition-note');
     const editionPrintWrap = this.querySelector('.selection-footer .edition-print');
     const editionPrintWrapDrawer = this.querySelector('.upsell-variant-options .selection-footer .edition-print');
+    const thisSectionAntiGlare = this.querySelector('.option-glare input');
+
+    console.log(thisSectionAntiGlare);
+    
     let selectedEditionType = null;
 
     sizeOptions.forEach(option => {
@@ -1121,8 +1125,14 @@ class VariantSelects extends HTMLElement {
     // End: Manage the Edition Type in the size select dropdown
 
     // If Shadow Box Frame is selected disable Anti Glare
-    console.log(this.dataset.section);
-    if(this.currentVariant.title.includes('Shadow Box')) console.log('has shadow')
+    
+    if(this.currentVariant.title.includes('Shadow Box')){
+      if(currentSection == 'cart-drawer'){
+
+      } else {
+
+      }
+    }
       
     
   }
