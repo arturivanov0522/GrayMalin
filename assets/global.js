@@ -1163,9 +1163,8 @@ class VariantSelects extends HTMLElement {
 
   updateSelectedOptionValue() {
     const optionLabel = this.querySelector('.option-label .option-title');
-    console.log(this.currentVariant)
-    const has3Options = this.currentVariant.option3 ? true : false;
-    if(optionLabel) {
+    const has3Options = this.currentVariant && this.currentVariant.option3 ? true : false;
+    if(this.currentVariant && optionLabel) {
       if(has3Options){
         //const frameStyleLabel = this.querySelector('.frame-style .option-title');
         const frameColorLabel = this.querySelector('.frame-color .option-title .option-title-text');
