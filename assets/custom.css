@@ -1976,6 +1976,17 @@ html {
   background-color: #f2f2f2;
 }
 
+.option-glare .input-block #anti-glare:disabled+label:after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate3d(-50%, -50%, 0);
+  width: 1px;
+  height: 100%;
+  background: black;
+}
+
 #anti-glare-cart-drawer:disabled+label {
   color: #b0b0b0;
   cursor: not-allowed;
