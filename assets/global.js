@@ -1140,7 +1140,6 @@ class VariantSelects extends HTMLElement {
         antiGlareInput.setAttribute('disabled', 'true');
         //this.toggleAddButton(true, '', true);
       }
-      console.log(this.currentVariant)
       if(this.currentVariant.option2.includes('Blue') || this.currentVariant.option2.includes('Natural')){
         onlyPA.classList.add('show');
       } else {
@@ -1148,6 +1147,7 @@ class VariantSelects extends HTMLElement {
       }
     } else {
       antiGlareInput.removeAttribute('disabled');
+      onlyPA.classList.remove('show');
     }
 
     if (this.currentVariant.option1 === 'Shadow Box') {
