@@ -1052,6 +1052,7 @@ class VariantSelects extends HTMLElement {
 
   onVariantChange() {    
     const currentSection = this.dataset.section;
+    const antiGlareInput = this.querySelector('.option-glare input');
     this.updateOptions();
     this.updateMasterId();
     this.toggleAddButton(true, '', false);
@@ -1062,8 +1063,6 @@ class VariantSelects extends HTMLElement {
     console.log('debug variant', this.currentVariant);
     console.log('debug this', this);
     this.updateSelectedOptionValue();
-
-    const antiGlareInput = this.querySelector('.option-glare input');
 
     //if(!this.currentVariant) return false;
 
