@@ -1946,7 +1946,7 @@ html {
   left: -20px;
 }
 
-.option-glare .input-block label:after {
+.option-glare .input-block label:before {
   width: 16px;
   height: 16px;
   border: 1px solid #2e5c7c;
@@ -1958,7 +1958,7 @@ html {
 }
 
 .option-glare .input-block label,
-.option-glare .input-block input+label:after {
+.option-glare .input-block input+label:before {
   cursor: pointer;
 }
 
@@ -1989,8 +1989,9 @@ html {
   left: 8px;
   transform: rotate(-45deg) translate3d(0, -50%, 0);
   transform-origin: 0 0;
-  opacity: 0;
+  opacity: 1;
   border: none;  
+  z-index: 1;
 }
 
 #anti-glare-cart-drawer:disabled+label {
