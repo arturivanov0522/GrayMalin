@@ -984,8 +984,8 @@ class VariantSelects extends HTMLElement {
           custom_dropdown.classList.add('active');
           if(window.innerWidth < 769){
             bodyOverlay.classList.add('show');
+            body.classList.add('no-scroll');
           }
-          body.classList.add('no-scroll');
         }  
       });      
     });
