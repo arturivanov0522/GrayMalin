@@ -97,6 +97,7 @@
                   <span class="option-title">
                     {% if option.name == 'Frame Color' %}
                       <span class="option-title-text">{{ first_variant_option2.option2 }}</span>
+                      {{current_variant}}
                       <span class="only-pa {% if product.selected_or_first_available_variant != 'Premium Archival' and product.selected_or_first_available_variant.option2 contains 'Blue' or product.selected_or_first_available_variant.option2 contains 'Natural' %}show{% endif %}">(Only available in Premium Archival)</span>
                     {% elsif option.name == 'Print Size' %}
                       {{ product.selected_or_first_available_variant.option3 }}
