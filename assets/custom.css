@@ -1902,7 +1902,6 @@ html {
 
 .option-glare {
   display: flex;
-  justify-content: space-between;
   align-items: center;
   font-weight: 600;
   font-size: 12px;
@@ -1918,12 +1917,7 @@ html {
   text-align: right;
   font-weight: 450;
   -webkit-font-smoothing: antialiased;
-}
-
-@media (max-width: 768px) {
-  .option-glare .glare-price {
-    margin-left: 10px;
-  }
+  margin-left: 10px;
 }
 
 .anti-glare-title {
