@@ -1064,6 +1064,8 @@ class VariantSelects extends HTMLElement {
 
     //if(!this.currentVariant) return false;
 
+    console.log(this.currentVariant)
+
     const currentVariantName = this.currentVariant.option1;
 
     // Begin: The following code is responsible for setting the scroll position of Frames & Sizes panel to the image that correlates to the size user currently has selected.
@@ -1175,6 +1177,28 @@ class VariantSelects extends HTMLElement {
     
         swatch_input.setAttribute('data-url', cleanedUrl);
       });
+    }
+
+    if (this.currentVariant.option2 === 'Shadow Box') {
+      colorOptions.forEach(swatch => {
+        const swatch_input = swatch.querySelector('input');
+        let swatch_img_url = swatch_input.getAttribute('data-url');
+        const insertText = "shadow-box-";
+        const insertAfter = "/assets/";
+    
+        // Remove any existing prefix (defensive)
+        const prefixRegex = new RegExp(`(${insertAfter})(?:${insertText})?`);
+        swatch_img_url = swatch_img_url.replace(prefixRegex, `$1`);
+    
+        // Insert the shadow-box- prefix
+        const index = swatch_img_url.indexOf(insertAfter);
+        if (index !== -1) {
+          const insertPos = index + insertAfter.length;
+          const result = swatch_img_url.slice(0, insertPos) + insertText + swatch_img_url.slice(insertPos);
+          swatch_input.setAttribute('data-url', result);
+        }
+      });
+    
     }
 
     
