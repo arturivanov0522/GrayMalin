@@ -1053,6 +1053,15 @@ class VariantSelects extends HTMLElement {
   onVariantChange() {    
     const currentSection = this.dataset.section;
     const antiGlareInput = this.querySelector('.option-glare input');
+    const sizeOptions = this.querySelectorAll('.input-label-wrap.print-size');
+    const colorOptions = this.querySelectorAll('.color-swatch');
+    const editionPrint = this.querySelector('.selection-footer .edition-note');
+    const editionPrintDrawer = this.querySelector('.upsell-variant-options .selection-footer .edition-note');
+    const editionPrintWrap = this.querySelector('.selection-footer .edition-print');
+    const editionPrintWrapDrawer = this.querySelector('.upsell-variant-options .selection-footer .edition-print');
+    const onlyPA = this.querySelector('.only-pa');
+    const currentVariantName = this.currentVariant ? this.currentVariant.option1 : null;
+
     this.updateOptions();
     this.updateMasterId();
     this.toggleAddButton(true, '', false);
@@ -1066,7 +1075,7 @@ class VariantSelects extends HTMLElement {
 
     //if(!this.currentVariant) return false;
 
-    const currentVariantName = this.currentVariant ? this.currentVariant.option1 : null;
+    
 
     // Begin: The following code is responsible for setting the scroll position of Frames & Sizes panel to the image that correlates to the size user currently has selected.
     if(currentVariantName){
@@ -1097,14 +1106,7 @@ class VariantSelects extends HTMLElement {
     } 
 
     // Begin: Manage the Edition Type in the size select dropdown
-    const sizeOptions = this.querySelectorAll('.input-label-wrap.print-size');
-    const colorOptions = this.querySelectorAll('.color-swatch');
-    const editionPrint = this.querySelector('.selection-footer .edition-note');
-    const editionPrintDrawer = this.querySelector('.upsell-variant-options .selection-footer .edition-note');
-    const editionPrintWrap = this.querySelector('.selection-footer .edition-print');
-    const editionPrintWrapDrawer = this.querySelector('.upsell-variant-options .selection-footer .edition-print');
-    
-    const onlyPA = this.querySelector('.only-pa');
+
 
     let selectedEditionType = null;
 
