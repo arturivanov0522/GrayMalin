@@ -83,6 +83,8 @@
           {%- elsif option.name == 'Tray Size' -%}
             {%- assign opt_name = 'Choose Tray Size' -%}
           {% endif %}
+
+
           {%- liquid
             assign framing_option_position = false
             for option_det in product.options_with_values
@@ -151,7 +153,9 @@
                 endif
               endfor
             endunless
-          -%}          
+          -%}
+
+
           {% if option.name == 'Print Size' %}
             <div class="option-label {{ option.name | handleize }}" id="{{ option.name | handleize }}">
               <div class="tool-tip-wrap">
@@ -167,7 +171,7 @@
                     {% if option.name == 'Frame Color' %}
                       <span class="option-title-text">{{ first_variant_option2.option2 }}</span>
                       {{current_variant}}
-                      <span class="only-pa {% if product.selected_or_first_available_variant != 'Premium Archival' and product.selected_or_first_available_variant.option2 contains 'Blue' or product.selected_or_first_available_variant.option2 contains 'Natural' %}show{% endif %}">(Only available in Premium Archival)</span>
+                      <span class="only-pa {% if current_variant.option1 != 'Premium Archival' and current_variant.option2 contains 'Blue' or current_variant.option2 contains 'Natural' %}show{% endif %}">(Only available in Premium Archival)</span>
                     {% elsif option.name == 'Print Size' %}
                       {{ product.selected_or_first_available_variant.option3 }}
                     {% endif %}
