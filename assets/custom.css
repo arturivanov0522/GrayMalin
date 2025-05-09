@@ -1977,14 +1977,20 @@ html {
 }
 
 .option-glare .input-block #anti-glare:disabled+label:after {
-  content: '';
+  content: "";
+  width: 1px;
+  height: 38px;
+  background: #ccc;
+  background: #56678b;
+  z-index: 9;
+  display: block;
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate3d(-50%, -50%, 0);
-  width: 1px;
-  height: 100%;
-  background: black;
+  transform: rotate(-45deg) translate3d(-50%, -50%, 0);
+  transform-origin: 0 0;
+  opacity: 1;
+  border: none;  
 }
 
 #anti-glare-cart-drawer:disabled+label {
