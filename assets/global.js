@@ -1062,6 +1062,8 @@ class VariantSelects extends HTMLElement {
     console.log('debug this', this);
     this.updateSelectedOptionValue();
 
+    const antiGlareInput = this.querySelector('.option-glare input');
+
     if(!this.currentVariant) return false;
 
     const currentVariantName = this.currentVariant.option1;
@@ -1078,6 +1080,7 @@ class VariantSelects extends HTMLElement {
     if (!this.currentVariant) {
       this.toggleAddButton(true, '', true);
       this.setUnavailable();
+      antiGlareInput.setAttribute('disabled', 'true');
     } else {
       this.updateMedia();
       this.updateVariantInput();
@@ -1099,7 +1102,7 @@ class VariantSelects extends HTMLElement {
     const editionPrintDrawer = this.querySelector('.upsell-variant-options .selection-footer .edition-note');
     const editionPrintWrap = this.querySelector('.selection-footer .edition-print');
     const editionPrintWrapDrawer = this.querySelector('.upsell-variant-options .selection-footer .edition-print');
-    const antiGlareInput = this.querySelector('.option-glare input');
+    
     const onlyPA = this.querySelector('.only-pa');
 
     let selectedEditionType = null;
