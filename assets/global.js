@@ -1081,6 +1081,7 @@ class VariantSelects extends HTMLElement {
       this.toggleAddButton(true, '', true);
       this.setUnavailable();
       antiGlareInput.setAttribute('disabled', 'true');
+      console.log('hello');
     } else {
       this.updateMedia();
       this.updateVariantInput();
