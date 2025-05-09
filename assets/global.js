@@ -1092,10 +1092,9 @@ class VariantSelects extends HTMLElement {
         this.updateShareUrl();
       }
       this.updateColorSwatchSelectionAbility();
+      this.updateLineItemProperties();    
+      this.updateVariantDisplayProperty();
     } 
-    
-    this.updateLineItemProperties();    
-    this.updateVariantDisplayProperty();
 
     // Begin: Manage the Edition Type in the size select dropdown
     const sizeOptions = this.querySelectorAll('.input-label-wrap.print-size');
