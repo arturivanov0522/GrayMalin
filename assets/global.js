@@ -1062,9 +1062,7 @@ class VariantSelects extends HTMLElement {
     console.log('debug this', this);
     this.updateSelectedOptionValue();
 
-    //if(!this.currentVariant) return false;
-
-    console.log(this.currentVariant)
+    if(!this.currentVariant) return false;
 
     const currentVariantName = this.currentVariant.option1;
 
