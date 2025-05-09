@@ -1064,7 +1064,7 @@ class VariantSelects extends HTMLElement {
 
     const antiGlareInput = this.querySelector('.option-glare input');
 
-    if(!this.currentVariant) return false;
+    //if(!this.currentVariant) return false;
 
     const currentVariantName = this.currentVariant.option1;
 
