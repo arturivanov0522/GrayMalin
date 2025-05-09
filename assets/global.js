@@ -1077,11 +1077,11 @@ class VariantSelects extends HTMLElement {
     }
     // End
 
-    console.log(this.currentVariant)
     if (!this.currentVariant) {
       this.toggleAddButton(true, '', true);
       this.setUnavailable();
       antiGlareInput.setAttribute('disabled', 'true');
+      console.log('no variant')
     } else {
       this.updateMedia();
       this.updateVariantInput();
