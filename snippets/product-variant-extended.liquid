@@ -83,8 +83,46 @@
           {%- elsif option.name == 'Tray Size' -%}
             {%- assign opt_name = 'Choose Tray Size' -%}
           {% endif %}
-
-
+          {% if option.name == 'Print Size' %}
+            <div class="option-label {{ option.name | handleize }}" id="{{ option.name | handleize }}">
+              <div class="tool-tip-wrap">
+                <a href="javascript:" class="tool-tip-icon" onclick="this.closest('.variant_picer-container').classList.add('active')" aria-label="Open Print Size Information Drawer">i</a>
+              </div>
+            </div>
+          {% else %}
+            <div class="option-label {{ option.name | handleize }}" id="{{ option.name | handleize }}">
+              <legend class="form__label">{{ opt_name }}{% unless option.name == 'Print Size' or option.name == 'Frame Style' %}:{% endunless %}</legend>
+              {% if product_has_3_options %}
+                {% unless option.name == 'Frame Style' %}
+                  <span class="option-title">
+                    {% if option.name == 'Frame Color' %}
+                      <span class="option-title-text">{{ first_variant_option2.option2 }}</span>
+                      <span class="only-pa {% if product.selected_or_first_available_variant != 'Premium Archival' and product.selected_or_first_available_variant.option2 contains 'Blue' or product.selected_or_first_available_variant.option2 contains 'Natural' %}show{% endif %}">(Only available in Premium Archival)</span>
+                    {% elsif option.name == 'Print Size' %}
+                      {{ product.selected_or_first_available_variant.option3 }}
+                    {% endif %}
+                  </span>
+                {% endunless %}
+                {% if option.name == 'Frame Style' %}
+                  <div class="tool-tip-wrap">
+                    <a href="javascript:" class="tool-tip-icon" onclick="this.closest('.variant_picer-container').classList.add('active')" aria-label="Open Frame Styles Information Drawer">i</a>
+                  </div>
+                {% endif %}
+              {% else %}
+                {% unless option.name == 'Print Size' %}
+                  <span class="option-title">{{ first_variant_option2.option2 }}</span>
+                {% else %}
+                  {% unless product.type == 'general' %}
+                    <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">Sizing & More</a>
+                  {% endunless %}
+                {% endunless %}
+              {% endif %}
+            </div>
+          {% endif  %}
+          {% render 'product-options-extended', product: product, first_variant: first_variant_option2, option: option, block: block, section_id: section_id, has_3_options: product_has_3_options %}
+        </fieldset>
+        {% if option.name == 'Frame Color' or option.name == 'Framing' and product_limited == false %}
+          <!-- option GLare -->
           {%- liquid
             assign framing_option_position = false
             for option_det in product.options_with_values
@@ -155,49 +193,8 @@
             endunless
           -%}
 
-
-          {% if option.name == 'Print Size' %}
-            <div class="option-label {{ option.name | handleize }}" id="{{ option.name | handleize }}">
-              <div class="tool-tip-wrap">
-                <a href="javascript:" class="tool-tip-icon" onclick="this.closest('.variant_picer-container').classList.add('active')" aria-label="Open Print Size Information Drawer">i</a>
-              </div>
-            </div>
-          {% else %}
-            <div class="option-label {{ option.name | handleize }}" id="{{ option.name | handleize }}">
-              <legend class="form__label">{{ opt_name }}{% unless option.name == 'Print Size' or option.name == 'Frame Style' %}:{% endunless %}</legend>
-              {% if product_has_3_options %}
-                {% unless option.name == 'Frame Style' %}
-                  <span class="option-title">
-                    {% if option.name == 'Frame Color' %}
-                      <span class="option-title-text">{{ first_variant_option2.option2 }}</span>
-                      <span class="only-pa {% if current_variant.option1 != 'Premium Archival' and current_variant.option2 contains 'Blue' or current_variant.option2 contains 'Natural' %}show{% endif %}">(Only available in Premium Archival)</span>
-                    {% elsif option.name == 'Print Size' %}
-                      {{ product.selected_or_first_available_variant.option3 }}
-                    {% endif %}
-                  </span>
-                {% endunless %}
-                {% if option.name == 'Frame Style' %}
-                  <div class="tool-tip-wrap">
-                    <a href="javascript:" class="tool-tip-icon" onclick="this.closest('.variant_picer-container').classList.add('active')" aria-label="Open Frame Styles Information Drawer">i</a>
-                  </div>
-                {% endif %}
-              {% else %}
-                {% unless option.name == 'Print Size' %}
-                  <span class="option-title">{{ first_variant_option2.option2 }}</span>
-                {% else %}
-                  {% unless product.type == 'general' %}
-                    <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">Sizing & More</a>
-                  {% endunless %}
-                {% endunless %}
-              {% endif %}
-            </div>
-          {% endif  %}
-          {% render 'product-options-extended', product: product, first_variant: first_variant_option2, option: option, block: block, section_id: section_id, has_3_options: product_has_3_options %}
-        </fieldset>
-        {% if option.name == 'Frame Color' or option.name == 'Framing' and product_limited == false %}
-          <!-- option GLare -->
-
-            <div class="option-glare {% if product_has_3_options %}has-3{% endif %}">
+          <div class="option-glare {% if product_has_3_options %}has-3{% endif %}">
+          
             <div class="input-block">
               <input
                 type="checkbox"
