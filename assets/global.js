@@ -1153,8 +1153,8 @@ class VariantSelects extends HTMLElement {
 
     if (this.currentVariant.option1 === 'Shadow Box') {
 
-      const currentColor = this.currentVariant.option2;
-      const handleizedColor = currentColor.toLowerCase().replace(/\s+/g, '-');
+      const rawColor = this.currentVariant.option2.toLowerCase().replace(/anti-glare/gi, '').trim();
+      const handleizedColor = rawColor.replace(/\s+/g, '-');      
 
       // COLOR OPTIONS — Add 'shadow-box-' after '/assets/' and remove '-anti-glare'
       colorOptions.forEach(swatch => {
@@ -1199,8 +1199,9 @@ class VariantSelects extends HTMLElement {
 
     } else if (this.currentVariant.option1 === 'Premium Archival') {
 
-      const currentColor = this.currentVariant.option2;
-      const handleizedColor = currentColor.toLowerCase().replace(/\s+/g, '-');
+      const rawColor = this.currentVariant.option2.toLowerCase().replace(/anti-glare/gi, '').trim();
+      const handleizedColor = rawColor.replace(/\s+/g, '-');
+
       const colorRegex = /\b(white|black|blue|natural)\b/gi;
 
       // COLOR OPTIONS — Remove 'shadow-box-' and '-anti-glare'
