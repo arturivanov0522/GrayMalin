@@ -778,7 +778,6 @@
             assign anti_glare_variant = current_variant_current_option
           endif
 
-          comment
           unless anti_glare_variant == false
             for variant in product.variants
               assign option_val1 = anti_glare_variant.option1
@@ -810,18 +809,18 @@
               endif
             endfor
           endunless
-          endcomment
         endunless
-comment
+
         for variant in product.variants
           if variant.metafields.editions.editionCount and variant.metafields.editions.editionType
             assign first_variant_with_an_edition = variant
             break
           endif 
         endfor
-        endcomment
       -%}
-{{print_only_variant.title}}
+
+      {{print_only_variant.title}}
+
       <div
         class="input-label-wrap print-size"
         data-value-type="print-size"
