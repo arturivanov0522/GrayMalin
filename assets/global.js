@@ -1152,6 +1152,8 @@ class VariantSelects extends HTMLElement {
     }
 
     if (this.currentVariant.option1 === 'Shadow Box') {
+
+      console.log('shadow')
       
       colorOptions.forEach(swatch => {
         const swatch_input = swatch.querySelector('input');
