@@ -821,7 +821,7 @@
 
       {% for variant in product.variants %}
         {% if variant.option1 contains 'No Frame' and variant.option2 contains 'Print Only' and variant.option3 == current_variant_current_option.option3 %}
-          {{ variant.title}}
+          {{ variant.metafields.editions.editionCount}}
         {% endif %}
         
       {% endfor %}
