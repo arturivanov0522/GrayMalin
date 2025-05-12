@@ -1020,13 +1020,13 @@ class VariantSelects extends HTMLElement {
         const addToCartButton = document.getElementById(formId);
         const currentSection = this.dataset.section;
 
-        if(currentSection == 'cart-drawer'){
-          selector_footer_drawer.innerHTML = '';
-          editionPrintWrapDrawer.style.display = 'none';
-        } else {
-          selector_footer.innerHTML = '';
-          editionPrintWrap.style.display = 'none';
-        }
+        // if(currentSection == 'cart-drawer'){
+        //   selector_footer_drawer.innerHTML = '';
+        //   editionPrintWrapDrawer.style.display = 'none';
+        // } else {
+        //   selector_footer.innerHTML = '';
+        //   editionPrintWrap.style.display = 'none';
+        // }
 
         if(valueType == 'print-size') {
           dropdown_header.forEach(header => {
