@@ -107,7 +107,6 @@
       console.log('hello')
       console.log(option_class);
       console.log($(`.${option_class} #` + $this.attr('for')));
-      $(`.${option_class} #` + $this.attr('for')).classList.add('test');
       if($this){
         if ($('.main-product-gallery div:not(.other) .card__media').length > 1 ){
           $('.size-and-more-detail-tab-item-card').find('.size-and-more-img-wrap').css('background-image', "url(" +  $(`.${option_class} #` + $this.attr('for')).data('url') + ")");
