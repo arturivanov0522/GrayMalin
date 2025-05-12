@@ -1239,6 +1239,8 @@ class VariantSelects extends HTMLElement {
         frame_input.setAttribute('data-url', url);
         frame_input.setAttribute('data-url-ns', url_ns);
       });
+    } else if(this.currentVariant.option1 == 'No Frame'){
+      console.log('hello');
     }
 
   }
