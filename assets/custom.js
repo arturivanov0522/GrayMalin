@@ -104,7 +104,6 @@
     })
 
     function changeTheFrameImages($this, option_class){
-      console.log($this)
       if($this){
         if ($('.main-product-gallery div:not(.other) .card__media').length > 1 ){
           $('.size-and-more-detail-tab-item-card').find('.size-and-more-img-wrap').css('background-image', "url(" +  $(`.${option_class} #` + $this.attr('for')).attr('data-url') + ")");
@@ -138,6 +137,7 @@
 
     //Product page option frames changer
     $(document).on('click', '.option-framing label',function(){
+      console.log($(this));
       if($(this).closest('.drawer__upsell-mian-content').length) {
         if ($('.drawer__upsell-mian-content div:not(.other) .card__media').length > 1 ){
           $('.size-and-more-detail-tab-item-card').find('.size-and-more-img-wrap').css('background-image', "url(" +  $('.option-framing #' + $(this).attr('for')).attr('data-url') + ")");
