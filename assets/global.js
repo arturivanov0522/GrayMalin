@@ -1245,7 +1245,7 @@ class VariantSelects extends HTMLElement {
 
   updateColorSwatchSelectionAbility() {
     const glareInput = this.querySelector('.option-glare input');
-    if(this.currentVariant.option1 == 'No Frame' || this.currentVariant.option2 == 'No Frame' || this.currentVariant.option3 == 'No Frame'){
+    if(this.currentVariant.option1 == 'No Frame' || this.currentVariant.option2 == 'No Frame' || this.currentVariant.option3 == 'No Frame' || this.currentVariant.option1 == 'Shadow Box'){
       this.querySelector('.product-form-flex.framing').classList.add('disable');
       if (glareInput && glareInput.checked) {
         glareInput.click();
