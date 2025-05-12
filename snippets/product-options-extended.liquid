@@ -813,7 +813,6 @@
         for variant_check in product.variants
           if variant_check.metafields.editions.editionCount and variant_check.metafields.editions.editionType
             assign first_variant_with_an_edition = variant_check
-            assign print_only_variant = variant_check
             break
           endif 
         endfor
