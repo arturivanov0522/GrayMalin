@@ -152,7 +152,6 @@
         }
       } else {
         changeTheFrameImages($(this), 'option-framing');
-        console.log($(this));
       }
     });
 
@@ -169,6 +168,8 @@
         }
       } else {
         changeTheFrameImages($(this), 'option-frame-style');
+        console.log('hello there')
+        console.log($(this));        
       }
     });    
 
