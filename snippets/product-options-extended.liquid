@@ -820,7 +820,7 @@
       -%}
 
       {% for variant in product.variants %}
-        {% if variant.option1 contains 'No Frame' %}
+        {% if variant.option1 contains 'No Frame' and variant.option2 contains 'Print Only' %}
           {{ variant.title}}
         {% endif %}
         
