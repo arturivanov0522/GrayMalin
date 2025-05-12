@@ -1153,11 +1153,11 @@ class VariantSelects extends HTMLElement {
 
 
 
+
+
 if (this.currentVariant.option1 === 'Shadow Box') {
 
   const currentColor = this.currentVariant.option2;
-
-  // Helper to handleize the color (lowercase, replace spaces with hyphens)
   const handleizedColor = currentColor.toLowerCase().replace(/\s+/g, '-');
 
   // COLOR OPTIONS
@@ -1167,7 +1167,7 @@ if (this.currentVariant.option1 === 'Shadow Box') {
     let url = swatch_input.getAttribute('data-url');
     let url_ns = swatch_input.getAttribute('data-url-ns');
 
-    // Insert 'shadow-box-' after '/assets/' only if not already present
+    // Insert 'shadow-box-' after '/assets/' if not already present
     url = url.replace(/(\/assets\/)(?!shadow-box-)/, '$1shadow-box-');
     url_ns = url_ns.replace(/(\/assets\/)(?!shadow-box-)/, '$1shadow-box-');
 
@@ -1182,13 +1182,13 @@ if (this.currentVariant.option1 === 'Shadow Box') {
     let url = frame_input.getAttribute('data-url');
     let url_ns = frame_input.getAttribute('data-url-ns');
 
-    // Insert 'shadow-box-' after '/assets/' if not present
+    // Ensure 'shadow-box-' is present after /assets/
     url = url.replace(/(\/assets\/)(?!shadow-box-)/, '$1shadow-box-');
     url_ns = url_ns.replace(/(\/assets\/)(?!shadow-box-)/, '$1shadow-box-');
 
-    // Remove existing color term after 'shadow-box-' if any
-    url = url.replace(/(shadow-box-)([^/]+)/i, `$1${handleizedColor}`);
-    url_ns = url_ns.replace(/(shadow-box-)([^/]+)/i, `$1${handleizedColor}`);
+    // Replace existing color after 'shadow-box-' with the current handleized color
+    url = url.replace(/(shadow-box-)([^-/]+)/i, `$1${handleizedColor}`);
+    url_ns = url_ns.replace(/(shadow-box-)([^-/]+)/i, `$1${handleizedColor}`);
 
     frame_input.setAttribute('data-url', url);
     frame_input.setAttribute('data-url-ns', url_ns);
