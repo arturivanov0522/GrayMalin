@@ -1213,27 +1213,27 @@ class VariantSelects extends HTMLElement {
       });
 
       frameOptions.forEach(frame => {
-        const frame_input = frame.querySelector('input');
-        let frame_img_url = frame_input.getAttribute('data-url');
-        const insertText = this.currentVariant.option2.toLowerCase();
-        const insertAfter = "assets/";
+        // const frame_input = frame.querySelector('input');
+        // let frame_img_url = frame_input.getAttribute('data-url');
+        // const insertText = this.currentVariant.option2.toLowerCase();
+        // const insertAfter = "assets/";
 
-        // Remove any existing shadow-box-<color> segment
-        const prefixRegex = new RegExp(`(${insertAfter})(white|black|blue|natural)?`, 'i');
-        frame_img_url = frame_img_url.replace(prefixRegex, `$1`);
+        // // Remove any existing shadow-box-<color> segment
+        // const prefixRegex = new RegExp(`(${insertAfter})(white|black|blue|natural)?`, 'i');
+        // frame_img_url = frame_img_url.replace(prefixRegex, `$1`);
 
-        // Replace any occurrence of the color keywords in the URL with the lowercase insertText
-        const colorRegex = /\b(white|black|blue|natural)\b/gi;
-        frame_img_url = frame_img_url.replace(colorRegex, insertText);
+        // // Replace any occurrence of the color keywords in the URL with the lowercase insertText
+        // const colorRegex = /\b(white|black|blue|natural)\b/gi;
+        // frame_img_url = frame_img_url.replace(colorRegex, insertText);
 
-        // Insert the shadow-box-<insertText> prefix if applicable
-        const index = frame_img_url.indexOf(insertAfter);
-        if (index !== -1) {
-          const insertPos = index + insertAfter.length;
-          const result = frame_img_url.slice(0, insertPos) + insertText + frame_img_url.slice(insertPos);
-          frame_input.setAttribute('data-url', result);
-          frame_input.setAttribute('data-url-ns', result);
-        }
+        // // Insert the shadow-box-<insertText> prefix if applicable
+        // const index = frame_img_url.indexOf(insertAfter);
+        // if (index !== -1) {
+        //   const insertPos = index + insertAfter.length;
+        //   const result = frame_img_url.slice(0, insertPos) + insertText + frame_img_url.slice(insertPos);
+        //   frame_input.setAttribute('data-url', result);
+        //   frame_input.setAttribute('data-url-ns', result);
+        // }
       });
 
     }
