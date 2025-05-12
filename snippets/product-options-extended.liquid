@@ -1182,7 +1182,7 @@
         <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')"
           class="edition-print"
           {% if first_variant_with_an_edition == null or footer_print_only_variant.metafields.editions.editionCount == null and footer_print_only_variant.metafields.editions.editionType == null %}
-            
+            style="display:none;"
           {% endif %}
         >
           <span class="edition-badge">
