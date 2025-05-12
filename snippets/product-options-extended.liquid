@@ -819,7 +819,18 @@
         endfor
       -%}
 
-      {{print_only_variant.title}}
+      {% for variant in product.variants %}
+          {% assign option_val1 = current_variant.option1 %}
+          {% assign option_val2 = current_variant.option2 %}
+          {% assign option_val3 = current_variant.option3 %}
+
+          {{ option_val1 }}
+          {{ option_val2 }}
+          {{ option_val3 }}
+
+
+
+        {% endfor %}
 
       <div
         class="input-label-wrap print-size"
