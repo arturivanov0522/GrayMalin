@@ -1157,14 +1157,13 @@ if (this.currentVariant.option1 === 'Shadow Box') {
   const currentColor = this.currentVariant.option2;
   const handleizedColor = currentColor.toLowerCase().replace(/\s+/g, '-');
 
-  // COLOR OPTIONS
+  // COLOR OPTIONS — Add 'shadow-box-' after '/assets/' if not already present
   colorOptions.forEach(swatch => {
     const swatch_input = swatch.querySelector('input');
 
     let url = swatch_input.getAttribute('data-url');
     let url_ns = swatch_input.getAttribute('data-url-ns');
 
-    // Insert 'shadow-box-' after '/assets/' if not already present
     url = url.replace(/(\/assets\/)(?!shadow-box-)/, '$1shadow-box-');
     url_ns = url_ns.replace(/(\/assets\/)(?!shadow-box-)/, '$1shadow-box-');
 
@@ -1172,20 +1171,19 @@ if (this.currentVariant.option1 === 'Shadow Box') {
     swatch_input.setAttribute('data-url-ns', url_ns);
   });
 
-  // FRAME OPTIONS
+  // FRAME OPTIONS — Only update the color term, do NOT insert 'shadow-box-'
   frameOptions.forEach(frame => {
     const frame_input = frame.querySelector('input');
 
     let url = frame_input.getAttribute('data-url');
     let url_ns = frame_input.getAttribute('data-url-ns');
 
-    // Ensure 'shadow-box-' is present after /assets/
-    url = url.replace(/(\/assets\/)(?!shadow-box-)/, '$1shadow-box-');
-    url_ns = url_ns.replace(/(\/assets\/)(?!shadow-box-)/, '$1shadow-box-');
+    // Replace existing color name (after 'shadow-box-' if present, or anywhere else)
+    url = url.replace(/(shadow-box-)([^-/]+)/i, `$1${handleizedColor}`); // if shadow-box- prefix exists
+    url = url.replace(/\b(white|black|blue|natural)\b/gi, handleizedColor); // any standalone fallback
 
-    // Replace existing color after 'shadow-box-' with handleized color
-    url = url.replace(/(shadow-box-)([^-/]+)/i, `$1${handleizedColor}`);
     url_ns = url_ns.replace(/(shadow-box-)([^-/]+)/i, `$1${handleizedColor}`);
+    url_ns = url_ns.replace(/\b(white|black|blue|natural)\b/gi, handleizedColor);
 
     frame_input.setAttribute('data-url', url);
     frame_input.setAttribute('data-url-ns', url_ns);
@@ -1197,7 +1195,7 @@ if (this.currentVariant.option1 === 'Shadow Box') {
   const handleizedColor = currentColor.toLowerCase().replace(/\s+/g, '-');
   const colorRegex = /\b(white|black|blue|natural)\b/gi;
 
-  // COLOR OPTIONS: Remove 'shadow-box-'
+  // COLOR OPTIONS — Remove all 'shadow-box-' prefixes
   colorOptions.forEach(swatch => {
     const swatch_input = swatch.querySelector('input');
 
@@ -1211,7 +1209,7 @@ if (this.currentVariant.option1 === 'Shadow Box') {
     swatch_input.setAttribute('data-url-ns', url_ns);
   });
 
-  // FRAME OPTIONS: Replace color name with current handleized color
+  // FRAME OPTIONS — Replace color names only
   frameOptions.forEach(frame => {
     const frame_input = frame.querySelector('input');
 
@@ -1225,7 +1223,6 @@ if (this.currentVariant.option1 === 'Shadow Box') {
     frame_input.setAttribute('data-url-ns', url_ns);
   });
 }
-
   // if (this.currentVariant.option1 === 'Shadow Box') {
 
   //   // COLOR OPTIONS
