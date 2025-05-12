@@ -1060,8 +1060,8 @@ class VariantSelects extends HTMLElement {
     this.removeErrorMessage();
     this.updateVariantStatuses();
 
-    console.log('debug variant', this.currentVariant);
-    console.log('debug this', this);
+    //console.log('debug variant', this.currentVariant);
+    //console.log('debug this', this);
     this.updateSelectedOptionValue();
 
     //if(!this.currentVariant) return false;
@@ -1451,8 +1451,8 @@ if (this.currentVariant.option1 === 'Shadow Box') {
 
   renderProductInfo() {
     const requestedVariantId = this.currentVariant.id;
-    console.log('debug section id', this);
-    console.log('debug section id', this.dataset.section);
+    //console.log('debug section id', this);
+    //console.log('debug section id', this.dataset.section);
     const sectionId = this.dataset.originalSection ? this.dataset.originalSection : this.dataset.section;
 
     document.querySelectorAll('.js-cb-framing-swatch-container label').forEach(function (el) {
@@ -1535,7 +1535,7 @@ if (this.currentVariant.option1 === 'Shadow Box') {
         if (price) price.classList.remove('hidden');
 
         const priceVal = html.querySelector('.product-form__submit .cb-current-price').innerHTML;
-        console.log('cdebug priceval', priceVal);
+        //console.log('cdebug priceval', priceVal);
         const priceValDestination = document.querySelector(`[data-section="${this.dataset.section}"]`).querySelector('.cb-current-price');
         
         if (priceVal && priceValDestination) priceValDestination.innerHTML = priceVal;
@@ -1645,8 +1645,8 @@ if (this.currentVariant.option1 === 'Shadow Box') {
         if (inventoryDestination) inventoryDestination.classList.toggle('hidden', inventorySource.innerText === '');
 
         const addButtonUpdated = html.querySelector('.product-form__submit');
-        console.log('debug add button', addButtonUpdated);
-        console.log('debug addbutton selector', `ProductSubmitButton-${sectionId}`)
+        //console.log('debug add button', addButtonUpdated);
+        //console.log('debug addbutton selector', `ProductSubmitButton-${sectionId}`)
         this.toggleAddButton(
           addButtonUpdated ? addButtonUpdated.hasAttribute('disabled') : true,
           window.variantStrings.soldOut
@@ -1769,9 +1769,9 @@ if (this.currentVariant.option1 === 'Shadow Box') {
   }
 
   toggleAddButton(disable = true, text, modifyClass = true) {
-    console.log('debug section', this.dataset.section);
+    //console.log('debug section', this.dataset.section);
     const productForm = document.getElementById(`product-form-${this.dataset.section}`);
-    console.log('debug productForm', productForm);
+    //console.log('debug productForm', productForm);
 
     if (!productForm) return;
     const addButton = productForm.querySelector('[name="add"]');
