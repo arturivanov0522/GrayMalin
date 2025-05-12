@@ -1152,7 +1152,6 @@ class VariantSelects extends HTMLElement {
     }
 
     if (this.currentVariant.option1 === 'Shadow Box') {
-      console.log('hello')
       colorOptions.forEach(swatch => {
         const swatch_input = swatch.querySelector('input');
         let swatch_img_url = swatch_input.getAttribute('data-url');
@@ -1172,8 +1171,6 @@ class VariantSelects extends HTMLElement {
           swatch_input.setAttribute('data-url-ns', result);
         }
       });
-
-      //console.log(this.currentVariant.option2)
 
       frameOptions.forEach(frame => {
         const frame_input = frame.querySelector('input');
@@ -1201,6 +1198,7 @@ class VariantSelects extends HTMLElement {
 
     
     } else if (this.currentVariant.option1 === 'Premium Archival') {
+      
       colorOptions.forEach(swatch => {
         const swatch_input = swatch.querySelector('input');
         let swatch_img_url = swatch_input.getAttribute('data-url');
@@ -1236,7 +1234,6 @@ class VariantSelects extends HTMLElement {
           frame_input.setAttribute('data-url-ns', result);
         }
       });
-
 
     }
 
