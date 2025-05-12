@@ -1185,16 +1185,16 @@
             style="display:none;"
           {% endif %}
 
-          footer_print_only_variant.metafields.editions.editionCount and footer_print_only_variant.metafields.editions.editionType or
+          
         >
           <span class="edition-badge">
             {% render 'icon-star' %}
           </span>
           <span class="edition-note">
             {% if footer_print_only_variant.metafields.editions.editionCount and footer_print_only_variant.metafields.editions.editionType %}
-              {{ footer_print_only_variant.metafields.editions.editionType }} Edition print
+              {{ footer_print_only_variant.metafields.editions.editionType }} Edition Print
             {% elsif first_variant_with_an_edition %}
-              {{ first_variant_with_an_edition.metafields.editions.editionType }} Edition print
+              {{ first_variant_with_an_edition.metafields.editions.editionType }} Edition Print
             {% endif %}
           </span>
         </div> 
