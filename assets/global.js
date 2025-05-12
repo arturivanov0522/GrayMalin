@@ -1233,6 +1233,7 @@ class VariantSelects extends HTMLElement {
         glareInput.click();
       } 
       glareInput.setAttribute('disabled', 'true');
+      glareInput.classList.add('testing');
       console.log(glareInput);
     } else {
       this.querySelector('.product-form-flex.framing').classList.remove('disable');
