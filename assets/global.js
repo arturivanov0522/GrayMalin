@@ -1152,9 +1152,6 @@ class VariantSelects extends HTMLElement {
     }
 
 
-
-
-
 if (this.currentVariant.option1 === 'Shadow Box') {
 
   const currentColor = this.currentVariant.option2;
@@ -1186,7 +1183,7 @@ if (this.currentVariant.option1 === 'Shadow Box') {
     url = url.replace(/(\/assets\/)(?!shadow-box-)/, '$1shadow-box-');
     url_ns = url_ns.replace(/(\/assets\/)(?!shadow-box-)/, '$1shadow-box-');
 
-    // Replace existing color after 'shadow-box-' with the current handleized color
+    // Replace existing color after 'shadow-box-' with handleized color
     url = url.replace(/(shadow-box-)([^-/]+)/i, `$1${handleizedColor}`);
     url_ns = url_ns.replace(/(shadow-box-)([^-/]+)/i, `$1${handleizedColor}`);
 
@@ -1194,8 +1191,40 @@ if (this.currentVariant.option1 === 'Shadow Box') {
     frame_input.setAttribute('data-url-ns', url_ns);
   });
 
+} else if (this.currentVariant.option1 === 'Premium Archival') {
+
+  const currentColor = this.currentVariant.option2;
+  const handleizedColor = currentColor.toLowerCase().replace(/\s+/g, '-');
+  const colorRegex = /\b(white|black|blue|natural)\b/gi;
+
+  // COLOR OPTIONS: Remove 'shadow-box-'
+  colorOptions.forEach(swatch => {
+    const swatch_input = swatch.querySelector('input');
+
+    let url = swatch_input.getAttribute('data-url');
+    let url_ns = swatch_input.getAttribute('data-url-ns');
+
+    url = url.replace(/shadow-box-/gi, '');
+    url_ns = url_ns.replace(/shadow-box-/gi, '');
+
+    swatch_input.setAttribute('data-url', url);
+    swatch_input.setAttribute('data-url-ns', url_ns);
+  });
+
+  // FRAME OPTIONS: Replace color name with current handleized color
+  frameOptions.forEach(frame => {
+    const frame_input = frame.querySelector('input');
+
+    let url = frame_input.getAttribute('data-url');
+    let url_ns = frame_input.getAttribute('data-url-ns');
+
+    url = url.replace(colorRegex, handleizedColor);
+    url_ns = url_ns.replace(colorRegex, handleizedColor);
+
+    frame_input.setAttribute('data-url', url);
+    frame_input.setAttribute('data-url-ns', url_ns);
+  });
 }
-  
 
   // if (this.currentVariant.option1 === 'Shadow Box') {
 
