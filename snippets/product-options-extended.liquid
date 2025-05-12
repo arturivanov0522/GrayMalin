@@ -722,6 +722,18 @@
               assign option_val3 = value
           endcase
 
+
+
+          if has_3_options
+            if variant.option1 contains 'No Frame' and variant.option2 contains 'No Frame' and variant.option3 == current_variant_current_option.option3
+              assign print_only_variant = variant
+            endif
+          else
+            if variant.option1 contains 'Print Only' or variant.option2 contains 'Print Only' or variant.option3 contains 'Print Only'
+              assign print_only_variant = variant
+            endif
+          endif
+
           if settings.enable_frame_default_selected
             if product.selected_variant == nil
               if variant.option1 == option_val1 and variant.option2 == 'White' and variant.option3 == option_val3
@@ -739,17 +751,7 @@
               assign current_variant_current_option = variant
               break
             endif
-          endif           
-
-          if has_3_options
-            if variant.option1 contains 'No Frame' and variant.option2 contains 'No Frame' and variant.option3 == current_variant_current_option.option3
-              assign print_only_variant = variant
-            endif
-          else
-            if variant.option1 contains 'Print Only' or variant.option2 contains 'Print Only' or variant.option3 contains 'Print Only'
-              assign print_only_variant = variant
-            endif
-          endif
+          endif                     
 
         endfor
 
