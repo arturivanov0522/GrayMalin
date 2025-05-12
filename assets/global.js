@@ -1218,6 +1218,8 @@ class VariantSelects extends HTMLElement {
         const insertText = this.currentVariant.option2.toLowerCase();
         const insertAfter = "assets/";
 
+        console.log(insertText)
+
         // // Remove any existing shadow-box-<color> segment
         // const prefixRegex = new RegExp(`(${insertAfter})(white|black|blue|natural)?`, 'i');
         // frame_img_url = frame_img_url.replace(prefixRegex, `$1`);
