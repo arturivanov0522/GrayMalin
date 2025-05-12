@@ -742,7 +742,7 @@
           endif 
 
           if has_3_options
-            if variant.option1 contains 'No Frame' and variant.option2 contains 'Print Only' and variant.option3 == 'Large'
+            if variant.option1 contains 'No Frame' and variant.option2 contains 'No Frame' and variant.option3 == current_variant_current_option.option3
               assign print_only_variant = variant
             endif
           else
