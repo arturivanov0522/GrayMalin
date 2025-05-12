@@ -1153,73 +1153,65 @@ class VariantSelects extends HTMLElement {
 
 
 
-
-const insertText = this.currentVariant.option2.toLowerCase();
-
 if (this.currentVariant.option1 === 'Shadow Box') {
 
   // COLOR OPTIONS
   colorOptions.forEach(swatch => {
     const swatch_input = swatch.querySelector('input');
-    let url = swatch_input.getAttribute('data-url');
 
-    // Insert 'shadow-box-' after '/assets/' if not already there
+    let url = swatch_input.getAttribute('data-url');
+    let url_ns = swatch_input.getAttribute('data-url-ns');
+
+    // Insert 'shadow-box-' after '/assets/' only if not already present
     url = url.replace(/(\/assets\/)(?!shadow-box-)/, '$1shadow-box-');
+    url_ns = url_ns.replace(/(\/assets\/)(?!shadow-box-)/, '$1shadow-box-');
 
     swatch_input.setAttribute('data-url', url);
-    swatch_input.setAttribute('data-url-ns', url);
-  });
-
-  // FRAME OPTIONS
-  frameOptions.forEach(frame => {
-    const frame_input = frame.querySelector('input');
-    let url = frame_input.getAttribute('data-url');
-
-    // Ensure 'shadow-box-' prefix exists after /assets/
-    url = url.replace(/(\/assets\/)(?!shadow-box-)/, '$1shadow-box-');
-
-    // Replace existing 'shadow-box-COLOR' with 'shadow-box-insertText'
-    url = url.replace(/(shadow-box-)(white|black|blue|natural)/gi, `$1${insertText}`);
-
-    // Replace stray color keywords
-    url = url.replace(/\b(white|black|blue|natural)\b/gi, insertText);
-
-    frame_input.setAttribute('data-url', url);
-    frame_input.setAttribute('data-url-ns', url);
-  });
-
-} else if (this.currentVariant.option1 === 'Premium Archival') {
-
-  // COLOR OPTIONS
-  colorOptions.forEach(swatch => {
-    const swatch_input = swatch.querySelector('input');
-    let url = swatch_input.getAttribute('data-url');
-
-    // Remove any 'shadow-box-' prefixes
-    url = url.replace(/shadow-box-/gi, '');
-
-    swatch_input.setAttribute('data-url', url);
-    swatch_input.setAttribute('data-url-ns', url);
-  });
-
-  // FRAME OPTIONS
-  frameOptions.forEach(frame => {
-    const frame_input = frame.querySelector('input');
-    let url = frame_input.getAttribute('data-url');
-
-    // Replace all color keywords with the new insertText
-    url = url.replace(/\b(white|black|blue|natural)\b/gi, insertText);
-
-    // Remove any lingering 'shadow-box-' prefixes
-    url = url.replace(/shadow-box-/gi, '');
-
-    frame_input.setAttribute('data-url', url);
-    frame_input.setAttribute('data-url-ns', url);
+    swatch_input.setAttribute('data-url-ns', url_ns);
   });
 
 }
+  
+
+  // if (this.currentVariant.option1 === 'Shadow Box') {
+
+  //   // COLOR OPTIONS
+  //   colorOptions.forEach(swatch => {
+  //     const swatch_input = swatch.querySelector('input');
+  //     let url = swatch_input.getAttribute('data-url');
+  //     let url_ns = swatch_input.getAttribute('data-url-ns');
+
+  //   });
+
+  //   // FRAME OPTIONS
+  //   frameOptions.forEach(frame => {
+  //     const frame_input = frame.querySelector('input');
+  //     let url = frame_input.getAttribute('data-url');
+  //     let url_ns = frame_input.getAttribute('data-url-ns');
+
+  //   });
 
 
+  // } else if (this.currentVariant.option1 === 'Premium Archival') {
+
+  //   // COLOR OPTIONS
+  //   colorOptions.forEach(swatch => {
+  //     const swatch_input = swatch.querySelector('input');
+  //     let url = swatch_input.getAttribute('data-url');
+  //     let url_ns = swatch_input.getAttribute('data-url-ns');
+
+
+  //   });
+
+  //   // FRAME OPTIONS
+  //   frameOptions.forEach(frame => {
+  //     const frame_input = frame.querySelector('input');
+  //     let url = frame_input.getAttribute('data-url');
+  //     let url_ns = frame_input.getAttribute('data-url-ns');
+
+  //   });
+
+  // }
 
 
 
