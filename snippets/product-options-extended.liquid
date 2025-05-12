@@ -1179,6 +1179,7 @@
             <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">Sizing & More</a>
           {% endif %}
         </div>
+        {{first_variant_with_an_edition}}
         <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')"
           class="edition-print"
           {% if first_variant_with_an_edition == null or footer_print_only_variant.metafields.editions.editionCount == null and footer_print_only_variant.metafields.editions.editionType == null %}
