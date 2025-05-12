@@ -810,7 +810,15 @@
           endunless
         endunless
 
+        for variant in product.variants
+          if variant.metafields.editions.editionCount and variant.metafields.editions.editionType
+            assign first_variant_with_an_edition = variant
+          endif 
+        endfor
+
       -%}
+
+      here: {{ first_variant_with_an_edition }}
       
       <div
         class="input-label-wrap print-size"
