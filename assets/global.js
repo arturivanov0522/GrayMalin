@@ -1078,6 +1078,8 @@ class VariantSelects extends HTMLElement {
     }
     // End
 
+    console.log(this.currentVariant)
+
     if (!this.currentVariant) {
       this.toggleAddButton(true, '', true);
       this.setUnavailable();
