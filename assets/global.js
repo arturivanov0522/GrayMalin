@@ -1171,6 +1171,8 @@ class VariantSelects extends HTMLElement {
         }
       });
 
+      console.log(this.currentVariant.option2)
+
       frameOptions.forEach(frame => {
         const frame_input = frame.querySelector('input');
         let frame_img_url = frame_input.getAttribute('data-url');
