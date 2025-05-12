@@ -1180,7 +1180,6 @@ class VariantSelects extends HTMLElement {
         let frame_img_url = frame_input.getAttribute('data-url');
         const insertText = this.currentVariant.option2.toLowerCase();
         const insertAfter = "shadow-box-";
-        console.log(this.currentVariant)
 
         // Remove any existing shadow-box-<color> segment
         const prefixRegex = new RegExp(`(${insertAfter})(white|black|blue|natural)?`, 'i');
