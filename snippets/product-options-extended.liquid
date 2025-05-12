@@ -1181,9 +1181,11 @@
         </div>
         <div
           class="edition-print"
-          {% unless first_variant_with_an_edition %}
+          {% if first_variant_with_an_edition == null %}
             style="display:none;"
-          {% endunless %}
+          {% endif %}
+
+          footer_print_only_variant.metafields.editions.editionCount and footer_print_only_variant.metafields.editions.editionType or
         >
           <span class="edition-badge">
             {% render 'icon-star' %}
