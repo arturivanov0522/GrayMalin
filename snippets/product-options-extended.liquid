@@ -887,7 +887,7 @@
         {%- assign is_anti_glare = true -%}
       {%- endif -%}
 
-      {%- liquid
+      {% comment %} {%- liquid
         assign value_downcased = value | handleize
         assign value_downcased_frame = current_variant.option1 | handleize
         assign value_downcased_color = value_downcased | handleize
@@ -955,14 +955,66 @@
             endfor
           endif
         endfor
-      -%}
+      -%} {% endcomment %}
+
+
+    {%- liquid
+      assign value_downcased = value | downcase
+      if value_downcased == 'print only'
+        assign value_downcased = 'no'
+      endif
+
+      assign value_downcased = value_downcased | replace: ' anti-glare', ''
+
+      assign swatch_class = value_downcased | append: '-frame'
+
+      if is_vertical
+        assign url = value_downcased | append: '-vert-v1.webp'
+        assign url_ns = value_downcased | append: '-vert-ns-v1.webp'
+
+        if value_downcased == 'no'
+          assign url = value_downcased | append: '-frame-vert-v1.webp'
+          assign url_ns = value_downcased | append: '-frame-vert-ns-v1.webp'
+        endif
+
+        if is_private
+          assign url = 'private-' | append: url
+          assign url_ns = 'private-' | append: url_ns
+        endif
+      else
+        assign url = value_downcased | append: '-hor-v1.webp'
+        assign url_ns = value_downcased | append: '-hor-ns-v1.webp'
+
+        if value_downcased == 'no'
+          assign url = value_downcased | append: '-frame-hor-v1.webp'
+          assign url_ns = value_downcased | append: '-frame-hor-ns-v1.webp'
+        endif
+
+        if is_private
+          assign url = 'private-' | append: url
+          assign url_ns = 'private-' | append: url_ns
+        endif
+      endif
+
+      assign has_anti_glare = false
+      for option_det in product.options_with_values
+        if framing_option_position == forloop.index
+          for option_value_det in option.values
+            assign option_value_det_ag = option.selected_value | append: ' Anti-Glare'
+          endfor
+        endif
+      endfor
+    -%}
+
+
+
 
       <span class="color-swatch {% if settings.enable_frame_default_selected %}set-order{% endif %} js-cb-framing-swatch-container {{ value | handleize }} {% if value contains 'Anti-Glare' %}anti-glare{% endif %}" data-framing_swatch="cb-framing-{{ value }}">
         <input
           data-url="{{ url | asset_url }}"
           data-url-ns="{{ url_ns | asset_url }}"
-          data-url-shadowbox="{{ url | asset_url }}"
-          data-url-ns-shadowbox="{{ url | asset_url }}"
+          data-url-shadowbox="{{ url | prepend: 'shadow-box-' | asset_url }}"
+          data-url-ns-shadowbox="{{ url_ns | prepend: 'shadow-box-' | asset_url }}"
           type="radio"
           id="{{ section_id }}-{{ option.position }}-{{ forloop.index0 }}"
           name="{{ option.name }}"
