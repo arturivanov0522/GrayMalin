@@ -821,12 +821,12 @@
 
       {% for variant in product.variants %}
         {% if variant.option1 contains 'No Frame' and variant.option2 contains 'Print Only' and variant.option3 == current_variant_current_option.option3 %}
-          {{ variant.metafields.editions}}
+          {% comment %} {{ variant.metafields.editions}} {% endcomment %}
         {% endif %}
         
       {% endfor %}
 
-      {{print_only_variant}}
+      {{print_only_variant.title}}
       
       <div
         class="input-label-wrap print-size"
