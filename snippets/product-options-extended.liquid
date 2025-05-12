@@ -909,7 +909,7 @@
         endif
         endcomment
 
-        if value_downcased == 'shadow-box'
+        if value_downcased_frame == 'shadow-box'
           assign value_downcased_color = value_downcased_color | prepend: '-'
           assign value_downcased_combined = value_downcased_frame | append: value_downcased_color
           assign url = value_downcased_combined
