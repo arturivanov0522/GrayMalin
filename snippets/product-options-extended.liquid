@@ -813,14 +813,15 @@
         for variant in product.variants
           if variant.metafields.editions.editionCount and variant.metafields.editions.editionType
             assign first_variant_with_an_edition = variant
+            break
           endif 
         endfor
 
       -%}
 
-      {% for variant in product.variants %}
-        {{ variant.metafields.editions}}
-      {% endfor %}
+      
+      
+      {{ first_variant_with_an_edition }}
       
       <div
         class="input-label-wrap print-size"
