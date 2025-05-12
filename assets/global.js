@@ -1209,6 +1209,7 @@ class VariantSelects extends HTMLElement {
         const cleanedUrl = swatch_img_url.replace(cleanupRegex, '$1');
     
         swatch_input.setAttribute('data-url', cleanedUrl);
+        swatch_input.setAttribute('data-url-ns', cleanedUrl);
       });
 
       frameOptions.forEach(frame => {
