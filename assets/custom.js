@@ -104,6 +104,7 @@
     })
 
     function changeTheFrameImages($this, option_class){
+      console.log('hello');
       console.log($this)
       if($this){
         if ($('.main-product-gallery div:not(.other) .card__media').length > 1 ){
