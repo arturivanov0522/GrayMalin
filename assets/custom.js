@@ -152,6 +152,7 @@
         }
       } else {
         changeTheFrameImages($(this), 'option-framing');
+        console.log($(this));
       }
     });
 
