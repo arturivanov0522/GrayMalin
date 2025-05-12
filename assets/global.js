@@ -1155,6 +1155,8 @@ class VariantSelects extends HTMLElement {
 
 if (this.currentVariant.option1 === 'Shadow Box') {
 
+  const currentColor = this.currentVariant.option2;
+
   // COLOR OPTIONS
   colorOptions.forEach(swatch => {
     const swatch_input = swatch.querySelector('input');
@@ -1169,6 +1171,14 @@ if (this.currentVariant.option1 === 'Shadow Box') {
     swatch_input.setAttribute('data-url', url);
     swatch_input.setAttribute('data-url-ns', url_ns);
   });
+
+  frameOptions.forEach(frame => {
+    const frame_input = frame.querySelector('input');
+    let url = frame_input.getAttribute('data-url');
+    let url_ns = frame_input.getAttribute('data-url-ns');
+
+  });
+  
 
 }
   
