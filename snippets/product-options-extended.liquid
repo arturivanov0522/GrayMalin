@@ -1179,7 +1179,7 @@
             <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">Sizing & More</a>
           {% endif %}
         </div>
-        <div class="edition-print" {% if footer_print_only_variant.metafields.editions.editionCount == nil and footer_print_only_variant.metafields.editions.editionType == nil or first_variant_with_an_edition == nil %}style="display:none;"{% endif %}>
+        <div class="edition-print" {% if first_variant_with_an_edition == null %}style="display:none;"{% endif %}>
           <span class="edition-badge">
             {% render 'icon-star' %}
           </span>
