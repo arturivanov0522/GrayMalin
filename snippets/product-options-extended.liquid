@@ -810,12 +810,7 @@
           endunless
         endunless
 
-        for variant_check in product.variants
-          if variant.metafields.editions.editionCount and variant.metafields.editions.editionType
-            assign first_variant_with_an_edition = variant_check
-            break
-          endif 
-        endfor
+
         
       -%}
 
