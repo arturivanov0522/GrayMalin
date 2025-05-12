@@ -1171,6 +1171,24 @@ class VariantSelects extends HTMLElement {
         }
       });
 
+      frameOptions.forEach(frame => {
+        const frame_input = frame.querySelector('input');
+        let frame_img_url = frame_input.getAttribute('data-url');
+        const insertText = this.currentVariant.option2;
+        const insertAfter = "/assets/";
+        // Remove any existing prefix (defensive)
+        const prefixRegex = new RegExp(`(${insertAfter})(?:${insertText})?`);
+        frame_img_url = frame_img_url.replace(prefixRegex, `$1`);
+    
+        // Insert the shadow-box- prefix
+        const index = frame_img_url.indexOf(insertAfter);
+        if (index !== -1) {
+          const insertPos = index + insertAfter.length;
+          const result = frame_img_url.slice(0, insertPos) + insertText + frame_img_url.slice(insertPos);
+          frame_input.setAttribute('data-url', result);
+        }        
+      })
+
     
     } else if (this.currentVariant.option1 === 'Premium Archival') {
       colorOptions.forEach(swatch => {
