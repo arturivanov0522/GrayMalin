@@ -732,7 +732,24 @@
             endif
           endif
 
-
+          if settings.enable_frame_default_selected
+            if product.selected_variant == nil
+              if variant.option1 == option_val1 and variant.option2 == 'White' and variant.option3 == option_val3
+                assign current_variant_current_option = variant
+                break
+              endif 
+            else 
+              if variant.option1 == option_val1 and variant.option2 == option_val2 and variant.option3 == option_val3
+                assign current_variant_current_option = variant
+                break
+              endif          
+            endif
+          else 
+            if variant.option1 == option_val1 and variant.option2 == option_val2 and variant.option3 == option_val3
+              assign current_variant_current_option = variant
+              break
+            endif
+          endif 
         endfor
 
         unless current_variant_current_option == false
@@ -809,7 +826,7 @@
         
       {% endfor %}
 
-      {{print_only_variant.title}}
+      {{current_variant_current_option}}
       
       <div
         class="input-label-wrap print-size"
