@@ -1151,94 +1151,80 @@ class VariantSelects extends HTMLElement {
       onlyPA.classList.remove('show');
     }
 
-    if (this.currentVariant.option1 === 'Shadow Box') {
 
-      colorOptions.forEach(swatch => {
-        const swatch_input = swatch.querySelector('input');
-        let swatch_img_url = swatch_input.getAttribute('data-url');
-        const insertText = "shadow-box-";
-        const insertAfter = "/assets/";
-    
-        // Remove any existing prefix (defensive)
-        const prefixRegex = new RegExp(`(${insertAfter})(?:${insertText})?`);
-        swatch_img_url = swatch_img_url.replace(prefixRegex, `$1`);
-    
-        // Insert the shadow-box- prefix
-        const index = swatch_img_url.indexOf(insertAfter);
-        if (index !== -1) {
-          const insertPos = index + insertAfter.length;
-          const result = swatch_img_url.slice(0, insertPos) + insertText + swatch_img_url.slice(insertPos);
-          swatch_input.setAttribute('data-url', result);
-          swatch_input.setAttribute('data-url-ns', result);
-        }
-      });
 
-      frameOptions.forEach(frame => {
-        const frame_input = frame.querySelector('input');
-        let frame_img_url = frame_input.getAttribute('data-url');
-        const insertText = this.currentVariant.option2.toLowerCase();
-        const insertAfter = "shadow-box-";
 
-        // Remove any existing shadow-box-<color> segment
-        const prefixRegex = new RegExp(`(${insertAfter})(white|black|blue|natural)?`, 'i');
-        frame_img_url = frame_img_url.replace(prefixRegex, `$1`);
+const insertText = this.currentVariant.option2.toLowerCase();
 
-        // Replace any occurrence of the color keywords in the URL with the lowercase insertText
-        const colorRegex = /\b(white|black|blue|natural)\b/gi;
-        frame_img_url = frame_img_url.replace(colorRegex, insertText);
+if (this.currentVariant.option1 === 'Shadow Box') {
 
-        // Insert the shadow-box-<insertText> prefix if applicable
-        const index = frame_img_url.indexOf(insertAfter);
-        if (index !== -1) {
-          const insertPos = index + insertAfter.length;
-          const result = frame_img_url.slice(0, insertPos) + insertText + frame_img_url.slice(insertPos);
-          frame_input.setAttribute('data-url', result);
-          frame_input.setAttribute('data-url-ns', result);
-        }
-      });
+  // COLOR OPTIONS
+  colorOptions.forEach(swatch => {
+    const swatch_input = swatch.querySelector('input');
+    let url = swatch_input.getAttribute('data-url');
 
-    
-    } else if (this.currentVariant.option1 === 'Premium Archival') {
-      
-      colorOptions.forEach(swatch => {
-        const swatch_input = swatch.querySelector('input');
-        let swatch_img_url = swatch_input.getAttribute('data-url');
-    
-        // Remove only the 'shadow-box-' substring if present after /assets/
-        const cleanupRegex = new RegExp(`(/assets/)shadow-box-`);
-        const cleanedUrl = swatch_img_url.replace(cleanupRegex, '$1');
-    
-        swatch_input.setAttribute('data-url', cleanedUrl);
-        swatch_input.setAttribute('data-url-ns', cleanedUrl);
-      });
+    // Insert 'shadow-box-' after '/assets/' if not already there
+    url = url.replace(/(\/assets\/)(?!shadow-box-)/, '$1shadow-box-');
 
-      frameOptions.forEach(frame => {
-        const frame_input = frame.querySelector('input');
-        let frame_img_url = frame_input.getAttribute('data-url');
-        const insertText = this.currentVariant.option2.toLowerCase();
-        const insertAfter = "assets/";
+    swatch_input.setAttribute('data-url', url);
+    swatch_input.setAttribute('data-url-ns', url);
+  });
 
-        console.log(insertText)
+  // FRAME OPTIONS
+  frameOptions.forEach(frame => {
+    const frame_input = frame.querySelector('input');
+    let url = frame_input.getAttribute('data-url');
 
-        // // Remove any existing shadow-box-<color> segment
-        // const prefixRegex = new RegExp(`(${insertAfter})(white|black|blue|natural)?`, 'i');
-        // frame_img_url = frame_img_url.replace(prefixRegex, `$1`);
+    // Ensure 'shadow-box-' prefix exists after /assets/
+    url = url.replace(/(\/assets\/)(?!shadow-box-)/, '$1shadow-box-');
 
-        // // Replace any occurrence of the color keywords in the URL with the lowercase insertText
-        // const colorRegex = /\b(white|black|blue|natural)\b/gi;
-        // frame_img_url = frame_img_url.replace(colorRegex, insertText);
+    // Replace existing 'shadow-box-COLOR' with 'shadow-box-insertText'
+    url = url.replace(/(shadow-box-)(white|black|blue|natural)/gi, `$1${insertText}`);
 
-        // // Insert the shadow-box-<insertText> prefix if applicable
-        // const index = frame_img_url.indexOf(insertAfter);
-        // if (index !== -1) {
-        //   const insertPos = index + insertAfter.length;
-        //   const result = frame_img_url.slice(0, insertPos) + insertText + frame_img_url.slice(insertPos);
-        //   frame_input.setAttribute('data-url', result);
-        //   frame_input.setAttribute('data-url-ns', result);
-        // }
-      });
+    // Replace stray color keywords
+    url = url.replace(/\b(white|black|blue|natural)\b/gi, insertText);
 
-    }
+    frame_input.setAttribute('data-url', url);
+    frame_input.setAttribute('data-url-ns', url);
+  });
+
+} else if (this.currentVariant.option1 === 'Premium Archival') {
+
+  // COLOR OPTIONS
+  colorOptions.forEach(swatch => {
+    const swatch_input = swatch.querySelector('input');
+    let url = swatch_input.getAttribute('data-url');
+
+    // Remove any 'shadow-box-' prefixes
+    url = url.replace(/shadow-box-/gi, '');
+
+    swatch_input.setAttribute('data-url', url);
+    swatch_input.setAttribute('data-url-ns', url);
+  });
+
+  // FRAME OPTIONS
+  frameOptions.forEach(frame => {
+    const frame_input = frame.querySelector('input');
+    let url = frame_input.getAttribute('data-url');
+
+    // Replace all color keywords with the new insertText
+    url = url.replace(/\b(white|black|blue|natural)\b/gi, insertText);
+
+    // Remove any lingering 'shadow-box-' prefixes
+    url = url.replace(/shadow-box-/gi, '');
+
+    frame_input.setAttribute('data-url', url);
+    frame_input.setAttribute('data-url-ns', url);
+  });
+
+}
+
+
+
+
+
+
+
 
 
   }
