@@ -1177,7 +1177,7 @@ class VariantSelects extends HTMLElement {
         const frame_input = frame.querySelector('input');
         let frame_img_url = frame_input.getAttribute('data-url');
         const insertText = this.currentVariant.option2;
-        const insertAfter = "/shadow-box/-";
+        const insertAfter = "shadow-box-";
         // Remove any existing prefix (defensive)
         const prefixRegex = new RegExp(`(${insertAfter})(?:${insertText})?`);
         frame_img_url = frame_img_url.replace(prefixRegex, `$1`);
