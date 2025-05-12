@@ -1157,6 +1157,9 @@ if (this.currentVariant.option1 === 'Shadow Box') {
 
   const currentColor = this.currentVariant.option2;
 
+  // Helper to handleize the color (lowercase, replace spaces with hyphens)
+  const handleizedColor = currentColor.toLowerCase().replace(/\s+/g, '-');
+
   // COLOR OPTIONS
   colorOptions.forEach(swatch => {
     const swatch_input = swatch.querySelector('input');
@@ -1172,13 +1175,24 @@ if (this.currentVariant.option1 === 'Shadow Box') {
     swatch_input.setAttribute('data-url-ns', url_ns);
   });
 
+  // FRAME OPTIONS
   frameOptions.forEach(frame => {
     const frame_input = frame.querySelector('input');
+
     let url = frame_input.getAttribute('data-url');
     let url_ns = frame_input.getAttribute('data-url-ns');
 
+    // Insert 'shadow-box-' after '/assets/' if not present
+    url = url.replace(/(\/assets\/)(?!shadow-box-)/, '$1shadow-box-');
+    url_ns = url_ns.replace(/(\/assets\/)(?!shadow-box-)/, '$1shadow-box-');
+
+    // Remove existing color term after 'shadow-box-' if any
+    url = url.replace(/(shadow-box-)([^/]+)/i, `$1${handleizedColor}`);
+    url_ns = url_ns.replace(/(shadow-box-)([^/]+)/i, `$1${handleizedColor}`);
+
+    frame_input.setAttribute('data-url', url);
+    frame_input.setAttribute('data-url-ns', url_ns);
   });
-  
 
 }
   
