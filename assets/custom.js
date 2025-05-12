@@ -168,8 +168,6 @@
         }
       } else {
         changeTheFrameImages($(this), 'option-frame-style');
-        console.log('hello there')
-        console.log($(this));        
       }
     });    
 
