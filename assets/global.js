@@ -1151,94 +1151,94 @@ class VariantSelects extends HTMLElement {
       onlyPA.classList.remove('show');
     }
 
-if (this.currentVariant.option1 === 'Shadow Box') {
+    if (this.currentVariant.option1 === 'Shadow Box') {
 
-  const currentColor = this.currentVariant.option2;
-  const handleizedColor = currentColor.toLowerCase().replace(/\s+/g, '-');
+      const currentColor = this.currentVariant.option2;
+      const handleizedColor = currentColor.toLowerCase().replace(/\s+/g, '-');
 
-  // COLOR OPTIONS — Add 'shadow-box-' after '/assets/' and remove '-anti-glare'
-  colorOptions.forEach(swatch => {
-    const swatch_input = swatch.querySelector('input');
+      // COLOR OPTIONS — Add 'shadow-box-' after '/assets/' and remove '-anti-glare'
+      colorOptions.forEach(swatch => {
+        const swatch_input = swatch.querySelector('input');
 
-    let url = swatch_input.getAttribute('data-url');
-    let url_ns = swatch_input.getAttribute('data-url-ns');
+        let url = swatch_input.getAttribute('data-url');
+        let url_ns = swatch_input.getAttribute('data-url-ns');
 
-    // Always remove '-anti-glare'
-    url = url.replace(/-anti-glare/gi, '');
-    url_ns = url_ns.replace(/-anti-glare/gi, '');
+        // Always remove '-anti-glare'
+        url = url.replace(/-anti-glare/gi, '');
+        url_ns = url_ns.replace(/-anti-glare/gi, '');
 
-    // Insert 'shadow-box-' after '/assets/' if not already present
-    url = url.replace(/(\/assets\/)(?!shadow-box-)/, '$1shadow-box-');
-    url_ns = url_ns.replace(/(\/assets\/)(?!shadow-box-)/, '$1shadow-box-');
+        // Insert 'shadow-box-' after '/assets/' if not already present
+        url = url.replace(/(\/assets\/)(?!shadow-box-)/, '$1shadow-box-');
+        url_ns = url_ns.replace(/(\/assets\/)(?!shadow-box-)/, '$1shadow-box-');
 
-    swatch_input.setAttribute('data-url', url);
-    swatch_input.setAttribute('data-url-ns', url_ns);
-  });
+        swatch_input.setAttribute('data-url', url);
+        swatch_input.setAttribute('data-url-ns', url_ns);
+      });
 
-  // FRAME OPTIONS — Replace color and remove '-anti-glare'; DO NOT insert 'shadow-box-'
-  frameOptions.forEach(frame => {
-    const frame_input = frame.querySelector('input');
+      // FRAME OPTIONS — Replace color and remove '-anti-glare'; DO NOT insert 'shadow-box-'
+      frameOptions.forEach(frame => {
+        const frame_input = frame.querySelector('input');
 
-    let url = frame_input.getAttribute('data-url');
-    let url_ns = frame_input.getAttribute('data-url-ns');
+        let url = frame_input.getAttribute('data-url');
+        let url_ns = frame_input.getAttribute('data-url-ns');
 
-    // Always remove '-anti-glare' first
-    url = url.replace(/-anti-glare/gi, '');
-    url_ns = url_ns.replace(/-anti-glare/gi, '');
+        // Always remove '-anti-glare' first
+        url = url.replace(/-anti-glare/gi, '');
+        url_ns = url_ns.replace(/-anti-glare/gi, '');
 
-    // Normalize any existing color after 'shadow-box-' or anywhere in string
-    url = url.replace(/(shadow-box-)([^-/]+)/i, `$1${handleizedColor}`);
-    url = url.replace(/\b(white|black|blue|natural)\b/gi, handleizedColor);
+        // Normalize any existing color after 'shadow-box-' or anywhere in string
+        url = url.replace(/(shadow-box-)([^-/]+)/i, `$1${handleizedColor}`);
+        url = url.replace(/\b(white|black|blue|natural)\b/gi, handleizedColor);
 
-    url_ns = url_ns.replace(/(shadow-box-)([^-/]+)/i, `$1${handleizedColor}`);
-    url_ns = url_ns.replace(/\b(white|black|blue|natural)\b/gi, handleizedColor);
+        url_ns = url_ns.replace(/(shadow-box-)([^-/]+)/i, `$1${handleizedColor}`);
+        url_ns = url_ns.replace(/\b(white|black|blue|natural)\b/gi, handleizedColor);
 
-    frame_input.setAttribute('data-url', url);
-    frame_input.setAttribute('data-url-ns', url_ns);
-  });
+        frame_input.setAttribute('data-url', url);
+        frame_input.setAttribute('data-url-ns', url_ns);
+      });
 
-} else if (this.currentVariant.option1 === 'Premium Archival') {
+    } else if (this.currentVariant.option1 === 'Premium Archival') {
 
-  const currentColor = this.currentVariant.option2;
-  const handleizedColor = currentColor.toLowerCase().replace(/\s+/g, '-');
-  const colorRegex = /\b(white|black|blue|natural)\b/gi;
+      const currentColor = this.currentVariant.option2;
+      const handleizedColor = currentColor.toLowerCase().replace(/\s+/g, '-');
+      const colorRegex = /\b(white|black|blue|natural)\b/gi;
 
-  // COLOR OPTIONS — Remove 'shadow-box-' and '-anti-glare'
-  colorOptions.forEach(swatch => {
-    const swatch_input = swatch.querySelector('input');
+      // COLOR OPTIONS — Remove 'shadow-box-' and '-anti-glare'
+      colorOptions.forEach(swatch => {
+        const swatch_input = swatch.querySelector('input');
 
-    let url = swatch_input.getAttribute('data-url');
-    let url_ns = swatch_input.getAttribute('data-url-ns');
+        let url = swatch_input.getAttribute('data-url');
+        let url_ns = swatch_input.getAttribute('data-url-ns');
 
-    url = url.replace(/shadow-box-/gi, '');
-    url_ns = url_ns.replace(/shadow-box-/gi, '');
+        url = url.replace(/shadow-box-/gi, '');
+        url_ns = url_ns.replace(/shadow-box-/gi, '');
 
-    url = url.replace(/-anti-glare/gi, '');
-    url_ns = url_ns.replace(/-anti-glare/gi, '');
+        url = url.replace(/-anti-glare/gi, '');
+        url_ns = url_ns.replace(/-anti-glare/gi, '');
 
-    swatch_input.setAttribute('data-url', url);
-    swatch_input.setAttribute('data-url-ns', url_ns);
-  });
+        swatch_input.setAttribute('data-url', url);
+        swatch_input.setAttribute('data-url-ns', url_ns);
+      });
 
-  // FRAME OPTIONS — Remove '-anti-glare' then replace color
-  frameOptions.forEach(frame => {
-    const frame_input = frame.querySelector('input');
+      // FRAME OPTIONS — Remove '-anti-glare' then replace color
+      frameOptions.forEach(frame => {
+        const frame_input = frame.querySelector('input');
 
-    let url = frame_input.getAttribute('data-url');
-    let url_ns = frame_input.getAttribute('data-url-ns');
+        let url = frame_input.getAttribute('data-url');
+        let url_ns = frame_input.getAttribute('data-url-ns');
 
-    // Remove '-anti-glare' first
-    url = url.replace(/-anti-glare/gi, '');
-    url_ns = url_ns.replace(/-anti-glare/gi, '');
+        // Remove '-anti-glare' first
+        url = url.replace(/-anti-glare/gi, '');
+        url_ns = url_ns.replace(/-anti-glare/gi, '');
 
-    // Replace color
-    url = url.replace(colorRegex, handleizedColor);
-    url_ns = url_ns.replace(colorRegex, handleizedColor);
+        // Replace color
+        url = url.replace(colorRegex, handleizedColor);
+        url_ns = url_ns.replace(colorRegex, handleizedColor);
 
-    frame_input.setAttribute('data-url', url);
-    frame_input.setAttribute('data-url-ns', url_ns);
-  });
-}
+        frame_input.setAttribute('data-url', url);
+        frame_input.setAttribute('data-url-ns', url_ns);
+      });
+    }
 
   }
 
