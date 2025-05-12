@@ -901,7 +901,7 @@
 
         if value_downcased_frame == 'shadow-box'
           assign value_downcased_color = value_downcased_color | append: '-'
-          assign value_downcased_combined = value_downcased_frame | prepend: value_downcased_color
+          assign value_downcased_combined = value_downcased_frame | append: value_downcased_color
           assign url = value_downcased_combined
         else
           assign url = value_downcased_color
