@@ -819,10 +819,12 @@
         
       -%}
 
-      
-      {{ current_variant_current_option.option3}}
-
-      {{print_only_variant}}
+      {% for variant in product.variants %}
+        {% if variant.option1 contains 'No Frame' %}
+          {{ variant.title}}
+        {% endif %}
+        
+      {% endfor %}
       <div
         class="input-label-wrap print-size"
         data-value-type="print-size"
