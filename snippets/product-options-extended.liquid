@@ -1096,7 +1096,7 @@
 
       -%}
 
-      <div class="input-label-wrap {{option_downcased}}">
+      <div class="input-label-wrap {{option_downcased | handleize }}">
         <input
           data-url="{{ url | asset_url }}"
           data-url-ns="{{ url_ns |  asset_url }}"
