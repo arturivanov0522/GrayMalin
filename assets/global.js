@@ -1022,10 +1022,10 @@ class VariantSelects extends HTMLElement {
 
         if(currentSection == 'cart-drawer'){
           selector_footer_drawer.innerHTML = '';
-          editionPrintWrapDrawer.style.display = 'none';
+          //editionPrintWrapDrawer.style.display = 'none';
         } else {
           selector_footer.innerHTML = '';
-          editionPrintWrap.style.display = 'none';
+          //editionPrintWrap.style.display = 'none';
         }
 
         if(valueType == 'print-size') {
