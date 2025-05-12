@@ -1241,7 +1241,7 @@ class VariantSelects extends HTMLElement {
       });
     } else if(this.currentVariant.option1 == 'No Frame'){
       const noFrameColor = this.querySelector('.no-frame-frame');
-      noFrameColor.click();
+      //noFrameColor.click();
     }
 
   }
