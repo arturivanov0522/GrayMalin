@@ -1213,10 +1213,10 @@ class VariantSelects extends HTMLElement {
       });
 
       frameOptions.forEach(frame => {
-        // const frame_input = frame.querySelector('input');
-        // let frame_img_url = frame_input.getAttribute('data-url');
-        // const insertText = this.currentVariant.option2.toLowerCase();
-        // const insertAfter = "assets/";
+        const frame_input = frame.querySelector('input');
+        let frame_img_url = frame_input.getAttribute('data-url');
+        const insertText = this.currentVariant.option2.toLowerCase();
+        const insertAfter = "assets/";
 
         // // Remove any existing shadow-box-<color> segment
         // const prefixRegex = new RegExp(`(${insertAfter})(white|black|blue|natural)?`, 'i');
