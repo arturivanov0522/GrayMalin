@@ -1156,18 +1156,16 @@ if (this.currentVariant.option1 === 'Shadow Box') {
   const currentColor = this.currentVariant.option2;
   const handleizedColor = currentColor.toLowerCase().replace(/\s+/g, '-');
 
-  // COLOR OPTIONS — Add 'shadow-box-' and strip '-anti-glare'
+  // COLOR OPTIONS — Add 'shadow-box-' after '/assets/' and strip '-anti-glare'
   colorOptions.forEach(swatch => {
     const swatch_input = swatch.querySelector('input');
 
     let url = swatch_input.getAttribute('data-url');
     let url_ns = swatch_input.getAttribute('data-url-ns');
 
-    // Insert 'shadow-box-' after '/assets/' if not already present
     url = url.replace(/(\/assets\/)(?!shadow-box-)/, '$1shadow-box-');
     url_ns = url_ns.replace(/(\/assets\/)(?!shadow-box-)/, '$1shadow-box-');
 
-    // Always remove '-anti-glare' if present
     url = url.replace(/-anti-glare/gi, '');
     url_ns = url_ns.replace(/-anti-glare/gi, '');
 
@@ -1175,14 +1173,16 @@ if (this.currentVariant.option1 === 'Shadow Box') {
     swatch_input.setAttribute('data-url-ns', url_ns);
   });
 
-  // FRAME OPTIONS — Only update the color term, do NOT insert 'shadow-box-'
+  // FRAME OPTIONS — Replace color and strip '-anti-glare'; DO NOT modify shadow-box
   frameOptions.forEach(frame => {
     const frame_input = frame.querySelector('input');
 
     let url = frame_input.getAttribute('data-url');
     let url_ns = frame_input.getAttribute('data-url-ns');
 
-    // Replace color name (after 'shadow-box-' or standalone)
+    url = url.replace(/-anti-glare/gi, '');
+    url_ns = url_ns.replace(/-anti-glare/gi, '');
+
     url = url.replace(/(shadow-box-)([^-/]+)/i, `$1${handleizedColor}`);
     url = url.replace(/\b(white|black|blue|natural)\b/gi, handleizedColor);
 
@@ -1216,12 +1216,15 @@ if (this.currentVariant.option1 === 'Shadow Box') {
     swatch_input.setAttribute('data-url-ns', url_ns);
   });
 
-  // FRAME OPTIONS — Replace color names only
+  // FRAME OPTIONS — Replace color and strip '-anti-glare'
   frameOptions.forEach(frame => {
     const frame_input = frame.querySelector('input');
 
     let url = frame_input.getAttribute('data-url');
     let url_ns = frame_input.getAttribute('data-url-ns');
+
+    url = url.replace(/-anti-glare/gi, '');
+    url_ns = url_ns.replace(/-anti-glare/gi, '');
 
     url = url.replace(colorRegex, handleizedColor);
     url_ns = url_ns.replace(colorRegex, handleizedColor);
