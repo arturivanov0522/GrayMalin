@@ -1007,7 +1007,7 @@
         <input
           data-url="{{ url | asset_url }}"
           data-url-ns="{{ url_ns |  asset_url }}"
-          data-url-shadowbox="{{ url | asset_url }}"
+          data-url-shadowbox="{{ url | append: 'shadow-box' | asset_url }}"
           type="radio"
           id="{{ section_id }}-{{ option.position }}-{{ forloop.index0 }}"
           name="{{ option.name }}"
