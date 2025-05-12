@@ -907,18 +907,8 @@
 
         assign swatch_class = value_downcased | append: '-frame'
 
-        comment
         if value_downcased_frame == 'shadow-box'
-          assign value_downcased_color = value_downcased_color | append: '-'
-          assign value_downcased_combined = value_downcased_frame | append: value_downcased_color
-          assign url = value_downcased_combined
-        else
-          assign url = value_downcased_color
-        endif
-        endcomment
-
-        if value_downcased_frame == 'shadow-box'
-          assign value_downcased_color = value_downcased_color | remove: 'anti-glare' | prepend: '-'
+          assign value_downcased_color = value_downcased_color | prepend: '-'
           assign value_downcased_combined = value_downcased_frame | append: value_downcased_color
           assign url = value_downcased_combined
           assign url_ns = value_downcased_combined
