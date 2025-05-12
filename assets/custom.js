@@ -105,6 +105,7 @@
 
     function changeTheFrameImages($this, option_class){
       console.log('hello')
+      console.log(option_class);
       console.log($(`.${option_class} #` + $this.attr('for')).data('url'));
       if($this){
         if ($('.main-product-gallery div:not(.other) .card__media').length > 1 ){
