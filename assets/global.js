@@ -1160,6 +1160,8 @@ class VariantSelects extends HTMLElement {
         let swatch_img_url = swatch_input.getAttribute('data-url');
         const insertText = "shadow-box-";
         const insertAfter = "/assets/";
+
+        console.log(swatch)
     
         // Remove any existing prefix (defensive)
         const prefixRegex = new RegExp(`(${insertAfter})(?:${insertText})?`);
