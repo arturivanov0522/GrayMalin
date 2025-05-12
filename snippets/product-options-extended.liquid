@@ -913,8 +913,10 @@
           assign value_downcased_color = value_downcased_color | prepend: '-'
           assign value_downcased_combined = value_downcased_frame | append: value_downcased_color
           assign url = value_downcased_combined
+          assign url_ns = value_downcased_combined
         else
           assign url = value_downcased_color
+          assign url_ns = value_downcased_color
         endif              
 
         if is_vertical
@@ -932,11 +934,11 @@
           endif
         else
           assign url = url | append: '-hor-v1.webp'
-          assign url_ns = url | append: '-hor-ns-v1.webp'
+          assign url_ns = url_ns | append: '-hor-ns-v1.webp'
 
           if value_downcased == 'no'
             assign url = url | append: '-frame-hor-v1.webp'
-            assign url_ns = url | append: '-frame-hor-ns-v1.webp'
+            assign url_ns = url_ns | append: '-frame-hor-ns-v1.webp'
           endif
 
           if is_private
@@ -1097,9 +1099,6 @@
         endif
 
       -%}
-
-      <div>{{url }}</div>
-      <div>{{url_ns}}</div>
 
       <div class="input-label-wrap {{option_downcased | handleize }}">
         <input
