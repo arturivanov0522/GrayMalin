@@ -1099,6 +1099,7 @@ class VariantSelects extends HTMLElement {
 
     // Begin: Manage the Edition Type in the size select dropdown
     const sizeOptions = this.querySelectorAll('.input-label-wrap.print-size');
+    const frameOptions = this.querySelectorAll('.input-label-wrap.frame-style');
     const colorOptions = this.querySelectorAll('.color-swatch');
     const editionPrint = this.querySelector('.selection-footer .edition-note');
     const editionPrintDrawer = this.querySelector('.upsell-variant-options .selection-footer .edition-note');
@@ -1169,6 +1170,7 @@ class VariantSelects extends HTMLElement {
           swatch_input.setAttribute('data-url', result);
         }
       });
+
     
     } else if (this.currentVariant.option1 === 'Premium Archival') {
       colorOptions.forEach(swatch => {
@@ -1183,14 +1185,7 @@ class VariantSelects extends HTMLElement {
       });
     }
 
-    if (this.currentVariant.option2 === 'Shadow Box') {
-      colorOptions.forEach(swatch => {
 
-      });
-    
-    }
-
-    
   }
 
   updateColorSwatchSelectionAbility() {
