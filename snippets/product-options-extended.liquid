@@ -953,7 +953,7 @@
         endfor
       -%}
 
-      hello
+      {{ value_downcased_color }}
 
       <span class="color-swatch {% if settings.enable_frame_default_selected %}set-order{% endif %} js-cb-framing-swatch-container {{ value | handleize }} {% if value contains 'Anti-Glare' %}anti-glare{% endif %}" data-framing_swatch="cb-framing-{{ value }}">
         <input
