@@ -817,8 +817,6 @@
         endfor
 
       -%}
-
-      here: {{ first_variant_with_an_edition }}
       
       <div
         class="input-label-wrap print-size"
@@ -1188,6 +1186,8 @@
           <span class="edition-note">
             {% if footer_print_only_variant.metafields.editions.editionCount and footer_print_only_variant.metafields.editions.editionType %}
               {{ footer_print_only_variant.metafields.editions.editionType }} Edition print
+            {% elsif first_variant_with_an_edition %}
+              {{ first_variant_with_an_edition.metafields.editions.editionType }} Edition print
             {% endif %}
           </span>
         </div> 
