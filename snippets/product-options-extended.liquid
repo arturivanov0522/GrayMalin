@@ -1177,7 +1177,11 @@
           <span class="edition-badge">
             {% render 'icon-star' %}
           </span>
-          <span class="edition-note">{% if footer_print_only_variant.metafields.editions.editionCount and footer_print_only_variant.metafields.editions.editionType %}{{ footer_print_only_variant.metafields.editions.editionType }} Edition print{% endif %}</span>
+          <span class="edition-note">
+            {% if footer_print_only_variant.metafields.editions.editionCount and footer_print_only_variant.metafields.editions.editionType %}
+              {{ footer_print_only_variant.metafields.editions.editionType }} Edition print
+            {% endif %}
+          </span>
         </div> 
       </div>
     </div>
