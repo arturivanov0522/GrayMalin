@@ -895,12 +895,10 @@
         {%- assign is_anti_glare = true -%}
       {%- endif -%}
 
-      here
-
       {%- liquid
         assign value_downcased = value | handleize
         assign value_downcased_frame = current_variant.option1 | handleize
-        assign value_downcased_color = value_downcased | handleize | replace: ' anti-glare', ''
+        assign value_downcased_color = value_downcased | handleize | replace: '-anti-glare', ''
         assign value_downcased = value_downcased | replace: ' anti-glare', ''
 
         if value_downcased == 'print only'
