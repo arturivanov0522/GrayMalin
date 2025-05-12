@@ -120,6 +120,7 @@
           $('.product-images-zoom-slider .card__media').css('background-image', "url(" +  $(`.${option_class} #` + $this.attr('for')).attr('data-url') + ")");
         }
       } else {
+        console.log('got here');
         $('.size-and-more-detail-tab-item-card').find('.size-and-more-img-wrap').css('background-image', "none");
         $('.main-product-gallery div:not(.other) .card__media.main_product_card_media').css('background-image', "none");
         $('.main-product-gallery div:not(.other) .card__media.main_product_card_media:last-child').css('background-image', "none");
@@ -137,7 +138,6 @@
 
     //Product page option frames changer
     $(document).on('click', '.option-framing label',function(){
-      console.log($(this));
       if($(this).closest('.drawer__upsell-mian-content').length) {
         if ($('.drawer__upsell-mian-content div:not(.other) .card__media').length > 1 ){
           $('.size-and-more-detail-tab-item-card').find('.size-and-more-img-wrap').css('background-image', "url(" +  $('.option-framing #' + $(this).attr('for')).attr('data-url') + ")");
