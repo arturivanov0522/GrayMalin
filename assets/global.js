@@ -1168,6 +1168,7 @@ class VariantSelects extends HTMLElement {
           const insertPos = index + insertAfter.length;
           const result = swatch_img_url.slice(0, insertPos) + insertText + swatch_img_url.slice(insertPos);
           swatch_input.setAttribute('data-url', result);
+          swatch_input.setAttribute('data-url-ns', result);
         }
       });
 
@@ -1193,6 +1194,7 @@ class VariantSelects extends HTMLElement {
           const insertPos = index + insertAfter.length;
           const result = frame_img_url.slice(0, insertPos) + insertText + frame_img_url.slice(insertPos);
           frame_input.setAttribute('data-url', result);
+          frame_input.setAttribute('data-url-ns', result);
         }
       });
 
