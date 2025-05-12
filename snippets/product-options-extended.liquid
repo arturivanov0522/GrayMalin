@@ -1110,7 +1110,11 @@
           {% endif %}
           class="{% if option_disabled %}disabled{% endif %} {% if option_downcased == 'frame style' and value contains 'No Frame' %}noframe-input{% endif %}"
         >
-        <label for="{{ section_id }}-{{ option.position }}-{{ forloop.index0 }}" class="{% if option_downcased == 'frame style' %}{% if value contains 'No Frame' %}noframe{% else %}frame-style{% endif %}{% endif %}">
+        <label
+          for="{{ section_id }}-{{ option.position }}-{{ forloop.index0 }}"
+          data-value="{{ value }}"
+          class="{% if option_downcased == 'frame style' %}{% if value contains 'No Frame' %}noframe{% else %}frame-style{% endif %}{% endif %}"
+        >
           <span class="label-title">
             {{ value -}} {% if value contains 'No Frame' %} <span>Print Only</span>{% endif %}
           </span>
