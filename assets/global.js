@@ -1261,7 +1261,7 @@ this.currentVariant = newVariant;
     console.log(this.previousVariantSelected);
     console.log(this.currentVariant);
 
-    if(this.previousVariantSelected && this.previousVariantSelected.option1 == 'No Frame' && this.currentVariant.option1 != 'No Frame'){
+    if(this.previousVariantSelected && this.currentVariant.option1 != 'No Frame'){
       const swatchValue = this.previousVariantSelected.option2;
       const thePrevSwatch = this.querySelector(`.color-swatch label[data-value="${swatchValue}"]`);
       console.log('helo')
