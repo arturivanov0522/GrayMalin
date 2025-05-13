@@ -1252,7 +1252,7 @@ class VariantSelects extends HTMLElement {
     }
 
 
-
+  }
 
   updateColorSwatchSelectionAbility() {
     const glareInput = this.querySelector('.option-glare input');
