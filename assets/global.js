@@ -966,7 +966,7 @@ class VariantSelects extends HTMLElement {
     const bodyOverlay = document.getElementById('body-overlay');
     const custom_dropdown = this.querySelector('.custom-select-dropdown');
     const custom_dropdown_triggers = this.querySelectorAll('.custom-select-dropdown-header');
-    let previousSwatchColorSelected = null;
+    this.previousSwatchColorSelected = null;
 
     this.addEventListener('change', this.onVariantChange);        
     this.updateVariantDisplayProperty();
@@ -1062,9 +1062,9 @@ class VariantSelects extends HTMLElement {
     const editionPrintWrapDrawer = this.querySelector('.upsell-variant-options .selection-footer .edition-print');
     const onlyPA = this.querySelector('.only-pa');
 
-    console.log(previousSwatchColorSelected);
+    if(this.previousSwatchColorSelected == null) this.previousSwatchColorSelected = this.currentVariant.option2;
 
-    //if(previousSwatchColorSelected == null) previousSwatchColorSelected = this.currentVariant.option2;
+    console.log(this.previousSwatchColorSelected);
 
 
     this.updateOptions();
