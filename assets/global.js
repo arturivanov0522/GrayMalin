@@ -1250,7 +1250,7 @@ class VariantSelects extends HTMLElement {
       // If No Frame is the chosen style, force the No Frame Color to also be selected.
       const noFrameColor = this.querySelector('.no-frame-frame');
       noFrameColor.click();
-      console.log(this.previousSwatchColorSelected);
+      console.log(this.previousSwatchColorSelected.option2);
     }
 
   }
