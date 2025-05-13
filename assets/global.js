@@ -1268,17 +1268,17 @@ this.currentVariant = newVariant;
     //   thePrevSwatch.click();    
     // }
 
-    if (
-      this.previousVariantSelected &&
-      this.previousVariantSelected.option1 &&
-      this.previousVariantSelected.option1.toLowerCase() === 'no frame'
-    ) {
-      const swatchValue = this.previousVariantSelected.option2;
-      const thePrevSwatch = this.querySelector(`.color-swatch label[data-value="${swatchValue}"]`);
-      if (thePrevSwatch) {
-        thePrevSwatch.click();
-      }
-    }    
+    // if (
+    //   this.previousVariantSelected &&
+    //   this.previousVariantSelected.option1 &&
+    //   this.previousVariantSelected.option1.toLowerCase() === 'no frame'
+    // ) {
+    //   const swatchValue = this.previousVariantSelected.option2;
+    //   const thePrevSwatch = this.querySelector(`.color-swatch label[data-value="${swatchValue}"]`);
+    //   if (thePrevSwatch) {
+    //     thePrevSwatch.click();
+    //   }
+    // }
 
   }
 
