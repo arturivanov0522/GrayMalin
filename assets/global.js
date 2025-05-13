@@ -1249,6 +1249,7 @@ class VariantSelects extends HTMLElement {
 
   updateColorSwatchSelectionAbility() {
     const glareInput = this.querySelector('.option-glare input');
+    console.log('here')
     if(this.currentVariant.option1 == 'No Frame' || this.currentVariant.option2 == 'No Frame' || this.currentVariant.option3 == 'No Frame'){
       this.querySelector('.product-form-flex.framing').classList.add('disable');
       if (glareInput && glareInput.checked) {
@@ -1256,7 +1257,7 @@ class VariantSelects extends HTMLElement {
       } 
       glareInput.setAttribute('disabled', 'true');
     } else {
-      console.log('hello')
+      
       this.querySelector('.product-form-flex.framing').classList.remove('disable');
       glareInput.removeAttribute('disabled');
     }
