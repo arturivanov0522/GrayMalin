@@ -1287,7 +1287,7 @@ if (this.currentVariant.option1 === 'Shadow Box') {
     swatch_input.setAttribute('data-url-ns', url_ns);
   });
 
-  // FRAME OPTIONS — Only update 'Shadow Box' inputs
+  // FRAME OPTIONS — Only update Shadow Box inputs
   const selectedColorInput = this.querySelector('.color-swatch input:checked');
   const selectedColor = selectedColorInput?.value?.trim().toLowerCase();
 
@@ -1295,22 +1295,20 @@ if (this.currentVariant.option1 === 'Shadow Box') {
     const frame_input = frame.querySelector('input');
     const frame_value = frame_input?.value?.trim().toLowerCase();
 
-    // ONLY modify frame inputs where the value is 'shadow box'
+    // ONLY update if this is a Shadow Box frame option
     if (frame_value !== 'shadow box') return;
 
     let url = frame_input.getAttribute('data-url') || '';
     let url_ns = frame_input.getAttribute('data-url-ns') || '';
 
-    // Always remove -anti-glare
     url = url.replace(/-anti-glare/gi, '');
     url_ns = url_ns.replace(/-anti-glare/gi, '');
 
     if (selectedColor === 'no frame') {
-      // Remove 'shadow-box-' if No Frame color is selected
-      url = url.replace(/shadow-box-/gi, '');
-      url_ns = url_ns.replace(/shadow-box-/gi, '');
+      // Remove 'shadow-box-' and color keywords
+      url = url.replace(/shadow-box-/gi, '').replace(/\b(white|black|blue|natural)\b/gi, '');
+      url_ns = url_ns.replace(/shadow-box-/gi, '').replace(/\b(white|black|blue|natural)\b/gi, '');
     } else {
-      // Ensure shadow-box- is present and update color
       if (!/\/assets\/shadow-box-/.test(url)) {
         url = url.replace(/(\/assets\/)/, '$1shadow-box-');
       }
@@ -1318,7 +1316,6 @@ if (this.currentVariant.option1 === 'Shadow Box') {
         url_ns = url_ns.replace(/(\/assets\/)/, '$1shadow-box-');
       }
 
-      // Replace color keywords
       url = url.replace(/\b(white|black|blue|natural)\b/gi, handleizedColor);
       url_ns = url_ns.replace(/\b(white|black|blue|natural)\b/gi, handleizedColor);
     }
@@ -1326,12 +1323,13 @@ if (this.currentVariant.option1 === 'Shadow Box') {
     frame_input.setAttribute('data-url', url);
     frame_input.setAttribute('data-url-ns', url_ns);
   });
+
 } else if (this.currentVariant.option1 === 'Premium Archival') {
   const rawColor = this.currentVariant.option2.toLowerCase().replace(/anti-glare/gi, '').trim();
   const handleizedColor = rawColor.replace(/\s+/g, '-');
   const colorRegex = /\b(white|black|blue|natural)\b/gi;
 
-  // COLOR OPTIONS — Remove 'shadow-box-' and '-anti-glare', except 'No Frame'
+  // COLOR OPTIONS — Remove shadow-box- and -anti-glare, skip 'No Frame'
   colorOptions.forEach(swatch => {
     const swatch_input = swatch.querySelector('input');
     const swatch_value = swatch_input?.value?.trim().toLowerCase();
@@ -1352,30 +1350,49 @@ if (this.currentVariant.option1 === 'Shadow Box') {
   const selectedColorInput = this.querySelector('.color-swatch input:checked');
   const selectedColor = selectedColorInput?.value?.trim().toLowerCase();
 
-  if (selectedColor !== 'no frame') {
-    frameOptions.forEach(frame => {
-      const frame_input = frame.querySelector('input');
+  frameOptions.forEach(frame => {
+    const frame_input = frame.querySelector('input');
 
-      let url = frame_input.getAttribute('data-url') || '';
-      let url_ns = frame_input.getAttribute('data-url-ns') || '';
+    let url = frame_input.getAttribute('data-url') || '';
+    let url_ns = frame_input.getAttribute('data-url-ns') || '';
 
-      url = url.replace(/-anti-glare/gi, '');
-      url_ns = url_ns.replace(/-anti-glare/gi, '');
+    url = url.replace(/-anti-glare/gi, '');
+    url_ns = url_ns.replace(/-anti-glare/gi, '');
 
+    if (selectedColor === 'no frame') {
+      // Strip shadow-box- and color names
+      url = url.replace(/shadow-box-/gi, '').replace(colorRegex, '');
+      url_ns = url_ns.replace(/shadow-box-/gi, '').replace(colorRegex, '');
+    } else {
       url = url.replace(colorRegex, handleizedColor);
       url_ns = url_ns.replace(colorRegex, handleizedColor);
+    }
 
-      frame_input.setAttribute('data-url', url);
-      frame_input.setAttribute('data-url-ns', url_ns);
-    });
-  }
+    frame_input.setAttribute('data-url', url);
+    frame_input.setAttribute('data-url-ns', url_ns);
+  });
 
 } else if (this.currentVariant.option1 === 'No Frame') {
   // Ensure the 'No Frame' swatch is activated
   const noFrameColor = this.querySelector('.no-frame-frame');
   if (noFrameColor) noFrameColor.click();
-}
 
+  // Always sanitize all frameOption URLs for 'No Frame'
+  const colorStripRegex = /\b(white|black|blue|natural)\b/gi;
+
+  frameOptions.forEach(frame => {
+    const frame_input = frame.querySelector('input');
+
+    let url = frame_input.getAttribute('data-url') || '';
+    let url_ns = frame_input.getAttribute('data-url-ns') || '';
+
+    url = url.replace(/shadow-box-/gi, '').replace(colorStripRegex, '');
+    url_ns = url_ns.replace(/shadow-box-/gi, '').replace(colorStripRegex, '');
+
+    frame_input.setAttribute('data-url', url);
+    frame_input.setAttribute('data-url-ns', url_ns);
+  });
+}
 
 
 
