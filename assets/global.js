@@ -1280,7 +1280,7 @@ this.currentVariant = newVariant;
     //   }
     // }
 
-     const swatchValue = this.previousVariantSelected.option2;
+     const swatchValue = 'Black';
       const thePrevSwatch = this.querySelector(`.color-swatch label[data-value="${swatchValue}"]`);
       if (thePrevSwatch) {
         thePrevSwatch.click();
