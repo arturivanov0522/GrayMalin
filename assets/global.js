@@ -1256,6 +1256,7 @@ class VariantSelects extends HTMLElement {
     console.log(this.previousVariantSelected)
 
     if(this.previousVariantSelected && this.previousVariantSelected.option1 == 'No frame') {
+      console.log('should be here')
       const thePrevSwatch = this.querySelector(`.color-swatch label[data-value="${this.previousVariantSelected.option2}"]`);
       thePrevSwatch.click();    
     }
