@@ -1053,6 +1053,15 @@ class VariantSelects extends HTMLElement {
   onVariantChange() {    
     const currentSection = this.dataset.section;
     const antiGlareInput = this.querySelector('.option-glare input');
+    const sizeOptions = this.querySelectorAll('.input-label-wrap.print-size');
+    const frameOptions = this.querySelectorAll('.input-label-wrap.frame-style');
+    const colorOptions = this.querySelectorAll('.color-swatch');
+    const editionPrint = this.querySelector('.selection-footer .edition-note');
+    const editionPrintDrawer = this.querySelector('.upsell-variant-options .selection-footer .edition-note');
+    const editionPrintWrap = this.querySelector('.selection-footer .edition-print');
+    const editionPrintWrapDrawer = this.querySelector('.upsell-variant-options .selection-footer .edition-print');
+    const onlyPA = this.querySelector('.only-pa');
+        
     this.updateOptions();
     this.updateMasterId();
     this.toggleAddButton(true, '', false);
@@ -1097,16 +1106,6 @@ class VariantSelects extends HTMLElement {
     this.updateLineItemProperties();    
     this.updateVariantDisplayProperty();
 
-    // Begin: Manage the Edition Type in the size select dropdown
-    const sizeOptions = this.querySelectorAll('.input-label-wrap.print-size');
-    const frameOptions = this.querySelectorAll('.input-label-wrap.frame-style');
-    const colorOptions = this.querySelectorAll('.color-swatch');
-    const editionPrint = this.querySelector('.selection-footer .edition-note');
-    const editionPrintDrawer = this.querySelector('.upsell-variant-options .selection-footer .edition-note');
-    const editionPrintWrap = this.querySelector('.selection-footer .edition-print');
-    const editionPrintWrapDrawer = this.querySelector('.upsell-variant-options .selection-footer .edition-print');
-    
-    const onlyPA = this.querySelector('.only-pa');
 
     let selectedEditionType = null;
 
@@ -1249,7 +1248,6 @@ class VariantSelects extends HTMLElement {
 
   updateColorSwatchSelectionAbility() {
     const glareInput = this.querySelector('.option-glare input');
-    console.log(this.currentVariant.title)
     if(this.currentVariant.option1 == 'No Frame'){
       this.querySelector('.product-form-flex.framing').classList.add('disable');
       if (glareInput && glareInput.checked) {
