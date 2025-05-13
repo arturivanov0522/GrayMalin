@@ -1267,7 +1267,7 @@ if (this.currentVariant.option1 === 'Shadow Box') {
   const rawColor = this.currentVariant.option2.toLowerCase().replace(/anti-glare/gi, '').trim();
   const handleizedColor = rawColor.replace(/\s+/g, '-');
 
-  // COLOR OPTIONS — Skip 'No Frame'
+  // COLOR OPTIONS
   colorOptions.forEach(swatch => {
     const swatch_input = swatch.querySelector('input');
     const swatch_value = swatch_input?.value?.trim().toLowerCase();
@@ -1290,9 +1290,11 @@ if (this.currentVariant.option1 === 'Shadow Box') {
     swatch_input.setAttribute('data-url-ns', url_ns);
   });
 
+  // FRAME OPTIONS — update ONLY shadow box frame
   frameOptions.forEach(frame => {
     const frame_input = frame.querySelector('input');
     const frame_value = frame_input?.value?.trim().toLowerCase();
+
     if (frame_value !== 'shadow box') return;
 
     let url = frame_input.getAttribute('data-url') || '';
@@ -1324,7 +1326,7 @@ if (this.currentVariant.option1 === 'Shadow Box') {
   const rawColor = this.currentVariant.option2.toLowerCase().replace(/anti-glare/gi, '').trim();
   const handleizedColor = rawColor.replace(/\s+/g, '-');
 
-  // COLOR OPTIONS — Skip 'No Frame'
+  // COLOR OPTIONS
   colorOptions.forEach(swatch => {
     const swatch_input = swatch.querySelector('input');
     const swatch_value = swatch_input?.value?.trim().toLowerCase();
@@ -1340,9 +1342,11 @@ if (this.currentVariant.option1 === 'Shadow Box') {
     swatch_input.setAttribute('data-url-ns', url_ns);
   });
 
+  // FRAME OPTIONS — update ONLY Premium Archival
   frameOptions.forEach(frame => {
     const frame_input = frame.querySelector('input');
     const frame_value = frame_input?.value?.trim().toLowerCase();
+
     if (frame_value !== 'premium archival') return;
 
     let url = frame_input.getAttribute('data-url') || '';
@@ -1364,7 +1368,7 @@ if (this.currentVariant.option1 === 'Shadow Box') {
   });
 }
 
-// 'No Frame' frame behavior (always sanitizing URLs when color is 'No Frame')
+// Universal cleanup when variant is "No Frame" (color swatch or style)
 if (this.currentVariant.option1 === 'No Frame') {
   const noFrameColor = this.querySelector('.no-frame-frame');
   if (noFrameColor) noFrameColor.click();
