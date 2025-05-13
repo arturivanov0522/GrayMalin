@@ -1227,8 +1227,6 @@ class VariantSelects extends HTMLElement {
         swatch_input.setAttribute('data-url-ns', url_ns);
       });
 
-      console.log(handleizedColor);
-
       // FRAME OPTIONS — Remove '-anti-glare' then replace color
       frameOptions.forEach(frame => {
         const frame_input = frame.querySelector('input');
@@ -1253,7 +1251,6 @@ class VariantSelects extends HTMLElement {
       const noFrameColor = this.querySelector('.no-frame-frame');
       noFrameColor.click();
     }
-
 
   }
 
