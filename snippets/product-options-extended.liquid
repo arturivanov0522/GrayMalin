@@ -744,7 +744,7 @@
           assign current_variant_current_option = variant        
 
           if has_3_options
-            if variant.option1 contains 'No Frame' and variant.option2 contains 'No Frame' and variant.option3 == current_variant_current_option.option3
+            if variant.option1 contains 'Premium Archival' and variant.option2 contains 'White' and variant.option3 == current_variant_current_option.option3
               assign print_only_variant = variant
             endif
           else
@@ -821,14 +821,14 @@
         endfor
       -%}
 
-      {% for variant in product.variants %}
+      {% comment %} {% for variant in product.variants %}
           {%- liquid
             assign option_val1 = variant.option1
             assign option_val2 = variant.option2
             assign option_val3 = variant.option3
           -%}
 
-      {% endfor %}
+      {% endfor %} {% endcomment %}
 
       <div
         class="input-label-wrap print-size"
