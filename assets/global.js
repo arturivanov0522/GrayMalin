@@ -1251,6 +1251,7 @@ class VariantSelects extends HTMLElement {
       const noFrameColor = this.querySelector('.no-frame-frame');
       noFrameColor.click();
       console.log(this.previousSwatchColorSelected.option2);
+      const thePrevSwatch = this.querySelector(`.color-swatch label[data-value="${this.previousSwatchColorSelected.option2}"]`)
     }
 
   }
