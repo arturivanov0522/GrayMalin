@@ -1,6 +1,13 @@
 (function($) {
   $( document ).ready(function() {
 
+    const editionPrintButton = document.querySelector('.edition-print');
+
+    editionPrintButton.addEventListener('click', function(){
+      const authenticityButton = document.getElementById('authenticityButton');
+      authenticityButton.click();
+    });
+
     $(document).on('click', '.leadTimeTrigger', function(e){
       const panelID = $(this).attr('data-drawer-panel');
       const thePanel = document.getElementById(panelID);
