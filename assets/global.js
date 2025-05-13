@@ -1063,12 +1063,22 @@ class VariantSelects extends HTMLElement {
     const onlyPA = this.querySelector('.only-pa');
 
     // Save a reference to the previously selected variant
-    if(this.previousVariantSelected == null){
-      this.previousVariantSelected = this.currentVariant
-    } else if(this.currentVariant !== newVariant && this.currentVariant.option1 != 'No Frame') {
+    // if(this.previousVariantSelected == null){
+    //   this.previousVariantSelected = this.currentVariant
+    // } else if(this.currentVariant !== newVariant && this.currentVariant.option1 != 'No Frame') {
+    //   this.previousVariantSelected = this.currentVariant;
+    //   this.currentVariant = newVariant;
+    // }
+
+    // Save the previous variant before updating the current one
+    if (!this.previousVariantSelected) {
       this.previousVariantSelected = this.currentVariant;
-      this.currentVariant = newVariant;
+    } else if (this.currentVariant !== newVariant) {
+      this.previousVariantSelected = this.currentVariant;
     }
+
+// Always update currentVariant
+this.currentVariant = newVariant;    
 
     this.updateOptions();
     this.updateMasterId();
@@ -1253,13 +1263,22 @@ class VariantSelects extends HTMLElement {
       noFrameColor.click();
     }
 
-    console.log(this.previousVariantSelected)
+    // if(this.previousVariantSelected && this.previousVariantSelected.option1 == 'No frame') {
+    //   const thePrevSwatch = this.querySelector(`.color-swatch label[data-value="${this.previousVariantSelected.option2}"]`);
+    //   thePrevSwatch.click();    
+    // }
 
-    if(this.previousVariantSelected && this.previousVariantSelected.option1 == 'No frame') {
-      console.log('should be here')
-      const thePrevSwatch = this.querySelector(`.color-swatch label[data-value="${this.previousVariantSelected.option2}"]`);
-      thePrevSwatch.click();    
-    }
+    if (
+      this.previousVariantSelected &&
+      this.previousVariantSelected.option1 &&
+      this.previousVariantSelected.option1.toLowerCase() === 'no frame'
+    ) {
+      const swatchValue = this.previousVariantSelected.option2;
+      const thePrevSwatch = this.querySelector(`.color-swatch label[data-value="${swatchValue}"]`);
+      if (thePrevSwatch) {
+        thePrevSwatch.click();
+      }
+    }    
 
   }
 
