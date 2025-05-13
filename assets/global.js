@@ -1256,10 +1256,6 @@ class VariantSelects extends HTMLElement {
       const rawColor = this.currentVariant.option2.toLowerCase().replace(/anti-glare/gi, '').trim();
       const handleizedColor = rawColor.replace(/\s+/g, '-');
 
-      console.log(rawColor)
-      console.log(handleizedColor);
-
-
 
      // FRAME OPTIONS — Replace color and remove '-anti-glare'; DO NOT insert 'shadow-box-'
       frameOptions.forEach(frame => {
