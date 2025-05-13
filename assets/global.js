@@ -1250,6 +1250,30 @@ class VariantSelects extends HTMLElement {
       // If No Frame is the chosen style, force the No Frame Color to also be selected.
       const noFrameColor = this.querySelector('.no-frame-frame');
       noFrameColor.click();
+
+      // FRAME OPTIONS — Replace color and remove '-anti-glare'; DO NOT insert 'shadow-box-'
+      frameOptions.forEach(frame => {
+        const frame_input = frame.querySelector('input');
+
+        let url = frame_input.getAttribute('data-url');
+        let url_ns = frame_input.getAttribute('data-url-ns');
+
+        // Always remove '-anti-glare' first
+        url = url.replace(/-anti-glare/gi, '');
+        url_ns = url_ns.replace(/-anti-glare/gi, '');
+
+        // Normalize any existing color after 'shadow-box-' or anywhere in string
+        url = url.replace(/(shadow-box-)([^-/]+)/i, `$1${handleizedColor}`);
+        url = url.replace(/\b(white|black|blue|natural|no-frame)\b/gi, handleizedColor);
+
+        url_ns = url_ns.replace(/(shadow-box-)([^-/]+)/i, `$1${handleizedColor}`);
+        url_ns = url_ns.replace(/\b(white|black|blue|natural|no-frame)\b/gi, handleizedColor);
+
+        frame_input.setAttribute('data-url', url);
+        frame_input.setAttribute('data-url-ns', url_ns);
+      });
+
+
     }
 
   }
