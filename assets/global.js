@@ -1278,7 +1278,7 @@ this.currentVariant = newVariant;
       if (thePrevSwatch) {
         thePrevSwatch.click();
       }
-    }    
+    }
 
   }
 
