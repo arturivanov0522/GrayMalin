@@ -1260,7 +1260,6 @@ class VariantSelects extends HTMLElement {
       glareInput.removeAttribute('disabled');
     }
     if(this.currentVariant.option1 == 'Shadow Box'){
-      console.log('hello')
       if (glareInput && glareInput.checked) {
         glareInput.click();
       }
