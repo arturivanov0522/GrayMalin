@@ -1259,15 +1259,18 @@ class VariantSelects extends HTMLElement {
 
 
 
+const selectedColorInput = this.querySelector('.color-swatch input:checked');
+const selectedColor = selectedColorInput?.value?.trim().toLowerCase();
+const colorRegex = /\b(white|black|blue|natural)\b/gi;
+
 if (this.currentVariant.option1 === 'Shadow Box') {
   const rawColor = this.currentVariant.option2.toLowerCase().replace(/anti-glare/gi, '').trim();
   const handleizedColor = rawColor.replace(/\s+/g, '-');
 
-  // COLOR OPTIONS — Only update if NOT 'No Frame'
+  // COLOR OPTIONS — Skip 'No Frame'
   colorOptions.forEach(swatch => {
     const swatch_input = swatch.querySelector('input');
     const swatch_value = swatch_input?.value?.trim().toLowerCase();
-
     if (swatch_value === 'no frame') return;
 
     let url = swatch_input.getAttribute('data-url') || '';
@@ -1287,15 +1290,9 @@ if (this.currentVariant.option1 === 'Shadow Box') {
     swatch_input.setAttribute('data-url-ns', url_ns);
   });
 
-  // FRAME OPTIONS — Only update Shadow Box inputs
-  const selectedColorInput = this.querySelector('.color-swatch input:checked');
-  const selectedColor = selectedColorInput?.value?.trim().toLowerCase();
-
   frameOptions.forEach(frame => {
     const frame_input = frame.querySelector('input');
     const frame_value = frame_input?.value?.trim().toLowerCase();
-
-    // ONLY update if this is a Shadow Box frame option
     if (frame_value !== 'shadow box') return;
 
     let url = frame_input.getAttribute('data-url') || '';
@@ -1305,9 +1302,8 @@ if (this.currentVariant.option1 === 'Shadow Box') {
     url_ns = url_ns.replace(/-anti-glare/gi, '');
 
     if (selectedColor === 'no frame') {
-      // Remove 'shadow-box-' and color keywords
-      url = url.replace(/shadow-box-/gi, '').replace(/\b(white|black|blue|natural)\b/gi, '');
-      url_ns = url_ns.replace(/shadow-box-/gi, '').replace(/\b(white|black|blue|natural)\b/gi, '');
+      url = url.replace(/shadow-box-/gi, '').replace(colorRegex, '');
+      url_ns = url_ns.replace(/shadow-box-/gi, '').replace(colorRegex, '');
     } else {
       if (!/\/assets\/shadow-box-/.test(url)) {
         url = url.replace(/(\/assets\/)/, '$1shadow-box-');
@@ -1316,8 +1312,8 @@ if (this.currentVariant.option1 === 'Shadow Box') {
         url_ns = url_ns.replace(/(\/assets\/)/, '$1shadow-box-');
       }
 
-      url = url.replace(/\b(white|black|blue|natural)\b/gi, handleizedColor);
-      url_ns = url_ns.replace(/\b(white|black|blue|natural)\b/gi, handleizedColor);
+      url = url.replace(colorRegex, handleizedColor);
+      url_ns = url_ns.replace(colorRegex, handleizedColor);
     }
 
     frame_input.setAttribute('data-url', url);
@@ -1327,13 +1323,11 @@ if (this.currentVariant.option1 === 'Shadow Box') {
 } else if (this.currentVariant.option1 === 'Premium Archival') {
   const rawColor = this.currentVariant.option2.toLowerCase().replace(/anti-glare/gi, '').trim();
   const handleizedColor = rawColor.replace(/\s+/g, '-');
-  const colorRegex = /\b(white|black|blue|natural)\b/gi;
 
-  // COLOR OPTIONS — Remove shadow-box- and -anti-glare, skip 'No Frame'
+  // COLOR OPTIONS — Skip 'No Frame'
   colorOptions.forEach(swatch => {
     const swatch_input = swatch.querySelector('input');
     const swatch_value = swatch_input?.value?.trim().toLowerCase();
-
     if (swatch_value === 'no frame') return;
 
     let url = swatch_input.getAttribute('data-url') || '';
@@ -1346,12 +1340,10 @@ if (this.currentVariant.option1 === 'Shadow Box') {
     swatch_input.setAttribute('data-url-ns', url_ns);
   });
 
-  // FRAME OPTIONS — Only update if selected swatch isn't 'No Frame'
-  const selectedColorInput = this.querySelector('.color-swatch input:checked');
-  const selectedColor = selectedColorInput?.value?.trim().toLowerCase();
-
   frameOptions.forEach(frame => {
     const frame_input = frame.querySelector('input');
+    const frame_value = frame_input?.value?.trim().toLowerCase();
+    if (frame_value !== 'premium archival') return;
 
     let url = frame_input.getAttribute('data-url') || '';
     let url_ns = frame_input.getAttribute('data-url-ns') || '';
@@ -1360,7 +1352,6 @@ if (this.currentVariant.option1 === 'Shadow Box') {
     url_ns = url_ns.replace(/-anti-glare/gi, '');
 
     if (selectedColor === 'no frame') {
-      // Strip shadow-box- and color names
       url = url.replace(/shadow-box-/gi, '').replace(colorRegex, '');
       url_ns = url_ns.replace(/shadow-box-/gi, '').replace(colorRegex, '');
     } else {
@@ -1371,14 +1362,12 @@ if (this.currentVariant.option1 === 'Shadow Box') {
     frame_input.setAttribute('data-url', url);
     frame_input.setAttribute('data-url-ns', url_ns);
   });
+}
 
-} else if (this.currentVariant.option1 === 'No Frame') {
-  // Ensure the 'No Frame' swatch is activated
+// 'No Frame' frame behavior (always sanitizing URLs when color is 'No Frame')
+if (this.currentVariant.option1 === 'No Frame') {
   const noFrameColor = this.querySelector('.no-frame-frame');
   if (noFrameColor) noFrameColor.click();
-
-  // Always sanitize all frameOption URLs for 'No Frame'
-  const colorStripRegex = /\b(white|black|blue|natural)\b/gi;
 
   frameOptions.forEach(frame => {
     const frame_input = frame.querySelector('input');
@@ -1386,8 +1375,8 @@ if (this.currentVariant.option1 === 'Shadow Box') {
     let url = frame_input.getAttribute('data-url') || '';
     let url_ns = frame_input.getAttribute('data-url-ns') || '';
 
-    url = url.replace(/shadow-box-/gi, '').replace(colorStripRegex, '');
-    url_ns = url_ns.replace(/shadow-box-/gi, '').replace(colorStripRegex, '');
+    url = url.replace(/shadow-box-/gi, '').replace(colorRegex, '');
+    url_ns = url_ns.replace(/shadow-box-/gi, '').replace(colorRegex, '');
 
     frame_input.setAttribute('data-url', url);
     frame_input.setAttribute('data-url-ns', url_ns);
