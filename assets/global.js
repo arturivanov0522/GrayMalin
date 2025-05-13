@@ -1253,6 +1253,8 @@ class VariantSelects extends HTMLElement {
       noFrameColor.click();
     }
 
+    console.log(this.previousVariantSelected)
+
     if(this.previousVariantSelected.option1 == 'No frame') {
       const thePrevSwatch = this.querySelector(`.color-swatch label[data-value="${this.previousVariantSelected.option2}"]`);
       thePrevSwatch.click();    
