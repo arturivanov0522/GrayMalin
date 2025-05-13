@@ -1065,7 +1065,7 @@ class VariantSelects extends HTMLElement {
     // Save a reference to the previously selected variant
     if(this.previousVariantSelected == null){
       this.previousVariantSelected = this.currentVariant
-    } else if(this.currentVariant !== newVariant) {
+    } else if(this.currentVariant !== newVariant && this.currentVariant.option1 != 'No Frame') {
       this.previousVariantSelected = this.currentVariant;
       this.currentVariant = newVariant;
     }
