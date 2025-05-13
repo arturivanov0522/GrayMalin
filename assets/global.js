@@ -1050,7 +1050,7 @@ class VariantSelects extends HTMLElement {
     });
   }
 
-  onVariantChange(previousSwatchColorSelected) {    
+  onVariantChange() {    
     const currentSection = this.dataset.section;
     const antiGlareInput = this.querySelector('.option-glare input');
     const sizeOptions = this.querySelectorAll('.input-label-wrap.print-size');
@@ -1062,9 +1062,10 @@ class VariantSelects extends HTMLElement {
     const editionPrintWrapDrawer = this.querySelector('.upsell-variant-options .selection-footer .edition-print');
     const onlyPA = this.querySelector('.only-pa');
 
-    if(previousSwatchColorSelected == null) previousSwatchColorSelected = this.currentVariant.option2;
-
     console.log(previousSwatchColorSelected);
+
+    //if(previousSwatchColorSelected == null) previousSwatchColorSelected = this.currentVariant.option2;
+
 
     this.updateOptions();
     this.updateMasterId();
