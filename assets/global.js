@@ -1063,19 +1063,14 @@ class VariantSelects extends HTMLElement {
     const onlyPA = this.querySelector('.only-pa');
 
     // Save a reference to the previously selected variant
-    // if(this.previousVariantSelected == null){
-    //   this.previousVariantSelected = this.currentVariant
-    // } else if(this.currentVariant !== newVariant && this.currentVariant.option1 != 'No Frame') {
-    //   this.previousVariantSelected = this.currentVariant;
-    //   this.currentVariant = newVariant;
-    // }
-
-    // Save the previous variant before updating the current one
-    if (!this.previousVariantSelected) {
+    if(this.previousVariantSelected == null){
+      this.previousVariantSelected = this.currentVariant
+    } else if(this.currentVariant !== newVariant && this.currentVariant.option1 != 'No Frame') {
       this.previousVariantSelected = this.currentVariant;
-    } else if (this.currentVariant !== newVariant) {
-      this.previousVariantSelected = this.currentVariant;
+      this.currentVariant = newVariant;
     }
+
+
 
 // Always update currentVariant
 this.currentVariant = newVariant;    
