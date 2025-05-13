@@ -1,18 +1,15 @@
 (function($) {
   $( document ).ready(function() {
 
+    // Default to Edition panel in Drawer when edition-print buttons are clicked.
     const editionPrintButton = document.querySelectorAll('.edition-print');
-    
-
     editionPrintButton.forEach(btn => {
       btn.addEventListener('click', function(){
-        
         const authenticityButton = document.getElementById('authenticityButton');
         const authenticityButtonAnchor = authenticityButton.querySelector('a');
         authenticityButtonAnchor.click();
       });
-    })
-
+    });
 
     $(document).on('click', '.leadTimeTrigger', function(e){
       const panelID = $(this).attr('data-drawer-panel');
@@ -23,14 +20,14 @@
         thePanel.style.display = 'block';
         theLeadTimeDrawer.classList.add('active');
       }
-    })
+    });
 
     $(document).on('click', '#closeLeadTimeDrawer', function(e){
       const theLeadTimeDrawer = document.getElementById('leadTimeDrawer');
       theLeadTimeDrawer.classList.remove('active');
       $('.lead-time-content').hide();
 
-    })
+    });
 
   /*Product Hint*/
    $('.hint-description').appendTo('body')
@@ -75,27 +72,29 @@
       }
     });
 
-  $('.value-prop-item-size').on('click', function(){
-    $('.variant_picer-container').addClass('active');
-    $('.size-and-more-detail-popup-close-tab-button').removeClass('active');
-    $('.size-and-more-detail-popup-close-tab-button.detailsButton').addClass('active');
-    $('.size-and-more-detail-tab-item').removeClass('active');
-    $('.size-and-more-detail-tab-item.frames-sizes').addClass('active');
-  })
-  $('.value-prop-item-authenticity').on('click', function(){
-    $('.variant_picer-container').addClass('active');
-    $('.size-and-more-detail-popup-close-tab-button').removeClass('active');
-    $('.size-and-more-detail-popup-close-tab-button.authenticityButton').addClass('active');
-    $('.size-and-more-detail-tab-item').removeClass('active');
-    $('.size-and-more-detail-tab-item.authenticity-editions').addClass('active');
-  })
-  $('.value-prop-item-shipping').on('click', function(){
-    $('.variant_picer-container').addClass('active');
-    $('.size-and-more-detail-popup-close-tab-button').removeClass('active');
-    $('.size-and-more-detail-popup-close-tab-button.shippingButton').addClass('active');
-    $('.size-and-more-detail-tab-item').removeClass('active');
-    $('.size-and-more-detail-tab-item.shipping').addClass('active');
-  })
+    $('.value-prop-item-size').on('click', function(){
+      $('.variant_picer-container').addClass('active');
+      $('.size-and-more-detail-popup-close-tab-button').removeClass('active');
+      $('.size-and-more-detail-popup-close-tab-button.detailsButton').addClass('active');
+      $('.size-and-more-detail-tab-item').removeClass('active');
+      $('.size-and-more-detail-tab-item.frames-sizes').addClass('active');
+    });
+
+    $('.value-prop-item-authenticity').on('click', function(){
+      $('.variant_picer-container').addClass('active');
+      $('.size-and-more-detail-popup-close-tab-button').removeClass('active');
+      $('.size-and-more-detail-popup-close-tab-button.authenticityButton').addClass('active');
+      $('.size-and-more-detail-tab-item').removeClass('active');
+      $('.size-and-more-detail-tab-item.authenticity-editions').addClass('active');
+    });
+
+    $('.value-prop-item-shipping').on('click', function(){
+      $('.variant_picer-container').addClass('active');
+      $('.size-and-more-detail-popup-close-tab-button').removeClass('active');
+      $('.size-and-more-detail-popup-close-tab-button.shippingButton').addClass('active');
+      $('.size-and-more-detail-tab-item').removeClass('active');
+      $('.size-and-more-detail-tab-item.shipping').addClass('active');
+    });
 
   /*Grid swatches oh hover changing*/
     $('.cb-product-card').each(function(){
