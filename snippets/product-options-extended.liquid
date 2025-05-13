@@ -741,21 +741,9 @@
             endif
           endif   
 
-          assign current_variant_current_option = variant        
-
-          if has_3_options
-            if variant.option1 contains 'No Frame' and variant.option2 contains 'No Frame' and variant.option3 == current_variant_current_option.option3
-              assign print_only_variant = variant
-            endif
-          else
-            if variant.option1 contains 'Print Only' or variant.option2 contains 'Print Only' or variant.option3 contains 'Print Only'
-              assign print_only_variant = variant
-            endif
-          endif
-
-          
+          assign current_variant_current_option = variant
         endfor
-        comment
+        
         unless current_variant_current_option == false
           for variant in product.variants
             assign option_val1 = current_variant_current_option.option1
@@ -820,10 +808,18 @@
             break
           endif 
         endfor
-        endcomment
 
-
-        
+        for variant in product.variants 
+          if has_3_options
+            if variant.option1 contains 'No Frame' and variant.option2 contains 'No Frame' and variant.option3 == current_variant_current_option.option3
+              assign print_only_variant = variant
+            endif
+          else
+            if variant.option1 contains 'Print Only' or variant.option2 contains 'Print Only' or variant.option3 contains 'Print Only'
+              assign print_only_variant = variant
+            endif
+          endif
+        endfor
       -%}
 
       <div
