@@ -1277,11 +1277,11 @@ class VariantSelects extends HTMLElement {
         url_ns = url_ns.replace(/shadow-box-/gi, '');        
 
         // Normalize any existing color after 'shadow-box-' or anywhere in string
-        // url = url.replace(/(shadow-box-)([^-/]+)/i, `$1${handleizedColor}`);
-        // url = url.replace(/\b(white|black|blue|natural)\b/gi, handleizedColor);
+        //url = url.replace(/(shadow-box-)([^-/]+)/i, `$1${handleizedColor}`);
+        url = url.replace(/\b(white|black|blue|natural)\b/gi, 'no-frame');
 
-        // url_ns = url_ns.replace(/(shadow-box-)([^-/]+)/i, `$1${handleizedColor}`);
-        // url_ns = url_ns.replace(/\b(white|black|blue|natural)\b/gi, handleizedColor);
+        //url_ns = url_ns.replace(/(shadow-box-)([^-/]+)/i, `$1${handleizedColor}`);
+        url_ns = url_ns.replace(/\b(white|black|blue|natural)\b/gi, 'no-frame');
 
         frame_input.setAttribute('data-url', url);
         frame_input.setAttribute('data-url-ns', url_ns);
