@@ -1,14 +1,17 @@
 (function($) {
   $( document ).ready(function() {
 
-    const editionPrintButton = document.querySelector('.edition-print');
-    console.log(editionPrintButton);
+    const editionPrintButton = document.querySelectorAll('.edition-print');
+    
 
-    editionPrintButton.addEventListener('click', function(){
-      console.log('hey')
-      const authenticityButton = document.getElementById('authenticityButton');
-      authenticityButton.click();
-    });
+    editionPrintButton.forEach(btn => {
+      btn.addEventListener('click', function(){
+        console.log('hey')
+        const authenticityButton = document.getElementById('authenticityButton');
+        authenticityButton.click();
+      });
+    })
+
 
     $(document).on('click', '.leadTimeTrigger', function(e){
       const panelID = $(this).attr('data-drawer-panel');
