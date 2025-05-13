@@ -1267,6 +1267,8 @@ class VariantSelects extends HTMLElement {
         url = url.replace(/-anti-glare/gi, '');
         url_ns = url_ns.replace(/-anti-glare/gi, '');
 
+        console.log('hello')
+
         // Normalize any existing color after 'shadow-box-' or anywhere in string
         url = url.replace(/(shadow-box-)([^-/]+)/i, `$1${handleizedColor}`);
         url = url.replace(/\b(white|black|blue|natural|no-frame)\b/gi, handleizedColor);
