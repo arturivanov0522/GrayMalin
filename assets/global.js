@@ -1247,6 +1247,11 @@ class VariantSelects extends HTMLElement {
       });
 
     } else if(this.currentVariant.option1 == 'No Frame'){
+
+
+      const rawColor = this.currentVariant.option2.toLowerCase().replace(/anti-glare/gi, '').trim();
+      const handleizedColor = rawColor.replace(/\s+/g, '-');
+
       // If No Frame is the chosen style, force the No Frame Color to also be selected.
       const noFrameColor = this.querySelector('.no-frame-frame');
       noFrameColor.click();
