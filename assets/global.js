@@ -1256,7 +1256,7 @@ class VariantSelects extends HTMLElement {
       const noFrameColor = this.querySelector('.no-frame-frame');
       noFrameColor.click();
 
-      // FRAME OPTIONS — Replace color and remove '-anti-glare'; DO NOT insert 'shadow-box-'
+     // FRAME OPTIONS — Replace color and remove '-anti-glare'; DO NOT insert 'shadow-box-'
       frameOptions.forEach(frame => {
         const frame_input = frame.querySelector('input');
 
