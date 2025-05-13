@@ -823,9 +823,9 @@
 
       {% for variant in product.variants %}
           {%- liquid
-            assign option_val1 = current_variant.option1
-            assign option_val2 = current_variant.option2
-            assign option_val3 = current_variant.option3
+            assign option_val1 = variant.option1
+            assign option_val2 = variant.option2
+            assign option_val3 = variant.option3
           -%}
           {{ option_val1 }}
           {{ option_val2 }}
