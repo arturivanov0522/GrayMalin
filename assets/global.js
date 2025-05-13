@@ -966,7 +966,6 @@ class VariantSelects extends HTMLElement {
     const bodyOverlay = document.getElementById('body-overlay');
     const custom_dropdown = this.querySelector('.custom-select-dropdown');
     const custom_dropdown_triggers = this.querySelectorAll('.custom-select-dropdown-header');
-    this.previousVariantSelected = null;
 
     this.addEventListener('change', this.onVariantChange);        
     this.updateVariantDisplayProperty();
@@ -1050,7 +1049,7 @@ class VariantSelects extends HTMLElement {
     });
   }
 
-  onVariantChange(newVariant) {    
+  onVariantChange() {    
     const currentSection = this.dataset.section;
     const antiGlareInput = this.querySelector('.option-glare input');
     const sizeOptions = this.querySelectorAll('.input-label-wrap.print-size');
@@ -1061,19 +1060,6 @@ class VariantSelects extends HTMLElement {
     const editionPrintWrap = this.querySelector('.selection-footer .edition-print');
     const editionPrintWrapDrawer = this.querySelector('.upsell-variant-options .selection-footer .edition-print');
     const onlyPA = this.querySelector('.only-pa');
-
-    // Save a reference to the previously selected variant
-    if(this.previousVariantSelected == null){
-      this.previousVariantSelected = this.currentVariant
-    } else if(this.currentVariant !== newVariant) {
-      this.previousVariantSelected = this.currentVariant;
-      this.currentVariant = newVariant;
-    }
-
-
-
-// Always update currentVariant
-this.currentVariant = newVariant;    
 
     this.updateOptions();
     this.updateMasterId();
@@ -1251,24 +1237,10 @@ this.currentVariant = newVariant;
         frame_input.setAttribute('data-url', url);
         frame_input.setAttribute('data-url-ns', url_ns);
       });
-
     } else if(this.currentVariant.option1 == 'No Frame'){
       // If No Frame is the chosen style, force the No Frame Color to also be selected.
       const noFrameColor = this.querySelector('.no-frame-frame');
       noFrameColor.click();
-    }
-
-    console.log(this.previousVariantSelected);
-    console.log(this.currentVariant);
-
-    if(this.previousVariantSelected && this.previousVariantSelected.option1 == 'No Frame' && this.currentVariant.option1 != 'No Frame'){
-      const swatchValue = this.previousVariantSelected.option2;
-      const thePrevSwatch = this.querySelector(`.color-swatch label[data-value="${swatchValue}"]`);
-      console.log('helo')
-      console.log(swatchValue);
-      if (thePrevSwatch) {
-        thePrevSwatch.click();
-      }      
     }
 
   }
