@@ -1169,6 +1169,9 @@ class VariantSelects extends HTMLElement {
         url = url.replace(/-anti-glare/gi, '');
         url_ns = url_ns.replace(/-anti-glare/gi, '');
 
+        url = url.replace(/-no-frame/gi, '');
+        url_ns = url_ns.replace(/-no-frame/gi, '')        
+
         // Insert 'shadow-box-' after '/assets/' if not already present
         url = url.replace(/(\/assets\/)(?!shadow-box-)/, '$1shadow-box-');
         url_ns = url_ns.replace(/(\/assets\/)(?!shadow-box-)/, '$1shadow-box-');
