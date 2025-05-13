@@ -744,10 +744,8 @@
           assign current_variant_current_option = variant        
 
           if has_3_options
-            if variant.option3 == current_variant_current_option.option3
-              if variant.metafields.editions
-                assign print_only_variant = variant
-              endif 
+            if variant.option1 contains 'No Frame' and variant.option2 contains 'No Frame' and variant.option3 == current_variant_current_option.option3
+              assign print_only_variant = variant
             endif
           else
             if variant.option1 contains 'Print Only' or variant.option2 contains 'Print Only' or variant.option3 contains 'Print Only'
@@ -833,8 +831,6 @@
           {{ option_val2 }}
           {{ option_val3 }} {% endcomment %}
       {% endfor %}
-
-      {{ current_variant_current_option.option3 }}
 
       <div
         class="input-label-wrap print-size"
