@@ -1269,6 +1269,7 @@ this.currentVariant = newVariant;
     // }
 
     if (
+      this.currentVariant.option1 != 'No Frame' &&
       this.previousVariantSelected &&
       this.previousVariantSelected.option1 &&
       this.previousVariantSelected.option1.toLowerCase() === 'no frame'
