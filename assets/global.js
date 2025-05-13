@@ -1062,7 +1062,12 @@ class VariantSelects extends HTMLElement {
     const editionPrintWrapDrawer = this.querySelector('.upsell-variant-options .selection-footer .edition-print');
     const onlyPA = this.querySelector('.only-pa');
 
-    if(this.previousSwatchColorSelected == null) this.previousSwatchColorSelected = this.currentVariant;
+    if(this.previousSwatchColorSelected == null){
+      this.previousSwatchColorSelected = this.currentVariant
+    } else if(this.currentVariant !== newVariant) {
+      this.previousSwatchColorSelected = this.currentVariant;
+      this.currentVariant = newVariant;
+    }
 
     console.log(this.previousSwatchColorSelected);
 
