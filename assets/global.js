@@ -1063,12 +1063,12 @@ class VariantSelects extends HTMLElement {
     const onlyPA = this.querySelector('.only-pa');
 
     // Save a reference to the previously selected variant
-    if(this.previousVariantSelected == null){
-      this.previousVariantSelected = this.currentVariant
-    } else if(this.currentVariant !== newVariant) {
-      this.previousVariantSelected = this.currentVariant;
-      this.currentVariant = newVariant;
-    }
+    // if(this.previousVariantSelected == null){
+    //   this.previousVariantSelected = this.currentVariant
+    // } else if(this.currentVariant !== newVariant) {
+    //   this.previousVariantSelected = this.currentVariant;
+    //   this.currentVariant = newVariant;
+    // }
 
     this.updateOptions();
     this.updateMasterId();
