@@ -1273,11 +1273,9 @@ if (this.currentVariant.option1 === 'Shadow Box') {
     let url = swatch_input.getAttribute('data-url') || '';
     let url_ns = swatch_input.getAttribute('data-url-ns') || '';
 
-    // Remove -anti-glare (preserve shadow-box-)
     url = url.replace(/-anti-glare/gi, '');
     url_ns = url_ns.replace(/-anti-glare/gi, '');
 
-    // Insert 'shadow-box-' after /assets/ if not already present
     if (!/\/assets\/shadow-box-/.test(url)) {
       url = url.replace(/(\/assets\/)/, '$1shadow-box-');
     }
@@ -1289,12 +1287,16 @@ if (this.currentVariant.option1 === 'Shadow Box') {
     swatch_input.setAttribute('data-url-ns', url_ns);
   });
 
-  // FRAME OPTIONS — Conditionally remove or insert 'shadow-box-' based on selected swatch
+  // FRAME OPTIONS — Only update 'Shadow Box' inputs
   const selectedColorInput = this.querySelector('.color-swatch input:checked');
   const selectedColor = selectedColorInput?.value?.trim().toLowerCase();
 
   frameOptions.forEach(frame => {
     const frame_input = frame.querySelector('input');
+    const frame_value = frame_input?.value?.trim().toLowerCase();
+
+    // ONLY modify frame inputs where the value is 'shadow box'
+    if (frame_value !== 'shadow box') return;
 
     let url = frame_input.getAttribute('data-url') || '';
     let url_ns = frame_input.getAttribute('data-url-ns') || '';
@@ -1304,11 +1306,11 @@ if (this.currentVariant.option1 === 'Shadow Box') {
     url_ns = url_ns.replace(/-anti-glare/gi, '');
 
     if (selectedColor === 'no frame') {
-      // Remove shadow-box- prefix if 'No Frame' swatch is selected
+      // Remove 'shadow-box-' if No Frame color is selected
       url = url.replace(/shadow-box-/gi, '');
       url_ns = url_ns.replace(/shadow-box-/gi, '');
     } else {
-      // Ensure shadow-box- is present
+      // Ensure shadow-box- is present and update color
       if (!/\/assets\/shadow-box-/.test(url)) {
         url = url.replace(/(\/assets\/)/, '$1shadow-box-');
       }
@@ -1316,7 +1318,7 @@ if (this.currentVariant.option1 === 'Shadow Box') {
         url_ns = url_ns.replace(/(\/assets\/)/, '$1shadow-box-');
       }
 
-      // Replace base color
+      // Replace color keywords
       url = url.replace(/\b(white|black|blue|natural)\b/gi, handleizedColor);
       url_ns = url_ns.replace(/\b(white|black|blue|natural)\b/gi, handleizedColor);
     }
