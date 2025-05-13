@@ -1258,8 +1258,9 @@ this.currentVariant = newVariant;
       noFrameColor.click();
     }
 
-    console.log(this.currentVariant.option1);
-    console.log(this.previousVariantSelected.option1);
+    
+    console.log(this.currentVariant.option2);
+    console.log(this.previousVariantSelected.option2);
 
     // if(this.previousVariantSelected && this.previousVariantSelected.option1 == 'No frame') {
     //   const thePrevSwatch = this.querySelector(`.color-swatch label[data-value="${this.previousVariantSelected.option2}"]`);
