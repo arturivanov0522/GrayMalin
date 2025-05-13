@@ -1227,6 +1227,7 @@ class VariantSelects extends HTMLElement {
         swatch_input.setAttribute('data-url-ns', url_ns);
       });
 
+      console.log('hello')
       // FRAME OPTIONS — Remove '-anti-glare' then replace color
       frameOptions.forEach(frame => {
         const frame_input = frame.querySelector('input');
@@ -1245,6 +1246,7 @@ class VariantSelects extends HTMLElement {
         frame_input.setAttribute('data-url', url);
         frame_input.setAttribute('data-url-ns', url_ns);
       });
+
     } else if(this.currentVariant.option1 == 'No Frame'){
       // If No Frame is the chosen style, force the No Frame Color to also be selected.
       const noFrameColor = this.querySelector('.no-frame-frame');
