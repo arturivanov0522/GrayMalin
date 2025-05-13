@@ -1050,7 +1050,7 @@ class VariantSelects extends HTMLElement {
     });
   }
 
-  onVariantChange() {    
+  onVariantChange(previousSwatchColorSelected) {    
     const currentSection = this.dataset.section;
     const antiGlareInput = this.querySelector('.option-glare input');
     const sizeOptions = this.querySelectorAll('.input-label-wrap.print-size');
