@@ -1261,6 +1261,7 @@ this.currentVariant = newVariant;
     if(this.previousVariantSelected && this.previousVariantSelected.option1 == 'No Frame' && this.currentVariant.option1 != 'No Frame'){
       const swatchValue = this.previousVariantSelected.option2;
       const thePrevSwatch = this.querySelector(`.color-swatch label[data-value="${swatchValue}"]`);
+      console.log('here it is')
       if (thePrevSwatch) {
         thePrevSwatch.click();
       }      
