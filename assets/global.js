@@ -1258,9 +1258,16 @@ this.currentVariant = newVariant;
       noFrameColor.click();
     }
 
+    if(this.previousVariantSelected && this.previousVariantSelected.option1 == 'No Frame' && this.currentVariant.option1 != 'No Frame'){
+      const swatchValue = this.previousVariantSelected.option2;
+      const thePrevSwatch = this.querySelector(`.color-swatch label[data-value="${swatchValue}"]`);
+      if (thePrevSwatch) {
+        thePrevSwatch.click();
+      }      
+    }
+
     
-    console.log(this.currentVariant.option2);
-    console.log(this.previousVariantSelected.option2);
+    
 
     // if(this.previousVariantSelected && this.previousVariantSelected.option1 == 'No frame') {
     //   const thePrevSwatch = this.querySelector(`.color-swatch label[data-value="${this.previousVariantSelected.option2}"]`);
