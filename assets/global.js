@@ -1065,7 +1065,7 @@ class VariantSelects extends HTMLElement {
     // Save a reference to the previously selected variant
     if(this.previousVariantSelected == null){
       this.previousVariantSelected = this.currentVariant
-    } else if(this.currentVariant !== newVariant && this.currentVariant.option1 != 'No Frame') {
+    } else if(this.currentVariant !== newVariant) {
       this.previousVariantSelected = this.currentVariant;
       this.currentVariant = newVariant;
     }
@@ -1261,7 +1261,7 @@ this.currentVariant = newVariant;
     console.log(this.previousVariantSelected);
     console.log(this.currentVariant);
 
-    if(this.previousVariantSelected && this.currentVariant.option1 != 'No Frame'){
+    if(this.previousVariantSelected && this.previousVariantSelected.option1 == 'No Frame' && this.currentVariant.option1 != 'No Frame'){
       const swatchValue = this.previousVariantSelected.option2;
       const thePrevSwatch = this.querySelector(`.color-swatch label[data-value="${swatchValue}"]`);
       console.log('helo')
