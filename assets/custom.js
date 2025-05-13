@@ -5,6 +5,7 @@
     console.log(editionPrintButton);
 
     editionPrintButton.addEventListener('click', function(){
+      console.log('hey')
       const authenticityButton = document.getElementById('authenticityButton');
       authenticityButton.click();
     });
