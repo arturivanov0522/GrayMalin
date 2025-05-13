@@ -827,9 +827,9 @@
             assign option_val2 = current_variant.option2
             assign option_val3 = current_variant.option3
           -%}
-          {% comment %} {{ option_val1 }}
-          {{ option_val2 }}
-          {{ option_val3 }} {% endcomment %}
+          {% if variant.option1 contains 'No Frame' and variant.option2 contains 'No Frame' and variant.option3 == current_variant_current_option.option3 %}
+            {{ variant.title }}
+          {% endif %}
       {% endfor %}
 
       <div
