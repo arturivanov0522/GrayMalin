@@ -29,10 +29,10 @@
 
     });
 
-  /*Product Hint*/
-   $('.hint-description').appendTo('body')
+    /*Product Hint*/
+    $('.hint-description').appendTo('body')
 
-   $('.hint-block .hint').on({
+    $('.hint-block .hint').on({
       mouseenter: function () {
         var dataHint = $(this).data('hint');
         var mouseX = 0, mouseY = 0;
@@ -96,7 +96,7 @@
       $('.size-and-more-detail-tab-item.shipping').addClass('active');
     });
 
-  /*Grid swatches oh hover changing*/
+    /*Grid swatches oh hover changing*/
     $('.cb-product-card').each(function(){
       // $(this).find('.cb-swatch-item').data('url')
       $(this).find('.cb-swatch-item').on('mouseenter', function(){
@@ -176,6 +176,7 @@
           $('.drawer__upsell-mian-content div:not(.other) .card__media').css('background-image', "url(" +  $('.option-framing #' + $(this).attr('for')).data('url') + ")");
         }
       } else {
+        console.log('in here')
         changeTheFrameImages($(this), 'option-frame-style');
       }
     });    
