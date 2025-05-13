@@ -1227,12 +1227,11 @@ class VariantSelects extends HTMLElement {
         swatch_input.setAttribute('data-url-ns', url_ns);
       });
 
-      
+      console.log(handleizedColor);
+
       // FRAME OPTIONS — Remove '-anti-glare' then replace color
       frameOptions.forEach(frame => {
         const frame_input = frame.querySelector('input');
-
-        console.log(frame)
 
         let url = frame_input.getAttribute('data-url');
         let url_ns = frame_input.getAttribute('data-url-ns');
