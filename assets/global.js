@@ -1252,6 +1252,9 @@ class VariantSelects extends HTMLElement {
       const rawColor = this.currentVariant.option2.toLowerCase().replace(/anti-glare/gi, '').trim();
       const handleizedColor = rawColor.replace(/\s+/g, '-');
 
+      console.log(rawColor)
+      console.log(handleizedColor);
+
       // If No Frame is the chosen style, force the No Frame Color to also be selected.
       const noFrameColor = this.querySelector('.no-frame-frame');
       noFrameColor.click();
@@ -1262,8 +1265,6 @@ class VariantSelects extends HTMLElement {
 
         let url = frame_input.getAttribute('data-url');
         let url_ns = frame_input.getAttribute('data-url-ns');
-
-        console.log(url)
 
         // Always remove '-anti-glare' first
         url = url.replace(/-anti-glare/gi, '');
