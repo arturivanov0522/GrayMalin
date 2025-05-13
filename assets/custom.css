@@ -1363,6 +1363,10 @@ html {
   text-align: left;
 }
 
+.product-form__input input[type=radio]:checked+label.noframe {
+  pointer-events: none;
+}
+
 .product-form__input input[type=radio]+label.noframe .label-title span {
   font-style: italic;
   font-weight: 400;
