@@ -15,6 +15,10 @@
   {%- assign product_limited = true -%}
 {%- endif -%}
 
+{%- assign product_has_3_options = false -%}
+{%- if product.options.size > 2 -%}
+  {%- assign product_has_3_options = true -%}
+{%- endif -%}
 {% assign product_type_downcase = product.type | downcase %}
 
 {%- unless product.has_only_default_variant -%}
