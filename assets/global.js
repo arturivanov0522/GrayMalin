@@ -1204,7 +1204,7 @@ class VariantSelects extends HTMLElement {
       const rawColor = this.currentVariant.option2.toLowerCase().replace(/anti-glare/gi, '').trim();
       const handleizedColor = rawColor.replace(/\s+/g, '-');
 
-      const colorRegex = /\b(white|black|blue|natural)\b/gi;
+      const colorRegex = /\b(white|black|blue|natural|no-frame)\b/gi;
 
       // COLOR OPTIONS — Remove 'shadow-box-' and '-anti-glare'
       colorOptions.forEach(swatch => {
