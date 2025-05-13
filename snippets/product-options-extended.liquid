@@ -1065,9 +1065,12 @@
           assign value_downcased_combined = value_downcased | append: value_downcased_color
           assign url = value_downcased_combined
           assign url_ns = value_downcased_combined
-        else
+        elsif value_downcased == 'premium-archival'
           assign url = value_downcased_color
           assign url_ns = value_downcased_color
+        else
+          assign url = 'no-frame'
+          assign url_ns = 'no-frame'
         endif
 
         if is_vertical
