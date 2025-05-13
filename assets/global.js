@@ -1259,6 +1259,12 @@ class VariantSelects extends HTMLElement {
       this.querySelector('.product-form-flex.framing').classList.remove('disable');
       glareInput.removeAttribute('disabled');
     }
+    if(this.currentVariant.option1 == 'Shadow Box'){
+      console.log('hello')
+      if (glareInput && glareInput.checked) {
+        glareInput.click();
+      }
+    }
   }
 
   updateSelectedOptionValue() {
