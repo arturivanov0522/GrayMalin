@@ -7,7 +7,7 @@
     editionPrintButton.forEach(btn => {
       btn.addEventListener('click', function(){
         
-        const authenticityButton = document.getElementById('authenticityButton');
+        const authenticityButton = document.getElementById('authenticityButton a');
         console.log(authenticityButton);
         authenticityButton.click();
       });
