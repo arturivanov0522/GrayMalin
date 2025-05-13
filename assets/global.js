@@ -966,7 +966,7 @@ class VariantSelects extends HTMLElement {
     const bodyOverlay = document.getElementById('body-overlay');
     const custom_dropdown = this.querySelector('.custom-select-dropdown');
     const custom_dropdown_triggers = this.querySelectorAll('.custom-select-dropdown-header');
-    this.previousSwatchColorSelected = null;
+    this.previousVariantSelected = null;
 
     this.addEventListener('change', this.onVariantChange);        
     this.updateVariantDisplayProperty();
@@ -1063,10 +1063,10 @@ class VariantSelects extends HTMLElement {
     const onlyPA = this.querySelector('.only-pa');
 
     // Save a reference to the previously selected variant
-    if(this.previousSwatchColorSelected == null){
-      this.previousSwatchColorSelected = this.currentVariant
+    if(this.previousVariantSelected == null){
+      this.previousVariantSelected = this.currentVariant
     } else if(this.currentVariant !== newVariant) {
-      this.previousSwatchColorSelected = this.currentVariant;
+      this.previousVariantSelected = this.currentVariant;
       this.currentVariant = newVariant;
     }
 
@@ -1246,14 +1246,17 @@ class VariantSelects extends HTMLElement {
         frame_input.setAttribute('data-url', url);
         frame_input.setAttribute('data-url-ns', url_ns);
       });
+
     } else if(this.currentVariant.option1 == 'No Frame'){
       // If No Frame is the chosen style, force the No Frame Color to also be selected.
       const noFrameColor = this.querySelector('.no-frame-frame');
       noFrameColor.click();
-      console.log(this.previousSwatchColorSelected.option2);
-      const thePrevSwatch = this.querySelector(`.color-swatch label[data-value="${this.previousSwatchColorSelected.option2}"]`);
-      thePrevSwatch.click();
     }
+
+    // if(this.previousVariantSelected.option1 == 'No frame') {
+    //   const thePrevSwatch = this.querySelector(`.color-swatch label[data-value="${this.previousVariantSelected.option2}"]`);
+    //   thePrevSwatch.click();    
+    // }
 
   }
 
