@@ -1258,6 +1258,9 @@ this.currentVariant = newVariant;
       noFrameColor.click();
     }
 
+    console.log(this.previousVariantSelected);
+    console.log(this.currentVariant);
+
     if(this.previousVariantSelected && this.previousVariantSelected.option1 == 'No Frame' && this.currentVariant.option1 != 'No Frame'){
       const swatchValue = this.previousVariantSelected.option2;
       const thePrevSwatch = this.querySelector(`.color-swatch label[data-value="${swatchValue}"]`);
@@ -1267,27 +1270,6 @@ this.currentVariant = newVariant;
         thePrevSwatch.click();
       }      
     }
-
-    
-    
-
-    // if(this.previousVariantSelected && this.previousVariantSelected.option1 == 'No frame') {
-    //   const thePrevSwatch = this.querySelector(`.color-swatch label[data-value="${this.previousVariantSelected.option2}"]`);
-    //   thePrevSwatch.click();    
-    // }
-
-    // if (
-    //   this.currentVariant.option1 != 'No Frame' &&
-    //   this.previousVariantSelected &&
-    //   this.previousVariantSelected.option1 &&
-    //   this.previousVariantSelected.option1.toLowerCase() === 'no frame'
-    // ) {
-    //   const swatchValue = this.previousVariantSelected.option2;
-    //   const thePrevSwatch = this.querySelector(`.color-swatch label[data-value="${swatchValue}"]`);
-    //   if (thePrevSwatch) {
-    //     thePrevSwatch.click();
-    //   }
-    // }
 
   }
 
