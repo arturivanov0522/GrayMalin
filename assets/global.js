@@ -1157,6 +1157,10 @@ class VariantSelects extends HTMLElement {
       // COLOR OPTIONS — Add 'shadow-box-' after '/assets/' and remove '-anti-glare'
       colorOptions.forEach(swatch => {
         const swatch_input = swatch.querySelector('input');
+        const swatch_value = swatch_input?.value?.trim();
+
+        // Skip dynamic updates for the 'No Frame' swatch
+        if (swatch_value?.toLowerCase() === 'no frame') return;
 
         let url = swatch_input.getAttribute('data-url');
         let url_ns = swatch_input.getAttribute('data-url-ns');
@@ -1205,6 +1209,10 @@ class VariantSelects extends HTMLElement {
       // COLOR OPTIONS — Remove 'shadow-box-' and '-anti-glare'
       colorOptions.forEach(swatch => {
         const swatch_input = swatch.querySelector('input');
+        const swatch_value = swatch_input?.value?.trim();
+
+        // Skip dynamic updates for the 'No Frame' swatch
+        if (swatch_value?.toLowerCase() === 'no frame') return;
 
         let url = swatch_input.getAttribute('data-url');
         let url_ns = swatch_input.getAttribute('data-url-ns');
