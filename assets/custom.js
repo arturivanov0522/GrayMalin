@@ -2,6 +2,7 @@
   $( document ).ready(function() {
 
     const editionPrintButton = document.querySelector('.edition-print');
+    console.log(editionPrintButton);
 
     editionPrintButton.addEventListener('click', function(){
       const authenticityButton = document.getElementById('authenticityButton');
