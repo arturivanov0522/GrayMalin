@@ -745,7 +745,9 @@
 
           if has_3_options
             if variant.option3 == current_variant_current_option.option3
-              assign print_only_variant = variant
+              if variant.metafields.editions
+                assign print_only_variant = variant
+              endif 
             endif
           else
             if variant.option1 contains 'Print Only' or variant.option2 contains 'Print Only' or variant.option3 contains 'Print Only'
