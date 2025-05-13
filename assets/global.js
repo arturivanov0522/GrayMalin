@@ -1249,16 +1249,14 @@ class VariantSelects extends HTMLElement {
 
   updateColorSwatchSelectionAbility() {
     const glareInput = this.querySelector('.option-glare input');
-    
+    console.log(this.currentVariant.title)
     if(this.currentVariant.option1 == 'No Frame' || this.currentVariant.option2 == 'No Frame' || this.currentVariant.option3 == 'No Frame'){
-      console.log('got to here')
       this.querySelector('.product-form-flex.framing').classList.add('disable');
       if (glareInput && glareInput.checked) {
         glareInput.click();
       } 
       glareInput.setAttribute('disabled', 'true');
     } else {
-      console.log('got to here 2')
       this.querySelector('.product-form-flex.framing').classList.remove('disable');
       glareInput.removeAttribute('disabled');
     }
