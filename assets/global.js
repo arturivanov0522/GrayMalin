@@ -1248,6 +1248,10 @@ class VariantSelects extends HTMLElement {
 
     } else if(this.currentVariant.option1 == 'No Frame'){
 
+      // If No Frame is the chosen style, force the No Frame Color to also be selected.
+      const noFrameColor = this.querySelector('.no-frame-frame');
+      noFrameColor.click();      
+
 
       const rawColor = this.currentVariant.option2.toLowerCase().replace(/anti-glare/gi, '').trim();
       const handleizedColor = rawColor.replace(/\s+/g, '-');
@@ -1255,9 +1259,7 @@ class VariantSelects extends HTMLElement {
       console.log(rawColor)
       console.log(handleizedColor);
 
-      // If No Frame is the chosen style, force the No Frame Color to also be selected.
-      const noFrameColor = this.querySelector('.no-frame-frame');
-      noFrameColor.click();
+
 
      // FRAME OPTIONS — Replace color and remove '-anti-glare'; DO NOT insert 'shadow-box-'
       frameOptions.forEach(frame => {
