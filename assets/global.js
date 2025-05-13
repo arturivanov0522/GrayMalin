@@ -1062,15 +1062,13 @@ class VariantSelects extends HTMLElement {
     const editionPrintWrapDrawer = this.querySelector('.upsell-variant-options .selection-footer .edition-print');
     const onlyPA = this.querySelector('.only-pa');
 
+    // Save a reference to the previously selected variant
     if(this.previousSwatchColorSelected == null){
       this.previousSwatchColorSelected = this.currentVariant
     } else if(this.currentVariant !== newVariant) {
       this.previousSwatchColorSelected = this.currentVariant;
       this.currentVariant = newVariant;
     }
-
-    console.log(this.previousSwatchColorSelected);
-
 
     this.updateOptions();
     this.updateMasterId();
@@ -1252,6 +1250,7 @@ class VariantSelects extends HTMLElement {
       // If No Frame is the chosen style, force the No Frame Color to also be selected.
       const noFrameColor = this.querySelector('.no-frame-frame');
       noFrameColor.click();
+      console.log(this.previousSwatchColorSelected);
     }
 
   }
