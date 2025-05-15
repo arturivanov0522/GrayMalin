@@ -103,13 +103,6 @@
       "type": "rebuy-recent-products",
       "settings": {}
     },
-    "custom_related_prolducts_rK6MCB": {
-      "type": "custom-related-prolducts",
-      "settings": {
-        "section_title": "You May Also Like",
-        "rebuy_widget_id": ""
-      }
-    },
     "1745883365fa6fad85": {
       "type": "apps",
       "blocks": {
@@ -128,6 +121,13 @@
       ],
       "settings": {
         "include_margins": true
+      }
+    },
+    "custom_related_prolducts_rK6MCB": {
+      "type": "custom-related-prolducts",
+      "settings": {
+        "section_title": "You May Also Like",
+        "rebuy_widget_id": ""
       }
     },
     "custom_images_banner_DNWKqe": {
@@ -331,6 +331,45 @@
       "settings": {
         "include_margins": true
       }
+    },
+    "image_bar_3LzMzG": {
+      "type": "image-bar",
+      "blocks": {
+        "image_HPjCUJ": {
+          "type": "image",
+          "settings": {
+            "alignment": "center",
+            "link": "",
+            "cta_label": ""
+          }
+        },
+        "image_8gCDTP": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Elton_John_AIDS_Foundation_2e04df17-b76d-4f3b-bd1c-4fb98621dbdb.jpg",
+            "alignment": "center",
+            "link": "",
+            "cta_label": ""
+          }
+        },
+        "image_rw739a": {
+          "type": "image",
+          "settings": {
+            "alignment": "center",
+            "link": "",
+            "cta_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_HPjCUJ",
+        "image_8gCDTP",
+        "image_rw739a"
+      ],
+      "name": "Gallery",
+      "settings": {
+        "section_height": "medium"
+      }
     }
   },
   "order": [
@@ -347,6 +386,7 @@
     "related-products",
     "favorite_products_NiycMf",
     "1734712476f5bf2a33",
-    "17458809097d39dc0f"
+    "17458809097d39dc0f",
+    "image_bar_3LzMzG"
   ]
 }
