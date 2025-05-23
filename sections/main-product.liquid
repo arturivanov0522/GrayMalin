@@ -81,9 +81,11 @@
       const btn = document.getElementById('zoom-button');
       btn.onclick = (e) => {
         e.preventDefault();
-        lightbox.loadAndOpen(0, {
-          gallery: document.querySelector('#zoom-gallery .slick-current .zoom-wrap-anchor')
-        });
+        if(document.querySelector('#zoom-gallery .slick-current .zoom-wrap-anchor')){
+          lightbox.loadAndOpen(0, {
+            gallery: document.querySelector('#zoom-gallery .slick-current .zoom-wrap-anchor')
+          });
+        }
       };
     });
   </script>
