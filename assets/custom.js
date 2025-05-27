@@ -293,6 +293,14 @@
           $('.main-thubnails').slick('unslick');
         }
 
+        $('.main-product-gallery').on('afterChange', function(event, slick, currentSlide){
+          if(currentSlide != 0){
+            $('#zoom-button').addClass('disable');
+          } else {
+            $('#zoom-button').removeClass('disable');
+          }
+        });        
+
     }
 
     $(document).ready(function(){
