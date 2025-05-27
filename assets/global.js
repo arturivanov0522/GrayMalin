@@ -1,3 +1,13 @@
+// Place this at the top-level scope of your component/module, or inside a closure if preferred
+let previousOption1 = null;
+
+// Call this function inside your onVariantChange logic after `this.currentVariant` is available
+function trackPreviousOption1(currentVariant) {
+  const wasNoFrame = previousOption1 === 'No Frame';  // Save check result for use
+  previousOption1 = currentVariant?.option1 || null;  // Update tracker
+  return wasNoFrame;
+}  
+
 function getFocusableElements(container) {
   return Array.from(
     container.querySelectorAll(
@@ -1152,7 +1162,7 @@ class VariantSelects extends HTMLElement {
     if (this.currentVariant.option1 === 'Shadow Box') {
 
       const rawColor = this.currentVariant.option2.toLowerCase().replace(/anti-glare/gi, '').trim();
-      const handleizedColor = rawColor.replace(/\s+/g, '-');      
+      const handleizedColor = rawColor.replace(/\s+/g, '-');
 
       // COLOR OPTIONS — Add 'shadow-box-' after '/assets/' and remove '-anti-glare'
       colorOptions.forEach(swatch => {
@@ -1191,9 +1201,11 @@ class VariantSelects extends HTMLElement {
         // Normalize any existing color after 'shadow-box-' or anywhere in string
         url = url.replace(/(shadow-box-)([^-/]+)/i, `$1${handleizedColor}`);
         url = url.replace(/\b(white|black|blue|natural|no-frame)\b/gi, handleizedColor);
+        url = url.replace('-frame', '');
 
         url_ns = url_ns.replace(/(shadow-box-)([^-/]+)/i, `$1${handleizedColor}`);
         url_ns = url_ns.replace(/\b(white|black|blue|natural|no-frame)\b/gi, handleizedColor);
+        url_ns = url_ns.replace('-frame', '');
 
         frame_input.setAttribute('data-url', url);
         frame_input.setAttribute('data-url-ns', url_ns);
@@ -1249,43 +1261,14 @@ class VariantSelects extends HTMLElement {
       });
 
     } else if(this.currentVariant.option1 == 'No Frame'){
-
       // If No Frame is the chosen style, force the No Frame Color to also be selected.
       const noFrameColor = this.querySelector('.no-frame-frame');
-      noFrameColor.click();      
+      noFrameColor.click();
+    }
 
-
-      const rawColor = this.currentVariant.option2.toLowerCase().replace(/anti-glare/gi, '').trim();
-      const handleizedColor = rawColor.replace(/\s+/g, '-');
-
-
-     // FRAME OPTIONS — Replace color and remove '-anti-glare'; DO NOT insert 'shadow-box-'
-      frameOptions.forEach(frame => {
-        const frame_input = frame.querySelector('input');
-
-        let url = frame_input.getAttribute('data-url');
-        let url_ns = frame_input.getAttribute('data-url-ns');
-
-        // Always remove '-anti-glare' first
-        url = url.replace(/-anti-glare/gi, '');
-        url_ns = url_ns.replace(/-anti-glare/gi, '');
-
-        // Always remove '-anti-glare' first
-        url = url.replace(/shadow-box-/gi, '');
-        url_ns = url_ns.replace(/shadow-box-/gi, '');        
-
-        // Normalize any existing color after 'shadow-box-' or anywhere in string
-        //url = url.replace(/(shadow-box-)([^-/]+)/i, `$1${handleizedColor}`);
-        url = url.replace(/\b(white|black|blue|natural)\b/gi, 'no-frame');
-
-        //url_ns = url_ns.replace(/(shadow-box-)([^-/]+)/i, `$1${handleizedColor}`);
-        url_ns = url_ns.replace(/\b(white|black|blue|natural)\b/gi, 'no-frame');
-
-        frame_input.setAttribute('data-url', url);
-        frame_input.setAttribute('data-url-ns', url_ns);
-      });
-
-
+    const wasPreviouslyNoFrame = trackPreviousOption1(this.currentVariant);
+    if (wasPreviouslyNoFrame && this.currentVariant?.option1 !== 'No Frame') {
+      $('.color-swatch label.white-frame').click();
     }
 
   }
