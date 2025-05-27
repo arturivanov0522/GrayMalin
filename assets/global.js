@@ -1088,14 +1088,12 @@ this._previousOption1 = currentVariantName;
 const switchedFromNoFrame = prevOption1 === 'No Frame' && (currentVariantName === 'Premium Archival' || currentVariantName === 'Shadow Box');
 
 if (switchedFromNoFrame) {
-  const whiteSwatchLabel = this.querySelector('span.color-swatch label.white-frame');
-  const whiteSwatchInput = whiteSwatchLabel?.previousElementSibling;
-
-  if (whiteSwatchLabel && whiteSwatchInput && whiteSwatchInput.type === 'radio') {
-    whiteSwatchInput.checked = true;  // Set radio input as selected
-    whiteSwatchLabel.click();         // Trigger associated click behavior
+  const whiteSwatch = this.querySelector('span.color-swatch label.white-frame');
+  if (whiteSwatch) {
+    whiteSwatch.click();
+    console.log('worked')
   }
-}
+}    
 
     // Begin: The following code is responsible for setting the scroll position of Frames & Sizes panel to the image that correlates to the size user currently has selected.
     if(currentVariantName){
