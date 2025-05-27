@@ -1076,6 +1076,24 @@ class VariantSelects extends HTMLElement {
 
     const currentVariantName = this.currentVariant ? this.currentVariant.option1 : null;
 
+// Track previous option1 value across calls
+if (typeof this._previousOption1 === 'undefined') {
+  this._previousOption1 = null;
+}
+
+const prevOption1 = this._previousOption1;
+this._previousOption1 = currentVariantName;
+
+// If previous was 'No Frame' and current is either 'Premium Archival' or 'Shadow Box', trigger white swatch click
+const switchedFromNoFrame = prevOption1 === 'No Frame' && (currentVariantName === 'Premium Archival' || currentVariantName === 'Shadow Box');
+
+if (switchedFromNoFrame) {
+  const whiteSwatch = this.querySelector('span.color-swatch label.white-frame');
+  if (whiteSwatch) {
+    whiteSwatch.click();
+  }
+}    
+
     // Begin: The following code is responsible for setting the scroll position of Frames & Sizes panel to the image that correlates to the size user currently has selected.
     if(currentVariantName){
       const currentSizeSelected = 'size-'+currentVariantName;
