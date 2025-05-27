@@ -1091,6 +1091,7 @@ if (switchedFromNoFrame) {
   const whiteSwatch = this.querySelector('span.color-swatch label.white-frame');
   if (whiteSwatch) {
     whiteSwatch.click();
+    console.log('worked')
   }
 }    
 
