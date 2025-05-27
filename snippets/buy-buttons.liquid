@@ -377,6 +377,7 @@
               assign check_gwp = true
             endif
           -%}
+
           <button
             id="ProductSubmitButton-{{ section_id }}"
             type="submit"
@@ -385,8 +386,11 @@
             {% if product.selected_or_first_available_variant.available == false
               or quantity_rule_soldout
               or check_gwp
-              or product.selected_variant == nil and product_type == 'photography'
             %}
+
+              {% comment %}
+              or product.selected_variant == nil and product_type == 'photography'
+              {% endcomment %}
               disabled
             {% endif %}
             onClick="gaAddToCartEvent(this);"

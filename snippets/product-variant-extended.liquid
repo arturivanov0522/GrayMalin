@@ -84,7 +84,11 @@
             {%- assign opt_name = 'Choose Tray Size' -%}
           {% endif %}
           {% if option.name == 'Print Size' %}
-            <div class="option-label {{ option.name | handleize }}" id="{{ option.name | handleize }}">
+            <div class="option-label {{ option.name | handleize }} option-print-size" id="{{ option.name | handleize }}">
+              <div class="size-error-text hidden">
+                Please select a size
+              </div>
+
               <div class="tool-tip-wrap">
                 <a href="javascript:" class="tool-tip-icon" onclick="this.closest('.variant_picer-container').classList.add('active')" aria-label="Open Print Size Information Drawer">i</a>
               </div>

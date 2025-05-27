@@ -18,6 +18,21 @@ if (!customElements.get('product-form')) {
 
       onSubmitHandler(evt) {
         evt.preventDefault();
+ 
+        if (this.submitButton.classList.contains('no-size-selected-yet')){
+          const custom_dropdown_triggers = document.querySelectorAll('.custom-select-dropdown');
+          custom_dropdown_triggers.forEach(item => {
+            item.classList.add('not-selected-size');
+          });
+
+          const errorTexts = document.querySelectorAll('.size-error-text');
+          
+          errorTexts.forEach(text => {
+            text.classList.remove('hidden');
+          });
+          return;
+        }
+
         if (this.submitButton.getAttribute('aria-disabled') === 'true') return;
 
         this.handleErrorMessage();
