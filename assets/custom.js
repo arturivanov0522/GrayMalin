@@ -324,7 +324,11 @@
         }
 
         $('.main-product-gallery').on('afterChange', function(event, slick, currentSlide){
-          console.log(currentSlide);
+          if(currentSlide == 1){
+            $('#zoom-button').addClass('disable');
+          } else {
+            $('#zoom-button').removeClass('disable');
+          }
         });
 
     }
