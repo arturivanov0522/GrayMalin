@@ -1146,7 +1146,7 @@ class VariantSelects extends HTMLElement {
       }
     } else {
       //antiGlareInput.removeAttribute('disabled');
-      onlyPA.classList.remove('show');
+      if(onlyPA) onlyPA.classList.remove('show');
     }
 
     if (this.currentVariant.option1 === 'Shadow Box') {
