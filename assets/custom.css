@@ -11316,7 +11316,10 @@ div.related-products-list-arrow-prev::after, div.related-products-list-arrow-nex
   text-decoration: none;
 }
 
-
+.product-image-zoom-button.disable {
+  opacity: .35;
+  cursor: not-allowed!important;
+}
 
 @media (max-width : 750px ) {
   .product-images-zoom-slider-wrapper {
