@@ -1199,6 +1199,8 @@ class VariantSelects extends HTMLElement {
         frame_input.setAttribute('data-url-ns', url_ns);
       });
 
+      $('.white-frame').click();
+
     } else if (this.currentVariant.option1 === 'Premium Archival') {
 
       const rawColor = this.currentVariant.option2.toLowerCase().replace(/anti-glare/gi, '').trim();
