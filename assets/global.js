@@ -1199,7 +1199,7 @@ class VariantSelects extends HTMLElement {
         frame_input.setAttribute('data-url-ns', url_ns);
       });
 
-      $('.white-frame').click();
+      //$('.white-frame').click();
 
     } else if (this.currentVariant.option1 === 'Premium Archival') {
 
