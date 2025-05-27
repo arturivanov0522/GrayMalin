@@ -323,6 +323,10 @@
           $('.main-thubnails').slick('unslick');
         }
 
+        $('.main-product-gallery').on('afterChange', function(event, slick, currentSlide){
+          console.log(currentSlide);
+        });
+
     }
 
     $(document).ready(function(){
