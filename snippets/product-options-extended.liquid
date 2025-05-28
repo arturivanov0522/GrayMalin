@@ -803,7 +803,7 @@
         endunless
 
         for variant in product.variants
-          if variant.metafields.editions.editionCount and variant.metafields.editions.editionType
+          if variant.metafields.editions.editionCount and variant.metafields.editions.editionType and variant.metafields.editions.editionType == 'First'
             assign first_variant_with_an_edition = variant
             break
           endif 
@@ -1186,7 +1186,7 @@
             {% render 'icon-star' %}
           </span>
           <span class="edition-note">
-            {% if footer_print_only_variant.metafields.editions.editionCount and footer_print_only_variant.metafields.editions.editionType %}
+            {% if footer_print_only_variant.metafields.editions.editionCount and footer_print_only_variant.metafields.editions.editionType and footer_print_only_variant.metafields.editions.editionType == 'First' %}
               {{ footer_print_only_variant.metafields.editions.editionType }} Edition Print
             {% elsif first_variant_with_an_edition %}
               {{ first_variant_with_an_edition.metafields.editions.editionType }} Edition Print
