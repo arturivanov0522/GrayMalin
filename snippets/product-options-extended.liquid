@@ -850,7 +850,7 @@
           {% capture second_row_content %}
             {% assign any_has_edition = true %}
             <div style="margin-left: 8px;display:flex;align-items:center;">
-              {% if print_only_variant.metafields.editions.editionCount %}
+              {% if print_only_variant.metafields.editions.editionCount and print_only_variant.metafields.editions.editionType == "First" %}
                 {% render 'icon-star' %}
                 <span class="edition-note"><span class="edition-type-note">{{print_only_variant.metafields.editions.editionType}} Edition Print</span>{{ print_only_variant.metafields.editions.editionCount }}</span>
                 {% assign has_second_content = true %}
