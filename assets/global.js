@@ -1073,6 +1073,7 @@ class VariantSelects extends HTMLElement {
     const editionPrintWrap = this.querySelector('.selection-footer .edition-print');
     const editionPrintWrapDrawer = this.querySelector('.upsell-variant-options .selection-footer .edition-print');
     const onlyPA = this.querySelector('.only-pa');
+    const whiteFrameOption = this.querySelector('.color-swatch label.white-frame');
 
     this.updateOptions();
     this.updateMasterId();
@@ -1229,7 +1230,7 @@ class VariantSelects extends HTMLElement {
         const swatch_value = swatch_input?.value?.trim();
 
         // Skip dynamic updates for the 'No Frame' swatch
-        if (swatch_value?.toLowerCase() === 'no frame') return;
+        //if (swatch_value?.toLowerCase() === 'no frame') return;
 
         let url = swatch_input.getAttribute('data-url');
         let url_ns = swatch_input.getAttribute('data-url-ns');
@@ -1271,7 +1272,7 @@ class VariantSelects extends HTMLElement {
 
     const wasPreviouslyNoFrame = trackPreviousOption1(this.currentVariant);
     if (wasPreviouslyNoFrame && this.currentVariant?.option1 !== 'No Frame') {
-      $('.color-swatch label.white-frame').click();
+      whiteFrameOption.click();
     }
 
   }
