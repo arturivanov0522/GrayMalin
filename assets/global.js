@@ -1029,6 +1029,7 @@ class VariantSelects extends HTMLElement {
         const formId = this.getAttribute('data-add-to-cart-form');
         const addToCartButton = document.getElementById(formId);
         const currentSection = this.dataset.section;
+        const addToCartButtonText = addToCartButton.querySelector('.button-text');
 
         // if(currentSection == 'cart-drawer'){
         //   selector_footer_drawer.innerHTML = '';
@@ -1046,6 +1047,8 @@ class VariantSelects extends HTMLElement {
           bodyOverlay.classList.remove('show');
           // A Size has been selected. Allow add to cart now.
           addToCartButton.classList.remove('no-size-selected-yet');
+          addToCartButton.removeAttribute('disabled');
+          addToCartButtonText.textContent = window.variantStrings.addToCart;
           if(editionCount && editionType){
             selector_footer.innerHTML = editionType + ' Edition Print';
             if(currentSection == 'cart-drawer'){

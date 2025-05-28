@@ -402,7 +402,7 @@
               <path d="M9.23059 5.24963H11.7306V16.4996H0.730591V5.24963H3.23059H9.23059Z" stroke-width="1.25" stroke-miterlimit="10" stroke="currentColor"></path><path d="M3.72668 6.75V3.5C3.72668 2.11925 4.84593 1 6.22668 1C7.60743 1 8.72668 2.11925 8.72668 3.5V6.75" stroke-width="1.25" stroke-miterlimit="10" stroke="currentColor"></path>
             </svg>
             {% unless check_gwp %}
-              <span>
+              <span class="button-text">
                 {%- if product.selected_or_first_available_variant.available == false or quantity_rule_soldout -%}
                   {{ 'products.product.sold_out' | t }}
                 {%- else -%}
