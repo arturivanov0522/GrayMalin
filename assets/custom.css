@@ -1488,7 +1488,7 @@ html {
 /*Vertical Triptych*/
 .product-frame .vertical-type-triptych .main-product-gallery .main-view.slide-main,
 .product-frame .vertical-type-triptych .main-product-gallery .slide-wall-preview {
-  aspect-ratio: 217 / 95;
+  /* aspect-ratio: 217 / 95; */
 }
 
 /*Vertical Diptych*/
@@ -1549,7 +1549,7 @@ html {
   /* height: 100%; */
   aspect-ratio: unset;
   top: 50%;
-  transform: translate(-50%, -60%);
+  transform: translate(-50%, -70%);
   left: 50%;
 }
 
@@ -1634,7 +1634,7 @@ html {
 
 .vertical-type-diptych .main-product-gallery .slide-wall-preview .card__inner,
 .vertical-type-default .main-product-gallery .slide-wall-preview .card__inner {
-  transform: translate(-50%, -70%);
+  transform: translate(-50%, -83%);
 }
 
 
@@ -1684,7 +1684,7 @@ html {
 
 .vertical-type-diptych .main-product-gallery .slide-wall-preview .card__inner,
 .vertical-type-default .main-product-gallery .slide-wall-preview .card__inner {
-  transform: translate(-50%, -70%);
+  transform: translate(-50%, -83%);
 }
 
 .vertical-type-triptych .main-product-gallery .slide-wall-preview[data-frame-size="size-oversized"] .card__inner,
@@ -11443,7 +11443,7 @@ div.related-products-list-arrow-prev::after, div.related-products-list-arrow-nex
 .product-images-zoom-slider .gallery-thumbs .slide-wall-preview .card__inner.color-background-1 {
   width: 40%;
   top: 50%;
-  transform: translate(-50%, -60%);
+  transform: translate(-50%, -70%);
   left: 50%;
   position: absolute;
   gap: 4px;
