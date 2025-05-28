@@ -550,6 +550,14 @@ cart-drawer-items::-webkit-scrollbar-track-piece {
   line-height: 1.7rem;
 }
 
+.cart-drawer-item .cart-item .product-option.hide {
+  display: none;
+  font-size: 0;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .cart-drawer-item .cart-item .product-option div:first-child {
   margin-right: 3px;
 }

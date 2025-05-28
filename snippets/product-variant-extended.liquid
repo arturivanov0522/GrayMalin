@@ -6,8 +6,6 @@
   - block: {Object} passing the block information.
   - product_form_id: {String} Id of the product form to which the variant picker is associated.
   - update_url: {Boolean} whether or not to update url when changing variants. If false, the url isn't updated. Default: true (optional).
-  Usage:
-  {% render 'product-variant-picker', product: product, block: block, product_form_id: product_form_id %}
 {% endcomment %}
 
 {%- assign product_limited = false -%}
@@ -24,15 +22,15 @@
 
 {%- unless product.has_only_default_variant -%}
   <variant-radios
-    id="variant-radios-{{ section.id }}"
+    id="variant-radios-{{ section_id }}"
     class="no-js-hidden"
-    data-section="{{ section.id }}"
+    data-section="{{ section_id }}"
     data-url="{{ product.url }}"
     {% if update_url == false %}
       data-update-url="false"
     {% endif %}
     {{ block.shopify_attributes }}
-    style="display: flex;flex-flow: {% if product_has_3_options %}column{% else %}column-reverse{% endif %};"
+    style="display: flex;flex-flow:column;"
   >
     {%- assign product_options_reversed = product.options_with_values | reverse -%}
 
@@ -47,77 +45,90 @@
         {% endif %}
       {% endfor %}
     {% endif %}
-
+  
     {%- for option in product.options_with_values -%}
       {%- if product_limited -%}
         {%- unless option.name == 'Framing' or option.name == 'Color' -%}
           <fieldset class="js product-form__input option-container option-{{ option.name | replace: " ", "-" | downcase }}">
             {%- assign opt_name = option.name -%}
             {%- if option.name == 'Framing' -%}
-              {%- assign opt_name = 'CHOOSE FRAME OPTION' -%}
+              {%- assign opt_name = 'FRAME OPTION' -%}
             {%- elsif option.name == 'Frame Color' -%}
-              {%- assign opt_name = 'CHOOSE FRAME COLOR' -%}
+              {%- assign opt_name = 'FRAME COLOR' -%}
             {%- elsif option.name == 'Print Size' -%}
               {%- if product.selected_or_first_available_variant.option1 == 'Print Only'
                 or product.selected_or_first_available_variant.option2 == 'Print Only'
                 or product.selected_or_first_available_variant.option3 == 'Print Only'
               -%}
-                {%- assign opt_name = 'CHOOSE PRINT SIZE' -%}
+                {%- assign opt_name = 'PRINT SIZE' -%}
               {%- else -%}
-                {%- assign opt_name = 'CHOOSE PRINT SIZE' -%}
+                {%- assign opt_name = 'PRINT SIZE' -%}
               {%- endif -%}
             {% endif %}
             <legend class="form__label">Frame Size</legend>
-            {% render 'product-options-extended', product: product, first_variant: first_variant_option2, option: option, block: block %}
+            {% render 'product-options-extended', product: product, first_variant: first_variant_option2, option: option, block: block, section_id: section_id, has_3_options: product_has_3_options %}
           </fieldset>
         {%- endunless -%}
       {%- else -%}
-        <fieldset class="js product-form__input option-container {% if option.name == 'Frame Color' %}option-framing{% endif%} option-{{ option.name | replace: " ", "-" | downcase }}">
+        <fieldset class="{% if product_has_3_options %}has-3{% endif %} js product-form__input option-container {% if option.name == 'Frame Color' %}option-framing{% endif%} option-{{ option.name | replace: " ", "-" | downcase }}">
           {%- assign opt_name = option.name -%}
           {%- if option.name == 'Frame Style' -%}
-            {%- assign opt_name = 'CHOOSE FRAME STYLE' -%}
+            {%- assign opt_name = 'FRAME STYLE' -%}
           {%- elsif option.name == 'Frame Color' -%}
-            {%- assign opt_name = 'CHOOSE FRAME COLOR' -%}
+            {%- assign opt_name = 'FRAME COLOR' -%}
           {%- elsif option.name == 'Print Size' -%}
-            {%- assign opt_name = 'CHOOSE PRINT SIZE' -%}
+            {%- assign opt_name = 'PRINT SIZE' -%}
           {%- elsif option.name == 'Framing' -%}
-            {%- assign opt_name = 'CHOOSE FRAME OPTION' -%}
+            {%- assign opt_name = 'FRAME COLOR' -%}
+          {%- elsif option.name == 'Tray Size' -%}
+            {%- assign opt_name = 'Choose Tray Size' -%}
           {% endif %}
-          <div class="option-label {{ option.name | handleize }}" id="{{ option.name | handleize }}">
-            <legend class="form__label">{{ opt_name }}{% unless option.name == 'Print Size' %}:{% endunless %}</legend>
-            {% if product_has_3_options %}
-              <span class="option-title">
-                {% if option.name == 'Frame Style' %}
-                  {{ product.selected_or_first_available_variant.option1 }}
-                {% elsif option.name == 'Frame Color' %}
-                  {% comment %} {{ product.selected_or_first_available_variant.option2 }} {% endcomment %}
-                  {{ first_variant_option2.option2 }}
-                {% elsif option.name == 'Print Size' %}
-                  {{ product.selected_or_first_available_variant.option3 }}
-                {% endif %}
-              </span>
-              {% if product.type != 'general' and option.name == 'Print Size' %}
-                <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">SIZING & MORE</a>
-              {% endif %}
-            {% else %}
-              {% unless option.name == 'Print Size' %}
-                <span class="option-title">{{ first_variant_option2.option2 }}</span>
-              {% else %}
-                {% unless product.type == 'general' %}
-                  <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">SIZING & MORE</a>
+          {% if option.name == 'Print Size' %}
+            {% comment %} <div class="option-label size-error-message">Please Select A Size</div> {% endcomment %}
+            <div class="option-label {{ option.name | handleize }}" id="{{ option.name | handleize }}">
+              <div class="tool-tip-wrap">
+                <a href="javascript:" class="tool-tip-icon" onclick="this.closest('.variant_picer-container').classList.add('active')" aria-label="Open Print Size Information Drawer">i</a>
+              </div>
+            </div>
+          {% else %}
+            <div class="option-label {{ option.name | handleize }}" id="{{ option.name | handleize }}">
+              <legend class="form__label">{{ opt_name }}{% unless option.name == 'Print Size' or option.name == 'Frame Style' %}:{% endunless %}</legend>
+              {% if product_has_3_options %}
+                {% unless option.name == 'Frame Style' %}
+                  <span class="option-title">
+                    {% if option.name == 'Frame Color' %}
+                      <span class="option-title-text">{{ first_variant_option2.option2 }}</span>
+                      <span class="only-pa {% if product.selected_or_first_available_variant != 'Premium Archival' and product.selected_or_first_available_variant.option2 contains 'Blue' or product.selected_or_first_available_variant.option2 contains 'Natural' %}show{% endif %}">(Only available in Premium Archival)</span>
+                    {% elsif option.name == 'Print Size' %}
+                      {{ product.selected_or_first_available_variant.option3 }}
+                    {% endif %}
+                  </span>
                 {% endunless %}
-              {% endunless %}
-            {% endif %}
-          </div>
-          {% render 'product-options-extended', product: product, first_variant: first_variant_option2, option: option, block: block %}
+                {% if option.name == 'Frame Style' %}
+                  <div class="tool-tip-wrap">
+                    <a href="javascript:" class="tool-tip-icon" onclick="this.closest('.variant_picer-container').classList.add('active')" aria-label="Open Frame Styles Information Drawer">i</a>
+                  </div>
+                {% endif %}
+              {% else %}
+                {% unless option.name == 'Print Size' %}
+                  <span class="option-title">{{ first_variant_option2.option2 }}</span>
+                {% else %}
+                  {% unless product.type == 'general' %}
+                    <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">Sizing & More</a>
+                  {% endunless %}
+                {% endunless %}
+              {% endif %}
+            </div>
+          {% endif  %}
+          {% render 'product-options-extended', product: product, first_variant: first_variant_option2, option: option, block: block, section_id: section_id, has_3_options: product_has_3_options %}
         </fieldset>
-        {% if option.name == 'Print Size' and product_limited == false %}
+        {% if option.name == 'Frame Color' or option.name == 'Framing' and product_limited == false %}
           <!-- option GLare -->
           {%- liquid
             assign framing_option_position = false
             for option_det in product.options_with_values
               assign option_det_name = option_det.name | downcase
-              if option_det_name == 'framing'
+              if option_det_name == 'framing' or option_det_name == 'frame color'
                 assign framing_option_position = forloop.index
               endif
             endfor
@@ -130,7 +141,7 @@
                 endif 
               endunless
             endif 
-
+              
             assign current_is_anti_glare = false
             assign anti_glare_variant = false
             assign glare_variant = false
@@ -182,54 +193,55 @@
               endfor
             endunless
           -%}
-          {% unless product_has_3_options %}
-            <div class="option-glare {% unless product_has_3_options %}push-up{% endunless %}">
-              <div class="input-block">
-                <input
-                  type="checkbox"
-                  id="anti-glare"
-                  name="anti-glare"
-                  {% if current_is_anti_glare %}
-                    checked
-                  {% else %}
-                    {%- unless anti_glare_variant %}disabled{% endunless -%}
-                  {% endif %}
-                >
-                <label for="anti-glare">
-                  <span class="visually-hidden">Anti-glare option</span>
-                  <span class="anti-glare-title">Add Anti-Glare</span>
-                  <span class="anti-glare-description">Ideal for bright rooms</span>
-                </label>
-              </div>
-              <div id="glare-price-{{ section.id }}" class="glare-price">
-                {% unless glare_variant == false %}
-                  {% if anti_glare_variant.price > glare_variant.price %}
-                    {% assign diff_price = anti_glare_variant.price | minus: glare_variant.price %}
-                    + {{ diff_price | money }}
-                  {% endif %}
-                {% endunless %}
-              </div>
+
+          <div class="option-glare {% if product_has_3_options %}has-3{% endif %}">
+          
+            <div class="input-block">
+              <input
+                type="checkbox"
+                id="{% if section_id == 'cart-drawer' %}anti-glare-cart-drawer{% else %}anti-glare{% endif %}"
+                name="anti-glare"
+                {% if current_is_anti_glare %}
+                  checked
+                {% else %}
+                  {% if current_variant.title contains 'No Frame' %}disabled{% endif %}
+                  {%- unless anti_glare_variant %}disabled{% endunless -%}
+                {% endif %}
+              >
+              <label for="{% if section_id == 'cart-drawer' %}anti-glare-cart-drawer{% else %}anti-glare{% endif %}">
+                <span class="visually-hidden">Anti-glare option</span>
+                <span class="anti-glare-title">Add Anti-Glare</span>
+                <span class="anti-glare-description">Ideal for bright rooms</span>
+              </label>
             </div>
-          {% endunless %}
+            <div id="glare-price-{{ section_id }}" class="glare-price">
+              {% unless glare_variant == false %}
+                {% if anti_glare_variant.price > glare_variant.price %}
+                  {% assign diff_price = anti_glare_variant.price | minus: glare_variant.price %}
+                  + {{ diff_price | money }}
+                {% endif %}
+              {% endunless %}
+            </div>
+          </div>
         {% endif %}
       {%- endif -%}
     {%- endfor -%}
+
     <script type="application/json">
       {{ product.variants | json }}
     </script>
   </variant-radios>
 {%- endunless -%}
 
-
-<noscript class="product-form__noscript-wrapper-{{ section.id }}">
+<noscript class="product-form__noscript-wrapper-{{ section_id }}">
   <div class="product-form__input{% if product.has_only_default_variant %} hidden{% endif %}">
-    <label class="form__label" for="Variants-{{ section.id }}">
+    <label class="form__label" for="Variants-{{ section_id }}">
       {{- 'products.product.product_variants' | t -}}
     </label>
     <div class="select">
       <select
         name="id"
-        id="Variants-{{ section.id }}"
+        id="Variants-{{ section_id }}"
         class="select__select"
         form="{{ product_form_id }}"
       >
