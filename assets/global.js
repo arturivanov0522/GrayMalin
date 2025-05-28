@@ -1049,7 +1049,7 @@ class VariantSelects extends HTMLElement {
           addToCartButton.classList.remove('no-size-selected-yet');
           addToCartButton.removeAttribute('disabled');
           addToCartButtonText.textContent = window.variantStrings.addToCart;
-          if(editionCount && editionType){
+          if(editionCount && editionType && editionType == "First"){
             selector_footer.innerHTML = editionType + ' Edition Print';
             if(currentSection == 'cart-drawer'){
               editionPrintWrapDrawer.style.display = 'flex';
