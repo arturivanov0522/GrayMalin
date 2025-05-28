@@ -1176,21 +1176,25 @@
             <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">Sizing & More</a>
           {% endif %}
         </div>
+        
         <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')"
           class="edition-print"
-          {% if first_variant_with_an_edition == null or footer_print_only_variant.metafields.editions.editionCount == null and footer_print_only_variant.metafields.editions.editionType == null %}
+          {% unless first_variant_with_an_edition %}
             style="display:none;"
-          {% endif %}
+          {% endunless %}
         >
           <span class="edition-badge">
             {% render 'icon-star' %}
           </span>
           <span class="edition-note">
-            {% if footer_print_only_variant.metafields.editions.editionCount and footer_print_only_variant.metafields.editions.editionType and footer_print_only_variant.metafields.editions.editionType == 'First' %}
+            {% if first_variant_with_an_edition %}
+              {{ first_variant_with_an_edition.metafields.editions.editionType }} Edition Print
+            {% endif %}
+            {% comment %} {% if footer_print_only_variant.metafields.editions.editionCount and footer_print_only_variant.metafields.editions.editionType and footer_print_only_variant.metafields.editions.editionType == 'First' %}
               {{ footer_print_only_variant.metafields.editions.editionType }} Edition Print
             {% elsif first_variant_with_an_edition %}
               {{ first_variant_with_an_edition.metafields.editions.editionType }} Edition Print
-            {% endif %}
+            {% endif %} {% endcomment %}
           </span>
         </a> 
       </div>
