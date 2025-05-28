@@ -200,6 +200,7 @@
 
 .product-form__input.has-3.option-print-size {
   order: 4;
+  position: relative;
 }
 
 .product-form__input.has-3.option-frame-style {
@@ -2061,6 +2062,16 @@ fieldset.product-form__input .custom-option-label {
 
 .custom-select-dropdown .product-form-flex .custom-select-dropdown-header {
   height: 60px;
+}
+
+.size-error-message {
+  color: red;
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+  padding: 0;
+  display: none;
 }
 
 @media (max-width: 1279px) {
