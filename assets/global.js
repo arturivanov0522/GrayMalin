@@ -1073,7 +1073,7 @@ class VariantSelects extends HTMLElement {
     const editionPrintWrap = this.querySelector('.selection-footer .edition-print');
     const editionPrintWrapDrawer = this.querySelector('.upsell-variant-options .selection-footer .edition-print');
     const onlyPA = this.querySelector('.only-pa');
-    const whiteFrameOption = this.querySelector('.color-swatch label.white-frame');
+    const whiteFrameOption = this.querySelector('.color-swatch label[data-value="White"].white-frame');
 
     this.updateOptions();
     this.updateMasterId();
@@ -1089,6 +1089,12 @@ class VariantSelects extends HTMLElement {
     //if(!this.currentVariant) return false;
 
     const currentVariantName = this.currentVariant ? this.currentVariant.option1 : null;
+
+    // If the previously selected Frame Style option was No Frame, default to the white frame color when clicking the next frame style
+    const wasPreviouslyNoFrame = trackPreviousOption1(this.currentVariant);
+    if (wasPreviouslyNoFrame && this.currentVariant?.option1 !== 'No Frame') {
+      whiteFrameOption.click();
+    }
 
     // Begin: The following code is responsible for setting the scroll position of Frames & Sizes panel to the image that correlates to the size user currently has selected.
     if(currentVariantName){
@@ -1215,8 +1221,6 @@ class VariantSelects extends HTMLElement {
         frame_input.setAttribute('data-url-ns', url_ns);
       });
 
-      //$('.white-frame').click();
-
     } else if (this.currentVariant.option1 === 'Premium Archival') {
 
       const rawColor = this.currentVariant.option2.toLowerCase().replace(/anti-glare/gi, '').trim();
@@ -1230,7 +1234,7 @@ class VariantSelects extends HTMLElement {
         const swatch_value = swatch_input?.value?.trim();
 
         // Skip dynamic updates for the 'No Frame' swatch
-        //if (swatch_value?.toLowerCase() === 'no frame') return;
+        if (swatch_value?.toLowerCase() === 'no frame') return;
 
         let url = swatch_input.getAttribute('data-url');
         let url_ns = swatch_input.getAttribute('data-url-ns');
@@ -1268,11 +1272,6 @@ class VariantSelects extends HTMLElement {
       // If No Frame is the chosen style, force the No Frame Color to also be selected.
       const noFrameColor = this.querySelector('.no-frame-frame');
       noFrameColor.click();
-    }
-
-    const wasPreviouslyNoFrame = trackPreviousOption1(this.currentVariant);
-    if (wasPreviouslyNoFrame && this.currentVariant?.option1 !== 'No Frame') {
-      whiteFrameOption.click();
     }
 
   }
