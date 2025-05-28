@@ -1090,12 +1090,6 @@ class VariantSelects extends HTMLElement {
 
     const currentVariantName = this.currentVariant ? this.currentVariant.option1 : null;
 
-    // If the previously selected Frame Style option was No Frame, default to the white frame color when clicking the next frame style
-    const wasPreviouslyNoFrame = trackPreviousOption1(this.currentVariant);
-    if (wasPreviouslyNoFrame && this.currentVariant?.option1 !== 'No Frame') {
-      whiteFrameOption.click();
-    }
-
     // Begin: The following code is responsible for setting the scroll position of Frames & Sizes panel to the image that correlates to the size user currently has selected.
     if(currentVariantName){
       const currentSizeSelected = 'size-'+currentVariantName;
@@ -1124,6 +1118,8 @@ class VariantSelects extends HTMLElement {
     
     this.updateLineItemProperties();    
     this.updateVariantDisplayProperty();
+
+    const wasPreviouslyNoFrame = trackPreviousOption1(this.currentVariant);
 
 
     let selectedEditionType = null;
@@ -1204,6 +1200,10 @@ class VariantSelects extends HTMLElement {
         let url = frame_input.getAttribute('data-url');
         let url_ns = frame_input.getAttribute('data-url-ns');
 
+
+        // Skip dynamic updates if the current color is no-frame
+        if (handleizedColor?.toLowerCase() === 'no-frame') return;
+
         // Always remove '-anti-glare' first
         url = url.replace(/-anti-glare/gi, '');
         url_ns = url_ns.replace(/-anti-glare/gi, '');
@@ -1272,6 +1272,12 @@ class VariantSelects extends HTMLElement {
       // If No Frame is the chosen style, force the No Frame Color to also be selected.
       const noFrameColor = this.querySelector('.no-frame-frame');
       noFrameColor.click();
+    }
+
+    // If the previously selected Frame Style option was No Frame, default to the white frame color when clicking the next frame style
+    
+    if (wasPreviouslyNoFrame && this.currentVariant?.option1 !== 'No Frame') {
+      whiteFrameOption.click();
     }
 
   }
