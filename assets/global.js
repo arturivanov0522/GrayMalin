@@ -1332,7 +1332,7 @@ class VariantSelects extends HTMLElement {
 
     const printOnlyVariantId = document.getElementById('print_only_variant_id');    
 
-    if(this.currentVariant.option1 === 'No Frame' || this.currentVariant.option2 === 'No Frame'){
+    if(this.currentVariant.option1 === 'Print Only' || this.currentVariant.option2 === 'Print Only'){
       printOnlyVariantId.setAttribute('name', 'properties[__print_only_variant_id]');
       printOnlyVariantId.value = this.currentVariant.id;      
     } else {
