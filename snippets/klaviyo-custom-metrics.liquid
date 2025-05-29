@@ -13,7 +13,7 @@
         ],
         "tags": [
           {% for tag in product.tags %}
-            "{{ tag }}"{% if forloop.last == false %},{% endif %}
+            "{{ tag | strip_newlines }}"{% if forloop.last == false %},{% endif %}
           {% endfor %}
         ],
         "Variants": [
