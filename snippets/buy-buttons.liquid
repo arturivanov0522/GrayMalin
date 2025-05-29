@@ -261,9 +261,7 @@
           <input id="no_frame_eligible" type="hidden" name="properties[__no_frame_eligible]" value="No">
         {% endif %}
 
-        {%- if first_variant.option1 == 'No Frame'
-          or first_variant.option2 == 'No Frame'
-        -%}
+        {%- if first_variant.option1 == 'Premium Archival' and first_variant.option2 == 'No Frame' -%}
           <input
             id="print_only_variant_id"
             type="hidden"
