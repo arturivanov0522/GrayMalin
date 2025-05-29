@@ -261,17 +261,23 @@
           <input id="no_frame_eligible" type="hidden" name="properties[__no_frame_eligible]" value="No">
         {% endif %}
 
-        {%- if first_variant.option1 == 'No Frame'
-          or first_variant.option2 == 'No Frame'
-        -%}
+        {% assign print_only_var = first_variant %}
+        {% for variant in product.variants %}
+          {% if variant.option1 == 'Premium Archival' and variant.option2 == 'No Frame' %}
+            {% assign print_only_var = variant %}
+            {% break %}
+          {% endif %}
+        {% endfor %}
+
+        {%- if print_only_var.option1 == 'Premium Archival' or print_only_var.option2 == 'No Frame' -%}
           <input
-            id="print_only_variant_id"
+            id="print_only_variant_id{% if section_id contains 'cart-drawer' %}-{{ section_id }}{% endif %}"
             type="hidden"
             name="properties[__print_only_variant_id]"
-            value="{{ first_variant.id }}"
+            value="{{ print_only_var.id }}"
           >
         {%- else -%}
-          <input id="print_only_variant_id" type="hidden">
+          <input id="print_only_variant_id{% if section_id contains 'cart-drawer' %}-{{ section_id }}{% endif %}" type="hidden">
         {%- endif -%}
 
 
