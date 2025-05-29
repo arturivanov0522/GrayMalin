@@ -1326,18 +1326,23 @@ class VariantSelects extends HTMLElement {
     variantDisplay.setAttribute('name', 'properties[__variant_display]');
     variantDisplay.value = `${selectedSize}/${selectedFrame}`;    
   }
-
+ 
   updateLineItemProperties() {
-    if(!document.getElementById('print_only_variant_id') || !document.getElementById('variant-display')) return;
+    console.log(this.id)
+    const printOnlyVariantId = this.id === 'variant-radios-cart-drawer'
+      ? 'print_only_variant_id-cart-drawer'
+      : 'print_only_variant_id';
 
-    const printOnlyVariantId = document.getElementById('print_only_variant_id');    
+    const printOnlyInput = printOnlyVariantId ? document.getElementById(printOnlyVariantId) : null;
+
+    if(!printOnlyInput || !document.getElementById('variant-display')) return;
 
     if(this.currentVariant.option1 === 'No Frame' || this.currentVariant.option2 === 'No Frame'){
-      printOnlyVariantId.setAttribute('name', 'properties[__print_only_variant_id]');
-      printOnlyVariantId.value = this.currentVariant.id;      
+      printOnlyInput.setAttribute('name', 'properties[__print_only_variant_id]');
+      printOnlyInput.value = this.currentVariant.id;      
     } else {
-      printOnlyVariantId.value = '';
-      printOnlyVariantId.removeAttribute('name');
+      printOnlyInput.value = '';
+      printOnlyInput.removeAttribute('name');
     }     
   }
 
