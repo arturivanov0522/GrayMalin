@@ -1328,7 +1328,6 @@ class VariantSelects extends HTMLElement {
   }
  
   updateLineItemProperties() {
-    console.log(this.id)
     const printOnlyVariantId = this.id === 'variant-radios-cart-drawer'
       ? 'print_only_variant_id-cart-drawer'
       : 'print_only_variant_id';
@@ -1337,7 +1336,7 @@ class VariantSelects extends HTMLElement {
 
     if(!printOnlyInput || !document.getElementById('variant-display')) return;
 
-    if(this.currentVariant.option1 === 'No Frame' || this.currentVariant.option2 === 'No Frame'){
+    if(this.currentVariant.option1 === 'No Frame' && this.currentVariant.option2 === 'No Frame'){
       printOnlyInput.setAttribute('name', 'properties[__print_only_variant_id]');
       printOnlyInput.value = this.currentVariant.id;      
     } else {
