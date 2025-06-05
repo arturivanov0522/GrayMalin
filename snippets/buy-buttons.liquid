@@ -28,7 +28,8 @@
   {% endif %}
 {% endif %}
 
-<div {{ block.shopify_attributes }}>
+<div class="button-wrapper">
+<div {% unless section_id == 'cart-drawer' %}class="mobile-fix-addtocart"{% endunless %} {{ block.shopify_attributes }}>
   {%- if product != blank -%}
     {%- liquid
       assign gift_card_recipient_feature_active = false
@@ -181,7 +182,7 @@
 
         {% assign no_frame_variant = blank %}
         {% for variant in product.variants %}
-          {% if variant.option2 == 'Print Only' and variant.option1 == product.selected_or_first_available_variant.option1 %}
+          {% if variant.option2 == 'No Frame' and variant.option1 == first_variant.option1 %}
             {% assign no_frame_variant = variant %}
           {% endif %}
         {% endfor %}
@@ -215,29 +216,29 @@
         {% if settings.allow_all_frame %}
           {% assign eligible_frame = true %}
         {% endif %}
-        {%- if product.selected_or_first_available_variant.option1 == 'Black'
-          or product.selected_or_first_available_variant.option2 == 'Black'
+        {%- if first_variant.option1 == 'Black'
+          or first_variant.option2 == 'Black'
         -%}
           {% if settings.allow_black_frame %}
             {% assign eligible_frame = true %}
           {%endif %}
         {% endif %}
-        {%- if product.selected_or_first_available_variant.option1 == 'White'
-          or product.selected_or_first_available_variant.option2 == 'White'
+        {%- if first_variant.option1 == 'White'
+          or first_variant.option2 == 'White'
         -%}
           {% if settings.allow_white_frame %}
             {% assign eligible_frame = true %}
           {%endif %}
         {% endif %}
-        {%- if product.selected_or_first_available_variant.option1 == 'Natural'
-          or product.selected_or_first_available_variant.option2 == 'Natural'
+        {%- if first_variant.option1 == 'Natural'
+          or first_variant.option2 == 'Natural'
         -%}        
           {% if settings.allow_natural_frame %}
             {% assign eligible_frame = true %}
           {%endif %}
         {% endif %}
-        {%- if product.selected_or_first_available_variant.option1 == 'Blue'
-          or product.selected_or_first_available_variant.option2 == 'Blue'
+        {%- if first_variant.option1 == 'Blue'
+          or first_variant.option2 == 'Blue'
         -%}
           {% if settings.allow_blue_frame %}
             {% assign eligible_frame = true %}
@@ -260,20 +261,25 @@
           <input id="no_frame_eligible" type="hidden" name="properties[__no_frame_eligible]" value="No">
         {% endif %}
 
+        {% assign print_only_var = first_variant %}
+        {% for variant in product.variants %}
+          {% if variant.option1 == 'Premium Archival' and variant.option2 == 'No Frame' %}
+            {% assign print_only_var = variant %}
+            {% break %}
+          {% endif %}
+        {% endfor %}
 
-
-        {%- if product.selected_or_first_available_variant.option1 == 'Print Only'
-          or product.selected_or_first_available_variant.option2 == 'Print Only'
-        -%}
+        {%- if print_only_var.option1 == 'Premium Archival' or print_only_var.option2 == 'No Frame' -%}
           <input
-            id="print_only_variant_id"
+            id="print_only_variant_id{% if section_id contains 'cart-drawer' %}-{{ section_id }}{% endif %}"
             type="hidden"
             name="properties[__print_only_variant_id]"
-            value="{{ product.selected_or_first_available_variant.id }}"
+            value="{{ print_only_var.id }}"
           >
         {%- else -%}
-          <input id="print_only_variant_id" type="hidden">
+          <input id="print_only_variant_id{% if section_id contains 'cart-drawer' %}-{{ section_id }}{% endif %}" type="hidden">
         {%- endif -%}
+
 
         {% comment %} If customer belongs to b2b and has product tag 'Wholesale Products' {% endcomment %}
         {% comment %} b2b data is only available when user is logged in and is approved for b2b {% endcomment %}
@@ -282,14 +288,14 @@
             id="wholesale_price"
             type="hidden"
             name="properties[__wholesale_price]"
-            value="{{ product.selected_or_first_available_variant.price | money_with_currency }}"
+            value="{{ first_variant.price | money_with_currency }}"
           >
         {% endif %}
         {% comment %} Compare at price {% endcomment %}
         {% comment %}
           <input id="compare_price" type="hidden" form="{{ product_form_id }}"
-            {% if product.selected_or_first_available_variant.compare_at_price > product.selected_or_first_available_variant.price %}
-              name="properties[Free Framing]" value="Original Price ${{ product.selected_or_first_available_variant.compare_at_price | money_without_currency }}"
+            {% if first_variant.compare_at_price > first_variant.price %}
+              name="properties[Free Framing]" value="Original Price ${{ first_variant.compare_at_price | money_without_currency }}"
             {% endif %}
           >
         {% endcomment %}
@@ -299,10 +305,10 @@
             {%- liquid
               assign check_against_inventory = true
               assign check_gwp = false
-              if product.selected_or_first_available_variant.inventory_management != 'shopify' or product.selected_or_first_available_variant.inventory_policy == 'continue'
+              if first_variant.inventory_management != 'shopify' or first_variant.inventory_policy == 'continue'
                 assign check_against_inventory = false
               endif
-              if product.selected_or_first_available_variant.quantity_rule.min > product.selected_or_first_available_variant.inventory_quantity and check_against_inventory
+              if first_variant.quantity_rule.min > first_variant.inventory_quantity and check_against_inventory
                 assign quantity_rule_soldout = true
               endif
               if product.tags contains 'GWP'
@@ -314,7 +320,7 @@
               type="submit"
               name="add"
               class="{{ productClass }} product-form__submit button button--full-width {% if show_dynamic_checkout %}button--secondary{% else %}button--primary{% endif %}"
-              {% if product.selected_or_first_available_variant.available == false or quantity_rule_soldout or check_gwp %}
+              {% if first_variant.available == false or quantity_rule_soldout or check_gwp %}
                 disabled
               {% endif %}
             >
@@ -330,7 +336,7 @@
               </svg>
               {% unless check_gwp %}
                 <span>
-                  {%- if product.selected_or_first_available_variant.available == false or quantity_rule_soldout -%}
+                  {%- if first_variant.available == false or quantity_rule_soldout -%}
                     {{ 'products.product.sold_out' | t }}
                   {%- else -%}
                     {% if isWholesaleCustomer %}
@@ -349,7 +355,7 @@
                   {%- endif -%}
                 </span>
                 <span class="cb-current-price">
-                  {{- product.selected_or_first_available_variant.price | money_without_trailing_zeros -}}
+                  {{- first_variant.price | money_without_trailing_zeros -}}
                 </span>
               {% else %}
                 <span>Not Available</span>
@@ -366,10 +372,10 @@
           {%- liquid
             assign check_against_inventory = true
             assign check_gwp = false
-            if product.selected_or_first_available_variant.inventory_management != 'shopify' or product.selected_or_first_available_variant.inventory_policy == 'continue'
+            if first_variant.inventory_management != 'shopify' or first_variant.inventory_policy == 'continue'
               assign check_against_inventory = false
             endif
-            if product.selected_or_first_available_variant.quantity_rule.min > product.selected_or_first_available_variant.inventory_quantity and check_against_inventory
+            if first_variant.quantity_rule.min > first_variant.inventory_quantity and check_against_inventory
               assign quantity_rule_soldout = true
             endif
             if product.tags contains 'GWP'
@@ -380,10 +386,11 @@
             id="ProductSubmitButton-{{ section_id }}"
             type="submit"
             name="add"
-            class="{{ productClass }} product-form__submit button button--full-width {% if show_dynamic_checkout %}button--secondary{% else %}button--primary{% endif %}"
-            {% if product.selected_or_first_available_variant.available == false
+            class="{% if product_type == 'photography' and product.selected_variant == nil %}no-size-selected-yet{% endif %} {{ productClass }} product-form__submit button button--full-width {% if show_dynamic_checkout %}button--secondary{% else %}button--primary{% endif %}"
+            {% if first_variant.available == false
               or quantity_rule_soldout
               or check_gwp
+              or product.selected_variant == nil and product_type == 'photography'
             %}
               disabled
             {% endif %}
@@ -400,8 +407,8 @@
               <path d="M9.23059 5.24963H11.7306V16.4996H0.730591V5.24963H3.23059H9.23059Z" stroke-width="1.25" stroke-miterlimit="10" stroke="currentColor"></path><path d="M3.72668 6.75V3.5C3.72668 2.11925 4.84593 1 6.22668 1C7.60743 1 8.72668 2.11925 8.72668 3.5V6.75" stroke-width="1.25" stroke-miterlimit="10" stroke="currentColor"></path>
             </svg>
             {% unless check_gwp %}
-              <span>
-                {%- if product.selected_or_first_available_variant.available == false or quantity_rule_soldout -%}
+              <span class="button-text">
+                {%- if first_variant.available == false or quantity_rule_soldout -%}
                   {{ 'products.product.sold_out' | t }}
                 {%- else -%}
                   {% if isWholesaleCustomer %}
@@ -419,9 +426,11 @@
                   {% endif %}
                 {%- endif -%}
               </span>
+
               <span class="cb-current-price">
-                {{- product.selected_or_first_available_variant.price | money -}}
+                {{- first_variant.price | money -}}
               </span>
+
             {% else %}
               <span>Not Available</span>
             {% endunless %}
@@ -467,17 +476,17 @@
   {%- if show_pickup_availability -%}
     {{ 'component-pickup-availability.css' | asset_url | stylesheet_tag }}
 
-    {%- assign pick_up_availabilities = product.selected_or_first_available_variant.store_availabilities
+    {%- assign pick_up_availabilities = first_variant.store_availabilities
       | where: 'pick_up_enabled', true
     -%}
 
     <pickup-availability
       class="product__pickup-availabilities no-js-hidden quick-add-hidden"
-      {% if product.selected_or_first_available_variant.available and pick_up_availabilities.size > 0 %}
+      {% if first_variant.available and pick_up_availabilities.size > 0 %}
         available
       {% endif %}
       data-root-url="{{ routes.root_url }}"
-      data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+      data-variant-id="{{ first_variant.id }}"
       data-has-only-default-variant="{{ product.has_only_default_variant }}"
       data-product-page-color-scheme="gradient color-{{ section.settings.color_scheme }}"
     >
@@ -496,6 +505,7 @@
 
     <script src="{{ 'pickup-availability.js' | asset_url }}" defer="defer"></script>
   {%- endif -%}
+</div>
 </div>
 
 {% comment %} GA add_to_cart event {% endcomment %}
