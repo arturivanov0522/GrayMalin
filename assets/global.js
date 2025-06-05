@@ -1,3 +1,13 @@
+// Place this at the top-level scope of your component/module, or inside a closure if preferred
+let previousOption1 = null;
+
+// Call this function inside your onVariantChange logic after `this.currentVariant` is available
+function trackPreviousOption1(currentVariant) {
+  const wasNoFrame = previousOption1 === 'No Frame';  // Save check result for use
+  previousOption1 = currentVariant?.option1 || null;  // Update tracker
+  return wasNoFrame;
+}  
+
 function getFocusableElements(container) {
   return Array.from(
     container.querySelectorAll(
@@ -962,11 +972,109 @@ customElements.define('slideshow-component', SlideshowComponent);
 class VariantSelects extends HTMLElement {
   constructor() {
     super();
+    const body = document.querySelector('body');
+    const bodyOverlay = document.getElementById('body-overlay');
+    const custom_dropdown = this.querySelector('.custom-select-dropdown');
+    const custom_dropdown_triggers = this.querySelectorAll('.custom-select-dropdown-header');
+
     this.addEventListener('change', this.onVariantChange);        
-    this.updateVariantDisplayProperty()    
+    this.updateVariantDisplayProperty();
+    this.clickOnSizeOption(custom_dropdown, custom_dropdown_triggers, this.onVariantChange);
+
+    // Custom select dropdowns
+    custom_dropdown_triggers.forEach(dropdownTrigger => {
+      dropdownTrigger.addEventListener('click', function(e){
+        e.stopPropagation();
+        if(custom_dropdown.classList.contains('active')){
+          custom_dropdown.classList.remove('active')
+          bodyOverlay.classList.remove('show');
+          body.classList.remove('no-scroll');
+        } else {
+          bodyOverlay
+          custom_dropdown.classList.add('active');
+          if(window.innerWidth < 769){
+            bodyOverlay.classList.add('show');
+            body.classList.add('no-scroll');
+          }
+        }  
+      });      
+    });
+
+    // Add a one-time global click listener to close dropdown when clicking outside
+    document.addEventListener('click', function(event) {
+      if (!custom_dropdown.contains(event.target) && !custom_dropdown.matches(':hover')) {
+        custom_dropdown.classList.remove('active');
+        bodyOverlay.classList.remove('show');
+        body.classList.remove('no-scroll');
+      }
+    });    
+
+  }
+
+  clickOnSizeOption(dropdown, dropdown_header, variantChange) {
+    const bodyOverlay = document.getElementById('body-overlay');
+    const sizeOptions = this.querySelectorAll('.input-label-wrap.print-size');
+    const selector_footer = this.querySelector('.selection-footer .edition-note');
+    const selector_footer_drawer = this.querySelector('.upsell-variant-options .selection-footer .edition-note');
+    const editionPrintWrap = this.querySelector('.selection-footer .edition-print');
+    const editionPrintWrapDrawer = this.querySelector('.upsell-variant-options .selection-footer .edition-print');
+
+    sizeOptions.forEach(option => {
+      option.addEventListener('click', function () {
+        const valueType = this.getAttribute('data-value-type');
+        const valueName = this.getAttribute('data-value-handle');
+        const valueSize = this.getAttribute('data-value-size');
+        const editionCount = this.getAttribute('data-value-edition-count');
+        const editionType = this.getAttribute('data-value-edition-type');
+        const formId = this.getAttribute('data-add-to-cart-form');
+        const addToCartButton = document.getElementById(formId);
+        const currentSection = this.dataset.section;
+        const addToCartButtonText = addToCartButton.querySelector('.button-text');
+
+        // if(currentSection == 'cart-drawer'){
+        //   selector_footer_drawer.innerHTML = '';
+        //   editionPrintWrapDrawer.style.display = 'none';
+        // } else {
+        //   selector_footer.innerHTML = '';
+        //   editionPrintWrap.style.display = 'none';
+        // }
+
+        if(valueType == 'print-size') {
+          dropdown_header.forEach(header => {
+            header.querySelector('.select-header-text').innerHTML = `${valueName}` + `<span class="option-dimensions">${valueSize}</span>`;
+          });
+          dropdown.classList.remove('active');
+          bodyOverlay.classList.remove('show');
+          // A Size has been selected. Allow add to cart now.
+          addToCartButton.classList.remove('no-size-selected-yet');
+          addToCartButton.removeAttribute('disabled');
+          addToCartButtonText.textContent = window.variantStrings.addToCart;
+          if(editionCount && editionType && editionType == "First"){
+            selector_footer.innerHTML = editionType + ' Edition Print';
+            if(currentSection == 'cart-drawer'){
+              editionPrintWrapDrawer.style.display = 'flex';
+            } else {
+              editionPrintWrap.style.display = 'flex';
+            }
+          }
+        }
+      });
+    });
   }
 
   onVariantChange() {    
+    const currentSection = this.dataset.section;
+    const antiGlareInput = this.querySelector('.option-glare input');
+    const sizeOptions = this.querySelectorAll('.input-label-wrap.print-size');
+    const frameOptions = this.querySelectorAll('.input-label-wrap.frame-style');
+    const colorOptions = this.querySelectorAll('.color-swatch');
+    const editionPrint = this.querySelector('.selection-footer .edition-note');
+    const editionPrintDrawer = this.querySelector('.upsell-variant-options .selection-footer .edition-note');
+    const editionPrintWrap = this.querySelector('.selection-footer .edition-print');
+    const editionPrintWrapDrawer = this.querySelector('.upsell-variant-options .selection-footer .edition-print');
+    const onlyPA = this.querySelector('.only-pa');
+    const whiteFrameOption = this.querySelector('.color-swatch label[data-value="White"].white-frame');
+
     this.updateOptions();
     this.updateMasterId();
     this.toggleAddButton(true, '', false);
@@ -974,21 +1082,29 @@ class VariantSelects extends HTMLElement {
     this.removeErrorMessage();
     this.updateVariantStatuses();
 
-    console.log('debug variant', this.currentVariant);
-    console.log('debug this', this);
+    //console.log('debug variant', this.currentVariant);
+    //console.log('debug this', this);
     this.updateSelectedOptionValue();
 
+    //if(!this.currentVariant) return false;
+
+    const currentVariantName = this.currentVariant ? this.currentVariant.option1 : null;
+
     // Begin: The following code is responsible for setting the scroll position of Frames & Sizes panel to the image that correlates to the size user currently has selected.
-    const currentSizeSelected = 'size-'+this.currentVariant.option1;
-    const targetElement = document.getElementById(currentSizeSelected);
-    if(targetElement && window.innerWidth < 769){
-      targetElement.scrollIntoView({ behavior: "smooth", block: "start" });
+    if(currentVariantName){
+      const currentSizeSelected = 'size-'+currentVariantName;
+      const targetElement = document.getElementById(currentSizeSelected);
+      if(targetElement && window.innerWidth < 769){
+        targetElement.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     }
     // End
 
     if (!this.currentVariant) {
       this.toggleAddButton(true, '', true);
       this.setUnavailable();
+      antiGlareInput.setAttribute('disabled', 'true');
+      console.log('no variant')
     } else {
       this.updateMedia();
       this.updateVariantInput();
@@ -997,48 +1113,235 @@ class VariantSelects extends HTMLElement {
         this.updateURL();      
         this.updateShareUrl();
       }
+      this.updateColorSwatchSelectionAbility();
     } 
     
     this.updateLineItemProperties();    
-    this.updateVariantDisplayProperty()    
+    this.updateVariantDisplayProperty();
+
+    const wasPreviouslyNoFrame = trackPreviousOption1(this.currentVariant);
+
+
+    let selectedEditionType = null;
+
+    sizeOptions.forEach(option => {
+      const radio = option.querySelector('input[type="radio"]');
+      if (radio && radio.checked) {
+        selectedEditionType = option;
+      }
+    });
+
+    if (selectedEditionType) {
+      setTimeout(function(){
+        const editionTypeText = selectedEditionType.querySelector('.edition-type-note')?.innerHTML;
+        if(editionTypeText){
+          if(currentSection == 'cart-drawer'){
+            editionPrintWrapDrawer.style.display = 'none';
+            editionPrintDrawer.innerHTML = editionTypeText;
+            editionPrintWrapDrawer.style.display = 'flex';
+          } else {
+            editionPrintWrap.style.display = 'none';
+            editionPrint.innerHTML = editionTypeText;
+            editionPrintWrap.style.display = 'flex';
+          }   
+        }
+      }, 1000);
+    }
+    // End: Manage the Edition Type in the size select dropdown
+
+    //If Shadow Box Frame is selected disable Anti Glare
+    if(this.currentVariant.title.includes('Shadow Box')){
+      if(!antiGlareInput.checked){
+        antiGlareInput.setAttribute('disabled', 'true');
+        //this.toggleAddButton(true, '', true);
+      }
+      if(this.currentVariant.option2.includes('Blue') || this.currentVariant.option2.includes('Natural')){
+        onlyPA.classList.add('show');
+      } else {
+        onlyPA.classList.remove('show');
+      }
+    } else {
+      //antiGlareInput.removeAttribute('disabled');
+      if(onlyPA) onlyPA.classList.remove('show');
+    }
+
+    if (this.currentVariant.option1 === 'Shadow Box') {
+
+      const rawColor = this.currentVariant.option2.toLowerCase().replace(/anti-glare/gi, '').trim();
+      const handleizedColor = rawColor.replace(/\s+/g, '-');
+
+      // COLOR OPTIONS — Add 'shadow-box-' after '/assets/' and remove '-anti-glare'
+      colorOptions.forEach(swatch => {
+        const swatch_input = swatch.querySelector('input');
+        const swatch_value = swatch_input?.value?.trim();
+
+        // Skip dynamic updates for the 'No Frame' swatch
+        if (swatch_value?.toLowerCase() === 'no frame') return;
+
+        let url = swatch_input.getAttribute('data-url');
+        let url_ns = swatch_input.getAttribute('data-url-ns');
+
+        // Always remove '-anti-glare'
+        url = url.replace(/-anti-glare/gi, '');
+        url_ns = url_ns.replace(/-anti-glare/gi, '');
+
+        // Insert 'shadow-box-' after '/assets/' if not already present
+        url = url.replace(/(\/assets\/)(?!shadow-box-)/, '$1shadow-box-');
+        url_ns = url_ns.replace(/(\/assets\/)(?!shadow-box-)/, '$1shadow-box-');
+
+        swatch_input.setAttribute('data-url', url);
+        swatch_input.setAttribute('data-url-ns', url_ns);
+      });
+
+      // FRAME OPTIONS — Replace color and remove '-anti-glare'; DO NOT insert 'shadow-box-'
+      frameOptions.forEach(frame => {
+        const frame_input = frame.querySelector('input');
+
+        let url = frame_input.getAttribute('data-url');
+        let url_ns = frame_input.getAttribute('data-url-ns');
+
+
+        // Skip dynamic updates if the current color is no-frame
+        if (handleizedColor?.toLowerCase() === 'no-frame') return;
+
+        // Always remove '-anti-glare' first
+        url = url.replace(/-anti-glare/gi, '');
+        url_ns = url_ns.replace(/-anti-glare/gi, '');
+
+        // Normalize any existing color after 'shadow-box-' or anywhere in string
+        url = url.replace(/(shadow-box-)([^-/]+)/i, `$1${handleizedColor}`);
+        url = url.replace(/\b(white|black|blue|natural|no-frame)\b/gi, handleizedColor);
+        url = url.replace('-frame', '');
+
+        url_ns = url_ns.replace(/(shadow-box-)([^-/]+)/i, `$1${handleizedColor}`);
+        url_ns = url_ns.replace(/\b(white|black|blue|natural|no-frame)\b/gi, handleizedColor);
+        url_ns = url_ns.replace('-frame', '');
+
+        frame_input.setAttribute('data-url', url);
+        frame_input.setAttribute('data-url-ns', url_ns);
+      });
+
+    } else if (this.currentVariant.option1 === 'Premium Archival') {
+
+      const rawColor = this.currentVariant.option2.toLowerCase().replace(/anti-glare/gi, '').trim();
+      const handleizedColor = rawColor.replace(/\s+/g, '-');
+
+      const colorRegex = /\b(white|black|blue|natural|no-frame)\b/gi;
+
+      // COLOR OPTIONS — Remove 'shadow-box-' and '-anti-glare'
+      colorOptions.forEach(swatch => {
+        const swatch_input = swatch.querySelector('input');
+        const swatch_value = swatch_input?.value?.trim();
+
+        // Skip dynamic updates for the 'No Frame' swatch
+        if (swatch_value?.toLowerCase() === 'no frame') return;
+
+        let url = swatch_input.getAttribute('data-url');
+        let url_ns = swatch_input.getAttribute('data-url-ns');
+
+        url = url.replace(/shadow-box-/gi, '');
+        url_ns = url_ns.replace(/shadow-box-/gi, '');
+
+        url = url.replace(/-anti-glare/gi, '');
+        url_ns = url_ns.replace(/-anti-glare/gi, '');
+
+        swatch_input.setAttribute('data-url', url);
+        swatch_input.setAttribute('data-url-ns', url_ns);
+      });
+
+      // FRAME OPTIONS — Remove '-anti-glare' then replace color
+      frameOptions.forEach(frame => {
+        const frame_input = frame.querySelector('input');
+
+        let url = frame_input.getAttribute('data-url');
+        let url_ns = frame_input.getAttribute('data-url-ns');
+
+        // Remove '-anti-glare' first
+        url = url.replace(/-anti-glare/gi, '');
+        url_ns = url_ns.replace(/-anti-glare/gi, '');
+
+        // Replace color
+        url = url.replace(colorRegex, handleizedColor);
+        url_ns = url_ns.replace(colorRegex, handleizedColor);
+
+        frame_input.setAttribute('data-url', url);
+        frame_input.setAttribute('data-url-ns', url_ns);
+      });
+
+    } else if(this.currentVariant.option1 == 'No Frame'){
+      // If No Frame is the chosen style, force the No Frame Color to also be selected.
+      const noFrameColor = this.querySelector('.no-frame-frame');
+      noFrameColor.click();
+    }
+
+    // If the previously selected Frame Style option was No Frame, default to the white frame color when clicking the next frame style
+    
+    if (wasPreviouslyNoFrame && this.currentVariant?.option1 !== 'No Frame') {
+      whiteFrameOption.click();
+    }
+
+  }
+
+  updateColorSwatchSelectionAbility() {
+    const glareInput = this.querySelector('.option-glare input');
+    if(this.currentVariant.option1 == 'No Frame'){
+      this.querySelector('.product-form-flex.framing').classList.add('disable');
+      if (glareInput && glareInput.checked) {
+        glareInput.click();
+      } 
+      glareInput.setAttribute('disabled', 'true');
+    } else {
+      this.querySelector('.product-form-flex.framing').classList.remove('disable');
+      glareInput.removeAttribute('disabled');
+    }
+    if(this.currentVariant.option1 == 'Shadow Box'){
+      if (glareInput && glareInput.checked) {
+        glareInput.click();
+      }
+    }
   }
 
   updateSelectedOptionValue() {
     const optionLabel = this.querySelector('.option-label .option-title');
-    const has3Options = this.currentVariant.option3 ? true : false;
-    if(optionLabel) {
+    const has3Options = this.currentVariant && this.currentVariant.option3 ? true : false;
+    if(this.currentVariant && optionLabel) {
       if(has3Options){
-        const frameStyleLabel = this.querySelector('.frame-style .option-title');
-        const frameColorLabel = this.querySelector('.frame-color .option-title');
-        frameStyleLabel.innerHTML = this.currentVariant.option1;
+        //const frameStyleLabel = this.querySelector('.frame-style .option-title');
+        const frameColorLabel = this.querySelector('.frame-color .option-title .option-title-text');
+        //frameStyleLabel.innerHTML = this.currentVariant.option1;
         frameColorLabel.innerHTML = this.currentVariant.option2;
       } else {
         optionLabel.innerHTML = this.currentVariant.option2;
       }
     }
   }
+
   updateVariantDisplayProperty() {
     const variantDisplay = document.getElementById('variant-display');
     if(!variantDisplay) return;    
 
-    const selectedSize = this.querySelector('.option-print-size input:checked + label .name').textContent?.trim().replace(/\s+/g, ' ');
-    const selectedFrame = this.querySelector('.option-framing input:checked + label + .option-title').textContent?.trim().replace(/\s+/g, ' ');
+    const selectedSize = this.querySelector('.option-print-size input:checked + label .name')?.textContent?.trim().replace(/\s+/g, ' ');
+    const selectedFrame = this.querySelector('.option-framing input:checked + label + .option-title')?.textContent?.trim().replace(/\s+/g, ' ');
 
     variantDisplay.setAttribute('name', 'properties[__variant_display]');
     variantDisplay.value = `${selectedSize}/${selectedFrame}`;    
   }
-
+ 
   updateLineItemProperties() {
-    if(!document.getElementById('print_only_variant_id') || !document.getElementById('variant-display')) return;
+    const printOnlyVariantId = this.id === 'variant-radios-cart-drawer'
+      ? 'print_only_variant_id-cart-drawer'
+      : 'print_only_variant_id';
 
-    const printOnlyVariantId = document.getElementById('print_only_variant_id');    
+    const printOnlyInput = printOnlyVariantId ? document.getElementById(printOnlyVariantId) : null;
 
-    if(this.currentVariant.option1 === 'Print Only' || this.currentVariant.option2 === 'Print Only'){
-      printOnlyVariantId.setAttribute('name', 'properties[__print_only_variant_id]');
-      printOnlyVariantId.value = this.currentVariant.id;      
+    if(!printOnlyInput || !document.getElementById('variant-display')) return;
+
+    if(this.currentVariant.option1 === 'No Frame' && this.currentVariant.option2 === 'No Frame'){
+      printOnlyInput.setAttribute('name', 'properties[__print_only_variant_id]');
+      printOnlyInput.value = this.currentVariant.id;      
     } else {
-      printOnlyVariantId.value = '';
-      printOnlyVariantId.removeAttribute('name');
+      printOnlyInput.value = '';
+      printOnlyInput.removeAttribute('name');
     }     
   }
 
@@ -1113,7 +1416,6 @@ class VariantSelects extends HTMLElement {
     const productForms = document.querySelectorAll(
       `#product-form-${this.dataset.section}, #product-form-installment-${this.dataset.section}`
     );
-
     productForms.forEach((productForm) => {
       const input = productForm.querySelector('input[name="id"]');
       const inputName = productForm.querySelector('input[name="variant_name"]');
@@ -1175,8 +1477,8 @@ class VariantSelects extends HTMLElement {
 
   renderProductInfo() {
     const requestedVariantId = this.currentVariant.id;
-    console.log('debug section id', this);
-    console.log('debug section id', this.dataset.section);
+    //console.log('debug section id', this);
+    //console.log('debug section id', this.dataset.section);
     const sectionId = this.dataset.originalSection ? this.dataset.originalSection : this.dataset.section;
 
     document.querySelectorAll('.js-cb-framing-swatch-container label').forEach(function (el) {
@@ -1259,7 +1561,7 @@ class VariantSelects extends HTMLElement {
         if (price) price.classList.remove('hidden');
 
         const priceVal = html.querySelector('.product-form__submit .cb-current-price').innerHTML;
-        console.log('cdebug priceval', priceVal);
+        //console.log('cdebug priceval', priceVal);
         const priceValDestination = document.querySelector(`[data-section="${this.dataset.section}"]`).querySelector('.cb-current-price');
         
         if (priceVal && priceValDestination) priceValDestination.innerHTML = priceVal;
@@ -1284,58 +1586,52 @@ class VariantSelects extends HTMLElement {
           glarePriceDestination.classList.toggle('hidden', glarePriceSource.classList.contains('hidden'));
         }
 
-        const antiGlareDestination = document.getElementById(`anti-glare`);
-        const antiGlareSource = html.getElementById(`anti-glare`);
-        if (antiGlareSource && antiGlareDestination) {
-          if (antiGlareSource.hasAttribute('disabled'))
-            antiGlareDestination.setAttribute('disabled', "true");
-          else
-            antiGlareDestination.removeAttribute('disabled');
+        // const antiGlareDestination = document.getElementById(`anti-glare`);
+        // const antiGlareSource = html.getElementById(`anti-glare`);
+        // if (antiGlareSource && antiGlareDestination) {
+        //   if (antiGlareSource.hasAttribute('disabled'))
+        //     antiGlareDestination.setAttribute('disabled', "true");
+        //   else
+        //     antiGlareDestination.removeAttribute('disabled');
 
-          if (antiGlareSource.hasAttribute('checked')) {
-            antiGlareDestination.setAttribute('checked', "true");
-            $('#anti-glare').attr('checked', "true");
-            $('#anti-glare').prop('checked', true);
+        //   if (antiGlareSource.hasAttribute('checked')) {
+        //     antiGlareDestination.setAttribute('checked', "true");
+        //     $('#anti-glare').attr('checked', "true");
+        //     $('#anti-glare').prop('checked', true);
             
-          } else {
-            antiGlareDestination.removeAttribute('checked');
-            $('#anti-glare').removeAttr('checked');
-            $('#anti-glare').prop('checked', false);
-          }
-        }
+        //   } else {
+        //     antiGlareDestination.removeAttribute('checked');
+        //     $('#anti-glare').removeAttr('checked');
+        //     $('#anti-glare').prop('checked', false);
+        //   }
+        // }
 
-        if(this.dataset.section === 'cart-drawer') {
-          const antiGlareDestination = document.getElementById(`anti-glare-cart-drawer`);
-          const antiGlareSource = html.getElementById(`anti-glare-cart-drawer`);
-          if (antiGlareSource && antiGlareDestination) {
-            if (antiGlareSource.hasAttribute('disabled'))
-              antiGlareDestination.setAttribute('disabled', "true");
-            else
-              antiGlareDestination.removeAttribute('disabled');
+        // if(this.dataset.section === 'cart-drawer') {
+        //   const antiGlareDestination = document.getElementById(`anti-glare-cart-drawer`);
+        //   const antiGlareSource = html.getElementById(`anti-glare-cart-drawer`);
+        //   if (antiGlareSource && antiGlareDestination) {
+        //     if (antiGlareSource.hasAttribute('disabled'))
+        //       antiGlareDestination.setAttribute('disabled', "true");
+        //     else
+        //       antiGlareDestination.removeAttribute('disabled');
 
-            if (antiGlareSource.hasAttribute('checked')) {
-              antiGlareDestination.setAttribute('checked', "true");
-              $('#anti-glare-cart-drawer').attr('checked', "true");
-              $('#anti-glare-cart-drawer').prop('checked', true);
+        //     if (antiGlareSource.hasAttribute('checked')) {
+        //       antiGlareDestination.setAttribute('checked', "true");
+        //       $('#anti-glare-cart-drawer').attr('checked', "true");
+        //       $('#anti-glare-cart-drawer').prop('checked', true);
               
-            } else {
-              antiGlareDestination.removeAttribute('checked');
-              $('#anti-glare-cart-drawer').removeAttr('checked');
-              $('#anti-glare-cart-drawer').prop('checked', false);
-            }
-          }
-        }
+        //     } else {
+        //       antiGlareDestination.removeAttribute('checked');
+        //       $('#anti-glare-cart-drawer').removeAttr('checked');
+        //       $('#anti-glare-cart-drawer').prop('checked', false);
+        //     }
+        //   }
+        // }
 
         const noFramePriceDestination = document.querySelector(`[data-section="${ this.dataset.section }"] #no_frame_price`);
         const noFramePriceSource = html.getElementById('no_frame_price');
         if(noFramePriceDestination && noFramePriceSource) {
           noFramePriceDestination.value = noFramePriceSource.value;
-        }
-
-        const noFrameEligibleDestination = document.querySelector(`[data-section="${ this.dataset.section }"] #no_frame_eligible`);
-        const noFrameEligibleSource = html.getElementById('no_frame_eligible');
-        if(noFrameEligibleDestination && noFrameEligibleSource) {
-          noFrameEligibleDestination.value = noFrameEligibleSource.value;
         }
 
         const cartUpdateBtnDestination = document.getElementsByClassName(`cart-update-product-btn`);
@@ -1375,8 +1671,8 @@ class VariantSelects extends HTMLElement {
         if (inventoryDestination) inventoryDestination.classList.toggle('hidden', inventorySource.innerText === '');
 
         const addButtonUpdated = html.querySelector('.product-form__submit');
-        console.log('debug add button', addButtonUpdated);
-        console.log('debug addbutton selector', `ProductSubmitButton-${sectionId}`)
+        //console.log('debug add button', addButtonUpdated);
+        //console.log('debug addbutton selector', `ProductSubmitButton-${sectionId}`)
         this.toggleAddButton(
           addButtonUpdated ? addButtonUpdated.hasAttribute('disabled') : true,
           window.variantStrings.soldOut
@@ -1499,9 +1795,9 @@ class VariantSelects extends HTMLElement {
   }
 
   toggleAddButton(disable = true, text, modifyClass = true) {
-    console.log('debug section', this.dataset.section);
+    //console.log('debug section', this.dataset.section);
     const productForm = document.getElementById(`product-form-${this.dataset.section}`);
-    console.log('debug productForm', productForm);
+    //console.log('debug productForm', productForm);
 
     if (!productForm) return;
     const addButton = productForm.querySelector('[name="add"]');
@@ -1512,8 +1808,10 @@ class VariantSelects extends HTMLElement {
       addButton.setAttribute('disabled', 'disabled');
       if (text) addButtonText.textContent = text;
     } else {
-      addButton.removeAttribute('disabled');
-      addButtonText.textContent = window.variantStrings.addToCart;
+      if(!addButton.classList.contains('no-size-selected-yet')){
+        addButton.removeAttribute('disabled');
+        addButtonText.textContent = window.variantStrings.addToCart;
+      }
     }
 
     if (!modifyClass) return;
@@ -1532,7 +1830,7 @@ class VariantSelects extends HTMLElement {
     const qtyRules = document.getElementById(`Quantity-Rules-${this.dataset.section}`);
 
     if (!addButton) return;
-    addButtonText.textContent = window.variantStrings.unavailable;
+    //addButtonText.textContent = window.variantStrings.unavailable;
     if (price) price.classList.add('hidden');
     if (inventory) inventory.classList.add('hidden');
     if (sku) sku.classList.add('hidden');
@@ -1568,7 +1866,8 @@ class VariantRadios extends VariantSelects {
   updateOptions() {
     const fieldsets = Array.from(this.querySelectorAll('fieldset'));
     this.options = fieldsets.map((fieldset) => {
-      const checkVal = Array.from(fieldset.querySelectorAll('input')).find((radio) => radio.checked).value;
+      const checkValRadio = Array.from(fieldset.querySelectorAll('input')).find((radio) => radio.checked);
+      const checkVal = checkValRadio ? checkValRadio.value : null;
       const antiGlareDestination = document.getElementById(`anti-glare`);
       if (antiGlareDestination) {
         if (antiGlareDestination.hasAttribute('checked')) {

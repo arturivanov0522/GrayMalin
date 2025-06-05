@@ -6,8 +6,6 @@
   - block: {Object} passing the block information.
   - product_form_id: {String} Id of the product form to which the variant picker is associated.
   - update_url: {Boolean} whether or not to update url when changing variants. If false, the url isn't updated. Default: true (optional).
-  Usage:
-  {% render 'product-variant-picker', product: product, block: block, product_form_id: product_form_id %}
 {% endcomment %}
 
 {%- assign product_limited = false -%}
@@ -19,6 +17,7 @@
 {%- if product.options.size > 2 -%}
   {%- assign product_has_3_options = true -%}
 {%- endif -%}
+{% assign product_type_downcase = product.type | downcase %}
 
 {%- unless product.has_only_default_variant -%}
   <variant-radios
@@ -34,8 +33,8 @@
   >
     {%- assign product_options_reversed = product.options_with_values | reverse -%}
 
-    {% assign first_variant_option2 = product.selected_or_first_available_variant.option2 %}
-    {% if settings.enable_frame_default_selected %}
+    {% assign first_variant_option2 = product.selected_or_first_available_variant %}
+    {% if settings.enable_frame_default_selected and product.selected_variant == nil %}
       {% for var in product.variants %}
         {% if var.title contains 'White' %}
           {% unless var.title contains 'Anti-Glare' %}
@@ -52,32 +51,32 @@
           <fieldset class="js product-form__input option-container option-{{ option.name | replace: " ", "-" | downcase }}">
             {%- assign opt_name = option.name -%}
             {%- if option.name == 'Framing' -%}
-              {%- assign opt_name = 'CHOOSE FRAME OPTION' -%}
+              {%- assign opt_name = 'FRAME OPTION' -%}
             {%- elsif option.name == 'Print Size' -%}
               {%- if product.selected_or_first_available_variant.option1 == 'Print Only'
                 or product.selected_or_first_available_variant.option2 == 'Print Only'
                 or product.selected_or_first_available_variant.option3 == 'Print Only'
               -%}
-                {%- assign opt_name = 'CHOOSE PRINT SIZE' -%}
+                {%- assign opt_name = 'PRINT SIZE' -%}
               {%- else -%}
-                {%- assign opt_name = 'CHOOSE PRINT SIZE' -%}
+                {%- assign opt_name = 'PRINT SIZE' -%}
               {%- endif -%}
             {% endif %}
             <legend class="form__label">Frame Size</legend>
-            {% render 'product-options-extended-cart', product: product, option: option, block: block %}
+            {% render 'product-options-extended', product: product, first_variant: first_variant_option2, option: option, block: block, section_id: 'cart-drawer' %}
           </fieldset>
         {%- endunless -%}
       {%- else -%}
         <fieldset class="js product-form__input option-container {% if option.name == 'Frame Color' %}option-framing{% endif%} option-{{ option.name | replace: " ", "-" | downcase }}">
           {%- assign opt_name = option.name -%}
           {%- if option.name == 'Frame Style' -%}
-            {%- assign opt_name = 'CHOOSE FRAME STYLE' -%}
+            {%- assign opt_name = 'FRAME STYLE' -%}
           {%- elsif option.name == 'Frame Color' -%}
-            {%- assign opt_name = 'CHOOSE FRAME COLOR' -%}
+            {%- assign opt_name = 'FRAME COLOR' -%}
           {%- elsif option.name == 'Print Size' -%}
-            {%- assign opt_name = 'CHOOSE PRINT SIZE' -%}
+            {%- assign opt_name = 'PRINT SIZE' -%}
           {%- elsif option.name == 'Framing' -%}
-            {%- assign opt_name = 'CHOOSE FRAME OPTION' -%}
+            {%- assign opt_name = 'FRAME OPTION' -%}
           {% endif %}
           <div class="option-label {{ option.name | handleize }}" id="{{ option.name | handleize }}">
             <legend class="form__label">{{ opt_name }}{% unless option.name == 'Print Size' %}:{% endunless %}</legend>
@@ -104,7 +103,7 @@
               {% endunless %}
             {% endif %}
           </div>
-          {% render 'product-options-extended', product: product, option: option, block: block %}
+          {% render 'product-options-extended', product: product, first_variant: first_variant_option2, option: option, block: block, section_id: 'cart-drawer' %}
         </fieldset>
         {% if option.name == 'Print Size' and product_limited == false %}
           <!-- option GLare -->
@@ -183,7 +182,7 @@
               <div class="input-block">
                 <input
                   type="checkbox"
-                  id="anti-glare-cart-drawer"
+                  id="anti-glare-cart-drawer" 
                   name="anti-glare"
                   {% if current_is_anti_glare %}
                     checked
