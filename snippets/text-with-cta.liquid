@@ -2,11 +2,19 @@
   <div class="cta-container text-center bunner__content">
 
     {%- if title != blank -%}
-      <h2 class="banner__heading inline-richtext h1"
-        style="color: {{ text_color }};"
-      >
-        {{ title }}
-      </h2>
+      {% if page.handle == 'getaway-house-montecito' %}
+        <h1 class="banner__heading inline-richtext h1"
+          style="color: {{ text_color }};"
+        >
+          {{ title }}
+        </h1>
+      {% else %}
+        <h2 class="banner__heading inline-richtext h1"
+          style="color: {{ text_color }};"
+        >
+          {{ title }}
+        </h2>
+      {% endif %}
     {%- endif -%}
 
     {%- if body != blank -%}

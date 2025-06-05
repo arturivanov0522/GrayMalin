@@ -18,195 +18,9 @@
       <!-- End Google Tag Manager -->
     {% endif %}
 
-    {% comment %} Begin VWO Integration {% endcomment %}
-    <link rel="preconnect" href="https://dev.visualwebsiteoptimizer.com">
-    <script type="text/javascript" id="vwoCode">
-      window._vwo_code ||
-        (function () {
-          var account_id = 909239,
-            version = 2.1,
-            settings_tolerance = 2000,
-            hide_element = 'body',
-            hide_element_style = 'opacity:0 !important;filter:alpha(opacity=0) !important;background:none !important',
-            /* DO NOT EDIT BELOW THIS LINE */
-            f = false,
-            w = window,
-            d = document,
-            v = d.querySelector('#vwoCode'),
-            cK = '_vwo_' + account_id + '_settings',
-            cc = {};
-          try {
-            var c = JSON.parse(localStorage.getItem('_vwo_' + account_id + '_config'));
-            cc = c && typeof c === 'object' ? c : {};
-          } catch (e) {}
-          var stT = cc.stT === 'session' ? w.sessionStorage : w.localStorage;
-          code = {
-            use_existing_jquery: function () {
-              return typeof use_existing_jquery !== 'undefined' ? use_existing_jquery : undefined;
-            },
-            library_tolerance: function () {
-              return typeof library_tolerance !== 'undefined' ? library_tolerance : undefined;
-            },
-            settings_tolerance: function () {
-              return cc.sT || settings_tolerance;
-            },
-            hide_element_style: function () {
-              return '{' + (cc.hES || hide_element_style) + '}';
-            },
-            hide_element: function () {
-              if (performance.getEntriesByName('first-contentful-paint')[0]) {
-                return '';
-              }
-              return typeof cc.hE === 'string' ? cc.hE : hide_element;
-            },
-            getVersion: function () {
-              return version;
-            },
-            finish: function (e) {
-              if (!f) {
-                f = true;
-                var t = d.getElementById('_vis_opt_path_hides');
-                if (t) t.parentNode.removeChild(t);
-                if (e) new Image().src = 'https://dev.visualwebsiteoptimizer.com/ee.gif?a=' + account_id + e;
-              }
-            },
-            finished: function () {
-              return f;
-            },
-            addScript: function (e) {
-              var t = d.createElement('script');
-              t.type = 'text/javascript';
-              if (e.src) {
-                t.src = e.src;
-              } else {
-                t.text = e.text;
-              }
-              d.getElementsByTagName('head')[0].appendChild(t);
-            },
-            load: function (e, t) {
-              var i = this.getSettings(),
-                n = d.createElement('script'),
-                r = this;
-              t = t || {};
-              if (i) {
-                n.textContent = i;
-                d.getElementsByTagName('head')[0].appendChild(n);
-                if (!w.VWO || VWO.caE) {
-                  stT.removeItem(cK);
-                  r.load(e);
-                }
-              } else {
-                var o = new XMLHttpRequest();
-                o.open('GET', e, true);
-                o.withCredentials = !t.dSC;
-                o.responseType = t.responseType || 'text';
-                o.onload = function () {
-                  if (t.onloadCb) {
-                    return t.onloadCb(o, e);
-                  }
-                  if (o.status === 200) {
-                    w._vwo_code.addScript({ text: o.responseText });
-                  } else {
-                    w._vwo_code.finish('&e=loading_failure:' + e);
-                  }
-                };
-                o.onerror = function () {
-                  if (t.onerrorCb) {
-                    return t.onerrorCb(e);
-                  }
-                  w._vwo_code.finish('&e=loading_failure:' + e);
-                };
-                o.send();
-              }
-            },
-            getSettings: function () {
-              try {
-                var e = stT.getItem(cK);
-                if (!e) {
-                  return;
-                }
-                e = JSON.parse(e);
-                if (Date.now() > e.e) {
-                  stT.removeItem(cK);
-                  return;
-                }
-                return e.s;
-              } catch (e) {
-                return;
-              }
-            },
-            init: function () {
-              if (d.URL.indexOf('__vwo_disable__') > -1) return;
-              var e = this.settings_tolerance();
-              w._vwo_settings_timer = setTimeout(function () {
-                w._vwo_code.finish();
-                stT.removeItem(cK);
-              }, e);
-              var t;
-              if (this.hide_element() !== 'body') {
-                t = d.createElement('style');
-                var i = this.hide_element(),
-                  n = i ? i + this.hide_element_style() : '',
-                  r = d.getElementsByTagName('head')[0];
-                t.setAttribute('id', '_vis_opt_path_hides');
-                v && t.setAttribute('nonce', v.nonce);
-                t.setAttribute('type', 'text/css');
-                if (t.styleSheet) t.styleSheet.cssText = n;
-                else t.appendChild(d.createTextNode(n));
-                r.appendChild(t);
-              } else {
-                t = d.getElementsByTagName('head')[0];
-                var n = d.createElement('div');
-                n.style.cssText =
-                  'z-index: 2147483647 !important;position: fixed !important;left: 0 !important;top: 0 !important;width: 100% !important;height: 100% !important;background: white !important;';
-                n.setAttribute('id', '_vis_opt_path_hides');
-                n.classList.add('_vis_hide_layer');
-                t.parentNode.insertBefore(n, t.nextSibling);
-              }
-              var o =
-                'https://dev.visualwebsiteoptimizer.com/j.php?a=' +
-                account_id +
-                '&u=' +
-                encodeURIComponent(d.URL) +
-                '&vn=' +
-                version;
-              if (w.location.search.indexOf('_vwo_xhr') !== -1) {
-                this.addScript({ src: o });
-              } else {
-                this.load(o + '&x=true');
-              }
-            },
-          };
-          w._vwo_code = code;
-          code.init();
-        })();
-      (function () {
-        var i = window;
-        function t() {
-          if (i._vwo_code) {
-            var e = (t.hidingStyle = document.getElementById('_vis_opt_path_hides') || t.hidingStyle);
-            if (!i._vwo_code.finished() && !_vwo_code.libExecuted && (!i.VWO || !VWO.dNR)) {
-              if (!document.getElementById('_vis_opt_path_hides')) {
-                document.getElementsByTagName('head')[0].appendChild(e);
-              }
-              requestAnimationFrame(t);
-            }
-          }
-        }
-        t();
-      })();
-    </script>
-    {% comment %} End VWO Integration {% endcomment %}
-
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    {% render 'critical' %}
     <meta name="theme-color" content="">
     <link rel="canonical" href="{{ canonical_url }}">
-
-    {%- if settings.favicon != blank -%}
-      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
-    {%- endif -%}
 
     {% comment %}
       {%- unless settings.type_header_font.system? and settings.type_body_font.system? -%}
@@ -250,6 +64,9 @@
       integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
       crossorigin="anonymous"
     ></script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script src="{{ 'slick.min.js' | asset_url }}" defer="defer"></script>
     {{ 'slick.css' | asset_url | stylesheet_tag }}    
     {{ 'flickity.css' | asset_url | stylesheet_tag }}
@@ -495,6 +312,8 @@
       <script src="{{ 'localization-form.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
 
+    <script src="{{ 'rebuy-customization.js' | asset_url }}" defer="defer"></script>
+
     {%- if settings.predictive_search_enabled -%}
       <link
         rel="stylesheet"
@@ -534,7 +353,17 @@
 
   {%- render 'handlebars-template' -%}
 
-  <body class="{% if template == 'cart' and cart.item_count != 0 %} template-cart-items{% else %} template-empty-cart-items{% endif %} type-{{ template | split: '.' | slice: 0 }} template-{{ template | split: '.' | slice: 1 }} page-{{page.handle}} gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
+  {{ 'section-main-product.css' | asset_url | stylesheet_tag }}
+  {{ 'component-price.css' | asset_url | stylesheet_tag }}
+  {{ 'component-rating.css' | asset_url | stylesheet_tag }}
+  {{ 'component-deferred-media.css' | asset_url | stylesheet_tag }}
+  {%- if product.quantity_price_breaks_configured? -%}
+    {{ 'component-volume-pricing.css' | asset_url | stylesheet_tag }}
+  {%- endif -%}
+
+  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+
+  <body class="{% if product.type == 'Clothing' or product.type == 'clothing' or product.type == 'Apparel' or product.type == 'apparel' %}clothing{% endif %} {% if template == 'cart' and cart.item_count != 0 %} template-cart-items{% else %} template-empty-cart-items{% endif %} type-{{ template | split: '.' | slice: 0 }} template-{{ template | split: '.' | slice: 1 }} page-{{page.handle}} gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
     {% if settings.enable_tracking and settings.tracking_id != blank %}
       <!-- Google Tag Manager (noscript) -->
       <noscript
@@ -555,6 +384,7 @@
     {%- if settings.cart_type == 'drawer' -%}
       {%- render 'cart-drawer' -%}
     {%- endif -%}
+    {%- render 'quickshop-drawer' -%}
 
     {% sections 'header-group' %}
 
@@ -637,6 +467,28 @@
 
     <script src="https://a.klaviyo.com/media/js/onsite/onsite.js"></script>
     <script type="text/javascript" src="//www.klaviyo.com/media/js/public/klaviyo_subscribe.js"></script>
+    {% if customer %}
+      <script>
+        document.addEventListener("DOMContentLoaded", function () {
+          // Get Shopify customer email (only available for logged-in users)
+          var userEmail = "{{ customer.email | escape }}"; // Shopify Liquid variable
+          if (userEmail) {
+            // Set cookie function (no expiration, session-based)
+            function setSessionCookie(name, value) {
+              document.cookie = name + "=" + encodeURIComponent(value) + "; path=/";
+            }
+            // Store email in a session cookie
+            setSessionCookie("utm_email", userEmail);
+            console.log("utm_email session cookie set:", userEmail);
+          } else {
+            console.log("No logged-in user found, cookie not set.");
+          }
+        });
+        klaviyo.push(['identify', {
+          'email' : '{{ customer.email }}'
+        }]);    
+      </script>
+    {% endif %}    
 
     <script>
       KlaviyoSubscribe.attachToForms('.signupform', {
@@ -659,8 +511,7 @@
             cartRemoveButtons.forEach((cartRemoveButton, index) => {
               const removeLink = cartRemoveButton.querySelector('a');
               if (removeLink) {
-                removeLink.id = `remove-link-${index}`;
-                console.log('ID added:', removeLink.id);
+                removeLink.id = `remove-link-${index}`;                
               }
             });
           }
@@ -696,5 +547,15 @@
         });
       </script>
     {%- endunless -%}
+
+    {% comment %}
+      AccessiBe Widget
+    {% endcomment %}
+    <script> (function(){ var s = document.createElement('script'); var h = document.querySelector('head') || document.body; s.src = 'https://acsbapp.com/apps/app/dist/js/app.js'; s.async = true; s.onload = function(){ acsbJS.init(); }; h.appendChild(s); })(); </script>
+
+    {% render 'klaviyo-custom-metrics' %}
+
+    {{ 'sso.js' | asset_url | script_tag | replace: 'src', 'defer src' }}
+
   </body>
 </html>

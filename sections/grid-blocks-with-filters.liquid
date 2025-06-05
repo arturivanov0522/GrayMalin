@@ -274,7 +274,7 @@
 
               {%- liquid
                 assign full_width = '100vw'
-                assign widths = '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
+                assign widths = '375, 550, 750, 1100, 1500, 1780, 2000'
 
                 assign fetch_priority = 'auto'
                 if block.index == 1
@@ -378,7 +378,7 @@
             >
               {%- liquid
                 assign full_width = '100vw'
-                assign widths = '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
+                assign widths = '375, 550, 750, 1100, 1500, 1780, 2000'
 
                 assign fetch_priority = 'auto'
                 if block.index == 1
@@ -400,7 +400,7 @@
                     -%}
                     {{
                       block.settings.image
-                      | image_url: width: block.settings.image.width
+                      | image_url: width: block.settings.image.width, format: 'pjpg'
                       | image_tag:
                         width: section.settings.image.width,
                         height: image_height,

@@ -73,26 +73,32 @@ class CartItems extends HTMLElement {
 
       $('.gift-collapse').on('click', function(){
         const targetsParent = $(this).parent('.gift-note-item-container');
-        // targetsParent.addClass('collapse');
+        const targetDataID = targetsParent.attr('data-item_id');
+        const theTextField = $('#'+targetDataID);
+
         if (!targetsParent.hasClass('collapse')) {
           targetsParent.addClass('collapse');
+          theTextField.show();
         } else {
           targetsParent.removeClass('collapse');
+          theTextField.hide();
         }
       });
 
       $('.gift-note-input').each(function() {
         $(this).keyup(function() {
           var len = $(this).val().length;
+
           if (len >= 500) {
             $(this).val($(this).val().substring(0, 500));
           } else {
-            $(this).siblings('.char-counter').find('span').text(len);
+            $(this).siblings('.counter-note-flex').find('span').text(len);
           }
+
           if ($(this).val() != '' && $(this).val() != 0) {
-            $(this).siblings('.note-button').attr('disabled', false);
+            $(this).siblings('.counter-note-flex').find('.note-button').attr('disabled', false);
           } else {
-            $(this).siblings('.note-button').attr('disabled', true);
+            $(this).siblings('.counter-note-flex').find('.note-button').attr('disabled', true);
           }
         });
       });

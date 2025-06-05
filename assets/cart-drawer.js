@@ -5,6 +5,7 @@ class CartDrawer extends HTMLElement {
     this.addEventListener('keyup', (evt) => evt.code === 'Escape' && this.close());
     this.querySelector('#CartDrawer-Overlay').addEventListener('click', this.close.bind(this));
     this.setHeaderCartIconAccessibility();
+    
   }
 
   setHeaderCartIconAccessibility() {
@@ -45,12 +46,16 @@ class CartDrawer extends HTMLElement {
     );
 
     document.body.classList.add('overflow-hidden');
+    document.querySelector('.quickshop-drawer').classList.remove('active');
   }
 
   close() {
     this.classList.remove('active');
     removeTrapFocus(this.activeElement);
     document.body.classList.remove('overflow-hidden');
+    document.querySelector('.drawer__inner').classList.remove('active');
+    this.closeLeadTimeDrawer();
+    this.hideAllLeadTimeDrawers();
   }
 
   setSummaryAccessibility(cartDrawerNote) {
@@ -107,6 +112,32 @@ class CartDrawer extends HTMLElement {
 
   setActiveElement(element) {
     this.activeElement = element;
+  }
+
+  closeLeadTimeDrawer(){
+    const theLeadTimeDrawer = document.getElementById('leadTimeDrawer');
+    theLeadTimeDrawer.classList.remove('active');
+    this.hideAllLeadTimeDrawers();
+  }
+
+  hideAllLeadTimeDrawers(){
+    const elements = document.querySelectorAll('.lead-time-content');
+
+    // Loop through the NodeList and hide each element
+    elements.forEach(element => {
+        element.style.display = 'none'; // Hides the element
+    });    
+  }
+
+  openLeadTimeDrawer(trigger){
+    const panelID = trigger.srcElement.getAttribute('data-drawer-panel');
+    const thePanel = document.getElementById(panelID);
+    const theLeadTimeDrawer = document.getElementById('leadTimeDrawer');
+    if(thePanel){
+      this.hideAllLeadTimeDrawers();
+      thePanel.style.display = 'block';
+      theLeadTimeDrawer.classList.add('active');
+    }
   }
 }
 

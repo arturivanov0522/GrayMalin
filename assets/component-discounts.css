@@ -1,5 +1,7 @@
 .discounts {
   font-size: 1.2rem;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
 }
 
 .discounts__discount {
@@ -27,4 +29,8 @@
   width: 1.2rem;
   height: 1.2rem;
   margin-right: 0.7rem;
+}
+
+.discounts__discount > span {
+  width: calc(100% - 1.2rem);
 }

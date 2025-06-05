@@ -323,7 +323,6 @@ class FacetFiltersForm extends HTMLElement {
       this.onSubmitForm(forms.join('&'), event);
 
       if(document.querySelector('.active-facets-alternate__button-remove')){
-        console.log('remove');
         document.querySelector('.active-facets-alternate__button-remove').classList.remove('clear-all--active')
       }
     }
@@ -356,14 +355,13 @@ FacetFiltersForm.setListeners();
 class PriceRange extends HTMLElement {
   constructor() {
     super();
-    console.log(this);
     this.querySelectorAll('input').forEach((element) =>
       element.addEventListener('change', this.onRangeChange.bind(this))
     );
     this.setMinAndMaxValues();
   }
 
-  onRangeChange(event) {console.log('adss');
+  onRangeChange(event) {
     this.adjustToValidValues(event.currentTarget);
     this.setMinAndMaxValues();
   }

@@ -170,6 +170,8 @@
 
     var scrollTop = $(window).scrollTop()
 
+    console.log(scrollTop);
+
     var maxScaleFactor = originalFullImageWidth / this._targetImage.width
 
     var viewportHeight = ($(window).height() - Zoom.OFFSET)
