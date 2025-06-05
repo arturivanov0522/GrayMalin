@@ -8,6 +8,18 @@
     "theme_support_url": "https:\/\/support.shopify.com\/"
   },
   {
+    "name": "A/B Framing",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_frame_default_selected",
+        "label": "Frame default select",
+        "info": "Enable to set products with a selected frame by default",
+        "default": false
+      }
+    ]
+  },
+  {
     "name": "Headless Redirect",
     "settings": [
       {
@@ -15,6 +27,40 @@
         "id": "enable_headless_redirect",
         "label": "Enable redirect to Headless?",
         "default": false
+      }
+    ]
+  },
+  {
+    "name": "Announcement Bar (cart)",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_announcement_bar",
+        "label": "Enable announcement bar?",
+        "default": false
+      },
+      {
+        "type": "color",
+        "id": "announcement_bg",
+        "label": "Background color",
+        "default": "#fff"
+      },
+      {
+        "type": "color",
+        "id": "announcement_font_color",
+        "label": "Font color",
+        "default": "#000"
+      },
+      {
+        "type": "text",
+        "id": "announcement_text",
+        "default": "<p>Welcome to our store</p>",
+        "label": "t:sections.announcement-bar.blocks.announcement.settings.text.label"
+      },
+      {
+        "type": "url",
+        "id": "announcement_link",
+        "label": "t:sections.announcement-bar.blocks.announcement.settings.link.label"
       }
     ]
   },
@@ -1649,6 +1695,16 @@
         "info": "t:settings_schema.cart.settings.cart_drawer.collection.info"
       },
       {
+        "type": "text",
+        "id": "related_cart_collection_title",
+        "label": "Related Cart Collection Title",
+      },
+      {
+        "type": "collection",
+        "id": "related_cart_collection",
+        "label": "Related Cart Collection",
+      },
+      { 
         "type": "color_scheme",
         "id": "cart_color_scheme",
         "label": "t:sections.all.colors.label",
@@ -1686,6 +1742,15 @@
       },
       {
         "type": "header",
+        "content": "Rebuy Widget"
+      },
+      {
+        "type": "text",
+        "id": "rebuy_cart_widget",
+        "label": "Rebuy Cart Widget"
+      },
+      {
+        "type": "header",
         "content": "Cart footer"
       },
       {
@@ -1698,6 +1763,109 @@
         "id": "cart_footer_message",
         "label": "Message",
         "default": "Total includes Free Framing Discount."
+      },
+      {
+        "type": "header",
+        "content": "Cart Drawer Lead Times"
+      },
+      {
+        "type": "richtext",
+        "id": "made_to_order_rich",
+        "label": "Made to order"
+      },
+      {
+        "type": "richtext",
+        "id": "custom_order_rich",
+        "label": "Custom order"
+      },
+      {
+        "type": "richtext",
+        "id": "ready_rich",
+        "label": "Ready to shop"
+      }      
+    ]
+  },
+  {
+    "name": "No Frame Discount",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Tag Settings"
+      },
+      {
+        "type": "checkbox",
+        "id": "need_customer_tag",
+        "label": "Need Customer Tag"
+      },
+      {
+        "type": "text",
+        "id": "discount_customer_tag1",
+        "label": "Eligible Customer Tag 1"
+      },
+      {
+        "type": "text",
+        "id": "discount_customer_tag2",
+        "label": "Eligible Customer Tag 2"
+      },
+      {
+        "type": "text",
+        "id": "discount_customer_tag3",
+        "label": "Eligible Customer Tag 3"
+      },
+      {
+        "type": "text",
+        "id": "discount_customer_tag4",
+        "label": "Eligible Customer Tag 4"
+      },
+      {
+        "type": "text",
+        "id": "discount_customer_tag5",
+        "label": "Eligible Customer Tag 5"
+      },
+      {
+        "type": "header",
+        "content": "Frame Option Settings"
+      },
+      {
+        "type": "checkbox",
+        "id": "allow_all_frame",
+        "label": "Allow All Options"
+      },
+      {
+        "type": "checkbox",
+        "id": "allow_black_frame",
+        "label": "Allow Black Option"
+      },
+      {
+        "type": "checkbox",
+        "id": "allow_white_frame",
+        "label": "Allow White Frame"
+      },
+      {
+        "type": "checkbox",
+        "id": "allow_natural_frame",
+        "label": "Allow Natural Frame"
+      },
+      {
+        "type": "checkbox",
+        "id": "allow_blue_frame",
+        "label": "Allow Blue Frame"
+      },
+      {
+        "type": "header",
+        "content": "Allow Editions"
+      },
+      {
+        "type": "checkbox",
+        "id": "allow_standard_editions",
+        "label": "Allow Standard Editions",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "allow_limited_editions",
+        "label": "Allow Limited Editions",
+        "default": true
       }
     ]
   }

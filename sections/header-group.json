@@ -16,8 +16,9 @@
       "blocks": {
         "announcement_UyHyHk": {
           "type": "announcement",
+          "disabled": true,
           "settings": {
-            "text": "<p><strong>SAVE UP TO 35% OFF — LIMITED TIME ONLY</strong></p>",
+            "text": "<p><strong>EXTENDED UNTIL MIDNIGHT: UP TO 30% OFF SITEWIDE</strong></p>",
             "link": "shopify://collections/most-popular"
           }
         },
@@ -31,10 +32,17 @@
         },
         "announcement-bar-0": {
           "type": "announcement",
+          "settings": {
+            "text": "<p>TODAY: 20% OFF FIRST ART PURCHASE</p>",
+            "link": "shopify://collections/explore"
+          }
+        },
+        "announcement_VpLaMe": {
+          "type": "announcement",
           "disabled": true,
           "settings": {
-            "text": "",
-            "link": "https://www.graymalin.com/most-popular"
+            "text": "<p>Welcome to our store</p>",
+            "link": ""
           }
         },
         "announcement_7gWH8j": {
@@ -50,6 +58,7 @@
         "announcement_UyHyHk",
         "announcement_YjYFhP",
         "announcement-bar-0",
+        "announcement_VpLaMe",
         "announcement_7gWH8j"
       ],
       "settings": {
@@ -63,9 +72,9 @@
         "auto_rotate": false,
         "change_slides_speed": 5,
         "enable_country_selector": false,
-        "enable_language_selector": false,
-        "target_datetime": "2024-12-04 08:00:00",
-        "countdown_text": "30% OFF PHOTOGRAPHY ENDS IN"
+        "enable_language_selector": true,
+        "target_datetime": "2025-05-28 06:59:59",
+        "countdown_text": "25% OFF PHOTOGRAPHY EXTENDED"
       }
     },
     "header": {
@@ -76,20 +85,21 @@
           "settings": {
             "menu_title": "Shop",
             "menu": "trending",
-            "image": "shopify://shop_images/Callout_1_643fffbd-8e33-423a-8627-36db6a642893.jpg",
-            "title": "",
-            "link_label": "SHOP NOW",
-            "link": "shopify://collections/most-popular"
+            "image": "shopify://shop_images/The_Longhorn_Neiman_Marcus_Downtown_Dallas_2248a122-4671-4cde-a004-1582a375b509.jpg",
+            "title": "<a href=\"/collections/gray-malin-at-neiman-marcus\" title=\"Gray Malin at Neiman Marcus\">Shop Gray Malin at Neiman Marcus</a>",
+            "link_label": "",
+            "link": "shopify://collections/gray-malin-at-neiman-marcus"
           }
         },
         "column_KV4nwV": {
           "type": "column",
+          "disabled": true,
           "settings": {
             "menu_title": "Photography",
             "menu": "trending",
-            "image": "shopify://shop_images/Callout_1_643fffbd-8e33-423a-8627-36db6a642893.jpg",
+            "image": "shopify://shop_images/F_F_Callout.jpg",
             "title": "",
-            "link_label": "SHOP NOW",
+            "link_label": "",
             "link": "shopify://collections/most-popular"
           }
         },
@@ -146,9 +156,9 @@
         "enable_country_selector": false,
         "enable_language_selector": false,
         "mobile_logo_position": "center",
-        "secondary_announcement_bar_checkbox": true,
+        "secondary_announcement_bar_checkbox": false,
         "secondary_announcement_bar_bg_color": "#e8eef0",
-        "secondary_announcement_bar_text": "FREE SHIPPING + FREE EXCLUSIVE GIFT ON ORDERS OVER $499",
+        "secondary_announcement_bar_text": "FREE SHIPPING TODAY ONLY",
         "secondary_announcement_bar_link": "shopify://collections/most-popular",
         "margin_bottom": 0,
         "padding_top": 0,

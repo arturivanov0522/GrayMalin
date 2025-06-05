@@ -1,0 +1,48 @@
+{% for section in shop.metaobjects['pdp_custom_banner'].values %}
+  {% assign show_section = false %}
+  {% if product.tags contains section.product_tag_to_assign %}
+    {% assign show_section = true %}
+  {% endif %}
+  {% for collection in product.collections %}
+    {% if collection.id == section.collection_to_assign.value.id %}
+      {% assign show_section = true %}
+    {% endif %}
+  {% endfor %}
+  {% if product.id == section.product_to_assign.value.id %}
+    {% assign show_section = true %}
+  {% endif %}
+
+  {% if show_section %}
+  <div class="gray-banner-container">
+      <div class="gray-banner-title-wrapper">
+          <div class="gray-banner-title">
+              {{ section.banner_title }}
+          </div>
+      </div>
+      <div class="gray-banner-image-wrapper">
+          <div class="gray-banner-image">
+            {% if section.video_url == blank %}
+              <img src="{{ section.banner_image |  img_url: 'master'}}">
+            {% else %}
+              <video autoplay="" loop="" muted="" playsinline="" poster="">
+                <source src="{{ section.video_url }}" type="video/mp4">
+              </video>
+            {% endif %}
+          </div>
+      </div>
+      </div></div>
+  </div>
+  {% endif %}
+{% endfor %}
+
+{% schema %}
+    {
+        "name": "Gray Banner",
+        "class": "product product-section",        
+        "presets": [
+          {
+            "name": "Custom Gray Banner",
+          }
+        ],
+    }
+{% endschema %}

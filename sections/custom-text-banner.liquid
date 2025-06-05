@@ -1,0 +1,33 @@
+{%- assign taggy = 'unofficial' -%}
+<div class="text-banner-container">
+  <div class="text-banner-wrapper">
+    {%- if product.metafields['graymalin']['featured_testimonial'] -%}
+      {%- assign featured_testimonial = product.metafields['graymalin']['featured_testimonial'].value -%}
+      {%- if featured_testimonial and featured_testimonial.testimonial -%}
+        {{ featured_testimonial.testimonial | metafield_tag }}
+      {%- endif -%}
+    {%- elsif section.settings.section_text != blank -%}
+      {{ section.settings.section_text }}
+    {%- endif -%}
+  </div>
+</div>
+
+
+{% schema %}
+    {
+        "name": "Text Banner",
+        "class": "product product-section",
+        "settings": [
+            {
+              "type": "richtext",
+              "id": "section_text",
+              "label": "Text"
+            },
+        ],
+        "presets": [
+          {
+            "name": "Custom Text Banner"
+          }
+        ],
+    }
+{% endschema %}

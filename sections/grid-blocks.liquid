@@ -125,7 +125,7 @@
                       {% endcapture %}
                       {{
                         block.settings.image
-                        | image_url: width: 3200
+                        | image_url: width: 2048, format: 'pjpg'
                         | image_tag:
                           widths: '50, 75, 100, 150, 200, 300, 400, 500, 750, 1000, 1250, 1500, 1750, 2000, 2250, 2500, 2750, 3000, 3200',
                           sizes: sizes,
@@ -234,7 +234,7 @@
 
               {%- liquid
                 assign full_width = '100vw'
-                assign widths = '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
+                assign widths = '375, 550, 750, 1100, 1500, 1780, 2000'
 
                 assign fetch_priority = 'auto'
                 if block.index == 1
@@ -263,7 +263,7 @@
                     -%}
                     {{
                       block.settings.image
-                      | image_url: width: block.settings.image.width
+                      | image_url: width: block.settings.image.width, format: 'pjpg'
                       | image_tag:
                         width: section.settings.image.width,
                         height: image_height,
@@ -345,7 +345,7 @@
             >
               {%- liquid
                 assign full_width = '100vw'
-                assign widths = '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
+                assign widths = '375, 550, 750, 1100, 1500, 1780, 2000'
 
                 assign fetch_priority = 'auto'
                 if block.index == 1
@@ -374,7 +374,7 @@
                     -%}
                     {{
                       block.settings.image
-                      | image_url: width: block.settings.image.width
+                      | image_url: width: block.settings.image.width, format: 'pjpg'
                       | image_tag:
                         width: section.settings.image.width,
                         height: image_height,
@@ -392,7 +392,7 @@
                     -%}
                     {{
                       block.settings.collection.image
-                      | image_url: width: block.settings.collection.image.width
+                      | image_url: width: block.settings.collection.image.width, format: 'pjpg'
                       | image_tag:
                         width: section.settings.image.width,
                         height: image_height,

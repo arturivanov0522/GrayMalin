@@ -185,9 +185,9 @@
               </p>
             {%- when 'description' -%}
               {%- if product.description != blank -%}
-                <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
+                <h2 class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
                   {{ product.description }}
-                </div>
+                </h2>
               {%- endif -%}
             {%- when 'sku' -%}
               <p

@@ -1,21 +1,25 @@
 {{ 'component-image-with-text.css' | asset_url | stylesheet_tag }}
 
 {%- style -%}
-  .section-{{ section.id }}-padding {
-      padding-top: {{ 36 | times: 0.75 | round: 0 }}px;
-      padding-bottom: {{ 36 | times: 0.75 | round: 0 }}px;
-  }
-
   .cb-two-column-callout-slider.hide-pag-buttons .flickity-page-dots {
     display: none;
   }
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  .section-{{ section.id }}-padding .callout-list {
+    margin: 0;
+    padding: 0;
+  }
 
   @media screen and (min-width: 750px) {
-      .section-{{ section.id }}-padding {
-          padding-top: 36px;
-          padding-bottom: 36px;
-      }
-  }
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  } 
 {%- endstyle -%}
 
 {%- liquid
@@ -96,34 +100,35 @@
                       </div>
                     {%- endif -%}
 
-                    {%- if block.settings.cta_type == 'button' -%}
-                      {%- if block.settings.button_text != blank -%}
-                        <a
-                          {% if block.settings.button_url == blank %}
-                            role="link" aria-disabled="true"
-                          {% else %}
-                            href="{{ block.settings.button_url }}"
-                          {% endif %}
-                          class="button button--primary"
-                        >
-                          {{ block.settings.button_text | escape }}
-                        </a>
-                      {%- endif -%}
-                    {%- else -%}
-                      {%- if block.settings.button_text != blank -%}
-                        <a
-                          class="link animate-arrow"
-                          {% if block.settings.button_url == blank %}
-                            role="link" aria-disabled="true"
-                          {% else %}
-                            href="{{ block.settings.button_url }}"
-                          {% endif %}
-                        >
-                          {{- block.settings.button_text | escape -}}
-                          <span class="icon-wrap">{% render 'icon-arrow-right-long' %}</span></a
-                        >
-                      {%- endif -%}
+                    {%- if block.settings.button_text != blank -%}
+                      <div class="button-container">
+                        {%- if block.settings.cta_type == 'button' -%}                          
+                          <a
+                            {% if block.settings.button_url == blank %}
+                              role="link" aria-disabled="true"
+                            {% else %}
+                              href="{{ block.settings.button_url }}"
+                            {% endif %}
+                            class="button button--primary"
+                          >
+                            {{ block.settings.button_text | escape }}
+                          </a>
+                        {%- else -%}
+                          <a
+                            class="link animate-arrow"
+                            {% if block.settings.button_url == blank %}
+                              role="link" aria-disabled="true"
+                            {% else %}
+                              href="{{ block.settings.button_url }}"
+                            {% endif %}
+                          >
+                            {{- block.settings.button_text | escape -}}
+                            <span class="icon-wrap">{% render 'icon-arrow-right-long' %}</span></a
+                          >
+                        {%- endif -%}
+                      </div>
                     {%- endif -%}
+
                   </div>
                 </div>
               </div>
