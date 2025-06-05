@@ -34,6 +34,7 @@ slider-component.slider-component-full-width {
   --shadow-padding-top: calc((var(--shadow-vertical-offset) * -1 + var(--shadow-blur-radius)) * var(--shadow-visible));
   --shadow-padding-bottom: calc((var(--shadow-vertical-offset) + var(--shadow-blur-radius)) * var(--shadow-visible));
   scroll-snap-align: start;
+  scroll-snap-align: center;
   flex-shrink: 0;
   padding-bottom: 0;
 }
