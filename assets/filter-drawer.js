@@ -49,6 +49,13 @@ class FilterDrawer extends HTMLElement {
         }
       }
     });
+
+    if(document.querySelector("input#gm-sort-accor-title")) {
+      if(document.querySelector("input#gm-sort-accor-title").checked == false) {
+        document.querySelector("label.gm-sort-accor-title").click();
+      }
+    }
+    
     
 
     trapFocus(
@@ -56,10 +63,10 @@ class FilterDrawer extends HTMLElement {
       this.detailsContainer.querySelector('input:not([type="hidden"])')
     );
 
-    const firstFacetDetail = this.querySelector('.mobile-facets__details');
-    if (firstFacetDetail) {
-      firstFacetDetail.setAttribute('open', '');
-    }
+    // const firstFacetDetail = this.querySelector('.mobile-facets__details');
+    // if (firstFacetDetail) {
+    //   firstFacetDetail.setAttribute('open', '');
+    // }
   }
 
   close(focusToggle = true) {
