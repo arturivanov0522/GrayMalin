@@ -1062,9 +1062,10 @@ class VariantSelects extends HTMLElement {
     });
   }
 
-  onVariantChange() {    
+  onVariantChange() {
     const currentSection = this.dataset.section;
     const antiGlareInput = this.querySelector('.option-glare input');
+    const noFrameInput = this.querySelector('.noframe-input');
     const sizeOptions = this.querySelectorAll('.input-label-wrap.print-size');
     const frameOptions = this.querySelectorAll('.input-label-wrap.frame-style');
     const colorOptions = this.querySelectorAll('.color-swatch');
@@ -1147,8 +1148,30 @@ class VariantSelects extends HTMLElement {
         }
       }, 1000);
     }
-    // End: Manage the Edition Type in the size select dropdown
+    if (this.currentVariant.option1 == "Shadow Box" || this.currentVariant.option1 == "Premium Archival") {
+      if(noFrameInput){
+        noFrameInput.classList.remove('disabled');
+      }
+    }
+    if (this.currentVariant.title.includes('Premium Archival')) {
+      antiGlareInput.removeAttribute('disabled');
+    }
 
+     if (this.currentVariant.option1 == "Mini"){
+      if(!antiGlareInput.checked){
+        antiGlareInput.setAttribute('disabled', 'true');
+      }
+      noFrameInput.classList.add('disabled');
+      sizeOptions.forEach(option => {
+        var input = option.querySelector('input');  
+        if (option.dataset.valueHandle != "Mini") { 
+          if(input){
+            input.classList.add('disabled');
+          } 
+        }
+      });
+    } 
+    // End: Manage the Edition Type in the size select dropdown
     //If Shadow Box Frame is selected disable Anti Glare
     if(this.currentVariant.title.includes('Shadow Box')){
       if(!antiGlareInput.checked){
@@ -1160,7 +1183,23 @@ class VariantSelects extends HTMLElement {
       } else {
         onlyPA.classList.remove('show');
       }
+      sizeOptions.forEach(option => {
+        var input = option.querySelector('input');  
+        if (this.currentVariant.available && option.dataset.valueHandle != "Mini") { 
+          if(input){
+            input.classList.add('disabled');
+          } 
+        }
+      });
     } else {
+      sizeOptions.forEach(option => {
+        var input = option.querySelector('input');  
+        if (this.currentVariant.available && option.dataset.valueHandle != "Mini") { 
+          if(input){
+            input.classList.add('disabled');
+          } 
+        }
+      });
       //antiGlareInput.removeAttribute('disabled');
       if(onlyPA) onlyPA.classList.remove('show');
     }
