@@ -290,6 +290,8 @@
           assign size_value = '42" x 58.5" (x2)'
         when '48" x 72" (x3)'
           assign size_value = '42" x 58.5" (x3)'
+        when '10" x 13.5"' or 'Mini'
+          assign size_value = '10" x 13.5"'
       endcase
     endif
 
@@ -569,6 +571,8 @@
               assign size_value = '42" x 58.5" (x2)'
             when '48" x 72" (x3)'
               assign size_value = '42" x 58.5" (x3)'
+            when '10" x 13.5"' or 'Mini'
+              assign size_value = '10" x 13.5"'
           endcase
         endif
 
@@ -670,6 +674,9 @@
         elsif value contains '36" x 54"' or value contains 'Oversized'
           assign size_class = 'size-oversized'
           assign size_title = 'Oversized'
+        elsif value contains '10" x 13.5"' or value contains 'Mini'
+          assign size_class = 'size-mini'
+          assign size_title = 'Mini'
         endif
 
         if is_private
@@ -841,11 +848,11 @@
           {% if option.selected_value == value %}
             checked
           {% endif %}
-          {% if option_disabled %}
+          {% if option_disabled or value != "Mini" %}
             class="disabled"
           {% endif %}
         >
-        <label for="{{ section_id }}-{{ option.position }}-{{ forloop.index0 }}" class="frame-option">
+        <label for="{{ section_id }}-{{ option.position }}-{{ forloop.index0 }}" class="frame-option" {{ option.selected_value }}>
           {% assign has_second_content = false %}
           {% capture second_row_content %}
             {% assign any_has_edition = true %}
@@ -1102,7 +1109,7 @@
         endif
 
       -%}
-
+        
       <div class="input-label-wrap {{ option_downcased | handleize }}">
         <input
           data-url="{{ url | asset_url }}"
@@ -1115,7 +1122,7 @@
           {% if option.selected_value == value %}
             checked
           {% endif %}
-          class="{% if option_disabled %}disabled{% endif %} {% if option_downcased == 'frame style' and value contains 'No Frame' %}noframe-input{% endif %}"
+          class="{% if option_disabled %}disabled{% endif %} {% if value contains 'No Frame' and option.selected_value == 'Mini' %}disabled{% endif %} {% if option_downcased == 'frame style' and value contains 'No Frame' %}noframe-input{% endif %}"
         >
         <label
           for="{{ section_id }}-{{ option.position }}-{{ forloop.index0 }}"

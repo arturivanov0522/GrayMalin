@@ -196,7 +196,7 @@
 
           <div class="option-glare {% if product_has_3_options %}has-3{% endif %}">
           
-            <div class="input-block">
+            <div class="input-block" {{ option.selected_value }}>
               <input
                 type="checkbox"
                 id="{% if section_id == 'cart-drawer' %}anti-glare-cart-drawer{% else %}anti-glare{% endif %}"
@@ -204,7 +204,7 @@
                 {% if current_is_anti_glare %}
                   checked
                 {% else %}
-                  {% if current_variant.title contains 'No Frame' %}disabled{% endif %}
+                  {% if current_variant.title contains 'No Frame' or current_variant.option1 == 'Mini' %}disabled{% endif %}
                   {%- unless anti_glare_variant %}disabled{% endunless -%}
                 {% endif %}
               >
