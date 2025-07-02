@@ -270,9 +270,9 @@
             class="no-js-hidden button button--primary apply-button"
             type="submit"
           >
-            {{ 'products.facets.apply' | t }}
+            <span>{{ 'products.facets.apply' | t }}</span>
             {%- if collection.products_count -%}
-              &nbsp;<span class="mobile-drawer-filter-result-count">({{ collection.products_count }})</span>
+              <span class="mobile-drawer-filter-result-count">({{ collection.products_count }})</span>
             {%- endif -%}
           </button>
       

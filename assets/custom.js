@@ -1072,6 +1072,9 @@ document.addEventListener("DOMContentLoaded", function() {
       }
     });
   });
+
+  // const pro_cnt = new DOMParser().parseFromString(html, 'text/html').getElementById('ProductGridContainer').getAttribute("data-pro-cnt");
+  // document.querySelector(".mobile-drawer-filter-result-count").innerHTML = "(" + pro_cnt + ")";
 });
 
 window.addEventListener("load", function() {
