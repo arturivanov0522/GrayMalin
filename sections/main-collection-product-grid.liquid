@@ -314,6 +314,7 @@
                 </div>
               {% endif %}
 
+              {%- if section.settings.enable_sorting -%}
               <details-modal class="collection-modal-block sort-modal">
                 <details>
                   <summary
@@ -371,6 +372,7 @@
                   </div>
                 </details>
               </details-modal>
+              {%- endif -%}
             </div>
           </div>
         {%- endif -%}
@@ -379,6 +381,7 @@
       <div
         class="product-grid-container{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
         id="ProductGridContainer"
+        data-pro-cnt="{{ collection.products_count }}"
         {% if settings.animations_reveal_on_scroll %}
           data-cascade
         {% endif %}
