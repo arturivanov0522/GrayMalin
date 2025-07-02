@@ -10,19 +10,28 @@ class FacetFiltersForm extends HTMLElement {
 
     const facetForm = this.querySelector('form');    
     const applyButton = facetForm.querySelectorAll('.apply-button');
-    
     if(applyButton.length === 0) {
       facetForm.addEventListener('input', this.debouncedOnSubmit.bind(this));
     } else {
       applyButton.forEach(button => {
         button.addEventListener('click', (event) => {
-          this.onSubmitHandler(event);
+          this.onSubmitHandler(event, true);
           setTimeout(() => {
             button.closest('.filter-drawer-details').querySelector('.modal__close').click();
           }, 500);
         });
       });
-    }        
+    }    
+    
+    if(facetForm.querySelectorAll('.mobile-facets__checkbox')) {
+      const cbItems = facetForm.querySelectorAll('.mobile-facets__checkbox');
+      cbItems.forEach(cbItem => {
+        cbItem.addEventListener('change', (event) => {
+          console.log("cbItems", cbItem);
+          this.onSubmitHandler(event, false);
+        });
+      });
+    }
 
     const facetWrapper = this.querySelector('#FacetsWrapperDesktop');
     if (facetWrapper) facetWrapper.addEventListener('keyup', onKeyUpEscape);
@@ -303,12 +312,26 @@ class FacetFiltersForm extends HTMLElement {
     FacetFiltersForm.renderPage(searchParams, event);    
   }
 
-  onSubmitHandler(event) {
+  onSubmitHandler(event, flag) {
     event.preventDefault();
     const sortFilterForms = document.querySelectorAll('.facet-filters-form form');    
   
     if (event.srcElement.className === 'mobile-facets__checkbox') {
       const searchParams = this.createSearchParams(event.target.closest('form'));
+      var new_url = location.href;
+      if(searchParams.indexOf("?") != -1) {
+        new_url = location.href.split("?")[0] + searchParams;
+      } else {
+        new_url = new_url + searchParams;
+      }
+      console.log("searchParams", new_url);
+      fetch(new_url)
+      .then((response) => response.text())
+      .then((responseText) => {
+        const html = responseText;
+        const pro_cnt = new DOMParser().parseFromString(html, 'text/html').getElementById('ProductGridContainer').getAttribute("data-pro-cnt");
+        document.querySelector(".mobile-drawer-filter-result-count").innerHTML = "(" + pro_cnt + ")";
+      });     
     } else {
       const forms = [];
       const isMobile = event.target.closest('form').id === 'FacetFiltersFormMobile';
