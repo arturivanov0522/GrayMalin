@@ -1083,8 +1083,6 @@ class VariantSelects extends HTMLElement {
     this.removeErrorMessage();
     this.updateVariantStatuses();
 
-    //console.log('debug variant', this.currentVariant);
-    //console.log('debug this', this);
     this.updateSelectedOptionValue();
 
     //if(!this.currentVariant) return false;
@@ -1166,11 +1164,17 @@ class VariantSelects extends HTMLElement {
         var input = option.querySelector('input');  
         if (option.dataset.valueHandle != "Mini") { 
           if(input){
+            if(input.checked) input.checked = false;
             input.classList.add('disabled');
           } 
+        }else {
+          input.checked = true;
+          option.click();
         }
       });
     } 
+
+    var selectedOptionInput = this.querySelector('.input-label-wrap.print-size input:checked');
     // End: Manage the Edition Type in the size select dropdown
     //If Shadow Box Frame is selected disable Anti Glare
     if(this.currentVariant.title.includes('Shadow Box')){
@@ -1187,17 +1191,32 @@ class VariantSelects extends HTMLElement {
         var input = option.querySelector('input');  
         if (this.currentVariant.available && option.dataset.valueHandle != "Mini") { 
           if(input){
-            input.classList.add('disabled');
+            input.classList.remove('disabled');
           } 
         }
+        if (selectedOptionInput.closest(".print-size").dataset.valueHandle == 'Mini') {
+          selectedOptionInput.checked = false;
+          if(option.dataset.valueHandle == "Small") {
+            input.checked = true;
+            option.click();
+          }
+        }
+        
       });
-    } else {
+    } else if(this.currentVariant.title.includes('Premium Archival')) {
       sizeOptions.forEach(option => {
         var input = option.querySelector('input');  
         if (this.currentVariant.available && option.dataset.valueHandle != "Mini") { 
           if(input){
-            input.classList.add('disabled');
+            input.classList.remove('disabled');
           } 
+        }
+        if (selectedOptionInput.closest(".print-size").dataset.valueHandle == 'Mini') {
+          selectedOptionInput.checked = false;
+          if(option.dataset.valueHandle == "Small") {
+            input.checked = true;
+            option.click();
+          }
         }
       });
       //antiGlareInput.removeAttribute('disabled');
