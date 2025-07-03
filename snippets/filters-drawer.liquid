@@ -39,7 +39,7 @@
 
 
 <div class="mobile-facets__main has-submenu gradient">
-
+  <div class="gm-facets-heading">Filter & Sort</div>
   {% comment %} CUSTOM MENU HERE {% endcomment %}
   {% if settings.filter_menu_text != blank and settings.filter_menu_items.links.size > 0 %}
     <details
@@ -253,15 +253,16 @@
         id="FacetFiltersFormMobile"        
       >    
         {% comment %} Custom filter categories form Theme Settings {% endcomment %}
-        {% render 'filter-category' source: source, filter_label: settings.filter_1_label, filters: settings.filter_1_filters %}
-        {% render 'filter-category' source: source, filter_label: settings.filter_2_label, filters: settings.filter_2_filters %}
-        {% render 'filter-category' source: source, filter_label: settings.filter_3_label, filters: settings.filter_3_filters %}
-        {% render 'filter-category' source: source, filter_label: settings.filter_4_label, filters: settings.filter_4_filters %}
+        {% render 'sort-category' %}
+        {% render 'filter-category' source: source, filter_label: settings.filter_1_label, filters: settings.filter_1_filters, filter_type : "theme" %}
+        {% render 'filter-category' source: source, filter_label: settings.filter_3_label, filters: settings.filter_3_filters, filter_type : "format" %}
+        {% render 'filter-category' source: source, filter_label: settings.filter_2_label, filters: settings.filter_2_filters, filter_type : "color" %}
+        {% render 'filter-category' source: source, filter_label: settings.filter_4_label, filters: settings.filter_4_filters, filter_type : "destinations" %}
 
         <div class="mobile-facets__footer js-mobile-facets__footer fixed-button-footer">
           <facet-remove class="mobile-facets__clear-wrapper clear-all-filters">
             <a href="{{ results.url }}" class="mobile-facets__clear underlined-link">
-              {{- 'products.facets.clear_all' | t -}}
+              Remove filters
             </a>
           </facet-remove>
       
@@ -269,7 +270,10 @@
             class="no-js-hidden button button--primary apply-button"
             type="submit"
           >
-            {{ 'products.facets.apply' | t }}
+            <span>{{ 'products.facets.apply' | t }}</span>
+            {%- if collection.products_count -%}
+              <span class="mobile-drawer-filter-result-count">({{ collection.products_count }})</span>
+            {%- endif -%}
           </button>
       
           <noscript
