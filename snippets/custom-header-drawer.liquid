@@ -23,139 +23,153 @@
             <ul class="menu-drawer__menu has-submenu list-menu" role="list">
               {% if customer and customer.b2b? %}
                 {%- for link in linklists['wholesale-menu'].links -%}
-                  <li>
-                    {%- if link.links != blank -%}
-                      <details id="Details-menu-drawer-menu-item-{{ forloop.index }}">
-                        <summary
-                          id="HeaderDrawer-{{ link.handle }}"
-                          class="menu-drawer__menu-item list-menu__item link link--text focus-inset{% if link.child_active %} menu-drawer__menu-item--active{% endif %}"
-                        >
-                          {{ link.title | escape }}
-                          {% render 'icon-arrow-new' %}
-                          
-                        </summary>
-
-                        <div
-                          id="link-{{ link.handle | escape }}"
-                          class="menu-drawer__submenu has-submenu gradient motion-reduce"
-                          tabindex="-1"
-                        >
-                          <div class="menu-drawer__inner-submenu">
-                            <button
-                              class="menu-drawer__close-button link link--text focus-inset"
-                              aria-expanded="true"
-                            >
-                              {% render 'icon-arrow-new' %}
-                              {{ link.title | escape }}
-                            </button>
-
-                            <ul class="menu-drawer__menu list-menu is-second" role="list" tabindex="-1">
-                              {%- for childlink in link.links -%}
-                                <li>
-                                  <a
-                                    id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}"
-                                    href="{{ childlink.url }}"
-                                    class="{% if childlink.title contains 'ontinued' %}hide{% endif %} menu-drawer__menu-item link link--text list-menu__item focus-inset{% if childlink.current %} menu-drawer__menu-item--active{% endif %}"
-                                    {% if childlink.current %}
-                                      aria-current="page"
-                                    {% endif %}
-                                  >
-                                    {{ childlink.title | remove: 'continued' | escape }}
-                                  </a>
-
-                                  {%- if childlink.links != blank -%}
-                                    <ul
-                                      class="menu-drawer__menu list-menu last-list-menu hidden"
-                                      role="list"
-                                      tabindex="-1"
-                                    >
-                                      {%- for grandchildlink in childlink.links -%}
-                                        <li>
-                                          <a
-                                            id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
-                                            href="{{ grandchildlink.url }}"
-                                            class="{% if grandchildlink.title contains 'abel' %}label{% endif %} last-child-menu mega-menu__link link link--text list-menu__item focus-inset{% if grandchildlink.current %} menu-drawer__menu-item--active{% endif %} {% if grandchildlink.title == 'See More' or grandchildlink.title == 'See All' %} see-more{% endif %}"
-                                            {% if grandchildlink.current %}
-                                              aria-current="page"
-                                            {% endif %}
-                                          >
-                                            {% if grandchildlink.title == 'See All'
-                                              or grandchildlink.title == 'See All'
-                                            -%}
-                                              See All
-                                            {%- else -%}
-                                              {{- grandchildlink.title | remove: 'label' | escape -}}
-                                            {%- endif %}
-                                          </a>
-                                        </li>
-                                      {%- endfor -%}
-                                    </ul>
-                                  {% endif %}
-                                  {% comment %}
-                                    {%- else -%}
-                                      <details id="Details-menu-drawer-{{ link.handle }}-{{ childlink.handle }}">
-                                        <summary
-                                          id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}"
-                                          class="menu-drawer__menu-item link link--text list-menu__item focus-inset"
-                                        >
-                                          {{ childlink.title | escape }}
-                                          {% render 'icon-arrow-new' %}
-                                          
-                                        </summary>
-                                        <div
-                                          id="childlink-{{ childlink.handle | escape }}"
-                                          class="menu-drawer__submenu has-submenu gradient motion-reduce"
-                                        >
-                                          <button
-                                            class="menu-drawer__close-button link link--text focus-inset"
-                                            aria-expanded="true"
-                                          >
-                                            {% render 'icon-arrow-new' %}
-                                            {% comment %} {{ childlink.title | escape }} {% endcomment %}
-                                          </button>
-                                          <ul
-                                            class="menu-drawer__menu list-menu"
-                                            role="list"
-                                            tabindex="-1"
-                                          >
-                                            {%- for grandchildlink in childlink.links -%}
-                                              <li>
-                                                <a
-                                                  id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
-                                                  href="{{ grandchildlink.url }}"
-                                                  class="menu-drawer__menu-item link link--text list-menu__item focus-inset{% if grandchildlink.current %} menu-drawer__menu-item--active{% endif %}"
-                                                  {% if grandchildlink.current %}
-                                                    aria-current="page"
-                                                  {% endif %}
-                                                >
-                                                  {{ grandchildlink.title | escape }}
-                                                </a>
-                                              </li>
-                                            {%- endfor -%}
-                                          </ul>
-                                        </div>
-                                      </details>
-                                    {%- endif -%}
-                                  {% endcomment %}
-                                </li>
-                              {%- endfor -%}
-                            </ul>
-                          </div>
-                        </div>
-                      </details>
-                    {%- else -%}
-                      <a
+                <li>
+                  {%- if link.links != blank -%}
+                    <details id="Details-menu-drawer-menu-item-{{ forloop.index }}">
+                      <summary
                         id="HeaderDrawer-{{ link.handle }}"
-                        href="{{ link.url }}"
-                        class="menu-drawer__menu-item list-menu__item link link--text focus-inset{% if link.current %} menu-drawer__menu-item--active{% endif %}"
-                        {% if link.current %}
-                          aria-current="page"
-                        {% endif %}
+                        class="menu-drawer__menu-item list-menu__item link link--text is-first focus-inset{% if link.child_active %} menu-drawer__menu-item--active{% endif %}"
                       >
                         {{ link.title | escape }}
-                      </a>
-                    {%- endif -%}
-                  </li>
+                        {% render 'icon-arrow-new' %}
+                      </summary>
+                      
+                      <div
+                        id="link-{{ link.handle | escape }}"
+                        class="menu-drawer__submenu has-submenu gradient motion-reduce"
+                        tabindex="-1"
+                      >
+                        <div class="menu-drawer__inner-submenu" js-mobile-submenu>
+                          <button
+                            class="menu-drawer__close-button link link--text focus-inset"
+                            aria-expanded="true"
+                          >
+                            {% render 'icon-arrow-new' %}
+                            {{ link.title | escape }}
+                          </button>
+
+                          <ul class="menu-drawer__menu list-menu is-second" js-mobile-main-content role="list" tabindex="-1">
+                            {%- for childlink in link.links -%}
+                              <li {% if childlink.title contains 'ontinued' %}class="push-up"{% endif %}>
+                                <a
+                                  id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}"
+                                  data-handle="{{ childlink.handle }}"
+                                  href="{{ childlink.url }}"
+                                  class="{% if childlink.title contains 'ontinued' %}hide{% endif %} menu-drawer__menu-item link link--text list-menu__item focus-inset{% if childlink.current %} menu-drawer__menu-item--active{% endif %}"
+                                  {% if childlink.current %}
+                                    aria-current="page"
+                                  {% endif %}
+
+                                  {% if childlink.links.size > 0 %}
+                                    js-childlink-title
+                                  {% endif %}
+                                >
+                                  {{ childlink.title | remove: 'continued' | escape }}
+                                  {% if childlink.links.size > 0 %}
+                                    {% render 'icon-arrow-new' %}
+                                  {% endif %}
+                                </a>
+                              </li>
+                            {%- endfor -%}
+                          </ul>
+
+                          {% for block in section.blocks %}
+                            {% assign blockTitle = block.settings.menu_title | handleize %}
+                            {% assign linkTitle = link.title | handleize %}
+                            {% if block.type == 'image-content' and blockTitle == linkTitle and block.settings.image != blank %}
+                              <div class="mega-menu__content-0__bottom">
+                                <img src="{{ block.settings.image | img_url: 'master' }}" alt="{{ linkTitle }}"/>
+                              </div>
+                            {% endif %}
+                          {% endfor %}
+
+                          {%- comment -%}
+                          {%- for block in section.blocks -%}
+                            {%- case block.type -%}
+                              {%- when 'column' -%}
+                                {%- if link.title == block.settings.menu_title -%}
+                                  {% render 'header-dropdown-image', 
+                                    trend: block.settings.menu,
+                                    image: block.settings.image,
+                                    title: block.settings.title,
+                                    link_label: block.settings.link_label,
+                                    link: block.settings.link
+                                  %}
+                                {%- endif -%}
+                            {%- endcase -%}
+                          {%- endfor -%}
+                          {%- endcomment -%}
+                        </div>
+
+                        <div class="menu-drawer__inner-submenu--last">
+                          {% for childlink in link.links %}
+                            {%- if childlink.links != blank -%}
+                              <div class="menu-drawer__inner-submenu menu-drawer__inner-submenu--last__content hide" js-mobile-menu-last-content data-handle="{{ childlink.handle }}">
+                                <button
+                                  class="menu-drawer__close-button link link--text focus-inset last-back-btn"
+                                  js-mobile-menu-last-back
+                                >
+                                  {% render 'icon-arrow-new' %}
+                                  {{ childlink.title | escape }}
+                                </button>
+
+                                <ul
+                                  class="menu-drawer__menu list-menu last-list-menu"
+                                  role="list"
+                                  tabindex="-1"
+                                >
+                                  {% for block in section.blocks %}
+                                    {% assign cTitle = childlink.title | handleize %}
+                                    {% assign menuTitle = block.settings.menu_title | handleize %}
+                                    {% if block.type == 'menu-item' and cTitle == menuTitle %}
+                                      <img src="{{ block.settings.image | img_url: 'master' }}" alt="{{ menuTitle }}" class="mega-menu__content-child__image"/>
+                                    {% endif %}
+                                  {% endfor %}
+
+                                  {%- for grandchildlink in childlink.links -%}
+                                    <li>
+                                      {% if grandchildlink.title contains '- Header' %}
+                                        <h2>{{ grandchildlink.title | split: ' - Header' | first }}</h2>
+                                      {% else %}
+                                        <a
+                                          id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
+                                          href="{{ grandchildlink.url }}"
+                                          class="{% if grandchildlink.title contains 'abel' %}label{% endif %} last-child-menu mega-menu__link link link--text list-menu__item focus-inset{% if grandchildlink.current %} menu-drawer__menu-item--active{% endif %} {% if grandchildlink.title == 'See More' or grandchildlink.title == 'See All' %} see-more{% endif %}"
+                                          {% if grandchildlink.current %}
+                                            aria-current="page"
+                                          {% endif %}
+                                        >
+                                          {% if grandchildlink.title == 'See All'
+                                            or grandchildlink.title == 'See All'
+                                          -%}
+                                            See All
+                                          {%- else -%}
+                                            {{- grandchildlink.title | remove: 'label' | escape -}}
+                                          {%- endif %}
+                                        </a>
+                                      {% endif %}
+                                    </li>
+                                  {%- endfor -%}
+                                </ul>
+                              </div>
+                            {% endif %}
+                          {% endfor %}
+                        </div>
+                      </div>
+                    </details>
+                  {%- else -%}
+                    <a
+                      id="HeaderDrawer-{{ link.handle }}"
+                      href="{{ link.url }}"
+                      class="menu-drawer__menu-item list-menu__item link link--text focus-inset{% if link.current %} menu-drawer__menu-item--active{% endif %}"
+                      {% if link.current %}
+                        aria-current="page"
+                      {% endif %}
+                    >
+                      {{ link.title | escape }}
+                    </a>
+                  {%- endif -%}
+                </li>
                 {% endfor %}
               {% else %}
                 {%- for link in section.settings.menu.links -%}
