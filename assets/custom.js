@@ -654,9 +654,9 @@
   });
 
     $('header-menu details').on('mouseover', function() {
-        $(this).attr('open', true);
+      $(this).attr('open', true);
     }).on('mouseout', function() {
-        $(this).attr('open', false);
+      $(this).attr('open', false);
     });
 
     // Change mega menu dropdown image on link hover
