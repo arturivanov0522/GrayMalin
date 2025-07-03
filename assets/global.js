@@ -427,7 +427,7 @@ class MenuDrawer extends HTMLElement {
 
   closeMenuDrawer(event, elementToFocus = false) {
     if (event === undefined) return;
-
+    console.log('123123123123')
     this.mainDetailsToggle.classList.remove('menu-opening');
     this.mainDetailsToggle.querySelectorAll('details').forEach((details) => {
       details.removeAttribute('open');
@@ -451,6 +451,7 @@ class MenuDrawer extends HTMLElement {
   }
 
   onCloseButtonClick(event) {
+    if (event.currentTarget.classList.contains('last-back-btn')) return;
     const detailsElement = event.currentTarget.closest('details');
     this.closeSubmenu(detailsElement);
   }
