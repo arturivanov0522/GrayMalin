@@ -50,9 +50,11 @@ class FilterDrawer extends HTMLElement {
       }
     });
 
-    if(document.querySelector("input#gm-sort-accor-title")) {
-      if(document.querySelector("input#gm-sort-accor-title").checked == false) {
-        document.querySelector("label.gm-sort-accor-title").click();
+    if(document.querySelector(".mobile-facets__details[data-filter-type='destinations']")) {
+      const filterItem = document.querySelector(".mobile-facets__details[data-filter-type='destinations']");
+      console.log("dddd", filterItem.getAttribute("open"));
+      if(filterItem.getAttribute("open") == null) {
+        filterItem.querySelector("summary").click();
       }
     }
     
