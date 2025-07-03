@@ -1600,10 +1600,6 @@ html {
 }
 
 .main-product-gallery .slide-wall-preview[data-frame-size="size-large"] .card__inner {
-  width: 36%;
-}
-
-.main-product-gallery .slide-wall-preview[data-frame-size="size-medium"] .card__inner {
   width: 23%;
 }
 
@@ -5998,7 +5994,7 @@ body:has(.variant_picer-container.active) .section-header.shopify-section-group-
   z-index: 3;
 }
 
-.cart-modal-opened .cart-notification .cart-notification__links {
+.cart-modal-opened .cart-notification__links {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -11888,4 +11884,27 @@ h1.slideshow__text  .banner__text {
   #collection-seo-footer {
     padding: 20px 20px 0 20px;
   }
+}
+
+/* Mini frame media filtering */
+.product__media-item.hidden,
+.card__media.hidden,
+.slides-other.hidden,
+.slide-wall-preview.hidden,
+.main_product_card_media.hidden,
+.other.hidden,
+.thumbnail-list__item.hidden,
+.main-thubnails .card__media.hidden,
+.wall_table_preview.hidden {
+  display: none !important;
+}
+
+/* Ensure hidden items don't take up space in flexbox/grid layouts */
+media-gallery .hidden {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
 }

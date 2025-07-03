@@ -78,7 +78,7 @@
   data-desktop-layout="{{ section.settings.gallery_layout }}"
 >
   <!-- Main slider -->
-  <div class="main-product-gallery ">
+  <div class="main-product-gallery custom-cart-gallery">
     {%- if product.images.size > 0 -%}
       {%- unless is_framing -%}
         <!-- Main  slide -->
@@ -269,7 +269,7 @@
 
   <!-- thumbnails -->
   <div class="thumbnails-container">
-    <div class="main-thubnails">
+    <div class="main-thubnails custom-cart-thumbnails">
       {%- if product.images.size > 0 -%}
         {%- unless is_framing -%}
           <!-- Main  thumbnail -->
