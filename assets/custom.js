@@ -286,15 +286,16 @@
         });
     }
 
-    if ($('.main-product-gallery').length > 0) {
+    if ($('.pswp-gallery')) {
         //Product page main slider
-        $('.main-product-gallery').slick({
+        $('.pswp-gallery').slick({
           slidesToShow: 1,
           slidesToScroll: 1,
           arrows: true,
           fade: false,
-          asNavFor: '.main-thubnails',
+          asNavFor: '.pswp-thumbnails',
           dots: true,
+          infinite: false,
           responsive: [
             {
               breakpoint: 767,
@@ -307,23 +308,72 @@
           ]
         });
         //Product page main slider thumbnails
-        $('.main-thubnails').slick({
+        $('.pswp-thumbnails').slick({
           slidesToShow: 7,
           slidesToScroll: 1,
-          asNavFor: '.main-product-gallery',
+          asNavFor: '.pswp-gallery',
           dots: false,
           arrows: false,
-          centerMode : true,
+          // centerMode : true,
+          infinite: false,
           prevArrow: $('.custom-slider-nav.slider-button--prev'),
           nextArrow: $('.custom-slider-nav.slider-button--next'),
           focusOnSelect : true,
         });
 
         if (window.matchMedia("(max-width: 767px)").matches) {
-          $('.main-thubnails').slick('unslick');
+          $('.pswp-thumbnails').slick('unslick');
         }
 
-        $('.main-product-gallery').on('afterChange', function(event, slick, currentSlide){
+        $('.pswp-gallery').on('afterChange', function(event, slick, currentSlide){
+          if(currentSlide != 0){
+            $('#zoom-button').addClass('disable');
+          } else {
+            $('#zoom-button').removeClass('disable');
+          }
+        });
+
+    }
+    if ($('.custom-cart-gallery')) {
+        //Product page main slider
+        $('.custom-cart-gallery').slick({
+          slidesToShow: 1,
+          slidesToScroll: 1,
+          arrows: true,
+          fade: false,
+          asNavFor: '.custom-cart-thumbnails',
+          dots: true,
+          infinite: false,
+          responsive: [
+            {
+              breakpoint: 767,
+              settings: {
+                slidesToShow: 1,
+                dots: true,
+                arrows: false
+              }
+            }
+          ]
+        });
+        //Product page main slider thumbnails
+        $('.custom-cart-thumbnails').slick({
+          slidesToShow: 7,
+          slidesToScroll: 1,
+          asNavFor: '.custom-cart-gallery',
+          dots: false,
+          arrows: false,
+          // centerMode : true,
+          infinite: false,
+          prevArrow: $('.custom-slider-nav.slider-button--prev'),
+          nextArrow: $('.custom-slider-nav.slider-button--next'),
+          focusOnSelect : true,
+        });
+
+        if (window.matchMedia("(max-width: 767px)").matches) {
+          $('.custom-cart-thumbnails').slick('unslick');
+        }
+
+        $('.custom-cart-gallery').on('afterChange', function(event, slick, currentSlide){
           if(currentSlide != 0){
             $('#zoom-button').addClass('disable');
           } else {
