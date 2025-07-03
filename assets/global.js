@@ -1154,37 +1154,8 @@ class VariantSelects extends HTMLElement {
     if (this.currentVariant.title.includes('Premium Archival')) {
       antiGlareInput.removeAttribute('disabled');
     }
-
+    this.onUpdateGallery();
      if (this.currentVariant.option1 == "Mini"){
-
-      var main_slider = $('.product__media-wrapper .main-product-gallery');
-      var main_slick = main_slider.slick('getSlick');
-      var thumbnail_slider = $('.product__media-wrapper .main-thubnails');
-      var thumbnail_slick = thumbnail_slider.slick('getSlick');
-      var mainIndexsToRemove = [];
-      var mainSlidesToRemove = [];
-      var thumbnailIndexsToRemove = [];
-      var thumbnailSlidesToRemove = [];
-      main_slick.$slides.each(function(index, slide) {
-        if ($(slide).find("div[data-alt^='mini_']").length <= 0) {
-          mainIndexsToRemove.push(index);
-          mainSlidesToRemove.push(slide);
-        }
-      });
-      for (var i = mainIndexsToRemove.length - 1; i >= 0; i--) {
-          main_slick.slickRemove(mainIndexsToRemove[i]);
-      }
-      main_slider.slick('refresh');
-      thumbnail_slick.$slides.each(function(index, slide) {
-        if ($(slide).find("div[data-alt^='mini_']").length <= 0) {
-          thumbnailIndexsToRemove.push(index);
-          thumbnailSlidesToRemove.push(slide);
-        }
-      });
-      for (var i = thumbnailIndexsToRemove.length - 1; i >= 0; i--) {
-          thumbnail_slick.slickRemove(thumbnailIndexsToRemove[i]);
-      }
-      thumbnail_slider.slick('refresh')
       if(!antiGlareInput.checked){
         antiGlareInput.setAttribute('disabled', 'true');
       }
@@ -1407,12 +1378,9 @@ class VariantSelects extends HTMLElement {
       });
 
     } else if(this.currentVariant.option1 == 'No Frame'){
-      // If No Frame is the chosen style, force the No Frame Color to also be selected.
       const noFrameColor = this.querySelector('.no-frame-frame');
       noFrameColor.click();
     }
-
-    // If the previously selected Frame Style option was No Frame, default to the white frame color when clicking the next frame style
     
     if (wasPreviouslyNoFrame && this.currentVariant?.option1 !== 'No Frame') {
       whiteFrameOption.click();
@@ -1420,6 +1388,65 @@ class VariantSelects extends HTMLElement {
 
   }
 
+  onUpdateGallery() {
+    var frameStyle = this.currentVariant.option1;
+    var main_slider = $('.product__media-wrapper .main-product-gallery');
+    var thumbnail_slider = $('.product__media-wrapper .main-thubnails');
+    
+    if (!main_slider.length || !thumbnail_slider.length) {
+      return;
+    }
+    
+    if (!main_slider.hasClass('slick-initialized') || !thumbnail_slider.hasClass('slick-initialized')) {
+      return;
+    }
+    
+    var main_slick = main_slider.slick('getSlick');
+    var thumbnail_slick = thumbnail_slider.slick('getSlick');
+    
+    if (!main_slick || !thumbnail_slick) {
+      return;
+    }
+    var currentMainSlideCount = main_slick.slideCount;
+    var currentThumbnailSlideCount = thumbnail_slick.slideCount;
+    
+    for (var i = currentMainSlideCount - 1; i >= 0; i--) {
+      main_slider.slick('slickRemove', i);
+    }
+    
+    for (var i = currentThumbnailSlideCount - 1; i >= 0; i--) {
+      thumbnail_slider.slick('slickRemove', i);
+    }
+    
+    if (frameStyle === "Mini") {
+      window.mainGallerySlides.forEach(function(slide) {
+        if ($(slide).find("div[data-alt^='mini_']").length > 0) {
+          main_slider.slick('slickAdd', slide);
+        }
+      });
+      
+      window.thumbnailGallerySlides.forEach(function(slide) {
+        if ($(slide).find("div[data-alt^='mini_']").length > 0) {
+          thumbnail_slider.slick('slickAdd', slide);
+        }
+      });
+    } else {
+      window.mainGallerySlides.forEach(function(slide) {
+        if ($(slide).find("div[data-alt^='mini_']").length == 0) {
+          main_slider.slick('slickAdd', slide);
+        }
+      });
+      
+      window.thumbnailGallerySlides.forEach(function(slide) {
+        if ($(slide).find("div[data-alt^='mini_']").length == 0) {
+          thumbnail_slider.slick('slickAdd', slide);
+        }
+      });
+    }
+    
+    main_slider.slick('slickGoTo', 0);
+    thumbnail_slider.slick('slickGoTo', 0);
+  }
   updateColorSwatchSelectionAbility() {
     const glareInput = this.querySelector('.option-glare input');
     if(this.currentVariant.option1 == 'No Frame'){
