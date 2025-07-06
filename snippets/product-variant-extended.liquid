@@ -97,8 +97,12 @@
                 {% unless option.name == 'Frame Style' %}
                   <span class="option-title">
                     {% if option.name == 'Frame Color' %}
-                      <span class="option-title-text">{{ first_variant_option2.option2 }}</span>
-                      <span class="only-pa {% if product.selected_or_first_available_variant != 'Premium Archival' and product.selected_or_first_available_variant.option2 contains 'Blue' or product.selected_or_first_available_variant.option2 contains 'Natural' %}show{% endif %}">(Only available in Premium Archival)</span>
+                      {%- assign premium_or_mini = false -%}
+                      {% if product.selected_or_first_available_variant.option1 == 'Premium Archival' or product.selected_or_first_available_variant.option1 == 'Mini' %}
+                        {%- assign premium_or_mini = true -%}
+                      {% endif %}
+                      <span class="option-title-text" data-option1="{{ product.selected_or_first_available_variant.option1 }}">{{ first_variant_option2.option2 }}</span>
+                      <span class="only-pa {% if premium_or_mini != true and product.selected_or_first_available_variant.option2 contains 'Blue' or product.selected_or_first_available_variant.option2 contains 'Natural' %}show{% endif %}">(Only available in Premium Archival)</span>
                     {% elsif option.name == 'Print Size' %}
                       {{ product.selected_or_first_available_variant.option3 }}
                     {% endif %}
