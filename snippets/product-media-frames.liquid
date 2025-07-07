@@ -378,7 +378,18 @@
                 <div class="card card--standard card--media">
                   <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
                     <div class="card__media additional__card_media">
-                      <div class="media media--transparent">
+                      <div class="media media--transparent {% if image.alt == 'mini_1' %}media--hover-effect{% endif %}">
+                        {% if image.alt == 'mini_1' %}
+                          <a
+                            class="zoom-wrap-anchor {% if is_vertical %}vertical-image{% endif %}"
+                            data-pswp-width="{% if is_vertical %}1000{% else %}2000{% endif%}"
+                            data-pswp-height="{% if is_vertical %}1500{% else %}1333{% endif%}"
+                            target="_blank"
+                            href="{{ image | image_url: width: image.width  }}"
+                            data-size="2048x2048"
+                            data-caption="{{ product.title }}"
+                          >
+                        {% endif %}
                         <img
                           srcset="
                             {%- if image.width >= 165 -%}{{ image | image_url: width: 165 }} 165w,{%- endif -%}
@@ -397,6 +408,7 @@
                           width="{{ image.width }}"
                           height="{{ image.height }}"
                         >
+                        {% if image.alt == 'mini_1' %}</a>{% endif %}
                       </div>
                     </div>
                   </div>
