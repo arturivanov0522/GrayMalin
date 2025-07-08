@@ -981,6 +981,10 @@ class VariantSelects extends HTMLElement {
     this.addEventListener('change', this.onVariantChange);        
     this.updateVariantDisplayProperty();
     this.clickOnSizeOption(custom_dropdown, custom_dropdown_triggers, this.onVariantChange);
+    setTimeout(() => {
+      this.onVariantChange();
+    }, 1000);
+    
 
     // Custom select dropdowns
     custom_dropdown_triggers.forEach(dropdownTrigger => {
