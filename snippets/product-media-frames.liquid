@@ -374,7 +374,7 @@
           <!-- Other/additional product images -->
           {%- for image in product.images -%}
             {%- if image.position > limit -%}
-              <div class="other" data-alt="{{ image.alt }}">
+              <div class="other {% if image.alt == 'mini_1' %}mini-first-image{% endif %}" data-alt="{{ image.alt }}">
                 <div class="card card--standard card--media">
                   <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
                     <div class="card__media additional__card_media">
@@ -392,12 +392,12 @@
                         {% endif %}
                         <img
                           srcset="
-                            {%- if image.width >= 165 -%}{{ image | image_url: width: 165 }} 165w,{%- endif -%}
-                            {%- if image.width >= 360 -%}{{ image | image_url: width: 360 }} 360w,{%- endif -%}
-                            {%- if image.width >= 533 -%}{{ image | image_url: width: 533 }} 533w,{%- endif -%}
-                            {%- if image.width >= 720 -%}{{ image | image_url: width: 720 }} 720w,{%- endif -%}
-                            {%- if image.width >= 940 -%}{{ image | image_url: width: 940 }} 940w,{%- endif -%}
-                            {%- if image.width >= 1066 -%}{{ image | image_url: width: 1066 }} 1066w,{%- endif -%}
+                            {%- if image.width >= 165 -%}{{ image | image_url: width: 1200 }} 165w,{%- endif -%}
+                            {%- if image.width >= 360 -%}{{ image | image_url: width: 720 }} 360w,{%- endif -%}
+                            {%- if image.width >= 533 -%}{{ image | image_url: width: 1060 }} 533w,{%- endif -%}
+                            {%- if image.width >= 720 -%}{{ image | image_url: width: 1440 }} 720w,{%- endif -%}
+                            {%- if image.width >= 940 -%}{{ image | image_url: width: 2000 }} 940w,{%- endif -%}
+                            {%- if image.width >= 1066 -%}{{ image | image_url: width: 2066 }} 1066w,{%- endif -%}
                             {{ image | image_url }} {{ image.width }}w
                           "
                           src="{{ image | image_url: width: image.width }}"
