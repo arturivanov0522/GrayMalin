@@ -11909,6 +11909,43 @@ media-gallery .hidden {
   overflow: hidden !important;
 }
 
-.mini-first-image .card__media.additional__card_media {
-  background-size: 50% 50% !important;
+.mini-first-image .zoom-wrap-anchor  {
+  width: 81% !important;
+}
+
+.color-swatch.disabled {
+  pointer-events: none;
+}
+
+
+.cb-product-card .card__media .mini-size-compare .mini-image img {
+  transform: none !important;
+  width: 26% !important;
+  height: auto !important;
+  left: 6% !important;
+  position: absolute;
+  top: 38%;
+}
+
+.cb-product-card .card__media .mini-size-compare .small-image img {
+  transform: none !important;
+  width: 38% !important;
+  height: auto !important;
+  left: 48.8%;
+  top: 32.8%;
+  position: absolute;
+}
+
+.size-compare-wrap {
+  display: flex;
+  align-items: center;
+}
+
+.size-compare-wrap .mini-size-compare {
+  height: min-content !important;
+  position: relative !important;  
+}
+
+.cb-product-card .card__media .size-compare-wrap .mini-size-compare img {
+  transform: none !important;
 }
