@@ -1165,6 +1165,14 @@ class VariantSelects extends HTMLElement {
         antiGlareInput.setAttribute('disabled', 'true');
       }
       noFrameInput.classList.add('disabled');
+
+      colorOptions.forEach(option => {
+        var input = option.querySelector('input');
+        if(input.value != 'White' && input.value != 'Black') {
+          option.classList.add('disabled');
+        }
+      });
+
       sizeOptions.forEach(option => {
           var input = option.querySelector('input');  
           if (option.dataset.valueHandle != "Mini") { 
@@ -1477,6 +1485,7 @@ class VariantSelects extends HTMLElement {
     
     const frameUrl = frameInput.getAttribute('data-url');
     const frameUrlNs = frameInput.getAttribute('data-url-ns');
+    const frameUrlMini = frameInput.getAttribute('data-url-mini');
     
     if (!frameUrl) {
       $('.size-and-more-detail-tab-item-card').find('.size-and-more-img-wrap').css('background-image', 'none');
@@ -1496,8 +1505,9 @@ class VariantSelects extends HTMLElement {
       $('.product-images-zoom-slider .card__media.main_product_card_media:last-child').css('background-image', `url(${frameUrl})`);
       $('.product-images-zoom-slider .card__media.wall_table_preview').css('background-image', `url(${frameUrlNs})`);
       $('.product-images-zoom-slider .card__media.wall_table_preview:last-child').css('background-image', `url(${frameUrl})`);
+      $('.mini-first-image .card__media.additional__card_media').css('background-image', `url(${frameUrl})`);
       
-      $('.main-product-gallery .slick-slide:first-child .card__media').css('background-image', `url(${frameUrl})`);
+      $('.main-product-gallery .slick-slide:first-child .card__media').css('background-image', `url(${frameUrlMini})`);
     } else {
       $('.size-and-more-detail-tab-item-card').find('.size-and-more-img-wrap').css('background-image', `url(${frameUrl})`);
       $('.main-product-gallery div:not(.other) .card__media').css('background-image', `url(${frameUrl})`);

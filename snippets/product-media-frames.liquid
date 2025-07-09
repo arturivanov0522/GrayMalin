@@ -329,6 +329,8 @@
                       {% if arrangement == 'default' %}</a>{% endif %}
                     </div>
                   </div>
+
+                  
                 {%- endfor -%}
               </div>
             </div>
@@ -414,6 +416,33 @@
                   </div>
                 </div>
               </div>
+              {% if image.alt == 'mini_1' %}
+                {% assign image_url = 'mini-size-compare.jpg' | asset_url  %}
+                <div class="other" data-alt="mini_2">
+                <div class="card card--standard card--media">
+                  <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
+                    <div class="card__media additional__card_media">
+                      <div class="media media--transparent mini-size-compare">                        
+                        <img
+                          src="{{image_url}}"
+                          alt="mini_2"
+                          class="motion-reduce"
+                          loading="lazy"
+                          width="{{ image.width }}"
+                          height="{{ image.height }}"
+                        >           
+                        <div class="mini-image">
+                          <img src="{{ image | image_url : width: 400 }}">
+                        </div>  
+                        <div class="small-image">
+                          <img src="{{ image | image_url : width: 800 }}">
+                        </div>           
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              {% endif %}
             {%- endif -%}
           {%- endfor -%}
         {%- endunless -%}
@@ -706,6 +735,36 @@
                     </div>
                   </div>
                 </div>
+                {% if image.alt == 'mini_1' %}
+                  {% assign image_url = 'mini-size-compare.jpg' | asset_url  %}
+                  <div class="slides-other" data-alt="mini_2">
+                    <div class="card card--standard card--media">
+                      <div class="card__inner color-background-1 gradient ">
+                        <div class="card__media">
+                          <div class="media media--transparent size-compare-wrap">                        
+                            <div class="mini-size-compare"> 
+                              <img
+                                src="{{image_url}}"
+                                alt="mini_2"
+                                class="motion-reduce"
+                                loading="lazy"
+                                width="{{ image.width }}"
+                                height="{{ image.height }}"
+                              >           
+                              <div class="mini-image">
+                                <img src="{{ image | image_url : width: 400 }}">
+                              </div>  
+                              <div class="small-image">
+                                <img src="{{ image | image_url : width: 800 }}">
+                              </div>          
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                {% endif %}
               {%- endif -%}
             {%- endfor -%}
           {%- endunless -%}
