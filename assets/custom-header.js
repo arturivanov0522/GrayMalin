@@ -196,6 +196,7 @@ document.addEventListener('DOMContentLoaded', () => {
             document.querySelectorAll('.mega-menu__content-grandchild__header').forEach(header => {
               const regionTitle = header.getAttribute('data-region-title');
               let isExist = false;
+              if (header.parentNode.getAttribute('data-link-handle') !== 'by-destination') return
               content.querySelectorAll('li').forEach(el => {
                 if(el.getAttribute('data-region-title') === regionTitle && !el.classList.contains('hide') && el != header) {
                   isExist = true;
@@ -219,6 +220,10 @@ document.addEventListener('DOMContentLoaded', () => {
               el.classList.remove('hide');
             });
           }
+        });
+
+        document.querySelectorAll('.mega-menu__content-grandchild__header').forEach(header => {
+          header.classList.remove('hide');
         });
       }
   }
