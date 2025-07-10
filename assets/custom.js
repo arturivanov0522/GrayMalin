@@ -663,6 +663,11 @@
 
     $('header-menu details').on('click', function(e) {
       e.preventDefault();
+
+      document.querySelectorAll('header-menu details').forEach(detail => {
+        detail.removeAttribute('open');
+      });
+      
       if (!e.target.classList.contains('mega-menu__content__bg')) {
         $(this).attr('open', true); // open
       }
