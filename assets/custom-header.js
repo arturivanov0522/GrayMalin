@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const menuContent1 = document.querySelectorAll('.mega-menu__content--1');
   const menuContent2 = document.querySelectorAll('.mega-menu__content--2');
-  const closedNav = document.querySelector('[js-navigation-closed]');
+  const closedNavs = document.querySelectorAll('[js-navigation-closed]');
 
   const destinationEls = document.querySelectorAll('.mega-menu__content--1__search');
   const searchInputs = document.querySelectorAll('[js-destination-input]');
@@ -268,14 +268,14 @@ document.addEventListener('DOMContentLoaded', () => {
     })
   });
 
-  if (closedNav) {
+  closedNavs.forEach(closedNav => {
     closedNav.addEventListener('click', () => {
       const parentDetails = closedNav.closest('details');
       if (parentDetails) {
         parentDetails.open = false;
       }
     });
-  }
+  });
 })
 
 function initSlick() {
