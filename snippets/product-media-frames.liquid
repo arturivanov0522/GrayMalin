@@ -373,6 +373,17 @@
             </div>
           {%- endunless -%}
 
+          {% liquid
+            assign is_vertical = false
+            if product.metafields['Photography Data'].Orientation
+              if product.metafields['Photography Data'].Orientation == 'vertical'
+                assign is_vertical = true
+              endif
+            endif
+          %}
+
+          
+
           <!-- Other/additional product images -->
           {%- for image in product.images -%}
             {%- if image.position > limit -%}
@@ -418,11 +429,14 @@
               </div>
               {% if image.alt == 'mini_1' %}
                 {% assign image_url = 'mini-size-compare.jpg' | asset_url  %}
+                {% if is_vertical %}
+                  {% assign image_url = 'mini-size-compare-ver.jpg' | asset_url  %}
+                {% endif %}
                 <div class="other" data-alt="mini_2">
                 <div class="card card--standard card--media">
                   <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
                     <div class="card__media additional__card_media">
-                      <div class="media media--transparent mini-size-compare">                        
+                      <div class="media media--transparent mini-size-compare {% if is_vertical %}vertical{% endif %}">                        
                         <img
                           src="{{image_url}}"
                           alt="mini_2"
@@ -737,12 +751,15 @@
                 </div>
                 {% if image.alt == 'mini_1' %}
                   {% assign image_url = 'mini-size-compare.jpg' | asset_url  %}
+                  {% if is_vertical %}
+                    {% assign image_url = 'mini-size-compare-ver.jpg' | asset_url  %}
+                  {% endif %}
                   <div class="slides-other" data-alt="mini_2">
                     <div class="card card--standard card--media">
                       <div class="card__inner color-background-1 gradient ">
                         <div class="card__media">
                           <div class="media media--transparent size-compare-wrap">                        
-                            <div class="mini-size-compare"> 
+                            <div class="mini-size-compare {% if is_vertical %}vertical{% endif %}"> 
                               <img
                                 src="{{image_url}}"
                                 alt="mini_2"

@@ -1160,7 +1160,7 @@ class VariantSelects extends HTMLElement {
       antiGlareInput.removeAttribute('disabled');
     }
     this.onUpdateGallery();
-     if (this.currentVariant.option1 == "Mini"){
+    if (this.currentVariant.option1 == "Mini"){
       if(!antiGlareInput.checked){
         antiGlareInput.setAttribute('disabled', 'true');
       }
@@ -1168,8 +1168,8 @@ class VariantSelects extends HTMLElement {
 
       colorOptions.forEach(option => {
         var input = option.querySelector('input');
-        if(input.value != 'White' && input.value != 'Black') {
-          option.classList.add('disabled');
+        if(input.value != 'White' && input.value != 'Black') {          
+          input.classList.add('disabled');
         }
       });
 
@@ -1204,7 +1204,8 @@ class VariantSelects extends HTMLElement {
         });
       
       if(onlyPA) onlyPA.classList.remove('show');
-    } 
+    }
+
     // End: Manage the Edition Type in the size select dropdown
     //If Shadow Box Frame is selected disable Anti Glare
     if(this.currentVariant.title.includes('Shadow Box')){
@@ -1252,6 +1253,11 @@ class VariantSelects extends HTMLElement {
         });
       
     } else if(this.currentVariant.title.includes('Premium Archival')) {
+      colorOptions.forEach(option => {
+        var input = option.querySelector('input');
+        option.classList.remove('disabled');
+        input.classList.remove('disabled');
+      });
       sizeOptions.forEach(option => {
           var input = option.querySelector('input');  
           if (option.dataset.valueHandle == "Mini") { 
@@ -1507,7 +1513,7 @@ class VariantSelects extends HTMLElement {
       $('.product-images-zoom-slider .card__media.wall_table_preview:last-child').css('background-image', `url(${frameUrl})`);
       $('.mini-first-image .card__media.additional__card_media').css('background-image', `url(${frameUrl})`);
       
-      $('.main-product-gallery .slick-slide:first-child .card__media').css('background-image', `url(${frameUrlMini})`);
+      $('.main-product-gallery .mini-first-image .card__media').css('background-image', `url(${frameUrlMini})`);
     } else {
       $('.size-and-more-detail-tab-item-card').find('.size-and-more-img-wrap').css('background-image', `url(${frameUrl})`);
       $('.main-product-gallery div:not(.other) .card__media').css('background-image', `url(${frameUrl})`);
