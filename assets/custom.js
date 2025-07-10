@@ -653,10 +653,21 @@
       }
   });
 
-    $('header-menu details').on('mouseover', function() {
-      $(this).attr('open', true);
+    // $('header-menu details').on('mouseover', function() {
+    //   console.log('content')
+    //   $(this).attr('open', true);
+    // }).on('mouseout', function() {
+    //   $(this).attr('open', false);
+    // });
+
+
+    $('header-menu details').on('click', function(e) {
+      e.preventDefault();
+      if (!e.target.classList.contains('mega-menu__content__bg')) {
+        $(this).attr('open', true); // open
+      }
     }).on('mouseout', function() {
-      $(this).attr('open', false);
+      //$(this).attr('open', false);
     });
 
     // Change mega menu dropdown image on link hover
