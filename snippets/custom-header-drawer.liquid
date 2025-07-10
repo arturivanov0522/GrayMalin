@@ -76,9 +76,13 @@
                           {% for block in section.blocks %}
                             {% assign blockTitle = block.settings.menu_title | handleize %}
                             {% assign linkTitle = link.title | handleize %}
-                            {% if block.type == 'image-content' and blockTitle == linkTitle and block.settings.image != blank %}
+                            {% if block.type == 'image-content' and blockTitle == linkTitle %}
                               <div class="mega-menu__content-0__bottom">
-                                <img src="{{ block.settings.image | img_url: 'master' }}" alt="{{ linkTitle }}"/>
+                                {% if block.settings.image != blank %}
+                                  <img src="{{ block.settings.image | img_url: 'master' }}" alt="{{ linkTitle }}"/>  
+                                {% else %}
+                                  <img src="{{ 'blank_image.png' | asset_url }}" alt="{{ linkTitle }}"/>  
+                                {% endif %}
                               </div>
                             {% endif %}
                           {% endfor %}
@@ -122,7 +126,11 @@
                                     {% assign cTitle = childlink.title | handleize %}
                                     {% assign menuTitle = block.settings.menu_title | handleize %}
                                     {% if block.type == 'menu-item' and cTitle == menuTitle %}
-                                      <img src="{{ block.settings.image | img_url: 'master' }}" alt="{{ menuTitle }}" class="mega-menu__content-child__image"/>
+                                      {% if block.settings.image != blank %}
+                                        <img src="{{ block.settings.image | img_url: 'master' }}" alt="{{ menuTitle }}" class="mega-menu__content-child__image"/>
+                                      {% else %}
+                                        <img src="{{ 'blank_image.png' | asset_url }}" alt="{{ menuTitle }}" class="mega-menu__content-child__image"/> 
+                                      {% endif %}
                                     {% endif %}
                                   {% endfor %}
 
@@ -131,21 +139,22 @@
                                       {% if grandchildlink.title contains '- Header' %}
                                         <h2>{{ grandchildlink.title | split: ' - Header' | first }}</h2>
                                       {% else %}
+                                        {% assign view_all = grandchildlink.title | downcase %}
                                         <a
                                           id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
                                           href="{{ grandchildlink.url }}"
-                                          class="{% if grandchildlink.title contains 'abel' %}label{% endif %} last-child-menu mega-menu__link link link--text list-menu__item focus-inset{% if grandchildlink.current %} menu-drawer__menu-item--active{% endif %} {% if grandchildlink.title == 'See More' or grandchildlink.title == 'See All' %} see-more{% endif %}"
+                                          class="{% if grandchildlink.title contains 'abel' %}label{% endif %} last-child-menu mega-menu__link link link--text list-menu__item focus-inset{% if grandchildlink.current %} menu-drawer__menu-item--active{% endif %} {% if view_all == 'view all' %} see-more{% endif %}"
                                           {% if grandchildlink.current %}
                                             aria-current="page"
                                           {% endif %}
                                         >
-                                          {% if grandchildlink.title == 'See All'
-                                            or grandchildlink.title == 'See All'
-                                          -%}
-                                            See All
-                                          {%- else -%}
-                                            {{- grandchildlink.title | remove: 'label' | escape -}}
-                                          {%- endif %}
+                                          {{- grandchildlink.title | remove: 'label' | escape -}}
+
+                                          {% if view_all != 'view all' %}
+                                            <svg width="6" height="10" viewBox="0 0 6 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                              <path d="M1.44444 0.875L5 4.875L1.44444 8.875" stroke="#3E4856" stroke-linecap="round"/>
+                                            </svg>
+                                          {% endif %}
                                         </a>
                                       {% endif %}
                                     </li>
@@ -226,29 +235,16 @@
                             {% for block in section.blocks %}
                               {% assign blockTitle = block.settings.menu_title | handleize %}
                               {% assign linkTitle = link.title | handleize %}
-                              {% if block.type == 'image-content' and blockTitle == linkTitle and block.settings.image != blank %}
+                              {% if block.type == 'image-content' and blockTitle == linkTitle %}
                                 <div class="mega-menu__content-0__bottom">
-                                  <img src="{{ block.settings.image | img_url: 'master' }}" alt="{{ linkTitle }}"/>
+                                  {% if block.settings.image != blank %}
+                                    <img src="{{ block.settings.image | img_url: 'master' }}" alt="{{ linkTitle }}"/>  
+                                  {% else %}
+                                    <img src="{{ 'blank_image.png' | asset_url }}" alt="{{ linkTitle }}"/>  
+                                  {% endif %}
                                 </div>
                               {% endif %}
                             {% endfor %}
-
-                            {%- comment -%}
-                            {%- for block in section.blocks -%}
-                              {%- case block.type -%}
-                                {%- when 'column' -%}
-                                  {%- if link.title == block.settings.menu_title -%}
-                                    {% render 'header-dropdown-image', 
-                                      trend: block.settings.menu,
-                                      image: block.settings.image,
-                                      title: block.settings.title,
-                                      link_label: block.settings.link_label,
-                                      link: block.settings.link
-                                    %}
-                                  {%- endif -%}
-                              {%- endcase -%}
-                            {%- endfor -%}
-                            {%- endcomment -%}
                           </div>
 
                           <div class="menu-drawer__inner-submenu--last">
@@ -264,41 +260,62 @@
                                   </button>
 
                                   <ul
-                                    class="menu-drawer__menu list-menu last-list-menu"
+                                    class="menu-drawer__menu list-menu last-list-menu mega-menu__content-child"
                                     role="list"
                                     tabindex="-1"
+                                    data-link-handle="{{ childlink.handle }}"
                                   >
                                     {% for block in section.blocks %}
                                       {% assign cTitle = childlink.title | handleize %}
                                       {% assign menuTitle = block.settings.menu_title | handleize %}
                                       {% if block.type == 'menu-item' and cTitle == menuTitle %}
-                                        <img src="{{ block.settings.image | img_url: 'master' }}" alt="{{ menuTitle }}" class="mega-menu__content-child__image"/>
+                                        {% if block.settings.image != blank %}
+                                          <img src="{{ block.settings.image | img_url: 'master' }}" alt="{{ menuTitle }}" class="mega-menu__content-child__image"/>
+                                        {% else %}
+                                          <img src="{{ 'blank_image.png' | asset_url }}" alt="{{ menuTitle }}" class="mega-menu__content-child__image"/> 
+                                        {% endif %}
                                       {% endif %}
                                     {% endfor %}
 
+                                    {% if childlink.handle == 'by-destination' %}
+                                      {% render 'nav-search', childlink: childlink %}
+                                    {% endif %}
+
+                                    {% assign regionTitle = '' %}
+
                                     {%- for grandchildlink in childlink.links -%}
-                                      <li>
-                                        {% if grandchildlink.title contains '- Header' %}
+                                      {% if grandchildlink.title contains '- Header' %}
+                                        {% assign regionTitle = grandchildlink.title | split: ' - Header' | first %}
+                                        <li class="mega-menu__content-grandchild__header" {% if regionTitle != '' %} data-region-title="{{ regionTitle }}"{% endif %}>
                                           <h2>{{ grandchildlink.title | split: ' - Header' | first }}</h2>
-                                        {% else %}
+                                        </li>
+                                      {% elsif grandchildlink.title contains '- Label' %}
+                                        {% assign regionTitle = grandchildlink.title | split: ' - Label' | first %}
+                                        <li class="mega-menu__content-grandchild__header" {% if regionTitle != '' %} data-region-title="{{ regionTitle }}"{% endif %}>
+                                          <h2>{{ grandchildlink.title | split: ' - Label' | first }}</h2>
+                                        </li>
+                                      {% else %}
+                                        <li {% if regionTitle != '' %} data-region-title="{{ regionTitle }}"{% endif %}>
+                                          {% assign view_all = grandchildlink.title | downcase %}
                                           <a
                                             id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
                                             href="{{ grandchildlink.url }}"
-                                            class="{% if grandchildlink.title contains 'abel' %}label{% endif %} last-child-menu mega-menu__link link link--text list-menu__item focus-inset{% if grandchildlink.current %} menu-drawer__menu-item--active{% endif %} {% if grandchildlink.title == 'See More' or grandchildlink.title == 'See All' %} see-more{% endif %}"
+                                            class="{% if grandchildlink.title contains 'abel' %}label{% endif %} last-child-menu mega-menu__link link link--text list-menu__item focus-inset{% if grandchildlink.current %} menu-drawer__menu-item--active{% endif %} {% if view_all == 'view all' %} see-more{% endif %}"
                                             {% if grandchildlink.current %}
                                               aria-current="page"
                                             {% endif %}
+
+                                            data-link-title="{{ grandchildlink.title }}"
                                           >
-                                            {% if grandchildlink.title == 'See All'
-                                              or grandchildlink.title == 'See All'
-                                            -%}
-                                              See All
-                                            {%- else -%}
-                                              {{- grandchildlink.title | remove: 'label' | escape -}}
-                                            {%- endif %}
+                                            {{- grandchildlink.title | remove: 'label' | escape -}}
+                                            {% if view_all != 'view all' %}
+                                              <svg width="6" height="10" viewBox="0 0 6 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M1.44444 0.875L5 4.875L1.44444 8.875" stroke="#3E4856" stroke-linecap="round"/>
+                                              </svg>
+                                            {% endif %}
                                           </a>
-                                        {% endif %}
-                                      </li>
+                                        </li>
+                                      {% endif %}
                                     {%- endfor -%}
                                   </ul>
                                 </div>
@@ -325,7 +342,7 @@
             </ul>
           </nav>          
 
-          <div class="menu-drawer__utility-links">
+          <div class="menu-drawer__utility-links hide">
             <div class="border-top">
               {%- if shop.customer_accounts_enabled -%}
                 <a
