@@ -980,10 +980,10 @@ class VariantSelects extends HTMLElement {
 
     this.addEventListener('change', this.onVariantChange);        
     this.updateVariantDisplayProperty();
-    this.clickOnSizeOption(custom_dropdown, custom_dropdown_triggers, this.onVariantChange);
+    this.clickOnSizeOption(custom_dropdown, custom_dropdown_triggers, this.onVariantChange);    
     setTimeout(() => {
       this.onVariantChange();
-    }, 1000);
+    }, 3000);
     
 
     // Custom select dropdowns
@@ -1410,22 +1410,23 @@ class VariantSelects extends HTMLElement {
   }
 
   onUpdateGallery() {
+   
     var frameStyle = this.currentVariant.option1;
     var main_slider = $('.product__media-wrapper .main-product-gallery');
     var thumbnail_slider = $('.product__media-wrapper .main-thubnails');
     
-    if (!main_slider.length || !thumbnail_slider.length) {
+    if (!main_slider.length) {
       return;
     }
     
-    if (!main_slider.hasClass('slick-initialized') || !thumbnail_slider.hasClass('slick-initialized')) {
+    if (!main_slider.hasClass('slick-initialized')) {
       return;
     }
     
     var main_slick = main_slider.slick('getSlick');
     var thumbnail_slick = thumbnail_slider.slick('getSlick');
     
-    if (!main_slick || !thumbnail_slick) {
+    if (!main_slick) {
       return;
     }
     var currentMainSlideCount = main_slick.slideCount;
@@ -1434,13 +1435,21 @@ class VariantSelects extends HTMLElement {
     for (var i = currentMainSlideCount - 1; i >= 0; i--) {
       main_slider.slick('slickRemove', i);
     }
-    
-    for (var i = currentThumbnailSlideCount - 1; i >= 0; i--) {
-      thumbnail_slider.slick('slickRemove', i);
+
+    if(thumbnail_slick) {
+      for (var i = currentThumbnailSlideCount - 1; i >= 0; i--) {
+        thumbnail_slider.slick('slickRemove', i);
+      }
     }
+
+    const mainGallery = window.mainGallerySlides.map((html) => {
+      let slide = document.createElement('div');
+      slide.innerHTML = html;
+      return slide.firstChild;
+    })
     
     if (frameStyle === "Mini") {
-      window.mainGallerySlides.forEach(function(slide) {
+      mainGallery.forEach(function(slide) {
         if ($(slide).find("div[data-alt^='mini_']").length > 0) {
           main_slider.slick('slickAdd', slide);
         }
@@ -1452,7 +1461,7 @@ class VariantSelects extends HTMLElement {
         }
       });
     } else {
-      window.mainGallerySlides.forEach(function(slide) {
+      mainGallery.forEach(function(slide) {
         if ($(slide).find("div[data-alt^='mini_']").length == 0) {
           main_slider.slick('slickAdd', slide);
         }
