@@ -1476,9 +1476,28 @@ class VariantSelects extends HTMLElement {
         }
       });
     }
+
+    
     
     main_slider.slick('slickGoTo', 0);
     thumbnail_slider.slick('slickGoTo', 0);
+    const lightbox = new PhotoSwipeLightbox({
+      gallery: '#zoom-gallery .zoom-wrap-anchor',
+      bgOpacity: 1,
+      paddingFn: (viewportSize, itemData, index) => {
+        return {
+          top: viewportSize.x < 900 ? 0 : 0,
+          bottom: viewportSize.x < 900 ? 0 : 0,
+          left: viewportSize.x < 900 ? 0 : 0,
+          right: viewportSize.x < 900 ? 0 : 0
+        }
+      },
+      initialZoomLevel: 'fit',
+      secondaryZoomLevel: 'fill',
+      pswpModule: PhotoSwipe,
+      closeSVG: closeSVGString
+    });
+    lightbox.init();
     setTimeout(() => {
       this.reapplyFrameStyling();
     }, 300);
