@@ -7,8 +7,8 @@
         <li>
           {% if link.links.size > 0 %}
             <header-menu>
-              <details id="Details-HeaderMenu-{{ forloop.index }}" class="mega-menu">
-                <summary
+              <div id="Details-HeaderMenu-{{ forloop.index }}" class="mega-menu">
+                <div
                   id="HeaderMenu-{{ link.handle }}"
                   class="header__menu-item list-menu__item link focus-inset"
                 >
@@ -20,7 +20,7 @@
                     <a href="{{ link.url }}">{{- link.title | escape -}}</a>
                   </span>
                   {% render 'icon-caret' %}
-                </summary>
+                </div>
 
                 <div
                   id="MegaMenu-Content-{{ forloop.index }}"
@@ -62,7 +62,7 @@
                     {% endfor %}
                   </ul>
 
-                  <div class="mega-menu__content--1 hide" js-mega-menu-content data-index="1">
+                  <div class="mega-menu__content--1" js-mega-menu-content data-index="1">
                     {% for childlink in link.links %}
                       {% if childlink.links.size > 0 %}
                         {% if childlink.handle == 'by-destination' %}
@@ -132,13 +132,11 @@
                     {% endfor %}
                   </div>
                   
-                  <div class="mega-menu__content--2 hide" js-mega-menu-content data-index="2">
+                  <div class="mega-menu__content--2" js-mega-menu-content data-index="2">
                     
                   </div>
-
-                  <div class="mega-menu__content__bg"></div>
                 </div>
-              </details>
+              </div>
             </header-menu>
           {% else %}
             <a
@@ -166,8 +164,8 @@
         <li>
           {% if link.links.size > 0 %}
             <header-menu>
-              <details id="Details-HeaderMenu-{{ forloop.index }}" class="mega-menu">
-                <summary
+              <div id="Details-HeaderMenu-{{ forloop.index }}" class="mega-menu">
+                <div
                   id="HeaderMenu-{{ link.handle }}"
                   class="header__menu-item list-menu__item link focus-inset"
                 >
@@ -179,7 +177,7 @@
                     <a href="{{ link.url }}">{{- link.title | escape -}}</a>
                   </span>
                   {% render 'icon-caret' %}
-                </summary>
+                </div>
 
                 <div
                   id="MegaMenu-Content-{{ forloop.index }}"
@@ -211,9 +209,6 @@
                       {% assign linkTitle = link.title | handleize %}
                       {% if block.type == 'image-content' and blockTitle == linkTitle %}
                         <div class="mega-menu__content-0__bottom">
-                          {%- comment -%}
-                          <img src="{{ block.settings.image | img_url: 'master' }}" alt="{{ linkTitle }}"/>
-                          {%- endcomment -%}
                           {% if block.settings.image != blank %}
                             <img src="{{ block.settings.image | img_url: 'master' }}" alt="{{ linkTitle }}"/>  
                           {% else %}
@@ -224,7 +219,7 @@
                     {% endfor %}
                   </ul>
 
-                  <div class="mega-menu__content--1 hide" js-mega-menu-content data-index="1">
+                  <div class="mega-menu__content--1" js-mega-menu-content data-index="1">
                     {% for childlink in link.links %}
                       {% if childlink.links.size > 0 %}
                         {% if childlink.handle == 'by-destination' %}
@@ -305,13 +300,11 @@
                     {% endfor %}
                   </div>
                   
-                  <div class="mega-menu__content--2 hide" js-mega-menu-content data-index="2">
+                  <div class="mega-menu__content--2" js-mega-menu-content data-index="2">
                     
                   </div>
-
-                  <div class="mega-menu__content__bg" js-navigation-closed></div>
                 </div>
-              </details>
+              </div>
             </header-menu>
           {% else %}
             <a
@@ -336,3 +329,26 @@
     {% endif %}
   </ul>
 </div>
+
+<div class="mega-menu__content__bg" js-navigation-closed></div>
+{%- comment -%}
+<script id="product-card-metadata" type="application/json">
+  [
+    {% assign items = '' %}
+    {% for collection in collections %}
+      {% for product in collection.products %}
+        {% if product.metafields['Series Data']['Series Name'] != blank %}
+          {% assign item = 
+            '{ 
+              "id": "' | append: product.handle | append: '", 
+              "meta_data": ' | append: product.metafields['Series Data']['Series Name'] | json | append: ' 
+            }'
+          %}
+          {% assign items = items | append: item | append: ',' %}
+        {% endif %}
+      {% endfor %}
+    {% endfor %}
+    {{ items | strip_last: ',' }}
+  ]
+</script>
+{%- endcomment -%}

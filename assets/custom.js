@@ -670,6 +670,11 @@
       
       if (!e.target.classList.contains('mega-menu__content__bg')) {
         $(this).attr('open', true); // open
+        setTimeout(() => {
+          $(this).find('[js-mega-menu-content]').first().addClass('open');
+        }, 300);
+
+        $('[js-navigation-closed]').addClass('active');
       }
     }).on('mouseout', function() {
       //$(this).attr('open', false);
