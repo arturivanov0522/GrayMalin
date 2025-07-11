@@ -313,6 +313,7 @@
             }
           ]
         });
+        window.oldFrameStyle = '';
         var main_gallery_slides = [];
         main_gallery.slick('getSlick').$slides.each(function(index, slide) {
           main_gallery_slides.push(slide.innerHTML);
