@@ -224,6 +224,10 @@
             PRINT_ONLY_DIMENSIONS
           endcomment
           case value
+            when 'Mini (x2)'
+              assign size_value = '10" x 13.5" (x2)'
+            when 'Mini (x3)'
+              assign size_value = '10" x 13.5" (x3)'
             when '11.5" x 17"' or 'Small'
               assign size_value = '14.5” x 20”'
             when '11.5" x 17" (x2)' or 'Small (x2)'
