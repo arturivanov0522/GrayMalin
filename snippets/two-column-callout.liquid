@@ -67,8 +67,8 @@
                     id="ImageWithText--{{ section.id }}"
                     class="image-with-text__content image-with-text__content--middle image-with-text__content--desktop-left image-with-text__content--mobile-left image-with-text__content--adapt content-container{% unless remove_color_classes %} gradient color-background-1{% else %} background-transparent{% endunless %}"
                   >
-                    <div class="{% if block.settings.icon != blank %} image-beside-title {% endif %}">
-                      <div class="title-caption">
+                    <div class="w-full{% if block.settings.icon != blank %} image-beside-title{% endif %}">
+                      <div class="title-caption {{ section.settings.content_alignment }}">
                         {%- if block.settings.eyebrow != blank -%}
                           <p
                             class="image-with-text__text image-with-text__text--caption caption-with-letter-spacing caption-with-letter-spacing--medium caption-with-letter-spacing"
@@ -95,13 +95,13 @@
                     </div>
 
                     {%- if block.settings.body != blank -%}
-                      <div class="image-with-text__text rte body">
+                      <div class="image-with-text__text rte body  {{ section.settings.content_alignment }}">
                         {{ block.settings.body }}
                       </div>
                     {%- endif -%}
 
                     {%- if block.settings.button_text != blank -%}
-                      <div class="button-container">
+                      <div class="button-container {{ section.settings.content_alignment }}">
                         {%- if block.settings.cta_type == 'button' -%}                          
                           <a
                             {% if block.settings.button_url == blank %}
