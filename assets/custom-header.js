@@ -21,11 +21,11 @@ document.addEventListener('DOMContentLoaded', () => {
       });
 
       menuContent1.forEach(content => {
-        content.classList.add('hide');
+        content.classList.remove('open');
       });
 
       menuContent2.forEach(content => {
-        content.classList.add('hide');
+        content.classList.remove('open');
       });
     })
   });
@@ -46,14 +46,14 @@ document.addEventListener('DOMContentLoaded', () => {
       nav.classList.add('active');
 
       menuContent2.forEach(content => {
-        content.classList.add('hide');
+        content.classList.remove('open');
       });
 
       if (nav.classList.contains(hasClass)) {
         menuContents.forEach(content => {
           const menuIdx = content.getAttribute('data-index');
           if (menuIdx === contentIdx) {
-            content.classList.remove('hide');
+            content.classList.add('open');
 
             const childContents = content.querySelectorAll('.mega-menu__content-child');
             childContents.forEach(childContent => {
@@ -107,10 +107,12 @@ document.addEventListener('DOMContentLoaded', () => {
             const image = product.images[0].src;
             const title = product.title;
 
+            const aspect_val = product.images[0].width / product.images[0].height;
+
             productHtml += `
               <div class="product-item" data-title="${title}">
-                <a href="${product.url}">
-                  <img src="${image}" alt="${title}"/>
+                <a href="/products/${product.handle}">
+                  <img src="${image}" alt="${title}" style="aspect-ratio: ${aspect_val}; --width: ${aspect_val > 1 ? '70%': '55%'};"/>
                 </a>
               </div>
             `;
@@ -130,16 +132,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
           const menuContent = item.closest('[js-mega-menu-content]').parentNode.querySelector('.mega-menu__content--2');
           if (menuContent.getAttribute('data-index') == '2') {
-            menuContent.classList.remove('hide');
+            menuContent.classList.add('open');
 
             menuContent.innerHTML = productHtml;
             setTimeout(() => {
               initSlick();
             }, 100);
           }
-          // menuContents.forEach(menuContent => {
-            
-          // });
         } else {
           window.location.href = item.href;
         }
@@ -157,7 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   searchInputs.forEach(input => {
-    input.addEventListener('change', (e) => {
+    input.addEventListener('input', (e) => {
       eventSearch(input);
     });
   });
@@ -180,15 +179,16 @@ document.addEventListener('DOMContentLoaded', () => {
   function eventSearch(input) {
     const childContents = document.querySelectorAll('.mega-menu__content-child');
       const inputVal = input ? input.value.toLowerCase().trim() : '';
-      if (inputVal != '' && inputVal.length > 1) {
+      if (inputVal != '') {
         childContents.forEach(content => {
           if (content.getAttribute('data-link-handle') === 'by-destination') {
             content.querySelectorAll('li').forEach(el => {
               if (!el.classList.contains('mega-menu__content-grandchild__header')) {
                 const text = el.querySelector('a').getAttribute('data-link-title').toLowerCase().trim();
-
                 if (!text.includes(inputVal)) {
                   el.classList.add('hide');
+                } else {
+                  el.classList.remove('hide');
                 }
               }
             });
@@ -273,15 +273,61 @@ document.addEventListener('DOMContentLoaded', () => {
     })
   });
 
+    // desktop menu
+  const dMenus = document.querySelectorAll('.mega-menu');
   closedNavs.forEach(closedNav => {
     closedNav.addEventListener('click', () => {
-      const parentDetails = closedNav.closest('details');
-      if (parentDetails) {
-        parentDetails.open = false;
-      }
+      closedNav.classList.remove('active');
+      document.querySelectorAll('[js-mega-menu-content]').forEach(element => {
+        element.classList.remove('open');
+      });
+
+      dMenus.forEach(menu => {
+        menu.removeAttribute('open');
+      });
     });
   });
+
+  dMenus.forEach(menu => {
+    const summary = menu.querySelector('.header__menu-item');
+    if (summary) {
+      summary.addEventListener('click', (e) => {
+        e.preventDefault();
+        initMenus();
+        summary.classList.add('active');
+        menu.setAttribute('open', true);
+
+        const content = summary.nextElementSibling;
+        if (content) {
+          const elements = content.querySelectorAll('[js-mega-menu-content]');
+          if (elements.length > 0) elements[0].classList.add('open');
+        }
+
+        document.querySelector('[js-navigation-closed]').classList.add('active');
+      });
+    }
+  });
 })
+
+function initMenus() {
+  const dMenus = document.querySelectorAll('.mega-menu');
+  dMenus.forEach(menu => {
+    const summary = menu.querySelector('.header__menu-item');
+    summary.classList.remove('active');
+    menu.removeAttribute('open');
+
+    const content = summary.nextElementSibling;
+    if (content) {
+      const elements = content.querySelectorAll('[js-mega-menu-content]');
+      // if (elements.length > 0) elements[0].classList.add('open');
+      elements.forEach(element => {
+        element.classList.remove('open');
+      });
+    }
+
+    document.querySelector('[js-navigation-closed]').classList.remove('active');
+  });
+}
 
 function initSlick() {
   $('#nav-slick').slick({
