@@ -1455,17 +1455,20 @@ class VariantSelects extends HTMLElement {
         }
       });
       
+      thumbnail_slider.addClass('mini-thumb-slider');
       window.thumbnailGallerySlides.forEach(function(slide) {
         if ($(slide).find("div[data-alt^='mini_']").length > 0) {
           thumbnail_slider.slick('slickAdd', slide);
         }
       });
-    } else {
+    } else {      
       mainGallery.forEach(function(slide) {
         if ($(slide).find("div[data-alt^='mini_']").length == 0) {
           main_slider.slick('slickAdd', slide);
         }
       });
+
+      thumbnail_slider.removeClass('mini-thumb-slider');
       
       window.thumbnailGallerySlides.forEach(function(slide) {
         if ($(slide).find("div[data-alt^='mini_']").length == 0) {

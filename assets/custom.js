@@ -164,7 +164,7 @@
             $('.drawer__upsell-mian-content div:not(.other) .card__media').css('background-image', "url(" +  $('.option-framing #' + $(this).attr('for')).attr('data-url') + ")");
           }
         } else {
-          changeTheFrameImages($(this), 'option-framing');
+          // changeTheFrameImages($(this), 'option-framing');
         }
       }, 50);
     });
