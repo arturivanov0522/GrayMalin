@@ -314,6 +314,7 @@
                 </div>
               {% endif %}
 
+              {%- if section.settings.enable_sorting -%}
               <details-modal class="collection-modal-block sort-modal">
                 <details>
                   <summary
@@ -371,6 +372,7 @@
                   </div>
                 </details>
               </details-modal>
+              {%- endif -%}
             </div>
           </div>
         {%- endif -%}
@@ -379,6 +381,7 @@
       <div
         class="product-grid-container{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
         id="ProductGridContainer"
+        data-pro-cnt="{{ collection.products_count }}"
         {% if settings.animations_reveal_on_scroll %}
           data-cascade
         {% endif %}
@@ -412,6 +415,8 @@
                 data-id="{{ section.id }}"
                 role="list"
               >
+                
+                {% assign already_found_a_first = false %}
                 {%- for product in collection.products -%}
                   {% assign product_loop_index = forloop.index %}
                   {% assign lazy_load = false %}
@@ -549,12 +554,24 @@
                         render 'collection-grid-callout',
                         grid_callout: gc,
                         is_first: is_first,
+                        already_found_a_first: already_found_a_first,
                         classes: 'grid__item',
                         animate: true,
                         reveal: data-cascade style="--animation-order: {{ forloop.index }};"
                       -%}
                       {% break %}
                     {% endif %}
+
+                    {% comment %}
+                      This is here in the event the admin applies a Grid Position value of 1 to more than one instance of a callout on the collection.
+                      Without accounting for this config scenario the grid layout could break a bit.
+                    {% endcomment %}
+                    {% if already_found_a_first == false %}
+                      {% if the_index_position == 1 %}
+                        {% assign already_found_a_first = true %}
+                      {% endif %}
+                    {% endif %}
+
                   {%- endfor -%}
                 {%- endfor -%}
               </ul>

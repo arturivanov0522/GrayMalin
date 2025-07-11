@@ -10,19 +10,28 @@ class FacetFiltersForm extends HTMLElement {
 
     const facetForm = this.querySelector('form');    
     const applyButton = facetForm.querySelectorAll('.apply-button');
-    
     if(applyButton.length === 0) {
       facetForm.addEventListener('input', this.debouncedOnSubmit.bind(this));
     } else {
       applyButton.forEach(button => {
         button.addEventListener('click', (event) => {
-          this.onSubmitHandler(event);
+          this.onSubmitHandler(event, true);
           setTimeout(() => {
             button.closest('.filter-drawer-details').querySelector('.modal__close').click();
           }, 500);
         });
       });
-    }        
+    }    
+    
+    if(facetForm.querySelectorAll('.mobile-facets__checkbox')) {
+      const cbItems = facetForm.querySelectorAll('.mobile-facets__checkbox');
+      cbItems.forEach(cbItem => {
+        cbItem.addEventListener('change', (event) => {
+          console.log("cbItems", cbItem);
+          this.onSubmitHandler(event, false);
+        });
+      });
+    }
 
     const facetWrapper = this.querySelector('#FacetsWrapperDesktop');
     if (facetWrapper) facetWrapper.addEventListener('keyup', onKeyUpEscape);
@@ -47,10 +56,9 @@ class FacetFiltersForm extends HTMLElement {
     // Keep only search-related parameters and remove filter-related ones
     const currentParams = new URLSearchParams(window.location.search);
     const combinedParams = new URLSearchParams(searchParams);
-  
     // Preserve only the non-filter params (e.g., `q`, `type`)
     currentParams.forEach((value, key) => {
-      if (!combinedParams.has(key) && !key.startsWith('filter.')) {
+      if (!combinedParams.has(key) && !key.startsWith('filter.') && !key.startsWith('sort_by')) {
         combinedParams.append(key, value);
       }
     });
@@ -129,6 +137,11 @@ class FacetFiltersForm extends HTMLElement {
     }
     const loadingSpinners = document.querySelectorAll('.facets-container .loading__spinner, facet-filters-form .loading__spinner');
     loadingSpinners.forEach((spinner) => spinner.classList.add('hidden'));
+
+    console.log("html text", new DOMParser().parseFromString(html, 'text/html').getElementById('ProductGridContainer').getAttribute("data-pro-cnt"));
+
+    const pro_cnt = new DOMParser().parseFromString(html, 'text/html').getElementById('ProductGridContainer').getAttribute("data-pro-cnt");
+    document.querySelector(".mobile-drawer-filter-result-count").innerHTML = "(" + pro_cnt + ")";
   }
 
   static renderFilters(html, event, searchParams) {
@@ -270,10 +283,10 @@ class FacetFiltersForm extends HTMLElement {
   static updateURLHash(searchParams) {
     const currentParams = new URLSearchParams(window.location.search);
     const newParams = new URLSearchParams(searchParams);
-  
+
     // Keep non-filter params and merge them with the newParams
     currentParams.forEach((value, key) => {
-      if (!newParams.has(key) && !key.startsWith('filter.')) {
+      if (!newParams.has(key) && !key.startsWith('filter.') && !key.startsWith('sort_by')) {
         newParams.append(key, value);
       }
     });
@@ -299,12 +312,26 @@ class FacetFiltersForm extends HTMLElement {
     FacetFiltersForm.renderPage(searchParams, event);    
   }
 
-  onSubmitHandler(event) {
+  onSubmitHandler(event, flag) {
     event.preventDefault();
     const sortFilterForms = document.querySelectorAll('.facet-filters-form form');    
   
     if (event.srcElement.className === 'mobile-facets__checkbox') {
       const searchParams = this.createSearchParams(event.target.closest('form'));
+      var new_url = location.href;
+      if(searchParams.indexOf("?") != -1) {
+        new_url = location.href.split("?")[0] + searchParams;
+      } else {
+        new_url = new_url + searchParams;
+      }
+      console.log("searchParams", new_url);
+      fetch(new_url)
+      .then((response) => response.text())
+      .then((responseText) => {
+        const html = responseText;
+        const pro_cnt = new DOMParser().parseFromString(html, 'text/html').getElementById('ProductGridContainer').getAttribute("data-pro-cnt");
+        document.querySelector(".mobile-drawer-filter-result-count").innerHTML = "(" + pro_cnt + ")";
+      });     
     } else {
       const forms = [];
       const isMobile = event.target.closest('form').id === 'FacetFiltersFormMobile';
@@ -340,7 +367,12 @@ class FacetFiltersForm extends HTMLElement {
         searchParams.delete(param);
       }
     }
-  
+
+    // Remove sort_by parameter
+    searchParams.delete('sort_by');
+
+    console.log("searchParams after removal is ", window.location.search);
+
     // Render the page with only search params remaining
     FacetFiltersForm.renderPage(searchParams.toString(), event);
   }
@@ -415,7 +447,9 @@ class FacetRemove extends HTMLElement {
     if(this.classList.contains('clear-all-filters')){      
       document.querySelectorAll('.mobile-facets__checkbox').forEach((el) => {        
         el.checked = false;
-        el.closest('label').classList.remove('active');
+        if(el.closest('label')) {
+          el.closest('label').classList.remove('active');
+        }
       });
     }
     
