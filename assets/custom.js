@@ -164,7 +164,7 @@
             $('.drawer__upsell-mian-content div:not(.other) .card__media').css('background-image', "url(" +  $('.option-framing #' + $(this).attr('for')).attr('data-url') + ")");
           }
         } else {
-          changeTheFrameImages($(this), 'option-framing');
+          // changeTheFrameImages($(this), 'option-framing');
         }
       }, 50);
     });
@@ -183,7 +183,7 @@
             $('.drawer__upsell-mian-content div:not(.other) .card__media').css('background-image', "url(" +  $('.option-framing #' + $(this).attr('for')).data('url') + ")");
           }
         } else {
-          changeTheFrameImages($(this), 'option-frame-style');
+          // changeTheFrameImages($(this), 'option-frame-style');
         }
       }, 50);
     });    
@@ -313,9 +313,10 @@
             }
           ]
         });
+        window.oldFrameStyle = '';
         var main_gallery_slides = [];
         main_gallery.slick('getSlick').$slides.each(function(index, slide) {
-          main_gallery_slides.push(slide);
+          main_gallery_slides.push(slide.innerHTML);
         })
         window.mainGallerySlides = main_gallery_slides;
         //Product page main slider thumbnails

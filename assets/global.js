@@ -980,10 +980,10 @@ class VariantSelects extends HTMLElement {
 
     this.addEventListener('change', this.onVariantChange);        
     this.updateVariantDisplayProperty();
-    this.clickOnSizeOption(custom_dropdown, custom_dropdown_triggers, this.onVariantChange);
+    this.clickOnSizeOption(custom_dropdown, custom_dropdown_triggers, this.onVariantChange);    
     setTimeout(() => {
       this.onVariantChange();
-    }, 1000);
+    }, 3000);
     
 
     // Custom select dropdowns
@@ -1160,11 +1160,19 @@ class VariantSelects extends HTMLElement {
       antiGlareInput.removeAttribute('disabled');
     }
     this.onUpdateGallery();
-     if (this.currentVariant.option1 == "Mini"){
+    if (this.currentVariant.option1 == "Mini"){
       if(!antiGlareInput.checked){
         antiGlareInput.setAttribute('disabled', 'true');
       }
       noFrameInput.classList.add('disabled');
+
+      colorOptions.forEach(option => {
+        var input = option.querySelector('input');
+        if(input.value != 'White' && input.value != 'Black') {          
+          input.classList.add('disabled');
+        }
+      });
+
       sizeOptions.forEach(option => {
           var input = option.querySelector('input');  
           if (option.dataset.valueHandle != "Mini") { 
@@ -1196,7 +1204,8 @@ class VariantSelects extends HTMLElement {
         });
       
       if(onlyPA) onlyPA.classList.remove('show');
-    } 
+    }
+
     // End: Manage the Edition Type in the size select dropdown
     //If Shadow Box Frame is selected disable Anti Glare
     if(this.currentVariant.title.includes('Shadow Box')){
@@ -1244,6 +1253,11 @@ class VariantSelects extends HTMLElement {
         });
       
     } else if(this.currentVariant.title.includes('Premium Archival')) {
+      colorOptions.forEach(option => {
+        var input = option.querySelector('input');
+        option.classList.remove('disabled');
+        input.classList.remove('disabled');
+      });
       sizeOptions.forEach(option => {
           var input = option.querySelector('input');  
           if (option.dataset.valueHandle == "Mini") { 
@@ -1396,63 +1410,101 @@ class VariantSelects extends HTMLElement {
   }
 
   onUpdateGallery() {
+   
     var frameStyle = this.currentVariant.option1;
     var main_slider = $('.product__media-wrapper .main-product-gallery');
     var thumbnail_slider = $('.product__media-wrapper .main-thubnails');
     
-    if (!main_slider.length || !thumbnail_slider.length) {
+    if (!main_slider.length) {
       return;
     }
     
-    if (!main_slider.hasClass('slick-initialized') || !thumbnail_slider.hasClass('slick-initialized')) {
+    if (!main_slider.hasClass('slick-initialized')) {
       return;
     }
     
     var main_slick = main_slider.slick('getSlick');
     var thumbnail_slick = thumbnail_slider.slick('getSlick');
     
-    if (!main_slick || !thumbnail_slick) {
+    if (!main_slick) {
       return;
     }
-    var currentMainSlideCount = main_slick.slideCount;
-    var currentThumbnailSlideCount = thumbnail_slick.slideCount;
-    
-    for (var i = currentMainSlideCount - 1; i >= 0; i--) {
-      main_slider.slick('slickRemove', i);
-    }
-    
-    for (var i = currentThumbnailSlideCount - 1; i >= 0; i--) {
-      thumbnail_slider.slick('slickRemove', i);
-    }
-    
-    if (frameStyle === "Mini") {
-      window.mainGallerySlides.forEach(function(slide) {
-        if ($(slide).find("div[data-alt^='mini_']").length > 0) {
-          main_slider.slick('slickAdd', slide);
-        }
-      });
+    if(window.oldFrameStyle != frameStyle) {
+      window.oldFrameStyle = frameStyle;
+      var currentMainSlideCount = main_slick.slideCount;
+      var currentThumbnailSlideCount = thumbnail_slick.slideCount;
       
-      window.thumbnailGallerySlides.forEach(function(slide) {
-        if ($(slide).find("div[data-alt^='mini_']").length > 0) {
-          thumbnail_slider.slick('slickAdd', slide);
+      for (var i = currentMainSlideCount - 1; i >= 0; i--) {
+        main_slider.slick('slickRemove', i);
+      }
+
+      if(thumbnail_slick) {
+        for (var i = currentThumbnailSlideCount - 1; i >= 0; i--) {
+          thumbnail_slider.slick('slickRemove', i);
         }
-      });
-    } else {
-      window.mainGallerySlides.forEach(function(slide) {
-        if ($(slide).find("div[data-alt^='mini_']").length == 0) {
-          main_slider.slick('slickAdd', slide);
-        }
-      });
+      }
+
+      const mainGallery = window.mainGallerySlides.map((html) => {
+        let slide = document.createElement('div');
+        slide.innerHTML = html;
+        return slide.firstChild;
+      })
+
       
-      window.thumbnailGallerySlides.forEach(function(slide) {
-        if ($(slide).find("div[data-alt^='mini_']").length == 0) {
-          thumbnail_slider.slick('slickAdd', slide);
-        }
+      
+      if (frameStyle === "Mini") {
+        mainGallery.forEach(function(slide) {
+          if ($(slide).find("div[data-alt^='mini_']").length > 0) {
+            main_slider.slick('slickAdd', slide);
+          }
+        });
+        
+        thumbnail_slider.addClass('mini-thumb-slider');
+        window.thumbnailGallerySlides.forEach(function(slide) {
+          if ($(slide).find("div[data-alt^='mini_']").length > 0) {
+            thumbnail_slider.slick('slickAdd', slide);
+          }
+        });
+      } else {      
+        mainGallery.forEach(function(slide) {
+          if ($(slide).find("div[data-alt^='mini_']").length == 0) {
+            main_slider.slick('slickAdd', slide);
+          }
+        });
+
+        thumbnail_slider.removeClass('mini-thumb-slider');
+        
+        window.thumbnailGallerySlides.forEach(function(slide) {
+          if ($(slide).find("div[data-alt^='mini_']").length == 0) {
+            thumbnail_slider.slick('slickAdd', slide);
+          }
+        });
+      }
+
+      main_slider.slick('slickGoTo', 0);
+      thumbnail_slider.slick('slickGoTo', 0);
+      const lightbox = new PhotoSwipeLightbox({
+        gallery: '#zoom-gallery .zoom-wrap-anchor',
+        bgOpacity: 1,
+        paddingFn: (viewportSize, itemData, index) => {
+          return {
+            top: viewportSize.x < 900 ? 0 : 0,
+            bottom: viewportSize.x < 900 ? 0 : 0,
+            left: viewportSize.x < 900 ? 0 : 0,
+            right: viewportSize.x < 900 ? 0 : 0
+          }
+        },
+        initialZoomLevel: 'fit',
+        secondaryZoomLevel: 'fill',
+        pswpModule: PhotoSwipe,
+        closeSVG: closeSVGString
       });
+      lightbox.init();
     }
+
     
-    main_slider.slick('slickGoTo', 0);
-    thumbnail_slider.slick('slickGoTo', 0);
+    
+    
     setTimeout(() => {
       this.reapplyFrameStyling();
     }, 300);
@@ -1477,6 +1529,7 @@ class VariantSelects extends HTMLElement {
     
     const frameUrl = frameInput.getAttribute('data-url');
     const frameUrlNs = frameInput.getAttribute('data-url-ns');
+    const frameUrlMini = frameInput.getAttribute('data-url-mini');
     
     if (!frameUrl) {
       $('.size-and-more-detail-tab-item-card').find('.size-and-more-img-wrap').css('background-image', 'none');
@@ -1496,8 +1549,11 @@ class VariantSelects extends HTMLElement {
       $('.product-images-zoom-slider .card__media.main_product_card_media:last-child').css('background-image', `url(${frameUrl})`);
       $('.product-images-zoom-slider .card__media.wall_table_preview').css('background-image', `url(${frameUrlNs})`);
       $('.product-images-zoom-slider .card__media.wall_table_preview:last-child').css('background-image', `url(${frameUrl})`);
+      $('.mini-first-image .card__media.additional__card_media').css('background-image', `url(${frameUrl})`);
       
-      $('.main-product-gallery .slick-slide:first-child .card__media').css('background-image', `url(${frameUrl})`);
+      $('.main-product-gallery .mini-first-image .card__media').css('background-image', `url(${frameUrlMini})`);
+      $('.mini-image .size-compare-frame').css('background-image', `url(${frameUrlMini})`);
+      $('.small-image .size-compare-frame').css('background-image', `url(${frameUrl})`);
     } else {
       $('.size-and-more-detail-tab-item-card').find('.size-and-more-img-wrap').css('background-image', `url(${frameUrl})`);
       $('.main-product-gallery div:not(.other) .card__media').css('background-image', `url(${frameUrl})`);
