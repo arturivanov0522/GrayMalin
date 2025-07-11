@@ -454,12 +454,16 @@
                     >           
                     <div class="mini-image mini-image_{{ limit }}">
                       {% for image in product.images limit: limit %}
-                        <img src="{{ image | image_url : width: 400 }}" class="image_{{ forloop.index }}">
+                        <div class="size-compare-frame image_{{ forloop.index }}">
+                          <img src="{{ image | image_url : width: 400 }}">
+                        </div>
                       {% endfor %}
                     </div>  
                     <div class="small-image small-image_{{ limit }}">
                       {% for image in product.images limit: limit %}
-                        <img src="{{ image | image_url : width: 400 }}" class="image_{{ forloop.index }}">
+                        <div class="size-compare-frame image_{{ forloop.index }}">
+                          <img src="{{ image | image_url : width: 400 }}">
+                        </div>
                       {% endfor %}
                     </div>           
                   </div>
@@ -781,12 +785,16 @@
                         >           
                         <div class="mini-image mini-image_{{ limit }}">
                           {% for image in product.images limit: limit %}
-                            <img src="{{ image | image_url : width: 400 }}" class="image_{{ forloop.index }}">
+                            <div class="size-compare-frame image_{{ forloop.index }}">
+                              <img src="{{ image | image_url : width: 400 }}">
+                            </div>
                           {% endfor %}
                         </div>  
                         <div class="small-image small-image_{{ limit }}">
                           {% for image in product.images limit: limit %}
-                            <img src="{{ image | image_url : width: 400 }}" class="image_{{ forloop.index }}">
+                            <div class="size-compare-frame image_{{ forloop.index }}">
+                              <img src="{{ image | image_url : width: 400 }}">
+                            </div>
                           {% endfor %}
                         </div>        
                       </div>

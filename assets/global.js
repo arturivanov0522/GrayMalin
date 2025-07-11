@@ -1429,75 +1429,82 @@ class VariantSelects extends HTMLElement {
     if (!main_slick) {
       return;
     }
-    var currentMainSlideCount = main_slick.slideCount;
-    var currentThumbnailSlideCount = thumbnail_slick.slideCount;
-    
-    for (var i = currentMainSlideCount - 1; i >= 0; i--) {
-      main_slider.slick('slickRemove', i);
-    }
-
-    if(thumbnail_slick) {
-      for (var i = currentThumbnailSlideCount - 1; i >= 0; i--) {
-        thumbnail_slider.slick('slickRemove', i);
+    if(window.oldFrameStyle != frameStyle) {
+      window.oldFrameStyle = frameStyle;
+      var currentMainSlideCount = main_slick.slideCount;
+      var currentThumbnailSlideCount = thumbnail_slick.slideCount;
+      
+      for (var i = currentMainSlideCount - 1; i >= 0; i--) {
+        main_slider.slick('slickRemove', i);
       }
+
+      if(thumbnail_slick) {
+        for (var i = currentThumbnailSlideCount - 1; i >= 0; i--) {
+          thumbnail_slider.slick('slickRemove', i);
+        }
+      }
+
+      const mainGallery = window.mainGallerySlides.map((html) => {
+        let slide = document.createElement('div');
+        slide.innerHTML = html;
+        return slide.firstChild;
+      })
+
+      
+      
+      if (frameStyle === "Mini") {
+        mainGallery.forEach(function(slide) {
+          if ($(slide).find("div[data-alt^='mini_']").length > 0) {
+            main_slider.slick('slickAdd', slide);
+          }
+        });
+        
+        thumbnail_slider.addClass('mini-thumb-slider');
+        window.thumbnailGallerySlides.forEach(function(slide) {
+          if ($(slide).find("div[data-alt^='mini_']").length > 0) {
+            thumbnail_slider.slick('slickAdd', slide);
+          }
+        });
+      } else {      
+        mainGallery.forEach(function(slide) {
+          if ($(slide).find("div[data-alt^='mini_']").length == 0) {
+            main_slider.slick('slickAdd', slide);
+          }
+        });
+
+        thumbnail_slider.removeClass('mini-thumb-slider');
+        
+        window.thumbnailGallerySlides.forEach(function(slide) {
+          if ($(slide).find("div[data-alt^='mini_']").length == 0) {
+            thumbnail_slider.slick('slickAdd', slide);
+          }
+        });
+      }
+
+      main_slider.slick('slickGoTo', 0);
+      thumbnail_slider.slick('slickGoTo', 0);
+      const lightbox = new PhotoSwipeLightbox({
+        gallery: '#zoom-gallery .zoom-wrap-anchor',
+        bgOpacity: 1,
+        paddingFn: (viewportSize, itemData, index) => {
+          return {
+            top: viewportSize.x < 900 ? 0 : 0,
+            bottom: viewportSize.x < 900 ? 0 : 0,
+            left: viewportSize.x < 900 ? 0 : 0,
+            right: viewportSize.x < 900 ? 0 : 0
+          }
+        },
+        initialZoomLevel: 'fit',
+        secondaryZoomLevel: 'fill',
+        pswpModule: PhotoSwipe,
+        closeSVG: closeSVGString
+      });
+      lightbox.init();
     }
 
-    const mainGallery = window.mainGallerySlides.map((html) => {
-      let slide = document.createElement('div');
-      slide.innerHTML = html;
-      return slide.firstChild;
-    })
-    
-    if (frameStyle === "Mini") {
-      mainGallery.forEach(function(slide) {
-        if ($(slide).find("div[data-alt^='mini_']").length > 0) {
-          main_slider.slick('slickAdd', slide);
-        }
-      });
-      
-      thumbnail_slider.addClass('mini-thumb-slider');
-      window.thumbnailGallerySlides.forEach(function(slide) {
-        if ($(slide).find("div[data-alt^='mini_']").length > 0) {
-          thumbnail_slider.slick('slickAdd', slide);
-        }
-      });
-    } else {      
-      mainGallery.forEach(function(slide) {
-        if ($(slide).find("div[data-alt^='mini_']").length == 0) {
-          main_slider.slick('slickAdd', slide);
-        }
-      });
-
-      thumbnail_slider.removeClass('mini-thumb-slider');
-      
-      window.thumbnailGallerySlides.forEach(function(slide) {
-        if ($(slide).find("div[data-alt^='mini_']").length == 0) {
-          thumbnail_slider.slick('slickAdd', slide);
-        }
-      });
-    }
-
     
     
-    main_slider.slick('slickGoTo', 0);
-    thumbnail_slider.slick('slickGoTo', 0);
-    const lightbox = new PhotoSwipeLightbox({
-      gallery: '#zoom-gallery .zoom-wrap-anchor',
-      bgOpacity: 1,
-      paddingFn: (viewportSize, itemData, index) => {
-        return {
-          top: viewportSize.x < 900 ? 0 : 0,
-          bottom: viewportSize.x < 900 ? 0 : 0,
-          left: viewportSize.x < 900 ? 0 : 0,
-          right: viewportSize.x < 900 ? 0 : 0
-        }
-      },
-      initialZoomLevel: 'fit',
-      secondaryZoomLevel: 'fill',
-      pswpModule: PhotoSwipe,
-      closeSVG: closeSVGString
-    });
-    lightbox.init();
+    
     setTimeout(() => {
       this.reapplyFrameStyling();
     }, 300);
@@ -1545,6 +1552,8 @@ class VariantSelects extends HTMLElement {
       $('.mini-first-image .card__media.additional__card_media').css('background-image', `url(${frameUrl})`);
       
       $('.main-product-gallery .mini-first-image .card__media').css('background-image', `url(${frameUrlMini})`);
+      $('.mini-image .size-compare-frame').css('background-image', `url(${frameUrlMini})`);
+      $('.small-image .size-compare-frame').css('background-image', `url(${frameUrl})`);
     } else {
       $('.size-and-more-detail-tab-item-card').find('.size-and-more-img-wrap').css('background-image', `url(${frameUrl})`);
       $('.main-product-gallery div:not(.other) .card__media').css('background-image', `url(${frameUrl})`);

@@ -11918,101 +11918,140 @@ media-gallery .hidden {
 }
 
 
-.cb-product-card .card__media .mini-size-compare .mini-image img {
+.cb-product-card .card__media .mini-size-compare .mini-image .size-compare-frame {
   transform: none !important;
-  width: 26.1% !important;
+  width: 32.1% !important;
   height: auto !important;
-  left: 6.5% !important;
+  left: 3.5% !important;
   position: absolute;
-  top: 37.6%;
-  aspect-ratio: 1.71;
+  top: 33%;
+  aspect-ratio: 1.5;
   object-fit: cover;
 }
 
-.cb-product-card .card__media .mini-size-compare.vertical .mini-image img {
+.size-compare-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-size: 100% 100%;
+}
+
+.cb-product-card .card__media .mini-size-compare .size-compare-frame img {
+  width: 84% !important;
+  height: 80% !important;
   transform: none !important;
-  width: 16% !important;
-  height: auto !important;
-  left: 16.7% !important;
-  position: absolute;
-  top: 31%;
-  aspect-ratio: .73;
   object-fit: cover;
 }
 
-.cb-product-card .card__media .mini-size-compare .small-image img {
+.cb-product-card .card__media .mini-size-compare.vertical .mini-image .size-compare-frame {
   transform: none !important;
-  width: 41.9% !important;
+  width: 23% !important;
   height: auto !important;
-  left: 48%;
-  top: 29.7%;
+  left: 13.3% !important;
   position: absolute;
-  aspect-ratio: 1.63;
+  top: 26%;
+  aspect-ratio: 0.8;
   object-fit: cover;
 }
 
-.cb-product-card .card__media .mini-size-compare.vertical .small-image img {
-  width: 27.8% !important;
-  left: 53.7%;
-  top: 21%;
-  aspect-ratio: .74;
+.cb-product-card .card__media .mini-size-compare .small-image .size-compare-frame {
+  transform: none !important;
+  width: 48.6% !important;
+  height: auto !important;
+  left: 44.7%;
+  top: 24.7%;
+  position: absolute;
+  aspect-ratio: 1.5;
   object-fit: cover;
 }
 
-.cb-product-card .card__media .mini-size-compare .mini-image_2 img {
-  width: 12.5% !important;
-  aspect-ratio: 0.82;
+.cb-product-card .card__media .mini-size-compare.vertical .small-image .size-compare-frame {
+  width: 34.8% !important;
+  left: 50.2%;
+  top: 16%;
+  aspect-ratio: .785;
+  object-fit: cover;
+}
+
+.cb-product-card .card__media .mini-size-compare.vertical .size-compare-frame img {
+  width: 79% !important;
+  height: 85% !important;
+}
+
+.cb-product-card .card__media .mini-size-compare .mini-image_2 .size-compare-frame {
+  width: 15.5% !important;
+  aspect-ratio: 0.72;
+}
+
+.cb-product-card .card__media .mini-size-compare .mini-image_2 .size-compare-frame img {
+  width: 79% !important;
+  height: 85% !important;
+}
+
+.cb-product-card .card__media .mini-size-compare .mini-image_3 .size-compare-frame img {
+  width: 79% !important;
+  height: 85% !important;
+}
+
+.cb-product-card .card__media .mini-size-compare .small-image_2 .size-compare-frame img {
+  width: 79% !important;
+  height: 85% !important;
+}
+
+.cb-product-card .card__media .mini-size-compare .small-image_3 .size-compare-frame img {
+  width: 79% !important;
+  height: 85% !important;
 }
 
 .cb-product-card .card__media .mini-size-compare .mini-image_2 .image_1 {
-  left: 6.5%!important;
+  left: 3.6%!important;
 }
 
 .cb-product-card .card__media .mini-size-compare .mini-image_2 .image_2 {
   left: 20%!important;
 }
 
-.cb-product-card .card__media .mini-size-compare .small-image_2 img {
-  width: 20% !important;
-  aspect-ratio: 0.78;
+.cb-product-card .card__media .mini-size-compare .small-image_2 .size-compare-frame {
+  width: 23.3% !important;
+  aspect-ratio: 0.72;
 }
 
 .cb-product-card .card__media .mini-size-compare .small-image_2 .image_1 {
-  left: 47.7%!important;
+  left: 44.7%!important;
 }
 
 .cb-product-card .card__media .mini-size-compare .small-image_2 .image_2 {
   left: 70% !important;
 }
 
-.cb-product-card .card__media .mini-size-compare .mini-image_3 img {
-  width: 8.1% !important;
-  aspect-ratio: 0.53;
+.cb-product-card .card__media .mini-size-compare .mini-image_3 .size-compare-frame {
+  width: 10.1% !important;
+  aspect-ratio: 0.48;
 }
 
 .cb-product-card .card__media .mini-size-compare .mini-image_3 .image_1 {
-  left: 6.5%!important;
+  left: 3.7%!important;
 }
 
 .cb-product-card .card__media .mini-size-compare .mini-image_3 .image_2 {
-  left: 15.5%!important;
+  left: 14.5%!important;
 }
 
 .cb-product-card .card__media .mini-size-compare .mini-image_3 .image_3 {
-  left: 24.5%!important;
+  left: 25.5%!important;
 }
 
-.cb-product-card .card__media .mini-size-compare .small-image_3 img {
-  width: 13.4% !important;
-  aspect-ratio: 0.52;
+.cb-product-card .card__media .mini-size-compare .small-image_3 .size-compare-frame {
+  width: 15.4% !important;
+  aspect-ratio: 0.48;
 }
 
 .cb-product-card .card__media .mini-size-compare .small-image_3 .image_2 {
-  left: 62.5% !important;
+  left: 61.5% !important;
 }
 
 .cb-product-card .card__media .mini-size-compare .small-image_3 .image_3 {
-  left: 77%!important;
+  left: 78%!important;
 }
 
 .size-compare-wrap {
