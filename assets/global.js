@@ -1160,6 +1160,7 @@ class VariantSelects extends HTMLElement {
       antiGlareInput.removeAttribute('disabled');
     }
     this.onUpdateGallery();
+    var frameStyle = this.currentVariant.option1;
     if (this.currentVariant.option1 == "Mini"){
       if(!antiGlareInput.checked){
         antiGlareInput.setAttribute('disabled', 'true');
@@ -1232,23 +1233,26 @@ class VariantSelects extends HTMLElement {
             input.parentElement.classList.add('disabled');
           } else if(option.dataset.valueHandle == "Small") {
             if(input && !input.checked) {
-              input.checked = true;
+              
               input.classList.remove('disabled');
               input.parentElement.classList.remove('disabled');
               
               const dropdown_header = document.querySelectorAll('.custom-select-dropdown-header');
               const valueName = option.getAttribute('data-value-handle');
               const valueSize = option.getAttribute('data-value-size');
-              
-              dropdown_header.forEach(header => {
-                const selectHeaderText = header.querySelector('.select-header-text');
-                if(selectHeaderText && valueName && valueSize) {
-                  selectHeaderText.innerHTML = `${valueName}<span class="option-dimensions">${valueSize}</span>`;
-                }
-              });
-              
-              input.dispatchEvent(new Event('change', { bubbles: true }));
-              option.click();
+
+              if(window.oldFrameStyle == 'Mini') {
+                input.checked = true;              
+                dropdown_header.forEach(header => {
+                  const selectHeaderText = header.querySelector('.select-header-text');
+                  if(selectHeaderText && valueName && valueSize) {
+                    selectHeaderText.innerHTML = `${valueName}<span class="option-dimensions">${valueSize}</span>`;
+                  }
+                });
+                
+                input.dispatchEvent(new Event('change', { bubbles: true }));
+                option.click();
+              }
             }
           } else {
             if (this.currentVariant.available && input) { 
@@ -1275,23 +1279,26 @@ class VariantSelects extends HTMLElement {
             input.parentElement.classList.add('disabled');
           } else if(option.dataset.valueHandle == "Small") {
             if(input && !input.checked) {
-              input.checked = true;
+              
               input.classList.remove('disabled');
               input.parentElement.classList.remove('disabled');
               
               const dropdown_header = document.querySelectorAll('.custom-select-dropdown-header');
               const valueName = option.getAttribute('data-value-handle');
               const valueSize = option.getAttribute('data-value-size');
-              
-              dropdown_header.forEach(header => {
-                const selectHeaderText = header.querySelector('.select-header-text');
-                if(selectHeaderText && valueName && valueSize) {
-                  selectHeaderText.innerHTML = `${valueName}<span class="option-dimensions">${valueSize}</span>`;
-                }
-              });
-              
-              input.dispatchEvent(new Event('change', { bubbles: true }));
-              option.click();
+
+              if(window.oldFrameStyle == 'Mini') {
+                input.checked = true;
+                dropdown_header.forEach(header => {
+                  const selectHeaderText = header.querySelector('.select-header-text');
+                  if(selectHeaderText && valueName && valueSize) {
+                    selectHeaderText.innerHTML = `${valueName}<span class="option-dimensions">${valueSize}</span>`;
+                  }
+                });
+                
+                input.dispatchEvent(new Event('change', { bubbles: true }));
+                option.click();
+              }
             }
           } else {
             if (this.currentVariant.available && input) { 
@@ -1417,6 +1424,8 @@ class VariantSelects extends HTMLElement {
       whiteFrameOption.click();
     }
 
+    window.oldFrameStyle = frameStyle;
+
   }
 
   onUpdateGallery() {
@@ -1440,7 +1449,6 @@ class VariantSelects extends HTMLElement {
       return;
     }
     if(window.oldFrameStyle != frameStyle) {
-      window.oldFrameStyle = frameStyle;
       var currentMainSlideCount = main_slick.slideCount;
       var currentThumbnailSlideCount = thumbnail_slick.slideCount;
       
@@ -1850,7 +1858,7 @@ class VariantSelects extends HTMLElement {
         const price = document.getElementById(`price-${this.dataset.section}`);
         if (price) price.classList.remove('hidden');
 
-        const priceVal = html.querySelector('.product-form__submit .cb-current-price').innerHTML;
+        const priceVal = html.querySelector('.product-form__submit .cb-current-price')?.innerHTML;
         //console.log('cdebug priceval', priceVal);
         const priceValDestination = document.querySelector(`[data-section="${this.dataset.section}"]`).querySelector('.cb-current-price');
         
