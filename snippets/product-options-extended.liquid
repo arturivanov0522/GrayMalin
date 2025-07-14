@@ -1121,7 +1121,7 @@
 
       {% assign url_mini = url | prepend: 'mini-' %}
         
-      <div class="input-label-wrap {{ option_downcased | handleize }}">
+      <div class="input-label-wrap {{ option_downcased | handleize }}" {% if value == 'No Frame' %}style="order: 100; padding-top: 20px;"{% endif %}>
         <input
           data-url="{{ url | asset_url }}"
           data-url-ns="{{ url_ns |  asset_url }}"
