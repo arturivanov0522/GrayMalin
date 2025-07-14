@@ -1179,11 +1179,14 @@ class VariantSelects extends HTMLElement {
             if(input){
               if(input.checked) input.checked = false;
               input.classList.add('disabled');
+              
             } 
+            input.parentElement.classList.add('disabled');
           } else {
             if(input && !input.checked) {
               input.checked = true;
               input.classList.remove('disabled');
+              input.parentElement.classList.remove('disabled');
               
               const dropdown_header = document.querySelectorAll('.custom-select-dropdown-header');
               const valueName = option.getAttribute('data-value-handle');
@@ -1220,16 +1223,18 @@ class VariantSelects extends HTMLElement {
         onlyPA.classList.remove('show');
       }
       sizeOptions.forEach(option => {
-          var input = option.querySelector('input');  
+          var input = option.querySelector('input');            
           if (option.dataset.valueHandle == "Mini") { 
             if(input && input.checked){
               input.checked = false;
               input.classList.add('disabled');
             } 
+            input.parentElement.classList.add('disabled');
           } else if(option.dataset.valueHandle == "Small") {
             if(input && !input.checked) {
               input.checked = true;
               input.classList.remove('disabled');
+              input.parentElement.classList.remove('disabled');
               
               const dropdown_header = document.querySelectorAll('.custom-select-dropdown-header');
               const valueName = option.getAttribute('data-value-handle');
@@ -1248,6 +1253,7 @@ class VariantSelects extends HTMLElement {
           } else {
             if (this.currentVariant.available && input) { 
               input.classList.remove('disabled');
+              input.parentElement.classList.remove('disabled');
             }
           }
         });
@@ -1264,11 +1270,14 @@ class VariantSelects extends HTMLElement {
             if(input && input.checked){
               input.checked = false;
               input.classList.add('disabled');
+              
             } 
+            input.parentElement.classList.add('disabled');
           } else if(option.dataset.valueHandle == "Small") {
             if(input && !input.checked) {
               input.checked = true;
               input.classList.remove('disabled');
+              input.parentElement.classList.remove('disabled');
               
               const dropdown_header = document.querySelectorAll('.custom-select-dropdown-header');
               const valueName = option.getAttribute('data-value-handle');
@@ -1287,6 +1296,7 @@ class VariantSelects extends HTMLElement {
           } else {
             if (this.currentVariant.available && input) { 
               input.classList.remove('disabled');
+              input.parentElement.classList.remove('disabled');
             }
           }
         });
