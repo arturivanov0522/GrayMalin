@@ -33,6 +33,29 @@
             "vertical_alignment": "up",
             "transparent_fill": false
           }
+        },
+        "slide_UHNa64": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "eyebrow": "A TREAT FROM US",
+            "eyebrow_size": 15,
+            "heading": "Get a $100 Gift<br> Certificate",
+            "heading_size": 36,
+            "text_color": "#3e4856",
+            "mobile_text_color": "#3e4856",
+            "description": "When your purchase a $250 gift card",
+            "button_text": "SHOP NOW",
+            "button_url": "shopify://products/gray-malin-dogs-book",
+            "button_color": "#2e5c7c",
+            "button_color_hover": "#2e5c7c",
+            "image": "shopify://shop_images/Holiday_Gift_Card_1_-extended_for_banner_1.jpg",
+            "mobile_image": "shopify://shop_images/Holiday_Gift_Card_1_-extended_for_banner_1-1.jpg",
+            "display_mobile_image": true,
+            "alignment": "left",
+            "vertical_alignment": "middle",
+            "transparent_fill": false
+          }
         }
       },
       "block_order": [
@@ -49,7 +72,7 @@
         "heading_size": 60,
         "text_color": "#3e4856",
         "mobile_text_color": "#3e4856",
-        "description": "",
+        "description": "Includes Prints & Products",
         "button_text": "Shop Now",
         "button_url": "shopify://collections/beach",
         "button_color": "#2e5c7c",
@@ -57,6 +80,35 @@
         "alignment": "center",
         "vertical_alignment": "middle",
         "transparent_fill": false
+      }
+    },
+    "featured_collection_EXQF4d": {
+      "type": "featured-collection",
+      "disabled": true,
+      "settings": {
+        "title": "Winter Tent Sale",
+        "heading_size": "h1",
+        "description": "<p>THIS WEEK ONLY</p>",
+        "show_description": false,
+        "description_style": "body",
+        "collection": "winter-tent-sale",
+        "products_to_show": 10,
+        "columns_desktop": 4,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "enable_desktop_slider": true,
+        "color_scheme": "",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "enable_quick_add": false,
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "padding_top": 36,
+        "padding_bottom": 36
       }
     },
     "callout_row_container_k68TJG": {
@@ -96,6 +148,102 @@
         "header": ""
       }
     },
+    "two_column_callout_phUNFg": {
+      "type": "two-column-callout",
+      "blocks": {
+        "image_column_with_text_gWAnYk": {
+          "type": "image_column_with_text",
+          "settings": {
+            "eyebrow": "INTRODUCING",
+            "eyebrow_size": 12,
+            "header": "<p>Orlebar Brown</p><p>Swim Trunks</p>",
+            "heading_size": 34,
+            "image": "shopify://shop_images/OB.jpg",
+            "picture_alignment": false,
+            "body": "<p>Make a splash with this limited collection of three stylish designer swim trunks. Designed to transport you and capture the essence of adventure, leisure, and elegance.</p>",
+            "button_text": "SHOP NOW",
+            "button_url": "shopify://pages/orlebar-brown",
+            "cta_type": "button"
+          }
+        }
+      },
+      "block_order": [
+        "image_column_with_text_gWAnYk"
+      ],
+      "disabled": true,
+      "settings": {
+        "padding_top": 16,
+        "padding_bottom": 16
+      }
+    },
+    "featured_products_list_HGUgXG": {
+      "type": "featured-products-list",
+      "blocks": {
+        "featured_collection_VhmztQ": {
+          "type": "featured_collection",
+          "settings": {
+            "product": "chairlift-pups-aspen",
+            "title": "",
+            "link": ""
+          }
+        },
+        "featured_collection_7mn8t6": {
+          "type": "featured_collection",
+          "settings": {
+            "product": "ocean-beach-waves-san-francisco",
+            "title": "",
+            "link": ""
+          }
+        },
+        "featured_collection_kjn37U": {
+          "type": "featured_collection",
+          "settings": {
+            "product": "pool-day-the-colony-hotel",
+            "title": "",
+            "link": ""
+          }
+        },
+        "featured_collection_Yag7m6": {
+          "type": "featured_collection",
+          "settings": {
+            "product": "i-am-busy-balloons",
+            "title": "",
+            "link": ""
+          }
+        },
+        "featured_collection_rzCF7R": {
+          "type": "featured_collection",
+          "settings": {
+            "product": "beach-bronco-pup-nantucket",
+            "title": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "featured_collection_VhmztQ",
+        "featured_collection_7mn8t6",
+        "featured_collection_kjn37U",
+        "featured_collection_Yag7m6",
+        "featured_collection_rzCF7R"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "<em>Most Loved</em>",
+        "text": "EXPLORE BEST-SELLERS",
+        "button_text": "SHOP NOW",
+        "button_url": "shopify://collections/explore",
+        "heading_size": "h2",
+        "image_ratio": "square",
+        "columns_desktop": 4,
+        "color_scheme": "",
+        "show_view_all": false,
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
     "callout_row_container_eiaiQi": {
       "type": "callout-row-container",
       "blocks": {
@@ -113,7 +261,8 @@
         "callout_kgC6CQ": {
           "type": "callout",
           "settings": {
-            "image": "shopify://shop_images/4_6264c106-7cfd-43d7-ab95-b5a7ec8445bd.jpg",
+            "image": "shopify://shop_images/Shop_Golf.jpg",
+            "mobile_image": "shopify://shop_images/Shop_Golf.jpg",
             "display_mobile_image": true,
             "button_text": "SHOP: FLORIDA BEACHES",
             "cta_type": "text",
@@ -167,7 +316,7 @@
     "two_column_callout_FyB34y": {
       "type": "two-column-callout",
       "blocks": {
-        "image_column_with_text_htqkJL": {
+        "image_column_with_text_VJdtU4": {
           "type": "image_column_with_text",
           "settings": {
             "eyebrow": "SUMMER BY THE SEA",
@@ -184,9 +333,8 @@
         }
       },
       "block_order": [
-        "image_column_with_text_htqkJL"
+        "image_column_with_text_VJdtU4"
       ],
-      "name": "Two Column Callout - Tees",
       "settings": {
         "padding_top": 36,
         "padding_bottom": 36
@@ -223,10 +371,10 @@
           "settings": {
             "image": "shopify://shop_images/Mask_group_38c86b73-aefb-4946-afd9-c6a43ce87c66.jpg",
             "display_mobile_image": false,
-            "button_text": "NEW: NEIMAN MARCUS",
+            "button_text": "SHOP: ITALY",
             "cta_type": "text",
             "title": "",
-            "button_url": "https://graymalin.com/collections/gray-malin-at-neiman-marcus"
+            "button_url": "shopify://collections/italy"
           }
         },
         "callout_4jkdWj": {
@@ -234,10 +382,10 @@
           "settings": {
             "image": "shopify://shop_images/Group_8283.jpg",
             "display_mobile_image": false,
-            "button_text": "NEW: DOGS OF BASEBALL",
+            "button_text": "SHOP: BEACH",
             "cta_type": "text",
             "title": "",
-            "button_url": "https://graymalin.com/collections/dogs-of-baseball"
+            "button_url": "shopify://collections/a-la-plage"
           }
         },
         "callout_JN8Hgy": {
@@ -245,10 +393,10 @@
           "settings": {
             "image": "shopify://shop_images/Mask_group-1_443ca737-9ed6-4661-b458-8976691da82a.jpg",
             "display_mobile_image": false,
-            "button_text": "NEW: DUTCH TULIP FIELDS",
+            "button_text": "SHOP: PRODUCTS",
             "cta_type": "text",
             "title": "",
-            "button_url": "https://graymalin.com/collections/dutch-tulip-fields"
+            "button_url": "https://graymalin.com/collections/products"
           }
         }
       },
@@ -264,12 +412,12 @@
         "header": ""
       }
     },
-    "two_column_callout_MiXUDf": {
-      "type": "two-column-callout",
+    "carousel_M7nzUf": {
+      "type": "carousel",
       "blocks": {
-        "image_column_with_text_z8WJQP": {
-          "type": "image_column_with_text",
-          "name": "FRAMING ONLY",
+        "slide_nhgyTt": {
+          "type": "slide",
+          "disabled": true,
           "settings": {
             "eyebrow": "Discover the",
             "eyebrow_size": 14,
@@ -285,7 +433,7 @@
         }
       },
       "block_order": [
-        "image_column_with_text_z8WJQP"
+        "slide_nhgyTt"
       ],
       "disabled": true,
       "name": "Two Column Callout - Framing",
@@ -305,7 +453,7 @@
         "description_style": "uppercase",
         "collection": "oversized-photography-formats",
         "products_to_show": 4,
-        "columns_desktop": 4,
+        "columns_desktop": 3,
         "full_width": false,
         "show_view_all": true,
         "view_all_style": "solid",
@@ -397,7 +545,10 @@
   },
   "order": [
     "carousel_wE7icV",
+    "featured_collection_EXQF4d",
     "callout_row_container_k68TJG",
+    "two_column_callout_phUNFg",
+    "featured_products_list_HGUgXG",
     "callout_row_container_eiaiQi",
     "video_background_pRkiVT",
     "two_column_callout_FyB34y",
