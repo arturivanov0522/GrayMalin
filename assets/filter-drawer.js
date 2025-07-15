@@ -17,8 +17,8 @@ class FilterDrawer extends HTMLElement {
   open(event) {        
     this.detailsContainer.removeAttribute('hidden');
     this.detailsContainer.classList.add('drawer--active');            
-    document.body.classList.add('overflow-hidden');        
-
+    document.body.classList.add('overflow-hidden');       
+    
     const submenus = this.querySelectorAll('.mobile-facets__list');
 
     submenus.forEach(submenu => {
