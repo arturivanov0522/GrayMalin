@@ -279,13 +279,15 @@ document.addEventListener('DOMContentLoaded', () => {
   closedNavs.forEach(closedNav => {
     closedNav.addEventListener('click', () => {
       closedNav.classList.remove('active');
-      document.querySelectorAll('[js-mega-menu-content]').forEach(element => {
-        element.classList.remove('open');
-      });
+      initMenus();
 
-      dMenus.forEach(menu => {
-        menu.removeAttribute('open');
-      });
+      // document.querySelectorAll('[js-mega-menu-content]').forEach(element => {
+      //   element.classList.remove('open');
+      // });
+
+      // dMenus.forEach(menu => {
+      //   menu.removeAttribute('open');
+      // });
     });
   });
 
