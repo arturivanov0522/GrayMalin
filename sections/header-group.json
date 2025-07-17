@@ -33,8 +33,8 @@
         "announcement-bar-0": {
           "type": "announcement",
           "settings": {
-            "text": "<p>TODAY: 20% OFF FIRST ART PURCHASE</p>",
-            "link": "shopify://collections/explore"
+            "text": "<p>TODAY: 30% OFF ALL PHOTOGRAPHY</p>",
+            "link": "shopify://collections/most-popular"
           }
         },
         "announcement_VpLaMe": {
@@ -73,8 +73,8 @@
         "change_slides_speed": 5,
         "enable_country_selector": false,
         "enable_language_selector": true,
-        "target_datetime": "2025-07-14 06:59:59",
-        "countdown_text": "30% OFF ALL PHOTOGRAPHY ENDING IN"
+        "target_datetime": "2025-05-28 06:59:59",
+        "countdown_text": "25% OFF PHOTOGRAPHY EXTENDED"
       }
     },
     "header": {
@@ -142,6 +142,7 @@
         "search_ds_collections_JA3crY",
         "search_ds_products_mHRDbp"
       ],
+      "disabled": true,
       "settings": {
         "b2b_account_url": "https://shopify.com/59460780229/account/orders",
         "logo_position": "middle-left",
@@ -159,16 +160,102 @@
         "mobile_logo_position": "center",
         "secondary_announcement_bar_checkbox": true,
         "secondary_announcement_bar_bg_color": "#e8eef0",
-        "secondary_announcement_bar_text": "MINIS AVAILABLE SITEWIDE — THIS WEEK ONLY",
-        "secondary_announcement_bar_link": "shopify://collections/most-popular",
+        "secondary_announcement_bar_text": "FIRST 100 ORDERS SHIP FREE",
+        "secondary_announcement_bar_link": "shopify://collections/beach",
         "margin_bottom": 0,
         "padding_top": 0,
         "padding_bottom": 0
+      }
+    },
+    "custom_header_6FPd6X": {
+      "type": "custom-header",
+      "blocks": {
+        "menu_item_trGXa7": {
+          "type": "menu-item",
+          "settings": {
+            "menu_title": "By Series",
+            "image": "shopify://shop_images/TitleImageJetset_fe934d06-1e27-4fc8-8de8-b7a1d77a09e9.jpg"
+          }
+        },
+        "menu_item_VeGBRL": {
+          "type": "menu-item",
+          "settings": {
+            "menu_title": "By Theme",
+            "image": "shopify://shop_images/Mask_group_9bac1ccd-a7a2-4a34-ab9c-831146ea846e.jpg"
+          }
+        },
+        "menu_item_meG9xY": {
+          "type": "menu-item",
+          "settings": {
+            "menu_title": "By Orientation"
+          }
+        },
+        "menu_item_tMd6xd": {
+          "type": "menu-item",
+          "settings": {
+            "menu_title": "Curated Collections"
+          }
+        },
+        "image_content_BmwTgB": {
+          "type": "image-content",
+          "settings": {
+            "menu_title": "Shop",
+            "image": "shopify://shop_images/Mask_group_9bac1ccd-a7a2-4a34-ab9c-831146ea846e.jpg"
+          }
+        },
+        "image_content_JQkaUa": {
+          "type": "image-content",
+          "settings": {
+            "menu_title": "JOURNAL",
+            "image": "shopify://shop_images/introducing_the_goals_guided_journal_2e196224-4bbc-4aac-a7a9-6a64cddb3c8d.jpg"
+          }
+        },
+        "image_content_xzwFWe": {
+          "type": "image-content",
+          "settings": {
+            "menu_title": "ABOUT",
+            "image": "shopify://shop_images/Mask_group_9bac1ccd-a7a2-4a34-ab9c-831146ea846e.jpg"
+          }
+        },
+        "search_ds_collections_4HMxDF": {
+          "type": "search_ds_collections",
+          "settings": {
+            "search_ds_collections": "search-default-collections"
+          }
+        },
+        "search_ds_products_U9FMxy": {
+          "type": "search_ds_products",
+          "settings": {
+            "search_ds_products": "search-default-products"
+          }
+        }
+      },
+      "block_order": [
+        "menu_item_trGXa7",
+        "menu_item_VeGBRL",
+        "menu_item_meG9xY",
+        "menu_item_tMd6xd",
+        "image_content_BmwTgB",
+        "image_content_JQkaUa",
+        "image_content_xzwFWe",
+        "search_ds_collections_4HMxDF",
+        "search_ds_products_U9FMxy"
+      ],
+      "name": "Custom header",
+      "settings": {
+        "menu": "new-main-menu",
+        "sticky_header_type": "always",
+        "enable_country_selector": false,
+        "secondary_announcement_bar_checkbox": false,
+        "secondary_announcement_bar_bg_color": "#e8eef0",
+        "secondary_announcement_bar_text": "FREE SHIPPING ON ORDERS OVER $499",
+        "secondary_announcement_bar_link": ""
       }
     }
   },
   "order": [
     "announcement-bar",
-    "header"
+    "header",
+    "custom_header_6FPd6X"
   ]
 }
