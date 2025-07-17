@@ -31,17 +31,28 @@
 .collection-modal-block .filter-drawer-details .modal__content,
 .modal-filter .filter-drawer-details .collection-modal-content {
     top: 0;    
+    position: fixed;
 }
 
 .modal-filter .filter-drawer-details .collection-modal-content {    
     height: 100dvh;
     padding-bottom: 120px;
+    top: 139px;
 }
 
 @media (min-width: 769px){
     .modal-filter .filter-drawer-details .collection-modal-content {    
         padding-bottom: 85px;
+        top: 127px;
     }
+    .filter-overflow-container {
+      overflow: auto;
+      max-height: calc(100vh - 268px);
+    }
+}
+
+.filter-overflow-container {
+  max-height: calc(100vh - 304px);
 }
 
 .filter-sort-section {

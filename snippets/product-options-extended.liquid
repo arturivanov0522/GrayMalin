@@ -232,6 +232,10 @@
         FRAMED_DIMENSIONS
       endcomment
       case option.selected_value
+        when 'Mini (x2)'
+          assign size_value = '10" x 13.5" (x2)'
+        when 'Mini (x3)'
+          assign size_value = '10" x 13.5" (x3)'
         when '11.5" x 17"' or 'Small'
           assign size_value = '15.5" x 21"'
         when '11.5" x 17" (x2)' or 'Small (x2)'
@@ -378,7 +382,7 @@
   <div class="custom-select-dropdown-header">
     <span class="select-header-text">
       {% if option.selected_value and product.selected_variant != nil %}
-        {{ option.selected_value }}<span class="option-dimensions">{{ size_value }}</span>
+        {{ option.selected_value  | replace: ' (x3)', '' | replace: ' (x2)', '' }}<span class="option-dimensions">{{ size_value }}</span>
       {% else %}
         Select Size
       {% endif %}
@@ -513,6 +517,10 @@
             FRAMED_DIMENSIONS
           endcomment
           case value
+            when 'Mini (x2)'
+              assign size_value = '10" x 13.5" (x2)'
+            when 'Mini (x3)'
+              assign size_value = '10" x 13.5" (x3)'
             when '11.5" x 17"' or 'Small'
               assign size_value = '15.5" x 21"'
             when '11.5" x 17" (x2)' or 'Small (x2)'
@@ -1113,7 +1121,7 @@
 
       {% assign url_mini = url | prepend: 'mini-' %}
         
-      <div class="input-label-wrap {{ option_downcased | handleize }}">
+      <div class="input-label-wrap {{ option_downcased | handleize }}" {% if value == 'No Frame' %}style="order: 100; padding-top: 20px;"{% endif %}>
         <input
           data-url="{{ url | asset_url }}"
           data-url-ns="{{ url_ns |  asset_url }}"
