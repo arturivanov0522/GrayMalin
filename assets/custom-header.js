@@ -294,15 +294,15 @@ document.addEventListener('DOMContentLoaded', () => {
     if (summary) {
       summary.addEventListener('click', (e) => {
         e.preventDefault();
-        initMenus();
-
-        summary.classList.add('active');
-        menu.setAttribute('open', true);
-
         if (summary.classList.contains('active')) {
           const href = summary.querySelector('a');
           if (href) window.location.href = href;
+          return;
         }
+
+        initMenus();
+        summary.classList.add('active');
+        menu.setAttribute('open', true);
 
         const content = summary.nextElementSibling;
         if (content) {
