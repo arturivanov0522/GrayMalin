@@ -38,6 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // init destination search input
 
+      console.log('nav = ', nav);
 
       fNavs.forEach(rmNav => {
         rmNav.classList.remove('active');
@@ -294,8 +295,14 @@ document.addEventListener('DOMContentLoaded', () => {
       summary.addEventListener('click', (e) => {
         e.preventDefault();
         initMenus();
+
         summary.classList.add('active');
         menu.setAttribute('open', true);
+
+        if (summary.classList.contains('active')) {
+          const href = summary.querySelector('a');
+          if (href) window.location.href = href;
+        }
 
         const content = summary.nextElementSibling;
         if (content) {
