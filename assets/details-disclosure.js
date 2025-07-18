@@ -1,35 +1,35 @@
 class DetailsDisclosure extends HTMLElement {
-  // constructor() {
-  //   super();
-  //   this.mainDetailsToggle = this.querySelector('details');
-  //   this.content = this.mainDetailsToggle.querySelector('summary').nextElementSibling;
+  constructor() {
+    super();
+    this.mainDetailsToggle = this.querySelector('details');
+    this.content = this.mainDetailsToggle.querySelector('summary').nextElementSibling;
 
-  //   this.mainDetailsToggle.addEventListener('focusout', this.onFocusOut.bind(this));
-  //   this.mainDetailsToggle.addEventListener('toggle', this.onToggle.bind(this));
-  // }
-
-constructor() {
-  super();
-  this.mainDetailsToggle = this.querySelector('details');
-
-  if (!this.mainDetailsToggle) {
-    console.warn('No <details> element found');
-    return; // Or handle gracefully
+    this.mainDetailsToggle.addEventListener('focusout', this.onFocusOut.bind(this));
+    this.mainDetailsToggle.addEventListener('toggle', this.onToggle.bind(this));
   }
 
-  this.content = this.mainDetailsToggle
-    .querySelector('summary')
-    ?.nextElementSibling;
+// constructor() {
+//   super();
+//   this.mainDetailsToggle = this.querySelector('details');
 
-  this.mainDetailsToggle.addEventListener(
-    'focusout',
-    this.onFocusOut.bind(this)
-  );
-  this.mainDetailsToggle.addEventListener(
-    'toggle',
-    this.onToggle.bind(this)
-  );
-}  
+//   if (!this.mainDetailsToggle) {
+//     console.warn('No <details> element found');
+//     return; // Or handle gracefully
+//   }
+
+//   this.content = this.mainDetailsToggle
+//     .querySelector('summary')
+//     ?.nextElementSibling;
+
+//   this.mainDetailsToggle.addEventListener(
+//     'focusout',
+//     this.onFocusOut.bind(this)
+//   );
+//   this.mainDetailsToggle.addEventListener(
+//     'toggle',
+//     this.onToggle.bind(this)
+//   );
+// }  
   
 
   onFocusOut() {
