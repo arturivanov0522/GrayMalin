@@ -1170,13 +1170,13 @@ document.addEventListener("DOMContentLoaded", function() {
   // document.querySelector(".mobile-drawer-filter-result-count").innerHTML = "(" + pro_cnt + ")";
 });
 
-// window.addEventListener("load", function() {
-//   const searchParams = new URLSearchParams(window.location.search);
+window.addEventListener("load", function() {
+  const searchParams = new URLSearchParams(window.location.search);
 
-//   // Remove filter-related params (those starting with 'filter.')
-//   const sort_type = searchParams.get("sort_by");
+  // Remove filter-related params (those starting with 'filter.')
+  const sort_type = searchParams.get("sort_by");
 
-//   console.log("sort_type", sort_type);
+  console.log("sort_type", sort_type);
 
-//   document.querySelector(".gm-sort-accordion input.mobile-facets__checkbox[data-sort-type='" + sort_type + "']").checked = true;
-// });
+  document.querySelector(".gm-sort-accordion input.mobile-facets__checkbox[data-sort-type='" + sort_type + "']").checked = true;
+});
