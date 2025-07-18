@@ -15,19 +15,19 @@
         "slide_F7PRVR": {
           "type": "slide",
           "settings": {
-            "eyebrow": "Summer Celebration Sale",
-            "eyebrow_size": 16,
-            "heading": "30% Off",
+            "eyebrow": "FOR THE FIRST TIME EVER...",
+            "eyebrow_size": 14,
+            "heading": "Sitewide Minis!",
             "heading_size": 65,
             "text_color": "#3e4856",
             "mobile_text_color": "#3e4856",
-            "description": "",
+            "description": "EVERY PRINT AVAILABLE IN A MINI SIZE",
             "button_text": "SHOP NOW",
             "button_url": "shopify://collections/most-popular",
             "button_color": "#2e5c7c",
             "button_color_hover": "#2e5c7c",
-            "image": "shopify://shop_images/Beach_Ball_Splash_Rosewood_Le_Guanahani_St._Barths_1.jpg",
-            "mobile_image": "shopify://shop_images/m.jpg",
+            "image": "shopify://shop_images/desktop_685732e1-109b-4a4e-96cd-feb67403f0e2.jpg",
+            "mobile_image": "shopify://shop_images/Frame_88_8791f32d-1ce7-400d-ab67-b9e9f6c4799e.jpg",
             "display_mobile_image": true,
             "alignment": "left",
             "vertical_alignment": "up",
@@ -151,15 +151,15 @@
       "settings": {
         "video": "shopify://files/videos/Beach Horizontal.mp4",
         "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
-        "eyebrow": "30% OFF ALL PHOTOGRAPHY",
+        "eyebrow": "Explore",
         "eyebrow_size": 18,
-        "heading": "Summer Celebration Sale",
+        "heading": "Summer Snaps",
         "heading_size": 50,
         "text_color": "#3e4856",
         "mobile_text_color": "#3e4856",
         "description": "",
         "button_text": "SHOP NOW",
-        "button_url": "shopify://collections/most-popular",
+        "button_url": "shopify://collections/beach",
         "alignment": "center",
         "vertical_alignment": "middle"
       }
@@ -169,6 +169,7 @@
       "blocks": {
         "image_column_with_text_htqkJL": {
           "type": "image_column_with_text",
+          "disabled": true,
           "settings": {
             "eyebrow": "SUMMER BY THE SEA",
             "eyebrow_size": 14,
@@ -186,6 +187,7 @@
       "block_order": [
         "image_column_with_text_htqkJL"
       ],
+      "disabled": true,
       "name": "Two Column Callout - Tees",
       "settings": {
         "padding_top": 36,
@@ -393,6 +395,57 @@
         "stack_images_on_mobile": true,
         "show_text_below": true
       }
+    },
+    "featured_products_list_zciQBg": {
+      "type": "featured-products-list",
+      "blocks": {
+        "featured_collection_CYrVUm": {
+          "type": "featured_collection",
+          "settings": {
+            "product": "chairlift-pups-aspen",
+            "title": "Chairlift Pups, Aspen",
+            "link": "shopify://products/chairlift-pups-aspen"
+          }
+        },
+        "featured_collection_DCYYMT": {
+          "type": "featured_collection",
+          "settings": {
+            "product": "ocean-beach-waves-san-francisco",
+            "title": "",
+            "link": ""
+          }
+        },
+        "featured_collection_GTDpT3": {
+          "type": "featured_collection",
+          "settings": {
+            "product": "the-longhorn-neiman-marcus-downtown-dallas",
+            "title": "The Longhorn, Neiman Marcus",
+            "link": "shopify://products/the-longhorn-neiman-marcus-downtown-dallas"
+          }
+        }
+      },
+      "block_order": [
+        "featured_collection_CYrVUm",
+        "featured_collection_DCYYMT",
+        "featured_collection_GTDpT3"
+      ],
+      "disabled": true,
+      "name": "Featured Products Slider",
+      "settings": {
+        "title": "Gray's Favorite Minis",
+        "text": "Shop this curated collection.",
+        "button_text": "Shop Best Sellers",
+        "button_url": "shopify://collections/most-popular",
+        "heading_size": "h2",
+        "image_ratio": "square",
+        "columns_desktop": 5,
+        "color_scheme": "",
+        "show_view_all": true,
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
     }
   },
   "order": [
@@ -406,6 +459,7 @@
     "two_column_callout_MiXUDf",
     "featured_collection_j4zJ7i",
     "1733435607c7550bbb",
-    "image_banner_Qxt988"
+    "image_banner_Qxt988",
+    "featured_products_list_zciQBg"
   ]
 }
