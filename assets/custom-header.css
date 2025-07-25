@@ -178,12 +178,19 @@ body {
     z-index: 10;
     left: 0;
     transform: translateX(-100%);
-    transition: transform 0.1s ease-in;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
   }
 
   .custom-header .menu-list li .mega-menu[open] .mega-menu__content {
     transform: translateX(0);
-    transition: transform 0.25s ease-in;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Add smooth closing transition */
+  .custom-header .menu-list li .mega-menu.closing .mega-menu__content {
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .scrolled-past-header sticky-header[data-sticky-type="on-scroll-up"] .custom-header .menu-list li .mega-menu[open] .mega-menu__content {
@@ -201,7 +208,8 @@ body {
     overflow-y: auto;
     background-color: #fff;
     transform: translateX(-100%);
-    transition: transform 0.25s ease;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
   }
 
   .custom-header .mega-menu .mega-menu__content .mega-menu__content--0 {
@@ -224,7 +232,7 @@ body {
     transform: translateX(0);
     padding: 2.4rem;
     border-right: 1px solid #DBE1E4;
-    transition: transform 0.25s ease-in-out;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
   }
   
   .custom-header .mega-menu .mega-menu__content .mega-menu__content--1.open,
@@ -232,8 +240,16 @@ body {
     transform: translateX(0);
     padding: 2.4rem;
     border-right: 1px solid #DBE1E4;
-    transition: transform 0.25s ease-in-out;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
     width: 400px;
+  }
+
+  /* Add smooth closing transition for inner content panels */
+  .custom-header .mega-menu .mega-menu__content .mega-menu__content--0.closing,
+  .custom-header .mega-menu .mega-menu__content .mega-menu__content--1.closing,
+  .custom-header .mega-menu .mega-menu__content .mega-menu__content--2.closing {
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .mega-menu[open] .mega-menu__content .mega-menu__content--0 {
@@ -458,10 +474,11 @@ body {
   display: block !important;
   opacity: 0;
   visibility: hidden;
-  transition: all 0.4s ease;
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   z-index: 1;
   left: 0;
   position: fixed;
+  will-change: opacity;
 }
 
 .mega-menu__content__bg.active {
@@ -471,7 +488,13 @@ body {
   height: 100vh;
   cursor: url("close-icon-blue.svg") 20 20, pointer;
   visibility: visible;
-  transition: opacity 0.4s ease;
+  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Add smooth fade out for background when closing */
+.mega-menu__content__bg.closing {
+  opacity: 0;
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Mobile menu */
@@ -483,7 +506,8 @@ body {
 
   .section-header .header__icon.header__icon--menu>span svg.icon-close{
     opacity: 0;
-    transition: opacity 0.5s ease;
+    transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: opacity;
   }
 
   .section-header.menu-open .header__icon.header__icon--menu>span {
@@ -497,6 +521,7 @@ body {
 
   .section-header.menu-open .header__icon.header__icon--menu>span svg.icon-close {
     opacity: 1;
+    transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .header__icon--menu .icon.icon-close {
@@ -561,7 +586,8 @@ body {
   }
 
   .menu-drawer__menu.list-menu.is-second {
-    transition: transform 0.2s ease;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
   }
 
   .menu-drawer__menu.list-menu.is-second.remove {
@@ -577,7 +603,8 @@ body {
     top: 0;
     transform: translateX(100%);
     width: 100%;
-    transition: all 0.2s ease;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
   }
 
   .menu-drawer__inner-submenu--last.active {
@@ -586,7 +613,8 @@ body {
 
   .menu-drawer__inner-submenu.remove {
     opacity: 0;
-    transition: all 0.2s ease;
+    transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: opacity;
   }
 
   .menu-drawer__inner-submenu--last__content ul {

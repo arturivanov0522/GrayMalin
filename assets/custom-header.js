@@ -302,28 +302,103 @@ document.addEventListener('DOMContentLoaded', () => {
           return;
         }
 
-        initMenus();
-        summary.classList.add('active');
-        menu.setAttribute('open', true);
+        // Check if another menu is currently open
+        const currentlyOpenMenu = document.querySelector('.mega-menu[open]');
+        const isSwitchingMenus = currentlyOpenMenu && currentlyOpenMenu !== menu;
 
-        const content = summary.nextElementSibling;
-        if (content) {
-          const elements = content.querySelectorAll('[js-mega-menu-content]');
-          if (elements.length > 0) elements[0].classList.add('open');
+        if (isSwitchingMenus) {
+          // Smoothly close the currently open menu first
+          currentlyOpenMenu.classList.add('closing');
+          currentlyOpenMenu.removeAttribute('open');
+          
+          // Add closing state to background overlay
+          const bgOverlay = document.querySelector('.mega-menu__content__bg');
+          if (bgOverlay) {
+            bgOverlay.classList.add('closing');
+          }
+          
+          // Add closing state to open content panels
+          const openContentPanels = currentlyOpenMenu.querySelectorAll('[js-mega-menu-content].open');
+          openContentPanels.forEach(panel => {
+            panel.classList.add('closing');
+          });
+          
+          // Remove active state from other menu items
+          document.querySelectorAll('.mega-menu .header__menu-item').forEach(item => {
+            item.classList.remove('active');
+          });
+
+          // Wait for the closing transition to complete before opening the new menu
+          setTimeout(() => {
+            currentlyOpenMenu.classList.remove('closing');
+            if (bgOverlay) {
+              bgOverlay.classList.remove('closing');
+            }
+            // Remove closing state from content panels
+            openContentPanels.forEach(panel => {
+              panel.classList.remove('closing');
+            });
+            openNewMenu(menu, summary);
+          }, 300); // Match the CSS transition duration
+        } else {
+          // No menu is currently open, open directly
+          openNewMenu(menu, summary);
         }
-
-        document.querySelector('[js-navigation-closed]').classList.add('active');
       });
     }
   });
 })
 
+// Helper function to open a new menu
+function openNewMenu(menu, summary) {
+  summary.classList.add('active');
+  menu.setAttribute('open', true);
+
+  const content = summary.nextElementSibling;
+  if (content) {
+    const elements = content.querySelectorAll('[js-mega-menu-content]');
+    if (elements.length > 0) elements[0].classList.add('open');
+  }
+
+  document.querySelector('[js-navigation-closed]').classList.add('active');
+}
+
 function initMenus() {
   const dMenus = document.querySelectorAll('.mega-menu');
+  const bgOverlay = document.querySelector('.mega-menu__content__bg');
+  
   dMenus.forEach(menu => {
     const summary = menu.querySelector('.header__menu-item');
     summary.classList.remove('active');
-    menu.removeAttribute('open');
+    
+    // Add closing state for smooth transition
+    if (menu.hasAttribute('open')) {
+      menu.classList.add('closing');
+      menu.removeAttribute('open');
+      
+      // Add closing state to background overlay
+      if (bgOverlay) {
+        bgOverlay.classList.add('closing');
+      }
+      
+      // Add closing state to open content panels
+      const openContentPanels = menu.querySelectorAll('[js-mega-menu-content].open');
+      openContentPanels.forEach(panel => {
+        panel.classList.add('closing');
+      });
+      
+      // Remove closing state after transition completes
+      setTimeout(() => {
+        menu.classList.remove('closing');
+        if (bgOverlay) {
+          bgOverlay.classList.remove('closing');
+        }
+        // Remove closing state from content panels
+        openContentPanels.forEach(panel => {
+          panel.classList.remove('closing');
+        });
+      }, 300);
+    }
 
     const content = summary.nextElementSibling;
     if (content) {
