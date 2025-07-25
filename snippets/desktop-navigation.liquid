@@ -52,6 +52,7 @@
                       {% assign linkTitle = link.title | handleize %}
                       {% if block.type == 'image-content' and blockTitle == linkTitle %}
                         <div class="mega-menu__content-0__bottom">
+                          <h1>image content</h1>
                           {% if block.settings.image != blank %}
                             <img src="{{ block.settings.image | img_url: 'master' }}" alt="{{ linkTitle }}"/>  
                           {% else %}
@@ -210,9 +211,23 @@
                       {% if block.type == 'image-content' and blockTitle == linkTitle %}
                         <div class="mega-menu__content-0__bottom">
                           {% if block.settings.image != blank %}
-                            <img src="{{ block.settings.image | img_url: 'master' }}" alt="{{ linkTitle }}"/>  
+                            <a href="{{ block.settings.image_link }}">
+                              <img src="{{ block.settings.image | img_url: 'master' }}" alt="{{ linkTitle }}"/>  
+                            </a>
+                            {% if block.settings.caption != blank %}
+                              <a href="{{ block.settings.caption_link }}">
+                                <div class="mega-menu__content-0__bottom__caption">{{ block.settings.caption }}</div>
+                              </a>
+                            {% endif %}
                           {% else %}
-                            <img src="{{ 'blank_image.png' | asset_url }}" alt="{{ linkTitle }}"/>  
+                            <a href="{{ block.settings.image_link }}">
+                              <img src="{{ 'blank_image.png' | asset_url }}" alt="{{ linkTitle }}"/>  
+                            </a>
+                            {% if block.settings.caption != blank %}
+                              <a href="{{ block.settings.caption_link }}">
+                                <div class="mega-menu__content-0__bottom__caption">{{ block.settings.caption }}</div>
+                              </a>
+                            {% endif %}
                           {% endif %}
                         </div>
                       {% endif %}
@@ -232,9 +247,23 @@
                             {% assign menuTitle = block.settings.menu_title | handleize %}
                             {% if block.type == 'menu-item' and cTitle == menuTitle %}
                               {% if block.settings.image != blank %}
-                                <img src="{{ block.settings.image | img_url: 'master' }}" alt="{{ menuTitle }}" class="mega-menu__content-child__image"/>
+                                <a href="{{ block.settings.image_link }}">
+                                  <img src="{{ block.settings.image | img_url: 'master' }}" alt="{{ menuTitle }}" class="mega-menu__content-child__image"/>
+                                </a>
+                                {% if block.settings.caption != blank %}
+                                  <a href="{{ block.settings.caption_link }}">
+                                    <div class="mega-menu__content-0__bottom__caption">{{ block.settings.caption }}</div>
+                                  </a>
+                                {% endif %}
                               {% else %}
-                                <img src="{{ 'blank_image.png' | asset_url }}" alt="{{ menuTitle }}" class="mega-menu__content-child__image"/> 
+                                <a href="{{ block.settings.image_link }}">
+                                  <img src="{{ 'blank_image.png' | asset_url }}" alt="{{ menuTitle }}" class="mega-menu__content-child__image"/> 
+                                </a>
+                                {% if block.settings.caption != blank %}
+                                  <a href="{{ block.settings.caption_link }}">
+                                    <div class="mega-menu__content-0__bottom__caption">{{ block.settings.caption }}</div>
+                                  </a>
+                                {% endif %}
                               {% endif %}
                             {% endif %}
                           {% endfor %}
