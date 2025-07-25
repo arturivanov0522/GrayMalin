@@ -261,11 +261,12 @@
           </div>
 
           <div class="vendor-block">
-            123 = {{ card_product.metafields['Series Data']['Series Name'] }}
-            {%- if card_product.metafields['Series Data']['Series Name'] != blank -%}
-              {%- assign sn = card_product.metafields['Series Data']['Series Name'] | split: '|' -%}
-              {{ sn[0] }}
-            {%- endif -%}
+            {% assign series_name = card_product.metafields['Series Data']['Series Name'] %}
+            {% if series_name contains '|' %}
+              {{ series_name | split: '|' | first | strip }}
+            {% else %}
+              {{ series_name }}
+            {% endif %}
           </div>
 
           <div class="card-information">

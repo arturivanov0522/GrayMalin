@@ -711,3 +711,14 @@ body {
 .mega-menu__content-0__bottom a {
   text-decoration: none;
 }
+
+@media screen and (max-width: 480px) {
+  .section-header.menu-open #menu-drawer {
+    padding-top: 80px;
+  }
+
+  .header__icon--menu .icon.icon-close {
+    width: 15px !important;
+    height: 15px !important;
+  }
+}
