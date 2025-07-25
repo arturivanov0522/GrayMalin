@@ -342,6 +342,24 @@
             </ul>
           </nav>          
 
+          {%- comment -%} Mobile Navigation Image {%- endcomment -%}
+          {%- if section.settings.mobile_nav_image != blank -%}
+            <div class="mobile-nav-image-container">
+              {%- if section.settings.mobile_nav_image_link != blank -%}
+                <a href="{{ section.settings.mobile_nav_image_link }}" class="mobile-nav-image-link">
+              {%- endif -%}
+                <img 
+                  src="{{ section.settings.mobile_nav_image | img_url: 'master' }}" 
+                  alt="Image"
+                  class="mobile-nav-image"
+                  loading="lazy"
+                />
+              {%- if section.settings.mobile_nav_image_link != blank -%}
+                </a>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+
           <div class="menu-drawer__utility-links hide">
             <div class="border-top">
               {%- if shop.customer_accounts_enabled -%}
