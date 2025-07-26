@@ -5,6 +5,14 @@
   data-enable-history-state="true"
   data-ajax-enabled="{{ settings.enable_ajax }}"
 >
+  <!-- Product metafields data for JavaScript access -->
+  <script type="application/json" data-product-metafields>
+    {
+      "custom": {
+        "hide_mini_variants_from_d2c": {{ product.metafields.custom.hide_mini_variants_from_d2c | json }}
+      }
+    }
+  </script>
   {% comment %}
     Get first variant, or deep linked one
   {% endcomment %}

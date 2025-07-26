@@ -77,6 +77,15 @@
     {% endif %}
   {% endif %}
 
+  <!-- Product metafields data for JavaScript access -->
+  <script type="application/json" data-product-metafields>
+    {
+      "custom": {
+        "hide_mini_variants_from_d2c": {{ card_product.metafields.custom.hide_mini_variants_from_d2c | json }}
+      }
+    }
+  </script>
+  
   <div class="card-wrapper cb-product-card product-card-wrapper underline-links-hover {% if is_private %} private {% endif %} {% if vertical_image %}product-vertical vertical-type-{{ arrangement }} {% else %}horizontal-type-{{ arrangement }} {% endif %} ">
     <div
       class="
