@@ -396,39 +396,6 @@
     const announcementElement = document.querySelector('.announcement-bar__message');
     const originalText = announcementElement.innerHTML;
 
-    // Check if this is a mini-related announcement
-    const isMiniAnnouncement = originalText.toLowerCase().includes('mini');
-
-    // Check if customer is D2C (not logged in or not tagged with wholesale)
-    const isD2CCustomer = !window.Shopify?.customer?.tags?.includes('wholesale');
-
-    // Check if we should hide mini announcements for D2C customers
-    if (isMiniAnnouncement && isD2CCustomer) {
-      // Check if any product on the page has the hide_mini_variants_from_d2c metafield
-      const productMetafields = document.querySelectorAll('[data-product-metafields]');
-      let shouldHideMini = false;
-      
-      productMetafields.forEach(metafield => {
-        try {
-          const metafields = JSON.parse(metafield.textContent);
-          if (metafields.custom && metafields.custom.hide_mini_variants_from_d2c) {
-            shouldHideMini = true;
-          }
-        } catch (e) {
-          // Ignore parsing errors
-        }
-      });
-
-      // If we should hide mini announcements, hide the entire announcement bar
-      if (shouldHideMini) {
-        const announcementBar = document.querySelector('.announcement-bar');
-        if (announcementBar) {
-          announcementBar.style.display = 'none';
-        }
-        return;
-      }
-    }
-
     // Get the target date and time from the section settings
     const targetDatetime = "{{ section.settings.target_datetime }}";
     const countDownText = "{{ section.settings.countdown_text }}";
