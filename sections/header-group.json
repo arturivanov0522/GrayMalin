@@ -33,8 +33,8 @@
         "announcement-bar-0": {
           "type": "announcement",
           "settings": {
-            "text": "<p>TODAY: 20% OFF FIRST ART PURCHASE</p>",
-            "link": "shopify://collections/explore"
+            "text": "<p>THIS WEEK ONLY: MINIS AVAILABLE SITEWIDE</p>",
+            "link": "shopify://collections/most-popular"
           }
         },
         "announcement_VpLaMe": {
@@ -73,8 +73,8 @@
         "change_slides_speed": 5,
         "enable_country_selector": false,
         "enable_language_selector": true,
-        "target_datetime": "2025-07-14 06:59:59",
-        "countdown_text": "30% OFF ALL PHOTOGRAPHY ENDING IN"
+        "target_datetime": "2025-07-28 06:59:59",
+        "countdown_text": "HURRY! MINIS LEAVING IN"
       }
     },
     "header": {
@@ -142,7 +142,6 @@
         "search_ds_collections_JA3crY",
         "search_ds_products_mHRDbp"
       ],
-      "disabled": true,
       "settings": {
         "b2b_account_url": "https://shopify.com/59460780229/account/orders",
         "logo_position": "middle-left",
@@ -160,57 +159,16 @@
         "mobile_logo_position": "center",
         "secondary_announcement_bar_checkbox": true,
         "secondary_announcement_bar_bg_color": "#e8eef0",
-        "secondary_announcement_bar_text": "MINIS AVAILABLE SITEWIDE — THIS WEEK ONLY",
-        "secondary_announcement_bar_link": "shopify://collections/most-popular",
+        "secondary_announcement_bar_text": "TODAY: 20% OFF FIRST ART PURCHASE",
+        "secondary_announcement_bar_link": "shopify://collections/explore",
         "margin_bottom": 0,
         "padding_top": 0,
         "padding_bottom": 0
-      }
-    },
-    "custom_header_ibxTHw": {
-      "type": "custom-header",
-      "blocks": {
-        "menu_item_YK9f8d": {
-          "type": "menu-item",
-          "settings": {
-            "menu_title": "by series",
-            "image": "shopify://shop_images/Mask_group_9bac1ccd-a7a2-4a34-ab9c-831146ea846e.jpg",
-            "image_link": "#",
-            "caption": "<p>Caption</p>",
-            "caption_link": "#"
-          }
-        },
-        "image_content_pn8VrU": {
-          "type": "image-content",
-          "settings": {
-            "menu_title": "shop",
-            "image": "shopify://shop_images/Frame_3_ddbb5e47-54c8-4bc4-ba44-4c432ed28603.jpg",
-            "image_link": "#",
-            "caption": "<p>Caption</p>",
-            "caption_link": "#"
-          }
-        }
-      },
-      "block_order": [
-        "menu_item_YK9f8d",
-        "image_content_pn8VrU"
-      ],
-      "name": "Custom header",
-      "settings": {
-        "menu": "new-main-menu",
-        "sticky_header_type": "always",
-        "enable_country_selector": false,
-        "secondary_announcement_bar_checkbox": true,
-        "secondary_announcement_bar_bg_color": "#e8eef0",
-        "secondary_announcement_bar_text": "FREE SHIPPING ON ORDERS OVER $499",
-        "secondary_announcement_bar_link": "",
-        "mobile_nav_image_link": ""
       }
     }
   },
   "order": [
     "announcement-bar",
-    "header",
-    "custom_header_ibxTHw"
+    "header"
   ]
 }
