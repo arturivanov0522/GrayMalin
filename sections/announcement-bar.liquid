@@ -396,6 +396,33 @@
     const announcementElement = document.querySelector('.announcement-bar__message');
     const originalText = announcementElement.innerHTML;
 
+    const isMiniAnnouncement = originalText.toLowerCase().includes('mini');
+    const isD2CCustomer = !window.Shopify?.customer?.tags?.includes('wholesale');
+
+    if (isMiniAnnouncement && isD2CCustomer) {
+      const productMetafields = document.querySelectorAll('[data-product-metafields]');
+      let shouldHideMini = false;
+      
+      productMetafields.forEach(metafield => {
+        try {
+          const metafields = JSON.parse(metafield.textContent);
+          if (metafields.custom && metafields.custom.hide_mini_variants_from_d2c) {
+            shouldHideMini = true;
+          }
+        } catch (e) {
+          console.log('Error parsing metafields:', e);
+        }
+      });
+
+      if (shouldHideMini) {
+        const announcementBar = document.querySelector('.announcement-bar');
+        if (announcementBar) {
+          announcementBar.style.display = 'none';
+        }
+        return;
+      }
+    }
+
     // Get the target date and time from the section settings
     const targetDatetime = "{{ section.settings.target_datetime }}";
     const countDownText = "{{ section.settings.countdown_text }}";
