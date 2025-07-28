@@ -126,6 +126,7 @@ class FacetFiltersForm extends HTMLElement {
   }
 
   static renderProductCount(html) {
+    console.log("html", html);
     const count = new DOMParser().parseFromString(html, 'text/html').getElementById('ProductCount').innerHTML;
     const container = document.getElementById('ProductCount');
     const containerDesktop = document.getElementById('ProductCountDesktop');
@@ -322,13 +323,14 @@ class FacetFiltersForm extends HTMLElement {
       if(searchParams.indexOf("?") != -1) {
         new_url = location.href.split("?")[0] + searchParams;
       } else {
-        new_url = new_url + searchParams;
+        new_url = new_url + "?" + searchParams;
       }
       console.log("searchParams", new_url);
       fetch(new_url)
       .then((response) => response.text())
       .then((responseText) => {
         const html = responseText;
+        console.log("html", html);
         const pro_cnt = new DOMParser().parseFromString(html, 'text/html').getElementById('ProductGridContainer').getAttribute("data-pro-cnt");
         document.querySelector(".mobile-drawer-filter-result-count").innerHTML = "(" + pro_cnt + ")";
       });     

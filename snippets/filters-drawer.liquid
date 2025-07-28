@@ -254,10 +254,10 @@
       >    
         {% comment %} Custom filter categories form Theme Settings {% endcomment %}
         {% render 'sort-category' %}
-        {% render 'filter-category' source: source, filter_label: settings.filter_1_label, filters: settings.filter_1_filters, filter_type : "theme" %}
-        {% render 'filter-category' source: source, filter_label: settings.filter_3_label, filters: settings.filter_3_filters, filter_type : "format" %}
-        {% render 'filter-category' source: source, filter_label: settings.filter_2_label, filters: settings.filter_2_filters, filter_type : "color" %}
-        {% render 'filter-category' source: source, filter_label: settings.filter_4_label, filters: settings.filter_4_filters, filter_type : "destinations" %}
+        {% render 'filter-category' source: source, filter_label: section.settings.filter_1_label, filters: section.settings.filter_1_filters, filter_type : "theme" %}
+        {% render 'filter-category' source: source, filter_label: section.settings.filter_3_label, filters: section.settings.filter_3_filters, filter_type : "format" %}
+        {% render 'filter-category' source: source, filter_label: section.settings.filter_2_label, filters: section.settings.filter_2_filters, filter_type : "color" %}
+        {% render 'filter-category' source: source, filter_label: section.settings.filter_4_label, filters: section.settings.filter_4_filters, filter_type : "destinations" %}
 
         <div class="mobile-facets__footer js-mobile-facets__footer fixed-button-footer">
           <facet-remove class="mobile-facets__clear-wrapper clear-all-filters">
