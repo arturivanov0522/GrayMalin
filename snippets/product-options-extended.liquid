@@ -153,6 +153,22 @@
       assign is_vertical = true
     endif
   endif
+
+  comment
+    D2C vs B2B customer logic
+  endcomment
+  assign is_d2c_customer = true
+  if customer and customer.tags contains 'wholesale'
+    assign is_d2c_customer = false
+  endif
+
+  comment
+    Check if mini variants should be hidden from D2C customers
+  endcomment
+  assign hide_mini_from_d2c = false
+  if product.metafields.custom.hide_mini_variants_from_d2c
+    assign hide_mini_from_d2c = true
+  endif
 -%}
 
 {%- unless framing_option_position == false -%}
@@ -837,6 +853,8 @@
         endfor
       -%}
 
+      {% comment %} Hide Mini option for D2C customers when metafield is toggled on {% endcomment %}
+      {% unless hide_mini_from_d2c and is_d2c_customer and value == 'Mini' %}
       <div
         class="input-label-wrap print-size"
         data-value-type="print-size"
@@ -905,6 +923,7 @@
           <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
         </label>
       </div>
+      {% endunless %}
     {% elsif option_downcased == 'framing' or option_downcased == 'frame color' %}
       {%- assign is_anti_glare = false -%}
       {%- if value_downcased contains 'anti-glare' -%}
@@ -1121,6 +1140,8 @@
 
       {% assign url_mini = url | prepend: 'mini-' %}
         
+      {% comment %} Hide Mini option for D2C customers when metafield is toggled on {% endcomment %}
+      {% unless hide_mini_from_d2c and is_d2c_customer and value == 'Mini' %}
       <div class="input-label-wrap {{ option_downcased | handleize }}" {% if value == 'No Frame' %}style="order: 100; padding-top: 20px;"{% endif %}>
         <input
           data-url="{{ url | asset_url }}"
@@ -1173,6 +1194,7 @@
           <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
         </label>
       </div>
+      {% endunless %}
     {% endif %}
   {%- endfor -%}
 
