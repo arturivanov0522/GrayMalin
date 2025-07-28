@@ -155,6 +155,20 @@
   endif
 -%}
 
+{% if product.metafields.custom.hide_mini_variants_from_d2c %}
+  {% unless customer.tags contains 'wholesale' %}
+    <style>
+      .frame-style-mini {
+        display: none;
+      }
+
+      .product__info-container .flag {
+        display: none;
+      }
+    </style>
+  {% endunless %}
+{% endif %}
+
 {%- unless framing_option_position == false -%}
   <div id="cb-framing_option_position" style="display: none;" data-opt_pos="{{ framing_option_position }}"></div>
 {%- endunless -%}
@@ -1121,7 +1135,7 @@
 
       {% assign url_mini = url | prepend: 'mini-' %}
         
-      <div class="input-label-wrap {{ option_downcased | handleize }}" {% if value == 'No Frame' %}style="order: 100; padding-top: 20px;"{% endif %}>
+      <div class="input-label-wrap {{ option_downcased | handleize }} frame-style-{{- value | handleize -}}" {% if value == 'No Frame' %}style="order: 100; padding-top: 20px;"{% endif %}>
         <input
           data-url="{{ url | asset_url }}"
           data-url-ns="{{ url_ns |  asset_url }}"
