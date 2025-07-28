@@ -232,6 +232,10 @@
         FRAMED_DIMENSIONS
       endcomment
       case option.selected_value
+        when 'Mini (x2)'
+          assign size_value = '10" x 13.5" (x2)'
+        when 'Mini (x3)'
+          assign size_value = '10" x 13.5" (x3)'
         when '11.5" x 17"' or 'Small'
           assign size_value = '15.5" x 21"'
         when '11.5" x 17" (x2)' or 'Small (x2)'
@@ -290,6 +294,8 @@
           assign size_value = '42" x 58.5" (x2)'
         when '48" x 72" (x3)'
           assign size_value = '42" x 58.5" (x3)'
+        when '10" x 13.5"' or 'Mini'
+          assign size_value = '10" x 13.5"'
       endcase
     endif
 
@@ -376,7 +382,7 @@
   <div class="custom-select-dropdown-header">
     <span class="select-header-text">
       {% if option.selected_value and product.selected_variant != nil %}
-        {{ option.selected_value }}<span class="option-dimensions">{{ size_value }}</span>
+        {{ option.selected_value  | replace: ' (x3)', '' | replace: ' (x2)', '' }}<span class="option-dimensions">{{ size_value }}</span>
       {% else %}
         Select Size
       {% endif %}
@@ -511,6 +517,10 @@
             FRAMED_DIMENSIONS
           endcomment
           case value
+            when 'Mini (x2)'
+              assign size_value = '10" x 13.5" (x2)'
+            when 'Mini (x3)'
+              assign size_value = '10" x 13.5" (x3)'
             when '11.5" x 17"' or 'Small'
               assign size_value = '15.5" x 21"'
             when '11.5" x 17" (x2)' or 'Small (x2)'
@@ -569,6 +579,8 @@
               assign size_value = '42" x 58.5" (x2)'
             when '48" x 72" (x3)'
               assign size_value = '42" x 58.5" (x3)'
+            when '10" x 13.5"' or 'Mini'
+              assign size_value = '10" x 13.5"'
           endcase
         endif
 
@@ -670,6 +682,9 @@
         elsif value contains '36" x 54"' or value contains 'Oversized'
           assign size_class = 'size-oversized'
           assign size_title = 'Oversized'
+        elsif value contains '10" x 13.5"' or value contains 'Mini'
+          assign size_class = 'size-mini'
+          assign size_title = 'Mini'
         endif
 
         if is_private
@@ -841,11 +856,11 @@
           {% if option.selected_value == value %}
             checked
           {% endif %}
-          {% if option_disabled %}
+          {% if option_disabled or value != "Mini" %}
             class="disabled"
           {% endif %}
         >
-        <label for="{{ section_id }}-{{ option.position }}-{{ forloop.index0 }}" class="frame-option">
+        <label for="{{ section_id }}-{{ option.position }}-{{ forloop.index0 }}" class="frame-option" {{ option.selected_value }}>
           {% assign has_second_content = false %}
           {% capture second_row_content %}
             {% assign any_has_edition = true %}
@@ -956,11 +971,12 @@
           endif
         endfor
       -%}
-
+      {% assign url_mini = url | prepend: 'mini-' %}
       <span class="color-swatch {% if settings.enable_frame_default_selected %}set-order{% endif %} js-cb-framing-swatch-container {{ value | handleize }} {% if value contains 'Anti-Glare' %}anti-glare{% endif %}" data-framing_swatch="cb-framing-{{ value }}">
         <input
           data-url="{{ url | asset_url }}"
           data-url-ns="{{ url_ns | asset_url }}"
+          data-url-mini="{{ url_mini | asset_url }}"
           type="radio"
           id="{{ section_id }}-{{ option.position }}-{{ forloop.index0 }}"
           name="{{ option.name }}"
@@ -1103,10 +1119,13 @@
 
       -%}
 
-      <div class="input-label-wrap {{ option_downcased | handleize }}">
+      {% assign url_mini = url | prepend: 'mini-' %}
+        
+      <div class="input-label-wrap {{ option_downcased | handleize }}" {% if value == 'No Frame' %}style="order: 100; padding-top: 20px;"{% endif %}>
         <input
           data-url="{{ url | asset_url }}"
           data-url-ns="{{ url_ns |  asset_url }}"
+          data-url-mini="{{ url_mini | asset_url }}"
           type="radio"
           id="{{ section_id }}-{{ option.position }}-{{ forloop.index0 }}"
           name="{{ option.name }}"
@@ -1115,7 +1134,7 @@
           {% if option.selected_value == value %}
             checked
           {% endif %}
-          class="{% if option_disabled %}disabled{% endif %} {% if option_downcased == 'frame style' and value contains 'No Frame' %}noframe-input{% endif %}"
+          class="{% if option_disabled %}disabled{% endif %} {% if value contains 'No Frame' and option.selected_value == 'Mini' %}disabled{% endif %} {% if option_downcased == 'frame style' and value contains 'No Frame' %}noframe-input{% endif %}"
         >
         <label
           for="{{ section_id }}-{{ option.position }}-{{ forloop.index0 }}"
