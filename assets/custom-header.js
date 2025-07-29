@@ -307,39 +307,16 @@ document.addEventListener('DOMContentLoaded', () => {
         const isSwitchingMenus = currentlyOpenMenu && currentlyOpenMenu !== menu;
 
         if (isSwitchingMenus) {
-          // Smoothly close the currently open menu first
-          currentlyOpenMenu.classList.add('closing');
+          // Close the currently open menu instantly
           currentlyOpenMenu.removeAttribute('open');
-          
-          // Add closing state to background overlay
-          const bgOverlay = document.querySelector('.mega-menu__content__bg');
-          if (bgOverlay) {
-            bgOverlay.classList.add('closing');
-          }
-          
-          // Add closing state to open content panels
-          const openContentPanels = currentlyOpenMenu.querySelectorAll('[js-mega-menu-content].open');
-          openContentPanels.forEach(panel => {
-            panel.classList.add('closing');
-          });
           
           // Remove active state from other menu items
           document.querySelectorAll('.mega-menu .header__menu-item').forEach(item => {
             item.classList.remove('active');
           });
 
-          // Wait for the closing transition to complete before opening the new menu
-          setTimeout(() => {
-            currentlyOpenMenu.classList.remove('closing');
-            if (bgOverlay) {
-              bgOverlay.classList.remove('closing');
-            }
-            // Remove closing state from content panels
-            openContentPanels.forEach(panel => {
-              panel.classList.remove('closing');
-            });
-            openNewMenu(menu, summary);
-          }, 300); // Match the CSS transition duration
+          // Open new menu instantly
+          openNewMenu(menu, summary);
         } else {
           // No menu is currently open, open directly
           openNewMenu(menu, summary);
@@ -371,39 +348,22 @@ function initMenus() {
     const summary = menu.querySelector('.header__menu-item');
     summary.classList.remove('active');
     
-    // Add closing state for smooth transition
+    // Close menu instantly without transition
     if (menu.hasAttribute('open')) {
-      menu.classList.add('closing');
       menu.removeAttribute('open');
       
-      // Add closing state to background overlay
+      // Add closing state to background overlay for instant close
       if (bgOverlay) {
         bgOverlay.classList.add('closing');
-      }
-      
-      // Add closing state to open content panels
-      const openContentPanels = menu.querySelectorAll('[js-mega-menu-content].open');
-      openContentPanels.forEach(panel => {
-        panel.classList.add('closing');
-      });
-      
-      // Remove closing state after transition completes
-      setTimeout(() => {
-        menu.classList.remove('closing');
-        if (bgOverlay) {
+        setTimeout(() => {
           bgOverlay.classList.remove('closing');
-        }
-        // Remove closing state from content panels
-        openContentPanels.forEach(panel => {
-          panel.classList.remove('closing');
-        });
-      }, 300);
+        }, 10);
+      }
     }
 
     const content = summary.nextElementSibling;
     if (content) {
       const elements = content.querySelectorAll('[js-mega-menu-content]');
-      // if (elements.length > 0) elements[0].classList.add('open');
       elements.forEach(element => {
         element.classList.remove('open');
       });
