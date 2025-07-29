@@ -1155,8 +1155,13 @@
       {% assign url_mini = url | prepend: 'mini-' %}
         
       {% comment %} Hide Mini option for D2C customers when metafield is toggled on {% endcomment %}
+      {% if hide_mini_from_d2c and is_d2c_customer %}
+        {% assign pt_mini_class = '' %}
+      {% else %}
+        {% assign pt_mini_class = 'padding-top: 20px;' %}
+      {% endif %}
       {% unless hide_mini_from_d2c and is_d2c_customer and value == 'Mini' %}
-      <div class="input-label-wrap {{ option_downcased | handleize }}" {% if value == 'No Frame' %}style="order: 100;"{% endif %}>
+      <div class="input-label-wrap {{ option_downcased | handleize }}" {% if value == 'No Frame' %}style="order: 100; {{ pt_mini_class }}"{% endif %}>
         <input
           data-url="{{ url | asset_url }}"
           data-url-ns="{{ url_ns |  asset_url }}"
