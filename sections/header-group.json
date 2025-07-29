@@ -33,8 +33,8 @@
         "announcement-bar-0": {
           "type": "announcement",
           "settings": {
-            "text": "<p>THIS WEEK ONLY: MINIS AVAILABLE SITEWIDE</p>",
-            "link": "shopify://collections/most-popular"
+            "text": "<p>TODAY: 20% OFF FIRST ART PURCHASE</p>",
+            "link": "shopify://collections/explore"
           }
         },
         "announcement_VpLaMe": {
@@ -142,6 +142,7 @@
         "search_ds_collections_JA3crY",
         "search_ds_products_mHRDbp"
       ],
+      "disabled": true,
       "settings": {
         "b2b_account_url": "https://shopify.com/59460780229/account/orders",
         "logo_position": "middle-left",
@@ -159,16 +160,58 @@
         "mobile_logo_position": "center",
         "secondary_announcement_bar_checkbox": true,
         "secondary_announcement_bar_bg_color": "#e8eef0",
-        "secondary_announcement_bar_text": "TODAY: 20% OFF FIRST ART PURCHASE",
-        "secondary_announcement_bar_link": "shopify://collections/explore",
+        "secondary_announcement_bar_text": "MINIS AVAILABLE SITEWIDE — THIS WEEK ONLY",
+        "secondary_announcement_bar_link": "shopify://collections/most-popular",
         "margin_bottom": 0,
         "padding_top": 0,
         "padding_bottom": 0
+      }
+    },
+    "custom_header_ibxTHw": {
+      "type": "custom-header",
+      "blocks": {
+        "menu_item_mJbTkV": {
+          "type": "menu-item",
+          "settings": {
+            "menu_title": "by series",
+            "image": "shopify://shop_images/Callout_5_356c948b-7d89-4bb2-8b36-7c51e5b16965.jpg",
+            "image_link": "shopify://collections/antarctica",
+            "caption": "<p>In Florida</p>",
+            "caption_link": "shopify://collections/30a-florida"
+          }
+        },
+        "image_content_DK3MFA": {
+          "type": "image-content",
+          "settings": {
+            "menu_title": "shop",
+            "image": "shopify://shop_images/Cabo_In_Room_-_3.jpg",
+            "image_link": "shopify://products/australia-ocean",
+            "caption": "<p>Australia Ocean</p>",
+            "caption_link": "shopify://products/australia-ocean"
+          }
+        }
+      },
+      "block_order": [
+        "menu_item_mJbTkV",
+        "image_content_DK3MFA"
+      ],
+      "name": "Custom header",
+      "settings": {
+        "menu": "new-main-menu",
+        "sticky_header_type": "always",
+        "enable_country_selector": false,
+        "secondary_announcement_bar_checkbox": true,
+        "secondary_announcement_bar_bg_color": "#e8eef0",
+        "secondary_announcement_bar_text": "FREE SHIPPING ON ORDERS OVER $499",
+        "secondary_announcement_bar_link": "",
+        "mobile_nav_image": "shopify://shop_images/Attendees_7833606c-d06d-49c1-a682-cb2e6dea1900.jpg",
+        "mobile_nav_image_link": "#"
       }
     }
   },
   "order": [
     "announcement-bar",
-    "header"
+    "header",
+    "custom_header_ibxTHw"
   ]
 }

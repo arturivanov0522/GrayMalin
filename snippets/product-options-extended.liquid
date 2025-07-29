@@ -171,6 +171,20 @@
   endif
 -%}
 
+{% if product.metafields.custom.hide_mini_variants_from_d2c %}
+  {% unless customer.tags contains 'wholesale' %}
+    <style>
+      .frame-style-mini {
+        display: none;
+      }
+
+      .product__info-container .flag {
+        display: none;
+      }
+    </style>
+  {% endunless %}
+{% endif %}
+
 {%- unless framing_option_position == false -%}
   <div id="cb-framing_option_position" style="display: none;" data-opt_pos="{{ framing_option_position }}"></div>
 {%- endunless -%}
