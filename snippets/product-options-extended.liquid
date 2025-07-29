@@ -1142,7 +1142,7 @@
         
       {% comment %} Hide Mini option for D2C customers when metafield is toggled on {% endcomment %}
       {% unless hide_mini_from_d2c and is_d2c_customer and value == 'Mini' %}
-      <div class="input-label-wrap {{ option_downcased | handleize }}" {% if value == 'No Frame' %}style="order: 100; padding-top: 20px;"{% endif %}>
+      <div class="input-label-wrap {{ option_downcased | handleize }}" {% if value == 'No Frame' %}style="order: 100;"{% endif %}>
         <input
           data-url="{{ url | asset_url }}"
           data-url-ns="{{ url_ns |  asset_url }}"
