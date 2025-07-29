@@ -23,6 +23,14 @@
   class="{% if is_framing == true %} product-frame{% endif%} product-section section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }} {% if product.gift_card? %}pdp-gift-card{% endif %}"
   data-section="{{ section.id }}"
 >
+  <!-- Product metafields data for javascript access -->
+  <script type="application/json" data-product-metafields>
+    {
+      "custom": {
+        "hide_mini_variants_from_d2c": {{ product.metafields.custom.hide_mini_variants_from_d2c | json }}
+      }
+    }
+  </script>
   
 
   {%- style -%}
