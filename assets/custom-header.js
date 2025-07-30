@@ -296,6 +296,15 @@ document.addEventListener('DOMContentLoaded', () => {
     if (summary) {
       summary.addEventListener('click', (e) => {
         e.preventDefault();
+        // get the menu list and add open class
+        document.querySelectorAll('.custom-header__menulist .menu-list').forEach(menuList => {
+          menuList.querySelectorAll('.mega-menu__content .mega-menu__content--0').forEach(content => {
+            if (!content.classList.contains('open')) {
+              content.classList.add('open');
+            }
+          });
+        });
+
         if (summary.classList.contains('active')) {
           const href = summary.querySelector('a');
           if (href) window.location.href = href;
