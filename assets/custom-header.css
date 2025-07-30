@@ -178,19 +178,19 @@ body {
     z-index: 10;
     left: 0;
     transform: translateX(-100%);
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    /* Remove transition animation */
     will-change: transform;
   }
 
   .custom-header .menu-list li .mega-menu[open] .mega-menu__content {
     transform: translateX(0);
-    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    /* Remove transition animation */
   }
 
-  /* Add smooth closing transition */
+  /* Remove smooth closing transition */
   .custom-header .menu-list li .mega-menu.closing .mega-menu__content {
     transform: translateX(-100%);
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    /* Remove transition animation */
   }
 
   .scrolled-past-header sticky-header[data-sticky-type="on-scroll-up"] .custom-header .menu-list li .mega-menu[open] .mega-menu__content {
@@ -244,12 +244,12 @@ body {
     width: 400px;
   }
 
-  /* Add smooth closing transition for inner content panels */
+  /* Remove smooth closing transition for inner content panels */
   .custom-header .mega-menu .mega-menu__content .mega-menu__content--0.closing,
   .custom-header .mega-menu .mega-menu__content .mega-menu__content--1.closing,
   .custom-header .mega-menu .mega-menu__content .mega-menu__content--2.closing {
     transform: translateX(-100%);
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    /* Remove transition animation */
   }
 
   .mega-menu[open] .mega-menu__content .mega-menu__content--0 {
@@ -492,10 +492,10 @@ body {
   transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Add smooth fade out for background when closing */
+/* Remove smooth fade out for background when closing */
 .mega-menu__content__bg.closing {
   opacity: 0;
-  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Remove transition animation */
 }
 
 /* Mobile menu */
