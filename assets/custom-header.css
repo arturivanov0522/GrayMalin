@@ -759,8 +759,6 @@ body {
 /* Mobile Navigation Image Styles */
 .mobile-nav-image-container {
   padding: 20px 15px;
-  border-top: 1px solid rgba(var(--color-foreground), 0.1);
-  margin-top: 20px;
   display: none;
 }
 
@@ -784,11 +782,22 @@ body {
 
 @media screen and (max-width: 749px) {
   .mobile-nav-image-container {
-    padding: 15px 10px;
-    margin-top: 15px;
+    padding: 0 10px 15px 10px;
   }
   
   .mobile-nav-image {
     border-radius: 6px;
   }
+}
+
+.mobile-nav-small-images-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: 20px;
+}
+
+.mobile-nav-small-images-container .mobile-nav-image-text {
+  color: black;
+  text-align: center;
 }
