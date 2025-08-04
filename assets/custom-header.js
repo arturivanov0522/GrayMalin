@@ -56,6 +56,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const childContents = content.querySelectorAll('.mega-menu__content-child');
             childContents.forEach(childContent => {
+              const grandChildContents = childContent.querySelectorAll('.mega-menu__content-grandchild');
+              grandChildContents.forEach(grandChildContent => {
+                grandChildContent.addEventListener('click', (e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  const menuContent = document.querySelector('.mega-menu__content--2');
+                  const isOpen = document.querySelector('.mega-menu__content--2.open');
+                  if (isOpen) {
+                    menuContent.classList.remove('open');
+                    const menuTimer = setTimeout(() => {
+                      menuContent.classList.add('open');
+                    }, 400);
+                  }
+                });
+              });
+
               if (childContent.getAttribute('data-link-handle') === linkHandle) {
                 const timer = setTimeout(() => {
                   childContent.classList.remove('hide');
