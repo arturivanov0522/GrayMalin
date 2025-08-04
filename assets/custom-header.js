@@ -38,8 +38,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // init destination search input
 
-      console.log('nav = ', nav);
-
       fNavs.forEach(rmNav => {
         rmNav.classList.remove('active');
       });
@@ -59,9 +57,21 @@ document.addEventListener('DOMContentLoaded', () => {
             const childContents = content.querySelectorAll('.mega-menu__content-child');
             childContents.forEach(childContent => {
               if (childContent.getAttribute('data-link-handle') === linkHandle) {
-                childContent.classList.remove('hide');
+                const timer = setTimeout(() => {
+                  childContent.classList.remove('hide');
+                }, 300);
+                childContent.classList.remove('transition');
               } else {
-                childContent.classList.add('hide');
+                const menuContent = childContent.closest('.mega-menu__content--1');
+                menuContent.classList.remove('open');
+                const menuTimer = setTimeout(() => {
+                  menuContent.classList.add('open');
+                }, 400);
+
+                childContent.classList.add('transition');
+                const timer = setTimeout(() => {
+                  childContent.classList.add('hide');
+                }, 300);
               }
             });
           }
@@ -72,9 +82,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
       destinationEls.forEach(element => {
         if (element && linkHandle === element.getAttribute('data-link-handle')) {
-          element.classList.remove('hide');
+          const timer = setTimeout(() => {
+            element.classList.remove('hide');
+          }, 300);
+          element.classList.remove('transition');
         } else {
-          element.classList.add('hide');
+          element.classList.add('transition');
+          const timer = setTimeout(() => {
+            element.classList.add('hide');
+          }, 300);
         }
       });
 

@@ -341,8 +341,26 @@
               {%- endif -%}
             </ul>
           </nav>          
-
+          
           {%- comment -%} Mobile Navigation Image {%- endcomment -%}
+          <div class="mobile-nav-small-images-container">
+            {% if section.settings.mobile_nav_small_image_1 != blank %}
+              <div class="mobile-nav-small-image-container">
+                <a href="{{ section.settings.mobile_nav_small_image_1_link }}" class="mobile-nav-image-link">
+                  <img src="{{ section.settings.mobile_nav_small_image_1 | img_url: 'master' }}" alt="Image" class="mobile-nav-image" loading="lazy"/>
+                  <p class="mobile-nav-image-text">{{ section.settings.mobile_nav_small_image_1_text }}</p>
+                  </a>
+                </div>
+              {% endif %}
+            {% if section.settings.mobile_nav_small_image_2 != blank %}
+              <div class="mobile-nav-small-image-container">
+                <a href="{{ section.settings.mobile_nav_small_image_2_link }}" class="mobile-nav-image-link">
+                  <img src="{{ section.settings.mobile_nav_small_image_2 | img_url: 'master' }}" alt="Image" class="mobile-nav-image" loading="lazy"/>
+                  <p class="mobile-nav-image-text">{{ section.settings.mobile_nav_small_image_2_text }}</p>
+                </a>
+              </div>
+            {% endif %}
+          </div>
           {%- if section.settings.mobile_nav_image != blank -%}
             <div class="mobile-nav-image-container">
               {%- if section.settings.mobile_nav_image_link != blank -%}
