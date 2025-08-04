@@ -62,6 +62,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 }, 300);
                 childContent.classList.remove('transition');
               } else {
+                const menuContent = childContent.closest('.mega-menu__content--1');
+                menuContent.classList.remove('open');
+                const menuTimer = setTimeout(() => {
+                  menuContent.classList.add('open');
+                }, 400);
+
                 childContent.classList.add('transition');
                 const timer = setTimeout(() => {
                   childContent.classList.add('hide');
