@@ -181,7 +181,7 @@ body {
     will-change: transform;
   }
 
-  .custom-header .menu-list li .mega-menu .mega-menu__content {
+  .custom-header .menu-list li .mega-menu:not([open=true]) .mega-menu__content {
     position: fixed;
     top: 101px;
     height: 100vh;
@@ -190,16 +190,24 @@ body {
     z-index: 10;
     left: 0;
     transform: translateX(-100%);
-    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     will-change: transform;
+  }
+  .custom-header .menu-list li .mega-menu[open=true] .mega-menu__content {
+    position: fixed;
+    top: 101px;
+    height: 100vh;
+    padding: 0 !important;
+    border-top: 1px solid #DBE1E4;
+    z-index: 10;
+    left: 0;
+    transform: translateX(-100%);
   }
 
   .custom-header .menu-list li .mega-menu[open] .mega-menu__content {
     transform: translateX(0);
   }
   
-  .custom-header .menu-list li .mega-menu .mega-menu__content {
-    /* transform: translateX(0); */
+  .custom-header .menu-list li .mega-menu:not([open]) .mega-menu__content {
     transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
@@ -213,7 +221,18 @@ body {
     top: 50px;
   }
 
-  .custom-header .mega-menu .mega-menu__content .mega-menu__content--0,
+  .custom-header .mega-menu .mega-menu__content .mega-menu__content--0 {
+    width: 400px;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    background-color: #fff;
+    opacity: 0;
+    transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .custom-header .mega-menu[open] .mega-menu__content .mega-menu__content--0,
   .custom-header .mega-menu .mega-menu__content .mega-menu__content--1,
   .custom-header .mega-menu .mega-menu__content .mega-menu__content--2
   {
@@ -255,7 +274,7 @@ body {
 
   .custom-header .mega-menu .mega-menu__content .mega-menu__content--1 .mega-menu__content-child.transition {
     transform: translateX(-110%);
-    transition: all 0.4s ease-in;
+    transition: all 0.25s ease-in;
   }
   
   .custom-header .mega-menu .mega-menu__content .mega-menu__content--1 .mega-menu__content-child {
@@ -264,7 +283,7 @@ body {
   
   .custom-header .mega-menu .mega-menu__content .mega-menu__content--1 .mega-menu__content--1__search.transition {
     transform: translateX(-110%);
-    transition: all 0.4s ease-in;
+    transition: all 0.25s ease-in;
   }
   
   .custom-header .mega-menu .mega-menu__content .mega-menu__content--1 .mega-menu__content--1__search {
@@ -302,7 +321,7 @@ body {
     opacity: 1;
     padding: 2.4rem;
     border-right: 1px solid #DBE1E4;
-    transition: all 0.4s ease-in;
+    transition: all 0.2s ease-in;
     width: 400px;
   }
 
