@@ -11,7 +11,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const destinationEls = document.querySelectorAll('.mega-menu__content--1__search');
   const searchInputs = document.querySelectorAll('[js-destination-input]');
   const searchBtns = document.querySelectorAll('[js-destination-searchbtn]');
-
   //init
   menuItems.forEach(menu => {
     menu.addEventListener('mouseover', () => {
