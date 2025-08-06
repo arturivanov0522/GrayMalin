@@ -197,47 +197,7 @@
           data-section="{{ section.id }}"
           data-url="{{ product.url }}"
           class="product__info-container {% if is_clothing %}clothing{% endif %}{% if section.settings.enable_sticky_info %} product__column-sticky{% endif %}"
-        >
-          {% assign discount_meta = '' %}
-          {%- for collection in product.collections -%}
-            {% assign discount_metaobject = collection.metafields.custom.collection_discount.value %}
-
-            {% if discount_metaobject %}
-              {% assign now = 'now' | date: "%s" %}
-              {% assign today_start = 'now' | date: "%Y-%m-%d 00:00:00" | date: "%s" %}
-              {% assign today_end = 'now' | date: "%Y-%m-%d 23:59:59" | date: "%s" %}
-
-              {%- assign start_raw = discount_metaobject.start_date %}
-              {%- assign end_raw = discount_metaobject.end_date %}
-
-              {%- assign start_date = start_raw | default: today_start | date: "%s" %}
-              {%- assign end_date = end_raw | default: today_end | date: "%s" %}
-
-              {% if now >= start_date and now <= end_date %}
-                {% assign discount_meta = discount_metaobject.percentage | append: ':' | append: discount_metaobject.discount_value %}
-              {% endif %}
-            {% endif %}
-          {%- endfor -%}
-
-          {%- if product.metafields.custom.product_discounts.value != blank -%}
-            {%- assign discount_metaobject = product.metafields.custom.product_discounts.value -%}
-            {% if discount_metaobject %}
-              {% assign now = 'now' | date: "%s" %}
-              {% assign today_start = 'now' | date: "%Y-%m-%d 00:00:00" | date: "%s" %}
-              {% assign today_end = 'now' | date: "%Y-%m-%d 23:59:59" | date: "%s" %}
-
-              {%- assign start_raw = discount_metaobject.start_date %}
-              {%- assign end_raw = discount_metaobject.end_date %}
-
-              {%- assign start_date = start_raw | default: today_start | date: "%s" %}
-              {%- assign end_date = end_raw | default: today_end | date: "%s" %}
-
-              {% if now >= start_date and now <= end_date %}
-                {% assign discount_meta = discount_metaobject.percentage | append: ':' | append: discount_metaobject.discount_value %}
-              {% endif %}
-            {% endif %}
-          {%- endif -%}
-
+        
           {%- assign product_form_id = 'product-form-' | append: section.id -%}
 
           {% if first_edition %}
@@ -886,16 +846,14 @@
                         product: product,
                         block: block,
                         product_form_id: product_form_id,
-                        section_id: section.id,
-                        discount_meta: discount_meta
+                        section_id: section.id
                       %}
                     {%- else -%}
                       {% render 'product-variant-alternate',
                         product: product,
                         block: block,
                         product_form_id: product_form_id
-                        clothing: is_clothing,
-                        discount_meta: discount_meta
+                        clothing: is_clothing
                       %}
                     {%- endif -%}
                   {% endif %}
@@ -1206,8 +1164,7 @@
                     product_form_id: product_form_id,
                     section_id: section.id,
                     show_pickup_availability: true,
-                    product_type: product.type,
-                    discount_meta: discount_meta
+                    product_type: product.type
                   -%}
                 {% endif %}
               {% when 'value_prop' %}
