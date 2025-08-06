@@ -101,7 +101,6 @@
             disabled
           {% endif %}
         > 
-
         <input
           type="hidden"
           name="price"
@@ -427,8 +426,39 @@
                 {%- endif -%}
               </span>
 
-              <span class="cb-current-price">
-                {{- first_variant.price | money -}}
+              {%- if discount_meta != blank -%}
+                {% assign discount_percentage = discount_meta | split: ':' | first %}
+                {% assign discount_value = discount_meta | split: ':' | last %}
+
+                {% if discount_percentage != 'true' %}
+                  {%- assign discount_value = discount_value | times: 100 -%}
+                {%- else -%}
+                  {%- assign discount_value = discount_value | plus: 0 | times: 0.01 -%}
+                {% endif %}
+              {%- endif -%}
+
+              <span 
+                class="cb-current-price"
+                {% if discount_meta != blank %}
+                  {% if discount_percentage == 'true' %}
+                    data-percentage="{{ discount_value }}"
+                  {% else %}
+                    data-amount="{{ discount_value }}"
+                  {% endif %}
+                {% endif %}
+              >
+                {%- if discount_meta != blank -%}
+                  {% if discount_percentage == 'true' %}
+                    {% assign discount_price = first_variant.price | times: discount_value %}
+                    {% assign new_price = first_variant.price | minus: discount_price %}
+                  {% else %}
+                    {% assign new_price = first_variant.price | minus: discount_value %}
+                  {% endif %}
+                {% else %}
+                  {% assign new_price = first_variant.price %}
+                {%- endif -%}
+
+                {{- new_price | money -}}
               </span>
 
             {% else %}
