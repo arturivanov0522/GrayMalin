@@ -197,7 +197,7 @@
           data-section="{{ section.id }}"
           data-url="{{ product.url }}"
           class="product__info-container {% if is_clothing %}clothing{% endif %}{% if section.settings.enable_sticky_info %} product__column-sticky{% endif %}"
-        
+        >
           {%- assign product_form_id = 'product-form-' | append: section.id -%}
 
           {% if first_edition %}
@@ -227,7 +227,6 @@
                     </h2>
                   </a>
                 </div>
-
                 {% if section.settings.enable_pdp_announcement %}
                   <div class="desktop-only">
                     {%- for pdp_announcement in shop.metaobjects.pdp_announcements.values -%}
@@ -250,7 +249,6 @@
                       {%- endif -%}
                     {%- endfor -%}
                   </div>
-
                 {% endif %}                
                 {% if customer %}
                   {% if product.tags contains 'Wholesale Only' %}
