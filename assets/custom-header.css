@@ -391,6 +391,17 @@ body {
     padding: 0;
   }
 
+  .mega-menu__content-child > * {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .mega-menu__content--1.open ul.mega-menu__content-child > * {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
   .custom-header .mega-menu__content-link.active {
     text-decoration: underline !important;
   }
