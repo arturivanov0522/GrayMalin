@@ -12131,6 +12131,15 @@ h1.slideshow__text  .banner__text {
     grid-template-columns: repeat(4, 25%);
   }
 
+  #MainContent details[data-filter-type="destinations"] input.mobile-facets__checkbox {
+    width: 100%;
+    left : 0!important;
+    top : 0!important;
+    height : 100%;
+    margin: 0!important;
+    opacity: 0!important;
+  }
+
   #MainContent details[data-filter-type="format"] .mobile-facets__list {
     grid-template-columns: repeat(2, 50%);
   }
