@@ -962,4 +962,81 @@ label.frame-option .second-row:empty {
 .related-cart-product-card_btn {
   margin-top: 12px;
 }
+/* Discount code styles */
+#CartDrawer .discount-code-applied .discounts__discount {
+  justify-content: flex-start;
+  color: var(--dark-blue);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  letter-spacing: normal;
+}
+
+#CartDrawer #discount-code-remove {
+  font-weight: 500;
+  font-size: 16px;
+  text-transform: uppercase;
+  margin-left: 10px;
+}
+
+#CartDrawer .disconunt-form {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+#CartDrawer .disconunt-form #discount-code-input {
+  flex: 1;
+  font-size: 16px;
+  letter-spacing: normal;
+  font-weight: 500;
+  height: 56px;
+  line-height: 24px;
+  font-family: 'Gotham';
+  color: var(--dark-gray);
+  border: 1px solid #a0a0a0;
+  border-right: none;
+  text-transform: uppercase;
+  padding-left: 15px;
+}
+
+#CartDrawer .disconunt-form #discount-code-input::placeholder {
+  color: #a0a0a0;
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: 1.2px;
+  line-height: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+#CartDrawer #discount-code-apply {
+  height: 56px;
+  border: 1px solid #a0a0a0;
+  margin-right: -1px;
+  width: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fff;
+  cursor: pointer;
+}
+
+#CartDrawer #discount-code-apply svg {
+  width: 15px;
+  height: 15px;
+}
+
+#CartDrawer #discount-code-apply svg path {
+  fill: #b0b0b0;
+  stroke: #fff;
+}
+
+#CartDrawer .discound-code-error {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--orange);
+  margin: -12px 0 8px;
+}
+
 /* Card End Style End */
