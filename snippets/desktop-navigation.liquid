@@ -247,7 +247,7 @@
                             {% assign menuTitle = block.settings.menu_title | handleize %}
                             {% if block.type == 'menu-item' and cTitle == menuTitle %}
                               {% if block.settings.image != blank %}
-                                <a href="{{ block.settings.image_link }}">
+                                <a href="{{ block.settings.image_link }}" style="transition-delay: 0.35s">
                                   <img src="{{ block.settings.image | img_url: 'master' }}" alt="{{ menuTitle }}" class="mega-menu__content-child__image"/>
                                 </a>
                                 {% if block.settings.caption != blank %}
@@ -256,7 +256,7 @@
                                   </a>
                                 {% endif %}
                               {% else %}
-                                <a href="{{ block.settings.image_link }}">
+                                <a href="{{ block.settings.image_link }}" style="transition-delay: 0.35s">
                                   <img src="{{ 'blank_image.png' | asset_url }}" alt="{{ menuTitle }}" class="mega-menu__content-child__image"/> 
                                 </a>
                                 {% if block.settings.caption != blank %}
@@ -279,6 +279,7 @@
                             <li 
                               class="mega-menu__content-grandchild{% if grandchild.title contains ' - Header' or grandchild.title contains ' - Label' %} mega-menu__content-grandchild__header{% endif %}"
                               {% if regionTitle != '' %} data-region-title="{{ regionTitle }}"{% endif %}
+                              style="transition-delay: {{ forloop.index0 | times: 0.05 | plus: 0.35 }}s"
                             >
                               {% assign link_url = grandchild.url %}
                               {% assign handle = link_url | split: '/' | last %}
@@ -315,11 +316,14 @@
                                 >
                                   {{ grandchild.title }}
                                   
-                                  {% if view_all != 'view all' and is_collection == true and grandchild.url contains '/collections/'  %}
-                                    <svg width="6" height="10" viewBox="0 0 6 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                      <path d="M1.44444 0.875L5 4.875L1.44444 8.875" stroke="#3E4856" stroke-linecap="round"/>
-                                    </svg>
-                                  {% endif %}
+                                  {% comment %} uncomment if you want to enable 3rd drawer {% endcomment %}
+                                  {%- comment -%}
+                                    {% if view_all != 'view all' and is_collection == true and grandchild.url contains '/collections/'  %}
+                                      <svg width="6" height="10" viewBox="0 0 6 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M1.44444 0.875L5 4.875L1.44444 8.875" stroke="#3E4856" stroke-linecap="round"/>
+                                      </svg>
+                                    {% endif %}
+                                  {%- endcomment -%}
                                 </a>
                               {% endif %}
                             </li>

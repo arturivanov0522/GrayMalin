@@ -25,6 +25,8 @@ class CartDrawer extends HTMLElement {
   }
 
   open(triggeredBy) {
+    // Close desktop menu
+    document.querySelector('.mega-menu__content__bg.active')?.click()
     if (triggeredBy) this.setActiveElement(triggeredBy);
     const cartDrawerNote = this.querySelector('[id^="Details-"] summary');
     if (cartDrawerNote && !cartDrawerNote.hasAttribute('role')) this.setSummaryAccessibility(cartDrawerNote);

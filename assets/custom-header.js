@@ -111,70 +111,70 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // menu events
-  const sMenuItems = document.querySelectorAll('[js-second-menu-item]');
-  sMenuItems.forEach(item => {
-    item.addEventListener('click', (e) => {
-      e.preventDefault();
-      const itemHandle = item.getAttribute('data-link-handle');
+  // menu events | uncomment if you want to enable 3rd drawer
+  // const sMenuItems = document.querySelectorAll('[js-second-menu-item]');
+  // sMenuItems.forEach(item => {
+  //   item.addEventListener('click', (e) => {
+  //     e.preventDefault();
+  //     const itemHandle = item.getAttribute('data-link-handle');
 
-      if (itemHandle === 'view-all') {
-        window.location.href = item.href;
-        return
-      }
+  //     if (itemHandle === 'view-all') {
+  //       window.location.href = item.href;
+  //       return
+  //     }
 
-      const handle = item.getAttribute('data-collection-id');
-      fetch(`/collections/${handle}/products.json?limit=5`)
-      .then(response => response.json())
-      .then(data => {
-        console.log(data.products); // array of product objects
-        const products = data.products;
-        if (products.length > 0) {
-          const collection_title = item.getAttribute('data-link-title');
+  //     const handle = item.getAttribute('data-collection-id');
+  //     fetch(`/collections/${handle}/products.json?limit=5`)
+  //     .then(response => response.json())
+  //     .then(data => {
+  //       console.log(data.products); // array of product objects
+  //       const products = data.products;
+  //       if (products.length > 0) {
+  //         const collection_title = item.getAttribute('data-link-title');
           
-          let productHtml = `<div class="product-list"><div class="product-list__slick" id="nav-slick">`;
-          products.forEach((product, index) => {
-            const image = product.images[0].src;
-            const title = product.title;
+  //         let productHtml = `<div class="product-list"><div class="product-list__slick" id="nav-slick">`;
+  //         products.forEach((product, index) => {
+  //           const image = product.images[0].src;
+  //           const title = product.title;
 
-            const aspect_val = product.images[0].width / product.images[0].height;
+  //           const aspect_val = product.images[0].width / product.images[0].height;
 
-            productHtml += `
-              <div class="product-item" data-title="${title}">
-                <a href="/products/${product.handle}">
-                  <img src="${image}" alt="${title}" style="aspect-ratio: ${aspect_val}; --width: ${aspect_val > 1 ? '70%': '55%'};"/>
-                </a>
-              </div>
-            `;
-          });
-          productHtml += `
-            </div>
-            <div class="product-list__bottom">
-              <p class="product-list__bottom-title">${products[0].title}</p>
-              <p>${collection_title}</p>
+  //           productHtml += `
+  //             <div class="product-item" data-title="${title}">
+  //               <a href="/products/${product.handle}">
+  //                 <img src="${image}" alt="${title}" style="aspect-ratio: ${aspect_val}; --width: ${aspect_val > 1 ? '70%': '55%'};"/>
+  //               </a>
+  //             </div>
+  //           `;
+  //         });
+  //         productHtml += `
+  //           </div>
+  //           <div class="product-list__bottom">
+  //             <p class="product-list__bottom-title">${products[0].title}</p>
+  //             <p>${collection_title}</p>
 
-              <a href="/collections/${handle}" class="product-list__bottom-link">
-                View Full Collection
-              </a>
-            </div>
-          `;
-          productHtml += '</div>';
+  //             <a href="/collections/${handle}" class="product-list__bottom-link">
+  //               View Full Collection
+  //             </a>
+  //           </div>
+  //         `;
+  //         productHtml += '</div>';
 
-          const menuContent = item.closest('[js-mega-menu-content]').parentNode.querySelector('.mega-menu__content--2');
-          if (menuContent.getAttribute('data-index') == '2') {
-            menuContent.classList.add('open');
+  //         const menuContent = item.closest('[js-mega-menu-content]').parentNode.querySelector('.mega-menu__content--2');
+  //         if (menuContent.getAttribute('data-index') == '2') {
+  //           menuContent.classList.add('open');
 
-            menuContent.innerHTML = productHtml;
-            setTimeout(() => {
-              initSlick();
-            }, 450);
-          }
-        } else {
-          window.location.href = item.href;
-        }
-      });
-    })
-  });
+  //           menuContent.innerHTML = productHtml;
+  //           setTimeout(() => {
+  //             initSlick();
+  //           }, 450);
+  //         }
+  //       } else {
+  //         window.location.href = item.href;
+  //       }
+  //     });
+  //   })
+  // });
 
   // Search inputs
   searchBtns.forEach(btn => {
