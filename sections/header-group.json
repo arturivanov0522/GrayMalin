@@ -151,15 +151,62 @@
     },
     "custom_header_ibxTHw": {
       "type": "custom-header",
+      "blocks": {
+        "image_content_BGzEB8": {
+          "type": "image-content",
+          "settings": {
+            "menu_title": "shop",
+            "image": "shopify://shop_images/Shop_1.jpg",
+            "image_link": "shopify://collections/most-popular",
+            "caption": "<p>Shop Most popular</p>",
+            "caption_link": "shopify://collections/most-popular"
+          }
+        },
+        "image_content_eFNkCN": {
+          "type": "image-content",
+          "settings": {
+            "menu_title": "Lifestyle",
+            "image": "shopify://shop_images/Lifestyle.jpg",
+            "image_link": "shopify://blogs/travel-guide",
+            "caption": "<p>Travel Guide</p>",
+            "caption_link": "shopify://blogs/travel-guide"
+          }
+        },
+        "image_content_yYC7Az": {
+          "type": "image-content",
+          "settings": {
+            "menu_title": "",
+            "image": "shopify://shop_images/About.jpg",
+            "image_link": "shopify://pages/meet-the-brand",
+            "caption": "<p>Meet Gray</p>",
+            "caption_link": "shopify://pages/meet-the-brand"
+          }
+        }
+      },
+      "block_order": [
+        "image_content_BGzEB8",
+        "image_content_eFNkCN",
+        "image_content_yYC7Az"
+      ],
       "name": "Custom header",
       "settings": {
         "menu": "new-main-menu",
         "sticky_header_type": "always",
         "enable_country_selector": false,
         "secondary_announcement_bar_checkbox": true,
-        "secondary_announcement_bar_bg_color": "#E8EEF0",
+        "secondary_announcement_bar_bg_color": "#e8eef0",
         "secondary_announcement_bar_text": "FREE SHIPPING ON ORDERS OVER $499",
-        "secondary_announcement_bar_link": ""
+        "secondary_announcement_bar_link": "",
+        "mobile_nav_small_image_1_link": "",
+        "mobile_nav_small_image_1_text": "",
+        "mobile_nav_small_image_1_text_link": "",
+        "mobile_nav_small_image_2_link": "",
+        "mobile_nav_small_image_2_text": "",
+        "mobile_nav_small_image_2_text_link": "",
+        "mobile_nav_image": "shopify://shop_images/Shop_1.jpg",
+        "mobile_nav_image_link": "shopify://collections/most-popular",
+        "mobile_nav_image_text": "Shop Most popular",
+        "mobile_nav_image_text_link": "shopify://collections/most-popular"
       }
     }
   },
