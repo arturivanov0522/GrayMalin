@@ -1174,7 +1174,9 @@ window.addEventListener("load", function() {
   // Remove filter-related params (those starting with 'filter.')
   const sort_type = searchParams.get("sort_by");
 
-  console.log("sort_type", sort_type);
+  // console.log("sort_type", sort_type);
 
-  document.querySelector(".gm-sort-accordion input.mobile-facets__checkbox[data-sort-type='" + sort_type + "']").checked = true;
+  if(sort_type) {
+    document.querySelector(".gm-sort-accordion input.mobile-facets__checkbox[data-sort-type='" + sort_type + "']").checked = true;
+  }  
 });

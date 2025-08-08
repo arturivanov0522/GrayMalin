@@ -27,7 +27,7 @@ class FacetFiltersForm extends HTMLElement {
       const cbItems = facetForm.querySelectorAll('.mobile-facets__checkbox');
       cbItems.forEach(cbItem => {
         cbItem.addEventListener('change', (event) => {
-          console.log("cbItems", cbItem);
+          // console.log("cbItems", cbItem);
           this.onSubmitHandler(event, false);
         });
       });
@@ -126,7 +126,7 @@ class FacetFiltersForm extends HTMLElement {
   }
 
   static renderProductCount(html) {
-    console.log("html", html);
+    // console.log("html", html);
     const count = new DOMParser().parseFromString(html, 'text/html').getElementById('ProductCount').innerHTML;
     const container = document.getElementById('ProductCount');
     const containerDesktop = document.getElementById('ProductCountDesktop');
@@ -139,7 +139,7 @@ class FacetFiltersForm extends HTMLElement {
     const loadingSpinners = document.querySelectorAll('.facets-container .loading__spinner, facet-filters-form .loading__spinner');
     loadingSpinners.forEach((spinner) => spinner.classList.add('hidden'));
 
-    console.log("html text", new DOMParser().parseFromString(html, 'text/html').getElementById('ProductGridContainer').getAttribute("data-pro-cnt"));
+    // console.log("html text", new DOMParser().parseFromString(html, 'text/html').getElementById('ProductGridContainer').getAttribute("data-pro-cnt"));
 
     const pro_cnt = new DOMParser().parseFromString(html, 'text/html').getElementById('ProductGridContainer').getAttribute("data-pro-cnt");
     document.querySelector(".mobile-drawer-filter-result-count").innerHTML = "(" + pro_cnt + ")";
@@ -238,7 +238,7 @@ class FacetFiltersForm extends HTMLElement {
     });
 
     if(document.getElementById('FacetFiltersFormMobile')){
-      document.getElementById('FacetFiltersFormMobile').closest('menu-drawer').bindEvents();
+      document.getElementById('FacetFiltersFormMobile').closest('menu-drawer')?.bindEvents();
     }    
   }
 
@@ -325,12 +325,12 @@ class FacetFiltersForm extends HTMLElement {
       } else {
         new_url = new_url + "?" + searchParams;
       }
-      console.log("searchParams", new_url);
+      // console.log("searchParams", new_url);
       fetch(new_url)
       .then((response) => response.text())
       .then((responseText) => {
         const html = responseText;
-        console.log("html", html);
+        // console.log("html", html);
         const pro_cnt = new DOMParser().parseFromString(html, 'text/html').getElementById('ProductGridContainer').getAttribute("data-pro-cnt");
         document.querySelector(".mobile-drawer-filter-result-count").innerHTML = "(" + pro_cnt + ")";
       });     
@@ -373,7 +373,7 @@ class FacetFiltersForm extends HTMLElement {
     // Remove sort_by parameter
     searchParams.delete('sort_by');
 
-    console.log("searchParams after removal is ", window.location.search);
+    // console.log("searchParams after removal is ", window.location.search);
 
     // Render the page with only search params remaining
     FacetFiltersForm.renderPage(searchParams.toString(), event);
