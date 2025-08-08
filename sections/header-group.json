@@ -124,6 +124,7 @@
         "search_ds_collections_JA3crY",
         "search_ds_products_mHRDbp"
       ],
+      "disabled": true,
       "settings": {
         "b2b_account_url": "https://shopify.com/59460780229/account/orders",
         "logo_position": "middle-left",
@@ -147,10 +148,24 @@
         "padding_top": 0,
         "padding_bottom": 0
       }
+    },
+    "custom_header_ibxTHw": {
+      "type": "custom-header",
+      "name": "Custom header",
+      "settings": {
+        "menu": "new-main-menu",
+        "sticky_header_type": "always",
+        "enable_country_selector": false,
+        "secondary_announcement_bar_checkbox": true,
+        "secondary_announcement_bar_bg_color": "#E8EEF0",
+        "secondary_announcement_bar_text": "FREE SHIPPING ON ORDERS OVER $499",
+        "secondary_announcement_bar_link": ""
+      }
     }
   },
   "order": [
     "announcement-bar",
-    "header"
+    "header",
+    "custom_header_ibxTHw"
   ]
 }

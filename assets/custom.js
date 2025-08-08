@@ -725,10 +725,29 @@
       }
   });
 
-    $('header-menu details').on('mouseover', function() {
-        $(this).attr('open', true);
+    // $('header-menu details').on('mouseover', function() {
+    //   console.log('content')
+    //   $(this).attr('open', true);
+    // }).on('mouseout', function() {
+    //   $(this).attr('open', false);
+    // });
+
+
+    $('header-menu details').on('click', function(e) {
+      e.preventDefault();
+
+      document.querySelectorAll('header-menu details').forEach(detail => {
+        detail.removeAttribute('open');
+      });
+      
+      if (!e.target.classList.contains('mega-menu__content__bg')) {
+        $(this).attr('open', true); // open
+        $(this).find('[js-mega-menu-content]').first().addClass('open');
+
+        $('[js-navigation-closed]').addClass('active');
+      }
     }).on('mouseout', function() {
-        $(this).attr('open', false);
+      //$(this).attr('open', false);
     });
 
     // Change mega menu dropdown image on link hover
