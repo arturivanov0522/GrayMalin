@@ -12066,6 +12066,7 @@ h1.slideshow__text  .banner__text {
     width: 100%!important;
     left : unset!important;
     right: -450px;
+    z-index: 99;
     transition : all 0.5s;
   }
 
@@ -12074,7 +12075,8 @@ h1.slideshow__text  .banner__text {
     opacity : 0;
   }
 
-  #MainContent .filter-drawer-details.drawer--active:has(input.mobile-facets__checkbox:checked) .fixed-button-footer.mobile-facets__footer {
+  #MainContent .filter-drawer-details.drawer--active:has(input.mobile-facets__checkbox:checked) .fixed-button-footer.mobile-facets__footer,
+  #MainContent .filter-drawer-details.drawer--active .fixed-button-footer.mobile-facets__footer.active-filters {
     opacity : 1;
   }
 
