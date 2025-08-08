@@ -46,10 +46,10 @@ Wish there were a better way to do this GM filters are so unique that default fi
 
 {%- if filters.size > 0 and has_any_filters -%}
   <details
-    id="Details-Mobile-{{ forloop.index }}-{{ section.id }}"
+    id="Details-Mobile-{{ index }}-{{ section.id }}"
     class="mobile-facets__details js-filter"
     data-filter-type="{{ filter_type }}"
-    data-index="mobile-{{ forloop.index }}"
+    data-index="mobile-{{ index }}"
     {% if applied_curr_group == true %}
       open
     {% endif %}
@@ -66,7 +66,7 @@ Wish there were a better way to do this GM filters are so unique that default fi
       </div>
     </summary>
     <div
-      id="FacetMobile-{{ forloop.index }}-{{ section.id }}"
+      id="FacetMobile-{{ index }}-{{ section.id }}"
       class="mobile-facets__submenu gradient"
     >
       {% comment %} {% unless filter_type == 'drawer' %}
