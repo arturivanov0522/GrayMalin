@@ -33,6 +33,8 @@ class FacetFiltersForm extends HTMLElement {
       });
     }
 
+    FacetFiltersForm.updateFacetCta();
+
     const facetWrapper = this.querySelector('#FacetsWrapperDesktop');
     if (facetWrapper) facetWrapper.addEventListener('keyup', onKeyUpEscape);
   }
@@ -240,6 +242,8 @@ class FacetFiltersForm extends HTMLElement {
     if(document.getElementById('FacetFiltersFormMobile')){
       document.getElementById('FacetFiltersFormMobile').closest('menu-drawer')?.bindEvents();
     }    
+
+    FacetFiltersForm.updateFacetCta()
   }
 
   static renderCounts(source, target) {
@@ -294,6 +298,15 @@ class FacetFiltersForm extends HTMLElement {
   
     // Update the URL with only non-filter params and any active filters
     history.pushState({ searchParams: newParams.toString() }, '', `${window.location.pathname}?${newParams.toString()}`);
+  }
+
+  static updateFacetCta() {    
+    const drawerCTA = document.querySelector('.js-mobile-facets__footer');
+    if(new URLSearchParams(window.location.search).toString()){
+      drawerCTA.classList.add('active-filters');
+    } else {
+      drawerCTA.classList.remove('active-filters');
+    }
   }
 
   static getSections() {
