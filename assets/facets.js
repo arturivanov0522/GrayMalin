@@ -143,8 +143,9 @@ class FacetFiltersForm extends HTMLElement {
 
     // console.log("html text", new DOMParser().parseFromString(html, 'text/html').getElementById('ProductGridContainer').getAttribute("data-pro-cnt"));
 
-    const pro_cnt = new DOMParser().parseFromString(html, 'text/html').getElementById('ProductGridContainer').getAttribute("data-pro-cnt");
-    document.querySelector(".mobile-drawer-filter-result-count").innerHTML = "(" + pro_cnt + ")";
+    // Temp hide
+    //const pro_cnt = new DOMParser().parseFromString(html, 'text/html').getElementById('ProductGridContainer').getAttribute("data-pro-cnt");
+    //document.querySelector(".mobile-drawer-filter-result-count").innerHTML = "(" + pro_cnt + ")";
   }
 
   static renderFilters(html, event, searchParams) {
@@ -344,8 +345,9 @@ class FacetFiltersForm extends HTMLElement {
       .then((responseText) => {
         const html = responseText;
         // console.log("html", html);
-        const pro_cnt = new DOMParser().parseFromString(html, 'text/html').getElementById('ProductGridContainer').getAttribute("data-pro-cnt");
-        document.querySelector(".mobile-drawer-filter-result-count").innerHTML = "(" + pro_cnt + ")";
+        // Temp hide
+        //const pro_cnt = new DOMParser().parseFromString(html, 'text/html').getElementById('ProductGridContainer').getAttribute("data-pro-cnt");
+        //document.querySelector(".mobile-drawer-filter-result-count").innerHTML = "(" + pro_cnt + ")";
       });     
     } else {
       const forms = [];
