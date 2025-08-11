@@ -30,7 +30,7 @@
 
 .collection-modal-block .filter-drawer-details .modal__content,
 .modal-filter .filter-drawer-details .collection-modal-content {
-    top: 0;    
+    top: 0!important;    
     position: fixed;
 }
 
@@ -133,7 +133,7 @@ details-modal.collection-modal-block,
 }
 
 .modal-filter .collection-modal-content {
-    max-width: 526px;
+    max-width: 680px;
     max-height: 100vh;
     height: calc(100vh - 270px);
     overflow-y: scroll;
@@ -499,8 +499,8 @@ details-modal.collection-modal-block,
     }
 
     .collection-modal-block .active-facets__button svg {
-        width: 13px;
-        height: 19px;
+        width: 13px !important;
+        height: 19px !important;
     }    
 
     .filter-sort-section {

@@ -41,6 +41,10 @@ class DetailsModal extends HTMLElement {
   }
 
   open(event) {
+    // Close desktop menu    
+    if(this.classList.contains('header__search')){
+      document.querySelector('.mega-menu__content__bg.active')?.click()
+    }    
     this.onBodyClickEvent = this.onBodyClickEvent || this.onBodyClick.bind(this);
     event.target.closest('details').setAttribute('open', true);
     document.body.addEventListener('click', this.onBodyClickEvent);
