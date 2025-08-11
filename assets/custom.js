@@ -725,10 +725,29 @@
       }
   });
 
-    $('header-menu details').on('mouseover', function() {
-        $(this).attr('open', true);
+    // $('header-menu details').on('mouseover', function() {
+    //   console.log('content')
+    //   $(this).attr('open', true);
+    // }).on('mouseout', function() {
+    //   $(this).attr('open', false);
+    // });
+
+
+    $('header-menu details').on('click', function(e) {
+      e.preventDefault();
+
+      document.querySelectorAll('header-menu details').forEach(detail => {
+        detail.removeAttribute('open');
+      });
+      
+      if (!e.target.classList.contains('mega-menu__content__bg')) {
+        $(this).attr('open', true); // open
+        $(this).find('[js-mega-menu-content]').first().addClass('open');
+
+        $('[js-navigation-closed]').addClass('active');
+      }
     }).on('mouseout', function() {
-        $(this).attr('open', false);
+      //$(this).attr('open', false);
     });
 
     // Change mega menu dropdown image on link hover
@@ -1119,3 +1138,45 @@ new Swiper('.images-banner-item-wrapper', {
 })
 
 // Related Products Section Script End 
+
+
+// begin drawer filter search function
+document.addEventListener("DOMContentLoaded", function() {
+  var filterSearchInput = document.querySelectorAll(".gm-filter-search-container input");
+
+  filterSearchInput.forEach(searchIn => {
+    searchIn.addEventListener("keyup", function(event) {
+      var filterItems = this.closest(".mobile-facets__submenu").querySelectorAll(".mobile-facets__item");
+      console.log("Enter Text", this.value);
+      const in_txt = this.value.toLowerCase();
+      filterItems.forEach(item => {
+        item.classList.remove("is-hidden");
+      });
+      if(in_txt != "") {
+        filterItems.forEach(item => {
+          const item_text = item.querySelector(".facet-checkbox__text").innerText.toLowerCase();
+          if(item_text.indexOf(in_txt) == -1) {
+            // console.log("search result", item_text.indexOf(in_txt));
+            item.classList.add("is-hidden");
+          }
+        });
+      }
+    });
+  });
+
+  // const pro_cnt = new DOMParser().parseFromString(html, 'text/html').getElementById('ProductGridContainer').getAttribute("data-pro-cnt");
+  // document.querySelector(".mobile-drawer-filter-result-count").innerHTML = "(" + pro_cnt + ")";
+});
+
+window.addEventListener("load", function() {
+  const searchParams = new URLSearchParams(window.location.search);
+
+  // Remove filter-related params (those starting with 'filter.')
+  const sort_type = searchParams.get("sort_by");
+
+  // console.log("sort_type", sort_type);
+
+  if(sort_type) {
+    document.querySelector(".gm-sort-accordion input.mobile-facets__checkbox[data-sort-type='" + sort_type + "']").checked = true;
+  }  
+});

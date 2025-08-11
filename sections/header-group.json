@@ -124,6 +124,7 @@
         "search_ds_collections_JA3crY",
         "search_ds_products_mHRDbp"
       ],
+      "disabled": true,
       "settings": {
         "b2b_account_url": "https://shopify.com/59460780229/account/orders",
         "logo_position": "middle-left",
@@ -147,10 +148,73 @@
         "padding_top": 0,
         "padding_bottom": 0
       }
+    },
+    "custom_header_ibxTHw": {
+      "type": "custom-header",
+      "blocks": {
+        "image_content_BGzEB8": {
+          "type": "image-content",
+          "settings": {
+            "menu_title": "shop",
+            "image": "shopify://shop_images/Shop_1.jpg",
+            "image_link": "shopify://collections/most-popular",
+            "caption": "<p>Shop Most popular</p>",
+            "caption_link": "shopify://collections/most-popular"
+          }
+        },
+        "image_content_eFNkCN": {
+          "type": "image-content",
+          "settings": {
+            "menu_title": "Lifestyle",
+            "image": "shopify://shop_images/Lifestyle.jpg",
+            "image_link": "shopify://blogs/travel-guide",
+            "caption": "<p>Travel Guide</p>",
+            "caption_link": "shopify://blogs/travel-guide"
+          }
+        },
+        "image_content_yYC7Az": {
+          "type": "image-content",
+          "settings": {
+            "menu_title": "About",
+            "image": "shopify://shop_images/About.jpg",
+            "image_link": "shopify://pages/meet-the-brand",
+            "caption": "<p>Meet Gray</p>",
+            "caption_link": "shopify://pages/meet-the-brand"
+          }
+        }
+      },
+      "block_order": [
+        "image_content_BGzEB8",
+        "image_content_eFNkCN",
+        "image_content_yYC7Az"
+      ],
+      "name": "Custom header",
+      "settings": {
+        "menu": "new-main-menu",
+        "sticky_header_type": "always",
+        "enable_country_selector": false,
+        "secondary_announcement_bar_checkbox": true,
+        "secondary_announcement_bar_bg_color": "#e8eef0",
+        "secondary_announcement_bar_text": "FREE SHIPPING ON ORDERS OVER $499",
+        "secondary_announcement_bar_link": "",
+        "mobile_nav_small_image_1": "shopify://shop_images/Mask_group-1_7c126a3f-8bd4-44fa-8f25-2934bb5c4cc7.jpg",
+        "mobile_nav_small_image_1_link": "shopify://collections/dogs-of-baseball",
+        "mobile_nav_small_image_1_text": "Most Popular",
+        "mobile_nav_small_image_1_text_link": "shopify://collections/dogs-of-baseball",
+        "mobile_nav_small_image_2": "shopify://shop_images/Mask_group_2bdf7551-23a1-400a-b8d8-34cbb5f64345.jpg",
+        "mobile_nav_small_image_2_link": "",
+        "mobile_nav_small_image_2_text": "New Arrivals",
+        "mobile_nav_small_image_2_text_link": "",
+        "mobile_nav_image": "shopify://shop_images/Shop_1.jpg",
+        "mobile_nav_image_link": "shopify://collections/photography",
+        "mobile_nav_image_text": "All Photography",
+        "mobile_nav_image_text_link": "shopify://collections/photography"
+      }
     }
   },
   "order": [
     "announcement-bar",
-    "header"
+    "header",
+    "custom_header_ibxTHw"
   ]
 }

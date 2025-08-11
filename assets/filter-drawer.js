@@ -49,6 +49,15 @@ class FilterDrawer extends HTMLElement {
         }
       }
     });
+
+    if(document.querySelector(".mobile-facets__details[data-filter-type='destinations']")) {
+      const filterItem = document.querySelector(".mobile-facets__details[data-filter-type='destinations']");
+      // console.log("dddd", filterItem.getAttribute("open"));
+      if(filterItem.getAttribute("open") == null) {
+        filterItem.querySelector("summary").click();
+      }
+    }
+    
     
 
     trapFocus(
@@ -56,10 +65,10 @@ class FilterDrawer extends HTMLElement {
       this.detailsContainer.querySelector('input:not([type="hidden"])')
     );
 
-    const firstFacetDetail = this.querySelector('.mobile-facets__details');
-    if (firstFacetDetail) {
-      firstFacetDetail.setAttribute('open', '');
-    }
+    // const firstFacetDetail = this.querySelector('.mobile-facets__details');
+    // if (firstFacetDetail) {
+    //   firstFacetDetail.setAttribute('open', '');
+    // }
   }
 
   close(focusToggle = true) {

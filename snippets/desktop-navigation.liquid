@@ -1,0 +1,387 @@
+{% assign menu = section.settings.menu %}
+<div class="custom-header__inline-menu">
+  <ul class="menu-list">
+    {% if customer and customer.b2b? %}
+      {%- for link in linklists['wholesale-menu'].links -%}
+        {% assign parent_name = link.title %}
+        <li>
+          {% if link.links.size > 0 %}
+            <header-menu>
+              <div id="Details-HeaderMenu-{{ forloop.index }}" class="mega-menu">
+                <div
+                  id="HeaderMenu-{{ link.handle }}"
+                  class="header__menu-item list-menu__item link focus-inset"
+                >
+                  <span
+                    {%- if link.child_active %}
+                      class="header__active-menu-item"
+                    {% endif %}
+                  >
+                    <a href="{{ link.url }}">{{- link.title | escape -}}</a>
+                  </span>
+                  {% render 'icon-caret' %}
+                </div>
+
+                <div
+                  id="MegaMenu-Content-{{ forloop.index }}"
+                  class="mega-menu__content color-{{ section.settings.menu_color_scheme }} gradient motion-reduce global-settings-popup"
+                  tabindex="-1"
+                >
+                  <ul class="mega-menu__content--0" js-mega-menu-content data-index="0">
+                    {% for childlink in link.links %}
+                      <li {% if childlink.title contains 'ontinued' %}class="hide"{% endif %}>
+                        <a 
+                          href="{{ childlink.url }}" 
+                          class="mega-menu__content-link{% if childlink.links.size > 0 %} mega-menu__content-link__has-child{% endif %}" 
+                          data-link-handle="{{ childlink.handle }}"
+                          data-index="1"
+                        >
+                          {{ childlink.title }}
+
+                          {% if childlink.links.size > 0 %}
+                            <svg width="6" height="10" viewBox="0 0 6 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M1.44444 0.875L5 4.875L1.44444 8.875" stroke="#3E4856" stroke-linecap="round"/>
+                            </svg>
+                          {% endif %}
+                        </a>
+                      </li>
+                    {% endfor %}
+
+                    {% for block in section.blocks %}
+                      {% assign blockTitle = block.settings.menu_title | handleize %}
+                      {% assign linkTitle = link.title | handleize %}
+                      {% if block.type == 'image-content' and blockTitle == linkTitle %}
+                        <div class="mega-menu__content-0__bottom">
+                          <h1>image content</h1>
+                          {% if block.settings.image != blank %}
+                            <img src="{{ block.settings.image | img_url: 'master' }}" alt="{{ linkTitle }}"/>  
+                          {% else %}
+                            <img src="{{ 'blank_image.png' | asset_url }}" alt="{{ linkTitle }}"/>  
+                          {% endif %}
+                        </div>
+                      {% endif %}
+                    {% endfor %}
+                  </ul>
+
+                  <div class="mega-menu__content--1" js-mega-menu-content data-index="1">
+                    {% for childlink in link.links %}
+                      {% if childlink.links.size > 0 %}
+                        {% if childlink.handle == 'by-destination' %}
+                          {% render 'nav-search', childlink: childlink %}
+                        {% endif %}
+
+                        <ul class="mega-menu__content-child hide" data-link-handle="{{ childlink.handle }}">
+                          {% for block in section.blocks %}
+                            {% assign cTitle = childlink.title | handleize %}
+                            {% assign menuTitle = block.settings.menu_title | handleize %}
+                            {% if block.type == 'menu-item' and cTitle == menuTitle %}
+                              {% if block.settings.image != blank %}
+                                <img src="{{ block.settings.image | img_url: 'master' }}" alt="{{ menuTitle }}" class="mega-menu__content-child__image"/>
+                              {% else %}
+                                <img src="{{ 'blank_image.png' | asset_url }}" alt="{{ menuTitle }}" class="mega-menu__content-child__image"/> 
+                              {% endif %}
+                            {% endif %}
+                          {% endfor %}
+
+                          {% for grandchild in childlink.links %}
+                            <li class="mega-menu__content-grandchild{% if grandchild.title contains ' - Header' %} mega-menu__content-grandchild__header{% endif %}">
+                              {% assign link_url = grandchild.url %}
+                              {% assign handle = link_url | split: '/' | last %}
+                              {% assign cCollection = collections[handle] %}
+                              {% assign is_collectin = false %}
+                              {% if cCollection.products.size > 0 %}
+                                {% assign is_collection = true %}
+                              {% endif %}
+
+                              {% if grandchild.title contains ' - Header' %}
+                                <p class="mega-menu__content-grandchild__subtitle">{{ grandchild.title | split: ' - Header' | first }}</p>
+                              {% elsif grandchild.title contains ' - Label' %}
+                                <a
+                                  href="{{ grandchild.url }}"
+                                  data-index="2"
+                                  data-link-handle="{{ grandchild.handle }}"
+                                  data-collection-id="{{ handle }}"
+                                  data-link-title="{{ grandchild.title }}"
+                                  {% if cCollection %} js-second-menu-item {% endif%}
+                                  class="mega-menu__content-childlink{% if view_all == 'view all' %} mega-menu__content-childlink__all{% endif %}"
+                                >
+                                  <p class="mega-menu__content-grandchild__subtitle">{{ grandchild.title | split: ' - Label' | first }}</p>
+                                </a>
+                              {% else %}
+                                {% assign view_all = grandchild.title | downcase %}
+                                <a 
+                                  href="{{ grandchild.url }}"
+                                  data-index="2"
+                                  data-link-handle="{{ grandchild.handle }}"
+                                  data-collection-id="{{ handle }}"
+                                  data-link-title="{{ grandchild.title }}"
+                                  {% if cCollection %} js-second-menu-item {% endif%}
+                                  class="mega-menu__content-childlink{% if view_all == 'view all' %} mega-menu__content-childlink__all{% endif %}"
+                                >
+                                  {{ grandchild.title }}
+                                  {% if view_all != 'view all' and is_collection == true  %}
+                                    <svg width="6" height="10" viewBox="0 0 6 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                      <path d="M1.44444 0.875L5 4.875L1.44444 8.875" stroke="#3E4856" stroke-linecap="round"/>
+                                    </svg>
+                                  {% endif %}
+                                </a>
+                              {% endif %}
+                            </li>
+                          {% endfor %}
+                        </ul>
+                      {% endif %}
+                    {% endfor %}
+                  </div>
+                  
+                  <div class="mega-menu__content--2" js-mega-menu-content data-index="2">
+                    
+                  </div>
+                </div>
+              </div>
+            </header-menu>
+          {% else %}
+            <a
+              id="HeaderMenu-{{ link.handle }}"
+              href="{{ link.url }}"
+              class="header__menu-item list-menu__item link link--text focus-inset"
+              {% if link.current %}
+                aria-current="page"
+              {% endif %}
+            >
+              <span
+                {%- if link.current %}
+                  class="header__active-menu-item"
+                {% endif %}
+              >
+                {{- link.title | escape -}}
+              </span>
+            </a>
+          {% endif %}
+        </li>
+      {% endfor %}
+    {% else %}
+      {% for link in menu.links %}
+        {% assign parent_name = link.title %}
+        <li>
+          {% if link.links.size > 0 %}
+            <header-menu>
+              <div id="Details-HeaderMenu-{{ forloop.index }}" class="mega-menu">
+                <div
+                  id="HeaderMenu-{{ link.handle }}"
+                  class="header__menu-item list-menu__item link focus-inset"
+                >
+                  <span
+                    {%- if link.child_active %}
+                      class="header__active-menu-item"
+                    {% endif %}
+                  >
+                    <a href="{{ link.url }}">{{- link.title | escape -}}</a>
+                  </span>
+                  {% render 'icon-caret' %}
+                </div>
+
+                <div
+                  id="MegaMenu-Content-{{ forloop.index }}"
+                  class="mega-menu__content color-{{ section.settings.menu_color_scheme }} gradient motion-reduce global-settings-popup"
+                  tabindex="-1"
+                >
+                  <ul class="mega-menu__content--0" js-mega-menu-content data-index="0">
+                    {% for childlink in link.links %}
+                      <li {% if childlink.title contains 'ontinued' %}class="hide"{% endif %}>
+                        <a 
+                          href="{{ childlink.url }}" 
+                          class="mega-menu__content-link{% if childlink.links.size > 0 %} mega-menu__content-link__has-child{% endif %}" 
+                          data-link-handle="{{ childlink.handle }}"
+                          data-index="1"
+                        >
+                          {{ childlink.title }}
+
+                          {% if childlink.links.size > 0 %}
+                            <svg width="6" height="10" viewBox="0 0 6 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M1.44444 0.875L5 4.875L1.44444 8.875" stroke="#3E4856" stroke-linecap="round"/>
+                            </svg>
+                          {% endif %}
+                        </a>
+                      </li>
+                    {% endfor %}
+
+                    {% for block in section.blocks %}
+                      {% assign blockTitle = block.settings.menu_title | handleize %}
+                      {% assign linkTitle = link.title | handleize %}
+                      {% if block.type == 'image-content' and blockTitle == linkTitle %}
+                        <div class="mega-menu__content-0__bottom">
+                          {% if block.settings.image != blank %}
+                            <a href="{{ block.settings.image_link }}">
+                              <img src="{{ block.settings.image | img_url: 'master' }}" alt="{{ linkTitle }}"/>  
+                            </a>
+                            {% if block.settings.caption != blank %}
+                              <a href="{{ block.settings.caption_link }}">
+                                <div class="mega-menu__content-0__bottom__caption">{{ block.settings.caption }}</div>
+                              </a>
+                            {% endif %}
+                          {% else %}
+                            <a href="{{ block.settings.image_link }}">
+                              <img src="{{ 'blank_image.png' | asset_url }}" alt="{{ linkTitle }}"/>  
+                            </a>
+                            {% if block.settings.caption != blank %}
+                              <a href="{{ block.settings.caption_link }}">
+                                <div class="mega-menu__content-0__bottom__caption">{{ block.settings.caption }}</div>
+                              </a>
+                            {% endif %}
+                          {% endif %}
+                        </div>
+                      {% endif %}
+                    {% endfor %}
+                  </ul>
+
+                  <div class="mega-menu__content--1" js-mega-menu-content data-index="1">
+                    {% for childlink in link.links %}
+                      {% if childlink.links.size > 0 %}
+                        {% if childlink.handle == 'by-destination' %}
+                          {% render 'nav-search', childlink: childlink %}
+                        {% endif %}
+
+                        <ul class="mega-menu__content-child hide" data-link-handle="{{ childlink.handle }}">
+                          {% for block in section.blocks %}
+                            {% assign cTitle = childlink.title | handleize %}
+                            {% assign menuTitle = block.settings.menu_title | handleize %}
+                            {% if block.type == 'menu-item' and cTitle == menuTitle %}
+                              {% if block.settings.image != blank %}
+                                <a href="{{ block.settings.image_link }}" style="transition-delay: 0.35s">
+                                  <img src="{{ block.settings.image | img_url: 'master' }}" alt="{{ menuTitle }}" class="mega-menu__content-child__image"/>
+                                </a>
+                                {% if block.settings.caption != blank %}
+                                  <a href="{{ block.settings.caption_link }}">
+                                    <div class="mega-menu__content-0__bottom__caption">{{ block.settings.caption }}</div>
+                                  </a>
+                                {% endif %}
+                              {% else %}
+                                <a href="{{ block.settings.image_link }}" style="transition-delay: 0.35s">
+                                  <img src="{{ 'blank_image.png' | asset_url }}" alt="{{ menuTitle }}" class="mega-menu__content-child__image"/> 
+                                </a>
+                                {% if block.settings.caption != blank %}
+                                  <a href="{{ block.settings.caption_link }}">
+                                    <div class="mega-menu__content-0__bottom__caption">{{ block.settings.caption }}</div>
+                                  </a>
+                                {% endif %}
+                              {% endif %}
+                            {% endif %}
+                          {% endfor %}
+
+                          {% assign regionTitle = '' %}
+                          {% for grandchild in childlink.links %}
+                            {% if grandchild.title contains ' - Header' %}
+                              {% assign regionTitle = grandchild.title | split: ' - Header' | first %}
+                            {% elsif grandchild.title contains ' - Label' %}
+                              {% assign regionTitle = grandchild.title | split: ' - Label' | first %}
+                            {% endif %}
+
+                            <li 
+                              class="mega-menu__content-grandchild{% if grandchild.title contains ' - Header' or grandchild.title contains ' - Label' %} mega-menu__content-grandchild__header{% endif %}"
+                              {% if regionTitle != '' %} data-region-title="{{ regionTitle }}"{% endif %}
+                              style="transition-delay: {{ forloop.index0 | times: 0.05 | plus: 0.35 }}s"
+                            >
+                              {% assign link_url = grandchild.url %}
+                              {% assign handle = link_url | split: '/' | last %}
+                              {% assign cCollection = collections[handle] %}
+                              {% assign is_collectin = false %}
+                              {% if cCollection.products.size > 0 %}
+                                {% assign is_collection = true %}
+                              {% endif %}
+
+                              {% if grandchild.title contains ' - Header' %}
+                                <p class="mega-menu__content-grandchild__subtitle" data-region-title="{{ regionTitle }}">{{ grandchild.title | split: ' - Header' | first }}</p>
+                              {% elsif grandchild.title contains ' - Label' %}
+                                <a
+                                  href="{{ grandchild.url }}"
+                                  data-index="2"
+                                  data-link-handle="{{ grandchild.handle }}"
+                                  data-collection-id="{{ handle }}"
+                                  data-link-title="{{ grandchild.title }}"
+                                  {% if cCollection %} js-second-menu-item {% endif%}
+                                  class="mega-menu__content-childlink{% if view_all == 'view all' %} mega-menu__content-childlink__all{% endif %}"
+                                >
+                                  <p class="mega-menu__content-grandchild__subtitle">{{ grandchild.title | split: ' - Label' | first }}</p>
+                                </a>
+                              {% else %}
+                                {% assign view_all = grandchild.title | downcase %}
+                                <a 
+                                  href="{{ grandchild.url }}"
+                                  data-index="2"
+                                  data-link-handle="{{ grandchild.handle }}"
+                                  data-collection-id="{{ handle }}"
+                                  data-link-title="{{ grandchild.title }}"
+                                  {% if cCollection %} js-second-menu-item {% endif%}
+                                  class="mega-menu__content-childlink{% if view_all == 'view all' %} mega-menu__content-childlink__all{% endif %}"
+                                >
+                                  {{ grandchild.title }}
+                                  
+                                  {% comment %} uncomment if you want to enable 3rd drawer {% endcomment %}
+                                  {%- comment -%}
+                                    {% if view_all != 'view all' and is_collection == true and grandchild.url contains '/collections/'  %}
+                                      <svg width="6" height="10" viewBox="0 0 6 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M1.44444 0.875L5 4.875L1.44444 8.875" stroke="#3E4856" stroke-linecap="round"/>
+                                      </svg>
+                                    {% endif %}
+                                  {%- endcomment -%}
+                                </a>
+                              {% endif %}
+                            </li>
+                          {% endfor %}
+                        </ul>
+                      {% endif %}
+                    {% endfor %}
+                  </div>
+                  
+                  <div class="mega-menu__content--2" js-mega-menu-content data-index="2">
+                    
+                  </div>
+                </div>
+              </div>
+            </header-menu>
+          {% else %}
+            <a
+              id="HeaderMenu-{{ link.handle }}"
+              href="{{ link.url }}"
+              class="header__menu-item list-menu__item link link--text focus-inset"
+              {% if link.current %}
+                aria-current="page"
+              {% endif %}
+            >
+              <span
+                {%- if link.current %}
+                  class="header__active-menu-item"
+                {% endif %}
+              >
+                {{- link.title | escape -}}
+              </span>
+            </a>
+          {% endif %}
+        </li>
+      {% endfor %}
+    {% endif %}
+  </ul>
+</div>
+
+<div class="mega-menu__content__bg" js-navigation-closed></div>
+{%- comment -%}
+<script id="product-card-metadata" type="application/json">
+  [
+    {% assign items = '' %}
+    {% for collection in collections %}
+      {% for product in collection.products %}
+        {% if product.metafields['Series Data']['Series Name'] != blank %}
+          {% assign item = 
+            '{ 
+              "id": "' | append: product.handle | append: '", 
+              "meta_data": ' | append: product.metafields['Series Data']['Series Name'] | json | append: ' 
+            }'
+          %}
+          {% assign items = items | append: item | append: ',' %}
+        {% endif %}
+      {% endfor %}
+    {% endfor %}
+    {{ items | strip_last: ',' }}
+  ]
+</script>
+{%- endcomment -%}

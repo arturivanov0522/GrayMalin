@@ -2264,7 +2264,7 @@ product-info .loading__spinner:not(.hidden) ~ *,
   right: 0;
   bottom: 0;
   background: rgb(var(--color-background));
-  z-index: 4;
+  z-index: 10;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -2678,17 +2678,10 @@ a.announcement-bar__link p {
 }
 
 .header__heading-logo-wrapper {
-  max-width: 140px;
-  width: 140px;
+  max-width: 170px;
+  width: 170px;
   display: inline-block;
   transition: width 0.3s cubic-bezier(0.52, 0, 0.61, 0.99);
-}
-
-@media (min-width: 1281px) {
-  .header__heading-logo-wrapper {
-    max-width: 125px;
-    width: 125px;
-  }
 }
 
 @media screen and (max-width: 989px) {
@@ -3067,7 +3060,7 @@ details[open] > .header__menu-item .icon-caret {
 .header__active-menu-item {
   transition: text-decoration-thickness var(--duration-short) ease;
   color: rgb(var(--color-foreground));
-  text-decoration: underline;
+  /* text-decoration: underline; */
   text-underline-offset: 0.3rem;
 }
 
