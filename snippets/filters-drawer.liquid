@@ -271,9 +271,12 @@
             type="submit"
           >
             <span>{{ 'products.facets.apply' | t }}</span>
-            {%- if collection.products_count -%}
-              <span class="mobile-drawer-filter-result-count">({{ collection.products_count }})</span>
-            {%- endif -%}
+            {% comment %} Product count withing the drawer button | Temp hide {% endcomment %}
+            {% comment %} 
+              {%- if collection.products_count -%}
+                <span class="mobile-drawer-filter-result-count">({{ collection.products_count }})</span>
+              {%- endif -%} 
+             {% endcomment %}
           </button>
       
           <noscript
