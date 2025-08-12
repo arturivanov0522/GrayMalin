@@ -85,8 +85,20 @@
       }
     }
   </script>
-  
+
   <div class="card-wrapper cb-product-card product-card-wrapper underline-links-hover {% if is_private %} private {% endif %} {% if vertical_image %}product-vertical vertical-type-{{ arrangement }} {% else %}horizontal-type-{{ arrangement }} {% endif %} ">
+    <div class="card__flag">
+      {%- for flag in shop.metaobjects.plp_flags.values -%}
+        {%- if flag.tag.value -%}
+          {%- for pa_tag in flag.tag.value -%}
+            {%- if card_product.tags contains pa_tag -%}
+              {{ flag.text | metafield_tag }}
+              {% break %}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
     <div
       class="
         card card--{{ settings.card_style }}
