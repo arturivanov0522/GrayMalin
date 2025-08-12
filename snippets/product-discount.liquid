@@ -38,7 +38,7 @@
     {% endif %}
 {%- endif -%}
 
-{%- unless product.variants.size > 1 -%}
+{%- if product.variants.size == 1 or template contains 'alternate' -%}
     {%- assign current_variant = product.selected_or_first_available_variant -%}
     {% if discount_meta != blank %}
         <div>
@@ -65,4 +65,4 @@
             </div>
         </div>
     {% endif %}
-{%- endunless -%}
+{%- endif -%}
