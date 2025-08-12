@@ -227,6 +227,9 @@
                     </h2>
                   </a>
                 </div>
+
+                {% render 'product-discount' %}
+                
                 {% if section.settings.enable_pdp_announcement %}
                   <div class="desktop-only">
                     {%- for pdp_announcement in shop.metaobjects.pdp_announcements.values -%}
@@ -249,7 +252,7 @@
                       {%- endif -%}
                     {%- endfor -%}
                   </div>
-                {% endif %}                
+                {% endif %}
                 {% if customer %}
                   {% if product.tags contains 'Wholesale Only' %}
                     {% unless customer.b2b? %}
