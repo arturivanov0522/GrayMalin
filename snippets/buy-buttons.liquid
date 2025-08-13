@@ -28,6 +28,46 @@
   {% endif %}
 {% endif %}
 
+  {% assign discount_meta = '' %}
+  {%- for collection in product.collections -%}
+    {% assign discount_metaobject = collection.metafields.custom.collection_discount.value %}
+
+    {% if discount_metaobject %}
+      {% assign now = 'now' | date: "%s" %}
+      {% assign today_start = 'now' | date: "%Y-%m-%d 00:00:00" | date: "%s" %}
+      {% assign today_end = 'now' | date: "%Y-%m-%d 23:59:59" | date: "%s" %}
+
+      {%- assign start_raw = discount_metaobject.start_date %}
+      {%- assign end_raw = discount_metaobject.end_date %}
+
+      {%- assign start_date = start_raw | default: today_start | date: "%s" %}
+      {%- assign end_date = end_raw | default: today_end | date: "%s" %}
+
+      {% if now >= start_date and now <= end_date %}
+        {% assign discount_meta = discount_metaobject.percentage | append: ':' | append: discount_metaobject.discount_value %}
+      {% endif %}
+    {% endif %}
+  {%- endfor -%}
+
+  {%- if product.metafields.custom.product_discounts.value != blank -%}
+    {%- assign discount_metaobject = product.metafields.custom.product_discounts.value -%}
+    {% if discount_metaobject %}
+      {% assign now = 'now' | date: "%s" %}
+      {% assign today_start = 'now' | date: "%Y-%m-%d 00:00:00" | date: "%s" %}
+      {% assign today_end = 'now' | date: "%Y-%m-%d 23:59:59" | date: "%s" %}
+
+      {%- assign start_raw = discount_metaobject.start_date %}
+      {%- assign end_raw = discount_metaobject.end_date %}
+
+      {%- assign start_date = start_raw | default: today_start | date: "%s" %}
+      {%- assign end_date = end_raw | default: today_end | date: "%s" %}
+
+      {% if now >= start_date and now <= end_date %}
+        {% assign discount_meta = discount_metaobject.percentage | append: ':' | append: discount_metaobject.discount_value %}
+      {% endif %}
+    {% endif %}
+  {%- endif -%}
+
 <div class="button-wrapper">
 <div {% unless section_id == 'cart-drawer' %}class="mobile-fix-addtocart"{% endunless %} {{ block.shopify_attributes }}>
   {%- if product != blank -%}
@@ -101,7 +141,6 @@
             disabled
           {% endif %}
         > 
-
         <input
           type="hidden"
           name="price"
@@ -427,8 +466,39 @@
                 {%- endif -%}
               </span>
 
-              <span class="cb-current-price">
-                {{- first_variant.price | money -}}
+              {%- if discount_meta != blank -%}
+                {% assign discount_percentage = discount_meta | split: ':' | first %}
+                {% assign discount_value = discount_meta | split: ':' | last %}
+
+                {% if discount_percentage != 'true' %}
+                  {%- assign discount_value = discount_value | times: 100 -%}
+                {%- else -%}
+                  {%- assign discount_value = discount_value | plus: 0 | times: 0.01 -%}
+                {% endif %}
+              {%- endif -%}
+
+              <span 
+                class="cb-current-price"
+                {% if discount_meta != blank %}
+                  {% if discount_percentage == 'true' %}
+                    data-percentage="{{ discount_value }}"
+                  {% else %}
+                    data-amount="{{ discount_value }}"
+                  {% endif %}
+                {% endif %}
+              >
+                {%- if discount_meta != blank -%}
+                  {% if discount_percentage == 'true' %}
+                    {% assign discount_price = first_variant.price | times: discount_value %}
+                    {% assign new_price = first_variant.price | minus: discount_price %}
+                  {% else %}
+                    {% assign new_price = first_variant.price | minus: discount_value %}
+                  {% endif %}
+                {% else %}
+                  {% assign new_price = first_variant.price %}
+                {%- endif -%}
+
+                {{- new_price | money -}}
               </span>
 
             {% else %}
