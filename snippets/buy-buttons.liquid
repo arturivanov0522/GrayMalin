@@ -223,9 +223,8 @@
 
         {% if settings.enable_pdp_ui_price_slash %}
           {%- comment -%} FIND THE 'NO FRAME' SIBLING THAT MATCHES SIZE (option3) {%- endcomment -%}
-          {% assign no_frame_variant = blank %}
           {% for variant in product.variants %}
-            {% if variant.option1 == first_variant.option1 and variant.option2 == 'No Frame' and variant.option3 == first_variant.option3 %}
+            {% if variant.option1 == 'No Frame' and variant.option2 == 'No Frame' and variant.option3 == first_variant.option3 %}
               {% assign no_frame_variant = variant %}
               {% break %}
             {% endif %}
