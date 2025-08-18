@@ -221,7 +221,7 @@
 
         {% assign no_frame_variant = blank %}
         {% for variant in product.variants %}
-          {% if variant.option2 == 'No Frame' and variant.option1 == first_variant.option1 %}
+          {% if variant.option1 == 'No Frame' and variant.option2 == 'No Frame' and variant.option3 == product.selected_or_first_available_variant.option3 %}
             {% assign no_frame_variant = variant %}
           {% endif %}
         {% endfor %}
@@ -294,21 +294,23 @@
           {% endif %}
         {% endunless %}
 
-        {% if eligible_customer and eligible_frame and allow_editions %}
-          <input id="no_frame_eligible" type="hidden" name="properties[__no_frame_eligible]" value="Yes">
-        {% else %}
-          <input id="no_frame_eligible" type="hidden" name="properties[__no_frame_eligible]" value="No">
-        {% endif %}
-
-        {% assign print_only_var = first_variant %}
+        {% assign print_only_var = blank %}
         {% for variant in product.variants %}
-          {% if variant.option1 == 'Premium Archival' and variant.option2 == 'No Frame' %}
+          {% if variant.option1 == 'No Frame' and variant.option2 == 'No Frame' and variant.option3 == product.selected_or_first_available_variant.option3 %}
             {% assign print_only_var = variant %}
             {% break %}
           {% endif %}
         {% endfor %}
 
-        {%- if print_only_var.option1 == 'Premium Archival' or print_only_var.option2 == 'No Frame' -%}
+        {% if eligible_customer and eligible_frame and allow_editions and no_frame_variant != blank %}
+          <input id="no_frame_eligible" type="hidden" name="properties[__no_frame_eligible]" value="Yes">
+        {% else %}
+          <input id="no_frame_eligible" type="hidden" name="properties[__no_frame_eligible]" value="No">
+        {% endif %}
+
+        
+
+        {%- if print_only_var.option1 == 'No Frame' and print_only_var.option2 == 'No Frame' -%}
           <input
             id="print_only_variant_id{% if section_id contains 'cart-drawer' %}-{{ section_id }}{% endif %}"
             type="hidden"
@@ -316,7 +318,7 @@
             value="{{ print_only_var.id }}"
           >
         {%- else -%}
-          <input id="print_only_variant_id{% if section_id contains 'cart-drawer' %}-{{ section_id }}{% endif %}" type="hidden">
+          <input id="print_only_variant_id{% if section_id contains 'cart-drawer' %}-{{ section_id }}{% endif %}" data-variant-id="{{ print_only_var.id }}" type="hidden">
         {%- endif -%}
 
 
