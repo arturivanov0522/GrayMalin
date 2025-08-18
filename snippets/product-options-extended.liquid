@@ -806,7 +806,7 @@
 
           # exact match first
           for v in product.variants
-            if v.option1 == nf1 and v.option2 == nf2 and v.option3 == nf3
+            if v.option1 == 'No Frame' and v.option2 == 'No Frame' and v.option3 == nf3
               assign size_noframe_variant = v
               break
             endif
