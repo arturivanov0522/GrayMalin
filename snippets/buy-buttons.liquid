@@ -220,11 +220,30 @@
         <input id="product_handle" type="hidden" name="properties[__product_handle]" value="{{ product.handle }}">
 
         {% assign no_frame_variant = blank %}
-        {% for variant in product.variants %}
-          {% if variant.option2 == 'No Frame' and variant.option1 == first_variant.option1 %}
-            {% assign no_frame_variant = variant %}
+
+        {% if settings.enable_pdp_ui_price_slash %}
+          {%- comment -%} FIND THE 'NO FRAME' SIBLING THAT MATCHES SIZE (option3) {%- endcomment -%}
+          {% assign no_frame_variant = blank %}
+          {% for variant in product.variants %}
+            {% if variant.option1 == first_variant.option1 and variant.option2 == 'No Frame' and variant.option3 == first_variant.option3 %}
+              {% assign no_frame_variant = variant %}
+              {% break %}
+            {% endif %}
+          {% endfor %}
+
+          {%- comment -%} Use this price for the button on first paint {%- endcomment -%}
+          {% assign base_price_cents = first_variant.price %}
+          {% if no_frame_variant %}
+            {% assign base_price_cents = no_frame_variant.price %}
           {% endif %}
-        {% endfor %}
+
+        {% else %}
+          {% for variant in product.variants %}
+            {% if variant.option2 == 'No Frame' and variant.option1 == first_variant.option1 %}
+              {% assign no_frame_variant = variant %}
+            {% endif %}
+          {% endfor %}
+        {% endif %}
 
         {% if no_frame_variant != blank %}
           <input id="no_frame_price" type="hidden" name="properties[__no_frame_price]" value="{{ no_frame_variant.price }}">
@@ -487,6 +506,21 @@
                   {% endif %}
                 {% endif %}
               >
+
+              {% if settings.enable_pdp_ui_price_slash %}
+                {%- if discount_meta != blank -%}
+                  {% if discount_percentage == 'true' %}
+                    {% assign discount_price = base_price_cents | times: discount_value %}
+                    {% assign new_price = base_price_cents | minus: discount_price %}
+                  {% else %}
+                    {% assign new_price = base_price_cents | minus: discount_value %}
+                  {% endif %}
+                {%- else -%}
+                  {% assign new_price = base_price_cents %}
+                {%- endif -%}
+
+                {{ new_price | money }}
+              {% else %}
                 {%- if discount_meta != blank -%}
                   {% if discount_percentage == 'true' %}
                     {% assign discount_price = first_variant.price | times: discount_value %}
@@ -499,6 +533,7 @@
                 {%- endif -%}
 
                 {{- new_price | money -}}
+              {% endif %}
               </span>
 
             {% else %}
