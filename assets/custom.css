@@ -12635,3 +12635,22 @@ media-gallery .hidden {
 .input-label-wrap.print-size.disabled {
   display: none;
 }
+
+/* PDP */
+#product-select-print-size .open-show .icon-close {
+  width: 15px;
+  height: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 767px) {
+  .option-print-size .custom-select-dropdown .custom-select-dropdown-header .icon-close {
+    display: none !important;
+  }
+
+  #product-select-print-size .open-show .icon-close {
+    display: flex !important;
+  }
+}
