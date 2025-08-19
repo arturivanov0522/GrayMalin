@@ -985,7 +985,6 @@ class VariantSelects extends HTMLElement {
     setTimeout(() => {
       this.onVariantChange();
     }, 3000);
-    
 
     // Custom select dropdowns
     custom_dropdown_triggers.forEach(dropdownTrigger => {
@@ -1029,6 +1028,7 @@ class VariantSelects extends HTMLElement {
         const valueType = this.getAttribute('data-value-type');
         const valueName = this.getAttribute('data-value-handle');
         const valueSize = this.getAttribute('data-value-size');
+        const valueSizePrint = this.getAttribute('data-value-size-print');
         const editionCount = this.getAttribute('data-value-edition-count');
         const editionType = this.getAttribute('data-value-edition-type');
         const formId = this.getAttribute('data-add-to-cart-form');
@@ -1080,6 +1080,8 @@ class VariantSelects extends HTMLElement {
     const editionPrintWrapDrawer = this.querySelector('.upsell-variant-options .selection-footer .edition-print');
     const onlyPA = this.querySelector('.only-pa');
     const whiteFrameOption = this.querySelector('.color-swatch label[data-value="White"].white-frame');
+    const paperSizeLabel = this.querySelectorAll('.paper');
+    const optionDimensions = this.querySelectorAll('.option-dimensions');
 
     this.updateOptions();
     this.updateMasterId();
@@ -1124,7 +1126,6 @@ class VariantSelects extends HTMLElement {
     this.updateVariantDisplayProperty();
     
     const { wasNoFrame } = trackPreviousOption1(this.currentVariant);
-
 
     let selectedEditionType = null;
 
@@ -1192,6 +1193,7 @@ class VariantSelects extends HTMLElement {
               const dropdown_header = document.querySelectorAll('.custom-select-dropdown-header');
               const valueName = option.getAttribute('data-value-handle');
               const valueSize = option.getAttribute('data-value-size');
+              const valueSizePrint = option.getAttribute('data-value-size-print');
               
               dropdown_header.forEach(header => {
                 const selectHeaderText = header.querySelector('.select-header-text');
@@ -1240,6 +1242,7 @@ class VariantSelects extends HTMLElement {
               const dropdown_header = document.querySelectorAll('.custom-select-dropdown-header');
               const valueName = option.getAttribute('data-value-handle');
               const valueSize = option.getAttribute('data-value-size');
+              const valueSizePrint = option.getAttribute('data-value-size-print');
 
               if(window.oldFrameStyle == 'Mini') {
                 input.checked = true;              
@@ -1286,6 +1289,7 @@ class VariantSelects extends HTMLElement {
               const dropdown_header = document.querySelectorAll('.custom-select-dropdown-header');
               const valueName = option.getAttribute('data-value-handle');
               const valueSize = option.getAttribute('data-value-size');
+              const valueSizePrint = option.getAttribute('data-value-size-print');
 
               if(window.oldFrameStyle == 'Mini') {
                 input.checked = true;
@@ -1311,6 +1315,14 @@ class VariantSelects extends HTMLElement {
       //antiGlareInput.removeAttribute('disabled');
       if(onlyPA) onlyPA.classList.remove('show');
     }
+
+    // Reset on each variant change. It will update below if applicable
+    paperSizeLabel.forEach(label => {
+      label.style.display = 'none';
+    });
+    optionDimensions.forEach(label => {
+      label.classList.remove('show-print-size')
+    });
 
     if (this.currentVariant.option1 === 'Shadow Box') {
 
@@ -1418,6 +1430,13 @@ class VariantSelects extends HTMLElement {
     } else if(this.currentVariant.option1 == 'No Frame'){
       const noFrameColor = this.querySelector('.no-frame-frame');
       noFrameColor.click();
+      paperSizeLabel.forEach(label => {
+        label.style.display = 'inline';
+      });
+      optionDimensions.forEach(label => {
+        label.classList.add('show-print-size')
+      });
+      
     }
     
     if (wasNoFrame && this.currentVariant?.option1 !== 'No Frame') {
