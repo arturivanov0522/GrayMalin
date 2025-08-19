@@ -1046,7 +1046,7 @@ class VariantSelects extends HTMLElement {
 
         if(valueType == 'print-size') {
           dropdown_header.forEach(header => {
-            header.querySelector('.select-header-text').innerHTML = `${valueName}` + `<span class="option-dimensions">${valueSize}</span>`;
+            header.querySelector('.select-header-text').innerHTML = `${valueName}` + `<span class="option-dimensions"><span class="frame-size">${valueSize}</span><span class="print-size">${valueSizePrint}</span></span>`;
           });
           dropdown.classList.remove('active');
           bodyOverlay?.classList.remove('show');
@@ -1176,38 +1176,38 @@ class VariantSelects extends HTMLElement {
       });
 
       sizeOptions.forEach(option => {
-          var input = option.querySelector('input');  
-          if (option.dataset.valueHandle != "Mini") { 
-            if(input){
-              if(input.checked) input.checked = false;
-              input.classList.add('disabled');
-              
-            } 
-            input.parentElement.classList.add('disabled');
-          } else {
-            if(input && !input.checked) {
-              input.checked = true;
-              input.classList.remove('disabled');
-              input.parentElement.classList.remove('disabled');
-              
-              const dropdown_header = document.querySelectorAll('.custom-select-dropdown-header');
-              const valueName = option.getAttribute('data-value-handle');
-              const valueSize = option.getAttribute('data-value-size');
-              const valueSizePrint = option.getAttribute('data-value-size-print');
-              
-              dropdown_header.forEach(header => {
-                const selectHeaderText = header.querySelector('.select-header-text');
-                if(selectHeaderText && valueName && valueSize) {
-                  selectHeaderText.innerHTML = `${valueName}<span class="option-dimensions">${valueSize}</span>`;
-                }
-              });
-              
-              input.dispatchEvent(new Event('change', { bubbles: true }));
-              
-              option.click();
-            }
+        var input = option.querySelector('input');  
+        if (option.dataset.valueHandle != "Mini") { 
+          if(input){
+            if(input.checked) input.checked = false;
+            input.classList.add('disabled');
+            
+          } 
+          input.parentElement.classList.add('disabled');
+        } else {
+          if(input && !input.checked) {
+            input.checked = true;
+            input.classList.remove('disabled');
+            input.parentElement.classList.remove('disabled');
+            
+            const dropdown_header = document.querySelectorAll('.custom-select-dropdown-header');
+            const valueName = option.getAttribute('data-value-handle');
+            const valueSize = option.getAttribute('data-value-size');
+            const valueSizePrint = option.getAttribute('data-value-size-print');
+            
+            dropdown_header.forEach(header => {
+              const selectHeaderText = header.querySelector('.select-header-text');
+              if(selectHeaderText && valueName && valueSize) {
+                selectHeaderText.innerHTML = `${valueName}<span class="option-dimensions">${valueSize}</span>`;
+              }
+            });
+            
+            input.dispatchEvent(new Event('change', { bubbles: true }));
+            
+            option.click();
           }
-        });
+        }
+      });
       
       if(onlyPA) onlyPA.classList.remove('show');
     }
