@@ -153,8 +153,11 @@
             id="price-{{ section.id }}"
             role="status"
             {{ block.shopify_attributes }}>
-           {%- render 'price', product: product, use_variant: true, show_badges: true, price_class: 'price--large' -%}
+            {% comment %}
+             {%- render 'price', product: product, use_variant: true, show_badges: true, price_class: 'price--large' -%}
+            {% endcomment %}
           </div>
+
           {%- if product.quantity_price_breaks_configured? -%}
             <div class="volume-pricing-note" id="Volume-Note-{{ section.id }}">
               <span>{{ 'products.product.volume_pricing.note' | t }}</span>
@@ -227,6 +230,9 @@
                     </h2>
                   </a>
                 </div>
+
+                {% render 'product-discount' %}
+                
                 {% if section.settings.enable_pdp_announcement %}
                   <div class="desktop-only">
                     {%- for pdp_announcement in shop.metaobjects.pdp_announcements.values -%}
@@ -249,7 +255,7 @@
                       {%- endif -%}
                     {%- endfor -%}
                   </div>
-                {% endif %}                
+                {% endif %}
                 {% if customer %}
                   {% if product.tags contains 'Wholesale Only' %}
                     {% unless customer.b2b? %}
