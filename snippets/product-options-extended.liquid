@@ -12,7 +12,6 @@
   assign variants_option1_arr = product.variants | map: 'option1'
   assign variants_option2_arr = product.variants | map: 'option2'
   assign variants_option3_arr = product.variants | map: 'option3'
-
   assign product_form_id = 'product-form-' | append: section_id
 
   assign current_variant = product.selected_or_first_available_variant
@@ -451,7 +450,6 @@
       assign option_disabled = true
       assign value_handle = value | handleize
       assign option_metaobject = shop.metaobjects.frame_style[value_handle]
-
       for option1_name in variants_option1_arr
         case option.position
           when 1
@@ -469,6 +467,7 @@
         endcase
       endfor
     -%}
+
     {% if option_downcased == 'print size' %}
       {%- liquid
         assign size_class = ''
@@ -785,6 +784,59 @@
 
           assign current_variant_current_option = variant
         endfor
+
+        # FIND THE "NO FRAME" SIBLING FOR THIS SIZE ROW (keeps size & option3)
+        assign size_noframe_variant = nil
+        if current_variant_current_option
+          assign nf1 = current_variant_current_option.option1
+          assign nf2 = current_variant_current_option.option2
+          assign nf3 = current_variant_current_option.option3
+
+          case framing_option_position
+            when 1
+              assign nf1 = 'No Frame'
+            when 2
+              assign nf2 = 'No Frame'
+            when 3
+              assign nf3 = 'No Frame'
+          endcase
+
+          # exact match first
+          for v in product.variants
+            if v.option1 == 'No Frame' and v.option2 == 'No Frame' and v.option3 == nf3
+              assign size_noframe_variant = v
+              break
+            endif
+          endfor
+
+          # fallback: allow labels that contain "No Frame"
+          unless size_noframe_variant
+            for v in product.variants
+              if framing_option_position == 1
+                if v.option1 contains 'No Frame' and v.option2 == nf2 and v.option3 == nf3
+                  assign size_noframe_variant = v
+                  break
+                endif
+              elsif framing_option_position == 2
+                if v.option2 contains 'No Frame' and v.option1 == nf1 and v.option3 == nf3
+                  assign size_noframe_variant = v
+                  break
+                endif
+              else
+                if v.option3 contains 'No Frame' and v.option1 == nf1 and v.option2 == nf2
+                  assign size_noframe_variant = v
+                  break
+                endif
+              endif
+            endfor
+          endunless
+        endif
+
+        # convenience: sibling price value for easy output in HTML
+        assign size_noframe_variant_price = blank
+        if size_noframe_variant
+          assign size_noframe_variant_price = size_noframe_variant.price
+        endif        
         
         unless current_variant_current_option == false
           for variant in product.variants
@@ -806,6 +858,7 @@
               break
             endif
           endfor
+          
 
           if current_variant_current_option.option1 contains ' Anti-Glare' or current_variant_current_option.option2 contains ' Anti-Glare' or current_variant_current_option.option3 contains ' Anti-Glare'
             assign anti_glare_variant = current_variant_current_option
@@ -875,6 +928,12 @@
           data-value-edition-type="{{ current_variant_current_option.metafields.editions.editionType }}"
           data-add-to-cart-form="ProductSubmitButton-{{ section_id }}"
         >
+          {% comment %} 
+            Original Code
+            {% if option_disabled or value != "Mini" %}
+              class="disabled"
+            {% endif %} 
+          {% endcomment %}
           <input
             data-frame-size="{{ size_class }}"
             type="radio"
@@ -885,7 +944,7 @@
             {% if option.selected_value == value %}
               checked
             {% endif %}
-            {% if option_disabled or value != "Mini" %}
+            {% if option_disabled and value != "Mini" %}
               class="disabled"
             {% endif %}
           >
@@ -913,22 +972,95 @@
               <div class="value">
                 {{ size_value -}}
               </div>
+
               <div class="option-price">
-                {% unless current_variant_current_option == false %}
-                  {% unless glare_variant == false %}
-                    <div style="display:flex;flex-direction:column;align-items:flex-end;"> 
-                      {% if glare_variant.compare_at_price and glare_variant.compare_at_price > glare_variant.price %}<s style="opacity:.5;margin-bottom:3px;display:inline-block;">{{ glare_variant.compare_at_price | money_without_trailing_zeros }}</s>{% endif %}
-                      <span class="{% if glare_variant.compare_at_price and glare_variant.compare_at_price > glare_variant.price %}{% endif %}">{{ current_variant_current_option.price | money }}</span>
-                    </div>
+
+                {% if settings.enable_pdp_ui_price_slash and current_variant_current_option %}
+                  {% assign framed_price = current_variant_current_option.price %}
+                  {% if size_noframe_variant %}
+                    {% assign noframe_price = size_noframe_variant.price %}
                   {% else %}
-                    {% if current_variant_current_option.compare_at_price > current_variant_current_option.price %}
-                      <span class="old-price">{{ current_variant_current_option.compare_at_price | money }}</span>
-                      <span class="new-price">{{ current_variant_current_option.price | money }}</span>
-                    {% else %}
-                      {{ current_variant_current_option.price | money }}
+                    {% assign noframe_price = framed_price %}
+                  {% endif %}
+
+                  <div style="display:flex;flex-direction:column;align-items:flex-end;">
+                    <span>{{ noframe_price | money_without_trailing_zeros }}</span>
+                    {% if framed_price > noframe_price %}
+                      <s style="opacity:.5;margin-bottom:3px;display:inline-block;">
+                        {{ framed_price | money_without_trailing_zeros }}
+                      </s>
                     {% endif %}
+                  </div>
+                {% else %}
+                  {% unless current_variant_current_option == false %}
+                    {% unless glare_variant == false %}
+                      {% if discount_meta != blank %}
+                        {% assign discount_percentage = discount_meta | split: ':' | first %}
+                        {% assign discount_value = discount_meta | split: ':' | last %}
+                        {%- assign new_price = current_variant_current_option.price -%}
+
+                        {% if discount_percentage != 'true' %}
+                          {%- assign discount_value = discount_value | times: 100 -%}
+                          {%- assign new_price = new_price | minus: discount_value -%}
+                        {%- else -%}
+                          {%- assign discount_value = discount_value | plus: 0 | times: 0.01 -%}
+                          {%- assign new_price = new_price | times: discount_value -%}
+                          {% assign new_price = current_variant_current_option.price | minus: new_price %}
+                        {% endif %}
+
+                        <div style="display:flex;flex-direction:column;align-items:flex-end;"> 
+                          <s style="opacity:.5;margin-bottom:3px;display:inline-block;">
+                            {{ current_variant_current_option.price | money_without_trailing_zeros }}
+                          </s>
+                          <span class="{% if glare_variant.compare_at_price and glare_variant.compare_at_price > glare_variant.price %}{% endif %}">
+                            {{ new_price | money }}
+                          </span>
+                        </div>
+                      {% else %}
+                        <div style="display:flex;flex-direction:column;align-items:flex-end;"> 
+                          {% if glare_variant.compare_at_price and glare_variant.compare_at_price > glare_variant.price %}
+                            <s style="opacity:.5;margin-bottom:3px;display:inline-block;">{{ glare_variant.compare_at_price | money_without_trailing_zeros }}</s>
+                          {% endif %}
+                          <span class="{% if glare_variant.compare_at_price and glare_variant.compare_at_price > glare_variant.price %}{% endif %}">
+                            {{ current_variant_current_option.price | money }}
+                          </span>
+                        </div>
+                      {% endif %}
+                    {% else %}
+                      {% if discount_meta != blank %}
+                        {% assign discount_percentage = discount_meta | split: ':' | first %}
+                        {% assign discount_value = discount_meta | split: ':' | last %}
+                        {%- assign new_price = current_variant_current_option.price -%}
+
+                        {% if discount_percentage != 'true' %}
+                          {%- assign discount_value = discount_value | times: 100 -%}
+                          {%- assign new_price = new_price | minus: discount_value -%}
+                        {%- else -%}
+                          {%- assign discount_value = discount_value | plus: 0 | times: 0.01 -%}
+                          {%- assign new_price = new_price | times: discount_value -%}
+                          {% assign new_price = current_variant_current_option.price | minus: new_price %}
+                        {% endif %}
+
+                        <div style="display:flex;flex-direction:column;align-items:flex-end;"> 
+                          <s style="opacity:.5;margin-bottom:3px;display:inline-block;">
+                            {{ current_variant_current_option.price | money_without_trailing_zeros }}
+                          </s>
+                          <span>
+                            {{ new_price | money }}
+                          </span>
+                        </div>
+                      {% else %}
+                        {% if current_variant_current_option.compare_at_price > current_variant_current_option.price %}
+                          <span class="old-price">{{ current_variant_current_option.compare_at_price | money }}</span>
+                          <span class="new-price">{{ current_variant_current_option.price | money }}</span>
+                        {% else %}
+                          {{ current_variant_current_option.price | money }}
+                        {% endif %}
+                      {% endif %}
+                    {% endunless %}
                   {% endunless %}
-                {% endunless %}
+                {% endif %}
+
               </div>
             </div>
             <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
