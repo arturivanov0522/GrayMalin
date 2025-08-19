@@ -220,6 +220,7 @@
         <input id="product_handle" type="hidden" name="properties[__product_handle]" value="{{ product.handle }}">
 
         {% assign no_frame_variant = blank %}
+        {% assign base_price_cents = first_variant.price %}
 
         {% if settings.enable_pdp_ui_price_slash %}
           {%- comment -%} FIND THE 'NO FRAME' SIBLING THAT MATCHES SIZE (option3) {%- endcomment -%}
@@ -232,8 +233,7 @@
           {% endfor %}
 
           {%- comment -%} Use this price for the button on first paint {%- endcomment -%}
-          {% assign base_price_cents = first_variant.price %}
-          {% if no_frame_variant %}
+          {% if no_frame_variant != blank %}
             {% assign base_price_cents = no_frame_variant.price %}
           {% endif %}
 
@@ -523,6 +523,7 @@
                 {%- endif -%}
 
                 {{ new_price | money }}
+                
               {% else %}
                 {%- if discount_meta != blank -%}
                   {% if discount_percentage == 'true' %}
