@@ -1629,7 +1629,7 @@ html {
   /* aspect-ratio: 1 / 1; */
   aspect-ratio: 1.25 / 1;
   position: relative;
-  top: 7px;
+  top: 12px;
 }
 
 .main-product-gallery .slide-wall-preview {
@@ -8871,6 +8871,13 @@ html {
   .product-section .clothing .main-product-gallery.slick-slider {
     width: 100%;
     padding: 0 16%;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .product-section .main-product-gallery.loading {
+    max-height: 400px;
+    opacity: 0;
   }
 }
 
