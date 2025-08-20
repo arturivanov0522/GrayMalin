@@ -1152,12 +1152,12 @@ class VariantSelects extends HTMLElement {
         }
       }, 1000);
     }
-    if (this.currentVariant.option1 == "Shadow Box" || this.currentVariant.option1 == "Premium Archival") {
+    if (this.currentVariant && this.currentVariant.option1 && this.currentVariant.option1 == "Shadow Box" || this.currentVariant && this.currentVariant.option1 && this.currentVariant.option1 == "Premium Archival") {
       if(noFrameInput){
         noFrameInput.classList.remove('disabled');
       }
     }
-    if (this.currentVariant.title.includes('Premium Archival')) {
+    if (this.currentVariant && this.currentVariant.title.includes('Premium Archival')) {
       antiGlareInput.removeAttribute('disabled');
     }
     this.onUpdateGallery();
@@ -1468,55 +1468,57 @@ class VariantSelects extends HTMLElement {
       return;
     }
     if(window.oldFrameStyle != frameStyle) {
-      var currentMainSlideCount = main_slick.slideCount;
-      var currentThumbnailSlideCount = thumbnail_slick.slideCount;
-      
-      for (var i = currentMainSlideCount - 1; i >= 0; i--) {
-        main_slider.slick('slickRemove', i);
-      }
 
-      if(thumbnail_slick) {
-        for (var i = currentThumbnailSlideCount - 1; i >= 0; i--) {
-          thumbnail_slider.slick('slickRemove', i);
-        }
-      }
-
-      const mainGallery = window.mainGallerySlides.map((html) => {
-        let slide = document.createElement('div');
-        slide.innerHTML = html;
-        return slide.firstChild;
-      })
-
-      
-      
       if (frameStyle === "Mini") {
-        mainGallery.forEach(function(slide) {
-          if ($(slide).find("div[data-alt^='mini_']").length > 0) {
-            main_slider.slick('slickAdd', slide);
-          }
-        });
-        
-        thumbnail_slider.addClass('mini-thumb-slider');
-        window.thumbnailGallerySlides.forEach(function(slide) {
-          if ($(slide).find("div[data-alt^='mini_']").length > 0) {
-            thumbnail_slider.slick('slickAdd', slide);
-          }
-        });
-      } else {      
-        mainGallery.forEach(function(slide) {
-          if ($(slide).find("div[data-alt^='mini_']").length == 0) {
-            main_slider.slick('slickAdd', slide);
-          }
+
+        main_slider.slick('slickUnfilter');
+        thumbnail_slider.slick('slickUnfilter');
+
+        main_slider.slick('slickFilter', function (i, el) {
+          return (
+            el.classList.contains('mini-composite') ||
+            el.classList.contains('slide-main') ||
+            el.querySelector('.mini-composite') ||
+            el.querySelector('.slide-main')
+          );
         });
 
-        thumbnail_slider.removeClass('mini-thumb-slider');
-        
-        window.thumbnailGallerySlides.forEach(function(slide) {
-          if ($(slide).find("div[data-alt^='mini_']").length == 0) {
-            thumbnail_slider.slick('slickAdd', slide);
-          }
+        thumbnail_slider.slick('slickFilter', function (i, el) {
+          return (
+            el.classList.contains('mini-composite') ||
+            el.classList.contains('slide-main') ||
+            el.querySelector('.mini-composite') ||
+            el.querySelector('.slide-main')
+          );
         });
+
+      } else {
+
+        main_slider.slick('slickUnfilter');
+        thumbnail_slider.slick('slickUnfilter');
+
+        main_slider.slick('slickFilter', function (i, el) {
+          return !el.classList.contains('mini-composite') &&
+                !el.querySelector('.mini-composite');
+        });
+
+        thumbnail_slider.slick('slickFilter', function (i, el) {
+          return !el.classList.contains('mini-composite') &&
+                !el.querySelector('.mini-composite');
+        });
+        
       }
+
+      // Custom thumbnail nav. Maintains correct indexing after filtering
+      thumbnail_slider.on('click', '.slick-slide', function(){
+        const me = $(this);
+        const me_indx = me.index();
+        main_slider.slick('slickGoTo',me_indx);
+      });
+
+      main_slider.on('afterChange', function(event, slick, currentSlide){
+        thumbnail_slider.slick('slickGoTo',currentSlide);
+      })
 
       main_slider.slick('slickGoTo', 0);
       thumbnail_slider.slick('slickGoTo', 0);
@@ -1539,9 +1541,6 @@ class VariantSelects extends HTMLElement {
       lightbox.init();
     }
 
-    
-    
-    
     setTimeout(() => {
       this.reapplyFrameStyling();
     }, 300);
@@ -1652,7 +1651,7 @@ class VariantSelects extends HTMLElement {
 
     if(!printOnlyInput || !document.getElementById('variant-display')) return;
 
-    if(this.currentVariant.option1 === 'No Frame' && this.currentVariant.option2 === 'No Frame'){
+    if(this.currentVariant && this.currentVariant.option1 === 'No Frame' && this.currentVariant.option2 === 'No Frame'){
       printOnlyInput.setAttribute('name', 'properties[__print_only_variant_id]');
       printOnlyInput.value = this.currentVariant.id;      
     } else {
@@ -2021,7 +2020,6 @@ class VariantSelects extends HTMLElement {
                 slidesToScroll: 1,
                 arrows: true,
                 fade: false,
-                asNavFor: '.main-thubnails',
                 dots: true,
                 responsive: [
                   {
@@ -2038,7 +2036,6 @@ class VariantSelects extends HTMLElement {
               $('.product__media-wrapper .main-thubnails').slick({
                 slidesToShow: 7,
                 slidesToScroll: 1,
-                asNavFor: '.main-product-gallery',
                 dots: false,
                 arrows: false,
                 centerMode : true,
