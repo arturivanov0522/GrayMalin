@@ -296,7 +296,8 @@
           <div class="main-view slide-main" id="Slider-Gallery-{{ section.id }}{{ id_append }}">
             <div class="card card--standard card--media">
               <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
-                {% for i in (1..limit) %}
+                {% for image in product.images limit: limit %}
+                  {% assign main_image = image %}
                   <div class="card__media main_product_card_media" data-alt="{% if arrangement == 'default' %}{{ main_image.alt }}{% endif %}">
                     <div class="media media--transparent media--hover-effect">
                       {% if arrangement == 'default' %}
@@ -362,14 +363,16 @@
                       height="{{ image.height }}"
                     >           
                     <div class="mini-image mini-image_{{ limit }}">
-                      {% for i in (1..limit) %}
+                      {% for image in product.images limit: limit %}
+                        {% assign main_image = image %}
                         <div class="size-compare-frame image_{{ forloop.index }}">
                           <img src="{{ main_image | image_url : width: 400 }}">
                         </div>
                       {% endfor %}
                     </div>  
                     <div class="small-image small-image_{{ limit }}">
-                      {% for i in (1..limit) %}
+                      {% for image in product.images limit: limit %}
+                        {% assign main_image = image %}
                         <div class="size-compare-frame image_{{ forloop.index }}">
                           <img src="{{ main_image | image_url : width: 400 }}">
                         </div>
@@ -683,7 +686,8 @@
             <div class="slide-main">
               <div class="card card--standard card--media">
                 <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
-                  {% for i in (1..limit) %}
+                  {% for image in product.images limit: limit %}
+                    {% assign main_image = image %}
                     <div class="card__media" data-alt="{{ main_image.alt }}">
                       <div class="media media--transparent media--hover-effect">
                         <img
@@ -739,7 +743,8 @@
                           height="{{ image.height }}"
                         >           
                         <div class="mini-image mini-image_{{ limit }}">
-                          {% for i in (1..limit) %}
+                          {% for image in product.images limit: limit %}
+                            {% assign main_image = image %}
                             <div class="size-compare-frame image_{{ forloop.index }}">
                               <img src="{{ main_image | image_url : width: 400 }}">
                             </div>
@@ -747,7 +752,8 @@
                         </div>
 
                         <div class="small-image small-image_{{ limit }}">
-                          {% for i in (1..limit) %}
+                          {% for image in product.images limit: limit %}
+                            {% assign main_image = image %}
                             <div class="size-compare-frame image_{{ forloop.index }}">
                               <img src="{{ main_image | image_url : width: 400 }}">
                             </div>
