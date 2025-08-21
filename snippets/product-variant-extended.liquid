@@ -236,6 +236,21 @@
                 endif
               endfor
             endunless
+
+            if settings.enable_pdp_ui_price_slash
+              for variant in product.variants
+                if variant.option1 == option_val1 and variant.option2 == 'No Frame Anti-Glare' and variant.option3 == option_val3
+                  assign anti_glare_variant = variant
+                  break
+                endif 
+              endfor
+              for variant in product.variants
+                if variant.option1 == option_val1 and variant.option2 == 'No Frame' and variant.option3 == option_val3
+                  assign glare_variant = variant
+                  break
+                endif 
+              endfor
+            endif
           -%}
 
           <div class="option-glare {% if product_has_3_options %}has-3{% endif %}">

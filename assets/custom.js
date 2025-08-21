@@ -720,7 +720,7 @@
               }
           }
       }
-  });
+    });
 
     // $('header-menu details').on('mouseover', function() {
     //   console.log('content')
