@@ -1,0 +1,68 @@
+{% assign discount_meta = '' %}
+{%- for collection in product.collections -%}
+    {% assign discount_metaobject = collection.metafields.custom.collection_discount.value %}
+
+    {% if discount_metaobject %}
+        {% assign now = 'now' | date: "%s" %}
+        {% assign today_start = 'now' | date: "%Y-%m-%d 00:00:00" | date: "%s" %}
+        {% assign today_end = 'now' | date: "%Y-%m-%d 23:59:59" | date: "%s" %}
+
+        {%- assign start_raw = discount_metaobject.start_date %}
+        {%- assign end_raw = discount_metaobject.end_date %}
+
+        {%- assign start_date = start_raw | default: today_start | date: "%s" %}
+        {%- assign end_date = end_raw | default: today_end | date: "%s" %}
+
+        {% if now >= start_date and now <= end_date %}
+            {% assign discount_meta = discount_metaobject.percentage | append: ':' | append: discount_metaobject.discount_value %}
+        {% endif %}
+    {% endif %}
+{%- endfor -%}
+
+{%- if product.metafields.custom.product_discounts.value != blank -%}
+    {%- assign discount_metaobject = product.metafields.custom.product_discounts.value -%}
+    {% if discount_metaobject %}
+        {% assign now = 'now' | date: "%s" %}
+        {% assign today_start = 'now' | date: "%Y-%m-%d 00:00:00" | date: "%s" %}
+        {% assign today_end = 'now' | date: "%Y-%m-%d 23:59:59" | date: "%s" %}
+
+        {%- assign start_raw = discount_metaobject.start_date %}
+        {%- assign end_raw = discount_metaobject.end_date %}
+
+        {%- assign start_date = start_raw | default: today_start | date: "%s" %}
+        {%- assign end_date = end_raw | default: today_end | date: "%s" %}
+
+        {% if now >= start_date and now <= end_date %}
+            {% assign discount_meta = discount_metaobject.percentage | append: ':' | append: discount_metaobject.discount_value %}
+        {% endif %}
+    {% endif %}
+{%- endif -%}
+
+{%- if product.variants.size == 1 or template contains 'alternate' -%}
+    {%- assign current_variant = product.selected_or_first_available_variant -%}
+    {% if discount_meta != blank %}
+        <div>
+            {% assign discount_percentage = discount_meta | split: ':' | first %}
+            {% assign discount_value = discount_meta | split: ':' | last %}
+            {%- assign new_price = current_variant.price -%}
+
+            {% if discount_percentage != 'true' %}
+                {%- assign discount_value = discount_value | times: 100 -%}
+                {%- assign new_price = new_price | minus: discount_value -%}
+            {%- else -%}
+                {%- assign discount_value = discount_value | plus: 0 | times: 0.01 -%}
+                {%- assign new_price = new_price | times: discount_value -%}
+                {% assign new_price = current_variant.price | minus: new_price %}
+            {% endif %}
+
+            <div style="display:flex;flex-direction: row;align-items: flex-start;gap: 10px;font-weight: 450;"> 
+                <span>
+                    {{ new_price | money }}
+                </span>
+                <s style="opacity:.5;margin-bottom:3px;display:inline-block;">
+                    {{ current_variant.price | money_without_trailing_zeros }}
+                </s>
+            </div>
+        </div>
+    {% endif %}
+{%- endif -%}
