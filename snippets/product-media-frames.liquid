@@ -360,16 +360,16 @@
                       height="{{ image.height }}"
                     >           
                     <div class="mini-image mini-image_{{ limit }}">
-                      {% for image in product.images limit: limit %}
+                      {% for i in (1..limit) %}
                         <div class="size-compare-frame image_{{ forloop.index }}">
-                          <img src="{{ image | image_url : width: 400 }}">
+                          <img src="{{ main_image | image_url : width: 400 }}">
                         </div>
                       {% endfor %}
                     </div>  
                     <div class="small-image small-image_{{ limit }}">
-                      {% for image in product.images limit: limit %}
+                      {% for i in (1..limit) %}
                         <div class="size-compare-frame image_{{ forloop.index }}">
-                          <img src="{{ image | image_url : width: 400 }}">
+                          <img src="{{ main_image | image_url : width: 400 }}">
                         </div>
                       {% endfor %}
                     </div>           
@@ -703,15 +703,19 @@
                           height="{{ image.height }}"
                         >           
                         <div class="mini-image mini-image_{{ limit }}">
-                          <div class="size-compare-frame image_{{ forloop.index }}">
-                            <img src="{{ main_image | image_url : width: 400 }}">
-                          </div>
+                          {% for i in (1..limit) %}
+                            <div class="size-compare-frame image_{{ forloop.index }}">
+                              <img src="{{ main_image | image_url : width: 400 }}">
+                            </div>
+                          {% endfor %}
                         </div>
 
                         <div class="small-image small-image_{{ limit }}">
-                          <div class="size-compare-frame image_{{ forloop.index }}">
-                            <img src="{{ main_image | image_url : width: 400 }}">
-                          </div>
+                          {% for i in (1..limit) %}
+                            <div class="size-compare-frame image_{{ forloop.index }}">
+                              <img src="{{ main_image | image_url : width: 400 }}">
+                            </div>
+                          {% endfor %}
                         </div>
                       </div>
 
