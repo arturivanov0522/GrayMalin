@@ -983,6 +983,10 @@
                     {% assign noframe_price = framed_price %}
                   {% endif %}
 
+                  {% if product.selected_or_first_available_variant.option2 contains 'Anti-Glare' %}
+                    {% assign noframe_price = noframe_price | plus: 3000 %}            
+                  {% endif %}
+
                   <div style="display:flex;flex-direction:column;align-items:flex-end;">
                     <span>{{ noframe_price | money_without_trailing_zeros }}</span>
                     {% if framed_price > noframe_price %}
