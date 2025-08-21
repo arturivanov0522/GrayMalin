@@ -8874,13 +8874,10 @@ html {
   }
 }
 
-@media screen and (max-width: 749px) {
-  .product-section .main-product-gallery.loading {
-    max-height: 400px;
-    opacity: 0;
-  }
+.product-section .main-product-gallery.loading {
+  max-height: 100vh;
+  opacity: 0;
 }
-
 
 /*on sale slider queries*/
 /* @media screen and (min-width:1381px) {
