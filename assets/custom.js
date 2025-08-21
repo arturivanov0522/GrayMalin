@@ -299,46 +299,49 @@
           slidesToScroll: 1,
           arrows: true,
           fade: false,
+          asNavFor: '.pswp-thumbnails',
           dots: true,
-          infinite: false
+          infinite: false,
+          responsive: [
+            {
+              breakpoint: 767,
+              settings: {
+                slidesToShow: 1,
+                dots: true,
+                arrows: false
+              }
+            }
+          ]
         });
         window.oldFrameStyle = '';
+        var main_gallery_slides = [];
+        if(main_gallery.length > 0){
+          main_gallery.slick('getSlick').$slides.each(function(index, slide) {
+            main_gallery_slides.push(slide.innerHTML);
+          })
+        }
+        window.mainGallerySlides = main_gallery_slides;
         //Product page main slider thumbnails
         var thumbnail_gallery = $('.pswp-thumbnails').slick({
           slidesToShow: 7,
           slidesToScroll: 1,
+          asNavFor: '.pswp-gallery',
           dots: false,
           arrows: false,
           // centerMode : true,
           infinite: false,
           prevArrow: $('.custom-slider-nav.slider-button--prev'),
           nextArrow: $('.custom-slider-nav.slider-button--next'),
-          focusOnSelect : true
-        });
-
-        // Keep only slides that DO NOT have or contain .mini-composite
-
-        main_gallery.slick('slickUnfilter'); // in case you re-run this later
-        main_gallery.slick('slickFilter', function (i, el) {
-          return !el.classList.contains('mini-composite') &&
-                !el.querySelector('.mini-composite');
-        });
-
-        $('.product-section .main-product-gallery').removeClass('loading');
-
-        thumbnail_gallery.slick('slickUnfilter'); // in case you re-run this later
-        thumbnail_gallery.slick('slickFilter', function (i, el) {
-          return !el.classList.contains('mini-composite') &&
-                !el.querySelector('.mini-composite');
+          focusOnSelect : true,
         });
         
-        // var thumbnail_gallery_slides = [];
-        // if(thumbnail_gallery.length > 0){
-        //   thumbnail_gallery.slick('getSlick').$slides.each(function(index, slide) {
-        //     thumbnail_gallery_slides.push(slide);
-        //   })
-        //   window.thumbnailGallerySlides = thumbnail_gallery_slides;
-        // }
+        var thumbnail_gallery_slides = [];
+        if(thumbnail_gallery.length > 0){
+          thumbnail_gallery.slick('getSlick').$slides.each(function(index, slide) {
+            thumbnail_gallery_slides.push(slide);
+          })
+          window.thumbnailGallerySlides = thumbnail_gallery_slides;
+        }
 
         if (window.matchMedia("(max-width: 767px)").matches) {
           $('.pswp-thumbnails').slick('unslick');
