@@ -138,7 +138,9 @@
             {%- if item.original_price != item.final_price -%}
               <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
               <span class="visually-hidden">{{ 'products.product.price.sale_price' | t }}</span>
-              <strong class="cart-item__final-price">{% if item.final_price == 0 %}Free{% else %}{{ item.final_price | money }}{% endif %}</strong>
+              <strong class="cart-item__final-price">
+                {% if item.final_price == 0 %}Free{% else %}{{ item.final_price | money }}{% endif %}
+              </strong>
               <s class="cart-item__old-price">{{- item.original_price | money_without_trailing_zeros -}}</s>
             {%- else -%}
               <div class="product-option">
