@@ -880,11 +880,12 @@
                 assign option_val3 = current_variant_current_option.option3 | append: ' Anti-Glare'
             endcase
 
-            
-            if variant.option1 == option_val1 and variant.option2 == option_val2 and variant.option3 == option_val3
-              assign anti_glare_variant = variant
-              break
-            endif
+            unless settings.enable_pdp_ui_price_slash
+              if variant.option1 == option_val1 and variant.option2 == option_val2 and variant.option3 == option_val3
+                assign anti_glare_variant = variant
+                break
+              endif
+            endunless
             
           endfor
 
@@ -984,7 +985,7 @@
               </div>
 
               <div class="option-price">
-              
+
                 {% if settings.enable_pdp_ui_price_slash and current_variant_current_option %}
                   {% assign framed_price = current_variant_current_option.price %}
                   {% if size_noframe_variant %}
