@@ -993,13 +993,12 @@ class VariantSelects extends HTMLElement {
         e.stopPropagation();
         if(custom_dropdown.classList.contains('active')){
           custom_dropdown.classList.remove('active')
-          bodyOverlay.classList.remove('show');
+          bodyOverlay?.classList.remove('show');
           body.classList.remove('no-scroll');
         } else {
-          bodyOverlay
           custom_dropdown.classList.add('active');
           if(window.innerWidth < 769){
-            bodyOverlay.classList.add('show');
+            bodyOverlay?.classList.add('show');
             body.classList.add('no-scroll');
           }
         }  
@@ -1050,7 +1049,7 @@ class VariantSelects extends HTMLElement {
             header.querySelector('.select-header-text').innerHTML = `${valueName}` + `<span class="option-dimensions">${valueSize}</span>`;
           });
           dropdown.classList.remove('active');
-          bodyOverlay.classList.remove('show');
+          bodyOverlay?.classList.remove('show');
           // A Size has been selected. Allow add to cart now.
           addToCartButton.classList.remove('no-size-selected-yet');
           addToCartButton.removeAttribute('disabled');
@@ -1860,9 +1859,8 @@ class VariantSelects extends HTMLElement {
         if (price) price.classList.remove('hidden');
 
         const priceVal = html.querySelector('.product-form__submit .cb-current-price')?.innerHTML;
-        //console.log('cdebug priceval', priceVal);
+        // console.log('cdebug priceval', priceVal);
         const priceValDestination = document.querySelector(`[data-section="${this.dataset.section}"]`).querySelector('.cb-current-price');
-        
         if (priceVal && priceValDestination) priceValDestination.innerHTML = priceVal;
         // Updates wholesale price line item property
         if (priceVal && document.getElementById('wholesale_price')) document.getElementById('wholesale_price').value = priceVal;
@@ -2223,5 +2221,4 @@ class ProductRecommendations extends HTMLElement {
     new IntersectionObserver(handleIntersection.bind(this), { rootMargin: '0px 0px 400px 0px' }).observe(this);
   }
 }
-
 customElements.define('product-recommendations', ProductRecommendations);
