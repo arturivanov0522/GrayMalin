@@ -1007,7 +1007,7 @@ class VariantSelects extends HTMLElement {
 
     // Add a one-time global click listener to close dropdown when clicking outside
     document.addEventListener('click', function(event) {
-      if (!custom_dropdown.contains(event.target) && !custom_dropdown.matches(':hover')) {
+      if (custom_dropdown && !custom_dropdown.contains(event.target) && !custom_dropdown.matches(':hover')) {
         custom_dropdown.classList.remove('active');
         if(bodyOverlay != null) bodyOverlay.classList.remove('show');
         body.classList.remove('no-scroll');
@@ -1443,18 +1443,19 @@ class VariantSelects extends HTMLElement {
     }
     
     var main_slick = main_slider.slick('getSlick');
-    var thumbnail_slick = thumbnail_slider.slick('getSlick');
     
     if (!main_slick) {
       return;
     }
+
+    // Undo the Slick filtering on variant change.
+    // The correct Slick filter will be applied following this reset.
+    main_slider.slick('slickUnfilter');
+    thumbnail_slider.slick('slickUnfilter');
+    // If a variant change was actually made
     if(window.oldFrameStyle != frameStyle) {
-
+      // If this is a Mini product filter out the images in the carousel (main and thumbnails) N/A to a mini product.
       if (frameStyle === "Mini") {
-
-        main_slider.slick('slickUnfilter');
-        thumbnail_slider.slick('slickUnfilter');
-
         main_slider.slick('slickFilter', function (i, el) {
           return (
             el.classList.contains('mini-composite') ||
@@ -1463,7 +1464,6 @@ class VariantSelects extends HTMLElement {
             el.querySelector('.slide-main')
           );
         });
-
         thumbnail_slider.slick('slickFilter', function (i, el) {
           return (
             el.classList.contains('mini-composite') ||
@@ -1472,34 +1472,17 @@ class VariantSelects extends HTMLElement {
             el.querySelector('.slide-main')
           );
         });
-
       } else {
-
-        main_slider.slick('slickUnfilter');
-        thumbnail_slider.slick('slickUnfilter');
-
+        // If selected variant is not a mini product, filter out the mini-composite image from the carousels
         main_slider.slick('slickFilter', function (i, el) {
           return !el.classList.contains('mini-composite') &&
                 !el.querySelector('.mini-composite');
         });
-
         thumbnail_slider.slick('slickFilter', function (i, el) {
           return !el.classList.contains('mini-composite') &&
                 !el.querySelector('.mini-composite');
         });
-        
       }
-
-      // Custom thumbnail nav. Maintains correct indexing after filtering
-      thumbnail_slider.on('click', '.slick-slide', function(){
-        const me = $(this);
-        const me_indx = me.index();
-        main_slider.slick('slickGoTo',me_indx);
-      });
-
-      main_slider.on('afterChange', function(event, slick, currentSlide){
-        thumbnail_slider.slick('slickGoTo',currentSlide);
-      })
 
       main_slider.slick('slickGoTo', 0);
       thumbnail_slider.slick('slickGoTo', 0);
@@ -1521,6 +1504,17 @@ class VariantSelects extends HTMLElement {
       });
       lightbox.init();
     }
+
+    // Custom thumbnail nav. Maintains correct indexing after filtering
+    thumbnail_slider.on('click', '.slick-slide', function(){
+      const me = $(this);
+      const me_indx = me.index();
+      main_slider.slick('slickGoTo',me_indx);
+    });
+
+    main_slider.on('afterChange', function(event, slick, currentSlide){
+      thumbnail_slider.slick('slickGoTo',currentSlide);
+    })
 
     setTimeout(() => {
       this.reapplyFrameStyling();
@@ -1990,10 +1984,11 @@ class VariantSelects extends HTMLElement {
         }        
 
         if(document.querySelector('body').classList.contains('template-alternate') && document.querySelector('body').classList.contains('clothing') == false) {
-          document.querySelector('.product__media-wrapper').innerHTML = html.querySelector('.product__media-wrapper').innerHTML;
+          
+          //document.querySelector('.product__media-wrapper').innerHTML = html.querySelector('.product__media-wrapper').innerHTML;
           
           setTimeout(function(){
-            if ($('.product__media-wrapper .main-product-gallery').length > 0) {
+            if ($('.product__media-wrapper .main-product-gallery').length > 0 && !$('.product__media-wrapper .main-product-gallery').hasClass('slick-initialized')) {
               console.log('main product gallery');
               //Product page main slider
               $('.product__media-wrapper .main-product-gallery').slick({
