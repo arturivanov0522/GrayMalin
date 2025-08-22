@@ -1083,6 +1083,23 @@ class VariantSelects extends HTMLElement {
 
     this.updateOptions();
     this.updateMasterId();
+
+    if (antiGlareInput) {
+      antiGlareInput.checked = false;           // reset the live state
+      antiGlareInput.removeAttribute('checked'); // ensure attribute-based checks don't treat it as on
+    }
+
+    // Keep the Anti-Glare checkbox in sync with the selected variant
+    //const antiGlareInput = this.querySelector('#anti-glare');
+    if (antiGlareInput && this.currentVariant) {
+      const isAntiGlare =
+        (this.currentVariant.option1 && this.currentVariant.option1.indexOf('Anti-Glare') > -1) ||
+        (this.currentVariant.option2 && this.currentVariant.option2.indexOf('Anti-Glare') > -1) ||
+        (this.currentVariant.option3 && this.currentVariant.option3.indexOf('Anti-Glare') > -1);
+
+      antiGlareInput.checked = isAntiGlare;
+      antiGlareInput.toggleAttribute('checked', isAntiGlare);
+}    
     
     this.toggleAddButton(true, '', false);
     this.updatePickupAvailability();
