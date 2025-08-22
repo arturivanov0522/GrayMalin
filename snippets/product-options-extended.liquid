@@ -122,7 +122,7 @@
     endcase
   endif
 
-  if current_variant.option1 contains ' Anti-Glare' or current_variant.option2 contains ' Anti-Glare' or current_variant.option3 contains ' Anti-Glare'
+  if current_variant.title contains 'Anti-Glare'
     assign current_is_anti_glare = true
   endif
 
@@ -859,7 +859,7 @@
               assign print_only_variant = variant
             endif
           else
-            if variant.option1 contains 'No Frame' or variant.option2 contains 'No Frame' or variant.option3 contains 'No Frame'
+            if variant.option1 contains 'No Frame' and variant.option2 contains 'No Frame' or variant.option3 contains 'No Frame'
               assign print_only_variant = variant
             endif
           endif
@@ -986,16 +986,20 @@
 
               <div class="option-price">
 
+
                 {% if settings.enable_pdp_ui_price_slash and current_variant_current_option %}
                   {% assign framed_price = current_variant_current_option.price %}
                   {% if size_noframe_variant %}
                     {% assign noframe_price = size_noframe_variant.price %}
-                    {% if anti_glare_variant and size_noframe_variant_anti_glare %}
+                    {% if product.selected_variant.title contains 'Anti-Glare' and size_noframe_variant_anti_glare %}
                       {% assign noframe_price = size_noframe_variant_anti_glare.price %}
                     {% endif %}
                   {% else %}
                     {% assign noframe_price = framed_price %}
                   {% endif %}
+
+                  {% comment %} fp: {{ framed_price }} {% endcomment %}
+                  {% comment %} nfp: {{ noframe_price }} {% endcomment %}
 
                   <div style="display:flex;flex-direction:column;align-items:flex-end;">
                     <span>{{ noframe_price | money_without_trailing_zeros }}</span>
