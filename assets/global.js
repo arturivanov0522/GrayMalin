@@ -1085,6 +1085,17 @@ class VariantSelects extends HTMLElement {
 
     this.updateOptions();
     this.updateMasterId();
+
+    // Keep the Anti-Glare checkbox in sync with the selected variant
+    if (antiGlareInput && this.currentVariant) {
+      const isAntiGlare =
+        (this.currentVariant.option1 && this.currentVariant.option1.indexOf('Anti-Glare') > -1) ||
+        (this.currentVariant.option2 && this.currentVariant.option2.indexOf('Anti-Glare') > -1) ||
+        (this.currentVariant.option3 && this.currentVariant.option3.indexOf('Anti-Glare') > -1);
+
+      antiGlareInput.checked = isAntiGlare;
+      antiGlareInput.toggleAttribute('checked', isAntiGlare);
+    }    
     
     this.toggleAddButton(true, '', false);
     this.updatePickupAvailability();
@@ -2152,6 +2163,15 @@ class VariantSelects extends HTMLElement {
         addButtonText.textContent = window.variantStrings.addToCart;
       }
     }
+
+    // Find the input by ID
+    const noFramePrice = $('#no-frame-discount-price').text();
+    const hiddenInput = $('#no-frame-price');
+
+    // Update its value dynamically
+    if (hiddenInput && noFramePrice) {
+      hiddenInput.val(noFramePrice)  // Replace with your new price or value
+    };        
 
     if (!modifyClass) return;
   }

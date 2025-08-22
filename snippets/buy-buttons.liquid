@@ -510,6 +510,7 @@
 
               <span 
                 class="cb-current-price"
+                {% if settings.enable_pdp_ui_price_slash and section_id != 'cart-drawer' %}id="no-frame-discount-price"{% endif %}
                 {% if discount_meta != blank %}
                   {% if discount_percentage == 'true' %}
                     data-percentage="{{ discount_value }}"
@@ -518,7 +519,7 @@
                   {% endif %}
                 {% endif %}
               >
-
+              
               {% if settings.enable_pdp_ui_price_slash %}
                 {%- if discount_meta != blank -%}
                   {% if discount_percentage == 'true' %}
@@ -535,7 +536,6 @@
                 {%- endif -%}
 
                 {{ new_price | money }}
-                
               {% else %}
                 {%- if discount_meta != blank -%}
                   {% if discount_percentage == 'true' %}
@@ -561,6 +561,7 @@
             {{ form | payment_button }}
           {%- endif -%}
         </div>
+        <input {% unless section_id == 'cart-drawer' %}id="no-frame-price"{% endunless %} class="no-frame-price" type="hidden" name="properties[no_frame_price]" value="{{ new_price }}">
       {%- endform -%}
     </product-form>
   {%- else -%}
