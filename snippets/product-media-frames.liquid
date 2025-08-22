@@ -80,12 +80,12 @@
 <media-gallery
   id="MediaGallery-{{ section.id }}{{ id_append }}"
   role="region"
-  class="cb-product-card {% if is_framing %}{% if is_vertical %}product-vertical vertical-type-{{ arrangement }} {% else %}horizontal-type-{{ arrangement }} {% endif %}{% endif %}{% if section.settings.enable_sticky_info %} product__column-sticky {% endif %} {% if framed %} framed{% endif %}"
+  class="{% if product.selected_variant.title contains 'Mini' %}is-mini{% endif %} pdp-carousel-wrap loading cb-product-card {% if is_framing %}{% if is_vertical %}product-vertical vertical-type-{{ arrangement }} {% else %}horizontal-type-{{ arrangement }} {% endif %}{% endif %}{% if section.settings.enable_sticky_info %} product__column-sticky {% endif %} {% if framed %} framed{% endif %}"
   aria-label="{{ 'products.product.media.gallery_viewer' | t }}"
   data-desktop-layout="{{ section.settings.gallery_layout }}"
 >
   <!-- Main slider -->
-  <div class="main-product-gallery pswp-gallery loading" id="zoom-gallery">
+  <div class="main-product-gallery pswp-gallery" id="zoom-gallery">
     {% assign main_image = product.featured_image %}
 
     {% if template.suffix == 'alternate' %}

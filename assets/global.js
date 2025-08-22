@@ -1448,62 +1448,51 @@ class VariantSelects extends HTMLElement {
       return;
     }
 
-    // Undo the Slick filtering on variant change.
-    // The correct Slick filter will be applied following this reset.
-    main_slider.slick('slickUnfilter');
-    thumbnail_slider.slick('slickUnfilter');
-    // If a variant change was actually made
-    if(window.oldFrameStyle != frameStyle) {
-      // If this is a Mini product filter out the images in the carousel (main and thumbnails) N/A to a mini product.
-      if (frameStyle === "Mini") {
-        main_slider.slick('slickFilter', function (i, el) {
-          return (
-            el.classList.contains('mini-composite') ||
-            el.classList.contains('slide-main') ||
-            el.querySelector('.mini-composite') ||
-            el.querySelector('.slide-main')
-          );
-        });
-        thumbnail_slider.slick('slickFilter', function (i, el) {
-          return (
-            el.classList.contains('mini-composite') ||
-            el.classList.contains('slide-main') ||
-            el.querySelector('.mini-composite') ||
-            el.querySelector('.slide-main')
-          );
-        });
-      } else {
-        // If selected variant is not a mini product, filter out the mini-composite image from the carousels
-        main_slider.slick('slickFilter', function (i, el) {
-          return !el.classList.contains('mini-composite') &&
-                !el.querySelector('.mini-composite');
-        });
-        thumbnail_slider.slick('slickFilter', function (i, el) {
-          return !el.classList.contains('mini-composite') &&
-                !el.querySelector('.mini-composite');
-        });
-      }
+    // --- Helper: remove all Slick filtering from PDP main gallery and thumbs
+    function unFilterSlick() {
+      main_slider.slick('slickUnfilter');
+      thumbnail_slider.slick('slickUnfilter');
+    }
 
+    // --- Helper predicates (same logic as your originals)
+
+    // In "Mini" mode, KEEP slides that are mini-marked OR slide-main (element or descendant)
+    function keepMini(el) {
+      return (
+        el.classList.contains('mini-composite') ||
+        el.classList.contains('slide-main') ||
+        el.querySelector('.mini-composite') ||
+        el.querySelector('.slide-main')
+      );
+    }
+
+    // In non-Mini mode, KEEP slides that are NOT mini-marked (element or descendant)
+    function keepNonMini(el) {
+      return (
+        !el.classList.contains('mini-composite') &&
+        !el.querySelector('.mini-composite')
+      );
+    }
+
+    // --- Only proceed if the variant actually changed
+    if (window.oldFrameStyle != frameStyle) {
+      // 1) Reset any existing Slick filters so we start from the full slide set
+      unFilterSlick();
+
+      // 2) Pick the correct predicate based on frame style
+      var keepFn = frameStyle === 'Mini' ? keepMini : keepNonMini;
+
+      // 3) Apply the chosen filter to BOTH sliders uniformly
+      [main_slider, thumbnail_slider].forEach(function ($g) {
+        $g.slick('slickFilter', function (i, el) {
+          return keepFn(el);
+        });
+      });
+
+      // 4) Reset both sliders to the first slide after filtering
       main_slider.slick('slickGoTo', 0);
       thumbnail_slider.slick('slickGoTo', 0);
-      const lightbox = new PhotoSwipeLightbox({
-        gallery: '#zoom-gallery .zoom-wrap-anchor',
-        bgOpacity: 1,
-        paddingFn: (viewportSize, itemData, index) => {
-          return {
-            top: viewportSize.x < 900 ? 0 : 0,
-            bottom: viewportSize.x < 900 ? 0 : 0,
-            left: viewportSize.x < 900 ? 0 : 0,
-            right: viewportSize.x < 900 ? 0 : 0
-          }
-        },
-        initialZoomLevel: 'fit',
-        secondaryZoomLevel: 'fill',
-        pswpModule: PhotoSwipe,
-        closeSVG: closeSVGString
-      });
-      lightbox.init();
-    }
+    }   
 
     // Custom thumbnail nav. Maintains correct indexing after filtering
     thumbnail_slider.on('click', '.slick-slide', function(){
