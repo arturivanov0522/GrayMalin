@@ -316,21 +316,32 @@
           focusOnSelect : true
         });
 
-        // Keep only slides that DO NOT have or contain .mini-composite
-        // Slick filter and unfilter will handle the correct display of images in global.js when the user clicks between mini and non-mini products.
-        main_gallery.slick('slickUnfilter'); // in case you re-run this later
-        main_gallery.slick('slickFilter', function (i, el) {
-          return !el.classList.contains('mini-composite') &&
-                !el.querySelector('.mini-composite');
+        // When the PDP loads initially is the Mini option already selected?
+        const hasMini = $('.pdp-carousel-wrap').hasClass('is-mini');
+
+        function isMiniMarked(el) {
+          return el.classList.contains('mini-composite') || !!el.querySelector('.mini-composite');
+        }
+        function isSlideMain(el) {
+          return el.classList.contains('slide-main') || !!el.querySelector('.slide-main');
+        }
+
+        // Keep rule:
+        // - Mini mode: keep slides that are mini-marked OR slide-main
+        // - Non-mini:  keep slides that are NOT mini-marked OR slide-main (so slide-main is never filtered out)
+        function keepFn(el) {
+          return hasMini
+            ? (isMiniMarked(el) || isSlideMain(el))
+            : (!isMiniMarked(el) || isSlideMain(el));
+        }
+
+        // Start the PDP with the correct images filtered in the carousels based on whether selected variant is Mini or not.
+        [main_gallery, thumbnail_gallery].forEach(($g) => {
+          $g.slick('slickUnfilter');
+          $g.slick('slickFilter', function (i, el) { return keepFn(el); });
         });
 
-        thumbnail_gallery.slick('slickUnfilter'); // in case you re-run this later
-        thumbnail_gallery.slick('slickFilter', function (i, el) {
-          return !el.classList.contains('mini-composite') &&
-                !el.querySelector('.mini-composite');
-        });
-
-        $('.product-section .main-product-gallery.slick-initialized').removeClass('loading');
+        $('.pdp-carousel-wrap').removeClass('loading');
 
         if (window.matchMedia("(max-width: 767px)").matches) {
           $('.pswp-thumbnails').slick('unslick');
