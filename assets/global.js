@@ -1670,32 +1670,32 @@ class VariantSelects extends HTMLElement {
     });
   }
 
-  checkMasterId() {
-    const framingOptionPos = document.getElementById('cb-framing_option_position');
-    if (framingOptionPos !== null) {
-      this.currentVariant = this.getVariantData().find((variant) => {
-        return !variant.options
-            .map((option, index) => {
-              if (index+1 === parseInt(framingOptionPos.dataset.opt_pos)) {
-                return this.options[index] + ' Anti-Glare' === option;
-              } else {
-                return this.options[index] === option;
-              }
-            })
-            .includes(false);
-      });
+  // checkMasterId() {
+  //   const framingOptionPos = document.getElementById('cb-framing_option_position');
+  //   if (framingOptionPos !== null) {
+  //     this.currentVariant = this.getVariantData().find((variant) => {
+  //       return !variant.options
+  //           .map((option, index) => {
+  //             if (index+1 === parseInt(framingOptionPos.dataset.opt_pos)) {
+  //               return this.options[index] + ' Anti-Glare' === option;
+  //             } else {
+  //               return this.options[index] === option;
+  //             }
+  //           })
+  //           .includes(false);
+  //     });
 
-      if (this.currentVariant === undefined) {
-        this.currentVariant = this.getVariantData().find((variant) => {
-          return !variant.options
-              .map((option, index) => {
-                return this.options[index] === option;
-              })
-              .includes(false);
-        });
-      }
-    }
-  }
+  //     if (this.currentVariant === undefined) {
+  //       this.currentVariant = this.getVariantData().find((variant) => {
+  //         return !variant.options
+  //             .map((option, index) => {
+  //               return this.options[index] === option;
+  //             })
+  //             .includes(false);
+  //       });
+  //     }
+  //   }
+  // }
 
   updateMedia() {
     if (!this.currentVariant) return;
@@ -1793,9 +1793,40 @@ class VariantSelects extends HTMLElement {
     const requestedVariantId = this.currentVariant.id;
     const sectionId = this.dataset.originalSection ? this.dataset.originalSection : this.dataset.section;
 
-    document.querySelectorAll('.js-cb-framing-swatch-container label').forEach(function (el) {
-      el.classList.remove('pseudo-checked-swatch');
-    });
+    // document.querySelectorAll('.js-cb-framing-swatch-container label').forEach(function (el) {
+    //   el.classList.remove('pseudo-checked-swatch');
+    // });
+
+    // Preserve the visible (non-AG) swatch highlight when Anti-Glare is ON.
+    const agId = this.dataset.section === 'cart-drawer' ? 'anti-glare-cart-drawer' : 'anti-glare';
+    const antiGlareOn = document.getElementById(agId)?.checked;
+
+    // Always clear first
+    document.querySelectorAll('.js-cb-framing-swatch-container label')
+      .forEach(el => el.classList.remove('pseudo-checked-swatch'));
+
+    if (antiGlareOn) {
+      // Determine which radio group name is present on this product
+      const group =
+        this.querySelector('input[type="radio"][name="Frame Color"]') ? 'Frame Color' :
+        (this.querySelector('input[type="radio"][name="Framing"]') ? 'Framing' : null);
+
+      if (group) {
+        // The checked input might be the hidden “Anti-Glare” twin; normalize to the base value
+        const checked = this.querySelector(`input[type="radio"][name="${group}"]:checked`);
+        const baseVal = checked?.value?.replace(/ Anti-Glare$/, '');
+        if (baseVal) {
+          // Find the visible non-AG swatch with the same base value and re-apply the pseudo class
+          const visible = this.querySelector(
+            `.js-cb-framing-swatch-container input[type="radio"][name="${group}"][value="${baseVal}"]`
+          );
+          if (visible && visible.nextElementSibling) {
+            visible.nextElementSibling.classList.add('pseudo-checked-swatch');
+          }
+        }
+      }
+    }    
+    
 
     let fetchUrl =  `${this.dataset.url}?variant=${requestedVariantId}&section_id=${
       this.dataset.originalSection ? this.dataset.originalSection : this.dataset.section
