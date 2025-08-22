@@ -1589,8 +1589,10 @@ class VariantSelects extends HTMLElement {
       } 
       glareInput.setAttribute('disabled', 'true');
     } else {
-      this.querySelector('.product-form-flex.framing').classList.remove('disable');
-      glareInput.removeAttribute('disabled');
+      if(this.querySelector('.product-form-flex.framing')){
+        this.querySelector('.product-form-flex.framing').classList.remove('disable');
+        glareInput.removeAttribute('disabled');
+      }
     }
     if(this.currentVariant.option1 == 'Shadow Box'){
       if (glareInput && glareInput.checked) {
@@ -1802,6 +1804,7 @@ class VariantSelects extends HTMLElement {
         if (this.currentVariant.id !== requestedVariantId) return;
 
         const html = new DOMParser().parseFromString(responseText, 'text/html');
+
         const destination = document.getElementsByClassName(`price-${this.dataset.section}`);
         // const source = html.getElementsByClassName(
         //   `price-${this.dataset.section}`
@@ -1991,51 +1994,94 @@ class VariantSelects extends HTMLElement {
           }
         }        
 
-        if(document.querySelector('body').classList.contains('template-alternate') && document.querySelector('body').classList.contains('clothing') == false) {
-          
-          //document.querySelector('.product__media-wrapper').innerHTML = html.querySelector('.product__media-wrapper').innerHTML;
-          
-          setTimeout(function(){
-            if ($('.product__media-wrapper .main-product-gallery').length > 0 && !$('.product__media-wrapper .main-product-gallery').hasClass('slick-initialized')) {
-              console.log('main product gallery');
-              //Product page main slider
-              $('.product__media-wrapper .main-product-gallery').slick({
-                slidesToShow: 1,
-                slidesToScroll: 1,
-                arrows: true,
-                fade: false,
-                dots: true,
-                responsive: [
-                  {
-                    breakpoint: 767,
-                    settings: {
-                      slidesToShow: 1,
-                      dots: true,
-                      arrows: false
-                    }
-                  }
-                ]
-              });
-              //Product page main slider thumbnails
-              $('.product__media-wrapper .main-thubnails').slick({
-                slidesToShow: 7,
-                slidesToScroll: 1,
-                dots: false,
-                arrows: false,
-                centerMode : true,
-                prevArrow: $('.custom-slider-nav.slider-button--prev'),
-                nextArrow: $('.custom-slider-nav.slider-button--next'),
-                focusOnSelect : true,
-              });
-      
-              if (window.matchMedia("(max-width: 767px)").matches) {
-                $('.product__media-wrapper .main-thubnails').slick('unslick');
-              }
-      
+        // --- REPLACE GALLERIES & REINIT SLICK (defensive) ---
+        if (document.body.classList.contains('template-alternate') &&
+            !document.body.classList.contains('clothing')) {
+
+          // Look up DEST (live page) nodes
+          const destWrapper = document.querySelector('.product__media-wrapper');
+          const destMain    = destWrapper?.querySelector('.main-product-gallery');
+          const destThumbs  = destWrapper?.querySelector('.main-thubnails');
+
+          // Look up SRC (HTML response) nodes
+          const srcWrapper  = html.querySelector('.product__media-wrapper');
+          const srcMain     = srcWrapper?.querySelector('.main-product-gallery');
+          const srcThumbs   = srcWrapper?.querySelector('.main-thubnails');
+
+          // Diagnostics
+          if (!destWrapper) { console.warn('[gallery] Dest wrapper not found'); }
+          if (!srcWrapper)  { console.warn('[gallery] Src wrapper not found in fetched HTML'); }
+          if (!destMain)    { console.warn('[gallery] Dest main gallery not found'); }
+          if (!srcMain)     { console.warn('[gallery] Src main gallery not found'); }
+          if (!destThumbs)  { console.warn('[gallery] Dest thumbs not found'); }
+          if (!srcThumbs)   { console.warn('[gallery] Src thumbs not found'); }
+
+          // Abort if critical pieces are missing
+          if (!destWrapper || !srcWrapper || !destMain || !srcMain) {
+            // We need at least wrapper + main gallery to proceed
+            return;
+          }
+
+          // 1) Unslick existing instances (if present)
+          try {
+            if ($(destMain).hasClass('slick-initialized'))   $(destMain).slick('unslick');
+          } catch(e) { console.debug('[gallery] main unslick skipped', e); }
+          if (destThumbs) {
+            try {
+              if ($(destThumbs).hasClass('slick-initialized')) $(destThumbs).slick('unslick');
+            } catch(e) { console.debug('[gallery] thumbs unslick skipped', e); }
+          }
+
+          // 2) Replace MAIN gallery node
+          const newMain = srcMain.cloneNode(true);
+          destMain.replaceWith(newMain);
+
+          // 3) Replace THUMBS node if both exist
+          let newThumbsEl = null;
+          if (destThumbs && srcThumbs) {
+            newThumbsEl = srcThumbs.cloneNode(true);
+            destThumbs.replaceWith(newThumbsEl);
+          }
+
+          // 4) Re-init Slick (idempotent)
+          const $main   = $('.product__media-wrapper .main-product-gallery');
+          const $thumbs = $('.product__media-wrapper .main-thubnails');
+
+          if ($main.length) {
+            $main.slick({
+              slidesToShow: 1,
+              slidesToScroll: 1,
+              arrows: true,
+              fade: false,
+              dots: true,
+              responsive: [
+                { breakpoint: 767, settings: { slidesToShow: 1, dots: true, arrows: false } }
+              ]
+            });
+          }
+
+          if ($thumbs.length) {
+            $thumbs.slick({
+              slidesToShow: 7,
+              slidesToScroll: 1,
+              dots: false,
+              arrows: false,
+              centerMode : true,
+              prevArrow: $('.custom-slider-nav.slider-button--prev'),
+              nextArrow: $('.custom-slider-nav.slider-button--next'),
+              focusOnSelect : true
+            });
+
+            // Mobile behavior: disable thumbs carousel under 768px
+            if (window.matchMedia('(max-width: 767px)').matches) {
+              $thumbs.slick('unslick');
             }
-          }, 0);
-          
-        }
+          }
+
+          // Optional: if you need them linked, do it here
+          $main.slick('slickSetOption','asNavFor','.product__media-wrapper .main-thubnails',true);
+          $thumbs.slick('slickSetOption','asNavFor','.product__media-wrapper .main-product-gallery',true);
+        }        
 
         publish(PUB_SUB_EVENTS.variantChange, {
           data: {
