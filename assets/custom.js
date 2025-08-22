@@ -309,7 +309,7 @@
           slidesToScroll: 1,
           dots: false,
           arrows: false,
-          // centerMode : true,
+          //centerMode : true,
           infinite: false,
           prevArrow: $('.custom-slider-nav.slider-button--prev'),
           nextArrow: $('.custom-slider-nav.slider-button--next'),
@@ -317,28 +317,20 @@
         });
 
         // Keep only slides that DO NOT have or contain .mini-composite
-
+        // Slick filter and unfilter will handle the correct display of images in global.js when the user clicks between mini and non-mini products.
         main_gallery.slick('slickUnfilter'); // in case you re-run this later
         main_gallery.slick('slickFilter', function (i, el) {
           return !el.classList.contains('mini-composite') &&
                 !el.querySelector('.mini-composite');
         });
 
-        $('.product-section .main-product-gallery').removeClass('loading');
-
         thumbnail_gallery.slick('slickUnfilter'); // in case you re-run this later
         thumbnail_gallery.slick('slickFilter', function (i, el) {
           return !el.classList.contains('mini-composite') &&
                 !el.querySelector('.mini-composite');
         });
-        
-        // var thumbnail_gallery_slides = [];
-        // if(thumbnail_gallery.length > 0){
-        //   thumbnail_gallery.slick('getSlick').$slides.each(function(index, slide) {
-        //     thumbnail_gallery_slides.push(slide);
-        //   })
-        //   window.thumbnailGallerySlides = thumbnail_gallery_slides;
-        // }
+
+        $('.product-section .main-product-gallery.slick-initialized').removeClass('loading');
 
         if (window.matchMedia("(max-width: 767px)").matches) {
           $('.pswp-thumbnails').slick('unslick');
