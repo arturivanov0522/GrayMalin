@@ -879,7 +879,7 @@
         {%- endif -%}
       {% endif %}
     </div>
-    <button
+    {% comment %} <button
       type="button"
       class="slider-button custom-slider-nav slider-button--prev"
       name="previous"
@@ -894,7 +894,7 @@
       aria-label="{{ 'general.slider.next_slide' | t }}"
     >
       {% render 'icon-caret' %}
-    </button>
+    </button> {% endcomment %}
   </div>
 
   <a class="product-image-zoom-button" id="zoom-button" href="">
