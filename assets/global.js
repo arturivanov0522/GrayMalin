@@ -1085,7 +1085,6 @@ class VariantSelects extends HTMLElement {
     this.updateMasterId();
 
     // Keep the Anti-Glare checkbox in sync with the selected variant
-    //const antiGlareInput = this.querySelector('#anti-glare');
     if (antiGlareInput && this.currentVariant) {
       const isAntiGlare =
         (this.currentVariant.option1 && this.currentVariant.option1.indexOf('Anti-Glare') > -1) ||
