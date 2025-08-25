@@ -227,7 +227,7 @@
           {%- comment -%} FIND THE 'NO FRAME' SIBLING THAT MATCHES SIZE (option3) {%- endcomment -%}
           {% for variant in product.variants %}
             {% comment %} {% if variant.option1 == 'No Frame' and variant.option2 == 'No Frame' and variant.option3 == first_variant.option3 %} {% endcomment %}
-            {% if variant.option1 == 'Premium Archival' and variant.option2 == 'No Frame' and variant.option3 == product.selected_or_first_available_variant.option3 %}
+            {% if variant.option1 == product.selected_or_first_available_variant.option1 and variant.option2 == 'No Frame' and variant.option3 == product.selected_or_first_available_variant.option3 %}
               {% assign no_frame_variant = variant %}
               {% break %}
             {% endif %}
@@ -247,7 +247,7 @@
 
         {% else %}
           {% for variant in product.variants %}
-            {% if variant.option1 == 'No Frame' and variant.option2 == 'No Frame' and variant.option3 == product.selected_or_first_available_variant.option3 %}
+            {% if variant.option1 == product.selected_or_first_available_variant.option1 and variant.option2 == 'No Frame' and variant.option3 == product.selected_or_first_available_variant.option3 %}
             {% comment %} {% if variant.option2 == 'No Frame' and variant.option1 == first_variant.option1 %} {% endcomment %}
               {% assign no_frame_variant = variant %}
             {% endif %}
