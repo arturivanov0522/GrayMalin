@@ -245,9 +245,9 @@
             {% assign base_price_cents = no_frame_variant.price %}
           {% endif %}
 
-          {% if product.selected_or_first_available_variant.option2 contains 'Anti-Glare' %}
+          {% comment %} {% if product.selected_or_first_available_variant.option2 contains 'Anti-Glare' %}
             {% assign base_price_cents = base_price_cents | plus: 3000 %}            
-          {% endif %}
+          {% endif %} {% endcomment %}
 
         {% else %}
           {% for variant in product.variants %}
@@ -259,7 +259,8 @@
         {% endif %}
 
         {% if no_frame_variant != blank %}
-          <input id="no_frame_price" type="hidden" name="properties[__no_frame_price]" value="{{ base_price_cents }}">
+          {% comment %} <input id="no_frame_price" type="hidden" name="properties[__no_frame_price]" value="{{ base_price_cents }}"> {% endcomment %}
+          <input id="no_frame_price" type="hidden" name="properties[__no_frame_price]" value="{{ no_frame_variant.price }}">
         {% endif %}
 
         {% assign eligible_customer = true %}
