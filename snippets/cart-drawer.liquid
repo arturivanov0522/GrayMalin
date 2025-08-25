@@ -264,7 +264,6 @@
           {%- if settings.show_discount_calculator and settings.discount_calculator_values != '' -%}
             {% render 'discount-calculator', cart: cart %}
           {%- endif -%}
-
           <cart-drawer-items {% if cart == empty %}class="is-empty"{% endif %}>
             <form action="{{ routes.cart_url }}" id="CartDrawer-Form" class="cart__contents" method="post">
               <div id="CartDrawer-CartItems" class="js-contents">
@@ -309,7 +308,45 @@
             <div class="cart-drawer__footer" {{ block.shopify_attributes }}> 
               <div class="totals" role="status">
                 <div class="totals__total cart-font-accent">{{ 'sections.cart.estimated_total' | t }}</div>
-                <p class="totals__total-value cart-font-accent">{{ cart.total_price | money_with_currency }}</p>
+                <p class="totals__total-value cart-font-accent">
+                  {% if settings.enable_pdp_ui_price_slash %}
+                    {% assign custom_cart_total = 0 %}
+                    {% for item in cart.items %}
+                      {% assign raw_no_frame = item.properties['no_frame_price'] %}
+                      {% if raw_no_frame %}
+                        {%- comment -%}
+                          Normalize string like "$450.00" → "450.00"
+                        {%- endcomment -%}
+                        {% assign cleaned = raw_no_frame | remove: '$' | strip %}
+                        {%- comment -%}
+                          Split into dollars and cents → ["450", "00"]
+                        {%- endcomment -%}
+                        {% assign parts = cleaned | split: '.' %}
+                        {% assign dollars = parts[0] | plus: 0 %}
+                        {% assign cents = 0 %}
+                        {% if parts.size > 1 %}
+                          {% assign cents = parts[1] | slice: 0,2 | plus: 0 %}
+                          {% if parts[1].size == 1 %}
+                            {% assign cents = cents | times: 10 %}
+                          {% endif %}
+                        {% endif %}
+                        {%- comment -%}
+                          Convert to integer cents, then multiply by qty
+                        {%- endcomment -%}
+                        {% assign line_price = dollars | times: 100 | plus: cents | times: item.quantity %}
+                      {% else %}
+                        {%- comment -%}
+                          Fall back to Shopify’s built-in line price (already in cents × qty)
+                        {%- endcomment -%}
+                        {% assign line_price = item.final_line_price %}
+                      {% endif %}
+                      {% assign custom_cart_total = custom_cart_total | plus: line_price %}
+                    {% endfor %}
+                    {{ custom_cart_total | money_without_trailing_zeros }}
+                  {% else %}
+                    {{ cart.total_price | money_with_currency }}
+                  {% endif %}
+                </p>
               </div>
 
               <div class="tax-notes">
