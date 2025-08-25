@@ -1,5 +1,4 @@
 {%- for item in cart.items -%}
- {% comment %} {{- item.properties['no_frame_price'] -}} {% endcomment %}
   {%- assign ikey = '|' | append: item.key -%}
   {%- unless block_products contains ikey -%}
       {%- continue -%}
