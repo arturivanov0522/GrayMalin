@@ -139,7 +139,6 @@
               <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
               <span class="visually-hidden">{{ 'products.product.price.sale_price' | t }}</span>
               <strong class="cart-item__final-price">
-              
                 {% if settings.enable_pdp_ui_price_slash and item.properties and item.properties['no_frame_price'] %}
                   {{- item.properties['no_frame_price'] | remove: '.00' -}}
                 {% else %}
