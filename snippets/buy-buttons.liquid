@@ -254,10 +254,6 @@
           {% endfor %}
         {% endif %}
 
-        {% if no_frame_variant != blank %}
-          <input id="no_frame_price" type="hidden" name="properties[__no_frame_price]" value="{{ no_frame_variant.price }}">
-        {% endif %}
-
         {% assign eligible_customer = true %}
         {% if settings.need_customer_tag %}
           {% assign eligible_customer = false %}
@@ -557,7 +553,7 @@
             {{ form | payment_button }}
           {%- endif -%}
         </div>
-        <input {% unless section_id == 'cart-drawer' %}id="no-frame-price"{% endunless %} class="no-frame-price" type="hidden" name="properties[no_frame_price]" value="{{ new_price }}">
+        <input {% unless section_id == 'cart-drawer' %}id="no_frame_price"{% endunless %} class="no_frame_price" type="hidden" name="properties[__no_frame_price]" value="{{ new_price }}">
       {%- endform -%}
     </product-form>
   {%- else -%}
