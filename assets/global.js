@@ -1505,9 +1505,6 @@ class VariantSelects extends HTMLElement {
       thumbnail_slider.slick('slickGoTo',currentSlide);
     })
 
-    
-    
-    
     setTimeout(() => {
       this.reapplyFrameStyling();
     }, 300);

@@ -299,33 +299,14 @@
           slidesToScroll: 1,
           arrows: true,
           fade: false,
-          asNavFor: '.pswp-thumbnails',
           dots: true,
-          infinite: false,
-          responsive: [
-            {
-              breakpoint: 767,
-              settings: {
-                slidesToShow: 1,
-                dots: true,
-                arrows: false
-              }
-            }
-          ]
+          infinite: false
         });
         window.oldFrameStyle = '';
-        var main_gallery_slides = [];
-        if(main_gallery.length > 0){
-          main_gallery.slick('getSlick').$slides.each(function(index, slide) {
-            main_gallery_slides.push(slide.innerHTML);
-          })
-        }
-        window.mainGallerySlides = main_gallery_slides;
         //Product page main slider thumbnails
         var thumbnail_gallery = $('.pswp-thumbnails').slick({
           slidesToShow: 7,
           slidesToScroll: 1,
-          asNavFor: '.pswp-gallery',
           dots: false,
           arrows: false,
           centerMode : true,
