@@ -640,6 +640,7 @@
 
                         $(antiGlareFramingContainer).find('label').click();
                         $(framingContainer).find('label').addClass('pseudo-checked-swatch');
+                        
                     }
                 }
             }
@@ -723,7 +724,7 @@
               }
           }
       }
-  });
+    });
 
     // $('header-menu details').on('mouseover', function() {
     //   console.log('content')

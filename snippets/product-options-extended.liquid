@@ -122,7 +122,7 @@
     endcase
   endif
 
-  if current_variant.option1 contains ' Anti-Glare' or current_variant.option2 contains ' Anti-Glare' or current_variant.option3 contains ' Anti-Glare'
+  if current_variant.title contains 'Anti-Glare'
     assign current_is_anti_glare = true
   endif
 
@@ -787,6 +787,7 @@
 
         # FIND THE "NO FRAME" SIBLING FOR THIS SIZE ROW (keeps size & option3)
         assign size_noframe_variant = nil
+        assign size_noframe_variant_anti_glare = nil
         if current_variant_current_option
           assign nf1 = current_variant_current_option.option1
           assign nf2 = current_variant_current_option.option2
@@ -803,11 +804,18 @@
 
           # exact match first
           for v in product.variants
-            if v.option1 == 'No Frame' and v.option2 == 'No Frame' and v.option3 == nf3
+            if v.option1 == nf1 and v.option2 == 'No Frame' and v.option3 == nf3
               assign size_noframe_variant = v
               break
             endif
           endfor
+
+          for v in product.variants
+            if v.option1 == nf1 and v.option2 == 'No Frame Anti-Glare' and v.option3 == nf3
+              assign size_noframe_variant_anti_glare = v
+              break
+            endif
+          endfor          
 
           # fallback: allow labels that contain "No Frame"
           unless size_noframe_variant
@@ -836,7 +844,26 @@
         assign size_noframe_variant_price = blank
         if size_noframe_variant
           assign size_noframe_variant_price = size_noframe_variant.price
-        endif        
+        endif
+
+        for variant in product.variants
+          if variant.metafields.editions.editionCount and variant.metafields.editions.editionType and variant.metafields.editions.editionType == 'First'
+            assign first_variant_with_an_edition = variant
+            break
+          endif 
+        endfor
+
+        for variant in product.variants 
+          if has_3_options
+            if variant.option1 contains 'No Frame' and variant.option2 contains 'No Frame' and variant.option3 == current_variant_current_option.option3
+              assign print_only_variant = variant
+            endif
+          else
+            if variant.option1 contains 'No Frame' and variant.option2 contains 'No Frame' or variant.option3 contains 'No Frame'
+              assign print_only_variant = variant
+            endif
+          endif
+        endfor                
         
         unless current_variant_current_option == false
           for variant in product.variants
@@ -853,12 +880,14 @@
                 assign option_val3 = current_variant_current_option.option3 | append: ' Anti-Glare'
             endcase
 
-            if variant.option1 == option_val1 and variant.option2 == option_val2 and variant.option3 == option_val3
-              assign anti_glare_variant = variant
-              break
-            endif
+            unless settings.enable_pdp_ui_price_slash
+              if variant.option1 == option_val1 and variant.option2 == option_val2 and variant.option3 == option_val3
+                assign anti_glare_variant = variant
+                break
+              endif
+            endunless
+            
           endfor
-          
 
           if current_variant_current_option.option1 contains ' Anti-Glare' or current_variant_current_option.option2 contains ' Anti-Glare' or current_variant_current_option.option3 contains ' Anti-Glare'
             assign anti_glare_variant = current_variant_current_option
@@ -884,7 +913,7 @@
                   assign print_only_variant = variant
                 endif
               else 
-                if variant.option1 contains 'Print Only' or variant.option2 contains 'Print Only' or variant.option3 contains 'Print Only'
+                if variant.option1 contains 'No Frame' or variant.option2 contains 'No Frame' or variant.option3 contains 'No Frame'
                   assign print_only_variant = variant
                 endif
               endif
@@ -897,24 +926,6 @@
           endunless
         endunless
 
-        for variant in product.variants
-          if variant.metafields.editions.editionCount and variant.metafields.editions.editionType and variant.metafields.editions.editionType == 'First'
-            assign first_variant_with_an_edition = variant
-            break
-          endif 
-        endfor
-
-        for variant in product.variants 
-          if has_3_options
-            if variant.option1 contains 'No Frame' and variant.option2 contains 'No Frame' and variant.option3 == current_variant_current_option.option3
-              assign print_only_variant = variant
-            endif
-          else
-            if variant.option1 contains 'Print Only' or variant.option2 contains 'Print Only' or variant.option3 contains 'Print Only'
-              assign print_only_variant = variant
-            endif
-          endif
-        endfor
       -%}
 
       {% comment %} Hide Mini option for D2C customers when metafield is toggled on {% endcomment %}
@@ -979,9 +990,15 @@
                   {% assign framed_price = current_variant_current_option.price %}
                   {% if size_noframe_variant %}
                     {% assign noframe_price = size_noframe_variant.price %}
+                    {% if product.selected_variant.title contains 'Anti-Glare' and size_noframe_variant_anti_glare %}
+                      {% assign noframe_price = size_noframe_variant_anti_glare.price %}
+                    {% endif %}
                   {% else %}
                     {% assign noframe_price = framed_price %}
                   {% endif %}
+
+                  {% comment %} fp: {{ framed_price }} {% endcomment %}
+                  {% comment %} nfp: {{ noframe_price }} {% endcomment %}
 
                   <div style="display:flex;flex-direction:column;align-items:flex-end;">
                     <span>{{ noframe_price | money_without_trailing_zeros }}</span>
