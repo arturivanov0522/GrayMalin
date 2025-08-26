@@ -328,20 +328,39 @@
           asNavFor: '.pswp-gallery',
           dots: false,
           arrows: false,
-          // centerMode : true,
-          infinite: false,
+          centerMode : true,
+          //infinite: false,
           prevArrow: $('.custom-slider-nav.slider-button--prev'),
           nextArrow: $('.custom-slider-nav.slider-button--next'),
-          focusOnSelect : true,
+          focusOnSelect : true
         });
-        
-        var thumbnail_gallery_slides = [];
-        if(thumbnail_gallery.length > 0){
-          thumbnail_gallery.slick('getSlick').$slides.each(function(index, slide) {
-            thumbnail_gallery_slides.push(slide);
-          })
-          window.thumbnailGallerySlides = thumbnail_gallery_slides;
+
+        // When the PDP loads initially is the Mini option already selected?
+        const hasMini = $('.pdp-carousel-wrap').hasClass('is-mini');
+
+        function isMiniMarked(el) {
+          return el.classList.contains('mini-composite') || !!el.querySelector('.mini-composite');
         }
+        function isSlideMain(el) {
+          return el.classList.contains('slide-main') || !!el.querySelector('.slide-main');
+        }
+
+        // Keep rule:
+        // - Mini mode: keep slides that are mini-marked OR slide-main
+        // - Non-mini:  keep slides that are NOT mini-marked OR slide-main (so slide-main is never filtered out)
+        function keepFn(el) {
+          return hasMini
+            ? (isMiniMarked(el) || isSlideMain(el))
+            : (!isMiniMarked(el) || isSlideMain(el));
+        }
+
+        // Start the PDP with the correct images filtered in the carousels based on whether selected variant is Mini or not.
+        [main_gallery, thumbnail_gallery].forEach(($g) => {
+          $g.slick('slickUnfilter');
+          $g.slick('slickFilter', function (i, el) { return keepFn(el); });
+        });
+
+        $('.pdp-carousel-wrap').removeClass('loading');
 
         if (window.matchMedia("(max-width: 767px)").matches) {
           $('.pswp-thumbnails').slick('unslick');
@@ -384,8 +403,8 @@
           asNavFor: '.custom-cart-gallery',
           dots: false,
           arrows: false,
-          // centerMode : true,
-          infinite: false,
+          centerMode : true,
+          //infinite: false,
           prevArrow: $('.custom-slider-nav.slider-button--prev'),
           nextArrow: $('.custom-slider-nav.slider-button--next'),
           focusOnSelect : true,

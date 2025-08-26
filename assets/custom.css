@@ -1718,7 +1718,7 @@ html {
   /* aspect-ratio: 1 / 1; */
   aspect-ratio: 1.25 / 1;
   position: relative;
-  top: 7px;
+  top: 8px;
 }
 
 .main-product-gallery .slide-wall-preview {
@@ -2049,7 +2049,7 @@ html {
 }
 
 .product-frame .main-thubnails .slick-slide {
-  margin-right: 16px;
+  margin: 0 8px;
 }
 
 .thumbnails-container {
@@ -9246,6 +9246,11 @@ html {
     width: 100%;
     padding: 0 16%;
   }
+}
+
+.pdp-carousel-wrap.loading {
+  max-height: 100vh;
+  opacity: 0;
 }
 
 /*on sale slider queries*/
