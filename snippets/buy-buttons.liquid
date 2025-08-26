@@ -222,12 +222,20 @@
         {% assign no_frame_variant = blank %}
         {% assign base_price_cents = first_variant.price %}
 
-        {% if settings.enable_pdp_ui_price_slash %}
+        {% if settings.enable_pdp_ui_price_slash %} 
+          {% assign anti_glare_variant = false %}
           {%- comment -%} FIND THE 'NO FRAME' SIBLING THAT MATCHES SIZE (option3) {%- endcomment -%}
           {% for variant in product.variants %}
             {% comment %} {% if variant.option1 == 'No Frame' and variant.option2 == 'No Frame' and variant.option3 == first_variant.option3 %} {% endcomment %}
-            {% if variant.option1 == 'No Frame' and variant.option2 == 'No Frame' and variant.option3 == product.selected_or_first_available_variant.option3 %}
+            {% if variant.option1 == product.selected_or_first_available_variant.option1 and variant.option2 == 'No Frame' and variant.option3 == product.selected_or_first_available_variant.option3 %}
               {% assign no_frame_variant = variant %}
+              {% break %}
+            {% endif %}
+          {% endfor %}
+
+          {% for variant in product.variants %}
+            {% if variant.option1 == 'Premium Archival' and variant.option2 == 'No Frame Anti-Glare' and variant.option3 == product.selected_or_first_available_variant.option3 %}
+              {% assign anti_glare_variant = variant %}
               {% break %}
             {% endif %}
           {% endfor %}
@@ -239,15 +247,11 @@
 
         {% else %}
           {% for variant in product.variants %}
-            {% if variant.option1 == 'No Frame' and variant.option2 == 'No Frame' and variant.option3 == product.selected_or_first_available_variant.option3 %}
+            {% if variant.option1 == product.selected_or_first_available_variant.option1 and variant.option2 == 'No Frame' and variant.option3 == product.selected_or_first_available_variant.option3 %}
             {% comment %} {% if variant.option2 == 'No Frame' and variant.option1 == first_variant.option1 %} {% endcomment %}
               {% assign no_frame_variant = variant %}
             {% endif %}
           {% endfor %}
-        {% endif %}
-
-        {% if no_frame_variant != blank %}
-          <input id="no_frame_price" type="hidden" name="properties[__no_frame_price]" value="{{ no_frame_variant.price }}">
         {% endif %}
 
         {% assign eligible_customer = true %}
@@ -328,8 +332,6 @@
           <input id="no_frame_eligible" type="hidden" name="properties[__no_frame_eligible]" value="No">
         {% endif %}
 
-        
-
         {%- if print_only_var.option1 == 'No Frame' and print_only_var.option2 == 'No Frame' -%}
           <input
             id="print_only_variant_id{% if section_id contains 'cart-drawer' %}-{{ section_id }}{% endif %}"
@@ -340,7 +342,6 @@
         {%- else -%}
           <input id="print_only_variant_id{% if section_id contains 'cart-drawer' %}-{{ section_id }}{% endif %}" data-variant-id="{{ print_only_var.id }}" type="hidden">
         {%- endif -%}
-
 
         {% comment %} If customer belongs to b2b and has product tag 'Wholesale Products' {% endcomment %}
         {% comment %} b2b data is only available when user is logged in and is approved for b2b {% endcomment %}
@@ -501,6 +502,7 @@
 
               <span 
                 class="cb-current-price"
+                {% if settings.enable_pdp_ui_price_slash and section_id != 'cart-drawer' %}id="no-frame-discount-price"{% endif %}
                 {% if discount_meta != blank %}
                   {% if discount_percentage == 'true' %}
                     data-percentage="{{ discount_value }}"
@@ -509,7 +511,7 @@
                   {% endif %}
                 {% endif %}
               >
-
+              
               {% if settings.enable_pdp_ui_price_slash %}
                 {%- if discount_meta != blank -%}
                   {% if discount_percentage == 'true' %}
@@ -520,10 +522,12 @@
                   {% endif %}
                 {%- else -%}
                   {% assign new_price = base_price_cents %}
+                  {% if anti_glare_variant and product.selected_variant.option1 == 'Premium Archival' and product.selected_variant.option2 contains 'Anti-Glare' %}
+                    {% assign new_price = anti_glare_variant.price %}
+                  {% endif %}
                 {%- endif -%}
 
                 {{ new_price | money }}
-                
               {% else %}
                 {%- if discount_meta != blank -%}
                   {% if discount_percentage == 'true' %}
@@ -549,6 +553,7 @@
             {{ form | payment_button }}
           {%- endif -%}
         </div>
+        <input {% unless section_id == 'cart-drawer' %}id="no_frame_price"{% endunless %} class="no_frame_price" type="hidden" name="properties[__no_frame_price]" value="{{ new_price }}">
       {%- endform -%}
     </product-form>
   {%- else -%}
