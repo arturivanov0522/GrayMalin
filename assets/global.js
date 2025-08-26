@@ -2149,15 +2149,6 @@ class VariantSelects extends HTMLElement {
       }
     }
 
-    // Find the input by ID
-    const noFramePrice = $('#no-frame-discount-price').text();
-    const hiddenInput = $('#no-frame-price');
-
-    // Update its value dynamically
-    if (hiddenInput && noFramePrice) {
-      hiddenInput.val(noFramePrice)  // Replace with your new price or value
-    };        
-
     if (!modifyClass) return;
   }
 

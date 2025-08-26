@@ -311,40 +311,26 @@
                 <p class="totals__total-value cart-font-accent">
                   {% if settings.enable_pdp_ui_price_slash %}
                     {% assign custom_cart_total = 0 %}
+
                     {% for item in cart.items %}
-                      {% assign raw_no_frame = item.properties['no_frame_price'] %}
+                      {% assign raw_no_frame = item.properties['__no_frame_price'] %}
+
                       {% if raw_no_frame %}
                         {%- comment -%}
-                          Normalize string like "$450.00" → "450.00"
+                          Expecting Shopify-style cents (e.g., 45000). Coerce to integer.
+                          If you ever pass a formatted string with commas, remove them first.
                         {%- endcomment -%}
-                        {% assign cleaned = raw_no_frame | remove: '$' | strip %}
-                        {%- comment -%}
-                          Split into dollars and cents → ["450", "00"]
-                        {%- endcomment -%}
-                        {% assign parts = cleaned | split: '.' %}
-                        {% assign dollars = parts[0] | plus: 0 %}
-                        {% assign cents = 0 %}
-                        {% if parts.size > 1 %}
-                          {% assign cents = parts[1] | slice: 0,2 | plus: 0 %}
-                          {% if parts[1].size == 1 %}
-                            {% assign cents = cents | times: 10 %}
-                          {% endif %}
-                        {% endif %}
-                        {%- comment -%}
-                          Convert to integer cents, then multiply by qty
-                        {%- endcomment -%}
-                        {% assign line_price = dollars | times: 100 | plus: cents | times: item.quantity %}
+                        {% assign no_frame_cents = raw_no_frame | remove: ',' | strip | plus: 0 %}
+                        {% assign line_price = no_frame_cents | times: item.quantity %}
                       {% else %}
-                        {%- comment -%}
-                          Fall back to Shopify’s built-in line price (already in cents × qty)
-                        {%- endcomment -%}
+                        {%- comment -%} Fallback: Shopify’s own line price (already qty × unit, in cents) {%- endcomment -%}
                         {% assign line_price = item.final_line_price %}
                       {% endif %}
+
                       {% assign custom_cart_total = custom_cart_total | plus: line_price %}
                     {% endfor %}
+
                     {{ custom_cart_total | money_without_trailing_zeros }}
-                  {% else %}
-                    {{ cart.total_price | money_with_currency }}
                   {% endif %}
                 </p>
               </div>
