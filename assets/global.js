@@ -1163,12 +1163,12 @@ class VariantSelects extends HTMLElement {
         }
       }, 1000);
     }
-    if (this.currentVariant && this.currentVariant.option1 && this.currentVariant.option1 == "Shadow Box" || this.currentVariant && this.currentVariant.option1 && this.currentVariant.option1 == "Premium Archival") {
+    if (this.currentVariant.option1 == "Shadow Box" || this.currentVariant.option1 == "Premium Archival") {
       if(noFrameInput){
         noFrameInput.classList.remove('disabled');
       }
     }
-    if (this.currentVariant && this.currentVariant.title.includes('Premium Archival')) {
+    if (this.currentVariant.title.includes('Premium Archival')) {
       antiGlareInput.removeAttribute('disabled');
     }
     this.onUpdateGallery();
@@ -1647,7 +1647,7 @@ class VariantSelects extends HTMLElement {
 
     if(!printOnlyInput || !document.getElementById('variant-display')) return;
 
-    if(this.currentVariant && this.currentVariant.option1 === 'No Frame' && this.currentVariant.option2 === 'No Frame'){
+    if(this.currentVariant.option1 === 'No Frame' && this.currentVariant.option2 === 'No Frame'){
       printOnlyInput.setAttribute('name', 'properties[__print_only_variant_id]');
       printOnlyInput.value = this.currentVariant.id;      
     } else {

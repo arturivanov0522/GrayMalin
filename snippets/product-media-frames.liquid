@@ -84,6 +84,7 @@
   aria-label="{{ 'products.product.media.gallery_viewer' | t }}"
   data-desktop-layout="{{ section.settings.gallery_layout }}"
 >
+
   <!-- Main slider -->
   <div class="main-product-gallery pswp-gallery" id="zoom-gallery">
     {% assign main_image = product.featured_image %}
@@ -498,7 +499,7 @@
       {%- endif -%}
     {% endif %}
   </div>
-  
+
   <!-- thumbnails -->
   <div class="thumbnails-container">
     <div class="main-thubnails pswp-thumbnails {% if is_clothing %}clothing{% endif %}">
