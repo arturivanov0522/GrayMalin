@@ -483,3 +483,40 @@
     clip-path: polygon(var(--shape--blob-5));
   }
 }
+
+/* Product Card Flags */
+.card__flag-wrap {
+  position: absolute;
+  top: 10px;
+  left: -6px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.card__flag {
+  border-radius: 100%;  
+  background-color: #f9f9f9;
+  border: 1px solid var(--dark-blue);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;  
+  z-index: 1;  
+}
+
+@media screen and (min-width: 750px) {
+  .card__flag-wrap {  
+    left: -8px;    
+  }
+}
+
+.card__flag p {  
+  color: var(--dark-blue);  
+  text-align: center;  
+  font-size: 10px;
+  font-family: var(--font-heading-family);
+  font-weight: 500;
+  line-height: 10px;
+}

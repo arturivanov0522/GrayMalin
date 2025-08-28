@@ -85,8 +85,39 @@
       }
     }
   </script>
-  
+
   <div class="card-wrapper cb-product-card product-card-wrapper underline-links-hover {% if is_private %} private {% endif %} {% if vertical_image %}product-vertical vertical-type-{{ arrangement }} {% else %}horizontal-type-{{ arrangement }} {% endif %} ">
+
+    {% comment %}
+      Product Card flags feature:
+        - Flags live in metaobjects
+        - Flags can be applied on the collection level via metafield on the collection
+          or...
+          Flags can be applied on the individual product level via tags
+    {% endcomment %}
+    <div class="card__flag-wrap">
+      {% if has_collection_flags %}
+        {% for flag in collection_flags.value %}
+          <div class="card__flag">
+            {{ flag.text | metafield_tag }}
+          </div>
+        {% endfor %}
+      {% else %}
+        {%- for flag in shop.metaobjects.plp_flags.values -%}
+          {%- if flag.tag.value -%}
+            {%- for pa_tag in flag.tag.value -%}
+              {%- if card_product.tags contains pa_tag -%}
+                <div class="card__flag">
+                  {{ flag.text | metafield_tag }}
+                </div>
+                {% break %}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {% endif %}
+    </div>
+
     <div
       class="
         card card--{{ settings.card_style }}
