@@ -255,6 +255,7 @@
         {% endif %}
 
         {% assign eligible_customer = true %}
+        
         {% if settings.need_customer_tag %}
           {% assign eligible_customer = false %}
         {% endif %}
@@ -326,7 +327,7 @@
           {% endif %}
         {% endfor %}
 
-        {% if eligible_customer and eligible_frame and allow_editions and no_frame_variant != blank %}
+        {% if eligible_customer and eligible_frame and allow_editions and no_frame_variant != blank and customer.b2b? != true %}
           <input id="no_frame_eligible" type="hidden" name="properties[__no_frame_eligible]" value="Yes">
         {% else %}
           <input id="no_frame_eligible" type="hidden" name="properties[__no_frame_eligible]" value="No">
@@ -527,7 +528,12 @@
                   {% endif %}
                 {%- endif -%}
 
-                {{ new_price | money }}
+                {% if customer.b2b? %}
+                  {{ product.selected_or_first_available_variant.price | money }}
+                {% else %}
+
+                  {{- new_price | money -}}
+                {% endif %}
               {% else %}
                 {%- if discount_meta != blank -%}
                   {% if discount_percentage == 'true' %}
@@ -540,7 +546,12 @@
                   {% assign new_price = first_variant.price %}
                 {%- endif -%}
 
+                {% if customer.b2b? %}
+                  {{ product.selected_or_first_available_variant.price | money }}
+                {% else %}
+
                 {{- new_price | money -}}
+                {% endif %}
               {% endif %}
               </span>
 
