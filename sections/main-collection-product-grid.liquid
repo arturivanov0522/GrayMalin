@@ -442,6 +442,11 @@
                         endif
                       -%}
 
+                      {% assign has_flags = false %}
+                      {% if collection.metafields.graymalin.product_flags %}
+                        {% assign has_flags = true %}
+                      {% endif %}
+
                       {% render 'card-product',
                         card_product: product,
                         media_aspect_ratio: section.settings.image_ratio,
@@ -453,7 +458,9 @@
                         show_quick_add: section.settings.enable_quick_add,
                         section_id: section.id,
                         vertical_image: is_vertical,
-                        arrangement: arrangement
+                        arrangement: arrangement,
+                        has_collection_flags: has_flags,
+                        collection_flags: collection.metafields.graymalin.product_flags
                       %}
                     </div>
                   </li>
