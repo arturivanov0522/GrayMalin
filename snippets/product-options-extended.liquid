@@ -912,7 +912,7 @@
             <div class="option-price">
               {% if settings.enable_pdp_ui_price_slash and current_variant_current_option %}
                 {% assign framed_price = current_variant_current_option.price %}
-                {% if size_noframe_variant %}
+                {% if size_noframe_variant and customer.b2b? != true %}
                   {% assign noframe_price = size_noframe_variant.price %}
                   {% if product.selected_variant.title contains 'Anti-Glare' and size_noframe_variant_anti_glare %}
                     {% assign noframe_price = size_noframe_variant_anti_glare.price %}
