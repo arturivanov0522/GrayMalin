@@ -1007,7 +1007,7 @@ class VariantSelects extends HTMLElement {
 
     // Add a one-time global click listener to close dropdown when clicking outside
     document.addEventListener('click', function(event) {
-      if (!custom_dropdown.contains(event.target) && !custom_dropdown.matches(':hover')) {
+      if (custom_dropdown && !custom_dropdown.contains(event.target) && !custom_dropdown.matches(':hover')) {
         custom_dropdown.classList.remove('active');
         if(bodyOverlay != null) bodyOverlay.classList.remove('show');
         body.classList.remove('no-scroll');
@@ -1083,6 +1083,17 @@ class VariantSelects extends HTMLElement {
 
     this.updateOptions();
     this.updateMasterId();
+
+    // Keep the Anti-Glare checkbox in sync with the selected variant
+    if (antiGlareInput && this.currentVariant) {
+      const isAntiGlare =
+        (this.currentVariant.option1 && this.currentVariant.option1.indexOf('Anti-Glare') > -1) ||
+        (this.currentVariant.option2 && this.currentVariant.option2.indexOf('Anti-Glare') > -1) ||
+        (this.currentVariant.option3 && this.currentVariant.option3.indexOf('Anti-Glare') > -1);
+
+      antiGlareInput.checked = isAntiGlare;
+      antiGlareInput.toggleAttribute('checked', isAntiGlare);
+    }    
     
     this.toggleAddButton(true, '', false);
     this.updatePickupAvailability();
@@ -1443,86 +1454,68 @@ class VariantSelects extends HTMLElement {
     }
     
     var main_slick = main_slider.slick('getSlick');
-    var thumbnail_slick = thumbnail_slider.slick('getSlick');
     
     if (!main_slick) {
       return;
     }
-    if(window.oldFrameStyle != frameStyle) {
-      var currentMainSlideCount = main_slick.slideCount;
-      var currentThumbnailSlideCount = thumbnail_slick.slideCount;
-      
-      for (var i = currentMainSlideCount - 1; i >= 0; i--) {
-        main_slider.slick('slickRemove', i);
-      }
 
-      if(thumbnail_slick) {
-        for (var i = currentThumbnailSlideCount - 1; i >= 0; i--) {
-          thumbnail_slider.slick('slickRemove', i);
-        }
-      }
-
-      const mainGallery = window.mainGallerySlides.map((html) => {
-        let slide = document.createElement('div');
-        slide.innerHTML = html;
-        return slide.firstChild;
-      })
-
-      
-      
-      if (frameStyle === "Mini") {
-        mainGallery.forEach(function(slide) {
-          if ($(slide).find("div[data-alt^='mini_']").length > 0) {
-            main_slider.slick('slickAdd', slide);
-          }
-        });
-        
-        thumbnail_slider.addClass('mini-thumb-slider');
-        window.thumbnailGallerySlides.forEach(function(slide) {
-          if ($(slide).find("div[data-alt^='mini_']").length > 0) {
-            thumbnail_slider.slick('slickAdd', slide);
-          }
-        });
-      } else {      
-        mainGallery.forEach(function(slide) {
-          if ($(slide).find("div[data-alt^='mini_']").length == 0) {
-            main_slider.slick('slickAdd', slide);
-          }
-        });
-
-        thumbnail_slider.removeClass('mini-thumb-slider');
-        
-        window.thumbnailGallerySlides.forEach(function(slide) {
-          if ($(slide).find("div[data-alt^='mini_']").length == 0) {
-            thumbnail_slider.slick('slickAdd', slide);
-          }
-        });
-      }
-
-      main_slider.slick('slickGoTo', 0);
-      thumbnail_slider.slick('slickGoTo', 0);
-      const lightbox = new PhotoSwipeLightbox({
-        gallery: '#zoom-gallery .zoom-wrap-anchor',
-        bgOpacity: 1,
-        paddingFn: (viewportSize, itemData, index) => {
-          return {
-            top: viewportSize.x < 900 ? 0 : 0,
-            bottom: viewportSize.x < 900 ? 0 : 0,
-            left: viewportSize.x < 900 ? 0 : 0,
-            right: viewportSize.x < 900 ? 0 : 0
-          }
-        },
-        initialZoomLevel: 'fit',
-        secondaryZoomLevel: 'fill',
-        pswpModule: PhotoSwipe,
-        closeSVG: closeSVGString
-      });
-      lightbox.init();
+    // --- Helper: remove all Slick filtering from PDP main gallery and thumbs
+    function unFilterSlick() {
+      main_slider.slick('slickUnfilter');
+      thumbnail_slider.slick('slickUnfilter');
     }
 
-    
-    
-    
+    // --- Helper predicates (same logic as your originals)
+
+    // In "Mini" mode, KEEP slides that are mini-marked OR slide-main (element or descendant)
+    function keepMini(el) {
+      return (
+        el.classList.contains('mini-composite') ||
+        el.classList.contains('slide-main') ||
+        el.querySelector('.mini-composite') ||
+        el.querySelector('.slide-main')
+      );
+    }
+
+    // In non-Mini mode, KEEP slides that are NOT mini-marked (element or descendant)
+    function keepNonMini(el) {
+      return (
+        !el.classList.contains('mini-composite') &&
+        !el.querySelector('.mini-composite')
+      );
+    }
+
+    // --- Only proceed if the variant actually changed
+    if (window.oldFrameStyle != frameStyle) {
+      // 1) Reset any existing Slick filters so we start from the full slide set
+      unFilterSlick();
+
+      // 2) Pick the correct predicate based on frame style
+      var keepFn = frameStyle === 'Mini' ? keepMini : keepNonMini;
+
+      // 3) Apply the chosen filter to BOTH sliders uniformly
+      [main_slider, thumbnail_slider].forEach(function ($g) {
+        $g.slick('slickFilter', function (i, el) {
+          return keepFn(el);
+        });
+      });
+
+      // 4) Reset both sliders to the first slide after filtering
+      main_slider.slick('slickGoTo', 0);
+      thumbnail_slider.slick('slickGoTo', 0);
+    }   
+
+    // Custom thumbnail nav. Maintains correct indexing after filtering
+    thumbnail_slider.on('click', '.slick-slide', function(){
+      const me = $(this);
+      const me_indx = me.index();
+      main_slider.slick('slickGoTo',me_indx);
+    });
+
+    main_slider.on('afterChange', function(event, slick, currentSlide){
+      thumbnail_slider.slick('slickGoTo',currentSlide);
+    })
+
     setTimeout(() => {
       this.reapplyFrameStyling();
     }, 300);
@@ -1588,8 +1581,10 @@ class VariantSelects extends HTMLElement {
       } 
       glareInput.setAttribute('disabled', 'true');
     } else {
-      this.querySelector('.product-form-flex.framing').classList.remove('disable');
-      glareInput.removeAttribute('disabled');
+      if(this.querySelector('.product-form-flex.framing')){
+        this.querySelector('.product-form-flex.framing').classList.remove('disable');
+        glareInput.removeAttribute('disabled');
+      }
     }
     if(this.currentVariant.option1 == 'Shadow Box'){
       if (glareInput && glareInput.checked) {
@@ -1656,32 +1651,32 @@ class VariantSelects extends HTMLElement {
     });
   }
 
-  checkMasterId() {
-    const framingOptionPos = document.getElementById('cb-framing_option_position');
-    if (framingOptionPos !== null) {
-      this.currentVariant = this.getVariantData().find((variant) => {
-        return !variant.options
-            .map((option, index) => {
-              if (index+1 === parseInt(framingOptionPos.dataset.opt_pos)) {
-                return this.options[index] + ' Anti-Glare' === option;
-              } else {
-                return this.options[index] === option;
-              }
-            })
-            .includes(false);
-      });
+  // checkMasterId() {
+  //   const framingOptionPos = document.getElementById('cb-framing_option_position');
+  //   if (framingOptionPos !== null) {
+  //     this.currentVariant = this.getVariantData().find((variant) => {
+  //       return !variant.options
+  //           .map((option, index) => {
+  //             if (index+1 === parseInt(framingOptionPos.dataset.opt_pos)) {
+  //               return this.options[index] + ' Anti-Glare' === option;
+  //             } else {
+  //               return this.options[index] === option;
+  //             }
+  //           })
+  //           .includes(false);
+  //     });
 
-      if (this.currentVariant === undefined) {
-        this.currentVariant = this.getVariantData().find((variant) => {
-          return !variant.options
-              .map((option, index) => {
-                return this.options[index] === option;
-              })
-              .includes(false);
-        });
-      }
-    }
-  }
+  //     if (this.currentVariant === undefined) {
+  //       this.currentVariant = this.getVariantData().find((variant) => {
+  //         return !variant.options
+  //             .map((option, index) => {
+  //               return this.options[index] === option;
+  //             })
+  //             .includes(false);
+  //       });
+  //     }
+  //   }
+  // }
 
   updateMedia() {
     if (!this.currentVariant) return;
@@ -1779,9 +1774,40 @@ class VariantSelects extends HTMLElement {
     const requestedVariantId = this.currentVariant.id;
     const sectionId = this.dataset.originalSection ? this.dataset.originalSection : this.dataset.section;
 
-    document.querySelectorAll('.js-cb-framing-swatch-container label').forEach(function (el) {
-      el.classList.remove('pseudo-checked-swatch');
-    });
+    // document.querySelectorAll('.js-cb-framing-swatch-container label').forEach(function (el) {
+    //   el.classList.remove('pseudo-checked-swatch');
+    // });
+
+    // Preserve the visible (non-AG) swatch highlight when Anti-Glare is ON.
+    const agId = this.dataset.section === 'cart-drawer' ? 'anti-glare-cart-drawer' : 'anti-glare';
+    const antiGlareOn = document.getElementById(agId)?.checked;
+
+    // Always clear first
+    document.querySelectorAll('.js-cb-framing-swatch-container label')
+      .forEach(el => el.classList.remove('pseudo-checked-swatch'));
+
+    if (antiGlareOn) {
+      // Determine which radio group name is present on this product
+      const group =
+        this.querySelector('input[type="radio"][name="Frame Color"]') ? 'Frame Color' :
+        (this.querySelector('input[type="radio"][name="Framing"]') ? 'Framing' : null);
+
+      if (group) {
+        // The checked input might be the hidden “Anti-Glare” twin; normalize to the base value
+        const checked = this.querySelector(`input[type="radio"][name="${group}"]:checked`);
+        const baseVal = checked?.value?.replace(/ Anti-Glare$/, '');
+        if (baseVal) {
+          // Find the visible non-AG swatch with the same base value and re-apply the pseudo class
+          const visible = this.querySelector(
+            `.js-cb-framing-swatch-container input[type="radio"][name="${group}"][value="${baseVal}"]`
+          );
+          if (visible && visible.nextElementSibling) {
+            visible.nextElementSibling.classList.add('pseudo-checked-swatch');
+          }
+        }
+      }
+    }    
+    
 
     let fetchUrl =  `${this.dataset.url}?variant=${requestedVariantId}&section_id=${
       this.dataset.originalSection ? this.dataset.originalSection : this.dataset.section
@@ -1801,6 +1827,7 @@ class VariantSelects extends HTMLElement {
         if (this.currentVariant.id !== requestedVariantId) return;
 
         const html = new DOMParser().parseFromString(responseText, 'text/html');
+
         const destination = document.getElementsByClassName(`price-${this.dataset.section}`);
         // const source = html.getElementsByClassName(
         //   `price-${this.dataset.section}`
@@ -1990,52 +2017,94 @@ class VariantSelects extends HTMLElement {
           }
         }        
 
-        if(document.querySelector('body').classList.contains('template-alternate') && document.querySelector('body').classList.contains('clothing') == false) {
-          document.querySelector('.product__media-wrapper').innerHTML = html.querySelector('.product__media-wrapper').innerHTML;
-          
-          setTimeout(function(){
-            if ($('.product__media-wrapper .main-product-gallery').length > 0) {
-              console.log('main product gallery');
-              //Product page main slider
-              $('.product__media-wrapper .main-product-gallery').slick({
-                slidesToShow: 1,
-                slidesToScroll: 1,
-                arrows: true,
-                fade: false,
-                asNavFor: '.main-thubnails',
-                dots: true,
-                responsive: [
-                  {
-                    breakpoint: 767,
-                    settings: {
-                      slidesToShow: 1,
-                      dots: true,
-                      arrows: false
-                    }
-                  }
-                ]
-              });
-              //Product page main slider thumbnails
-              $('.product__media-wrapper .main-thubnails').slick({
-                slidesToShow: 7,
-                slidesToScroll: 1,
-                asNavFor: '.main-product-gallery',
-                dots: false,
-                arrows: false,
-                centerMode : true,
-                prevArrow: $('.custom-slider-nav.slider-button--prev'),
-                nextArrow: $('.custom-slider-nav.slider-button--next'),
-                focusOnSelect : true,
-              });
-      
-              if (window.matchMedia("(max-width: 767px)").matches) {
-                $('.product__media-wrapper .main-thubnails').slick('unslick');
-              }
-      
+        // --- REPLACE GALLERIES & REINIT SLICK (defensive) ---
+        if (document.body.classList.contains('template-alternate') &&
+            !document.body.classList.contains('clothing')) {
+
+          // Look up DEST (live page) nodes
+          const destWrapper = document.querySelector('.product__media-wrapper');
+          const destMain    = destWrapper?.querySelector('.main-product-gallery');
+          const destThumbs  = destWrapper?.querySelector('.main-thubnails');
+
+          // Look up SRC (HTML response) nodes
+          const srcWrapper  = html.querySelector('.product__media-wrapper');
+          const srcMain     = srcWrapper?.querySelector('.main-product-gallery');
+          const srcThumbs   = srcWrapper?.querySelector('.main-thubnails');
+
+          // Diagnostics
+          if (!destWrapper) { console.warn('[gallery] Dest wrapper not found'); }
+          if (!srcWrapper)  { console.warn('[gallery] Src wrapper not found in fetched HTML'); }
+          if (!destMain)    { console.warn('[gallery] Dest main gallery not found'); }
+          if (!srcMain)     { console.warn('[gallery] Src main gallery not found'); }
+          if (!destThumbs)  { console.warn('[gallery] Dest thumbs not found'); }
+          if (!srcThumbs)   { console.warn('[gallery] Src thumbs not found'); }
+
+          // Abort if critical pieces are missing
+          if (!destWrapper || !srcWrapper || !destMain || !srcMain) {
+            // We need at least wrapper + main gallery to proceed
+            return;
+          }
+
+          // 1) Unslick existing instances (if present)
+          try {
+            if ($(destMain).hasClass('slick-initialized'))   $(destMain).slick('unslick');
+          } catch(e) { console.debug('[gallery] main unslick skipped', e); }
+          if (destThumbs) {
+            try {
+              if ($(destThumbs).hasClass('slick-initialized')) $(destThumbs).slick('unslick');
+            } catch(e) { console.debug('[gallery] thumbs unslick skipped', e); }
+          }
+
+          // 2) Replace MAIN gallery node
+          const newMain = srcMain.cloneNode(true);
+          destMain.replaceWith(newMain);
+
+          // 3) Replace THUMBS node if both exist
+          let newThumbsEl = null;
+          if (destThumbs && srcThumbs) {
+            newThumbsEl = srcThumbs.cloneNode(true);
+            destThumbs.replaceWith(newThumbsEl);
+          }
+
+          // 4) Re-init Slick (idempotent)
+          const $main   = $('.product__media-wrapper .main-product-gallery');
+          const $thumbs = $('.product__media-wrapper .main-thubnails');
+
+          if ($main.length) {
+            $main.slick({
+              slidesToShow: 1,
+              slidesToScroll: 1,
+              arrows: true,
+              fade: false,
+              dots: true,
+              responsive: [
+                { breakpoint: 767, settings: { slidesToShow: 1, dots: true, arrows: false } }
+              ]
+            });
+          }
+
+          if ($thumbs.length) {
+            $thumbs.slick({
+              slidesToShow: 7,
+              slidesToScroll: 1,
+              dots: false,
+              arrows: false,
+              centerMode : true,
+              prevArrow: $('.custom-slider-nav.slider-button--prev'),
+              nextArrow: $('.custom-slider-nav.slider-button--next'),
+              focusOnSelect : true
+            });
+
+            // Mobile behavior: disable thumbs carousel under 768px
+            if (window.matchMedia('(max-width: 767px)').matches) {
+              $thumbs.slick('unslick');
             }
-          }, 0);
-          
-        }
+          }
+
+          // Optional: if you need them linked, do it here
+          $main.slick('slickSetOption','asNavFor','.product__media-wrapper .main-thubnails',true);
+          $thumbs.slick('slickSetOption','asNavFor','.product__media-wrapper .main-product-gallery',true);
+        }        
 
         publish(PUB_SUB_EVENTS.variantChange, {
           data: {

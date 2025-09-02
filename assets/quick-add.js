@@ -96,7 +96,7 @@ if (!customElements.get('quick-add-modal')) {
                   slidesToScroll: 1,
                   asNavFor: '.main-product-gallery',
                   dots: false,
-                  centerMode: false,
+                  centerMode: true,
                   focusOnSelect: true
               });
               if (window.matchMedia("(max-width: 767px)").matches) {
