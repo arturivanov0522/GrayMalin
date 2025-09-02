@@ -619,14 +619,15 @@
     });
 
     $(document).on('change', '#anti-glare-cart-drawer', function() {
-        
+
         $(this).closest('.drawer__upsell-main').find('.js-cb-framing-swatch-container label').removeClass('pseudo-checked-swatch');
 
-        if (this.checked) {
+        if (!this.checked) {
             $('#anti-glare-cart-drawer').attr('checked', "true");
             $('#anti-glare-cart-drawer').prop('checked', true);
 
             let selectedFramingSwatch = $(this).closest('.drawer__upsell-main').find('input[type="radio"][name="Framing"]:checked').length ? $(this).closest('.drawer__upsell-main').find('input[type="radio"][name="Framing"]:checked') : $(this).closest('.drawer__upsell-main').find('input[type="radio"][name="Frame Color"]:checked');
+            console.log(selectedFramingSwatch);
             if (selectedFramingSwatch.length === 1) {
                 let framingContainer = $(selectedFramingSwatch).parents('.js-cb-framing-swatch-container');
 
@@ -648,6 +649,7 @@
             document.getElementById(`anti-glare-cart-drawer`).removeAttribute('checked');
             $('#anti-glare-cart-drawer').removeAttr('checked');
             $('#anti-glare-cart-drawer').prop('checked', false);
+
 
             let selectedFramingSwatch = $(this).closest('.drawer__upsell-main').find('input[type="radio"][name="Framing"]:checked').length ? $(this).closest('.drawer__upsell-main').find('input[type="radio"][name="Framing"]:checked') : $(this).closest('.drawer__upsell-main').find('input[type="radio"][name="Frame Color"]:checked');
             if (selectedFramingSwatch.length === 1) {
