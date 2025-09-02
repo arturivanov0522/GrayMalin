@@ -1952,8 +1952,10 @@ class VariantSelects extends HTMLElement {
         //   }
         // }
 
-        const noFramePriceDestination = document.querySelector(`[data-section="${ this.dataset.section }"] #no_frame_price`);
-        const noFramePriceSource = html.getElementById('no_frame_price');
+        const noFramePriceInput = this.dataset.section == 'cart-drawer' ? 'no_frame_price_drawer' : 'no_frame_price';
+
+        const noFramePriceDestination = document.querySelector(`[data-section="${ this.dataset.section }"] #${noFramePriceInput}`);
+        const noFramePriceSource = html.getElementById(noFramePriceInput);
         if(noFramePriceDestination && noFramePriceSource) {
           noFramePriceDestination.value = noFramePriceSource.value;
         }
