@@ -126,9 +126,11 @@
           {% if option.name == 'Print Size' %}
             {% comment %} <div class="option-label size-error-message">Please Select A Size</div> {% endcomment %}
             <div class="option-label {{ option.name | handleize }}" id="{{ option.name | handleize }}">
-              <div class="tool-tip-wrap">
-                <a href="javascript:" class="tool-tip-icon" onclick="this.closest('.variant_picer-container').classList.add('active')" aria-label="Open Print Size Information Drawer">i</a>
-              </div>
+              {% unless section_id == 'cart-drawer' %}
+                <div class="tool-tip-wrap">
+                  <a href="javascript:" class="tool-tip-icon" onclick="this.closest('.variant_picer-container').classList.add('active')" aria-label="Open Print Size Information Drawer">i</a>
+                </div>
+              {% endunless %}
             </div>
           {% else %}
             <div class="option-label {{ option.name | handleize }}" id="{{ option.name | handleize }}">
@@ -149,9 +151,11 @@
                   </span>
                 {% endunless %}
                 {% if option.name == 'Frame Style' %}
-                  <div class="tool-tip-wrap">
-                    <a href="javascript:" class="tool-tip-icon" onclick="this.closest('.variant_picer-container').classList.add('active')" aria-label="Open Frame Styles Information Drawer">i</a>
-                  </div>
+                  {% unless section_id == 'cart-drawer' %}
+                    <div class="tool-tip-wrap">
+                      <a href="javascript:" class="tool-tip-icon" onclick="this.closest('.variant_picer-container').classList.add('active')" aria-label="Open Frame Styles Information Drawer">i</a>
+                    </div>
+                  {% endunless %}
                 {% endif %}
               {% else %}
                 {% unless option.name == 'Print Size' %}
