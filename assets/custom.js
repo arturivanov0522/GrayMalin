@@ -1,3 +1,60 @@
+function isActualMobileTouchDevice() {
+  const nav = typeof navigator !== 'undefined' ? navigator : {};
+  const ua = (nav.userAgent || '').toLowerCase();
+
+  // 1) Touch capability (must be true)
+  const hasTouch =
+    (typeof nav.maxTouchPoints === 'number' && nav.maxTouchPoints > 0) ||
+    (typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(any-pointer: coarse)').matches);
+
+  if (!hasTouch) return false;
+
+  // 2) Prefer User-Agent Client Hints when available (Chrome/Edge)
+  //    This flag is set on mobile form-factors (e.g., Android phones).
+  if (nav.userAgentData && typeof nav.userAgentData.mobile === 'boolean') {
+    // ChromeOS reports mobile=false on tablets/convertibles; that’s fine.
+    if (nav.userAgentData.mobile) return true;
+    // If UA-CH says "not mobile", continue to OS heuristics (covers iOS/Safari).
+  }
+
+  // 3) OS heuristics (fallback)
+  const isAndroid = ua.includes('android') && !ua.includes('cros'); // exclude ChromeOS
+  const isIPhone = ua.includes('iphone') || ua.includes('ipod');
+  const isIPadUA = ua.includes('ipad');
+
+  // iPadOS 13+ often reports as "Macintosh" but with touch:
+  const isIPadPlatform =
+    (nav.platform === 'MacIntel' || nav.platform === 'MacPPC' || ua.includes('macintosh')) &&
+    typeof nav.maxTouchPoints === 'number' &&
+    nav.maxTouchPoints > 1;
+
+  const isIOSorIPadOS = isIPhone || isIPadUA || isIPadPlatform;
+
+  // Exclude obvious desktops with touch (Windows, desktop Linux, macOS without iPad heuristics)
+  const isWindowsDesktop = ua.includes('windows nt') && !ua.includes('windows phone');
+  const isDesktopLinux = ua.includes('x11') || ua.includes('linux x86_64');
+  const isMacDesktop = ua.includes('macintosh') && !isIPadPlatform;
+
+  if (isWindowsDesktop || isDesktopLinux || isMacDesktop) {
+    // These can have touch, but we don't want to count them as "mobile devices"
+    return false;
+  }
+
+  // Final decision: mobile OS + touch
+  return isAndroid || isIOSorIPadOS;
+}
+
+if (isActualMobileTouchDevice()) {
+  $('body').addClass('is-mobile-touch-device')
+  $('.product__info-container').on('click', '.product__xr-button', function(){
+    $('.main-product-gallery .product__xr-button').trigger('click');
+  });
+} else {
+  $('body').removeClass('is-mobile-touch-device')
+}
+
 (function($) {
   $( document ).ready(function() {
 
@@ -420,8 +477,8 @@
           slidesToScroll: 1,
           prevArrow: $('.slider-drawer-button--prev'),  // Target the custom previous button
           nextArrow: $('.slider-drawer-button--next'),  // Target the custom next button
-        });
       });
+    });
 
       // Ensure the next and previous buttons work correctly
       $('.slider-drawer-button--prev').on('click', function() {
@@ -1081,9 +1138,7 @@ $(document).ready(function(){
   });
 })
 
-
 // Related Products Section Script Start
-
 new Swiper('.related-products-list-wrapper', {
   slidesPerView: 3.8,
   spaceBetween: 64,
@@ -1114,11 +1169,9 @@ new Swiper('.related-products-list-wrapper', {
     },
   },
 })
-
 // Related Products Section Script End 
 
 // Related Products Section Script Start
-
 new Swiper('.images-banner-item-wrapper', {
   slidesPerView: 4,
   spaceBetween: 16,
@@ -1137,9 +1190,7 @@ new Swiper('.images-banner-item-wrapper', {
     },
   },
 })
-
 // Related Products Section Script End 
-
 
 // begin drawer filter search function
 document.addEventListener("DOMContentLoaded", function() {

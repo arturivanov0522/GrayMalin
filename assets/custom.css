@@ -891,8 +891,13 @@
 }
 
 /*YOABAN PIZDA */
-.product-frame .cb-product-card .card .card__inner .card__media {
+.product-frame .cb-product-card .card .card__inner .card__media,
+.product-frame .cb-product-card .card .card__inner .card__media__3d-model {
   width: 100%;
+}
+
+.product-frame .cb-product-card .card .card__inner .card__media__3d-model .media {
+  padding-top: 60%;
 }
 
 .product-frame .cb-product-card .card .card__inner {
@@ -13319,5 +13324,26 @@ media-gallery .hidden {
 
   #product-select-print-size .open-show .icon-close {
     display: flex !important;
+  }
+}
+
+
+.main-product-gallery .product__xr-button {
+  visibility: hidden!important;
+  opacity: 0!important;
+  pointer-events: none!important;
+  display: none!important;
+  width:0!important;
+  height:0!important;
+  font-size:0!important;
+}
+
+.product__info-container .product__xr-button {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  body.is-mobile-touch-device .product__info-container .product__xr-button {
+    display: flex;
   }
 }
