@@ -11,54 +11,6 @@
   "name": "t:sections.header.name",
   "type": "header",
   "sections": {
-    "announcement-bar": {
-      "type": "announcement-bar",
-      "blocks": {
-        "announcement_YjYFhP": {
-          "type": "announcement",
-          "disabled": true,
-          "settings": {
-            "text": "<p>Welcome to our store</p>",
-            "link": ""
-          }
-        },
-        "announcement-bar-0": {
-          "type": "announcement",
-          "settings": {
-            "text": "<p>ENDING TONIGHT: 25% OFF DOG PHOTOGRAPHY</p>",
-            "link": "https://graymalin.com/collections/dogs-1"
-          }
-        },
-        "announcement_7gWH8j": {
-          "type": "announcement",
-          "disabled": true,
-          "settings": {
-            "text": "<p>Welcome to our store</p>",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "announcement_YjYFhP",
-        "announcement-bar-0",
-        "announcement_7gWH8j"
-      ],
-      "settings": {
-        "announcement_bar_enable": true,
-        "announcement_bar_type": "general",
-        "announcement_bar_background": "color",
-        "color": "#e8eef0",
-        "color_scheme": "scheme-83f49eef-ed08-43cc-954f-39ff709c596b",
-        "show_line_separator": true,
-        "show_social": false,
-        "auto_rotate": false,
-        "change_slides_speed": 5,
-        "enable_country_selector": false,
-        "enable_language_selector": true,
-        "target_datetime": "2025-07-29 06:59:59",
-        "countdown_text": "HURRY! MINIS LEAVING IN"
-      }
-    },
     "header": {
       "type": "header",
       "blocks": {
@@ -140,13 +92,43 @@
         "enable_country_selector": false,
         "enable_language_selector": false,
         "mobile_logo_position": "center",
-        "secondary_announcement_bar_checkbox": false,
+        "secondary_announcement_bar_checkbox": true,
         "secondary_announcement_bar_bg_color": "#e8eef0",
-        "secondary_announcement_bar_text": "FREE GROUND SHIPPING ON ALL PHOTOGRAPHY",
+        "secondary_announcement_bar_text": "FREE GROUND SHIPPING ON FIRST 100 ORDERS",
         "secondary_announcement_bar_link": "shopify://collections/most-popular",
         "margin_bottom": 0,
         "padding_top": 0,
         "padding_bottom": 0
+      }
+    },
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "announcement-bar-0": {
+          "type": "announcement",
+          "settings": {
+            "text": "<p><strong>ENDING SOON: </strong>FREE FRAMING & SHIPPING</p>",
+            "link": "shopify://collections/most-popular"
+          }
+        }
+      },
+      "block_order": [
+        "announcement-bar-0"
+      ],
+      "settings": {
+        "announcement_bar_enable": true,
+        "announcement_bar_type": "general",
+        "announcement_bar_background": "color",
+        "color": "#e8eef0",
+        "color_scheme": "scheme-83f49eef-ed08-43cc-954f-39ff709c596b",
+        "show_line_separator": true,
+        "show_social": false,
+        "auto_rotate": false,
+        "change_slides_speed": 5,
+        "enable_country_selector": false,
+        "enable_language_selector": true,
+        "target_datetime": "2025-09-02 06:59:59",
+        "countdown_text": "HURRY! FREE FRAMING ENDING IN"
       }
     },
     "custom_header_ibxTHw": {
@@ -156,9 +138,9 @@
           "type": "image-content",
           "settings": {
             "menu_title": "shop",
-            "image": "shopify://shop_images/Shop_1.jpg",
+            "image": "shopify://shop_images/Callout_8.jpg",
             "image_link": "shopify://collections/most-popular",
-            "caption": "<p>Shop Most Popular</p>",
+            "caption": "<p>SHOP NOW</p>",
             "caption_link": "shopify://collections/most-popular"
           }
         },
@@ -193,15 +175,15 @@
         "menu": "new-main-menu",
         "sticky_header_type": "always",
         "enable_country_selector": false,
-        "secondary_announcement_bar_checkbox": true,
+        "secondary_announcement_bar_checkbox": false,
         "secondary_announcement_bar_bg_color": "#e8eef0",
-        "secondary_announcement_bar_text": "FREE SHIPPING ON ORDERS OVER $499",
-        "secondary_announcement_bar_link": "",
+        "secondary_announcement_bar_text": "LAST CHANCE — GIFT WITH PURCHASE",
+        "secondary_announcement_bar_link": "shopify://collections/most-popular",
         "mobile_nav_small_image_1": "shopify://shop_images/Mask_group-1_7c126a3f-8bd4-44fa-8f25-2934bb5c4cc7.jpg",
         "mobile_nav_small_image_1_link": "shopify://collections/most-popular",
         "mobile_nav_small_image_1_text": "Most Popular",
-        "mobile_nav_small_image_1_text_link": "shopify://collections/dogs-of-baseball",
-        "mobile_nav_small_image_2": "shopify://shop_images/Mask_group_2bdf7551-23a1-400a-b8d8-34cbb5f64345.jpg",
+        "mobile_nav_small_image_1_text_link": "shopify://collections/gray-malin-on-marthas-vineyard",
+        "mobile_nav_small_image_2": "shopify://shop_images/Group_8291_b780c599-27f2-45d7-999a-336f293a7875.jpg",
         "mobile_nav_small_image_2_link": "shopify://collections/new-photography",
         "mobile_nav_small_image_2_text": "New Arrivals",
         "mobile_nav_small_image_2_text_link": "shopify://collections/new-photography",
@@ -210,11 +192,42 @@
         "mobile_nav_image_text": "All Photography",
         "mobile_nav_image_text_link": "shopify://collections/photography"
       }
+    },
+    "secondary_announcement_bar_pJy3fF": {
+      "type": "secondary-announcement-bar",
+      "blocks": {
+        "announcement_adPcFT": {
+          "type": "announcement",
+          "settings": {
+            "text": "<p>GIFT WITH PURCHASE ON FIRST 100 ORDERS</p>",
+            "link": "shopify://collections/most-popular"
+          }
+        }
+      },
+      "block_order": [
+        "announcement_adPcFT"
+      ],
+      "disabled": true,
+      "name": "t:sections.announcement-bar.presets.name",
+      "settings": {
+        "announcement_bar_enable": false,
+        "announcement_bar_type": "general",
+        "announcement_bar_background": "color",
+        "color": "#e8eef0",
+        "color_scheme": "scheme-83f49eef-ed08-43cc-954f-39ff709c596b",
+        "show_line_separator": true,
+        "show_social": false,
+        "auto_rotate": false,
+        "change_slides_speed": 5,
+        "enable_country_selector": false,
+        "enable_language_selector": false
+      }
     }
   },
   "order": [
-    "announcement-bar",
     "header",
-    "custom_header_ibxTHw"
+    "announcement-bar",
+    "custom_header_ibxTHw",
+    "secondary_announcement_bar_pJy3fF"
   ]
 }
