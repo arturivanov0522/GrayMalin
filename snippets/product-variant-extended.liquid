@@ -126,9 +126,11 @@
           {% if option.name == 'Print Size' %}
             {% comment %} <div class="option-label size-error-message">Please Select A Size</div> {% endcomment %}
             <div class="option-label {{ option.name | handleize }}" id="{{ option.name | handleize }}">
-              <div class="tool-tip-wrap">
-                <a href="javascript:" class="tool-tip-icon" onclick="this.closest('.variant_picer-container').classList.add('active')" aria-label="Open Print Size Information Drawer">i</a>
-              </div>
+              {% unless section_id == 'cart-drawer' %}
+                <div class="tool-tip-wrap">
+                  <a href="javascript:" class="tool-tip-icon" onclick="this.closest('.variant_picer-container').classList.add('active')" aria-label="Open Print Size Information Drawer">i</a>
+                </div>
+              {% endunless %}
             </div>
           {% else %}
             <div class="option-label {{ option.name | handleize }}" id="{{ option.name | handleize }}">
@@ -149,9 +151,11 @@
                   </span>
                 {% endunless %}
                 {% if option.name == 'Frame Style' %}
-                  <div class="tool-tip-wrap">
-                    <a href="javascript:" class="tool-tip-icon" onclick="this.closest('.variant_picer-container').classList.add('active')" aria-label="Open Frame Styles Information Drawer">i</a>
-                  </div>
+                  {% unless section_id == 'cart-drawer' %}
+                    <div class="tool-tip-wrap">
+                      <a href="javascript:" class="tool-tip-icon" onclick="this.closest('.variant_picer-container').classList.add('active')" aria-label="Open Frame Styles Information Drawer">i</a>
+                    </div>
+                  {% endunless %}
                 {% endif %}
               {% else %}
                 {% unless option.name == 'Print Size' %}
@@ -236,6 +240,21 @@
                 endif
               endfor
             endunless
+
+            if settings.enable_pdp_ui_price_slash
+              for variant in product.variants
+                if variant.option1 == option_val1 and variant.option2 == 'No Frame Anti-Glare' and variant.option3 == option_val3
+                  assign anti_glare_variant = variant
+                  break
+                endif 
+              endfor
+              for variant in product.variants
+                if variant.option1 == option_val1 and variant.option2 == 'No Frame' and variant.option3 == option_val3
+                  assign glare_variant = variant
+                  break
+                endif 
+              endfor
+            endif
           -%}
 
           <div class="option-glare {% if product_has_3_options %}has-3{% endif %}">
@@ -258,14 +277,42 @@
                 <span class="anti-glare-description">Ideal for bright rooms</span>
               </label>
             </div>
+
             <div id="glare-price-{{ section_id }}" class="glare-price">
-              {% unless glare_variant == false %}
-                {% if anti_glare_variant.price > glare_variant.price %}
-                  {% assign diff_price = anti_glare_variant.price | minus: glare_variant.price %}
+              {% assign cur_o1 = current_variant.option1 %}
+              {% assign cur_o2_base = current_variant.option2 | replace: ' Anti-Glare', '' %}
+              {% assign cur_o3 = current_variant.option3 %}
+              {% assign cur_o2_ag = cur_o2_base | append: ' Anti-Glare' %}
+
+              {% assign non_ag_variant = blank %}
+              {% assign ag_variant = blank %}
+
+              {% for v in product.variants %}
+                {% if product_has_3_options %}
+                  {% if v.option1 == cur_o1 and v.option2 == cur_o2_base and v.option3 == cur_o3 %}
+                    {% assign non_ag_variant = v %}
+                  {% endif %}
+                  {% if v.option1 == cur_o1 and v.option2 == cur_o2_ag and v.option3 == cur_o3 %}
+                    {% assign ag_variant = v %}
+                  {% endif %}
+                {% else %}
+                  {% if v.option1 == cur_o1 and v.option2 == cur_o2_base %}
+                    {% assign non_ag_variant = v %}
+                  {% endif %}
+                  {% if v.option1 == cur_o1 and v.option2 == cur_o2_ag %}
+                    {% assign ag_variant = v %}
+                  {% endif %}
+                {% endif %}
+              {% endfor %}
+
+              {% if non_ag_variant and ag_variant and non_ag_variant.option1 == 'Premium Archival' %}
+                {% assign diff_price = ag_variant.price | minus: non_ag_variant.price %}
+                {% if diff_price > 0 %}
                   + {{ diff_price | money }}
                 {% endif %}
-              {% endunless %}
+              {% endif %}
             </div>
+
           </div>
         {% endif %}
       {%- endif -%}
