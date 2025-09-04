@@ -2930,8 +2930,7 @@ details[open] .modal-overlay::after {
   transition: transform 150ms ease, opacity 150ms ease;
 }
 
-details:not([open]) > .header__icon--menu .icon-close,
-details[open] > .header__icon--menu .icon-hamburger {
+details:not([open]) > .header__icon--menu .icon-close {
   visibility: hidden;
   opacity: 0;
   transform: scale(0.8);
