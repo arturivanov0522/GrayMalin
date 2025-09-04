@@ -19,8 +19,8 @@
 -%}
 
 {%- assign first_3d_model = product.media | where: 'media_type', 'model' | first -%}
+{{ 'component-product-model.css' | asset_url | stylesheet_tag }}
 {%- if first_3d_model -%}
-  {{ 'component-product-model.css' | asset_url | stylesheet_tag }}
   <link
     id="ModelViewerStyle"
     rel="stylesheet"
@@ -123,7 +123,6 @@
 
   {% assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' %}
 
-  
   {%- assign ar_files = product.metafields.graymalin.view_in_room_files.value -%}
   {%- assign ar_file_first = product.metafields.graymalin.view_in_room_files.value | first -%}
   {%- assign initial_vr_file = ar_file_first -%}
@@ -1210,27 +1209,31 @@
                   <!-- Show your AR / View in Room button -->
                   <button
                     id="vr-experience-trigger"
-                    class="button product__xr-button button button--full-width button--primary"
+                    class="button product__xr-button button button--full-width button--primary hide-until-3-options-selected hide"
                     data-shopify-xr
                     data-shopify-model3d-id="{{ initial_vr_file.id }}"
                     data-shopify-title="{{ product.title | escape }}"
                     data-shopify-xr-hidden
                   >
                     {%- render 'icon-3d-model' -%}
-                    View in room
+                    View in your space
                   </button>
                   {{ 'shopify-xr.en.js' | shopify_asset_url | script_tag }}
 
-                  <div class="desktop-vr-tooltip-wrap">
+                  <div class="desktop-vr-tooltip-wrap hide-until-3-options-selected hide">
                     <div id="ar-popup" class="desktop-vr-tooltip">
                       <div>
-                        Lorem ipsum dolor emeit co
-                        <img src="https://chart.googleapis.com/chart?cht=qr&chs=300x300&chl={{ shop.url }}{{ product.url | url_encode }}" alt="QR Code for {{ product.title | escape }}" width="300" height="300" loading="lazy">
+                        {{ section.settings.ar_richtext }}
+                          <div id="product-qr"></div>
+                          {%- assign dest = shop.url | append: product.url -%}
+                          {%- if product.selected_or_first_available_variant -%}
+                            {%- assign dest = dest | append: '?variant=' | append: product.selected_or_first_available_variant.id -%}
+                          {%- endif -%}
                       </div>
                     </div>
                     <div id="ar-popup-trigger" class="product__xr-button-desktop button button--full-width button--primary">
                       {%- render 'icon-3d-model' -%}
-                      View in Room
+                      View in your space
                     </div>
                   </div>
                 {% endif %}
@@ -1688,6 +1691,25 @@
       }
     });
     </script>
+    
+    {% comment %} Generate QR Code for Desktop AR message box {% endcomment %}
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        var el = document.getElementById('product-qr');
+        if (!el || !window.QRCode) return;
+
+        var dest = {{ dest | json }}; // safe, quoted URL
+
+        // Generate a QR code in-place (no external requests)
+        new QRCode(el, {
+          text: dest,
+          width: 200,
+          height: 200,
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      });
+    </script>
+
   </div>
   <div id="body-overlay"><span style="display:none;">.</span></div>
 </section>
@@ -3115,6 +3137,11 @@
     }
   ],
   "settings": [
+    {
+      "type": "richtext",
+      "id": "ar_richtext",
+      "label": "AR Desktop message"
+    },
     {
       "type": "checkbox",
       "id": "enable_pdp_announcement",

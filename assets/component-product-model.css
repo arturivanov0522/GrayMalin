@@ -3,6 +3,7 @@
   width: 20px!important;
   height: 15px!important;
   z-index: 1;
+  margin-right: 8px;
 }
 
 .product__info-wrapper .product__xr-button,
@@ -69,7 +70,7 @@
 
 .desktop-vr-tooltip-wrap {
   position: relative;
-}
+} 
 
 .desktop-vr-tooltip {
   position: absolute;
@@ -124,4 +125,11 @@
   width: 20px;
   height: 20px;
   top: calc(100% - 2px);
+}
+
+.hide-until-3-options-selected.hide {
+  display: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }

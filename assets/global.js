@@ -1023,6 +1023,7 @@ class VariantSelects extends HTMLElement {
     const selector_footer_drawer = this.querySelector('.upsell-variant-options .selection-footer .edition-note');
     const editionPrintWrap = this.querySelector('.selection-footer .edition-print');
     const editionPrintWrapDrawer = this.querySelector('.upsell-variant-options .selection-footer .edition-print');
+    const hiddenArFeatures = document.querySelectorAll('.hide-until-3-options-selected');
 
     sizeOptions.forEach(option => {
       option.addEventListener('click', function () {
@@ -1043,6 +1044,10 @@ class VariantSelects extends HTMLElement {
         //   selector_footer.innerHTML = '';
         //   editionPrintWrap.style.display = 'none';
         // }
+
+        hiddenArFeatures.forEach(el => {
+          el.classList.remove('hide');
+        })
 
         if(valueType == 'print-size') {
           dropdown_header.forEach(header => {
