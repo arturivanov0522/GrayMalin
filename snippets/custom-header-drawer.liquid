@@ -11,10 +11,8 @@
       class="header__icon header__icon--menu header__icon--summary link focus-inset"
       aria-label="{{ 'sections.header.menu' | t }}"
     >
-      <span>
-        {% render 'icon-hamburger' %}
-        {% render 'icon-close' %}
-      </span>
+      <span class="mobile-burger">{% render 'icon-hamburger' %}</span>
+      <span class="mobile-close">{% render 'icon-close' %}</span>
     </summary>
     <div id="menu-drawer" class="gradient menu-drawer motion-reduce color-{{ section.settings.menu_color_scheme }}">
       <div class="menu-drawer__inner-container">
@@ -375,6 +373,9 @@
                   class="mobile-nav-image"
                   loading="lazy"
                 />
+                {%- if section.settings.mobile_nav_image_text != blank -%}
+                  <p class="mobile-nav-image-text">{{ section.settings.mobile_nav_image_text }}</p>
+                {%- endif -%}
               {%- if section.settings.mobile_nav_image_link != blank -%}
                 </a>
               {%- endif -%}
