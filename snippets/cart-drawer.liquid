@@ -315,7 +315,7 @@
                     {% for item in cart.items %}
                       {% assign raw_no_frame = item.properties['__no_frame_price'] %}
 
-                      {% if raw_no_frame %}
+                      {% if raw_no_frame and customer.b2b? != true %}
                         {%- comment -%}
                           Expecting Shopify-style cents (e.g., 45000). Coerce to integer.
                           If you ever pass a formatted string with commas, remove them first.
