@@ -985,7 +985,6 @@ class VariantSelects extends HTMLElement {
     setTimeout(() => {
       this.onVariantChange();
     }, 3000);
-    
 
     // Custom select dropdowns
     custom_dropdown_triggers.forEach(dropdownTrigger => {
@@ -1029,6 +1028,7 @@ class VariantSelects extends HTMLElement {
         const valueType = this.getAttribute('data-value-type');
         const valueName = this.getAttribute('data-value-handle');
         const valueSize = this.getAttribute('data-value-size');
+        const valueSizePrint = this.getAttribute('data-value-size-print');
         const editionCount = this.getAttribute('data-value-edition-count');
         const editionType = this.getAttribute('data-value-edition-type');
         const formId = this.getAttribute('data-add-to-cart-form');
@@ -1046,7 +1046,7 @@ class VariantSelects extends HTMLElement {
 
         if(valueType == 'print-size') {
           dropdown_header.forEach(header => {
-            header.querySelector('.select-header-text').innerHTML = `${valueName}` + `<span class="option-dimensions">${valueSize}</span>`;
+            header.querySelector('.select-header-text').innerHTML = `${valueName}` + `<span class="option-dimensions"><span class="frame-size">${valueSize}</span><span class="print-size">${valueSizePrint}</span></span>`;
           });
           dropdown.classList.remove('active');
           bodyOverlay?.classList.remove('show');
@@ -1080,6 +1080,8 @@ class VariantSelects extends HTMLElement {
     const editionPrintWrapDrawer = this.querySelector('.upsell-variant-options .selection-footer .edition-print');
     const onlyPA = this.querySelector('.only-pa');
     const whiteFrameOption = this.querySelector('.color-swatch label[data-value="White"].white-frame');
+    const paperSizeLabel = this.querySelectorAll('.paper');
+    const optionDimensions = this.querySelectorAll('.option-dimensions');
 
     this.updateOptions();
     this.updateMasterId();
@@ -1136,7 +1138,6 @@ class VariantSelects extends HTMLElement {
     
     const { wasNoFrame } = trackPreviousOption1(this.currentVariant);
 
-
     let selectedEditionType = null;
 
     sizeOptions.forEach(option => {
@@ -1186,37 +1187,38 @@ class VariantSelects extends HTMLElement {
       });
 
       sizeOptions.forEach(option => {
-          var input = option.querySelector('input');  
-          if (option.dataset.valueHandle != "Mini") { 
-            if(input){
-              if(input.checked) input.checked = false;
-              input.classList.add('disabled');
-              
-            } 
-            input.parentElement.classList.add('disabled');
-          } else {
-            if(input && !input.checked) {
-              input.checked = true;
-              input.classList.remove('disabled');
-              input.parentElement.classList.remove('disabled');
-              
-              const dropdown_header = document.querySelectorAll('.custom-select-dropdown-header');
-              const valueName = option.getAttribute('data-value-handle');
-              const valueSize = option.getAttribute('data-value-size');
-              
-              dropdown_header.forEach(header => {
-                const selectHeaderText = header.querySelector('.select-header-text');
-                if(selectHeaderText && valueName && valueSize) {
-                  selectHeaderText.innerHTML = `${valueName}<span class="option-dimensions">${valueSize}</span>`;
-                }
-              });
-              
-              input.dispatchEvent(new Event('change', { bubbles: true }));
-              
-              option.click();
-            }
+        var input = option.querySelector('input');  
+        if (option.dataset.valueHandle != "Mini") { 
+          if(input){
+            if(input.checked) input.checked = false;
+            input.classList.add('disabled');
+            
+          } 
+          input.parentElement.classList.add('disabled');
+        } else {
+          if(input && !input.checked) {
+            input.checked = true;
+            input.classList.remove('disabled');
+            input.parentElement.classList.remove('disabled');
+            
+            const dropdown_header = document.querySelectorAll('.custom-select-dropdown-header');
+            const valueName = option.getAttribute('data-value-handle');
+            const valueSize = option.getAttribute('data-value-size');
+            const valueSizePrint = option.getAttribute('data-value-size-print');
+            
+            dropdown_header.forEach(header => {
+              const selectHeaderText = header.querySelector('.select-header-text');
+              if(selectHeaderText && valueName && valueSize) {
+                selectHeaderText.innerHTML = `${valueName}<span class="option-dimensions">${valueSize}</span>`;
+              }
+            });
+            
+            input.dispatchEvent(new Event('change', { bubbles: true }));
+            
+            option.click();
           }
-        });
+        }
+      });
       
       if(onlyPA) onlyPA.classList.remove('show');
     }
@@ -1251,6 +1253,7 @@ class VariantSelects extends HTMLElement {
               const dropdown_header = document.querySelectorAll('.custom-select-dropdown-header');
               const valueName = option.getAttribute('data-value-handle');
               const valueSize = option.getAttribute('data-value-size');
+              const valueSizePrint = option.getAttribute('data-value-size-print');
 
               if(window.oldFrameStyle == 'Mini') {
                 input.checked = true;              
@@ -1297,6 +1300,7 @@ class VariantSelects extends HTMLElement {
               const dropdown_header = document.querySelectorAll('.custom-select-dropdown-header');
               const valueName = option.getAttribute('data-value-handle');
               const valueSize = option.getAttribute('data-value-size');
+              const valueSizePrint = option.getAttribute('data-value-size-print');
 
               if(window.oldFrameStyle == 'Mini') {
                 input.checked = true;
@@ -1322,6 +1326,14 @@ class VariantSelects extends HTMLElement {
       //antiGlareInput.removeAttribute('disabled');
       if(onlyPA) onlyPA.classList.remove('show');
     }
+
+    // Reset on each variant change. It will update below if applicable
+    paperSizeLabel.forEach(label => {
+      label.style.display = 'none';
+    });
+    optionDimensions.forEach(label => {
+      label.classList.remove('show-print-size')
+    });
 
     if (this.currentVariant.option1 === 'Shadow Box') {
 
@@ -1429,6 +1441,13 @@ class VariantSelects extends HTMLElement {
     } else if(this.currentVariant.option1 == 'No Frame'){
       const noFrameColor = this.querySelector('.no-frame-frame');
       noFrameColor.click();
+      paperSizeLabel.forEach(label => {
+        label.style.display = 'inline';
+      });
+      optionDimensions.forEach(label => {
+        label.classList.add('show-print-size')
+      });
+      
     }
     
     if (wasNoFrame && this.currentVariant?.option1 !== 'No Frame') {
