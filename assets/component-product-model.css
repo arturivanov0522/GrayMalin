@@ -22,6 +22,12 @@
   font-weight: 501;
 }
 
+@media screen and (max-width: 749px) {
+  .product__xr-button-desktop {
+    display: none;
+  }
+}
+
 .button.product__xr-button:hover,
 .product__xr-button-desktop:hover {
   box-shadow: none;
@@ -67,7 +73,7 @@
 
 .desktop-vr-tooltip {
   position: absolute;
-  bottom: calc(100% + 10px);
+  bottom: calc(100% + 15px);
   background: #fff;
   border: 1px solid #f1f1f1;
   box-shadow: 1px 1px 8px rgba(0,0,0,.15);
@@ -76,18 +82,35 @@
   border-radius: 8px;
   left: -2px;
   width: calc(100% + 4px);
-  transform: translateY(-10px);
+  transform: translateY(10px);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: all .2s ease-in-out;
+  transition: all .3s ease-in-out;
 }
 
 .desktop-vr-tooltip.show {
-  transform: translateY(10);
+  transform: translateY(0);
   opacity: 1;
   visibility: visible;
   pointer-events: initial;
+}
+
+.desktop-vr-tooltip div {
+  position: relative;
+  z-index: 1;
+}
+
+.desktop-vr-tooltip:before {
+  content: '';
+  background: #fff;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  border-radius: 8px;
 }
 
 .desktop-vr-tooltip:after {

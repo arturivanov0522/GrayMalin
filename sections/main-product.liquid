@@ -123,8 +123,45 @@
 
   {% assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' %}
 
+  
+  {%- assign ar_files = product.metafields.graymalin.view_in_room_files.value -%}
+  {%- assign ar_file_first = product.metafields.graymalin.view_in_room_files.value | first -%}
+  {%- assign initial_vr_file = ar_file_first -%}
+  {%- assign productHandle = product.handle | replace: '-', '_' -%}
+  
+  <script>
+    // All AR files from the product-level metafield
+    window.productARFiles = [
+      {% for f in ar_files %}
+        {%- liquid
+          assign usdz_source = f.sources | where: "format", "usdz" | first
+          assign glb_source  = f.sources | where: "format", "glb"  | first
+          assign primary_url = usdz_source.url | default: glb_source.url
+          if primary_url
+            assign full_name = primary_url | split: '/' | last | split: '?' | first
+            assign file_name = full_name | split: '.' | first
+          else
+            assign file_name = nil
+          endif
+        -%}
+        {
+          id: {{ f.id | json }},
+          alt: {{ f.alt | json }},
+          preview: {{ f.preview_image.src | json }},
+          usdz: {{ usdz_source.url | json }},
+          glb:  {{ glb_source.url  | json }},
+          handle: {{ productHandle | json }},
+          fileName: {{ file_name | json }}
+        }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ];
+    window.initialVRFile = {{ initial_vr_file | json }};
+    window.productHandle = {{ productHandle | json }};
+  </script>
+
   <div class="full-width">
     <div class="{% if is_clothing %}clothing{% endif %} product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}{% unless is_clothing %}product--no-media{% endunless %}{% endif %}">
+
       <div class="product__info-wrapper mobile-title">
         {% if first_edition %}
           <div class="first-edition-indicator">
@@ -1168,26 +1205,30 @@
                   </div>
                 </div>
               {%- when 'buy_buttons' -%}
-                {% assign has_model = false %}
-                {% for media in product.media %}
-                  {% if media.media_type == 'model' %}
-                    {% assign has_model = true %}
-                    {% break %}
-                  {% endif %}
-                {% endfor %}
 
-                {% if has_model %}
+                {% if initial_vr_file %}
                   <!-- Show your AR / View in Room button -->
-                  <div class="product__xr-button button button--full-width button--primary">
+                  <button
+                    id="vr-experience-trigger"
+                    class="button product__xr-button button button--full-width button--primary"
+                    data-shopify-xr
+                    data-shopify-model3d-id="{{ initial_vr_file.id }}"
+                    data-shopify-title="{{ product.title | escape }}"
+                    data-shopify-xr-hidden
+                  >
                     {%- render 'icon-3d-model' -%}
-                    View in Room
-                  </div>
+                    View in room
+                  </button>
+                  {{ 'shopify-xr.en.js' | shopify_asset_url | script_tag }}
 
                   <div class="desktop-vr-tooltip-wrap">
-                    <div class="desktop-vr-tooltip">
-                      Lorem ipsum dolor emeit co
+                    <div id="ar-popup" class="desktop-vr-tooltip">
+                      <div>
+                        Lorem ipsum dolor emeit co
+                        <img src="https://chart.googleapis.com/chart?cht=qr&chs=300x300&chl={{ shop.url }}{{ product.url | url_encode }}" alt="QR Code for {{ product.title | escape }}" width="300" height="300" loading="lazy">
+                      </div>
                     </div>
-                    <div class="product__xr-button-desktop button button--full-width button--primary">
+                    <div id="ar-popup-trigger" class="product__xr-button-desktop button button--full-width button--primary">
                       {%- render 'icon-3d-model' -%}
                       View in Room
                     </div>
@@ -1474,12 +1515,14 @@
           </a>
         </product-info>
       </div>
+
       {%- if section.settings.media_position == 'right' -%}
         {% comment %} Duplicate gallery to display after product content on tablet/desktop breakpoint {% endcomment %}
         <div class="grid__item product__media-wrapper small-hide">
           {% render 'product-media-gallery', variant_images: variant_images, is_duplicate: true %}
         </div>
       {%- endif -%}
+
     </div>
 
     {% render 'product-media-modal', variant_images: variant_images %}

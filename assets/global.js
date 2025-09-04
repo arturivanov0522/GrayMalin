@@ -1099,7 +1099,6 @@ class VariantSelects extends HTMLElement {
     this.updatePickupAvailability();
     this.removeErrorMessage();
     this.updateVariantStatuses();
-
     this.updateSelectedOptionValue();
 
     //if(!this.currentVariant) return false;
@@ -1136,7 +1135,6 @@ class VariantSelects extends HTMLElement {
     
     const { wasNoFrame } = trackPreviousOption1(this.currentVariant);
 
-
     let selectedEditionType = null;
 
     sizeOptions.forEach(option => {
@@ -1162,15 +1160,19 @@ class VariantSelects extends HTMLElement {
         }
       }, 1000);
     }
+
     if (this.currentVariant.option1 == "Shadow Box" || this.currentVariant.option1 == "Premium Archival") {
       if(noFrameInput){
         noFrameInput.classList.remove('disabled');
       }
     }
+
     if (this.currentVariant.title.includes('Premium Archival')) {
       antiGlareInput.removeAttribute('disabled');
     }
+
     this.onUpdateGallery();
+
     var frameStyle = this.currentVariant.option1;
     if (this.currentVariant.option1 == "Mini"){
       if(!antiGlareInput.checked){
@@ -1437,7 +1439,42 @@ class VariantSelects extends HTMLElement {
 
     window.oldFrameStyle = frameStyle;
 
+    const theCurrentARFileName = this.formatProductTitleForARFile(window.productHandle, this.currentVariant.option2, this.currentVariant.option3);
+
+    this.findARFileByHandle(theCurrentARFileName);
+
   }
+
+  formatProductTitleForARFile(handle, option1, option2) {
+    function handleize(str) {
+      return (str || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '_')   // replace groups of non-alphanumeric with _
+        .replace(/^_+|_+$/g, '');      // trim leading/trailing _
+    }
+
+    const base = handleize(handle);
+    const opt1 = handleize(option1);
+    const opt2 = handleize(option2);
+
+    // Join with underscores
+    return [base, opt1, opt2].filter(Boolean).join('_');
+  }
+
+  findARFileByHandle(handle) {
+    if (!window.productARFiles || !Array.isArray(window.productARFiles)) {
+      return null;
+    }
+
+    const ARButton = document.getElementById("vr-experience-trigger");
+    const ARFile =  window.productARFiles.find(obj => obj.fileName === handle) || null;
+
+    if (ARButton && ARFile) {
+      ARButton.setAttribute("data-shopify-model3d-id", ARFile.id);
+    } else {
+      ARButton.setAttribute("data-shopify-model3d-id", initialVRFile.id);
+    }
+  }  
 
   onUpdateGallery() {
    

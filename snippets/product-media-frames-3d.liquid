@@ -1,0 +1,1038 @@
+{% comment %}
+  Renders a product media gallery. Should be used with 'media-gallery.js'
+  Also see 'product-media-modal'
+
+  Accepts:
+  - product: {Object} Product liquid object
+  - variant_images: {Array} Product images associated with a variant
+  - is_duplicate: {Boolean} Prevents rendering uneeded elements and duplicate ids for subsequent instances
+
+  Usage:
+  {% render 'product-media-frames', is_duplicate: true %}
+{% endcomment %}
+
+{%- liquid
+  if section.settings.hide_variants and variant_images.size == product.media.size
+    assign single_media_visible = true
+  endif
+
+  assign media_count = product.media.size
+  if section.settings.hide_variants and media_count > 1 and variant_images.size > 0
+    assign media_count = media_count | minus: variant_images.size | plus: 1
+  endif
+
+  if media_count == 1 or single_media_visible
+    assign single_media_visible_mobile = true
+  endif
+
+  if media_count == 0 or single_media_visible_mobile or section.settings.mobile_thumbnails == 'show' or section.settings.mobile_thumbnails == 'columns' and media_count < 3
+    assign hide_mobile_slider = true
+  endif
+
+  if section.settings.media_size == 'large'
+    assign media_width = 0.65
+  elsif section.settings.media_size == 'medium'
+    assign media_width = 0.55
+  elsif section.settings.media_size == 'small'
+    assign media_width = 0.45
+  endif
+
+  assign id_append = ''
+  if is_duplicate
+    assign id_append = '-duplicate'
+  endif
+-%}
+
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign is_framing = false
+  assign is_vertical = false
+  if product.metafields['Photography Data'].Orientation
+    assign is_framing = true
+    if product.metafields['Photography Data'].Orientation == 'vertical'
+      assign is_vertical = true
+    endif
+  endif
+
+  assign arrangement = 'default'
+  if product.metafields['Photography Data']['Panel Arrangement']
+    assign arrangement = product.metafields['Photography Data']['Panel Arrangement']
+  endif
+
+  comment
+    // TODO: rebuild this
+  endcomment
+
+  assign framed = false
+  if product.title contains 'Frame'
+    assign framed = true
+  endif
+
+  assign is_final_sale = false
+  if product.handle contains 'final-sale'
+    assign is_final_sale = true
+  endif   
+
+  assign handleizedProductType = product.type | handleize
+-%}
+
+<media-gallery
+  id="MediaGallery-{{ section.id }}{{ id_append }}"
+  role="region"
+  class="{% if product.selected_variant.title contains 'Mini' %}is-mini{% endif %} pdp-carousel-wrap loading cb-product-card {% if is_framing %}{% if is_vertical %}product-vertical vertical-type-{{ arrangement }} {% else %}horizontal-type-{{ arrangement }} {% endif %}{% endif %}{% if section.settings.enable_sticky_info %} product__column-sticky {% endif %} {% if framed %} framed{% endif %}"
+  aria-label="{{ 'products.product.media.gallery_viewer' | t }}"
+  data-desktop-layout="{{ section.settings.gallery_layout }}"
+>
+
+  <!-- Main slider -->
+  <div class="main-product-gallery pswp-gallery" id="zoom-gallery">
+    {% assign main_image = product.featured_image %}
+    {% if template.suffix == 'alternate' %}
+      {% if is_clothing %}
+          <div
+            class="main-view slide-main {{product.type | handleize}}"
+            id="Slider-Gallery-{{ section.id }}{{ id_append }}"
+          >
+            <div class="card card--standard card--media">
+              <div class="card__inner clothing color-background-1 gradient " style="--ratio-percent: 100%;">
+                <div class="card__media">
+                  <div class="media media--transparent media--hover-effect">
+                    <a
+                      class="zoom-wrap-anchor clothing"
+                      data-pswp-width="3663"
+                      data-pswp-height="2948"
+                      target="_blank"
+                      href="{{ product.featured_image | image_url: width: product.featured_image.width  }}"
+                      data-size="2048x2048"
+                      data-caption="{{ product.title }}"
+                    >
+                      <img
+                        srcset="
+                          {%- if product.featured_image.width >= 165 -%}{{ product.featured_image | image_url: width: 165 }} 165w,{%- endif -%}
+                          {%- if product.featured_image.width >= 360 -%}{{ product.featured_image | image_url: width: 360 }} 360w,{%- endif -%}
+                          {%- if product.featured_image.width >= 533 -%}{{ product.featured_image | image_url: width: 533 }} 533w,{%- endif -%}
+                          {%- if product.featured_image.width >= 720 -%}{{ product.featured_image | image_url: width: 720 }} 720w,{%- endif -%}
+                          {%- if product.featured_image.width >= 940 -%}{{ product.featured_image | image_url: width: 940 }} 940w,{%- endif -%}
+                          {%- if product.featured_image.width >= 1066 -%}{{ product.featured_image | image_url: width: 1066 }} 1066w,{%- endif -%}
+                          {{ product.featured_image | image_url }} {{ product.featured_image.width }}w
+                        "
+                        src="{{ product.featured_image | image_url: width: product.featured_image.width }}"
+                        sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                        alt="{% if product.featured_image.alt == product.title %}{% if handleizedProductType == 'photography' %}Photography by Gray Malin of {{ product.title }}{% else %}{{ product.title }} by Gray Malin{% endif %}{% elsif product.featured_image.alt %}{{ product.featured_image.alt | escape }}{% endif %}"
+                        class="motion-reduce{% if section.settings.image_zoom %} zoom--enabled{% endif %}"
+                        loading="lazy"
+                        width="{{ product.featured_image.width }}"
+                        height="{{ product.featured_image.height }}"
+                        oncontextmenu="return false;"
+                      >
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Other/additional product images -->
+          {%- for image in product.images -%}
+            {%- unless image.position == 1 -%}
+              <div class="other">
+                <div class="card card--standard card--media">
+                  <div class="card__inner clothing color-background-1 gradient" style="--ratio-percent: 100%;">
+                    <div class="card__media">
+                      <div class="media media--transparent">
+                        <a
+                          class="zoom-wrap-anchor clothing"
+                          data-pswp-width="3663"
+                          data-pswp-height="2948"
+                          target="_blank"
+                          href="{{ image | image_url: width: image.width  }}"
+                          data-size="2048x2048"
+                          data-caption="{{ product.title }}"
+                        >
+                          <img
+                            srcset="
+                              {%- if image.width >= 165 -%}{{ image | image_url: width: 165 }} 165w,{%- endif -%}
+                              {%- if image.width >= 360 -%}{{ image | image_url: width: 360 }} 360w,{%- endif -%}
+                              {%- if image.width >= 533 -%}{{ image | image_url: width: 533 }} 533w,{%- endif -%}
+                              {%- if image.width >= 720 -%}{{ image | image_url: width: 720 }} 720w,{%- endif -%}
+                              {%- if image.width >= 940 -%}{{ image | image_url: width: 940 }} 940w,{%- endif -%}
+                              {%- if image.width >= 1066 -%}{{ image | image_url: width: 1066 }} 1066w,{%- endif -%}
+                              {{ image | image_url }} {{ image.width }}w
+                            "
+                            src="{{ image | image_url: width: image.width }}"
+                            sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                            alt="{% if image.alt == product.title %}{% if handleizedProductType == 'photography' %}Photography by Gray Malin of {{ product.title }}{% else %}{{ product.title }} by Gray Malin{% endif %}{% elsif image.alt %}{{ image.alt | escape }}{% endif %}"
+                            class="motion-reduce{% if section.settings.image_zoom %} zoom--enabled{% endif %}"
+                            loading="lazy"
+                            width="{{ image.width }}"
+                            height="{{ image.height }}"
+                            oncontextmenu="return false;"
+                          >
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            {%- endunless -%}
+          {%- endfor -%}
+      {% else %}
+        {%- for image in product.selected_or_first_available_variant.metafields.custom.image_gallery.value -%}
+          <div class="other">
+            <div class="card card--standard card--media">
+              <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
+                <div class="card__media">
+                  <div class="media media--transparent">
+                    <img
+                      srcset="
+                        {%- if image.width >= 165 -%}{{ image | image_url: width: 165 }} 165w,{%- endif -%}
+                        {%- if image.width >= 360 -%}{{ image | image_url: width: 360 }} 360w,{%- endif -%}
+                        {%- if image.width >= 533 -%}{{ image | image_url: width: 533 }} 533w,{%- endif -%}
+                        {%- if image.width >= 720 -%}{{ image | image_url: width: 720 }} 720w,{%- endif -%}
+                        {%- if image.width >= 940 -%}{{ image | image_url: width: 940 }} 940w,{%- endif -%}
+                        {%- if image.width >= 1066 -%}{{ image | image_url: width: 1066 }} 1066w,{%- endif -%}
+                        {{ image | image_url }} {{ image.width }}w
+                      "
+                      src="{{ image | image_url: width: image.width }}"
+                      sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                      alt="{% if image.alt %}{{ image.alt | escape }}{% else %}{% if handleizedProductType == 'photography' %}Photography by Gray Malin of {{ product.title }}{% else %}{{ product.title }} by Gray Malin{% endif %}{% endif %}"
+                      class="{% if is_final_sale %}final-sale {% if is_vertical %}vertical-final-sale{% endif %}{% endif %} motion-reduce{% if section.settings.image_zoom %} zoom--enabled{% endif %}"
+                      loading="lazy"
+                      width="{{ image.width }}"
+                      height="{{ image.height }}"
+                      oncontextmenu="return false;"
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+      {% endif %}
+    {% else %}
+    
+      {%- if product.images.size > 0 -%}
+        {%- unless is_framing -%}
+        
+          <!-- Main  slide -->
+          <div
+            class="main-view slide-main {{product.type | handleize}}"
+            id="Slider-Gallery-{{ section.id }}{{ id_append }}"
+          >
+            <div class="card card--standard card--media">
+              <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
+                <div class="card__media">
+                  <div class="media media--transparent media--hover-effect">
+                      <img
+                        srcset="
+                          {%- if product.featured_image.width >= 165 -%}{{ product.featured_image | image_url: width: 165 }} 165w,{%- endif -%}
+                          {%- if product.featured_image.width >= 360 -%}{{ product.featured_image | image_url: width: 360 }} 360w,{%- endif -%}
+                          {%- if product.featured_image.width >= 533 -%}{{ product.featured_image | image_url: width: 533 }} 533w,{%- endif -%}
+                          {%- if product.featured_image.width >= 720 -%}{{ product.featured_image | image_url: width: 720 }} 720w,{%- endif -%}
+                          {%- if product.featured_image.width >= 940 -%}{{ product.featured_image | image_url: width: 940 }} 940w,{%- endif -%}
+                          {%- if product.featured_image.width >= 1066 -%}{{ product.featured_image | image_url: width: 1066 }} 1066w,{%- endif -%}
+                          {{ product.featured_image | image_url }} {{ product.featured_image.width }}w
+                        "
+                        src="{{ product.featured_image | image_url: width: product.featured_image.width }}"
+                        sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                        alt="{% if product.featured_image.alt == product.title %}{% if handleizedProductType == 'photography' %}Photography by Gray Malin of {{ product.title }}{% else %}{{ product.title }} by Gray Malin{% endif %}{% elsif product.featured_image.alt %}{{ product.featured_image.alt | escape }}{% endif %}"
+                        class="motion-reduce{% if section.settings.image_zoom %} zoom--enabled{% endif %}"
+                        loading="lazy"
+                        width="{{ product.featured_image.width }}"
+                        height="{{ product.featured_image.height }}"
+                        oncontextmenu="return false;"
+                      >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Other/additional product images -->
+          {%- for image in product.images -%}
+            {%- unless image.position == 1 -%}
+              <div class="other">
+                <div class="card card--standard card--media">
+                  <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
+                    <div class="card__media">
+                      <div class="media media--transparent">
+                        <img
+                          srcset="
+                            {%- if image.width >= 165 -%}{{ image | image_url: width: 165 }} 165w,{%- endif -%}
+                            {%- if image.width >= 360 -%}{{ image | image_url: width: 360 }} 360w,{%- endif -%}
+                            {%- if image.width >= 533 -%}{{ image | image_url: width: 533 }} 533w,{%- endif -%}
+                            {%- if image.width >= 720 -%}{{ image | image_url: width: 720 }} 720w,{%- endif -%}
+                            {%- if image.width >= 940 -%}{{ image | image_url: width: 940 }} 940w,{%- endif -%}
+                            {%- if image.width >= 1066 -%}{{ image | image_url: width: 1066 }} 1066w,{%- endif -%}
+                            {{ image | image_url }} {{ image.width }}w
+                          "
+                          src="{{ image | image_url: width: image.width }}"
+                          sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                          alt="{% if image.alt == product.title %}{% if handleizedProductType == 'photography' %}Photography by Gray Malin of {{ product.title }}{% else %}{{ product.title }} by Gray Malin{% endif %}{% elsif image.alt %}{{ image.alt | escape }}{% endif %}"
+                          class="motion-reduce{% if section.settings.image_zoom %} zoom--enabled{% endif %}"
+                          loading="lazy"
+                          width="{{ image.width }}"
+                          height="{{ image.height }}"
+                          oncontextmenu="return false;"
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            {%- endunless -%}
+          {%- endfor -%}
+
+        {%- else -%}
+
+          {%- assign limit = 1 -%}
+          {%- case arrangement -%}
+            {%- when 'default' -%}
+              {%- assign limit = 1 -%}
+            {%- when 'diptych' -%}
+              {%- assign limit = 2 -%}
+            {%- when 'triptych' -%}
+              {%- assign limit = 3 -%}
+          {%- endcase -%}
+
+          <!-- Main  slide -->
+          <div class="main-view slide-main" id="Slider-Gallery-{{ section.id }}{{ id_append }}">
+            <div class="card card--standard card--media">
+              <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
+                {%- if arrangement == 'default' -%}
+                  {%- for media in product.media limit: limit -%}
+                    {% case media.media_type %}
+                      {% when 'model' %}
+                        <div class="card__media__3d-model main_product_card_media 3d-model" data-alt="{{ image.alt }}">
+                          <div class="product-media-modal__model" data-media-id="{{ media.id }}">
+                            <product-model class="deferred-media media media--transparent">
+                              <button id="Deferred-Poster-Modal-{{ media.id }}" class="deferred-media__poster" type="button">
+                                {{ media | model_viewer_tag }}
+                                <span class="deferred-media__poster-button motion-reduce">{%- render 'icon-3d-model' -%}</span>
+                              </button>
+                              <template>
+                                {%- case media.media_type -%}
+                                {%- when 'external_video' -%}
+                                  {%- assign video_class = 'js-' | append: media.host -%}
+                                  {%- if media.host == 'youtube' -%}
+                                    {{ media | external_video_url: autoplay: true, loop: loop, playlist: media.external_id | external_video_tag: class: video_class, loading: "lazy" }}
+                                  {%- else -%}
+                                    {{ media | external_video_url: autoplay: true, loop: loop | external_video_tag: class: video_class, loading: "lazy" }}
+                                  {%- endif -%}
+                                {%- when 'video' -%}
+                                  {{ media | media_tag: image_size: "2048x", autoplay: true, loop: loop, controls: true, preload: "none" }}
+                                {%- when 'model' -%}
+                                  {{ media | media_tag: image_size: "2048x", toggleable: true }}
+                                {%- endcase -%}
+                              </template>
+                            </product-model>
+                            <button
+                              class="button button--full-width product__xr-button"
+                              type="button"
+                              aria-label="{{ 'products.product.xr_button_label' | t }}"
+                              data-shopify-xr
+                              data-shopify-model3d-id="{{ media.id }}"
+                              data-shopify-title="title"
+                              data-shopify-xr-hidden
+                              >
+                              {% render 'icon-3d-model' %}
+                              {{ 'products.product.xr_button' | t }}
+                            </button>
+                          </div>
+                        </div>
+                      {% else %}
+                        {% assign image = media %}
+                        <div class="card__media main_product_card_media" data-alt="{% if arrangement == 'default' %}{{ image.alt }}{% endif %}">
+                          <div class="media media--transparent media--hover-effect">
+                            <img
+                              srcset="
+                                {%- if image.width >= 165 -%}{{ image | image_url: width: 165 }} 165w,{%- endif -%}
+                                {%- if image.width >= 360 -%}{{ image | image_url: width: 360 }} 360w,{%- endif -%}
+                                {%- if image.width >= 533 -%}{{ image | image_url: width: 533 }} 533w,{%- endif -%}
+                                {%- if image.width >= 720 -%}{{ image | image_url: width: 720 }} 720w,{%- endif -%}
+                                {%- if image.width >= 940 -%}{{ image | image_url: width: 940 }} 940w,{%- endif -%}
+                                {%- if image.width >= 1066 -%}{{ image | image_url: width: 1066 }} 1066w,{%- endif -%}
+                                {{ image | image_url }} {{ image.width }}w
+                              "
+                              src="{{ image | image_url: width: image.width }}"
+                              sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130}}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                              alt="{% if image.alt == product.title %}{% if handleizedProductType == 'photography' %}Photography by Gray Malin of {{ product.title }}{% else %}{{ product.title }} by Gray Malin{% endif %}{% elsif image.alt %}{{ image.alt | escape }}{% endif %}"
+                              class="motion-reduce{% if section.settings.image_zoom %} zoom--enabled{% endif %}"
+                              loading="lazy"
+                              width="{{ image.width }}"
+                              height="{{ image.height }}"
+                              oncontextmenu="return false;"
+                            >
+                          </div>
+                        </div>                    
+                    {% endcase %}
+                  {%- endfor -%}
+
+                {%- else -%}
+                  {% for image in product.images limit: limit %}
+                    {% assign main_image = image %}
+                    <div class="card__media main_product_card_media" data-alt="{% if arrangement == 'default' %}{{ main_image.alt }}{% endif %}">
+                      <div class="media media--transparent media--hover-effect">
+                        {% if arrangement == 'default' %}
+                          <a
+                            class="zoom-wrap-anchor {% if is_vertical %}vertical-image{% endif %}"
+                            data-pswp-width="{% if is_vertical %}1000{% else %}2000{% endif%}"
+                            data-pswp-height="{% if is_vertical %}1500{% else %}1333{% endif%}"
+                            target="_blank"
+                            href="{{ main_image | image_url: width: main_image.width  }}"
+                            data-size="2048x2048"
+                            data-caption="{{ product.title }}"
+                          >
+                        {% endif %}
+                          <img
+                            srcset="
+                              {%- if main_image.width >= 165 -%}{{ main_image | image_url: width: 165 }} 165w,{%- endif -%}
+                              {%- if main_image.width >= 360 -%}{{ main_image | image_url: width: 360 }} 360w,{%- endif -%}
+                              {%- if main_image.width >= 533 -%}{{ main_image | image_url: width: 533 }} 533w,{%- endif -%}
+                              {%- if main_image.width >= 720 -%}{{ main_image | image_url: width: 720 }} 720w,{%- endif -%}
+                              {%- if main_image.width >= 940 -%}{{ main_image | image_url: width: 940 }} 940w,{%- endif -%}
+                              {%- if main_image.width >= 1066 -%}{{ main_image | image_url: width: 1066 }} 1066w,{%- endif -%}
+                              {{ main_image | image_url }} {{ image.width }}w
+                            "
+                            src="{{ main_image | image_url: width: main_image.width }}"
+                            sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130}}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                            alt="{% if image.alt == product.title %}{% if handleizedProductType == 'photography' %}Photography by Gray Malin of {{ product.title }}{% else %}{{ product.title }} by Gray Malin{% endif %}{% elsif image.alt %}{{ image.alt | escape }}{% endif %}"
+                            class="motion-reduce{% if section.settings.image_zoom %} zoom--enabled{% endif %}"
+                            loading="lazy"
+                            width="{{ main_image.width }}"
+                            height="{{ main_image.height }}"
+                            oncontextmenu="return false;"
+                          >
+                        {% if arrangement == 'default' %}</a>{% endif %}
+                      </div>
+                    </div>
+                  {% endfor %}
+                {%- endif -%}
+              </div>
+            </div>
+          </div>
+
+          {% assign image_url = 'mini-size-compare.jpg' | asset_url  %}
+          {% if is_vertical %}
+            {% assign image_url = 'mini-size-compare-ver.jpg' | asset_url  %}
+          {% endif %}
+          {% if limit == 2 %}
+            {% assign image_url = 'mini-size-compare.jpg' | asset_url  %}
+          {% endif %}
+          {% if limit == 3 %}
+            {% assign image_url = 'mini-size-compare.jpg' | asset_url  %}
+          {% endif %}
+
+          
+          <div class="other mini-composite" data-alt="mini_2">
+            <div class="card card--standard card--media">
+              <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
+                <div class="card__media additional__card_media">
+                  <div class="media media--transparent mini-size-compare {% if is_vertical and limit == 1 %}vertical{% endif %}">                        
+                    <img
+                      src="{{image_url}}"
+                      alt="mini_2"
+                      class="motion-reduce"
+                      loading="lazy"
+                      width="{{ image.width }}"
+                      height="{{ image.height }}"
+                    >           
+                    <div class="mini-image mini-image_{{ limit }}">
+                      {% for image in product.images limit: limit %}
+                        {% assign main_image = image %}
+                        <div class="size-compare-frame image_{{ forloop.index }}">
+                          <img src="{{ main_image | image_url : width: 400 }}">
+                        </div>
+                      {% endfor %}
+                    </div>  
+                    <div class="small-image small-image_{{ limit }}">
+                      {% for image in product.images limit: limit %}
+                        {% assign main_image = image %}
+                        <div class="size-compare-frame image_{{ forloop.index }}">
+                          <img src="{{ main_image | image_url : width: 400 }}">
+                        </div>
+                      {% endfor %}
+                    </div>           
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>          
+          
+          <!-- wall/table preview  slide -->
+          {%- unless product.tags contains 'Product | Limited' -%}
+            <div class="slide-wall-preview card card--standard card--media">
+              <div class="card card--standard card--media">
+                <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
+                  {%- for image in product.images limit: limit -%}
+                    <div class="card__media wall_table_preview" data-alt="{{ image.alt }}">
+                      <div class="media media--transparent media--hover-effect">
+                        <img
+                          srcset="
+                            {%- if image.width >= 165 -%}{{ image | image_url: width: 165 }} 165w,{%- endif -%}
+                            {%- if image.width >= 360 -%}{{ image | image_url: width: 360 }} 360w,{%- endif -%}
+                            {%- if image.width >= 533 -%}{{ image | image_url: width: 533 }} 533w,{%- endif -%}
+                            {%- if image.width >= 720 -%}{{ image | image_url: width: 720 }} 720w,{%- endif -%}
+                            {%- if image.width >= 940 -%}{{ image | image_url: width: 940 }} 940w,{%- endif -%}
+                            {%- if image.width >= 1066 -%}{{ image | image_url: width: 1066 }} 1066w,{%- endif -%}
+                            {{ image | image_url }} {{ image.width }}w
+                          "
+                          src="{{ image | image_url: width: image.width }}"
+                          sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                          alt="{% if image.alt == product.title %}{% if handleizedProductType == 'photography' %}Photography by Gray Malin of {{ product.title }}{% else %}{{ product.title }} by Gray Malin{% endif %}{% elsif image.alt %}{{ image.alt | escape }}{% endif %}"
+                          class="motion-reduce{% if section.settings.image_zoom %} zoom--enabled{% endif %}"
+                          loading="lazy"
+                          width="{{ image.width }}"
+                          height="{{ image.height }}"
+                          oncontextmenu="return false;"
+                        >
+                      </div>
+                    </div>
+                  {%- endfor -%}
+                </div>
+              </div>
+              <div class="table-legend">
+                <div class="table-legend-text">60" WIDE</div>
+              </div>
+            </div>
+          {%- endunless -%}
+
+          {% liquid
+            assign is_vertical = false
+            if product.metafields['Photography Data'].Orientation
+              if product.metafields['Photography Data'].Orientation == 'vertical'
+                assign is_vertical = true
+              endif
+            endif
+          %}
+
+          <!-- Other/additional product images -->
+          {% if limit > 1 %}
+            {% assign image = product.images | last %}
+              <div class="other" data-alt="{{ image.alt }}">
+                <div class="card card--standard card--media">
+                  <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
+                    <div class="card__media additional__card_media">
+                      <div class="media media--transparent">
+                        <img
+                          srcset="
+                            {%- if image.width >= 165 -%}{{ image | image_url: width: 1200 }} 165w,{%- endif -%}
+                            {%- if image.width >= 360 -%}{{ image | image_url: width: 720 }} 360w,{%- endif -%}
+                            {%- if image.width >= 533 -%}{{ image | image_url: width: 1060 }} 533w,{%- endif -%}
+                            {%- if image.width >= 720 -%}{{ image | image_url: width: 1440 }} 720w,{%- endif -%}
+                            {%- if image.width >= 940 -%}{{ image | image_url: width: 2000 }} 940w,{%- endif -%}
+                            {%- if image.width >= 1066 -%}{{ image | image_url: width: 2066 }} 1066w,{%- endif -%}
+                            {{ image | image_url }} {{ image.width }}w
+                          "
+                          src="{{ image | image_url: width: image.width }}"
+                          sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                          alt="{% if image.alt == product.title %}{% if handleizedProductType == 'photography' %}Photography by Gray Malin of {{ product.title }}{% else %}{{ product.title }} by Gray Malin{% endif %}{% elsif image.alt %}{{ image.alt | escape }}{% endif %}"
+                          class="motion-reduce{% if section.settings.image_zoom %} zoom--enabled{% endif %}"
+                          loading="lazy"
+                          width="{{ image.width }}"
+                          height="{{ image.height }}"
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>            
+          {% else %}
+            {%- for image in product.images offset: 1 -%}
+              <div class="other" data-alt="{{ image.alt }}">
+                <div class="card card--standard card--media">
+                  <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
+                    <div class="card__media additional__card_media">
+                      <div class="media media--transparent">
+                        <img
+                          srcset="
+                            {%- if image.width >= 165 -%}{{ image | image_url: width: 1200 }} 165w,{%- endif -%}
+                            {%- if image.width >= 360 -%}{{ image | image_url: width: 720 }} 360w,{%- endif -%}
+                            {%- if image.width >= 533 -%}{{ image | image_url: width: 1060 }} 533w,{%- endif -%}
+                            {%- if image.width >= 720 -%}{{ image | image_url: width: 1440 }} 720w,{%- endif -%}
+                            {%- if image.width >= 940 -%}{{ image | image_url: width: 2000 }} 940w,{%- endif -%}
+                            {%- if image.width >= 1066 -%}{{ image | image_url: width: 2066 }} 1066w,{%- endif -%}
+                            {{ image | image_url }} {{ image.width }}w
+                          "
+                          src="{{ image | image_url: width: image.width }}"
+                          sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                          alt="{% if image.alt == product.title %}{% if handleizedProductType == 'photography' %}Photography by Gray Malin of {{ product.title }}{% else %}{{ product.title }} by Gray Malin{% endif %}{% elsif image.alt %}{{ image.alt | escape }}{% endif %}"
+                          class="motion-reduce{% if section.settings.image_zoom %} zoom--enabled{% endif %}"
+                          loading="lazy"
+                          width="{{ image.width }}"
+                          height="{{ image.height }}"
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            {%- endfor -%}
+          {% endif %}
+
+        {%- endunless -%}
+      {%- endif -%}
+    {% endif %}
+  </div>
+
+  <!-- thumbnails -->
+  <div class="thumbnails-container">
+    <div class="main-thubnails pswp-thumbnails {% if is_clothing %}clothing{% endif %}">
+      {% if template.suffix == 'alternate' %}
+        {% if is_clothing %}
+            <!-- Main  thumbnail -->
+            <div class="slide-main">
+              <div class="card card--standard card--media">
+                <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
+                  <div class="card__media">
+                    <div class="media media--transparent media--hover-effect">
+                      <img
+                        srcset="
+                          {%- if product.featured_image.width >= 165 -%}{{ product.featured_image | image_url: width: 165 }} 165w,{%- endif -%}
+                          {%- if product.featured_image.width >= 360 -%}{{ product.featured_image | image_url: width: 360 }} 360w,{%- endif -%}
+                          {%- if product.featured_image.width >= 533 -%}{{ product.featured_image | image_url: width: 533 }} 533w,{%- endif -%}
+                          {%- if product.featured_image.width >= 720 -%}{{ product.featured_image | image_url: width: 720 }} 720w,{%- endif -%}
+                          {%- if product.featured_image.width >= 940 -%}{{ product.featured_image | image_url: width: 940 }} 940w,{%- endif -%}
+                          {%- if product.featured_image.width >= 1066 -%}{{ product.featured_image | image_url: width: 1066 }} 1066w,{%- endif -%}
+                          {{ product.featured_image | image_url }} {{ product.featured_image.width }}w
+                        "
+                        src="{{ product.featured_image | image_url: width: 533 }}"
+                        sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                        alt="{% if product.featured_image.alt == product.title %}{{ product.title }} by Gray Malin{% elsif product.featured_image.alt %}{{ product.featured_image.alt | escape }}{% endif %}"
+                        class="motion-reduce"
+                        loading="lazy"
+                        width="{{ product.featured_image.width }}"
+                        height="{{ product.featured_image.height }}"
+                        oncontextmenu="return false;"
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>        
+          {%- if product.images.size > 0 -%}
+            {%- for image in product.images -%}
+              {%- unless image.position == 1 -%}
+                <div class="slides-other">
+                  <div class="card card--standard card--media">
+                    <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
+                      <div class="card__media">
+                        <div class="media media--transparent">
+                          <img
+                            srcset="
+                              {%- if image.width >= 165 -%}{{ image | image_url: width: 165 }} 165w,{%- endif -%}
+                              {%- if image.width >= 360 -%}{{ image | image_url: width: 360 }} 360w,{%- endif -%}
+                              {%- if image.width >= 533 -%}{{ image | image_url: width: 533 }} 533w,{%- endif -%}
+                              {%- if image.width >= 720 -%}{{ image | image_url: width: 720 }} 720w,{%- endif -%}
+                              {%- if image.width >= 940 -%}{{ image | image_url: width: 940 }} 940w,{%- endif -%}
+                              {%- if image.width >= 1066 -%}{{ image | image_url: width: 1066 }} 1066w,{%- endif -%}
+                              {{ image | image_url }} {{ image.width }}w
+                            "
+                            src="{{ image | image_url: width: 533 }}"
+                            sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                            alt="{% if image.alt == product.title %}{% if handleizedProductType == 'photography' %}Photography by Gray Malin of {{ product.title }}{% else %}{{ product.title }} by Gray Malin{% endif %}{% elsif image.alt %}{{ image.alt | escape }}{% endif %}"
+                            class="motion-reduce"
+                            loading="lazy"
+                            width="{{ image.width }}"
+                            height="{{ image.height }}"
+                            oncontextmenu="return false;"
+                          >
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              {%- endunless -%}
+            {%- endfor -%}          
+          {%- endif -%}
+        {% else %}
+          {%- for image in product.selected_or_first_available_variant.metafields.custom.image_gallery.value -%}
+            <div class="slides-other">
+              <div class="card card--standard card--media">
+                <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
+                  <div class="card__media">
+                    <div class="media media--transparent">
+                      <img
+                        srcset="
+                          {%- if image.width >= 165 -%}{{ image | image_url: width: 165 }} 165w,{%- endif -%}
+                          {%- if image.width >= 360 -%}{{ image | image_url: width: 360 }} 360w,{%- endif -%}
+                          {%- if image.width >= 533 -%}{{ image | image_url: width: 533 }} 533w,{%- endif -%}
+                          {%- if image.width >= 720 -%}{{ image | image_url: width: 720 }} 720w,{%- endif -%}
+                          {%- if image.width >= 940 -%}{{ image | image_url: width: 940 }} 940w,{%- endif -%}
+                          {%- if image.width >= 1066 -%}{{ image | image_url: width: 1066 }} 1066w,{%- endif -%}
+                          {{ image | image_url }} {{ image.width }}w
+                        "
+                        src="{{ image | image_url: width: 533 }}"
+                        sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                        alt="{% if image.alt %}{{ image.alt | escape }}{% else %}{% if handleizedProductType == 'photography' %}Photography by Gray Malin of {{ product.title }}{% else %}{{ product.title }} by Gray Malin{% endif %}{% endif %}"
+                        class="motion-reduce"
+                        loading="lazy"
+                        width="{{ image.width }}"
+                        height="{{ image.height }}"
+                        oncontextmenu="return false;"
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        {% endif %}
+      {% else %}
+        {%- if product.images.size > 0 -%}
+          {%- unless is_framing -%}
+            <!-- Main  thumbnail -->
+            <div class="slide-main">
+              <div class="card card--standard card--media">
+                <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
+                  <div class="card__media">
+                    <div class="media media--transparent media--hover-effect">
+                      <img
+                        srcset="
+                          {%- if product.featured_image.width >= 165 -%}{{ product.featured_image | image_url: width: 165 }} 165w,{%- endif -%}
+                          {%- if product.featured_image.width >= 360 -%}{{ product.featured_image | image_url: width: 360 }} 360w,{%- endif -%}
+                          {%- if product.featured_image.width >= 533 -%}{{ product.featured_image | image_url: width: 533 }} 533w,{%- endif -%}
+                          {%- if product.featured_image.width >= 720 -%}{{ product.featured_image | image_url: width: 720 }} 720w,{%- endif -%}
+                          {%- if product.featured_image.width >= 940 -%}{{ product.featured_image | image_url: width: 940 }} 940w,{%- endif -%}
+                          {%- if product.featured_image.width >= 1066 -%}{{ product.featured_image | image_url: width: 1066 }} 1066w,{%- endif -%}
+                          {{ product.featured_image | image_url }} {{ product.featured_image.width }}w
+                        "
+                        src="{{ product.featured_image | image_url: width: 533 }}"
+                        sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                        alt="{% if product.featured_image.alt == product.title %}{% if handleizedProductType == 'photography' %}Photography by Gray Malin of {{ product.title }}{% else %}{{ product.title }} by Gray Malin{% endif %}{% elsif product.featured_image.alt %}{{ product.featured_image.alt | escape }}{% endif %}"
+                        class="motion-reduce"
+                        loading="lazy"
+                        width="{{ product.featured_image.width }}"
+                        height="{{ product.featured_image.height }}"
+                        oncontextmenu="return false;"
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Other/additional product images -->
+            {%- for image in product.images -%}
+              {%- unless image.position == 1 -%}
+                <div class="slides-other">
+                  <div class="card card--standard card--media">
+                    <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
+                      <div class="card__media">
+                        <div class="media media--transparent">
+                          <img
+                            srcset="
+                              {%- if image.width >= 165 -%}{{ image | image_url: width: 165 }} 165w,{%- endif -%}
+                              {%- if image.width >= 360 -%}{{ image | image_url: width: 360 }} 360w,{%- endif -%}
+                              {%- if image.width >= 533 -%}{{ image | image_url: width: 533 }} 533w,{%- endif -%}
+                              {%- if image.width >= 720 -%}{{ image | image_url: width: 720 }} 720w,{%- endif -%}
+                              {%- if image.width >= 940 -%}{{ image | image_url: width: 940 }} 940w,{%- endif -%}
+                              {%- if image.width >= 1066 -%}{{ image | image_url: width: 1066 }} 1066w,{%- endif -%}
+                              {{ image | image_url }} {{ image.width }}w
+                            "
+                            src="{{ image | image_url: width: 533 }}"
+                            sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                            alt="{% if image.alt == product.title %}{% if handleizedProductType == 'photography' %}Photography by Gray Malin of {{ product.title }}{% else %}{{ product.title }} by Gray Malin{% endif %}{% elsif image.alt %}{{ image.alt | escape }}{% endif %}"
+                            class="motion-reduce"
+                            loading="lazy"
+                            width="{{ image.width }}"
+                            height="{{ image.height }}"
+                            oncontextmenu="return false;"
+                          >
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              {%- endunless -%}
+            {%- endfor -%}
+
+          {%- else -%}
+            {%- assign limit = 1 -%}
+            {%- case arrangement -%}
+              {%- when 'default' -%}
+                {%- assign limit = 1 -%}
+              {%- when 'diptych' -%}
+                {%- assign limit = 2 -%}
+              {%- when 'triptych' -%}
+                {%- assign limit = 3 -%}
+            {%- endcase -%}
+
+            <!-- Main  thumbnail -->
+            <div class="slide-main">
+              <div class="card card--standard card--media">
+                <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
+                  {%- if arrangement == 'default' -%}
+                    {%- for media in product.media limit: limit -%}
+                      {% case media.media_type %}
+                        {% when 'model' %}
+                          {% assign image = media %}
+                          <div class="card__media" data-alt="{{ image.alt }}">
+                            <div class="media media--transparent media--hover-effect">
+                              {%- render 'icon-3d-model' -%}
+                              <img
+                                srcset="
+                                  {%- if image.width >= 165 -%}{{ image | image_url: width: 165 }} 165w,{%- endif -%}
+                                  {%- if image.width >= 360 -%}{{ image | image_url: width: 360 }} 360w,{%- endif -%}
+                                  {%- if image.width >= 533 -%}{{ image | image_url: width: 533 }} 533w,{%- endif -%}
+                                  {%- if image.width >= 720 -%}{{ image | image_url: width: 720 }} 720w,{%- endif -%}
+                                  {%- if image.width >= 940 -%}{{ image | image_url: width: 940 }} 940w,{%- endif -%}
+                                  {%- if image.width >= 1066 -%}{{ image | image_url: width: 1066 }} 1066w,{%- endif -%}
+                                  {{ image | image_url }} {{ image.width }}w
+                                "
+                                src="{{ image | image_url: width: 533 }}"
+                                sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                                alt="{% if image.alt == product.title %}{% if handleizedProductType == 'photography' %}Photography by Gray Malin of {{ product.title }}{% else %}{{ product.title }} by Gray Malin{% endif %}{% elsif image.alt %}{{ image.alt | escape }}{% endif %}"
+                                class="motion-reduce"
+                                loading="lazy"
+                                width="{{ image.width }}"
+                                height="{{ image.height }}"
+                                oncontextmenu="return false;"
+                              >
+                            </div>
+                          </div>
+                        {% else %}
+                          <div class="card__media" data-alt="{{ image.alt }}">
+                            <div class="media media--transparent media--hover-effect">
+                              <img
+                                srcset="
+                                  {%- if image.width >= 165 -%}{{ image | image_url: width: 165 }} 165w,{%- endif -%}
+                                  {%- if image.width >= 360 -%}{{ image | image_url: width: 360 }} 360w,{%- endif -%}
+                                  {%- if image.width >= 533 -%}{{ image | image_url: width: 533 }} 533w,{%- endif -%}
+                                  {%- if image.width >= 720 -%}{{ image | image_url: width: 720 }} 720w,{%- endif -%}
+                                  {%- if image.width >= 940 -%}{{ image | image_url: width: 940 }} 940w,{%- endif -%}
+                                  {%- if image.width >= 1066 -%}{{ image | image_url: width: 1066 }} 1066w,{%- endif -%}
+                                  {{ image | image_url }} {{ image.width }}w
+                                "
+                                src="{{ image | image_url: width: 533 }}"
+                                sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                                alt="{% if image.alt == product.title %}{% if handleizedProductType == 'photography' %}Photography by Gray Malin of {{ product.title }}{% else %}{{ product.title }} by Gray Malin{% endif %}{% elsif image.alt %}{{ image.alt | escape }}{% endif %}"
+                                class="motion-reduce"
+                                loading="lazy"
+                                width="{{ image.width }}"
+                                height="{{ image.height }}"
+                                oncontextmenu="return false;"
+                              >
+                            </div>
+                          </div>                        
+                      {% endcase %}
+                    {%- endfor -%}
+                  {%- else -%}
+                    {% for image in product.images limit: limit %}
+                      {% assign main_image = image %}
+                      <div class="card__media" data-alt="{{ main_image.alt }}">
+                        <div class="media media--transparent media--hover-effect">
+                          <img
+                            srcset="
+                              {%- if main_image.width >= 165 -%}{{ main_image | image_url: width: 165 }} 165w,{%- endif -%}
+                              {%- if main_image.width >= 360 -%}{{ main_image | image_url: width: 360 }} 360w,{%- endif -%}
+                              {%- if main_image.width >= 533 -%}{{ main_image | image_url: width: 533 }} 533w,{%- endif -%}
+                              {%- if main_image.width >= 720 -%}{{ main_image | image_url: width: 720 }} 720w,{%- endif -%}
+                              {%- if main_image.width >= 940 -%}{{ main_image | image_url: width: 940 }} 940w,{%- endif -%}
+                              {%- if main_image.width >= 1066 -%}{{ main_image | image_url: width: 1066 }} 1066w,{%- endif -%}
+                              {{ main_image | image_url }} {{ main_image.width }}w
+                            "
+                            src="{{ main_image | image_url: width: 533 }}"
+                            sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                            alt="{% if main_image.alt == product.title %}{% if handleizedProductType == 'photography' %}Photography by Gray Malin of {{ product.title }}{% else %}{{ product.title }} by Gray Malin{% endif %}{% elsif image.alt %}{{ image.alt | escape }}{% endif %}"
+                            class="motion-reduce"
+                            loading="lazy"
+                            width="{{ main_image.width }}"
+                            height="{{ main_image.height }}"
+                            oncontextmenu="return false;"
+                          >
+                        </div>
+                      </div>
+                    {%- endfor -%}
+                  {%- endif -%}
+
+                </div>
+              </div>
+            </div>
+            
+            {% assign image_url = 'mini-size-compare.jpg' | asset_url  %}
+            {% if is_vertical %}
+              {% assign image_url = 'mini-size-compare-ver.jpg' | asset_url  %}
+            {% endif %}
+            {% if limit == 2 %}
+              {% assign image_url = 'mini-size-compare.jpg' | asset_url  %}
+            {% endif %}
+            {% if limit == 3 %}
+              {% assign image_url = 'mini-size-compare.jpg' | asset_url  %}
+            {% endif %}
+            
+            <div class="slides-other mini-composite" data-alt="mini_2">
+              <div class="card card--standard card--media">
+                <div class="card__inner color-background-1 gradient ">
+                  <div class="card__media">
+                    <div class="media media--transparent size-compare-wrap">
+
+                      <div class="mini-size-compare {% if is_vertical and limit == 1 %}vertical{% endif %}"> 
+                        <img
+                          src="{{image_url}}"
+                          alt="mini_2"
+                          class="motion-reduce"
+                          loading="lazy"
+                          width="{{ image.width }}"
+                          height="{{ image.height }}"
+                        >           
+                        <div class="mini-image mini-image_{{ limit }}">
+                          {% for image in product.images limit: limit %}
+                            {% assign main_image = image %}
+                            <div class="size-compare-frame image_{{ forloop.index }}">
+                              <img src="{{ main_image | image_url : width: 400 }}">
+                            </div>
+                          {% endfor %}
+                        </div>
+
+                        <div class="small-image small-image_{{ limit }}">
+                          {% for image in product.images limit: limit %}
+                            {% assign main_image = image %}
+                            <div class="size-compare-frame image_{{ forloop.index }}">
+                              <img src="{{ main_image | image_url : width: 400 }}">
+                            </div>
+                          {% endfor %}
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- wall/table preview  thumbnail -->
+            {%- unless product.tags contains 'Product | Limited' -%}
+              <div class="slide-wall-preview">
+                <div class="wall-images">
+                  <div class="card card--standard card--media">
+                    <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
+                      {% for image in product.images limit: limit %}
+                        {% assign main_image = image %}
+                        <div class="card__media" data-alt="{{ main_image.alt }}">
+                          <div class="media media--transparent media--hover-effect">
+                            <img
+                              srcset="
+                                {%- if main_image.width >= 165 -%}{{ main_image | image_url: width: 165 }} 165w,{%- endif -%}
+                                {%- if main_image.width >= 360 -%}{{ main_image | image_url: width: 360 }} 360w,{%- endif -%}
+                                {%- if main_image.width >= 533 -%}{{ main_image | image_url: width: 533 }} 533w,{%- endif -%}
+                                {%- if main_image.width >= 720 -%}{{ main_image | image_url: width: 720 }} 720w,{%- endif -%}
+                                {%- if main_image.width >= 940 -%}{{ main_image | image_url: width: 940 }} 940w,{%- endif -%}
+                                {%- if main_image.width >= 1066 -%}{{ main_image | image_url: width: 1066 }} 1066w,{%- endif -%}
+                                {{ main_image | image_url }} {{ image.width }}w
+                              "
+                              src="{{ main_image | image_url: width: 533 }}"
+                              sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                              alt="{% if main_image.alt == product.title %}{% if handleizedProductType == 'photography' %}Photography by Gray Malin of {{ product.title }}{% else %}{{ product.title }} by Gray Malin{% endif %}{% elsif image.alt %}{{ image.alt | escape }}{% endif %}"
+                              class="motion-reduce"
+                              loading="lazy"
+                              width="{{ main_image.width }}"
+                              height="{{ main_image.height }}"
+                              oncontextmenu="return false;"
+                            >
+                          </div>
+                        </div>
+                      {% endfor %}
+                    </div>
+                  </div>
+                </div>
+                <div class="table-legend">
+                  <div class="table-legend-text">60" WIDE</div>
+                </div>
+              </div>
+            {%- endunless -%}
+
+            <!-- Other/additional product images -->
+            {% if limit > 1 %}
+              {% assign image = product.images | last %}
+              <div class="slides-other" data-alt="{{ image.alt }}">
+                <div class="card card--standard card--media">
+                  <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
+                    <div class="card__media">
+                      <div class="media media--transparent">
+                        <img
+                          srcset="
+                            {%- if image.width >= 165 -%}{{ image | image_url: width: 165 }} 165w,{%- endif -%}
+                            {%- if image.width >= 360 -%}{{ image | image_url: width: 360 }} 360w,{%- endif -%}
+                            {%- if image.width >= 533 -%}{{ image | image_url: width: 533 }} 533w,{%- endif -%}
+                            {%- if image.width >= 720 -%}{{ image | image_url: width: 720 }} 720w,{%- endif -%}
+                            {%- if image.width >= 940 -%}{{ image | image_url: width: 940 }} 940w,{%- endif -%}
+                            {%- if image.width >= 1066 -%}{{ image | image_url: width: 1066 }} 1066w,{%- endif -%}
+                            {{ image | image_url }} {{ image.width }}w
+                          "
+                          src="{{ image | image_url: width: image.width }}"
+                          sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                          alt="{% if image.alt == product.title %}{% if handleizedProductType == 'photography' %}Photography by Gray Malin of {{ product.title }}{% else %}{{ product.title }} by Gray Malin{% endif %}{% elsif image.alt %}{{ image.alt | escape }}{% endif %}"
+                          class="motion-reduce" 
+                          loading="lazy"
+                          width="{{ image.width }}"
+                          height="{{ image.height }}"
+                          oncontextmenu="return false;"
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            {% else %}
+              {%- for image in product.images offset: 1 -%}
+                <div class="slides-other" data-alt="{{ image.alt }}">
+                  <div class="card card--standard card--media">
+                    <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
+                      <div class="card__media">
+                        <div class="media media--transparent">
+                          <img
+                            srcset="
+                              {%- if image.width >= 165 -%}{{ image | image_url: width: 165 }} 165w,{%- endif -%}
+                              {%- if image.width >= 360 -%}{{ image | image_url: width: 360 }} 360w,{%- endif -%}
+                              {%- if image.width >= 533 -%}{{ image | image_url: width: 533 }} 533w,{%- endif -%}
+                              {%- if image.width >= 720 -%}{{ image | image_url: width: 720 }} 720w,{%- endif -%}
+                              {%- if image.width >= 940 -%}{{ image | image_url: width: 940 }} 940w,{%- endif -%}
+                              {%- if image.width >= 1066 -%}{{ image | image_url: width: 1066 }} 1066w,{%- endif -%}
+                              {{ image | image_url }} {{ image.width }}w
+                            "
+                            src="{{ image | image_url: width: image.width }}"
+                            sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                            alt="{% if image.alt == product.title %}{% if handleizedProductType == 'photography' %}Photography by Gray Malin of {{ product.title }}{% else %}{{ product.title }} by Gray Malin{% endif %}{% elsif image.alt %}{{ image.alt | escape }}{% endif %}"
+                            class="motion-reduce" 
+                            loading="lazy"
+                            width="{{ image.width }}"
+                            height="{{ image.height }}"
+                            oncontextmenu="return false;"
+                          >
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              {%- endfor -%}
+            {% endif %}
+
+          {%- endunless -%}
+        {%- endif -%}
+      {% endif %}
+    </div>
+    {% comment %} <button
+      type="button"
+      class="slider-button custom-slider-nav slider-button--prev"
+      name="previous"
+      aria-label="{{ 'general.slider.previous_slide' | t }}"
+    >
+      {% render 'icon-caret' %}
+    </button>
+    <button
+      type="button"
+      class="slider-button custom-slider-nav slider-button--next"
+      name="next"
+      aria-label="{{ 'general.slider.next_slide' | t }}"
+    >
+      {% render 'icon-caret' %}
+    </button> {% endcomment %}
+  </div>
+
+  <a class="product-image-zoom-button" id="zoom-button" href="">
+    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 13 13" fill="none">
+      <path d="M0.847656 5.70312C0.847656 5.04688 0.970703 4.43164 1.2168 3.85742C1.4668 3.2793 1.81055 2.77148 2.24805 2.33398C2.68555 1.89258 3.19141 1.54883 3.76562 1.30273C4.34375 1.05664 4.96094 0.933594 5.61719 0.933594C6.27734 0.933594 6.89453 1.05664 7.46875 1.30273C8.04688 1.54883 8.55469 1.89258 8.99219 2.33398C9.42969 2.77148 9.77148 3.2793 10.0176 3.85742C10.2676 4.43164 10.3926 5.04688 10.3926 5.70312C10.3926 6.21875 10.3125 6.70898 10.1523 7.17383C9.99609 7.63867 9.7793 8.0625 9.50195 8.44531L12.1738 11.1289C12.2559 11.207 12.3164 11.2988 12.3555 11.4043C12.3984 11.5098 12.4199 11.6211 12.4199 11.7383C12.4199 11.9023 12.3828 12.0508 12.3086 12.1836C12.2344 12.3164 12.1328 12.4199 12.0039 12.4941C11.875 12.5723 11.7266 12.6113 11.5586 12.6113C11.4414 12.6113 11.3281 12.5898 11.2188 12.5469C11.1133 12.5078 11.0176 12.4453 10.9316 12.3594L8.24219 9.66992C7.86719 9.91992 7.45703 10.1172 7.01172 10.2617C6.57031 10.4023 6.10547 10.4727 5.61719 10.4727C4.96094 10.4727 4.34375 10.3496 3.76562 10.1035C3.19141 9.85742 2.68555 9.51562 2.24805 9.07812C1.81055 8.64062 1.4668 8.13477 1.2168 7.56055C0.970703 6.98242 0.847656 6.36328 0.847656 5.70312ZM2.0957 5.70312C2.0957 6.19141 2.18555 6.64844 2.36523 7.07422C2.54883 7.5 2.80273 7.875 3.12695 8.19922C3.45117 8.51953 3.82617 8.77148 4.25195 8.95508C4.67773 9.13867 5.13281 9.23047 5.61719 9.23047C6.10547 9.23047 6.5625 9.13867 6.98828 8.95508C7.41406 8.77148 7.78711 8.51953 8.10742 8.19922C8.43164 7.875 8.68555 7.5 8.86914 7.07422C9.05273 6.64844 9.14453 6.19141 9.14453 5.70312C9.14453 5.21875 9.05273 4.76367 8.86914 4.33789C8.68555 3.91211 8.43164 3.53711 8.10742 3.21289C7.78711 2.88867 7.41406 2.63672 6.98828 2.45703C6.5625 2.27344 6.10547 2.18164 5.61719 2.18164C5.13281 2.18164 4.67773 2.27344 4.25195 2.45703C3.82617 2.63672 3.45117 2.88867 3.12695 3.21289C2.80273 3.53711 2.54883 3.91211 2.36523 4.33789C2.18555 4.76367 2.0957 5.21875 2.0957 5.70312ZM3.64844 5.70312C3.64844 5.57422 3.69336 5.46484 3.7832 5.375C3.87305 5.28516 3.98047 5.24023 4.10547 5.24023H5.16016V4.19141C5.16016 4.0625 5.20508 3.95312 5.29492 3.86328C5.38477 3.77344 5.49219 3.72852 5.61719 3.72852C5.74609 3.72852 5.85547 3.77344 5.94531 3.86328C6.03516 3.95312 6.08008 4.0625 6.08008 4.19141V5.24023H7.12891C7.25781 5.24023 7.36523 5.28516 7.45117 5.375C7.54102 5.46484 7.58594 5.57422 7.58594 5.70312C7.58594 5.83203 7.54102 5.94141 7.45117 6.03125C7.36523 6.11719 7.25781 6.16016 7.12891 6.16016H6.08008V7.20898C6.08008 7.33789 6.03516 7.44727 5.94531 7.53711C5.85547 7.62695 5.74609 7.67188 5.61719 7.67188C5.49219 7.67188 5.38477 7.62695 5.29492 7.53711C5.20508 7.44727 5.16016 7.33789 5.16016 7.20898V6.16016H4.10547C3.98047 6.16016 3.87305 6.11719 3.7832 6.03125C3.69336 5.94141 3.64844 5.83203 3.64844 5.70312Z" fill="#3E4856"/>
+    </svg>
+    Click to Zoom
+  </a> 
+
+</media-gallery>

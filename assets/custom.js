@@ -55,6 +55,27 @@ if (isActualMobileTouchDevice()) {
   $('body').removeClass('is-mobile-touch-device')
 }
 
+document.addEventListener("DOMContentLoaded", function () {
+  const popup = document.getElementById("ar-popup");
+  const trigger = document.getElementById("ar-popup-trigger");
+
+  if (!popup || !trigger) return;
+
+  // Toggle show class when trigger is clicked
+  trigger.addEventListener("click", function (e) {
+    e.stopPropagation(); // prevent the document click handler from firing
+    popup.classList.toggle("show");
+  });
+
+  // Close popup when clicking outside
+  document.addEventListener("click", function (e) {
+    // If the click is not inside the popup or the trigger
+    if (!popup.contains(e.target) && !trigger.contains(e.target)) {
+      popup.classList.remove("show");
+    }
+  });
+});
+
 (function($) {
   $( document ).ready(function() {
 
