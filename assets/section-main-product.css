@@ -1936,6 +1936,18 @@ fieldset.product-form__input .custom-option-label {
   font-weight: 400;
 }
 
+.custom-select-dropdown-header .option-dimensions .print-size {
+  display: none;
+}
+
+.custom-select-dropdown-header .option-dimensions.show-print-size .print-size {
+  display: inline!important;
+}
+
+.custom-select-dropdown-header .option-dimensions.show-print-size .frame-size {
+  display: none!important;
+}
+
 .custom-select-dropdown-header .icon-arrow-down {
   transform: rotate(90deg);
 }
