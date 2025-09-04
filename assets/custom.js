@@ -299,49 +299,49 @@
           slidesToScroll: 1,
           arrows: true,
           fade: false,
-          asNavFor: '.pswp-thumbnails',
           dots: true,
-          infinite: false,
-          responsive: [
-            {
-              breakpoint: 767,
-              settings: {
-                slidesToShow: 1,
-                dots: true,
-                arrows: false
-              }
-            }
-          ]
+          infinite: false
         });
         window.oldFrameStyle = '';
-        var main_gallery_slides = [];
-        if(main_gallery.length > 0){
-          main_gallery.slick('getSlick').$slides.each(function(index, slide) {
-            main_gallery_slides.push(slide.innerHTML);
-          })
-        }
-        window.mainGallerySlides = main_gallery_slides;
         //Product page main slider thumbnails
         var thumbnail_gallery = $('.pswp-thumbnails').slick({
           slidesToShow: 7,
           slidesToScroll: 1,
-          asNavFor: '.pswp-gallery',
           dots: false,
           arrows: false,
-          // centerMode : true,
-          infinite: false,
+          centerMode : true,
+          //infinite: false,
           prevArrow: $('.custom-slider-nav.slider-button--prev'),
           nextArrow: $('.custom-slider-nav.slider-button--next'),
-          focusOnSelect : true,
+          focusOnSelect : true
         });
-        
-        var thumbnail_gallery_slides = [];
-        if(thumbnail_gallery.length > 0){
-          thumbnail_gallery.slick('getSlick').$slides.each(function(index, slide) {
-            thumbnail_gallery_slides.push(slide);
-          })
-          window.thumbnailGallerySlides = thumbnail_gallery_slides;
+
+        // When the PDP loads initially is the Mini option already selected?
+        const hasMini = $('.pdp-carousel-wrap').hasClass('is-mini');
+
+        function isMiniMarked(el) {
+          return el.classList.contains('mini-composite') || !!el.querySelector('.mini-composite');
         }
+        function isSlideMain(el) {
+          return el.classList.contains('slide-main') || !!el.querySelector('.slide-main');
+        }
+
+        // Keep rule:
+        // - Mini mode: keep slides that are mini-marked OR slide-main
+        // - Non-mini:  keep slides that are NOT mini-marked OR slide-main (so slide-main is never filtered out)
+        function keepFn(el) {
+          return hasMini
+            ? (isMiniMarked(el) || isSlideMain(el))
+            : (!isMiniMarked(el) || isSlideMain(el));
+        }
+
+        // Start the PDP with the correct images filtered in the carousels based on whether selected variant is Mini or not.
+        [main_gallery, thumbnail_gallery].forEach(($g) => {
+          $g.slick('slickUnfilter');
+          $g.slick('slickFilter', function (i, el) { return keepFn(el); });
+        });
+
+        $('.pdp-carousel-wrap').removeClass('loading');
 
         if (window.matchMedia("(max-width: 767px)").matches) {
           $('.pswp-thumbnails').slick('unslick');
@@ -384,8 +384,8 @@
           asNavFor: '.custom-cart-gallery',
           dots: false,
           arrows: false,
-          // centerMode : true,
-          infinite: false,
+          centerMode : true,
+          //infinite: false,
           prevArrow: $('.custom-slider-nav.slider-button--prev'),
           nextArrow: $('.custom-slider-nav.slider-button--next'),
           focusOnSelect : true,
@@ -619,14 +619,15 @@
     });
 
     $(document).on('change', '#anti-glare-cart-drawer', function() {
-        
+
         $(this).closest('.drawer__upsell-main').find('.js-cb-framing-swatch-container label').removeClass('pseudo-checked-swatch');
 
-        if (this.checked) {
+        if (!this.checked) {
             $('#anti-glare-cart-drawer').attr('checked', "true");
             $('#anti-glare-cart-drawer').prop('checked', true);
 
             let selectedFramingSwatch = $(this).closest('.drawer__upsell-main').find('input[type="radio"][name="Framing"]:checked').length ? $(this).closest('.drawer__upsell-main').find('input[type="radio"][name="Framing"]:checked') : $(this).closest('.drawer__upsell-main').find('input[type="radio"][name="Frame Color"]:checked');
+            console.log(selectedFramingSwatch);
             if (selectedFramingSwatch.length === 1) {
                 let framingContainer = $(selectedFramingSwatch).parents('.js-cb-framing-swatch-container');
 
@@ -640,6 +641,7 @@
 
                         $(antiGlareFramingContainer).find('label').click();
                         $(framingContainer).find('label').addClass('pseudo-checked-swatch');
+                        
                     }
                 }
             }
@@ -647,6 +649,7 @@
             document.getElementById(`anti-glare-cart-drawer`).removeAttribute('checked');
             $('#anti-glare-cart-drawer').removeAttr('checked');
             $('#anti-glare-cart-drawer').prop('checked', false);
+
 
             let selectedFramingSwatch = $(this).closest('.drawer__upsell-main').find('input[type="radio"][name="Framing"]:checked').length ? $(this).closest('.drawer__upsell-main').find('input[type="radio"][name="Framing"]:checked') : $(this).closest('.drawer__upsell-main').find('input[type="radio"][name="Frame Color"]:checked');
             if (selectedFramingSwatch.length === 1) {
@@ -723,7 +726,7 @@
               }
           }
       }
-  });
+    });
 
     // $('header-menu details').on('mouseover', function() {
     //   console.log('content')
