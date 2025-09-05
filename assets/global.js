@@ -1023,7 +1023,6 @@ class VariantSelects extends HTMLElement {
     const selector_footer_drawer = this.querySelector('.upsell-variant-options .selection-footer .edition-note');
     const editionPrintWrap = this.querySelector('.selection-footer .edition-print');
     const editionPrintWrapDrawer = this.querySelector('.upsell-variant-options .selection-footer .edition-print');
-    const hiddenArFeatures = document.querySelectorAll('.hide-until-3-options-selected');
 
     sizeOptions.forEach(option => {
       option.addEventListener('click', function () {
@@ -1037,6 +1036,8 @@ class VariantSelects extends HTMLElement {
         const currentSection = this.dataset.section;
         const addToCartButtonText = addToCartButton.querySelector('.button-text');
 
+        showARElements();
+
         // if(currentSection == 'cart-drawer'){
         //   selector_footer_drawer.innerHTML = '';
         //   editionPrintWrapDrawer.style.display = 'none';
@@ -1044,10 +1045,6 @@ class VariantSelects extends HTMLElement {
         //   selector_footer.innerHTML = '';
         //   editionPrintWrap.style.display = 'none';
         // }
-
-        hiddenArFeatures.forEach(el => {
-          el.classList.remove('hide');
-        })
 
         if(valueType == 'print-size') {
           dropdown_header.forEach(header => {
@@ -1193,37 +1190,37 @@ class VariantSelects extends HTMLElement {
       });
 
       sizeOptions.forEach(option => {
-          var input = option.querySelector('input');  
-          if (option.dataset.valueHandle != "Mini") { 
-            if(input){
-              if(input.checked) input.checked = false;
-              input.classList.add('disabled');
-              
-            } 
-            input.parentElement.classList.add('disabled');
-          } else {
-            if(input && !input.checked) {
-              input.checked = true;
-              input.classList.remove('disabled');
-              input.parentElement.classList.remove('disabled');
-              
-              const dropdown_header = document.querySelectorAll('.custom-select-dropdown-header');
-              const valueName = option.getAttribute('data-value-handle');
-              const valueSize = option.getAttribute('data-value-size');
-              
-              dropdown_header.forEach(header => {
-                const selectHeaderText = header.querySelector('.select-header-text');
-                if(selectHeaderText && valueName && valueSize) {
-                  selectHeaderText.innerHTML = `${valueName}<span class="option-dimensions">${valueSize}</span>`;
-                }
-              });
-              
-              input.dispatchEvent(new Event('change', { bubbles: true }));
-              
-              option.click();
-            }
+        var input = option.querySelector('input');  
+        if (option.dataset.valueHandle != "Mini") { 
+          if(input){
+            if(input.checked) input.checked = false;
+            input.classList.add('disabled');
+            
+          } 
+          input.parentElement.classList.add('disabled');
+        } else {
+          if(input && !input.checked) {
+            input.checked = true;
+            input.classList.remove('disabled');
+            input.parentElement.classList.remove('disabled');
+            
+            const dropdown_header = document.querySelectorAll('.custom-select-dropdown-header');
+            const valueName = option.getAttribute('data-value-handle');
+            const valueSize = option.getAttribute('data-value-size');
+            
+            dropdown_header.forEach(header => {
+              const selectHeaderText = header.querySelector('.select-header-text');
+              if(selectHeaderText && valueName && valueSize) {
+                selectHeaderText.innerHTML = `${valueName}<span class="option-dimensions">${valueSize}</span>`;
+              }
+            });
+            
+            input.dispatchEvent(new Event('change', { bubbles: true }));
+            
+            option.click();
           }
-        });
+        }
+      });
       
       if(onlyPA) onlyPA.classList.remove('show');
     }
@@ -2340,3 +2337,30 @@ class ProductRecommendations extends HTMLElement {
   }
 }
 customElements.define('product-recommendations', ProductRecommendations);
+
+// Function to show the hidden AR elements
+function showARElements(){
+  const hiddenArFeatures = document.querySelectorAll('.hide-until-3-options-selected');
+  hiddenArFeatures.forEach(el => {
+    el.classList.remove('hide');
+  });
+}
+
+// The Size option selector is set to 'Select Size' (a size has yet to be explicitly clicked)
+function isSelectSize() {
+  const el = document.querySelector(
+    ".product__info-wrapper .custom-select-dropdown-header .select-header-text"
+  );
+  
+  if (!el) {
+    console.warn("Element not found in DOM.");
+    return false;
+  }
+  return el.textContent.trim() === "Select Size";
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  if (!isSelectSize()) {
+    showARElements();
+  }
+})

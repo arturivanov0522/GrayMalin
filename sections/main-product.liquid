@@ -1262,23 +1262,9 @@
                   <!-- Show your AR / View in Room button -->
                   {% comment %}
                     This is the real button that triggers AR experience on mobile
-                    The 'data-shopify-model3d-id' is dynamically updated via JS in global.js onVariantChange -> findARFileByHandle().
-                    This JS mentioned above loads the correct AR file to the button correlating to the current variant selected.
+                    The <model-viewer></model-viewer> is dynamically updated via JS in global.js onVariantChange -> updateModelViewerForHandle().
+                    This JS mentioned above loads the correct AR file to the <model-viewer></model-viewer> correlating to the current variant selected.
                   {% endcomment %}
-                  {% comment %} <button
-                    id="ar-experience-trigger"
-                    class="button product__xr-button button button--full-width button--primary hide-until-3-options-selected hide"
-                    data-shopify-xr
-                    data-shopify-model3d-id="{{ first_ar_file.id }}"
-                    data-shopify-title="{{ product.title | escape }}"
-                    data-shopify-xr-hidden
-                    aria-label="{{ 'products.product.ar_button' | t }}"
-                  >
-                    {%- render 'icon-3d-model' -%}
-                    {{ 'products.product.ar_button' | t }}
-                  </button> {% endcomment %}
-
-
                   <button
                     id="ar-experience-trigger"
                     class="button product__xr-button button--full-width button--primary hide-until-3-options-selected hide"
@@ -1344,13 +1330,17 @@
                   {% comment %}
                     This is the fake 'View in you space' button for desktop
                     This button triggers the desktop modal instructing the user to use a mobile device to experience the AR feature
-                    This has to be a <div> and not a <button> because we're in the product form. ADA attributes must be present on the element.
                   {% endcomment %}
                   <div class="hide-until-3-options-selected hide">
-                    <div role="button" tabindex="0" id="ar-popup-trigger" aria-haspopup="dialog" aria-expanded="false" class="product__xr-button-desktop button button--full-width button--primary">
+                    <button
+                      id="ar-popup-trigger"
+                      aria-haspopup="dialog"
+                      aria-expanded="false"
+                      class="product__xr-button-desktop button button--full-width button--primary"
+                    >
                       {%- render 'icon-3d-model' -%}
                       {{ 'products.product.ar_button' | t }}
-                    </div>
+                    </button>
                   </div>
                 {% endif %}
                 {% comment %}
