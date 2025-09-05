@@ -1,79 +1,335 @@
-function isActualMobileTouchDevice() {
-  const nav = typeof navigator !== 'undefined' ? navigator : {};
-  const ua = (nav.userAgent || '').toLowerCase();
+// function isARCapableMobile() {
+//   const nav = typeof navigator !== 'undefined' ? navigator : {};
+//   const ua = nav.userAgent || '';
+//   const uaLower = ua.toLowerCase();
 
-  // 1) Touch capability (must be true)
+//   // Touch-first gate to avoid desktop touch hardware
+//   const hasTouch =
+//     (typeof nav.maxTouchPoints === 'number' && nav.maxTouchPoints > 0) ||
+//     (typeof window !== 'undefined' &&
+//       window.matchMedia &&
+//       window.matchMedia('(any-pointer: coarse)').matches);
+//   if (!hasTouch) return false;
+
+//   // ---------- iOS / iPadOS (Quick Look) ----------
+//   const isIPhone = /iPhone|iPod/i.test(ua);
+//   const isIPadUA = /iPad/i.test(ua);
+
+//   // iPadOS often reports Macintosh + touch
+//   const isIPadPlatform =
+//     ((nav.platform === 'MacIntel') || /Macintosh/i.test(ua)) &&
+//     typeof nav.maxTouchPoints === 'number' &&
+//     nav.maxTouchPoints > 1;
+
+//   const isIOSorIPadOS = isIPhone || isIPadUA || isIPadPlatform;
+
+//   // Get iOS major version if present; assume >= 12 when unknown but on iOS/iPadOS
+//   let iOSMajor = null;
+//   const m = ua.match(/OS (\d+)[._](\d+)?/i);
+//   if (m) iOSMajor = parseInt(m[1], 10);
+
+//   // Optional hint: rel="ar" support — don't *require* it
+//   let relArHint = false;
+//   try {
+//     const a = document.createElement('a');
+//     relArHint = !!(a.relList && a.relList.supports && a.relList.supports('ar'));
+//   } catch (_) {}
+
+//   const iOSCapable =
+//     isIOSorIPadOS &&
+//     // Prefer version check; if unknown (e.g., masked UA), fall back to hint or assume true.
+//     ( (iOSMajor ? iOSMajor >= 12 : true) || relArHint );
+
+//   // ---------- Android (Scene Viewer) ----------
+//   const isAndroid = /Android/i.test(ua) && !/cros/i.test(uaLower);
+//   const isChrome = /Chrome\/\d+/i.test(ua) && !/EdgA|OPR/i.test(ua);
+//   const isWebView = /\bwv\b/.test(uaLower) || /Version\/\d+\.\d+/i.test(ua); // Android WebView patterns
+//   // Chrome 70+ is a safe baseline for Scene Viewer
+//   let chromeMajor = null;
+//   const cm = ua.match(/Chrome\/(\d+)/i);
+//   if (cm) chromeMajor = parseInt(cm[1], 10);
+
+//   const androidCapable = isAndroid && isChrome && !isWebView && (chromeMajor ? chromeMajor >= 70 : true);
+
+//   return iOSCapable || androidCapable;
+// }
+
+// // ---- your original usage, now with the fixed detector ----
+// if (!isARCapableMobile()) {
+//   $('body').addClass('is-mobile-touch-device');
+//   $('.product__info-container').on('click', '.product__xr-button', function () {
+//     $('.main-product-gallery .product__xr-button').trigger('click');
+//   });
+// } else {
+//   $('body').removeClass('is-mobile-touch-device');
+// }
+
+
+
+
+
+
+
+
+// function isActualMobileTouchDevice() {
+//   const nav = typeof navigator !== 'undefined' ? navigator : {};
+//   const ua = (nav.userAgent || '').toLowerCase();
+
+//   // 1) Touch capability (must be true)
+//   const hasTouch =
+//     (typeof nav.maxTouchPoints === 'number' && nav.maxTouchPoints > 0) ||
+//     (typeof window !== 'undefined' &&
+//       window.matchMedia &&
+//       window.matchMedia('(any-pointer: coarse)').matches);
+
+//   if (!hasTouch) return false;
+
+//   // 2) Prefer User-Agent Client Hints when available (Chrome/Edge)
+//   //    This flag is set on mobile form-factors (e.g., Android phones).
+//   if (nav.userAgentData && typeof nav.userAgentData.mobile === 'boolean') {
+//     // ChromeOS reports mobile=false on tablets/convertibles; that’s fine.
+//     if (nav.userAgentData.mobile) return true;
+//     // If UA-CH says "not mobile", continue to OS heuristics (covers iOS/Safari).
+//   }
+
+//   // 3) OS heuristics (fallback)
+//   const isAndroid = ua.includes('android') && !ua.includes('cros'); // exclude ChromeOS
+//   const isIPhone = ua.includes('iphone') || ua.includes('ipod');
+//   const isIPadUA = ua.includes('ipad');
+
+//   // iPadOS 13+ often reports as "Macintosh" but with touch:
+//   const isIPadPlatform =
+//     (nav.platform === 'MacIntel' || nav.platform === 'MacPPC' || ua.includes('macintosh')) &&
+//     typeof nav.maxTouchPoints === 'number' &&
+//     nav.maxTouchPoints > 1;
+
+//   const isIOSorIPadOS = isIPhone || isIPadUA || isIPadPlatform;
+
+//   // Exclude obvious desktops with touch (Windows, desktop Linux, macOS without iPad heuristics)
+//   const isWindowsDesktop = ua.includes('windows nt') && !ua.includes('windows phone');
+//   const isDesktopLinux = ua.includes('x11') || ua.includes('linux x86_64');
+//   const isMacDesktop = ua.includes('macintosh') && !isIPadPlatform;
+
+//   if (isWindowsDesktop || isDesktopLinux || isMacDesktop) {
+//     // These can have touch, but we don't want to count them as "mobile devices"
+//     return false;
+//   }
+
+//   // Final decision: mobile OS + touch
+//   return isAndroid || isIOSorIPadOS;
+// }
+
+// if (isActualMobileTouchDevice()) {
+//   $('body').addClass('is-mobile-touch-device')
+//   $('.product__info-container').on('click', '.product__xr-button', function(){
+//     $('.main-product-gallery .product__xr-button').trigger('click');
+//   });
+// } else {
+//   $('body').removeClass('is-mobile-touch-device')
+// }
+
+// document.addEventListener("DOMContentLoaded", function () {
+//   const popup = document.getElementById("ar-popup");
+//   const trigger = document.getElementById("ar-popup-trigger");
+
+//   if (!popup || !trigger) return;
+
+//   // Toggle show class when trigger is clicked
+//   trigger.addEventListener("click", function (e) {
+//     e.stopPropagation(); // prevent the document click handler from firing
+//     popup.classList.toggle("show");
+//   });
+
+//   // Close popup when clicking outside
+//   document.addEventListener("click", function (e) {
+//     // If the click is not inside the popup or the trigger
+//     if (!popup.contains(e.target) && !trigger.contains(e.target)) {
+//       popup.classList.remove("show");
+//     }
+//   });
+// });
+
+
+
+
+
+
+
+
+
+
+function isARCapableMobile() {
+  const nav = typeof navigator !== 'undefined' ? navigator : {};
+  const ua = nav.userAgent || '';
+  const uaLower = ua.toLowerCase();
+
+  // Touch-first gate to avoid desktop touch hardware
   const hasTouch =
     (typeof nav.maxTouchPoints === 'number' && nav.maxTouchPoints > 0) ||
     (typeof window !== 'undefined' &&
       window.matchMedia &&
       window.matchMedia('(any-pointer: coarse)').matches);
-
   if (!hasTouch) return false;
 
-  // 2) Prefer User-Agent Client Hints when available (Chrome/Edge)
-  //    This flag is set on mobile form-factors (e.g., Android phones).
-  if (nav.userAgentData && typeof nav.userAgentData.mobile === 'boolean') {
-    // ChromeOS reports mobile=false on tablets/convertibles; that’s fine.
-    if (nav.userAgentData.mobile) return true;
-    // If UA-CH says "not mobile", continue to OS heuristics (covers iOS/Safari).
-  }
+  // ---------- iOS / iPadOS (Quick Look) ----------
+  const isIPhone = /iPhone|iPod/i.test(ua);
+  const isIPadUA = /iPad/i.test(ua);
 
-  // 3) OS heuristics (fallback)
-  const isAndroid = ua.includes('android') && !ua.includes('cros'); // exclude ChromeOS
-  const isIPhone = ua.includes('iphone') || ua.includes('ipod');
-  const isIPadUA = ua.includes('ipad');
-
-  // iPadOS 13+ often reports as "Macintosh" but with touch:
+  // iPadOS often reports Macintosh + touch
   const isIPadPlatform =
-    (nav.platform === 'MacIntel' || nav.platform === 'MacPPC' || ua.includes('macintosh')) &&
+    ((nav.platform === 'MacIntel') || /Macintosh/i.test(ua)) &&
     typeof nav.maxTouchPoints === 'number' &&
     nav.maxTouchPoints > 1;
 
   const isIOSorIPadOS = isIPhone || isIPadUA || isIPadPlatform;
 
-  // Exclude obvious desktops with touch (Windows, desktop Linux, macOS without iPad heuristics)
-  const isWindowsDesktop = ua.includes('windows nt') && !ua.includes('windows phone');
-  const isDesktopLinux = ua.includes('x11') || ua.includes('linux x86_64');
-  const isMacDesktop = ua.includes('macintosh') && !isIPadPlatform;
+  // Get iOS major version if present; assume >= 12 when unknown but on iOS/iPadOS
+  let iOSMajor = null;
+  const m = ua.match(/OS (\d+)[._](\d+)?/i);
+  if (m) iOSMajor = parseInt(m[1], 10);
 
-  if (isWindowsDesktop || isDesktopLinux || isMacDesktop) {
-    // These can have touch, but we don't want to count them as "mobile devices"
-    return false;
-  }
+  // Optional hint: rel="ar" support — don't *require* it
+  let relArHint = false;
+  try {
+    const a = document.createElement('a');
+    relArHint = !!(a.relList && a.relList.supports && a.relList.supports('ar'));
+  } catch (_) {}
 
-  // Final decision: mobile OS + touch
-  return isAndroid || isIOSorIPadOS;
+  const iOSCapable =
+    isIOSorIPadOS &&
+    // Prefer version check; if unknown (e.g., masked UA), fall back to hint or assume true.
+    ( (iOSMajor ? iOSMajor >= 12 : true) || relArHint );
+
+  // ---------- Android (Scene Viewer) ----------
+  const isAndroid = /Android/i.test(ua) && !/cros/i.test(uaLower);
+  const isChrome = /Chrome\/\d+/i.test(ua) && !/EdgA|OPR/i.test(ua);
+  const isWebView = /\bwv\b/.test(uaLower) || /Version\/\d+\.\d+/i.test(ua); // Android WebView patterns
+  // Chrome 70+ is a safe baseline for Scene Viewer
+  let chromeMajor = null;
+  const cm = ua.match(/Chrome\/(\d+)/i);
+  if (cm) chromeMajor = parseInt(cm[1], 10);
+
+  const androidCapable = isAndroid && isChrome && !isWebView && (chromeMajor ? chromeMajor >= 70 : true);
+
+  return iOSCapable || androidCapable;
 }
 
-if (isActualMobileTouchDevice()) {
-  $('body').addClass('is-mobile-touch-device')
-  $('.product__info-container').on('click', '.product__xr-button', function(){
-    $('.main-product-gallery .product__xr-button').trigger('click');
-  });
+// ---- your original usage, now with the fixed detector ----
+if (isARCapableMobile()) {
+  $('body').addClass('is-mobile-touch-device');
 } else {
-  $('body').removeClass('is-mobile-touch-device')
+  $('body').removeClass('is-mobile-touch-device');
 }
 
+// Desktop AR modal
 document.addEventListener("DOMContentLoaded", function () {
   const popup = document.getElementById("ar-popup");
   const trigger = document.getElementById("ar-popup-trigger");
+  const inner = popup ? popup.querySelector(".desktop-ar-popup-inner") : null;
+  const closeBtn = inner ? inner.querySelector("#ar-popup-close") : null;
 
-  if (!popup || !trigger) return;
+  if (!popup || !trigger || !inner) return;
 
-  // Toggle show class when trigger is clicked
+  // --- Accessibility baseline ---
+  popup.setAttribute("role", "dialog");
+  popup.setAttribute("aria-modal", "true");
+  popup.setAttribute("aria-hidden", "true");
+  trigger.setAttribute("aria-haspopup", "dialog");
+  trigger.setAttribute("aria-expanded", "false");
+  if (!popup.hasAttribute("tabindex")) popup.setAttribute("tabindex", "-1");
+
+  let lastFocusedBeforeOpen = null;
+
+  const focusableSelector =
+    'a[href], area[href], input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), details, summary, [contenteditable="true"], [tabindex]:not([tabindex="-1"])';
+
+  function getFocusable() {
+    return Array.from(popup.querySelectorAll(focusableSelector)).filter(
+      (el) => el.offsetParent !== null || el === popup
+    );
+  }
+
+  function openModal() {
+    if (popup.classList.contains("show")) return;
+
+    lastFocusedBeforeOpen = document.activeElement;
+
+    popup.classList.add("show");
+
+    popup.setAttribute("aria-hidden", "false");
+    trigger.setAttribute("aria-expanded", "true");
+
+    const focusables = getFocusable();
+    (focusables[0] || popup).focus();
+
+    document.addEventListener("keydown", onKeydown, true);
+    popup.addEventListener("click", onPopupClick, true);
+  }
+
+  function closeModal() {
+    if (!popup.classList.contains("show")) return;
+
+    popup.classList.remove("show");
+
+    popup.setAttribute("aria-hidden", "true");
+    trigger.setAttribute("aria-expanded", "false");
+
+    document.removeEventListener("keydown", onKeydown, true);
+    popup.removeEventListener("click", onPopupClick, true);
+
+    (lastFocusedBeforeOpen || trigger).focus({ preventScroll: true });
+  }
+
+  function onKeydown(e) {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeModal();
+      return;
+    }
+    if (e.key === "Tab") {
+      const focusables = getFocusable();
+      if (focusables.length === 0) {
+        e.preventDefault();
+        popup.focus();
+        return;
+      }
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  }
+
+  function onPopupClick(e) {
+    // If click is outside .desktop-ar-popup-inner, close
+    if (!e.target.closest(".desktop-ar-popup-inner")) {
+      closeModal();
+    }
+  }
+
+  // Trigger toggle
   trigger.addEventListener("click", function (e) {
-    e.stopPropagation(); // prevent the document click handler from firing
-    popup.classList.toggle("show");
-  });
-
-  // Close popup when clicking outside
-  document.addEventListener("click", function (e) {
-    // If the click is not inside the popup or the trigger
-    if (!popup.contains(e.target) && !trigger.contains(e.target)) {
-      popup.classList.remove("show");
+    e.preventDefault();
+    e.stopPropagation();
+    if (popup.classList.contains("show")) {
+      closeModal();
+    } else {
+      openModal();
     }
   });
+
+  // Close button inside inner
+  if (closeBtn) {
+    closeBtn.addEventListener("click", function (e) {
+      e.preventDefault();
+      closeModal();
+    });
+  }
 });
 
 (function($) {
@@ -1138,7 +1394,6 @@ document.addEventListener("DOMContentLoaded", function () {
   }, 2000);
 
 })(jQuery)
-
 
 $(document).on('click', function (){
   if($('.variant_picer-container').hasClass('active')) {

@@ -18,8 +18,10 @@
   endif
 -%}
 
-{%- assign first_3d_model = product.media | where: 'media_type', 'model' | first -%}
+{% comment %} This CSS file contains styles for both 3d model and AR {% endcomment %}
 {{ 'component-product-model.css' | asset_url | stylesheet_tag }}
+
+{%- assign first_3d_model = product.media | where: 'media_type', 'model' | first -%}
 {%- if first_3d_model -%}
   <link
     id="ModelViewerStyle"
@@ -50,7 +52,6 @@
       }
     }
   </script>
-  
 
   {%- style -%}
     .section-{{ section.id }}-padding {
@@ -67,11 +68,7 @@
   {%- endstyle -%}
 
   <script src="{{ 'product-info.js' | asset_url }}" defer="defer"></script>
-  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
   <!-- cartblender scripts -->
-  
-  <script src="{{ 'slick.min.js' | asset_url }}" defer="defer"></script>
-  {{ 'slick.css' | asset_url | stylesheet_tag }}
   
   <script src="{{ 'transitions.js' | asset_url }}" defer="defer"></script>
   <!-- end cartblender scripts -->
@@ -123,40 +120,91 @@
 
   {% assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' %}
 
-  {%- assign ar_files = product.metafields.graymalin.view_in_room_files.value -%}
-  {%- assign ar_file_first = product.metafields.graymalin.view_in_room_files.value | first -%}
-  {%- assign initial_vr_file = ar_file_first -%}
-  {%- assign productHandle = product.handle | replace: '-', '_' -%}
+  {% comment %}
+    Mobile AR - View in Your Space feature
+    Initial template config - found here
+    More config found in the buy_buttons block and also at the very bottom of the template (the desktop popup and QR code)
+  {% endcomment %}
+  {% if section.settings.enable_ar_experience %}
   
-  <script>
-    // All AR files from the product-level metafield
-    window.productARFiles = [
-      {% for f in ar_files %}
-        {%- liquid
-          assign usdz_source = f.sources | where: "format", "usdz" | first
-          assign glb_source  = f.sources | where: "format", "glb"  | first
-          assign primary_url = usdz_source.url | default: glb_source.url
-          if primary_url
-            assign full_name = primary_url | split: '/' | last | split: '?' | first
-            assign file_name = full_name | split: '.' | first
-          else
-            assign file_name = nil
-          endif
-        -%}
-        {
-          id: {{ f.id | json }},
-          alt: {{ f.alt | json }},
-          preview: {{ f.preview_image.src | json }},
-          usdz: {{ usdz_source.url | json }},
-          glb:  {{ glb_source.url  | json }},
-          handle: {{ productHandle | json }},
-          fileName: {{ file_name | json }}
-        }{% unless forloop.last %},{% endunless %}
-      {% endfor %}
-    ];
-    window.initialVRFile = {{ initial_vr_file | json }};
-    window.productHandle = {{ productHandle | json }};
-  </script>
+    {% comment %}Get all the AR files added to the product metafield{% endcomment %}
+    {%- assign all_ar_files = product.metafields.graymalin.view_in_room_files.value -%}
+
+    {% comment %}Get the first AR file to start{% endcomment %}  
+    {%- assign first_ar_file = product.metafields.graymalin.view_in_room_files.value | first -%}
+    {%- assign first_usdz = first_ar_file.sources | where: "format", "usdz" | first -%}
+    {%- assign first_glb  = first_ar_file.sources | where: "format", "glb"  | first -%}
+
+    
+    {% comment %}
+      Create a format of the current product handle in a format needed later for AR file mapping.
+      Attach the current product handle to the window object happens later in the script below.
+      This will be used later in global.js onVariantChange() to construct the mapping to the correct AR file matching the current variant selected
+    {% endcomment %}
+    {%- assign productHandle = product.handle | replace: '-', '_' -%}
+    
+    {% comment %}
+      Store all the current product's AR files on the window object as an array.
+      global.js onVariantChange() will use this to find the AR file that correlates to the currently selected variant
+    {% endcomment %}
+    <script>
+      // All AR files from the product-level metafield
+      window.productARFiles = [
+        {% for f in all_ar_files %}
+          {%- liquid
+            assign usdz_source = f.sources | where: "format", "usdz" | first
+            assign glb_source  = f.sources | where: "format", "glb"  | first
+            assign primary_url = usdz_source.url | default: glb_source.url
+            if primary_url
+              assign full_name = primary_url | split: '/' | last | split: '?' | first
+              assign file_name = full_name | split: '.' | first
+            else
+              assign file_name = nil
+            endif
+          -%}
+          {
+            id: {{ f.id | json }},
+            alt: {{ f.alt | json }},
+            preview: {{ f.preview_image.src | json }},
+            usdz: {{ usdz_source.url | json }},
+            glb:  {{ glb_source.url  | json }},
+            handle: {{ productHandle | json }},
+            fileName: {{ file_name | json }}
+          }{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+      ];
+      //window.initialARFile = {{ first_ar_file | json }};
+      window.productHandle = {{ productHandle | json }};
+
+
+      window.initialARFile = {
+        id: {{ first_ar_file.id | json }},
+        usdz: {{ first_usdz.url | json }},
+        glb:  {{ first_glb.url  | json }},
+        fileName: {% if first_usdz or first_glb %}
+          {%- assign primary_url_default = first_usdz.url | default: first_glb.url -%}
+          {%- assign full_name_default = primary_url_default | split: '/' | last | split: '?' | first -%}
+          {{ full_name_default | split: '.' | first | json }}
+        {% else %} null {% endif %}
+      };
+
+
+    </script>
+
+    <!-- Hidden model-viewer used to launch AR from metafield files -->
+    <model-viewer
+      id="ar-mv"
+      ar
+      ar-modes="webxr scene-viewer quick-look"
+      reveal="manual"
+      disable-zoom
+      camera-controls
+      style="display:none"
+      {% if first_usdz %}ios-src="{{ first_usdz.url }}"{% endif %}
+      {% if first_glb %}src="{{ first_glb.url }}"{% endif %}
+    ></model-viewer>
+
+  {% endif %}
 
   <div class="full-width">
     <div class="{% if is_clothing %}clothing{% endif %} product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}{% unless is_clothing %}product--no-media{% endunless %}{% endif %}">
@@ -911,7 +959,7 @@
                       {% render 'product-variant-alternate',
                         product: product,
                         block: block,
-                        product_form_id: product_form_id
+                        product_form_id: product_form_id,
                         clothing: is_clothing
                       %}
                     {%- endif -%}
@@ -1205,38 +1253,109 @@
                 </div>
               {%- when 'buy_buttons' -%}
 
-                {% if initial_vr_file %}
+                {% comment %}
+                  Begin: AR experience buttons:
+                  - The real button that triggers the mobile experience
+                  - The fake desktop button that triggers to popup modal and QR code
+                {% endcomment %}
+                {% if section.settings.enable_ar_experience and first_ar_file %}
                   <!-- Show your AR / View in Room button -->
-                  <button
-                    id="vr-experience-trigger"
+                  {% comment %}
+                    This is the real button that triggers AR experience on mobile
+                    The 'data-shopify-model3d-id' is dynamically updated via JS in global.js onVariantChange -> findARFileByHandle().
+                    This JS mentioned above loads the correct AR file to the button correlating to the current variant selected.
+                  {% endcomment %}
+                  {% comment %} <button
+                    id="ar-experience-trigger"
                     class="button product__xr-button button button--full-width button--primary hide-until-3-options-selected hide"
                     data-shopify-xr
-                    data-shopify-model3d-id="{{ initial_vr_file.id }}"
+                    data-shopify-model3d-id="{{ first_ar_file.id }}"
                     data-shopify-title="{{ product.title | escape }}"
                     data-shopify-xr-hidden
+                    aria-label="{{ 'products.product.ar_button' | t }}"
                   >
                     {%- render 'icon-3d-model' -%}
-                    View in your space
-                  </button>
-                  {{ 'shopify-xr.en.js' | shopify_asset_url | script_tag }}
+                    {{ 'products.product.ar_button' | t }}
+                  </button> {% endcomment %}
 
-                  <div class="desktop-vr-tooltip-wrap hide-until-3-options-selected hide">
-                    <div id="ar-popup" class="desktop-vr-tooltip">
-                      <div>
-                        {{ section.settings.ar_richtext }}
-                          <div id="product-qr"></div>
-                          {%- assign dest = shop.url | append: product.url -%}
-                          {%- if product.selected_or_first_available_variant -%}
-                            {%- assign dest = dest | append: '?variant=' | append: product.selected_or_first_available_variant.id -%}
-                          {%- endif -%}
-                      </div>
-                    </div>
-                    <div id="ar-popup-trigger" class="product__xr-button-desktop button button--full-width button--primary">
+
+                  <button
+                    id="ar-experience-trigger"
+                    class="button product__xr-button button--full-width button--primary hide-until-3-options-selected hide"
+                    aria-label="{{ 'products.product.ar_button' | t }}"
+                  >
+                    {%- render 'icon-3d-model' -%}
+                    {{ 'products.product.ar_button' | t }}
+                  </button>
+
+                  <script>
+                    // Robust iOS/iPadOS detection (iPadOS 13+ spoofs "Macintosh")
+                    function isIOSLike() {
+                      const ua = navigator.userAgent || '';
+                      const iOS = /iPhone|iPad|iPod/.test(ua);
+                      const iPadOS = /Macintosh/.test(ua) && 'ontouchend' in document;
+                      return iOS || iPadOS;
+                    }
+
+                    // Use delegated handler so it survives section re-renders
+                    document.addEventListener('click', function (e) {
+                      const btn = e.target.closest('#ar-experience-trigger');
+                      if (!btn) return;
+
+                      e.preventDefault();
+                      e.stopPropagation();
+
+                      const mv = document.getElementById('ar-mv');
+                      if (!mv) return;
+
+                      const hasAsset = mv.getAttribute('src') || mv.getAttribute('ios-src');
+                      if (!hasAsset) {
+                        console.debug('[AR] No AR asset set on <model-viewer> yet.');
+                        return;
+                      }
+
+                      // 1) Try model-viewer’s launcher (handles WebXR / Scene Viewer / Quick Look)
+                      if (typeof mv.activateAR === 'function') {
+                        mv.activateAR();
+                        return;
+                      }
+
+                      // 2) Fallback: iOS Quick Look via a temporary <a rel="ar">
+                      if (isIOSLike()) {
+                        const usdz = mv.getAttribute('ios-src');
+                        if (usdz) {
+                          const a = document.createElement('a');
+                          a.setAttribute('rel', 'ar');
+                          a.setAttribute('href', usdz);
+                          // Optional: anchor can contain an <img>, but just clicking works
+                          document.body.appendChild(a);
+                          a.click();
+                          a.remove();
+                          return;
+                        }
+                      }
+
+                      // 3) Desktop fallback: open your modal/QR
+                      const popup = document.getElementById('ar-popup');
+                      if (popup) popup.classList.add('open'); // <-- open, not remove
+                    }, false);
+                  </script>
+
+                  {% comment %}
+                    This is the fake 'View in you space' button for desktop
+                    This button triggers the desktop modal instructing the user to use a mobile device to experience the AR feature
+                    This has to be a <div> and not a <button> because we're in the product form. ADA attributes must be present on the element.
+                  {% endcomment %}
+                  <div class="hide-until-3-options-selected hide">
+                    <div role="button" tabindex="0" id="ar-popup-trigger" aria-haspopup="dialog" aria-expanded="false" class="product__xr-button-desktop button button--full-width button--primary">
                       {%- render 'icon-3d-model' -%}
-                      View in your space
+                      {{ 'products.product.ar_button' | t }}
                     </div>
                   </div>
                 {% endif %}
+                {% comment %}
+                  End: AR experience buttons:
+                {% endcomment %}
 
                 {% if template == 'product.pre-order' %}
                   {% if product.metafields.graymalin.preorder_amazon_link.value != blank
@@ -1691,28 +1810,54 @@
       }
     });
     </script>
-    
-    {% comment %} Generate QR Code for Desktop AR message box {% endcomment %}
-    <script>
-      document.addEventListener('DOMContentLoaded', function () {
-        var el = document.getElementById('product-qr');
-        if (!el || !window.QRCode) return;
-
-        var dest = {{ dest | json }}; // safe, quoted URL
-
-        // Generate a QR code in-place (no external requests)
-        new QRCode(el, {
-          text: dest,
-          width: 200,
-          height: 200,
-          correctLevel: QRCode.CorrectLevel.M
-        });
-      });
-    </script>
 
   </div>
   <div id="body-overlay"><span style="display:none;">.</span></div>
 </section>
+
+{% comment %}
+  Begin: The desktop AR popup modal.
+  - This popup should instruct the user to use a mobile device to use the AR feature.
+  - Content comes from Product page section admin.
+  - QR code is generated via JS (script for this found directly below)
+{% endcomment %}
+{% if section.settings.enable_ar_experience and first_ar_file %}
+  <div id="ar-popup" class="desktop-ar-popup" aria-hidden="true" tabindex="-1">
+    <div class="desktop-ar-popup-inner">
+      <button id="ar-popup-close" type="button" aria-label="Close modal">
+        {% render 'icon-close-small' %}
+      </button>      
+      <div id="product-qr"></div>
+      {%- assign dest = shop.url | append: product.url -%}
+      {%- if product.selected_or_first_available_variant -%}
+        {%- assign dest = dest | append: '?variant=' | append: product.selected_or_first_available_variant.id -%}
+      {%- endif -%}
+      {{ section.settings.ar_richtext }}
+    </div>
+  </div>
+
+  {% comment %} Generate QR Code for Desktop AR message box {% endcomment %}
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var el = document.getElementById('product-qr');
+      if (!el || !window.QRCode) return;
+
+      var dest = {{ dest | json }}; // safe, quoted URL
+
+      // Generate a QR code in-place (no external requests)
+      new QRCode(el, {
+        text: dest,
+        width: 200,
+        height: 200,
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    });
+  </script>
+{% endif %}
+{% comment %}
+  End: The desktop AR popup modal.
+{% endcomment %}
+
 
 {% schema %}
 {
@@ -3138,10 +3283,9 @@
   ],
   "settings": [
     {
-      "type": "richtext",
-      "id": "ar_richtext",
-      "label": "AR Desktop message"
-    },
+      "type": "header",
+      "content": "Settings"
+    },    
     {
       "type": "checkbox",
       "id": "enable_pdp_announcement",
@@ -3158,6 +3302,22 @@
       "id": "color_scheme",
       "label": "t:sections.all.colors.label",
       "default": "background-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main-product.settings.ar.header"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_ar_experience",
+      "label": "t:sections.main-product.settings.ar.label",
+      "default": false,
+      "info": "t:sections.main-product.settings.ar.info"
+    },
+    {
+      "type": "liquid",
+      "id": "ar_richtext",
+      "label": "t:sections.main-product.settings.ar.popup"
     },
     {
       "type": "header",

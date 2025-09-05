@@ -1444,9 +1444,12 @@ class VariantSelects extends HTMLElement {
 
     window.oldFrameStyle = frameStyle;
 
-    const theCurrentARFileName = this.formatProductTitleForARFile(window.productHandle, this.currentVariant.option2, this.currentVariant.option3);
-
-    this.findARFileByHandle(theCurrentARFileName);
+    const theCurrentARFileName = this.formatProductTitleForARFile(
+      window.productHandle,
+      this.currentVariant.option2,
+      this.currentVariant.option3
+    );
+    this.updateModelViewerForHandle(theCurrentARFileName);
 
   }
 
@@ -1454,32 +1457,36 @@ class VariantSelects extends HTMLElement {
     function handleize(str) {
       return (str || "")
         .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '_')   // replace groups of non-alphanumeric with _
-        .replace(/^_+|_+$/g, '');      // trim leading/trailing _
+        .replace(/[^a-z0-9]+/g, '_')
+        .replace(/^_+|_+$/g, '');
     }
-
     const base = handleize(handle);
     const opt1 = handleize(option1);
     const opt2 = handleize(option2);
-
-    // Join with underscores
     return [base, opt1, opt2].filter(Boolean).join('_');
-  }
+  }  
 
-  findARFileByHandle(handle) {
-    if (!window.productARFiles || !Array.isArray(window.productARFiles)) {
+  updateModelViewerForHandle(handle) {
+    const mv = document.getElementById('ar-mv');
+    if (!mv) return null;
+
+    const list = Array.isArray(window.productARFiles) ? window.productARFiles : [];
+    const fallback = window.initialARFile || null;
+
+    const match = handle ? list.find(o => o && o.fileName === handle) : null;
+    const chosen = match || fallback;
+
+    // Apply to <model-viewer>
+    if (chosen && (chosen.glb || chosen.usdz)) {
+      if (chosen.glb)  mv.setAttribute('src', chosen.glb);     else mv.removeAttribute('src');
+      if (chosen.usdz) mv.setAttribute('ios-src', chosen.usdz); else mv.removeAttribute('ios-src');
+      return chosen;
+    } else {
+      mv.removeAttribute('src');
+      mv.removeAttribute('ios-src');
       return null;
     }
-
-    const ARButton = document.getElementById("vr-experience-trigger");
-    const ARFile =  window.productARFiles.find(obj => obj.fileName === handle) || null;
-
-    if (ARButton && ARFile) {
-      ARButton.setAttribute("data-shopify-model3d-id", ARFile.id);
-    } else {
-      ARButton.setAttribute("data-shopify-model3d-id", initialVRFile.id);
-    }
-  }  
+  }
 
   onUpdateGallery() {
    
