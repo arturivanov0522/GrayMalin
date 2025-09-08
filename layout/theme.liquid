@@ -556,7 +556,11 @@
 
     {% render 'klaviyo-custom-metrics' %}
 
-    {{ 'sso.js' | asset_url | script_tag | replace: 'src', 'defer src' }}
+    {% comment %}
+      TODO: This code is temporarily disabled because it was causing the PDP to require 3 clicks of the back button after variant change
+      Investigate what this script is for and if it can be removed indefinitely
+    {% endcomment %}
+    {% comment %} {{ 'sso.js' | asset_url | script_tag | replace: 'src', 'defer src' }} {% endcomment %}
 
   </body>
 </html>
