@@ -24,7 +24,7 @@
 }
 
 @media screen and (max-width: 749px) {
-  .product__xr-button-desktop {
+  body.is-mobile-touch-device .product__xr-button-desktop {
     display: none;
   }
 }
@@ -101,6 +101,13 @@
   position: relative;
 }
 
+@media screen and (max-width: 749px) {
+  .desktop-ar-popup-inner {
+    padding: 30px 20px 20px;
+    width: calc(100vw - 40px);
+  }
+}
+
 #ar-popup-close {
   appearance: none;
   -webkit-appearance: none;
@@ -116,8 +123,8 @@
 
 #ar-popup-close svg {
   margin: 0;
-  width: 20px;
-  height: 20px;
+  width: 20px!important;
+  height: 20px!important;
 }
 
 .desktop-ar-popup-inner h1,h2,h3,h4,h5,h6 {
@@ -138,6 +145,12 @@
   margin-bottom: 25px;
   display: flex;
   justify-content: center;
+}
+
+@media screen and (max-width: 749px) {
+  #product-qr img {
+    max-width: 130px;
+  }
 }
 
 .hide-until-3-options-selected.hide {
