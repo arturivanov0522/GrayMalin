@@ -2383,7 +2383,7 @@ function isSelectSize() {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-  console.log('hello')
+  console.log(isSelectSize())
   if (!isSelectSize()) {
     //showARElements();
   }
