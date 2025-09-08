@@ -2349,7 +2349,7 @@ function showARElements(){
 // The Size option selector is set to 'Select Size' (a size has yet to be explicitly clicked)
 function isSelectSize() {
   const el = document.querySelector(
-    ".product__info-wrapper .custom-select-dropdown-header .select-header-text"
+    ".variant_picer-container .custom-select-dropdown-header .select-header-text"
   );
   
   if (!el) {
