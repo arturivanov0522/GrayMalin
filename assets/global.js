@@ -2351,12 +2351,13 @@ function isSelectSize() {
   const el = document.querySelector(
     ".variant_picer-container .custom-select-dropdown-header .select-header-text"
   );
-  
+
   if (!el) {
     console.warn("Element not found in DOM.");
     return false;
   }
-  return el.textContent.trim() === "Select Size";
+
+  return el.textContent.includes("Select");
 }
 
 document.addEventListener("DOMContentLoaded", function () {
