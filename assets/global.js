@@ -1036,6 +1036,8 @@ class VariantSelects extends HTMLElement {
         const currentSection = this.dataset.section;
         const addToCartButtonText = addToCartButton.querySelector('.button-text');
 
+        showARElements();
+
         // if(currentSection == 'cart-drawer'){
         //   selector_footer_drawer.innerHTML = '';
         //   editionPrintWrapDrawer.style.display = 'none';
@@ -1101,7 +1103,6 @@ class VariantSelects extends HTMLElement {
     this.updatePickupAvailability();
     this.removeErrorMessage();
     this.updateVariantStatuses();
-
     this.updateSelectedOptionValue();
 
     //if(!this.currentVariant) return false;
@@ -1163,15 +1164,19 @@ class VariantSelects extends HTMLElement {
         }
       }, 1000);
     }
+
     if (this.currentVariant.option1 == "Shadow Box" || this.currentVariant.option1 == "Premium Archival") {
       if(noFrameInput){
         noFrameInput.classList.remove('disabled');
       }
     }
+
     if (this.currentVariant.title.includes('Premium Archival')) {
       antiGlareInput.removeAttribute('disabled');
     }
+
     this.onUpdateGallery();
+
     var frameStyle = this.currentVariant.option1;
     if (this.currentVariant.option1 == "Mini"){
       if(!antiGlareInput.checked){
@@ -1456,6 +1461,48 @@ class VariantSelects extends HTMLElement {
 
     window.oldFrameStyle = frameStyle;
 
+    const theCurrentARFileName = this.formatProductTitleForARFile(
+      window.productHandle,
+      this.currentVariant.option2,
+      this.currentVariant.option3
+    );
+    this.updateModelViewerForHandle(theCurrentARFileName);
+
+  }
+
+  formatProductTitleForARFile(handle, option1, option2) {
+    function handleize(str) {
+      return (str || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '_')
+        .replace(/^_+|_+$/g, '');
+    }
+    const base = handleize(handle);
+    const opt1 = handleize(option1);
+    const opt2 = handleize(option2);
+    return [base, opt1, opt2].filter(Boolean).join('_');
+  }  
+
+  updateModelViewerForHandle(handle) {
+    const mv = document.getElementById('ar-mv');
+    if (!mv) return null;
+
+    const list = Array.isArray(window.productARFiles) ? window.productARFiles : [];
+    const fallback = window.initialARFile || null;
+
+    const match = handle ? list.find(o => o && o.fileName === handle) : null;
+    const chosen = match || fallback;
+
+    // Apply to <model-viewer>
+    if (chosen && (chosen.glb || chosen.usdz)) {
+      if (chosen.glb)  mv.setAttribute('src', chosen.glb);     else mv.removeAttribute('src');
+      if (chosen.usdz) mv.setAttribute('ios-src', chosen.usdz); else mv.removeAttribute('ios-src');
+      return chosen;
+    } else {
+      mv.removeAttribute('src');
+      mv.removeAttribute('ios-src');
+      return null;
+    }
   }
 
   onUpdateGallery() {
@@ -2312,3 +2359,30 @@ class ProductRecommendations extends HTMLElement {
   }
 }
 customElements.define('product-recommendations', ProductRecommendations);
+
+// Function to show the hidden AR elements
+function showARElements(){
+  const hiddenArFeatures = document.querySelectorAll('.hide-until-3-options-selected');
+  hiddenArFeatures.forEach(el => {
+    el.classList.remove('hide');
+  });
+}
+
+// The Size option selector is set to 'Select Size' (a size has yet to be explicitly clicked)
+function isSelectSize() {
+  const el = document.querySelector(
+    ".product__info-wrapper .custom-select-dropdown-header .select-header-text"
+  );
+  
+  if (!el) {
+    console.warn("Element not found in DOM.");
+    return false;
+  }
+  return el.textContent.trim() === "Select Size";
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  if (!isSelectSize()) {
+    showARElements();
+  }
+})

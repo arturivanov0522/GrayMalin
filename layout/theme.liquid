@@ -56,6 +56,7 @@
     {%- if settings.animations_reveal_on_scroll -%}
       <script src="{{ 'animations.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
+    <script src="{{ 'qrcode.min.js' | asset_url }}" defer="defer"></script>
 
     {{ content_for_header }}
     <script
@@ -557,6 +558,15 @@
     {% render 'klaviyo-custom-metrics' %}
 
     {{ 'sso.js' | asset_url | script_tag | replace: 'src', 'defer src' }}
+
+    {% comment %} Load Shopify's XR Library {% endcomment %}
+    {% if template contains 'product' %}
+      <script src="https://cdn.shopify.com/shopifycloud/shopify-xr-js/v1.0/shopify-xr.en.js" defer></script>
+    {% endif %}
+
+    {%- comment -%} Model Viewer web component {%- endcomment -%}
+    <script type="module" src="https://unpkg.com/@google/model-viewer@^3/dist/model-viewer.min.js"></script>
+    <script nomodule src="https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer-legacy.js"></script>
 
   </body>
 </html>

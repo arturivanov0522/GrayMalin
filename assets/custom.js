@@ -1,3 +1,142 @@
+// Call this once your <model-viewer id="ar-mv"> is in the DOM
+async function applyArCapabilityClass() {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+
+  // Wait until the custom element is ready
+  await customElements.whenDefined('model-viewer');
+  const mv = document.getElementById('ar-mv');
+  if (!mv) return; // no element, nothing to do
+
+  // Ensure the element has finished upgrading/rendering
+  if (mv.updateComplete?.then) await mv.updateComplete;
+
+  // Use model-viewer’s own detection
+  const canAR = typeof mv.canActivateAR === 'function'
+    ? mv.canActivateAR()
+    : !!mv.canActivateAR;
+
+  // Your UI toggle: true => show AR features
+  document.body.classList.toggle('is-mobile-touch-device', canAR);
+}
+
+// Run after DOM is ready (works even if placed at the end of body)
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', applyArCapabilityClass, { once: true });
+} else {
+  applyArCapabilityClass();
+}
+
+// Desktop AR modal
+document.addEventListener("DOMContentLoaded", function () {
+  const popup = document.getElementById("ar-popup");
+  const trigger = document.getElementById("ar-popup-trigger");
+  const inner = popup ? popup.querySelector(".desktop-ar-popup-inner") : null;
+  const closeBtn = inner ? inner.querySelector("#ar-popup-close") : null;
+
+  if (!popup || !trigger || !inner) return;
+
+  // --- Accessibility baseline ---
+  popup.setAttribute("role", "dialog");
+  popup.setAttribute("aria-modal", "true");
+  popup.setAttribute("aria-hidden", "true");
+  trigger.setAttribute("aria-haspopup", "dialog");
+  trigger.setAttribute("aria-expanded", "false");
+  if (!popup.hasAttribute("tabindex")) popup.setAttribute("tabindex", "-1");
+
+  let lastFocusedBeforeOpen = null;
+
+  const focusableSelector =
+    'a[href], area[href], input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), details, summary, [contenteditable="true"], [tabindex]:not([tabindex="-1"])';
+
+  function getFocusable() {
+    return Array.from(popup.querySelectorAll(focusableSelector)).filter(
+      (el) => el.offsetParent !== null || el === popup
+    );
+  }
+
+  function openModal() {
+    if (popup.classList.contains("show")) return;
+
+    lastFocusedBeforeOpen = document.activeElement;
+
+    popup.classList.add("show");
+
+    popup.setAttribute("aria-hidden", "false");
+    trigger.setAttribute("aria-expanded", "true");
+
+    const focusables = getFocusable();
+    (focusables[0] || popup).focus();
+
+    document.addEventListener("keydown", onKeydown, true);
+    popup.addEventListener("click", onPopupClick, true);
+  }
+
+  function closeModal() {
+    if (!popup.classList.contains("show")) return;
+
+    popup.classList.remove("show");
+
+    popup.setAttribute("aria-hidden", "true");
+    trigger.setAttribute("aria-expanded", "false");
+
+    document.removeEventListener("keydown", onKeydown, true);
+    popup.removeEventListener("click", onPopupClick, true);
+
+    (lastFocusedBeforeOpen || trigger).focus({ preventScroll: true });
+  }
+
+  function onKeydown(e) {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeModal();
+      return;
+    }
+    if (e.key === "Tab") {
+      const focusables = getFocusable();
+      if (focusables.length === 0) {
+        e.preventDefault();
+        popup.focus();
+        return;
+      }
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  }
+
+  function onPopupClick(e) {
+    // If click is outside .desktop-ar-popup-inner, close
+    if (!e.target.closest(".desktop-ar-popup-inner")) {
+      closeModal();
+    }
+  }
+
+  // Trigger toggle
+  trigger.addEventListener("click", function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    if (popup.classList.contains("show")) {
+      closeModal();
+    } else {
+      openModal();
+    }
+  });
+
+  // Close button inside inner
+  if (closeBtn) {
+    closeBtn.addEventListener("click", function (e) {
+      e.preventDefault();
+      closeModal();
+    });
+  }
+});
+
 (function($) {
   $( document ).ready(function() {
 
@@ -420,8 +559,8 @@
           slidesToScroll: 1,
           prevArrow: $('.slider-drawer-button--prev'),  // Target the custom previous button
           nextArrow: $('.slider-drawer-button--next'),  // Target the custom next button
-        });
       });
+    });
 
       // Ensure the next and previous buttons work correctly
       $('.slider-drawer-button--prev').on('click', function() {
@@ -1063,7 +1202,6 @@
 
 })(jQuery)
 
-
 $(document).on('click', function (){
   if($('.variant_picer-container').hasClass('active')) {
     $('body').css({ overflow : 'hidden'});
@@ -1083,9 +1221,7 @@ $(document).ready(function(){
   });
 })
 
-
 // Related Products Section Script Start
-
 new Swiper('.related-products-list-wrapper', {
   slidesPerView: 3.8,
   spaceBetween: 64,
@@ -1116,11 +1252,9 @@ new Swiper('.related-products-list-wrapper', {
     },
   },
 })
-
 // Related Products Section Script End 
 
 // Related Products Section Script Start
-
 new Swiper('.images-banner-item-wrapper', {
   slidesPerView: 4,
   spaceBetween: 16,
@@ -1139,9 +1273,7 @@ new Swiper('.images-banner-item-wrapper', {
     },
   },
 })
-
 // Related Products Section Script End 
-
 
 // begin drawer filter search function
 document.addEventListener("DOMContentLoaded", function() {
