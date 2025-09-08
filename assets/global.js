@@ -2362,6 +2362,7 @@ customElements.define('product-recommendations', ProductRecommendations);
 
 // Function to show the hidden AR elements
 function showARElements(){
+  console.log('got here')
   const hiddenArFeatures = document.querySelectorAll('.hide-until-3-options-selected');
   hiddenArFeatures.forEach(el => {
     el.classList.remove('hide');
@@ -2382,7 +2383,8 @@ function isSelectSize() {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
+  console.log('hello')
   if (!isSelectSize()) {
-    showARElements();
+    //showARElements();
   }
 })
