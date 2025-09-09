@@ -32,7 +32,9 @@
     button_text: section.settings.button_text,
     button_url: section.settings.button_url,
     icon: section.settings.icon,
-    blocks: section.blocks
+    blocks: section.blocks,
+    alignment: section.settings.alignment
+    alignment_mobile: section.settings.alignment_mobile
   -%}
 {%- endif -%}
 
@@ -42,6 +44,32 @@
   "tag": "section",
   "class": "two-column-callout section-two-column-callout",
   "settings": [
+    {
+      "type": "header",
+      "content": "Text Alignment"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Desktop",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "alignment_mobile",
+      "label": "Mobile",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },    
     {
       "type": "header",
       "content": "t:sections.all.padding.section_padding_heading"
