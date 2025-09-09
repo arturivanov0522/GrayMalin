@@ -67,7 +67,7 @@
                     id="ImageWithText--{{ section.id }}"
                     class="image-with-text__content image-with-text__content--middle image-with-text__content--desktop-left image-with-text__content--mobile-left image-with-text__content--adapt content-container{% unless remove_color_classes %} gradient color-background-1{% else %} background-transparent{% endunless %}"
                   >
-                    <div class="{% if block.settings.icon != blank %} image-beside-title {{alignment}} {{alignment_mobile | prepend: 'mobile-' }}{% endif %}">
+                    <div class="{% if block.settings.icon != blank %} image-beside-title {% else %}no-image-beside-title{% endif %} {{alignment}} {{alignment_mobile | prepend: 'mobile-' }}">
                       <div class="title-caption">
                         {%- if block.settings.eyebrow != blank -%}
                           <p
