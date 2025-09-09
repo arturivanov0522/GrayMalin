@@ -1,5 +1,6 @@
 <!doctype html>
 <html class="no-js" lang="{{ request.locale.iso_code }}">
+
   <head>
     {% if settings.enable_tracking and settings.tracking_id != blank %}
       <!-- Google Tag Manager -->
@@ -364,6 +365,7 @@
   <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
 
   <body class="{% if product.type == 'Clothing' or product.type == 'clothing' or product.type == 'Apparel' or product.type == 'apparel' %}clothing{% endif %} {% if template == 'cart' and cart.item_count != 0 %} template-cart-items{% else %} template-empty-cart-items{% endif %} type-{{ template | split: '.' | slice: 0 }} template-{{ template | split: '.' | slice: 1 }} page-{{page.handle}} gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
+  
     {% if settings.enable_tracking and settings.tracking_id != blank %}
       <!-- Google Tag Manager (noscript) -->
       <noscript
@@ -557,10 +559,56 @@
     {% render 'klaviyo-custom-metrics' %}
 
     {% comment %}
-      TODO: This code is temporarily disabled because it was causing the PDP to require 3 clicks of the back button after variant change
-      Investigate what this script is for and if it can be removed indefinitely
+      The sso.js file although loading on the page is not running the functionality found within.
+      It doesn't seem to be able to properly find the elements (at least not on the PDP).
+      Running a customer script for the PDP to do the same job of sso.js for the PDP specifically.
     {% endcomment %}
-    {% comment %} {{ 'sso.js' | asset_url | script_tag | replace: 'src', 'defer src' }} {% endcomment %}
+    {% if template contains 'product' %}
+      <script>
+        (function(){
+          // Swap helper
+          function swapAttr(sel, from, to) {
+            document.querySelectorAll(sel).forEach(function(el){
+              var val = el.getAttribute(from);
+              if (val) {
+                el.setAttribute(to, val);
+                el.removeAttribute(from);
+              }
+            });
+          }
+
+          function runOnce(){
+            if (runOnce.done) return;
+            runOnce.done = true;
+
+            // You reported 2 elements; this covers them all safely
+            swapAttr('iframe[data-src]', 'data-src', 'src');
+            swapAttr('script[data-src]', 'data-src', 'src');
+            swapAttr('link[data-href]', 'data-href', 'href');
+
+            // Fire the same events some widgets might listen for
+            try { document.dispatchEvent(new CustomEvent('asyncLazyLoad')); } catch(e){}
+            setTimeout(function(){
+              try { document.dispatchEvent(new CustomEvent('loadBarInjector')); } catch(e){}
+            }, 1200);
+          }
+
+          // Prefer to load when an iframe is near viewport
+          var targets = document.querySelectorAll('iframe[data-src]');
+          if ('IntersectionObserver' in window && targets.length) {
+            var io = new IntersectionObserver(function(entries){
+              if (entries.some(function(e){ return e.isIntersecting; })) {
+                io.disconnect();
+                runOnce();
+              }
+            }, { rootMargin:'300px' });
+            targets.forEach(function(t){ io.observe(t); });
+          }
+        })();
+      </script>
+    {% else %}
+      {{ 'sso.js' | asset_url | script_tag | replace: 'src', 'defer src' }}
+    {% endif %}      
 
   </body>
 </html>
