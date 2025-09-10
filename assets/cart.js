@@ -204,6 +204,15 @@ class CartItems extends HTMLElement {
         success: function(response) {
           updateCartItems();
           updateCartBubble();
+          
+          // Open cart drawer after successful add to cart
+          // Use setTimeout to ensure Safari compatibility
+          setTimeout(function() {
+            var cartDrawer = document.querySelector('cart-drawer');
+            if (cartDrawer) {
+              cartDrawer.open();
+            }
+          }, 100);
         },
         error: function(xhr, status, error) {
           // Handle error
