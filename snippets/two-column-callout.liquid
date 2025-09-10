@@ -138,7 +138,10 @@
                               href="{{ block.settings.button_url }}"
                             {% endif %}
                           >
-                            {{- block.settings.button_text | escape -}}
+                            {% if block.settings.button_text_mobile != blank %}<span class="desktop">{% endif %}
+                              {{- block.settings.button_text | escape -}}
+                            {% if block.settings.button_text_mobile != blank %}</span>{% endif %}
+                            {% if block.settings.button_text_mobile != blank %}<span class="mobile">{{- block.settings.button_text_mobile | escape -}}</span>{% endif %}
                             <span class="icon-wrap">{% render 'icon-arrow-right-long' %}</span></a
                           >
                         {%- endif -%}
