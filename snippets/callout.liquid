@@ -93,6 +93,16 @@
 
     <div class="multicolumn-card__info">
       {%- if cta_type == 'text' -%}
+        <style>
+          #Slide-{{ section.id }}-{{ index }} .link {
+            color: {{ cta_text_color }};
+          }
+          @media screen and (max-width: 768px) {
+            #Slide-{{ section.id }}-{{ index }} .link {
+              color: {{ cta_text_color_mobile }};
+            }
+          }
+        </style>
         {%- if button_text != blank -%}
           <a
             class="link animate-arrow"
@@ -106,15 +116,20 @@
             <span class="icon-wrap">{% render 'icon-arrow' %}</span></a
           >
         {%- endif -%}
+
         {%- if title != blank -%}
           <h3 class="inline-richtext">{{ title }}</h3>
         {%- endif -%}
+
         {%- if description != blank -%}
           <div class="rte">{{ description }}</div>
         {%- endif -%}
+
       {%- else -%}
-        {%- if title != blank -%}
+
+        {%- if title != blank or button_text != blank -%}
           <div class="button-container">
+
             <a
               class="button button--primary cta-button"
               {% if button_url == blank %}
@@ -123,7 +138,11 @@
                 href="{{ button_url }}"
               {% endif %}
             >
-              {{- title | escape -}}
+              {% if title != blank %}
+                {{- title | escape -}}
+              {% elsif button_text != blank  %}
+                {{- button_text | escape -}}
+              {% endif %}
             </a>
           </div>
         {%- endif -%}
