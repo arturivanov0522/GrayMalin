@@ -3387,6 +3387,10 @@ media-gallery.product__column-sticky {
   margin-top: 19px;
 }
 
+.callout-row-container .multicolumn-card__info .link .mobile {
+  display: none;
+}
+
 .callout-row-container .section-heading {
   /* margin-bottom: 15px; */
   margin: 20px 0;
@@ -8680,6 +8684,14 @@ body:has(.variant_picer-container.active)
   .callout-row-container .multicolumn-card__info .link {
     margin-top: 18px !important;
     margin-bottom: 5px;
+  }
+
+  .callout-row-container .multicolumn-card__info .link .desktop {
+    display: none;
+  }
+
+  .callout-row-container .multicolumn-card__info .link .mobile {
+    display: initial;
   }
 
   .callout-row-container .multicolumn-card__info {

@@ -114,6 +114,22 @@
                             {{ block.settings.button_text | escape }}
                           </a>
                         {%- else -%}
+                          <style>
+                            #Callout-Slide-{{ section.id }}-{{ forloop.index }} .link {
+                              color: {{ block.settings.cta_text_color }};
+                            }
+                            #Callout-Slide-{{ section.id }}-{{ forloop.index }} .link svg {
+                              fill: {{ block.settings.cta_text_color }};
+                            }                            
+                            @media screen and (max-width: 768px) {
+                              #Callout-Slide-{{ section.id }}-{{ forloop.index }} .link {
+                                color: {{ block.settings.cta_text_color_mobile }};
+                              }
+                              #Callout-Slide-{{ section.id }}-{{ forloop.index }} .link svg {
+                                fill: {{ block.settings.cta_text_color_mobile }};
+                              }
+                            }
+                          </style>
                           <a
                             class="link animate-arrow"
                             {% if block.settings.button_url == blank %}
