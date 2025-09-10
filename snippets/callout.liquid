@@ -92,6 +92,7 @@
     {%- endif -%}
 
     <div class="multicolumn-card__info">
+    
       {%- if cta_type == 'text' -%}
         <style>
           #Slide-{{ section.id }}-{{ index }} .link {
@@ -112,7 +113,10 @@
               href="{{ button_url }}"
             {% endif %}
           >
+          {% if button_text_mobile != blank %}<span class="desktop">{% endif %}
             {{- button_text | escape -}}
+          {% if button_text_mobile != blank %}</span>{% endif %}
+          {% if button_text_mobile != blank %}<span class="mobile">{{- button_text_mobile | escape -}}</span>{% endif %}
             <span class="icon-wrap">{% render 'icon-arrow' %}</span></a
           >
         {%- endif -%}
@@ -129,7 +133,6 @@
 
         {%- if title != blank or button_text != blank -%}
           <div class="button-container">
-
             <a
               class="button button--primary cta-button"
               {% if button_url == blank %}

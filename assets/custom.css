@@ -3387,7 +3387,8 @@ media-gallery.product__column-sticky {
   margin-top: 19px;
 }
 
-.callout-row-container .multicolumn-card__info .link .mobile {
+.callout-row-container .multicolumn-card__info .link .mobile,
+.callout-list__item .button-container .link .mobile {
   display: none;
 }
 
@@ -8686,11 +8687,13 @@ body:has(.variant_picer-container.active)
     margin-bottom: 5px;
   }
 
-  .callout-row-container .multicolumn-card__info .link .desktop {
+  .callout-row-container .multicolumn-card__info .link .desktop,
+  .callout-list__item .button-container .link .desktop {
     display: none;
   }
 
-  .callout-row-container .multicolumn-card__info .link .mobile {
+  .callout-row-container .multicolumn-card__info .link .mobile,
+  .callout-list__item .button-container .link .mobile {
     display: initial;
   }
 
