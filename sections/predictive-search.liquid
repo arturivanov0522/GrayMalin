@@ -132,6 +132,33 @@
               aria-labelledby="predictive-search-products"
             >
               {%- for product in predictive_search.resources.products limit: 4 -%}
+
+                {%- assign the_variant_match = nil -%}
+                {%- assign is_a_mini_result = false -%}
+
+                {%- assign original_url = product.url | split: '#' | first -%}
+                {%- if original_url contains 'variant=' -%}
+                  {%- assign item_variant_id = original_url | split: 'variant=' | last | split: '&' | first | strip -%}
+                  {%- assign item_variant_id_num = item_variant_id | plus: 0 -%}
+
+                  {%- comment -%} Fast find via where filter {%- endcomment -%}
+                  {%- assign the_variant_match = product.variants | where: 'id', item_variant_id_num | first -%}
+
+                  {%- comment -%} Fallback loop (not usually needed) {%- endcomment -%}
+                  {%- if the_variant_match == nil -%}
+                    {%- for v in product.variants -%}
+                      {%- if v.id == item_variant_id_num -%}
+                        {%- assign the_variant_match = v -%}
+                        {%- break -%}
+                      {%- endif -%}
+                    {%- endfor -%}
+                  {%- endif -%}
+                {%- endif -%}
+
+                {% if the_variant_match.title contains 'Mini' or the_variant_match.title contains 'mini' or the_variant_match.option3 contains 'Mini' or the_variant_match.option3 contains 'mini' %}
+                  {%- assign is_a_mini_result = true -%}
+                {% endif %}
+
                 {% assign isWholesaleCustomer = false %}
                 {% if customer and customer.b2b? %}
                   {% assign isWholesaleCustomer = true %}
@@ -148,6 +175,48 @@
                     {% assign productClass = 'wholesale-cart-button' %}
                   {% endif %}
                 {% endif %}
+
+                {%- if is_b2b -%}
+                  {%- assign safe_variant = product.selected_or_first_available_variant -%}
+                {%- else -%}
+                  {%- for v in product.variants -%}
+                    {%- assign v_title_lc = v.title | downcase -%}
+                    {%- assign o1 = v.option1 | default: '' | strip | downcase -%}
+                    {%- assign o2 = v.option2 | default: '' | strip | downcase -%}
+                    {%- assign o3 = v.option3 | default: '' | strip | downcase -%}
+                    {%- assign is_mini = false -%}
+
+                    {%- if v_title_lc contains 'mini' or o1 contains 'mini' or o2 contains 'mini' or o3 contains 'mini' -%}
+                      {%- assign is_mini = true -%}
+                    {%- endif -%}
+
+                    {%- if is_mini == false and v.available -%}
+                      {%- assign safe_variant = v -%}
+                      {%- break -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+                {%- endif -%}
+
+                {% if is_a_mini_result %}
+                  {% assign new_url = product.handle | prepend: 'products/' %}
+                  {%- for v in product.variants -%}
+                    {% if v.option1 != 'Mini' and v.option2 == 'White' and v.option3 != 'Mini' %}
+                      {% assign new_url = new_url | append: '?variant=' | append: v.id %}
+                      {% break %}
+                    {% endif %}
+                  {%- endfor -%}
+                {% endif %}
+
+                {% assign item_url = product.url %}
+                {% if is_a_mini_result and isWholesaleCustomer == false %}
+                  {% for v in product.variants %}
+                    {% if v.option1 != 'Mini' and v.option2 == 'White' and v.option3 != 'Mini' and v.available %}
+                      {% assign item_url = v.url %}
+                      {% break %}
+                    {% endif %}
+                  {% endfor %}
+                {% endif %}
+
                 <li
                   id="predictive-search-option-product-{{ forloop.index }}"
                   class="predictive-search__list-item"
@@ -165,7 +234,7 @@
                     {% endif %}
                   {% endif %}
                   <a
-                    href="{{ product.url }}"
+                    href="{{item_url}}"
                     class="{{ productClass }} predictive-search__item predictive-search__item--link-with-thumbnail link link--text"
                     tabindex="-1"
                   >
