@@ -1,3 +1,8 @@
+{% assign isWholesaleCustomer = false %}
+{% if customer and customer.b2b? %}
+  {% assign isWholesaleCustomer = true %}
+{% endif %}
+
 {% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
 {%- if predictive_search.performed -%}
   {% assign first_column_results_size = predictive_search.resources.queries.size
@@ -133,9 +138,20 @@
             >
               {%- for product in predictive_search.resources.products limit: 4 -%}
 
+                {% comment %}
+                  Begin: Mini product prevention for non wholesale customers
+                  Need to prevent non wholesale customers from getting product search results that go back to product pages with Mini variant selected
+                  This code looks at the URL of the returned search result to determine if that URL is in fact going to a mini variant. If so it will swap out that URL with the URL of the first Frame Style: Not Mini / Frame Color: White / Frame Size: Not Mini
+                {% endcomment %}
+                {% comment %}
+                  - Start with some variable assignments
+                {% endcomment %}
                 {%- assign the_variant_match = nil -%}
                 {%- assign is_a_mini_result = false -%}
 
+                {% comment %}
+                  - Get the URL of the item and determine if it has a variant ID
+                {% endcomment %}
                 {%- assign original_url = product.url | split: '#' | first -%}
                 {%- if original_url contains 'variant=' -%}
                   {%- assign item_variant_id = original_url | split: 'variant=' | last | split: '&' | first | strip -%}
@@ -143,25 +159,16 @@
 
                   {%- comment -%} Fast find via where filter {%- endcomment -%}
                   {%- assign the_variant_match = product.variants | where: 'id', item_variant_id_num | first -%}
-
-                  {%- comment -%} Fallback loop (not usually needed) {%- endcomment -%}
-                  {%- if the_variant_match == nil -%}
-                    {%- for v in product.variants -%}
-                      {%- if v.id == item_variant_id_num -%}
-                        {%- assign the_variant_match = v -%}
-                        {%- break -%}
-                      {%- endif -%}
-                    {%- endfor -%}
-                  {%- endif -%}
-                {%- endif -%}
-
-                {% if the_variant_match.title contains 'Mini' or the_variant_match.title contains 'mini' or the_variant_match.option3 contains 'Mini' or the_variant_match.option3 contains 'mini' %}
-                  {%- assign is_a_mini_result = true -%}
+                  {%- assign the_variant_match_title = the_variant_match.title | downcase -%}
+                  {%- assign the_variant_match_o1 = the_variant_match.option1 | downcase -%}
+                  {%- assign the_variant_match_o3 = the_variant_match.option1 | downcase -%}
                 {% endif %}
 
-                {% assign isWholesaleCustomer = false %}
-                {% if customer and customer.b2b? %}
-                  {% assign isWholesaleCustomer = true %}
+                {% comment %}
+                  - Is the found variant is a Mini variant as determined by the value of either option1 or option3
+                {% endcomment %}
+                {% if the_variant_match_title contains 'mini'  or the_variant_match_o1 contains 'mini' or the_variant_match_o3 contains 'mini' %}
+                  {%- assign is_a_mini_result = true -%}
                 {% endif %}
 
                 {% assign productClass = '' %}
@@ -176,46 +183,19 @@
                   {% endif %}
                 {% endif %}
 
-                {%- if is_b2b -%}
-                  {%- assign safe_variant = product.selected_or_first_available_variant -%}
-                {%- else -%}
-                  {%- for v in product.variants -%}
-                    {%- assign v_title_lc = v.title | downcase -%}
-                    {%- assign o1 = v.option1 | default: '' | strip | downcase -%}
-                    {%- assign o2 = v.option2 | default: '' | strip | downcase -%}
-                    {%- assign o3 = v.option3 | default: '' | strip | downcase -%}
-                    {%- assign is_mini = false -%}
-
-                    {%- if v_title_lc contains 'mini' or o1 contains 'mini' or o2 contains 'mini' or o3 contains 'mini' -%}
-                      {%- assign is_mini = true -%}
-                    {%- endif -%}
-
-                    {%- if is_mini == false and v.available -%}
-                      {%- assign safe_variant = v -%}
-                      {%- break -%}
-                    {%- endif -%}
-                  {%- endfor -%}
-                {%- endif -%}
-
-                {% if is_a_mini_result %}
-                  {% assign new_url = product.handle | prepend: 'products/' %}
-                  {%- for v in product.variants -%}
-                    {% if v.option1 != 'Mini' and v.option2 == 'White' and v.option3 != 'Mini' %}
-                      {% assign new_url = new_url | append: '?variant=' | append: v.id %}
-                      {% break %}
-                    {% endif %}
-                  {%- endfor -%}
-                {% endif %}
-
+                {% comment %}
+                  - Set the correct item URL based on the results above
+                  - Wholesale customers get unaltered result
+                  - Non Wholesale customers who got Mini results get an altered URL with the variant query param removed
+                {% endcomment %}
                 {% assign item_url = product.url %}
+                {% assign param_to_remove = '&variant=' | append: item_variant_id %}
                 {% if is_a_mini_result and isWholesaleCustomer == false %}
-                  {% for v in product.variants %}
-                    {% if v.option1 != 'Mini' and v.option2 == 'White' and v.option3 != 'Mini' and v.available %}
-                      {% assign item_url = v.url %}
-                      {% break %}
-                    {% endif %}
-                  {% endfor %}
+                  {% assign item_url = item_url | remove: param_to_remove %}
                 {% endif %}
+                {% comment %}
+                  End: Mini product prevention for non wholesale customers
+                {% endcomment %}
 
                 <li
                   id="predictive-search-option-product-{{ forloop.index }}"
