@@ -1869,6 +1869,14 @@ fieldset.product-form__input .custom-option-label {
   z-index: 2;
 }
 
+.custom-select-dropdown.disallow-open {
+  pointer-events: none;
+}
+
+.custom-select-dropdown.disallow-open .icon-arrow-down {
+  display: none;
+}
+
 .custom-select-dropdown.active {
   outline: none;
 }
