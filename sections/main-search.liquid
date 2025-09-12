@@ -97,6 +97,11 @@
   }
 {%- endstyle -%}
 
+{% assign isWholesaleCustomer = false %}
+{% if customer and customer.b2b? %}
+  {% assign isWholesaleCustomer = true %}
+{% endif %}
+
 {%- render 'page-header', image: shop.metafields.global.search_img.value, title: 'Search', subheader: false -%}
 
 {% paginate search.results by 24 %}
@@ -530,6 +535,55 @@
                                 assign arrangement = item.metafields['Photography Data']['Panel Arrangement']
                               endif
                             -%}
+
+                            {% comment %}
+                              Begin: Mini product prevention for non wholesale customers
+                              Need to prevent non wholesale customers from getting product search results that go back to product pages with Mini variant selected
+                              This code looks at the URL of the returned search result to determine if that URL is in fact going to a mini variant. If so it will swap out that URL with the URL of the first Frame Style: Not Mini / Frame Color: White / Frame Size: Not Mini
+                            {% endcomment %}
+                            {% comment %}
+                              - Start with some variable assignments
+                            {% endcomment %}
+                            {%- assign the_variant_match = nil -%}
+                            {%- assign is_a_mini_result = false -%}
+
+                            {% comment %}
+                              - Get the URL of the item and determine if it has a variant ID
+                            {% endcomment %}
+                            {%- assign original_url = item.url | split: '#' | first -%}
+                            {%- if original_url contains 'variant=' -%}
+                              {%- assign item_variant_id = original_url | split: 'variant=' | last | split: '&' | first | strip -%}
+                              {%- assign item_variant_id_num = item_variant_id | plus: 0 -%}
+                              {%- comment -%}
+                                - Fast find the variant object that matches the search result
+                              {%- endcomment -%}
+                              {%- assign the_variant_match = item.variants | where: 'id', item_variant_id_num | first -%}
+                              {%- assign the_variant_match_title = the_variant_match.title | downcase -%}
+                              {%- assign the_variant_match_o1 = the_variant_match.option1 | downcase -%}
+                              {%- assign the_variant_match_o3 = the_variant_match.option1 | downcase -%}
+                            {%- endif -%}
+
+                            {% comment %}
+                              - Is the found variant is a Mini variant as determined by the value of either option1 or option3
+                            {% endcomment %}
+                            {% if the_variant_match_title contains 'mini'  or the_variant_match_o1 contains 'mini' or the_variant_match_o3 contains 'mini' %}
+                              {%- assign is_a_mini_result = true -%}
+                            {% endif %}
+
+                            {% comment %}
+                              - Set the correct item URL based on the results above
+                              - Wholesale customers get unaltered result
+                              - Non Wholesale customers who got Mini results get an altered URL with the variant query param removed
+                            {% endcomment %}
+                            {% assign item_url = item.url %}
+                            {% assign param_to_remove = '&variant=' | append: item_variant_id %}
+                            {% if is_a_mini_result and isWholesaleCustomer == false %}
+                              {% assign item_url = item_url | remove: param_to_remove %}
+                            {% endif %}
+                            {% comment %}
+                              End: Mini product prevention for non wholesale customers
+                            {% endcomment %}
+
                             {% render 'card-product',
                               card_product: item,
                               media_aspect_ratio: section.settings.image_ratio,
@@ -541,7 +595,9 @@
                               show_quick_add: true,
                               section_id: section.id,
                               vertical_image: is_vertical,
-                              arrangement: arrangement
+                              arrangement: arrangement,
+                              item_url: item_url,
+                              is_mini: is_a_mini_result
                             %}
                           {%- when 'article' -%}
                             {% render 'article-card',

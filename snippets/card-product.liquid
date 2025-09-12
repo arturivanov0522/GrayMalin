@@ -86,6 +86,11 @@
     }
   </script>
 
+  {% assign card_product_url = card_product.url %}
+  {% if is_mini %}
+    {% assign card_product_url = item_url %}
+  {% endif %}
+  
   <div class="card-wrapper cb-product-card product-card-wrapper underline-links-hover {% if is_private %} private {% endif %} {% if vertical_image %}product-vertical vertical-type-{{ arrangement }} {% else %}horizontal-type-{{ arrangement }} {% endif %} ">
 
     {% comment %}
@@ -143,7 +148,7 @@
       >
         <a
           class="hidden_url"
-          href="{{ card_product.url }}"
+          href="{{ card_product_url }}"
           aria-label="Navigate to {{ card_product.url }}"
         ></a>
 
