@@ -9403,6 +9403,16 @@ html {
   }
 }
 
+@media screen and (max-width: 768px) {
+  .product-section .main-product-gallery.slick-slider .slick-prev {
+    display: none;
+  }
+
+  .product-section .main-product-gallery.slick-slider .slick-next {
+    display: none;
+  }
+}
+
 .pdp-carousel-wrap.loading {
   max-height: 100vh;
   opacity: 0;
