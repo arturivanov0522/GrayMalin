@@ -66,7 +66,9 @@
 
   assign framed = false
   if product.title contains 'Frame'
-    assign framed = true
+    unless product.handle contains 'final-sale'
+      assign framed = true
+    endunless
   endif
 
   assign is_final_sale = false
