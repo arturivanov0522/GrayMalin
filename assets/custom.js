@@ -364,11 +364,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
     //Product page option frames size wall preview
     $('.option-print-size label').on('click',function(){
-        $('.main-product-gallery .slide-wall-preview').attr('data-frame-size',  $('.option-print-size #' + $(this).attr('for')).data('frame-size'));
+        $('.main-product-gallery .slide-wall-preview').attr('data-frame-size',  $('.product__info-wrapper .option-print-size #' + $(this).attr('for')).data('frame-size'));
     });
 
     if ($('.option-print-size input:checked').length > 0) {
-        $('.main-product-gallery .slide-wall-preview').attr('data-frame-size',  $('.option-print-size input:checked').data('frame-size'));
+        $('.main-product-gallery .slide-wall-preview').attr('data-frame-size',  $('.product__info-wrapper .option-print-size input:checked').data('frame-size'));
     }
 
     //Product page tabs
