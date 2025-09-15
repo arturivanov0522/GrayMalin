@@ -4577,12 +4577,16 @@ header.header {
     height: 100vh;
   }
 
-  .section-header.menu-open .header__icon.header__icon--menu > span.mobile-close {
+  .section-header.menu-open
+    .header__icon.header__icon--menu
+    > span.mobile-close {
     position: absolute;
     top: -42px;
     left: 0;
   }
-  .section-header.menu-open .header__icon.header__icon--menu > span.mobile-burger {
+  .section-header.menu-open
+    .header__icon.header__icon--menu
+    > span.mobile-burger {
     position: absolute;
   }
 }
