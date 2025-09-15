@@ -487,36 +487,50 @@
 /* Product Card Flags */
 .card__flag-wrap {
   position: absolute;
-  top: 10px;
-  left: -6px;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.card__flag {
-  border-radius: 100%;  
-  background-color: #f9f9f9;
-  border: 1px solid var(--dark-blue);
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;  
-  z-index: 1;  
+  top: 0;
+  left: -24px;  
+  z-index: 1;
 }
 
 @media screen and (min-width: 750px) {
   .card__flag-wrap {  
-    left: -8px;    
+    left: -18px;    
   }
 }
 
-.card__flag p {  
-  color: var(--dark-blue);  
-  text-align: center;  
-  font-size: 10px;
-  font-family: var(--font-heading-family);
-  font-weight: 500;
-  line-height: 10px;
+.card__flag {
+  position: relative;
+  display: inline-block;
+  padding: 3px 26.5px 3px 10px;
+  background-color: var(--dark-blue);
 }
+
+.card__flag:before {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 0; 
+  height: 0; 
+  border-top: 16px solid transparent;
+  border-bottom: 16px solid transparent; 
+  border-right: 16px solid white;
+} 
+
+.product-block.grid__item:hover .card__flag:before {  
+  border-right: 16px solid #f9f9f9;
+}
+
+.card__flag p {
+  margin: 0;
+}
+
+.card__flag .metafield-rich_text_field p {
+  line-height: 26px;
+  font-size: 12px;
+  letter-spacing: 0.1px;
+  font-weight: 500;      
+  color: #ffffff;
+  text-transform: uppercase;
+}
+  
