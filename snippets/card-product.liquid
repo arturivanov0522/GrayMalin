@@ -101,7 +101,7 @@
         {%- if flag.tag.value -%}
           {%- for pa_tag in flag.tag.value -%}
             {%- if card_product.tags contains pa_tag -%}
-              <div class="card__flag">
+              <div class="card__flag" style="--color: {{ flag.text_color }};--background-color: {{ flag.background_color }}">
                 {{ flag.text | metafield_tag }}
               </div>
               {% break %}
