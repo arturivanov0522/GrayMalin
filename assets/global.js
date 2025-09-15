@@ -1163,14 +1163,14 @@ class VariantSelects extends HTMLElement {
         }
       }, 1000);
     }
-    if (this.currentVariant.option1 == "Shadow Box" || this.currentVariant.option1 == "Premium Archival") {
-      if(noFrameInput){
-        noFrameInput.classList.remove('disabled');
-      }
-    }
-    if (this.currentVariant.title.includes('Premium Archival')) {
-      antiGlareInput.removeAttribute('disabled');
-    }
+    // if (this.currentVariant.option1 == "Shadow Box" || this.currentVariant.option1 == "Premium Archival") {
+    //   if(noFrameInput){
+    //     noFrameInput.classList.remove('disabled');
+    //   }
+    // }
+    // if (this.currentVariant.title.includes('Premium Archival')) {
+    //   antiGlareInput.removeAttribute('disabled');
+    // }
     this.onUpdateGallery();
     var frameStyle = this.currentVariant.option1;
     if (this.currentVariant.option1 == "Mini"){
