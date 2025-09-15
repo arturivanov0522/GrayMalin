@@ -502,7 +502,7 @@
   position: relative;
   display: inline-block;
   padding: 3px 26.5px 3px 10px;
-  background-color: var(--dark-blue);
+  background-color: var(--background-color, --dark-blue);  
 }
 
 .card__flag:before {
@@ -530,7 +530,7 @@
   font-size: 12px;
   letter-spacing: 0.1px;
   font-weight: 500;      
-  color: #ffffff;
+  color: var(--color, #ffffff);
   text-transform: uppercase;
 }
   
