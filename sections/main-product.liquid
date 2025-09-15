@@ -293,7 +293,7 @@
                   {%- endform -%}
                 </div> {% endcomment %}
 
-                {% if section.settings.enable_pdp_announcement %}
+                {% comment %} {% if section.settings.enable_pdp_announcement %}
                   <div class="desktop-only">
                     {%- for pdp_announcement in shop.metaobjects.pdp_announcements.values -%}
                       {%- if pdp_announcement.tag.value -%}
@@ -315,7 +315,7 @@
                       {%- endif -%}
                     {%- endfor -%}
                   </div>
-                {% endif %}
+                {% endif %} {% endcomment %}
 
               {%- when 'inventory' -%}
                 <p
