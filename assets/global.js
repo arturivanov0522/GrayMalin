@@ -1017,7 +1017,7 @@ class VariantSelects extends HTMLElement {
 
   clickOnSizeOption(dropdown, dropdown_header, variantChange) {
     const bodyOverlay = document.getElementById('body-overlay');
-    const sizeOptions = this.querySelectorAll('.input-label-wrap.print-size');
+    const sizeOptions = this.querySelectorAll('.input-label-wrap.option-input');
     const selector_footer = this.querySelector('.selection-footer .edition-note');
     const selector_footer_drawer = this.querySelector('.upsell-variant-options .selection-footer .edition-note');
     const editionPrintWrap = this.querySelector('.selection-footer .edition-print');
@@ -1044,6 +1044,8 @@ class VariantSelects extends HTMLElement {
         //   editionPrintWrap.style.display = 'none';
         // }
 
+        
+
         if(valueType == 'print-size') {
           dropdown_header.forEach(header => {
             header.querySelector('.select-header-text').innerHTML = `${valueName}` + `<span class="option-dimensions"><span class="frame-size">${valueSize}</span><span class="print-size">${valueSizePrint}</span></span>`;
@@ -1062,6 +1064,16 @@ class VariantSelects extends HTMLElement {
               editionPrintWrap.style.display = 'flex';
             }
           }
+        } else if(valueType == 'phone-size'){
+          dropdown_header.forEach(header => {
+            header.querySelector('.select-header-text').innerHTML = `${valueSize}`;
+          });
+          dropdown.classList.remove('active');
+          bodyOverlay?.classList.remove('show');
+          // A Size has been selected. Allow add to cart now.
+          //addToCartButton.classList.remove('no-size-selected-yet');
+          //addToCartButton.removeAttribute('disabled');
+          //addToCartButtonText.textContent = window.variantStrings.addToCart;
         }
       });
     });
