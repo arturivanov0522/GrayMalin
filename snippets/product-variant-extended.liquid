@@ -117,6 +117,7 @@
           </fieldset>
         {%- endunless -%}
       {%- else -%}
+      
         <fieldset class="{% if product_has_3_options %}has-3{% endif %} js product-form__input option-container {% if option.name == 'Frame Color' %}option-framing{% endif%} option-{{ option.name | replace: " ", "-" | downcase }}">
           {%- assign opt_name = option.name -%}
           {%- if option.name == 'Frame Style' -%}
@@ -177,6 +178,7 @@
           {% endif  %}
           {% render 'product-options-extended', product: product, first_variant: first_variant_option2, option: option, block: block, section_id: section_id, has_3_options: product_has_3_options, discount_meta: discount_meta %}
         </fieldset>
+
         {% if option.name == 'Frame Color' or option.name == 'Framing' and product_limited == false %}
           <!-- option GLare -->
           {%- liquid
@@ -322,6 +324,7 @@
 
           </div>
         {% endif %}
+
       {%- endif -%}
     {%- endfor -%}
 
