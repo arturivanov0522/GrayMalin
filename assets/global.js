@@ -1255,7 +1255,7 @@ class VariantSelects extends HTMLElement {
               input.checked = false;
               input.classList.add('disabled');
             } 
-            input.parentElement.classList.add('disabled'); 
+            input.parentElement.classList.add('disabled');
           } else if(option.dataset.valueHandle == "Small") {
             if(input && !input.checked) {
               
