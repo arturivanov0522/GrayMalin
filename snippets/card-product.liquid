@@ -378,7 +378,14 @@
                               assign url = 'private-' | append: url
                               assign url_ns = 'private-' | append: url_ns
                             endif
+
+                            assign first_variant = card_product.variants.first
+                            if first_variant.option1 == 'Shadow Box' 
+                              assign url = url | prepend: 'shadow-box-' 
+                              assign url_ns = url_ns | prepend: 'shadow-box-'
+                            endif
                           -%}
+
                           <button
                             class="cb-swatch-item {{ option_value_downcase }}-frame"
                             data-url="{{ url |  asset_url }}"
