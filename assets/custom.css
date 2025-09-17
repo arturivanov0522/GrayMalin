@@ -429,6 +429,10 @@
   background-image: url("no-frame-vert-ns-v1.webp");
 }
 
+.grid-block .frame-product.grid__item:hover .product-vertical.shadow-box-default .card__media {
+  background-image: url("no-frame-vert-ns-v1.webp");
+}
+
 .grid-block
   .frame-product.grid__item:hover
   .product-vertical
@@ -440,8 +444,16 @@
   background-image: url("no-frame-hor-ns-v1.webp");
 }
 
+.grid-block .frame-product.grid__item:hover .shadow-box-default .card__media {
+  background-image: url("no-frame-hor-ns-v1.webp");
+}
+
 .grid-block .frame-product.grid__item:hover .card__media:last-child {
   background-image: url("no-frame-hor-v1.webp");
+}
+
+.grid-block .frame-product.grid__item:hover .shadow-box-default .card__media:last-child {
+  background-image: url("no-frame-hor-ns-v1.webp");
 }
 
 /*Defalult no-frame grid item hover for private*/
