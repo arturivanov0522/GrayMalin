@@ -23,6 +23,16 @@
 {{ 'component-rating.css' | asset_url | stylesheet_tag }}
 {{ 'component-volume-pricing.css' | asset_url | stylesheet_tag }}
 
+{%- liquid 
+  assign first_variant = card_product.variants.first
+  assign is_a_shadow_box_default = false
+  if first_variant.option1 == 'Shadow Box' 
+    assign url = url | prepend: 'shadow-box-' 
+    assign url_ns = url_ns | prepend: 'shadow-box-'
+    assign is_a_shadow_box_default = true
+  endif
+-%}
+
 {%- if card_product and card_product != empty -%}
   {%- liquid
     assign ratio = 1
@@ -86,7 +96,7 @@
     }
   </script>
   
-  <div class="card-wrapper cb-product-card product-card-wrapper underline-links-hover {% if is_private %} private {% endif %} {% if vertical_image %}product-vertical vertical-type-{{ arrangement }} {% else %}horizontal-type-{{ arrangement }} {% endif %} ">
+  <div class="{% if is_a_shadow_box_default %}shadow-box-default{% endif %} card-wrapper cb-product-card product-card-wrapper underline-links-hover {% if is_private %} private {% endif %} {% if vertical_image %}product-vertical vertical-type-{{ arrangement }} {% else %}horizontal-type-{{ arrangement }} {% endif %} ">
     <div
       class="
         card card--{{ settings.card_style }}
@@ -379,11 +389,6 @@
                               assign url_ns = 'private-' | append: url_ns
                             endif
 
-                            assign first_variant = card_product.variants.first
-                            if first_variant.option1 == 'Shadow Box' 
-                              assign url = url | prepend: 'shadow-box-' 
-                              assign url_ns = url_ns | prepend: 'shadow-box-'
-                            endif
                           -%}
 
                           <button
