@@ -1070,10 +1070,10 @@ class VariantSelects extends HTMLElement {
           });
           dropdown.classList.remove('active');
           bodyOverlay?.classList.remove('show');
-          // A Size has been selected. Allow add to cart now.
-          //addToCartButton.classList.remove('no-size-selected-yet');
-          //addToCartButton.removeAttribute('disabled');
-          //addToCartButtonText.textContent = window.variantStrings.addToCart;
+          // A Case has been selected. Allow add to cart now.
+          addToCartButton.classList.remove('no-size-selected-yet');
+          addToCartButton.removeAttribute('disabled');
+          addToCartButtonText.textContent = window.variantStrings.addToCart;
         }
       });
     });

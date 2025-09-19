@@ -4080,7 +4080,7 @@ header.header {
 }
 
 .header__icon.header__icon--cart {
-  min-width: 50px;
+  min-width: 16px;
   justify-content: flex-start !important;
   gap: 3px;
 }
@@ -13328,10 +13328,8 @@ media-gallery .hidden {
 }
 
 @media (max-width: 767px) {
-  .option-print-size
-    .custom-select-dropdown
-    .custom-select-dropdown-header
-    .icon-close {
+  .option-print-size .custom-select-dropdown .custom-select-dropdown-header .icon-close,
+  .option-iphone-size .custom-select-dropdown .custom-select-dropdown-header .icon-close {
     display: none !important;
   }
 
@@ -13339,4 +13337,5 @@ media-gallery .hidden {
   #product-select-iphone-size .open-show .icon-close {
     display: flex !important;
   }
+
 }
