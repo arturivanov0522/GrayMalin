@@ -356,6 +356,12 @@
                               assign url = 'private-' | append: url
                               assign url_ns = 'private-' | append: url_ns
                             endif
+
+                            if is_a_shadow_box_default
+                              assign url = url | prepend: 'shadow-box-'
+                              assign url_ns = url | prepend: 'shadow-box-' 
+                            endif
+                            
                           -%}
                           <button
                             class="cb-swatch-item {{ option_value_downcase }}-frame"
@@ -366,6 +372,7 @@
                         {%- endfor -%}
                       </div>
                     {%- else -%}
+                    
                       <div class="cb-swatches-container horizontal-images horizontal-images-ns">
                         {%- for option_value in option.values -%}
                           {%- if option_value contains 'Anti-Glare' -%}
@@ -387,6 +394,11 @@
                             if is_private
                               assign url = 'private-' | append: url
                               assign url_ns = 'private-' | append: url_ns
+                            endif
+
+                            if is_a_shadow_box_default
+                              assign url = url | prepend: 'shadow-box-'
+                              assign url_ns = url | prepend: 'shadow-box-' 
                             endif
 
                           -%}
