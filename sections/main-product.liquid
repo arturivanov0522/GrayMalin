@@ -178,7 +178,7 @@
         {%- liquid
           assign is_framing = false
           assign is_vertical = false
-          if product.metafields['Photography Data'].Orientation or product.handle == 'the-beach-bronco-pup-iphone-case-lemonade-test'
+          if product.metafields['Photography Data'].Orientation or is_phone_case
             assign is_framing = true
             if product.metafields['Photography Data'].Orientation == 'vertical'
               assign is_vertical = true
@@ -852,6 +852,7 @@
                         {% endif %}
                       </div>
                     {%- endif -%}
+                    
                     {%- if is_framing -%}
                       {% render 'product-variant-extended',
                         product: product,
