@@ -490,6 +490,7 @@
   top: 0;
   left: -24px;  
   z-index: 1;
+  overflow: hidden;
 }
 
 @media screen and (min-width: 750px) {
@@ -500,26 +501,36 @@
 
 .card__flag {
   position: relative;
-  display: inline-block;
-  padding: 3px 26.5px 3px 10px;
+  display: flex;
+  flex-direction: row-reverse;
+}
+
+.card__flag-inner {
+  padding: 3px 11px 3px 10px;
   background-color: var(--background-color, var(--dark-blue));  
 }
 
 .card__flag:before {
   content: '';
-  position: absolute;
-  right: 0;
-  top: 0;
-  width: 0; 
-  height: 0; 
-  border-top: 16px solid transparent;
-  border-bottom: 16px solid transparent; 
-  border-right: 16px solid white;
+  position: relative;
+  right: 11px;
+  top: -11px;
+  width: 22px; 
+  height: 22px; 
+  transform: rotate(45deg);
+  background: #56678b;
 } 
 
-.product-block.grid__item:hover .card__flag:before {  
-  border-right: 16px solid #f9f9f9;
-}
+.card__flag:after {
+  content: '';
+  position: absolute;
+  right: 11px;
+  bottom: -11px;
+  width: 22px; 
+  height: 22px; 
+  transform: rotate(-45deg);
+  background: #56678b;
+} 
 
 .card__flag p {
   margin: 0;
