@@ -293,6 +293,10 @@ fieldset.product-form__input .form__label {
   pointer-events: none;
 }
 
+.product-form__input .phone-option-input input[type='radio'].disabled + label {
+  pointer-events: initial;
+}
+
 .product-form__input input[type='radio'].noframe-input {
   margin: 0;
   width: 16px;
@@ -440,7 +444,7 @@ fieldset.product-form__input .form__label {
 
 .product-form__submit.no-size-selected-yet {
   cursor: not-allowed;
-  /* pointer-events: none; */
+  pointer-events: none;
   opacity: .5;
 }
 
@@ -1869,6 +1873,14 @@ fieldset.product-form__input .custom-option-label {
   z-index: 2;
 }
 
+.custom-select-dropdown.disallow-open {
+  pointer-events: none;
+}
+
+.custom-select-dropdown.disallow-open .icon-arrow-down {
+  display: none;
+}
+
 .custom-select-dropdown.active {
   outline: none;
 }
@@ -1888,6 +1900,11 @@ fieldset.product-form__input .custom-option-label {
   pointer-events: none;
   visibility: hidden;
   transition: all .4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  max-height: calc(62vh - 130px);
+  min-height: 300px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  width: 100%;
 }
 
 .custom-select-dropdown.active .product-form-flex  {
@@ -2127,6 +2144,9 @@ fieldset.product-form__input .custom-option-label {
     outline: none;
     transform: translateY(10px);
     bottom: 0;
+    max-height: calc(70vh - 50px);
+    overflow-y: auto;
+    overflow-x: hidden;    
   }
 
   .custom-select-dropdown.active .product-form-flex {

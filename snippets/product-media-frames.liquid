@@ -66,7 +66,9 @@
 
   assign framed = false
   if product.title contains 'Frame'
-    assign framed = true
+    unless product.handle contains 'final-sale'
+      assign framed = true
+    endunless
   endif
 
   assign is_final_sale = false
@@ -77,6 +79,7 @@
   assign handleizedProductType = product.type | handleize
 -%}
 
+
 <media-gallery
   id="MediaGallery-{{ section.id }}{{ id_append }}"
   role="region"
@@ -84,9 +87,8 @@
   aria-label="{{ 'products.product.media.gallery_viewer' | t }}"
   data-desktop-layout="{{ section.settings.gallery_layout }}"
 >
-
   <!-- Main slider -->
-  <div class="main-product-gallery pswp-gallery" id="zoom-gallery">
+  <div class="main-product-gallery pswp-gallery {% if is_phone_case %}phone-case{% endif %}" id="zoom-gallery">
     {% assign main_image = product.featured_image %}
     {% if template.suffix == 'alternate' %}
       {% if is_clothing %}
@@ -177,12 +179,65 @@
             {%- endunless -%}
           {%- endfor -%}
       {% else %}
-        {%- for image in product.selected_or_first_available_variant.metafields.custom.image_gallery.value -%}
+        {% if product.selected_or_first_available_variant.metafields.custom.image_gallery.value %}
+          {%- for image in product.selected_or_first_available_variant.metafields.custom.image_gallery.value -%}
+            <div class="other">
+              <div class="card card--standard card--media">
+                <div class="card__inner clothing color-background-1 gradient " style="--ratio-percent: 100%;">
+                  <div class="card__media">
+                    <div class="media media--transparent media--hover-effect">
+                      <a
+                        class="zoom-wrap-anchor clothing"
+                        data-pswp-width="5000"
+                        data-pswp-height="4000"
+                        target="_blank"
+                        href="{{ image | image_url: width: image.width  }}"
+                        data-size="2048x2048"
+                        data-caption="{{ product.title }}"
+                      >
+                      <img
+                        srcset="
+                          {%- if image.width >= 165 -%}{{ image | image_url: width: 165 }} 165w,{%- endif -%}
+                          {%- if image.width >= 360 -%}{{ image | image_url: width: 360 }} 360w,{%- endif -%}
+                          {%- if image.width >= 533 -%}{{ image | image_url: width: 533 }} 533w,{%- endif -%}
+                          {%- if image.width >= 720 -%}{{ image | image_url: width: 720 }} 720w,{%- endif -%}
+                          {%- if image.width >= 940 -%}{{ image | image_url: width: 940 }} 940w,{%- endif -%}
+                          {%- if image.width >= 1066 -%}{{ image | image_url: width: 1066 }} 1066w,{%- endif -%}
+                          {{ image | image_url }} {{ image.width }}w
+                        "
+                        src="{{ image | image_url: width: image.width }}"
+                        sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                        alt="{% if image.alt %}{{ image.alt | escape }}{% else %}{% if handleizedProductType == 'photography' %}Photography by Gray Malin of {{ product.title }}{% else %}{{ product.title }} by Gray Malin{% endif %}{% endif %}"
+                        class="{% if is_final_sale %}final-sale {% if is_vertical %}vertical-final-sale{% endif %}{% endif %} motion-reduce{% if section.settings.image_zoom %} zoom--enabled{% endif %}"
+                        loading="lazy"
+                        width="{{ image.width }}"
+                        height="{{ image.height }}"
+                        oncontextmenu="return false;"
+                      >
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        {% else %}
+          {% assign image = product.images[0] %}
           <div class="other">
             <div class="card card--standard card--media">
-              <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
+              
+              <div class="card__inner clothing color-background-1 gradient " style="--ratio-percent: 100%;">
                 <div class="card__media">
-                  <div class="media media--transparent">
+                  <div class="media media--transparent media--hover-effect">
+                    <a
+                      class="zoom-wrap-anchor clothing"
+                      data-pswp-width="1000"
+                      data-pswp-height="667"
+                      target="_blank"
+                      href="{{ image | image_url: width: image.width  }}"
+                      data-size="2048x2048"
+                      data-caption="{{ product.title }}"
+                    >
                     <img
                       srcset="
                         {%- if image.width >= 165 -%}{{ image | image_url: width: 165 }} 165w,{%- endif -%}
@@ -202,12 +257,14 @@
                       height="{{ image.height }}"
                       oncontextmenu="return false;"
                     >
+                    </a>
                   </div>
                 </div>
               </div>
+
             </div>
           </div>
-        {%- endfor -%}
+        {% endif %}
       {% endif %}
     {% else %}
       {%- if product.images.size > 0 -%}

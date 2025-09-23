@@ -12,9 +12,13 @@
     endif
   endfor
   assign is_clothing = false
+  assign is_phone_case = false
   assign product_type_downcase = product.type | downcase
   if product_type_downcase == 'clothing' or product_type_downcase == 'apparel'
     assign is_clothing = true
+  endif
+  if product.handle contains 'iphone-case'
+    assign is_phone_case = true
   endif
 -%}
 
@@ -64,21 +68,15 @@
   {{ 'photoswipe.css' | asset_url | stylesheet_tag }}
   {{ 'photoswipe-lightbox.umd.min.js' | asset_url | script_tag }}
   {{ 'photoswipe.umd.min.js' | asset_url | script_tag }}
+
   <script>
-  const closeSVGString = '<svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-close" viewBox="0 0 64 64"><path fill-rule="evenodd" d="M32 29.714L53.714 8 56 10.286 34.286 32 56 53.714 53.714 56 32 34.286 10.286 56 8 53.714 29.714 32 8 10.286 10.286 8 32 29.714z"></path></svg>';
+    const closeSVGString = '<svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-close" viewBox="0 0 64 64"><path fill-rule="evenodd" d="M32 29.714L53.714 8 56 10.286 34.286 32 56 53.714 53.714 56 32 34.286 10.286 56 8 53.714 29.714 32 8 10.286 10.286 8 32 29.714z"></path></svg>';
 
     document.addEventListener('DOMContentLoaded', function () {
       const lightbox = new PhotoSwipeLightbox({
         gallery: '#zoom-gallery .zoom-wrap-anchor',
         bgOpacity: 1,
-        paddingFn: (viewportSize, itemData, index) => {
-          return {
-            top: viewportSize.x < 900 ? 0 : 0,
-            bottom: viewportSize.x < 900 ? 0 : 0,
-            left: viewportSize.x < 900 ? 0 : 0,
-            right: viewportSize.x < 900 ? 0 : 0
-          }
-        },
+        paddingFn: (viewportSize) => ({ top:0, right:0, bottom:0, left:0 }),
         initialZoomLevel: 'fit',
         secondaryZoomLevel: 'fill',
         pswpModule: PhotoSwipe,
@@ -86,15 +84,32 @@
       });
       lightbox.init();
 
+      // Existing button handler (programmatic open)
       const btn = document.getElementById('zoom-button');
-      btn.onclick = (e) => {
-        e.preventDefault();
-        if(document.querySelector('#zoom-gallery .slick-current .zoom-wrap-anchor')){
-          lightbox.loadAndOpen(0, {
-            gallery: document.querySelector('#zoom-gallery .slick-current .zoom-wrap-anchor')
-          });
+      if (btn) {
+        btn.onclick = (e) => {
+          e.preventDefault();
+          const currentAnchor = document.querySelector('#zoom-gallery .slick-current .zoom-wrap-anchor');
+          if (currentAnchor) {
+            lightbox.loadAndOpen(0, { gallery: currentAnchor });
+          }
+        };
+      }
+
+      // 🔥 Event delegation: any click on .zoom-wrap-anchor triggers #zoom-button
+      document.addEventListener('click', (e) => {
+        const anchor = e.target.closest('.zoom-wrap-anchor');
+        if (!anchor) return;
+
+        e.preventDefault(); // stop normal link behavior
+
+        const dynamicBtn = document.querySelector('#zoom-button');
+        if (dynamicBtn) {
+          dynamicBtn.click();
+        } else {
+          console.warn('⚠️ #zoom-button not found when .zoom-wrap-anchor was clicked');
         }
-      };
+      });
     });
   </script>
 
@@ -159,11 +174,11 @@
       </div>
 
       <div class="grid__item product__media-wrapper {% if section.settings.media_position == 'right' %} medium-hide large-up-hide{% endif %}">
-        {% render 'product-media-frames', variant_images: variant_images, is_clothing: is_clothing %}
+        {% render 'product-media-frames', variant_images: variant_images, is_clothing: is_clothing, is_phone_case: is_phone_case %}
         {%- liquid
           assign is_framing = false
           assign is_vertical = false
-          if product.metafields['Photography Data'].Orientation
+          if product.metafields['Photography Data'].Orientation or is_phone_case
             assign is_framing = true
             if product.metafields['Photography Data'].Orientation == 'vertical'
               assign is_vertical = true
@@ -293,7 +308,7 @@
                   {%- endform -%}
                 </div> {% endcomment %}
 
-                {% if section.settings.enable_pdp_announcement %}
+                {% comment %} {% if section.settings.enable_pdp_announcement %}
                   <div class="desktop-only">
                     {%- for pdp_announcement in shop.metaobjects.pdp_announcements.values -%}
                       {%- if pdp_announcement.tag.value -%}
@@ -315,7 +330,7 @@
                       {%- endif -%}
                     {%- endfor -%}
                   </div>
-                {% endif %}
+                {% endif %} {% endcomment %}
 
               {%- when 'inventory' -%}
                 <p
@@ -837,6 +852,7 @@
                         {% endif %}
                       </div>
                     {%- endif -%}
+                    
                     {%- if is_framing -%}
                       {% render 'product-variant-extended',
                         product: product,

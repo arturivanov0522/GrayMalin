@@ -23,6 +23,16 @@
 {{ 'component-rating.css' | asset_url | stylesheet_tag }}
 {{ 'component-volume-pricing.css' | asset_url | stylesheet_tag }}
 
+{%- liquid 
+  assign first_variant = card_product.variants.first
+  assign is_a_shadow_box_default = false
+  if first_variant.option1 == 'Shadow Box' 
+    assign url = url | prepend: 'shadow-box-' 
+    assign url_ns = url_ns | prepend: 'shadow-box-'
+    assign is_a_shadow_box_default = true
+  endif
+-%}
+
 {%- if card_product and card_product != empty -%}
   {%- liquid
     assign ratio = 1
@@ -85,8 +95,49 @@
       }
     }
   </script>
-  
-  <div class="card-wrapper cb-product-card product-card-wrapper underline-links-hover {% if is_private %} private {% endif %} {% if vertical_image %}product-vertical vertical-type-{{ arrangement }} {% else %}horizontal-type-{{ arrangement }} {% endif %} ">
+
+  <div class="{% if is_a_shadow_box_default %}shadow-box-default{% endif %} card-wrapper cb-product-card product-card-wrapper underline-links-hover {% if is_private %} private {% endif %} {% if vertical_image %}product-vertical vertical-type-{{ arrangement }} {% else %}horizontal-type-{{ arrangement }} {% endif %} ">
+
+    {% comment %}
+      Product Card flags feature:
+        - Flags live in metaobjects
+        - Flags can be applied on the collection level via metafield on the collection
+          or...
+          Flags can be applied on the individual product level via tags
+    {% endcomment %}
+
+    {% capture product_flag %}
+      {%- for flag in shop.metaobjects.plp_flags.values -%}
+        {%- if flag.tag.value -%}
+          {%- for pa_tag in flag.tag.value -%}
+            {%- if card_product.tags contains pa_tag -%}
+              <div class="card__flag" >
+                <div class="card__flag-inner" style="--color: {{ flag.text_color }};--background-color: {{ flag.background_color }}">
+                  {{ flag.text | metafield_tag }}
+                </div>
+              </div>
+              {% break %}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {% endcapture %}
+
+    <div class="card__flag-wrap">
+      {% if has_collection_flags %}
+        {% for flag in collection_flags.value %}
+          <div class="card__flag">
+            <div class="card__flag-inner" style="--color: {{ flag.text_color }};--background-color: {{ flag.background_color }}">
+              {{ flag.text | metafield_tag }}
+            </div>
+          </div>
+        {% endfor %}
+        {{ product_flag }}
+      {% else %}
+        {{ product_flag }}
+      {% endif %}
+    </div>
+
     <div
       class="
         card card--{{ settings.card_style }}
@@ -346,6 +397,12 @@
                               assign url = 'private-' | append: url
                               assign url_ns = 'private-' | append: url_ns
                             endif
+
+                            if is_a_shadow_box_default
+                              assign url = url | prepend: 'shadow-box-'
+                              assign url_ns = url | prepend: 'shadow-box-' 
+                            endif
+                            
                           -%}
                           <button
                             class="cb-swatch-item {{ option_value_downcase }}-frame"
@@ -356,6 +413,7 @@
                         {%- endfor -%}
                       </div>
                     {%- else -%}
+                    
                       <div class="cb-swatches-container horizontal-images horizontal-images-ns">
                         {%- for option_value in option.values -%}
                           {%- if option_value contains 'Anti-Glare' -%}
@@ -378,7 +436,14 @@
                               assign url = 'private-' | append: url
                               assign url_ns = 'private-' | append: url_ns
                             endif
+
+                            if is_a_shadow_box_default
+                              assign url = url | prepend: 'shadow-box-'
+                              assign url_ns = url | prepend: 'shadow-box-' 
+                            endif
+
                           -%}
+
                           <button
                             class="cb-swatch-item {{ option_value_downcase }}-frame"
                             data-url="{{ url |  asset_url }}"

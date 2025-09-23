@@ -8,6 +8,13 @@
   - update_url: {Boolean} whether or not to update url when changing variants. If false, the url isn't updated. Default: true (optional).
 {% endcomment %}
 
+{% liquid
+  assign is_a_final_sale_product = false
+  if product.title contains 'Final Sale'
+    assign is_a_final_sale_product = true
+  endif
+-%}
+
 {%- assign product_limited = false -%}
 {%- if product.tags contains 'Product | Limited' -%}
   {%- assign product_limited = true -%}
@@ -110,6 +117,7 @@
           </fieldset>
         {%- endunless -%}
       {%- else -%}
+      
         <fieldset class="{% if product_has_3_options %}has-3{% endif %} js product-form__input option-container {% if option.name == 'Frame Color' %}option-framing{% endif%} option-{{ option.name | replace: " ", "-" | downcase }}">
           {%- assign opt_name = option.name -%}
           {%- if option.name == 'Frame Style' -%}
@@ -170,6 +178,7 @@
           {% endif  %}
           {% render 'product-options-extended', product: product, first_variant: first_variant_option2, option: option, block: block, section_id: section_id, has_3_options: product_has_3_options, discount_meta: discount_meta %}
         </fieldset>
+
         {% if option.name == 'Frame Color' or option.name == 'Framing' and product_limited == false %}
           <!-- option GLare -->
           {%- liquid
@@ -257,7 +266,7 @@
             endif
           -%}
 
-          <div class="option-glare {% if product_has_3_options %}has-3{% endif %}">
+          <div class="option-glare {% if product_has_3_options %}has-3{% endif %} {% if is_a_final_sale_product%}{%- unless anti_glare_variant %}hide{% endunless -%}{% endif %}">
           
             <div class="input-block" {{ option.selected_value }}>
               <input
@@ -315,6 +324,7 @@
 
           </div>
         {% endif %}
+
       {%- endif -%}
     {%- endfor -%}
 
