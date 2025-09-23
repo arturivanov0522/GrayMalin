@@ -44,7 +44,12 @@
             </div>
             <span>|</span>
               <div class="bread-item">
-                <a href="/">{% if template.suffix == 'alternate' %}{% if product.handle contains 'phone-case' %}Tech{% else %}Trays{% endif %}{% else %}Home{% endif %}</a>
+                {% assign collection_level_link = '/collections/all' %}
+                {% if product.metafields.graymalin.custom_breadcrumb_link != blank %}
+                  {% assign collection_level_link = product.metafields.graymalin.custom_breadcrumb_link.value %}
+                  {% assign collection_level_link = collection_level_link.url %}
+                {% endif %}
+                <a href="{{ collection_level_link }}">{% if template.suffix == 'alternate' %}{% if product.handle contains 'phone-case' %}Tech{% else %}Trays{% endif %}{% else %}Home{% endif %}</a>
               </div>
               <span>|</span>
             <div class="bread-current">
