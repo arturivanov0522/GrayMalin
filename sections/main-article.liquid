@@ -6,7 +6,7 @@
 <script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
 
-<article class="article-template" itemscope itemtype="http://schema.org/BlogPosting">
+<article class="article-template {% unless section.settings.show_product_flags %}no-product-flags{% endunless %}" itemscope itemtype="http://schema.org/BlogPosting">
 
   {%- assign metafields = article.metafields.graymalin -%}
 
@@ -439,6 +439,14 @@
   "name": "t:sections.main-article.name",
   "tag": "section",
   "class": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_product_flags",
+      "label": "Show product flags?",
+      "default": false
+    }
+  ],
   "blocks": [
     {
       "type": "@app"
