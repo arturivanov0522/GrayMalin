@@ -1,3 +1,7 @@
+{% comment %}
+  TODO: Make breadcrumb labels dynamic by some means
+{% endcomment %}
+
 {%- case template.name -%}
     {%- when 'product' -%}
         {% comment %} {%- assign has_breadcrumbs = false -%} {% endcomment %}
@@ -40,7 +44,7 @@
             </div>
             <span>|</span>
               <div class="bread-item">
-                <a href="/">{% if template.suffix == 'alternate' %}Trays{% else %}Home{% endif %}</a>
+                <a href="/">{% if template.suffix == 'alternate' %}{% if product.handle contains 'phone-case' %}Tech{% else %}Trays{% endif %}{% else %}Home{% endif %}</a>
               </div>
               <span>|</span>
             <div class="bread-current">
