@@ -490,12 +490,24 @@
   top: 0;
   left: -24px;  
   z-index: 1;
+  display: flex;
   overflow: hidden;
+}
+
+.article-template__content .card__flag-wrap {
+  left: 0!important;
+}
+
+.article-template.no-product-flags .article-template__content .card__flag-wrap {
+  display: none;
 }
 
 @media screen and (min-width: 750px) {
   .card__flag-wrap {  
     left: -18px;    
+  }
+  .article-template__content .card__flag-wrap {
+    left: 0!important;
   }
 }
 
@@ -508,6 +520,7 @@
 .card__flag-inner {
   padding: 3px 11px 3px 10px;
   background-color: var(--background-color, var(--dark-blue));  
+  height: 32px;
 }
 
 .card__flag:before {
@@ -543,5 +556,6 @@
   font-weight: 500;      
   color: var(--color, #ffffff);
   text-transform: uppercase;
+  margin: 0!important;
 }
   
