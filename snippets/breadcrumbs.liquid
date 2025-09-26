@@ -44,12 +44,19 @@
             </div>
             <span>|</span>
               <div class="bread-item">
+                {% assign collection_level_label = 'Home' %}
                 {% assign collection_level_link = '/collections/products' %}
-                {% if product.metafields.graymalin.custom_breadcrumb_link != blank %}
+                {% if product.handle contains 'phone-case' %}
+                  {% assign collection_level_link = '/collections/iphone-cases' %}
+                  {% assign collection_level_label = 'Tech' %}        
+                {% elsif product.handle contains 'tray' %}
+                  {% assign collection_level_label = 'Tray' %}
+                  {% assign collection_level_link = '/collections/trays-home-products' %}
+                {% elsif product.metafields.graymalin.custom_breadcrumb_link != blank %}
                   {% assign collection_level_link = product.metafields.graymalin.custom_breadcrumb_link.value %}
                   {% assign collection_level_link = collection_level_link.url %}
                 {% endif %}
-                <a href="{{ collection_level_link }}">{% if template.suffix == 'alternate' %}{% if product.handle contains 'phone-case' %}Tech{% else %}Trays{% endif %}{% else %}Home{% endif %}</a>
+                <a href="{{ collection_level_link }}">{{ collection_level_label }}</a>
               </div>
               <span>|</span>
             <div class="bread-current">
