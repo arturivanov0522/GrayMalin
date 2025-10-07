@@ -174,9 +174,9 @@
         "menu": "new-main-menu",
         "sticky_header_type": "always",
         "enable_country_selector": false,
-        "secondary_announcement_bar_checkbox": false,
+        "secondary_announcement_bar_checkbox": true,
         "secondary_announcement_bar_bg_color": "#e8eef0",
-        "secondary_announcement_bar_text": "",
+        "secondary_announcement_bar_text": "GIFT WITH PURCHASE OVER $999",
         "secondary_announcement_bar_link": "shopify://collections/most-popular",
         "mobile_nav_small_image_1": "shopify://shop_images/Mask_group-1_7c126a3f-8bd4-44fa-8f25-2934bb5c4cc7.jpg",
         "mobile_nav_small_image_1_link": "shopify://collections/most-popular",
@@ -197,7 +197,6 @@
       "blocks": {
         "announcement_adPcFT": {
           "type": "announcement",
-          "disabled": true,
           "settings": {
             "text": "<p>GIFT WITH PURCHASE OVER $999</p>",
             "link": "shopify://collections/most-popular"
@@ -207,6 +206,7 @@
       "block_order": [
         "announcement_adPcFT"
       ],
+      "disabled": true,
       "name": "t:sections.announcement-bar.presets.name",
       "settings": {
         "announcement_bar_enable": false,
