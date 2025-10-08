@@ -197,10 +197,11 @@ details[open].menu-opening > .menu-drawer__submenu {
   left: 0;
   background-color: rgb(var(--color-background));
   z-index: 1;
-  transform: none;
+  transform: translateX(100%);
   visibility: hidden;
   opacity: 0;
   pointer-events: none;
+  will-change: transform, opacity;
 }
 
 .js .menu-drawer__submenu .menu-drawer__submenu {
