@@ -9,42 +9,6 @@
  */
 {
   "sections": {
-    "image_banner_xy4ebp": {
-      "type": "image-banner",
-      "blocks": {
-        "text_XR3XqY": {
-          "type": "text",
-          "settings": {
-            "text": "LET'S PAW-TY",
-            "text_style": "subtitle"
-          }
-        },
-        "heading_NwBQNA": {
-          "type": "heading",
-          "settings": {
-            "heading": "DOGS Book Tour",
-            "heading_size": "h1"
-          }
-        }
-      },
-      "block_order": [
-        "text_XR3XqY",
-        "heading_NwBQNA"
-      ],
-      "settings": {
-        "image": "shopify://shop_images/Dogs-Book-with-Gray-at-Office-1_e2aef3bd-a9af-4255-96ee-4d1c68060691.jpg",
-        "image_overlay_opacity": 0,
-        "image_height": "medium",
-        "desktop_content_position": "middle-left",
-        "show_text_box": false,
-        "desktop_content_alignment": "left",
-        "color_scheme": "",
-        "image_behavior": "none",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": true,
-        "show_text_below": true
-      }
-    },
     "rich_text_kbDV3K": {
       "type": "rich-text",
       "blocks": {
@@ -108,6 +72,8 @@
         "callout_bGqYEP"
       ],
       "settings": {
+        "padding_top": 36,
+        "padding_bottom": 36,
         "style": "two-callouts",
         "header": ""
       }
@@ -132,7 +98,7 @@
     "custom_liquid_xDjLwU": {
       "type": "custom-liquid",
       "settings": {
-        "custom_liquid": "<div class=\"klaviyo-form-RFaGFn\"></div>",
+        "custom_liquid": "<div\n\tclass=\"yotpo yotpo-pictures-widget\"\n\tdata-gallery-id=\"68e6df61c73884222920726e\">\n</div>",
         "color_scheme": "",
         "padding_top": 8,
         "padding_bottom": 4
@@ -181,6 +147,8 @@
         "callout_LttrhW"
       ],
       "settings": {
+        "padding_top": 36,
+        "padding_bottom": 36,
         "style": "three-callouts",
         "header": ""
       }
@@ -216,6 +184,8 @@
         "callout_bKUPwD"
       ],
       "settings": {
+        "padding_top": 36,
+        "padding_bottom": 36,
         "style": "two-callouts",
         "header": ""
       }
@@ -224,12 +194,18 @@
       "type": "two-column-callout",
       "disabled": true,
       "custom_css": [],
-      "settings": {}
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
     },
     "two_column_callout_P8X3Hc": {
       "type": "two-column-callout",
       "disabled": true,
-      "settings": {}
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
     },
     "collapsible_content_9kJcV7": {
       "type": "collapsible-content",
@@ -314,7 +290,6 @@
     }
   },
   "order": [
-    "image_banner_xy4ebp",
     "rich_text_kbDV3K",
     "callout_row_container_wnC6WL",
     "main",
