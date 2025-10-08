@@ -56,7 +56,8 @@ menu-drawer > details[open] > summary::before {
 .js details[open] > .menu-drawer,
 .js details[open] > .menu-drawer__submenu {
   transition: transform var(--duration-default) ease,
-    visibility var(--duration-default) ease;
+    visibility var(--duration-default) ease,
+    opacity var(--duration-default) ease;
 }
 
 .no-js details[open] > .menu-drawer,
@@ -64,10 +65,13 @@ menu-drawer > details[open] > summary::before {
 details[open].menu-opening > .menu-drawer__submenu {
   transform: translateX(0);
   visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
 }
 
+/* hide menus from screen readers when hidden by submenu */
 .js .menu-drawer__navigation .submenu-open {
-  visibility: hidden; /* hide menus from screen readers when hidden by submenu */
+  visibility: hidden;
 }
 
 @media screen and (min-width: 750px) {
@@ -83,9 +87,14 @@ details[open].menu-opening > .menu-drawer__submenu {
   }
 }
 
+#menu-drawer {
+}
+
 .menu-drawer__inner-container {
   position: relative;
   height: 100%;
+  left: 0;
+  max-width: 100%;
 }
 
 .menu-drawer__navigation-container {
@@ -94,6 +103,9 @@ details[open].menu-opening > .menu-drawer__submenu {
   align-content: space-between;
   overflow-y: auto;
   height: 100%;
+  max-width: 100%;
+  left: 0;
+  position: relative;
 }
 
 .menu-drawer__navigation {
@@ -185,8 +197,10 @@ details[open].menu-opening > .menu-drawer__submenu {
   left: 0;
   background-color: rgb(var(--color-background));
   z-index: 1;
-  transform: translateX(100%);
+  transform: none;
   visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .js .menu-drawer__submenu .menu-drawer__submenu {
