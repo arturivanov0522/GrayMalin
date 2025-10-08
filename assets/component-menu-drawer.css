@@ -201,6 +201,8 @@ details[open].menu-opening > .menu-drawer__submenu {
   visibility: hidden;
   opacity: 0;
   pointer-events: none;
+  overflow-x: hidden;
+  touch-action: pan-y;
   will-change: transform, opacity;
 }
 
