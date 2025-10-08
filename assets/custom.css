@@ -429,11 +429,17 @@
   background-image: url("no-frame-vert-ns-v1.webp");
 }
 
-.grid-block .frame-product.grid__item:hover .product-vertical.shadow-box-default .card__media {
+.grid-block
+  .frame-product.grid__item:hover
+  .product-vertical.shadow-box-default
+  .card__media {
   background-image: url("no-frame-vert-ns-v1.webp");
 }
 
-.grid-block .frame-product.grid__item:hover .product-vertical.shadow-box-default .card__media:last-child {
+.grid-block
+  .frame-product.grid__item:hover
+  .product-vertical.shadow-box-default
+  .card__media:last-child {
   background-image: url("no-frame-vert-ns-v1.webp");
 }
 
@@ -456,7 +462,10 @@
   background-image: url("no-frame-hor-v1.webp");
 }
 
-.grid-block .frame-product.grid__item:hover .shadow-box-default .card__media:last-child {
+.grid-block
+  .frame-product.grid__item:hover
+  .shadow-box-default
+  .card__media:last-child {
   background-image: url("no-frame-hor-ns-v1.webp");
 }
 
@@ -1063,7 +1072,7 @@ h4,
 
 body,
 html {
-  overflow-x: hidden !important;
+  /* overflow-x: hidden !important; */
   touch-action: pan-y;
   overscroll-behavior-x: none;
   max-width: 100%;
@@ -2159,7 +2168,7 @@ html {
 }
 
 .main-product-gallery.phone-case .other .media img {
-  height: auto!important;
+  height: auto !important;
 }
 
 .zoom-img-wrap {
@@ -5612,7 +5621,7 @@ details[open] .modal-overlay:after {
 }
 
 .article-template__content .cb-product-card .card__media .media img {
-  width: 87.85%
+  width: 87.85%;
 }
 
 .article-template__content a {
@@ -7833,7 +7842,7 @@ body:has(.variant_picer-container.active)
     display: none !important;
   }
 
-  .product .product__info-wrapper:not(.mobile-title) .product__title,  
+  .product .product__info-wrapper:not(.mobile-title) .product__title,
   .product .product__info-wrapper:not(.mobile-title) .product__tax {
     display: none;
   }
@@ -13352,8 +13361,14 @@ media-gallery .hidden {
 }
 
 @media (max-width: 767px) {
-  .option-print-size .custom-select-dropdown .custom-select-dropdown-header .icon-close,
-  .option-iphone-size .custom-select-dropdown .custom-select-dropdown-header .icon-close {
+  .option-print-size
+    .custom-select-dropdown
+    .custom-select-dropdown-header
+    .icon-close,
+  .option-iphone-size
+    .custom-select-dropdown
+    .custom-select-dropdown-header
+    .icon-close {
     display: none !important;
   }
 
@@ -13361,5 +13376,4 @@ media-gallery .hidden {
   #product-select-iphone-size .open-show .icon-close {
     display: flex !important;
   }
-
 }
