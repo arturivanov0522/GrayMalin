@@ -23,11 +23,11 @@
 {{ 'component-rating.css' | asset_url | stylesheet_tag }}
 {{ 'component-volume-pricing.css' | asset_url | stylesheet_tag }}
 
-{%- liquid 
+{%- liquid
   assign first_variant = card_product.variants.first
   assign is_a_shadow_box_default = false
-  if first_variant.option1 == 'Shadow Box' 
-    assign url = url | prepend: 'shadow-box-' 
+  if first_variant.option1 == 'Shadow Box'
+    assign url = url | prepend: 'shadow-box-'
     assign url_ns = url_ns | prepend: 'shadow-box-'
     assign is_a_shadow_box_default = true
   endif
@@ -97,7 +97,6 @@
   </script>
 
   <div class="{% if is_a_shadow_box_default %}shadow-box-default{% endif %} card-wrapper cb-product-card product-card-wrapper underline-links-hover {% if is_private %} private {% endif %} {% if vertical_image %}product-vertical vertical-type-{{ arrangement }} {% else %}horizontal-type-{{ arrangement }} {% endif %} ">
-
     {% comment %}
       Product Card flags feature:
         - Flags live in metaobjects
@@ -111,6 +110,13 @@
         {%- if flag.tag.value -%}
           {%- for pa_tag in flag.tag.value -%}
             {%- if card_product.tags contains pa_tag -%}
+              <style>
+                .card__flag::after,
+                .card__flag::before {
+                  --flag-bg: {{ flag.background_color }};
+                  background-color: var(--flag-bg) !important;
+                }
+              </style>              
               <div class="card__flag" >
                 <div class="card__flag-inner" style="--color: {{ flag.text_color }};--background-color: {{ flag.background_color }}">
                   {{ flag.text | metafield_tag }}
@@ -126,8 +132,18 @@
     <div class="card__flag-wrap">
       {% if has_collection_flags %}
         {% for flag in collection_flags.value %}
+          <style>
+            .card__flag::after,
+            .card__flag::before {
+              --flag-bg: {{ flag.background_color }};
+              background-color: var(--flag-bg) !important;
+            }
+          </style>
           <div class="card__flag">
-            <div class="card__flag-inner" style="--color: {{ flag.text_color }};--background-color: {{ flag.background_color }}">
+            <div
+              class="card__flag-inner"
+              style="--color: {{ flag.text_color }};--background-color: {{ flag.background_color }}"
+            >
               {{ flag.text | metafield_tag }}
             </div>
           </div>
@@ -400,9 +416,8 @@
 
                             if is_a_shadow_box_default
                               assign url = url | prepend: 'shadow-box-'
-                              assign url_ns = url | prepend: 'shadow-box-' 
+                              assign url_ns = url | prepend: 'shadow-box-'
                             endif
-                            
                           -%}
                           <button
                             class="cb-swatch-item {{ option_value_downcase }}-frame"
@@ -413,7 +428,6 @@
                         {%- endfor -%}
                       </div>
                     {%- else -%}
-                    
                       <div class="cb-swatches-container horizontal-images horizontal-images-ns">
                         {%- for option_value in option.values -%}
                           {%- if option_value contains 'Anti-Glare' -%}
@@ -439,9 +453,8 @@
 
                             if is_a_shadow_box_default
                               assign url = url | prepend: 'shadow-box-'
-                              assign url_ns = url | prepend: 'shadow-box-' 
+                              assign url_ns = url | prepend: 'shadow-box-'
                             endif
-
                           -%}
 
                           <button
