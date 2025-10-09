@@ -331,6 +331,8 @@
                     {% endfor %}
 
                     {{ custom_cart_total | money_without_trailing_zeros }}
+                  {% else %}
+                    {{ cart.total_price | money_without_trailing_zeros }}
                   {% endif %}
                 </p>
               </div>
