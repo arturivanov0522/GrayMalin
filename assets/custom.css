@@ -12305,15 +12305,6 @@ div.related-products-list-arrow-next::after {
 
 /* Yotpo App Style Start */
 
-.yotpo-hover-cta {
-  background-color: #2e5c7c !important;
-  border-radius: 30px !important;
-}
-
-.yotpo-slider-wrapper.yotpo-icon-cam-large {
-  display: none !important;
-}
-
 .yotpo-new-review-btn-wrapper button {
   background-color: #2e5c7c !important;
   font-family: var(--font-body-family) !important;
@@ -12389,6 +12380,20 @@ div.related-products-list-arrow-next::after {
 .yotpo-star-rating-icon path {
   stroke: #3e4856 !important;
   fill: #3e4856 !important;
+}
+
+/* Carousel styles overrides */
+.yotpo-hover-cta {
+  background-color: #2e5c7c !important;
+  border-radius: 30px !important;
+  font-family: "Gotham" !important;
+  font-size: 1.4rem !important;
+  letter-spacing: 1.5px !important;
+  font-weight: 500 !important;
+}
+
+.yotpo-slider-wrapper.yotpo-icon-cam-large {
+  display: none !important;
 }
 
 /* Yotpo App Style End */
