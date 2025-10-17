@@ -1,40 +1,41 @@
-{% for meta_object in shop.metaobjects.see_what_others_have.values %}
-  {% assign show_section = false %}
-  {% if product.tags contains meta_object.product_tag_to_assign %}
-    {% assign show_section = true %}
-  {% endif %}
-  {% for collection in product.collections %}
-    {% if collection.id == meta_object.collection_to_assign.value.id %}
+{% if section.settings.yotpo_widget_id != blank %}
+  {% comment %}
+    To use the Yotpo Pictures Widget, you need to set the "Yotpo Widget Id" in the section settings.
+    You also need to have Yotpo installed and configured on your store.
+  {% endcomment %}
+
+  <div
+    class="yotpo yotpo-pictures-widget"
+    data-gallery-id="{{ section.settings.yotpo_widget_id }}"
+    {% if product %}
+      data-product-id="{{ product.id }}"
+    {% endif %}
+  ></div>
+
+{% else %}
+  {%- comment -%}
+    If you don't want to use the Yotpo Pictures Widget, you can upload images directly to the metaobject.
+    Just make sure to add images to the "images" field of the metaobject.
+  {%- endcomment -%}
+  {% for meta_object in shop.metaobjects.see_what_others_have.values %}
+    {% assign show_section = false %}
+    {% if product.tags contains meta_object.product_tag_to_assign %}
       {% assign show_section = true %}
     {% endif %}
-  {% endfor %}
-  {% if product.id == meta_object.product_to_assign.value.id %}
-    {% assign show_section = true %}
-  {% endif %}
+    {% for collection in product.collections %}
+      {% if collection.id == meta_object.collection_to_assign.value.id %}
+        {% assign show_section = true %}
+      {% endif %}
+    {% endfor %}
+    {% if product.id == meta_object.product_to_assign.value.id %}
+      {% assign show_section = true %}
+    {% endif %}
 
-  {% if show_section %}
-    <div class="custom-images-banner-container">
-      <div class="images-banner-title-wrapper">
-        {{ meta_object.title | capitalize }}
-      </div>
-
-      {% if section.settings.yotpo_widget_id != blank %}
-        {% comment %}
-          To use the Yotpo Pictures Widget, you need to set the "Yotpo Widget Id" in the section settings.
-          You also need to have Yotpo installed and configured on your store.
-        {% endcomment %}
-        <div
-          class="yotpo yotpo-pictures-widget"
-          data-gallery-id="{{ section.settings.yotpo_widget_id }}"
-          {% if product %}
-            data-product-id="{{ product.id }}"
-          {% endif %}
-        ></div>
-      {% else %}
-        {%- comment -%}
-          If you don't want to use the Yotpo Pictures Widget, you can upload images directly to the metaobject.
-          Just make sure to add images to the "images" field of the metaobject.
-        {%- endcomment -%}
+    {% if show_section %}
+      <div class="custom-images-banner-container">
+        <div class="images-banner-title-wrapper">
+          {{ meta_object.title | capitalize }}
+        </div>
         <div class="images-banner-item-wrapper">
           <div class="images-banner-item-inner swiper-wrapper">
             {% for image in meta_object.images.value %}
@@ -44,11 +45,10 @@
             {% endfor %}
           </div>
         </div>
-      {% endif %}
-    </div>
-  {% endif %}
-{% endfor %}
-
+      </div>
+    {% endif %}
+  {% endfor %}
+{% endif %}
 {% schema %}
 {
   "name": "Images Banner",
