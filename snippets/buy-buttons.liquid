@@ -23,10 +23,18 @@
     {% assign productClass = 'non-wholesale-cart-button' %}
   {% endunless %}
 {% else %}
-  {% if product.tags contains 'Wholesale Only' %}
-    {% assign productClass = 'wholesale-cart-button' %}
-  {% endif %}
+{% if product.tags contains 'Wholesale Only' %}
+  {% assign productClass = 'wholesale-cart-button' %}
 {% endif %}
+{% endif %}
+
+{% assign print_size_index = -1 %}
+{% for option in product.options_with_values %}
+  {% if option.name == 'Print Size' %}
+    {% assign print_size_index = forloop.index0 %}
+    {% break %}
+  {% endif %}
+{% endfor %}
 
   {% assign discount_meta = '' %}
   {%- for collection in product.collections -%}
@@ -87,6 +95,8 @@
       class="product-form"
       data-hide-errors="{{ gift_card_recipient_feature_active }}"
       data-section-id="{{ section_id }}"
+      data-product-type="{{ product.type | escape }}"
+      data-print-size-index="{{ print_size_index }}"
     >
       <div class="product-form__error-message-wrapper" role="alert" hidden>
         <svg
@@ -108,7 +118,9 @@
         id: product_form_id,
         class: 'form',
         novalidate: 'novalidate',
-        data-type: 'add-to-cart-form'
+        data-type: 'add-to-cart-form',
+        data-product-type: product.type,
+        data-print-size-index: print_size_index
       -%}
         
         {% assign first_variant = product.selected_or_first_available_variant %}

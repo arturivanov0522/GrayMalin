@@ -19,12 +19,22 @@
 {%- endif -%}
 {% assign product_type_downcase = product.type | downcase %}
 
+{% assign print_size_index = -1 %}
+{% for option in product.options_with_values %}
+  {% if option.name == 'Print Size' %}
+    {% assign print_size_index = forloop.index0 %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+
 {%- unless product.has_only_default_variant -%}
   <variant-radios
     id="variant-radios-cart-drawer"
     class="no-js-hidden"
     data-section="cart-drawer"
     data-url="{{ product.url }}"
+    data-product-type="{{ product.type | escape }}"
+    data-print-size-index="{{ print_size_index }}"
     {% if update_url == false %}
       data-update-url="false"
     {% endif %}

@@ -27,6 +27,14 @@
   {%- assign product_has_3_options = true -%}
 {%- endif -%}
 
+{% assign print_size_index = -1 %}
+{% for option in product.options_with_values %}
+  {% if option.name == 'Print Size' %}
+    {% assign print_size_index = forloop.index0 %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+
 {% assign discount_meta = '' %}
 {%- for collection in product.collections -%}
   {% assign discount_metaobject = collection.metafields.custom.collection_discount.value %}
@@ -79,6 +87,8 @@
     class="no-js-hidden"
     data-section="{{ section_id }}"
     data-url="{{ product.url }}"
+    data-product-type="{{ product.type | escape }}"
+    data-print-size-index="{{ print_size_index }}"
     {% if update_url == false %}
       data-update-url="false"
     {% endif %}

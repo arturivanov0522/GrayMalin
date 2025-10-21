@@ -1181,10 +1181,69 @@ class VariantSelects extends HTMLElement {
 
   handleLeadTimes(variant) {
     const activeVariant = variant || this.currentVariant;
-    const type = window.productJSON.type;
-    const optionIndex = window.productJSON.options.findIndex(
-      (o) => String(o || "").toLowerCase() === "Print Size".toLowerCase()
-    );
+    const sectionId = this.dataset?.section;
+    const productForm =
+      sectionId && document.getElementById(`product-form-${sectionId}`);
+    const quickshopDrawer =
+      this.closest(".quickshop-drawer") ||
+      document.querySelector(".quickshop-drawer.active") ||
+      null;
+    const upsellContainer = this.closest(".drawer__upsell-mian-content");
+
+    const resolveString = (value) =>
+      typeof value === "string" ? value.trim() : "";
+    const parseIndex = (value) => {
+      if (value === undefined || value === null || value === "") return null;
+      const parsed = Number(value);
+      return Number.isNaN(parsed) ? null : parsed;
+    };
+
+    const typeSource =
+      resolveString(this.dataset?.productType) ||
+      resolveString(productForm?.dataset?.productType) ||
+      resolveString(upsellContainer?.dataset?.productType) ||
+      resolveString(quickshopDrawer?.dataset?.productType) ||
+      resolveString(window.productJSON?.type);
+    const type = typeSource;
+
+    let optionIndex = -1;
+    const indexSources = [
+      parseIndex(this.dataset?.printSizeIndex),
+      parseIndex(productForm?.dataset?.printSizeIndex),
+      parseIndex(upsellContainer?.dataset?.printSizeIndex),
+      parseIndex(quickshopDrawer?.dataset?.printSizeIndex),
+    ];
+
+    for (const idx of indexSources) {
+      if (idx !== null && idx > -1) {
+        optionIndex = idx;
+        break;
+      }
+    }
+
+    if (
+      optionIndex === -1 &&
+      Array.isArray(window.productJSON?.options)
+    ) {
+      optionIndex = window.productJSON.options.findIndex(
+        (o) => String(o || "").toLowerCase() === "print size"
+      );
+    }
+
+    if (quickshopDrawer) {
+      if (type) quickshopDrawer.dataset.productType = type;
+      if (optionIndex > -1) {
+        quickshopDrawer.dataset.printSizeIndex = String(optionIndex);
+      }
+    }
+
+    if (productForm) {
+      if (type) productForm.dataset.productType = type;
+      if (optionIndex > -1) {
+        productForm.dataset.printSizeIndex = String(optionIndex);
+      }
+    }
+
     const selectedSize =
       optionIndex > -1 ? activeVariant?.options?.[optionIndex] : null;
     const leadTimesSettings = window.themeSettings?.productLeadTimes || "";
@@ -1214,42 +1273,66 @@ class VariantSelects extends HTMLElement {
         }
       }
     }
-    const sectionId = this.dataset?.section;
-    const productForm =
-      sectionId && document.getElementById(`product-form-${sectionId}`);
-    const buttonsWrapper = productForm?.querySelector(".product-form__buttons");
-    const msgClass = "product-form__lead-time-message";
-    const propName = "properties[Lead time]";
-    const existingMsg = productForm?.querySelector(`.${msgClass}`);
-    const existingProp = productForm?.querySelector(
-      `input[name="${propName}"]`
-    );
+    const messageClassName = "product-form__lead-time-message";
+    const existingMessage = productForm?.querySelector(`.${messageClassName}`);
+    const isCartDrawerSection = sectionId === "cart-drawer";
+    const isQuickshopActive =
+      !!quickshopDrawer && quickshopDrawer.classList.contains("active");
 
-    if (message && productForm && buttonsWrapper) {
-      const msgEl =
-        existingMsg ||
-        (() => {
-          const el = document.createElement("div");
-          el.className = msgClass;
-          el.setAttribute("role", "status");
-          el.setAttribute("aria-live", "polite");
-          buttonsWrapper.before(el);
-          return el;
-        })();
-      msgEl.textContent = `Lead time: ${message}`;
-
-      if (existingProp) existingProp.value = message;
-      else {
-        const input = document.createElement("input");
-        input.type = "hidden";
-        input.name = propName;
-        input.value = message;
-        input.id = `lead-time-property-${sectionId || "global"}`;
-        productForm.appendChild(input);
+    if (isCartDrawerSection) {
+      const submitButton = productForm?.querySelector(
+        ".ProductSubmitButton-cart-drawer, #ProductSubmitButton-cart-drawer"
+      );
+      if (message && productForm && submitButton && isQuickshopActive) {
+        let messageElement = existingMessage;
+        if (!messageElement) {
+          messageElement = document.createElement("div");
+          messageElement.className = messageClassName;
+          messageElement.setAttribute("role", "status");
+          messageElement.setAttribute("aria-live", "polite");
+        }
+        messageElement.textContent = message;
+        submitButton.before(messageElement);
+      } else if (existingMessage) {
+        existingMessage.remove();
       }
-    } else {
-      existingMsg?.remove();
-      existingProp?.remove();
+    } else if (productForm) {
+      const buttonsWrapper =
+        productForm.querySelector(".product-form__buttons") || null;
+      if (message && buttonsWrapper) {
+        let messageElement = existingMessage;
+        if (!messageElement) {
+          messageElement = document.createElement("div");
+          messageElement.className = messageClassName;
+          messageElement.setAttribute("role", "status");
+          messageElement.setAttribute("aria-live", "polite");
+          buttonsWrapper.before(messageElement);
+        }
+        messageElement.textContent = message;
+      } else if (existingMessage) {
+        existingMessage.remove();
+      }
+    }
+
+    const leadTimeInputClass = "product-form__lead-time-input";
+    let leadTimeInput = productForm?.querySelector(
+      `input.${leadTimeInputClass}`
+    );
+    const shouldAttachLeadTime =
+      !!message && productForm && (!isCartDrawerSection || isQuickshopActive);
+
+    if (shouldAttachLeadTime) {
+      if (!leadTimeInput) {
+        leadTimeInput = document.createElement("input");
+        leadTimeInput.type = "hidden";
+        leadTimeInput.className = leadTimeInputClass;
+        productForm.appendChild(leadTimeInput);
+      }
+      leadTimeInput.name = "properties[Lead Time]";
+      leadTimeInput.value = message;
+    } else if (leadTimeInput) {
+      leadTimeInput.value = "";
+      leadTimeInput.removeAttribute("name");
     }
   }
 
