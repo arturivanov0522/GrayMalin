@@ -835,7 +835,7 @@
                 {% render 'share-button', block: block, share_link: share_url %}
 
               {%- when 'variant_picker' -%}
-                <div class="variant_picer-container">
+                <div class="variant-picker__container">
                   {% if template == 'product.pre-order' %}
                     {% if product.metafields.graymalin.preorder_amazon_link.value != blank
                       or product.metafields.graymalin.preorder_indigo_link.value != blank
@@ -922,7 +922,7 @@
                       <div class="size-and-more-detail-popup-header">
                         <div
                           class="size-and-more-detail-popup-close-button"
-                          onclick="this.closest('.variant_picer-container').classList.remove('active')"
+                          onclick="this.closest('.variant-picker__container').classList.remove('active')"
                         >
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
@@ -1339,7 +1339,7 @@
                     </div>
                     <div
                       class="size-and-more-detail-overlay"
-                      onclick="this.closest('.variant_picer-container').classList.remove('active')"
+                      onclick="this.closest('.variant-picker__container').classList.remove('active')"
                     >
                       <span></span>
                     </div>
