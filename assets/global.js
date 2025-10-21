@@ -1268,15 +1268,21 @@ class VariantSelects extends HTMLElement {
         const variantPickerRect = variantPicker.getBoundingClientRect();
         const isOutOfView = variantPickerRect.bottom < 0;
 
-        // Show button if scrolling down and variant picker is out of view
-        const shouldShow = isScrollingDown && isOutOfView;
+        // Check if footer is in view
+        const footer = document.querySelector(".footer");
+        const isFooterInView = footer
+          ? footer.getBoundingClientRect().top < window.innerHeight
+          : false;
+
+        // Show button if scrolling down, variant picker is out of view, and footer is not in view
+        const shouldShow = isScrollingDown && isOutOfView && !isFooterInView;
 
         if (shouldShow && !isButtonVisible) {
           const button = createStickyButton();
           button.style.transform = "translateY(0)";
           isButtonVisible = true;
         } else if (!shouldShow && isButtonVisible && stickyButton) {
-          // Hide button if scrolling up or variant picker is in view
+          // Hide button if scrolling up, variant picker is in view, or footer is visible
           stickyButton.style.transform = "translateY(100%)";
           isButtonVisible = false;
         }
