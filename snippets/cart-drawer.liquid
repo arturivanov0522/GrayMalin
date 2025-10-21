@@ -370,7 +370,7 @@
                 </p>
               </div>
 
-              <div class="tax-notes">
+              <div class="cart__subtotal--notes">
                 <small class="tax-note caption-large rte">
                   {%- if cart.taxes_included and shop.shipping_policy.body != blank -%}
                     {{ 'sections.cart.taxes_included_and_shipping_policy_html' | t: link: shop.shipping_policy.url }}
@@ -382,11 +382,17 @@
                     {{ 'sections.cart.taxes_and_shipping_at_checkout' | t }}
                   {%- endif -%}
                 </small>
-
                 {% if settings.enable_cart_footer_message %}
-                  <small class="cart__footer-message">
-                    {{ settings.cart_footer_message }}
-                  </small>
+                  {% if settings.cart_footer_message_1 != blank %}
+                    <div class="cart__footer-message--1">
+                      <small>{{ settings.cart_footer_message_1 }}</small>
+                    </div>
+                  {% endif %}
+                  {% if settings.cart_footer_message_2 != blank %}
+                    <div class="cart__footer-message--2">
+                      <small>{{ settings.cart_footer_message_2 }}</small>
+                    </div>
+                  {% endif %}
                 {% endif %}
               </div>
 
