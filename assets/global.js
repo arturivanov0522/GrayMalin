@@ -1186,6 +1186,13 @@ class VariantSelects extends HTMLElement {
     let lastScrollY = window.scrollY;
     let isScrollingDown = false;
     let stickyButton = null;
+    let scrollDelta = 0;
+    let isButtonVisible = false;
+    let stableDirectionTimeout = null;
+
+    // Require minimum scroll distance to change direction
+    const SCROLL_THRESHOLD = 8;
+    const DIRECTION_DEBOUNCE = 100; // ms to wait before direction change takes effect
 
     const createStickyButton = () => {
       if (stickyButton) return stickyButton;
@@ -1231,21 +1238,48 @@ class VariantSelects extends HTMLElement {
 
       if (!variantPicker) return;
 
-      // Determine scroll direction
-      isScrollingDown = currentScrollY > lastScrollY;
-      lastScrollY = currentScrollY;
+      // Calculate scroll delta
+      const currentDelta = currentScrollY - lastScrollY;
 
-      // Check if variant picker is out of view
-      const variantPickerRect = variantPicker.getBoundingClientRect();
-      const isOutOfView = variantPickerRect.bottom < 0;
+      // Only update direction if we've scrolled a meaningful amount
+      if (Math.abs(currentDelta) > SCROLL_THRESHOLD) {
+        const newDirection = currentDelta > 0;
 
-      // Show button if scrolling down and variant picker is out of view
-      if (isScrollingDown && isOutOfView) {
-        const button = createStickyButton();
-        button.style.transform = "translateY(0)";
-      } else if (stickyButton) {
-        // Hide button if scrolling up or variant picker is in view
-        stickyButton.style.transform = "translateY(100%)";
+        // If direction changed, debounce it
+        if (newDirection !== isScrollingDown) {
+          if (stableDirectionTimeout) {
+            clearTimeout(stableDirectionTimeout);
+          }
+
+          stableDirectionTimeout = setTimeout(() => {
+            isScrollingDown = newDirection;
+            lastScrollY = currentScrollY;
+            updateButtonVisibility();
+          }, DIRECTION_DEBOUNCE);
+        } else {
+          // Same direction, update immediately
+          lastScrollY = currentScrollY;
+          updateButtonVisibility();
+        }
+      }
+
+      function updateButtonVisibility() {
+        // Check if variant picker is out of view
+        const variantPickerRect = variantPicker.getBoundingClientRect();
+        const isOutOfView = variantPickerRect.bottom < 0;
+
+        // Show button if scrolling down and variant picker is out of view
+        const shouldShow = isScrollingDown && isOutOfView;
+
+        if (shouldShow && !isButtonVisible) {
+          const button = createStickyButton();
+          button.style.transform = "translateY(0)";
+          isButtonVisible = true;
+        } else if (!shouldShow && isButtonVisible && stickyButton) {
+          // Hide button if scrolling up or variant picker is in view
+          stickyButton.style.transform = "translateY(100%)";
+          isButtonVisible = false;
+        }
       }
     };
 
@@ -1253,14 +1287,25 @@ class VariantSelects extends HTMLElement {
     let scrollTimeout;
     window.addEventListener("scroll", () => {
       if (scrollTimeout) clearTimeout(scrollTimeout);
-      scrollTimeout = setTimeout(handleScroll, 16); // ~60fps
+      scrollTimeout = setTimeout(handleScroll, 33); // ~30fps for smoother momentum handling
     });
 
     // Handle window resize
     window.addEventListener("resize", () => {
       if (window.innerWidth >= 769 && stickyButton) {
+        // Clean up timeouts
+        if (stableDirectionTimeout) {
+          clearTimeout(stableDirectionTimeout);
+          stableDirectionTimeout = null;
+        }
+        if (scrollTimeout) {
+          clearTimeout(scrollTimeout);
+          scrollTimeout = null;
+        }
+
         stickyButton.remove();
         stickyButton = null;
+        isButtonVisible = false;
       }
     });
   }
