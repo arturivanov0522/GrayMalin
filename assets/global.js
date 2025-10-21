@@ -1173,6 +1173,96 @@ class VariantSelects extends HTMLElement {
         body.classList.remove("no-scroll");
       }
     });
+
+    // Initialize sticky scroll button for mobile
+    this.initStickyScrollButton();
+  }
+
+  // Sticky scroll button logic to get the product options in view
+  initStickyScrollButton() {
+    // Only initialize on small screens
+    if (window.innerWidth >= 769) return;
+
+    let lastScrollY = window.scrollY;
+    let isScrollingDown = false;
+    let stickyButton = null;
+
+    const createStickyButton = () => {
+      if (stickyButton) return stickyButton;
+
+      // Create button container
+      const container = document.createElement("div");
+      container.className = "sticky-scroll-container";
+
+      // Create button (styled like related-product-bundle-button a)
+      const button = document.createElement("button");
+      button.className = "sticky-scroll-button";
+      button.textContent = "Back to Options";
+
+      // Add click handler to scroll to variant picker
+      button.addEventListener("click", () => {
+        const variantPicker = document.querySelector(
+          ".variant_picer-container"
+        );
+        if (variantPicker) {
+          const header =
+            document.querySelector("header") ||
+            document.querySelector(".header");
+          const headerHeight = header ? header.offsetHeight : 60;
+          const targetPosition = variantPicker.offsetTop - headerHeight - 100;
+
+          window.scrollTo({
+            top: targetPosition,
+            behavior: "smooth",
+          });
+        }
+      });
+
+      container.appendChild(button);
+      document.body.appendChild(container);
+      stickyButton = container;
+
+      return container;
+    };
+
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      const variantPicker = document.querySelector(".variant_picer-container");
+
+      if (!variantPicker) return;
+
+      // Determine scroll direction
+      isScrollingDown = currentScrollY > lastScrollY;
+      lastScrollY = currentScrollY;
+
+      // Check if variant picker is out of view
+      const variantPickerRect = variantPicker.getBoundingClientRect();
+      const isOutOfView = variantPickerRect.bottom < 0;
+
+      // Show button if scrolling down and variant picker is out of view
+      if (isScrollingDown && isOutOfView) {
+        const button = createStickyButton();
+        button.style.transform = "translateY(0)";
+      } else if (stickyButton) {
+        // Hide button if scrolling up or variant picker is in view
+        stickyButton.style.transform = "translateY(100%)";
+      }
+    };
+
+    // Add scroll listener with throttling
+    let scrollTimeout;
+    window.addEventListener("scroll", () => {
+      if (scrollTimeout) clearTimeout(scrollTimeout);
+      scrollTimeout = setTimeout(handleScroll, 16); // ~60fps
+    });
+
+    // Handle window resize
+    window.addEventListener("resize", () => {
+      if (window.innerWidth >= 769 && stickyButton) {
+        stickyButton.remove();
+        stickyButton = null;
+      }
+    });
   }
 
   clickOnSizeOption(dropdown, dropdown_header, variantChange) {
