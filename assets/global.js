@@ -1288,7 +1288,7 @@ class VariantSelects extends HTMLElement {
           messageElement.setAttribute("role", "status");
           messageElement.setAttribute("aria-live", "polite");
         }
-        messageElement.textContent = `Lead time: ${message}`;
+        messageElement.textContent = `Ships within ${message}`;
         submitButton.before(messageElement);
       } else if (existingMessage) {
         existingMessage.remove();
@@ -1305,7 +1305,7 @@ class VariantSelects extends HTMLElement {
           messageElement.setAttribute("aria-live", "polite");
           buttonsWrapper.before(messageElement);
         }
-        messageElement.textContent = `Lead time: ${message}`;
+        messageElement.textContent = `Ships within ${message}`;
       } else if (existingMessage) {
         existingMessage.remove();
       }
@@ -1325,7 +1325,7 @@ class VariantSelects extends HTMLElement {
         leadTimeInput.className = leadTimeInputClass;
         productForm.appendChild(leadTimeInput);
       }
-      leadTimeInput.name = "properties[Lead Time]";
+      leadTimeInput.name = "properties[Ships within]";
       leadTimeInput.value = message;
     } else if (leadTimeInput) {
       leadTimeInput.value = "";
@@ -1628,7 +1628,6 @@ class VariantSelects extends HTMLElement {
       this.handleLeadTimes(this.currentVariant);
     }
 
-    // TODO: add lead times here
     this.handleLeadTimes();
 
     this.updateLineItemProperties();
