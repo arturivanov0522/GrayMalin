@@ -34,7 +34,7 @@
     {%- assign product_options_reversed = product.options_with_values | reverse -%}
 
     {% assign first_variant_option2 = product.selected_or_first_available_variant %}
-    {% if settings.enable_frame_default_selected and product.selected_variant == nil %}
+    {% if settings.enable_frame_default_selected and product.selected_variant == null %}
       {% for var in product.variants %}
         {% if var.title contains 'White' %}
           {% unless var.title contains 'Anti-Glare' %}
@@ -63,7 +63,13 @@
               {%- endif -%}
             {% endif %}
             <legend class="form__label">Frame Size</legend>
-            {% render 'product-options-extended', product: product, first_variant: first_variant_option2, option: option, block: block, section_id: 'cart-drawer' %}
+            {% render 'product-options-extended',
+              product: product,
+              first_variant: first_variant_option2,
+              option: option,
+              block: block,
+              section_id: 'cart-drawer'
+            %}
           </fieldset>
         {%- endunless -%}
       {%- else -%}
@@ -79,7 +85,10 @@
             {%- assign opt_name = 'FRAME OPTION' -%}
           {% endif %}
           <div class="option-label {{ option.name | handleize }}" id="{{ option.name | handleize }}">
-            <legend class="form__label">{{ opt_name }}{% unless option.name == 'Print Size' %}:{% endunless %}</legend>
+            <legend class="form__label">
+              {{ opt_name -}}
+              {%- unless option.name == 'Print Size' %}:{% endunless %}
+            </legend>
             {% if product_has_3_options %}
               <span class="option-title">
                 {% if option.name == 'Frame Style' %}
@@ -91,19 +100,35 @@
                 {% endif %}
               </span>
               {% if product.type != 'general' and option.name == 'Print Size' %}
-                <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">SIZING & MORE</a>
+                <a
+                  href="javascript:"
+                  onclick="this.closest('.variant-picker__container').classList.add('active')"
+                  class="size-and-more"
+                  >SIZING & MORE</a
+                >
               {% endif %}
             {% else %}
               {% unless option.name == 'Print Size' %}
                 <span class="option-title">{{ first_variant_option2.option2 }}</span>
               {% else %}
                 {% unless product.type == 'general' %}
-                  <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">SIZING & MORE</a>
+                  <a
+                    href="javascript:"
+                    onclick="this.closest('.variant-picker__container').classList.add('active')"
+                    class="size-and-more"
+                    >SIZING & MORE</a
+                  >
                 {% endunless %}
               {% endunless %}
             {% endif %}
           </div>
-          {% render 'product-options-extended', product: product, first_variant: first_variant_option2, option: option, block: block, section_id: 'cart-drawer' %}
+          {% render 'product-options-extended',
+            product: product,
+            first_variant: first_variant_option2,
+            option: option,
+            block: block,
+            section_id: 'cart-drawer'
+          %}
         </fieldset>
         {% if option.name == 'Print Size' and product_limited == false %}
           <!-- option GLare -->
@@ -120,11 +145,11 @@
 
             if settings.enable_frame_default_selected
               unless product.selected_variant
-                if first_variant_option2 
+                if first_variant_option2
                   assign current_variant = first_variant_option2
-                endif 
+                endif
               endunless
-            endif 
+            endif
 
             assign current_is_anti_glare = false
             assign anti_glare_variant = false
@@ -182,7 +207,7 @@
               <div class="input-block">
                 <input
                   type="checkbox"
-                  id="anti-glare-cart-drawer" 
+                  id="anti-glare-cart-drawer"
                   name="anti-glare"
                   {% if current_is_anti_glare %}
                     checked
@@ -214,8 +239,6 @@
     </script>
   </variant-radios>
 {%- endunless -%}
-
-
 
 <noscript class="product-form__noscript-wrapper-cart-drawer">
   <div class="product-form__input{% if product.has_only_default_variant %} hidden{% endif %}">
