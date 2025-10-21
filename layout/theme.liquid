@@ -65,10 +65,10 @@
       crossorigin="anonymous"
     ></script>
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script src="{{ 'slick.min.js' | asset_url }}" defer="defer"></script>
-    {{ 'slick.css' | asset_url | stylesheet_tag }}    
+    {{ 'slick.css' | asset_url | stylesheet_tag }}
     {{ 'flickity.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'flickity.min.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'custom.js' | asset_url }}" defer="defer"></script>
@@ -470,26 +470,29 @@
     <script type="text/javascript" src="//www.klaviyo.com/media/js/public/klaviyo_subscribe.js"></script>
     {% if customer %}
       <script>
-        document.addEventListener("DOMContentLoaded", function () {
+        document.addEventListener('DOMContentLoaded', function () {
           // Get Shopify customer email (only available for logged-in users)
-          var userEmail = "{{ customer.email | escape }}"; // Shopify Liquid variable
+          var userEmail = '{{ customer.email | escape }}'; // Shopify Liquid variable
           if (userEmail) {
             // Set cookie function (no expiration, session-based)
             function setSessionCookie(name, value) {
-              document.cookie = name + "=" + encodeURIComponent(value) + "; path=/";
+              document.cookie = name + '=' + encodeURIComponent(value) + '; path=/';
             }
             // Store email in a session cookie
-            setSessionCookie("utm_email", userEmail);
-            console.log("utm_email session cookie set:", userEmail);
+            setSessionCookie('utm_email', userEmail);
+            console.log('utm_email session cookie set:', userEmail);
           } else {
-            console.log("No logged-in user found, cookie not set.");
+            console.log('No logged-in user found, cookie not set.');
           }
         });
-        klaviyo.push(['identify', {
-          'email' : '{{ customer.email }}'
-        }]);    
+        klaviyo.push([
+          'identify',
+          {
+            email: '{{ customer.email }}',
+          },
+        ]);
       </script>
-    {% endif %}    
+    {% endif %}
 
     <script>
       KlaviyoSubscribe.attachToForms('.signupform', {
@@ -512,7 +515,7 @@
             cartRemoveButtons.forEach((cartRemoveButton, index) => {
               const removeLink = cartRemoveButton.querySelector('a');
               if (removeLink) {
-                removeLink.id = `remove-link-${index}`;                
+                removeLink.id = `remove-link-${index}`;
               }
             });
           }
@@ -552,11 +555,21 @@
     {% comment %}
       AccessiBe Widget
     {% endcomment %}
-    <script> (function(){ var s = document.createElement('script'); var h = document.querySelector('head') || document.body; s.src = 'https://acsbapp.com/apps/app/dist/js/app.js'; s.async = true; s.onload = function(){ acsbJS.init(); }; h.appendChild(s); })(); </script>
+    <script>
+      (function () {
+        var s = document.createElement('script');
+        var h = document.querySelector('head') || document.body;
+        s.src = 'https://acsbapp.com/apps/app/dist/js/app.js';
+        s.async = true;
+        s.onload = function () {
+          acsbJS.init();
+        };
+        h.appendChild(s);
+      })();
+    </script>
 
     {% render 'klaviyo-custom-metrics' %}
 
     {{ 'sso.js' | asset_url | script_tag | replace: 'src', 'defer src' }}
-
   </body>
 </html>
