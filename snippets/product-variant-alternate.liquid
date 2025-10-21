@@ -18,21 +18,18 @@
   {% assign discount_metaobject = collection.metafields.custom.collection_discount.value %}
 
   {% if discount_metaobject %}
-    {% assign now = 'now' | date: '%s' %}
-    {% assign today_start = 'now' | date: '%Y-%m-%d 00:00:00' | date: '%s' %}
-    {% assign today_end = 'now' | date: '%Y-%m-%d 23:59:59' | date: '%s' %}
+    {% assign now = 'now' | date: "%s" %}
+    {% assign today_start = 'now' | date: "%Y-%m-%d 00:00:00" | date: "%s" %}
+    {% assign today_end = 'now' | date: "%Y-%m-%d 23:59:59" | date: "%s" %}
 
     {%- assign start_raw = discount_metaobject.start_date %}
     {%- assign end_raw = discount_metaobject.end_date %}
 
-    {%- assign start_date = start_raw | default: today_start | date: '%s' %}
-    {%- assign end_date = end_raw | default: today_end | date: '%s' %}
+    {%- assign start_date = start_raw | default: today_start | date: "%s" %}
+    {%- assign end_date = end_raw | default: today_end | date: "%s" %}
 
     {% if now >= start_date and now <= end_date %}
-      {% assign discount_meta = discount_metaobject.percentage
-        | append: ':'
-        | append: discount_metaobject.discount_value
-      %}
+      {% assign discount_meta = discount_metaobject.percentage | append: ':' | append: discount_metaobject.discount_value %}
     {% endif %}
   {% endif %}
 {%- endfor -%}
@@ -40,21 +37,18 @@
 {%- if product.metafields.custom.product_discounts.value != blank -%}
   {%- assign discount_metaobject = product.metafields.custom.product_discounts.value -%}
   {% if discount_metaobject %}
-    {% assign now = 'now' | date: '%s' %}
-    {% assign today_start = 'now' | date: '%Y-%m-%d 00:00:00' | date: '%s' %}
-    {% assign today_end = 'now' | date: '%Y-%m-%d 23:59:59' | date: '%s' %}
+    {% assign now = 'now' | date: "%s" %}
+    {% assign today_start = 'now' | date: "%Y-%m-%d 00:00:00" | date: "%s" %}
+    {% assign today_end = 'now' | date: "%Y-%m-%d 23:59:59" | date: "%s" %}
 
     {%- assign start_raw = discount_metaobject.start_date %}
     {%- assign end_raw = discount_metaobject.end_date %}
 
-    {%- assign start_date = start_raw | default: today_start | date: '%s' %}
-    {%- assign end_date = end_raw | default: today_end | date: '%s' %}
+    {%- assign start_date = start_raw | default: today_start | date: "%s" %}
+    {%- assign end_date = end_raw | default: today_end | date: "%s" %}
 
     {% if now >= start_date and now <= end_date %}
-      {% assign discount_meta = discount_metaobject.percentage
-        | append: ':'
-        | append: discount_metaobject.discount_value
-      %}
+      {% assign discount_meta = discount_metaobject.percentage | append: ':' | append: discount_metaobject.discount_value %}
     {% endif %}
   {% endif %}
 {%- endif -%}
@@ -75,8 +69,8 @@
     {%- for option in product.options_with_values -%}
       <fieldset class="js product-form__input option-container option-{{ option.name | replace: ' ', '-' | downcase }} {% if clothing %}clothing{% endif %}">
         {%- assign opt_name = option.name -%}
-
-        {%- if option.name == 'Framing' -%}
+        
+        {%- if option.name == 'Framing' -%}            
           {%- if product.selected_or_first_available_variant.option1 == 'Print Only'
             or product.selected_or_first_available_variant.option2 == 'Print Only'
             or product.selected_or_first_available_variant.option3 == 'Print Only'
@@ -93,21 +87,10 @@
         <div class="option-label">
           <legend class="form__label">{{ opt_name }}:</legend>
           {% unless clothing %}
-            <a
-              href="javascript:"
-              onclick="this.closest('.variant-picker__container').classList.add('active')"
-              class="size-and-more"
-              >SIZING & MORE</a
-            >
+            <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">SIZING & MORE</a>
           {% endunless %}
         </div>
-        {% render 'product-options-alternate',
-          product: product,
-          option: option,
-          block: block,
-          clothing: clothing,
-          discount_meta: discount_meta
-        %}
+        {% render 'product-options-alternate', product: product, option: option, block: block, clothing: clothing, discount_meta: discount_meta %}
       </fieldset>
     {%- endfor -%}
     <script type="application/json">

@@ -30,8 +30,8 @@
     {%- for option in product.options_with_values -%}
       <fieldset class="js product-form__input option-container option-{{ option.name | replace: ' ', '-' | downcase }} {% if clothing %}clothing{% endif %}">
         {%- assign opt_name = option.name -%}
-
-        {%- if option.name == 'Framing' -%}
+        
+        {%- if option.name == 'Framing' -%}            
           {%- if product.selected_or_first_available_variant.option1 == 'Print Only'
             or product.selected_or_first_available_variant.option2 == 'Print Only'
             or product.selected_or_first_available_variant.option3 == 'Print Only'
@@ -48,20 +48,10 @@
         <div class="option-label">
           <legend class="form__label">{{ opt_name }}:</legend>
           {% unless clothing %}
-            <a
-              href="javascript:"
-              onclick="this.closest('.variant-picker__container').classList.add('active')"
-              class="size-and-more"
-              >SIZING & MORE</a
-            >
+            <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">SIZING & MORE</a>
           {% endunless %}
         </div>
-        {% render 'product-options-alternate-cart',
-          product: product,
-          option: option,
-          block: block,
-          clothing: clothing
-        %}
+        {% render 'product-options-alternate-cart', product: product, option: option, block: block, clothing: clothing %}
       </fieldset>
     {%- endfor -%}
     <script type="application/json">
