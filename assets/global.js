@@ -1139,6 +1139,7 @@ class VariantSelects extends HTMLElement {
       custom_dropdown_triggers,
       this.onVariantChange
     );
+
     setTimeout(() => {
       this.onVariantChange();
     }, 3000);
@@ -1176,6 +1177,80 @@ class VariantSelects extends HTMLElement {
 
     // Initialize sticky scroll button for mobile
     this.initStickyScrollButton();
+  }
+
+  handleLeadTimes(variant) {
+    const activeVariant = variant || this.currentVariant;
+    const type = window.productJSON.type;
+    const optionIndex = window.productJSON.options.findIndex(
+      (o) => String(o || "").toLowerCase() === "Print Size".toLowerCase()
+    );
+    const selectedSize =
+      optionIndex > -1 ? activeVariant?.options?.[optionIndex] : null;
+    const leadTimesSettings = window.themeSettings?.productLeadTimes || "";
+
+    let message = null;
+
+    if (leadTimesSettings && type && selectedSize) {
+      // Parse the line-separated list from theme settings
+      const leadTimeEntries = leadTimesSettings
+        .split("\n")
+        .filter((line) => line.trim());
+
+      // Look for matching [type][selectedSize]:message format
+      const targetKey = `[${type}][${selectedSize}]`;
+
+      for (const entry of leadTimeEntries) {
+        const trimmedEntry = entry.trim();
+
+        // Check if entry matches the pattern [type][selectedSize]:message
+        if (trimmedEntry.startsWith(targetKey + ":")) {
+          // Extract the message part after the colon
+          const colonIndex = trimmedEntry.indexOf(":");
+          if (colonIndex !== -1 && colonIndex < trimmedEntry.length - 1) {
+            message = trimmedEntry.substring(colonIndex + 1).trim();
+            break;
+          }
+        }
+      }
+    }
+    const sectionId = this.dataset?.section;
+    const productForm =
+      sectionId && document.getElementById(`product-form-${sectionId}`);
+    const buttonsWrapper = productForm?.querySelector(".product-form__buttons");
+    const msgClass = "product-form__lead-time-message";
+    const propName = "properties[Lead time]";
+    const existingMsg = productForm?.querySelector(`.${msgClass}`);
+    const existingProp = productForm?.querySelector(
+      `input[name="${propName}"]`
+    );
+
+    if (message && productForm && buttonsWrapper) {
+      const msgEl =
+        existingMsg ||
+        (() => {
+          const el = document.createElement("div");
+          el.className = msgClass;
+          el.setAttribute("role", "status");
+          el.setAttribute("aria-live", "polite");
+          buttonsWrapper.before(el);
+          return el;
+        })();
+      msgEl.textContent = `Lead time: ${message}`;
+
+      if (existingProp) existingProp.value = message;
+      else {
+        const input = document.createElement("input");
+        input.type = "hidden";
+        input.name = propName;
+        input.value = message;
+        input.id = `lead-time-property-${sectionId || "global"}`;
+        productForm.appendChild(input);
+      }
+    } else {
+      existingMsg?.remove();
+      existingProp?.remove();
+    }
   }
 
   // Sticky scroll button logic to get the product options in view
@@ -1470,7 +1545,11 @@ class VariantSelects extends HTMLElement {
         this.updateShareUrl();
       }
       this.updateColorSwatchSelectionAbility();
+      this.handleLeadTimes(this.currentVariant);
     }
+
+    // TODO: add lead times here
+    this.handleLeadTimes();
 
     this.updateLineItemProperties();
     this.updateVariantDisplayProperty();
@@ -2054,6 +2133,7 @@ class VariantSelects extends HTMLElement {
     )
       ?.textContent?.trim()
       .replace(/\s+/g, " ");
+
     const selectedFrame = this.querySelector(
       ".option-framing input:checked + label + .option-title"
     )
