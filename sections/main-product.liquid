@@ -1,4 +1,5 @@
 {% render 'breadcrumbs' %}
+
 {%- liquid
   assign is_framing = false
   if product.metafields['Photography Data'].Orientation
@@ -21,6 +22,10 @@
     assign is_phone_case = true
   endif
 -%}
+
+<script>
+  window.productJSON = {{ product | json }};
+</script>
 
 <section
   id="MainProduct-{{ section.id }}"
