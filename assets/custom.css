@@ -12410,11 +12410,11 @@ div.related-products-list-arrow-next::after {
 .yotpo-slider-wrapper
   .yotpo-pictures-gallery-header-wrapper
   .yotpo-slider-title {
-  font-size: 36px !important;
+  font-size: 18px !important;
   font-family: var(--font-heading-family) !important;
   font-weight: 200 !important;
   -webkit-font-smoothing: antialiased !important;
-  padding-top: 16px !important;
+  padding-top: 8px !important;
   text-align: center !important;
   color: #2e5c7c !important;
   margin-bottom: 32px !important;
@@ -12428,8 +12428,21 @@ div.related-products-list-arrow-next::after {
 }
 .product-section .yotpo-pictures-gallery .yotpo-slider-wrapper,
 .product-section .yotpo-pictures-widget .yotpo-slider-wrapper {
-  margin-top: 6rem;
-  margin-bottom: 6rem;
+  margin-top: 3rem !important;
+  margin-bottom: 3rem !important;
+}
+
+@media (min-width: 768px) {
+  .yotpo-slider-wrapper
+    .yotpo-pictures-gallery-header-wrapper
+    .yotpo-slider-title {
+    font-size: 36px !important;
+  }
+  .product-section .yotpo-pictures-gallery .yotpo-slider-wrapper,
+  .product-section .yotpo-pictures-widget .yotpo-slider-wrapper {
+    margin-top: 6rem !important;
+    margin-bottom: 6rem !important;
+  }
 }
 
 /* Yotpo App Style End */
