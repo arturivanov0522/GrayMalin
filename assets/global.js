@@ -1209,7 +1209,7 @@ class VariantSelects extends HTMLElement {
       // Add click handler to scroll to variant picker
       button.addEventListener("click", () => {
         const variantPicker = document.querySelector(
-          ".variant_picer-container"
+          ".variant-picker__container"
         );
         if (variantPicker) {
           const header =
@@ -1234,7 +1234,9 @@ class VariantSelects extends HTMLElement {
 
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
-      const variantPicker = document.querySelector(".variant_picer-container");
+      const variantPicker = document.querySelector(
+        ".variant-picker__container"
+      );
 
       if (!variantPicker) return;
 
@@ -1358,7 +1360,7 @@ class VariantSelects extends HTMLElement {
           dropdown_header.forEach((header) => {
             header.querySelector(".select-header-text").innerHTML =
               `${valueName}` +
-              `<span class="option-dimensions"><span class="frame-size">${valueSize}</span><span class="print-size">${valueSizePrint}</span></span>`;
+              `<span class="option-dimensions"><span class="frame-size">${valueSizePrint}</span><span class="print-size">${valueSizePrint}</span></span>`;
           });
           dropdown.classList.remove("active");
           bodyOverlay?.classList.remove("show");
