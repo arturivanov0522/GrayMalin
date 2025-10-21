@@ -1199,11 +1199,11 @@ class VariantSelects extends HTMLElement {
 
       // Create button container
       const container = document.createElement("div");
-      container.className = "sticky-scroll-container";
+      container.className = "product__sticky-options–-wrap";
 
       // Create button (styled like related-product-bundle-button a)
       const button = document.createElement("button");
-      button.className = "sticky-scroll-button";
+      button.className = "product__sticky-options–-button";
       button.textContent = "Back to Options";
 
       // Add click handler to scroll to variant picker
