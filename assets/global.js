@@ -1221,10 +1221,7 @@ class VariantSelects extends HTMLElement {
       }
     }
 
-    if (
-      optionIndex === -1 &&
-      Array.isArray(window.productJSON?.options)
-    ) {
+    if (optionIndex === -1 && Array.isArray(window.productJSON?.options)) {
       optionIndex = window.productJSON.options.findIndex(
         (o) => String(o || "").toLowerCase() === "print size"
       );
@@ -1291,7 +1288,7 @@ class VariantSelects extends HTMLElement {
           messageElement.setAttribute("role", "status");
           messageElement.setAttribute("aria-live", "polite");
         }
-        messageElement.textContent = message;
+        messageElement.textContent = `Lead time: ${message}`;
         submitButton.before(messageElement);
       } else if (existingMessage) {
         existingMessage.remove();
@@ -1308,7 +1305,7 @@ class VariantSelects extends HTMLElement {
           messageElement.setAttribute("aria-live", "polite");
           buttonsWrapper.before(messageElement);
         }
-        messageElement.textContent = message;
+        messageElement.textContent = `Lead time: ${message}`;
       } else if (existingMessage) {
         existingMessage.remove();
       }
