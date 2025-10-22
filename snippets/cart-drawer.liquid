@@ -388,12 +388,10 @@
                     {{ 'sections.cart.taxes_and_shipping_at_checkout' | t }}
                   {%- endif -%}
                 </small>
-                {% if settings.enable_cart_footer_message %}
-                  {% if settings.cart_footer_message_1 != blank %}
-                    <div class="cart__footer-message--1">
-                      <small>{{ settings.cart_footer_message_1 }}</small>
-                    </div>
-                  {% endif %}
+                {% if settings.cart_footer_message_1 != blank %}
+                  <div class="cart__footer-message--1">
+                    <small>{{ settings.cart_footer_message_1 }}</small>
+                  </div>
                 {% endif %}
               </div>
 
