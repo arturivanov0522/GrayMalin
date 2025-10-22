@@ -316,6 +316,12 @@
           </cart-drawer-items>
 
           <div class="drawer__footer">
+            {% if settings.cart_footer_message_2 != blank %}
+              <div class="cart__footer-message--2">
+                <small>{{ settings.cart_footer_message_2 }}</small>
+              </div>
+            {% endif %}
+
             {%- if settings.show_cart_note -%}
               <details id="Details-CartDrawer">
                 <summary>
@@ -386,11 +392,6 @@
                   {% if settings.cart_footer_message_1 != blank %}
                     <div class="cart__footer-message--1">
                       <small>{{ settings.cart_footer_message_1 }}</small>
-                    </div>
-                  {% endif %}
-                  {% if settings.cart_footer_message_2 != blank %}
-                    <div class="cart__footer-message--2">
-                      <small>{{ settings.cart_footer_message_2 }}</small>
                     </div>
                   {% endif %}
                 {% endif %}
