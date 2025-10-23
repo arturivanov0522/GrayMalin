@@ -1140,6 +1140,8 @@ class VariantSelects extends HTMLElement {
       this.onVariantChange
     );
 
+    // TODO: why is this here?
+    // FIXME: Remove this setTimeout and ensure proper initialization flow
     setTimeout(() => {
       this.onVariantChange();
     }, 3000);
@@ -1596,7 +1598,7 @@ class VariantSelects extends HTMLElement {
 
     this.updateSelectedOptionValue();
 
-    //if(!this.currentVariant) return false;
+    this.updateInstallmentPrices(this.currentVariant.id);
 
     const currentVariantName = this.currentVariant
       ? this.currentVariant.option1
@@ -2265,6 +2267,13 @@ class VariantSelects extends HTMLElement {
         })
         .includes(false);
     });
+  }
+
+  updateInstallmentPrices(variantId) {
+    // update payment terms if applicable
+    document
+      .querySelector("shopify-payment-terms")
+      .setAttribute("variant-id", variantId); //trigger rerender
   }
 
   // checkMasterId() {
