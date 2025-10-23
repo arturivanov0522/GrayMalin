@@ -1,0 +1,37 @@
+{%- comment -%}
+  Renders a collapsible accordion tab for product information
+
+  Accepts:
+  - block: {Object} The block object containing settings
+  - section: {Object} The section object for ID generation
+
+  Usage:
+  {% render 'product-collapsible-tab', block: block, section: section %}
+{%- endcomment -%}
+
+<div class="product__accordion accordion" {{ block.shopify_attributes }}>
+  <details id="Details-{{ block.id }}-{{ section.id }}">
+    <summary>
+      <div class="summary__title">
+        {% render 'icon-accordion', icon: block.settings.icon %}
+        <h2 class="h4 accordion__title inline-richtext">
+          {{ block.settings.heading | default: block.settings.page.title }}
+        </h2>
+      </div>
+      {% render 'icon-caret' %}
+    </summary>
+    <div class="accordion__content rte" id="ProductAccordion-{{ block.id }}-{{ section.id }}">
+      {%- if block.settings.metaobject and block.settings.metaobject != blank -%}
+        {%- if block.settings.metaobject.product_information_heading != blank -%}
+          <h3 class="h4">{{ block.settings.metaobject.product_information_heading }}</h3>
+        {%- endif -%}
+        {{ block.settings.metaobject.product_information_content | metafield_tag }}
+      {%- elsif block.settings.metaobject_section and block.settings.metaobject_section != blank -%}
+        {{ block.settings.metaobject_section.product_information_content | metafield_tag }}
+      {%- else -%}
+        {{ block.settings.content }}
+      {%- endif -%}
+      {{ block.settings.metaobject.product_information_content | metafield_tag }}
+    </div>
+  </details>
+</div>

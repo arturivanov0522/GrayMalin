@@ -5697,11 +5697,11 @@ details[open] .modal-overlay:after {
   background-color: #fff;
 }
 
-#MainContent .accordion summary:hover .accordion__title {
+#MainContent .accordion__title {
   text-decoration: none;
 }
 
-#MainContent .accordion summary .accordion__title {
+#MainContent .accordion__title {
   font-size: 18px;
   font-weight: 400;
   font-family: "Gotham";
@@ -5722,6 +5722,27 @@ details[open] .modal-overlay:after {
 
 #MainContent .accordion__content p {
   margin-bottom: 24px;
+}
+
+.product__accordion {
+  padding: 2rem 0 1rem;
+}
+
+#MainContent .product__accordion summary,
+#MainContent .product__accordion .accordion__content {
+  padding: 0;
+}
+
+#MainContent .product__accordion .accordion__title {
+  font-size: 14px;
+  font-weight: 450;
+  text-transform: uppercase;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: 0.48px;
+  font-family: Gotham;
+  margin: 0;
+  font-style: normal;
+  color: #3e4856;
 }
 
 .template-jetset-rewards .accordion__content p {

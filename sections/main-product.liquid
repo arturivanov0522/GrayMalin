@@ -299,6 +299,7 @@
                     <span>{{ 'products.product.volume_pricing.note' | t }}</span>
                   </div>
                 {%- endif -%}
+
                 {% comment %}
                   <div class="product__tax caption rte">
                     {%- if cart.taxes_included -%}
@@ -576,23 +577,7 @@
               {%- when 'custom_liquid' -%}
                 {{ block.settings.custom_liquid }}
               {%- when 'collapsible_tab' -%}
-                <div class="product__accordion accordion quick-add-hidden" {{ block.shopify_attributes }}>
-                  <details id="Details-{{ block.id }}-{{ section.id }}">
-                    <summary>
-                      <div class="summary__title">
-                        {% render 'icon-accordion', icon: block.settings.icon %}
-                        <h2 class="h4 accordion__title inline-richtext">
-                          {{ block.settings.heading | default: block.settings.page.title }}
-                        </h2>
-                      </div>
-                      {% render 'icon-caret' %}
-                    </summary>
-                    <div class="accordion__content rte" id="ProductAccordion-{{ block.id }}-{{ section.id }}">
-                      {{ block.settings.content }}
-                      {{ block.settings.page.content }}
-                    </div>
-                  </details>
-                </div>
+                {% render 'product-collapsible-tab', section: section, block: block %}
               {%- when 'quantity_selector' -%}
                 {% if template == 'product.pre-order' %}
                   {% if product.metafields.graymalin.preorder_amazon_link.value != blank
@@ -2309,15 +2294,22 @@
           "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.label"
         },
         {
+          "type": "metaobject",
+          "metaobject_type": "product_information_module",
+          "id": "metaobject_section",
+          "label": "Select metaobject",
+          "info": "Choose a metaobject instance (set the metaobject type in the theme editor)"
+        },
+        {
           "type": "richtext",
           "id": "content",
           "label": "t:sections.main-product.blocks.collapsible_tab.settings.content.label"
-        },
-        {
-          "type": "page",
-          "id": "page",
-          "label": "t:sections.main-product.blocks.collapsible_tab.settings.page.label"
         }
+        // {
+        //   "type": "page",
+        //   "id": "page",
+        //   "label": "t:sections.main-product.blocks.collapsible_tab.settings.page.label"
+        // }
       ]
     },
     {
