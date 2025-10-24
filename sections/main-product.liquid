@@ -124,7 +124,6 @@
 
   {% assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' %}
 
-  {% form 'product', product %}
     <div class="full-width">
       <div class="{% if is_clothing %}clothing{% endif %} product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}{% unless is_clothing %}product--no-media{% endunless %}{% endif %}">
         <div class="product__info-wrapper mobile-title">
@@ -1382,7 +1381,6 @@
                       show_pickup_availability: true,
                       product_type: product.type
                     -%}
-                    {{ form | payment_terms }}
                   {% endif %}
                 {% when 'value_prop' %}
                   {% unless product.type == 'general' and template.suffix != 'alternate' %}
@@ -1829,7 +1827,6 @@
         });
       </script>
     </div>
-  {% endform %}
   <div id="body-overlay"><span style="display:none;">.</span></div>
 </section>
 
