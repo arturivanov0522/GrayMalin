@@ -2270,10 +2270,22 @@ class VariantSelects extends HTMLElement {
   }
 
   updateInstallmentPrices(variantId) {
-    // update payment terms if applicable
-    document
-      .querySelector("shopify-payment-terms")
-      .setAttribute("variant-id", variantId); //trigger rerender
+    // trigger rerender of the shopify-payment-terms component
+    // to display correct pricing when variant changes
+
+    if (!variantId) return;
+
+    const scope =
+      this.closest("product-info") ||
+      this.closest("[data-section]") ||
+      document;
+
+    const paymentTerms = scope.querySelector("shopify-payment-terms");
+
+    if (!paymentTerms) return;
+
+    paymentTerms.setAttribute("variant-id", variantId);
+    paymentTerms.setAttribute("data-variant-id", variantId);
   }
 
   // checkMasterId() {
