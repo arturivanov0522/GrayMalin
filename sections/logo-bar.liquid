@@ -1,4 +1,63 @@
-<div class="page-width">
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    background-color: var(--light-blue);
+    padding: 4rem 0;
+  }
+
+  #shopify-section-{{ section.id }} .section-header {
+    margin-bottom: 4rem;
+  }
+
+
+  #shopify-section-{{ section.id }} .section-header h2 {
+    font-size: 36px;
+  }
+
+  .logo-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    max-width: 1200px;
+  }
+
+  .logo-bar--large .logo-bar__item {
+    flex: 1 1 20%;
+    max-width: 25%;
+  }
+
+  .logo-bar__item {
+    flex: 1 1 16.6667%;
+    padding: 2rem 3rem;
+    box-sizing: border-box;
+    text-align: center;
+  }
+
+  .logo-bar__image {
+    max-width: 60px;
+    max-height: 60px;
+    height: auto;
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  @media screen and (max-width: 749px) {
+    #shopify-section-{{ section.id }} .section-header h2 {
+      font-size: 24px;
+    }
+
+    .logo-bar__item,
+    .logo-bar--large .logo-bar__item {
+      flex: 1 1 50%;
+      max-width: 50%;
+    }
+  }
+{%- endstyle -%}
+
+<div>
   {% if section.settings.title != blank %}
     <div class="section-header text-center">
       <h2>{{ section.settings.title | escape }}</h2>
@@ -8,17 +67,30 @@
   {% if section.blocks.size > 0 %}
     <ul class="logo-bar{% if section.settings.title_enable %} logo-bar--large{% endif %}">
       {% for block in section.blocks %}
-        <li class="logo-bar__item{% if section.settings.title_enable %} logo-bar__item--large{% endif %}" {{ block.shopify_attributes }}>
+        <li
+          class="logo-bar__item{% if section.settings.title_enable %} logo-bar__item--large{% endif %}"
+          {{ block.shopify_attributes }}
+        >
           {% if block.settings.link != blank %}
             <a href="{{ block.settings.link }}" class="logo-bar__link">
           {% endif %}
           {% if block.settings.image != blank %}
-            {{ block.settings.image | img_url: '160x160', scale: 2 | img_tag: block.settings.image.alt, 'logo-bar__image' }}
+            {{
+              block.settings.image
+              | img_url: '160x160', scale: 2
+              | img_tag: block.settings.image.alt, 'logo-bar__image'
+            }}
           {% else %}
             {{ 'logo' | placeholder_svg_tag: 'placeholder-svg' }}
           {% endif %}
           {% if block.settings.link != blank %}
             </a>
+          {% endif %}
+          {% if block.settings.block_title != blank %}
+            <h5 class="logo-bar__item-title">{{ block.settings.block_title | escape }}</h5>
+          {% endif %}
+          {% if block.settings.block_text != blank %}
+            <div class="logo-bar__item-text">{{ block.settings.block_text }}</div>
           {% endif %}
         </li>
       {% endfor %}
@@ -29,8 +101,6 @@
     {% include 'no-blocks' %}
   {% endif %}
 </div>
-
-
 
 {% schema %}
 {
@@ -57,7 +127,8 @@
     "zh-CN": "logo 列表",
     "zh-TW": "標誌清單"
   },
-  "class": "index-section",
+  "tag": "section",
+  "class": "section-logo-bar",
   "max_blocks": 20,
   "settings": [
     {
@@ -214,6 +285,16 @@
             "zh-CN": "可选",
             "zh-TW": "(選填)"
           }
+        },
+        {
+          "type": "text",
+          "id": "block_title",
+          "label": "Title"
+        },
+        {
+          "type": "textarea",
+          "id": "block_text",
+          "label": "Text"
         }
       ]
     }
