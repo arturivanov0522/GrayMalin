@@ -1,6 +1,10 @@
 {{ 'component-image-with-text.css' | asset_url | stylesheet_tag }}
 
 {%- style -%}
+  .image-with-text__media--placeholder:after {
+    background: none;
+  }
+
   .cb-two-column-callout-slider.hide-pag-buttons .flickity-page-dots {
     display: none;
   }
@@ -19,7 +23,7 @@
       padding-top: {{ section.settings.padding_top }}px;
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
-  } 
+  }
 {%- endstyle -%}
 
 {%- liquid
@@ -102,7 +106,7 @@
 
                     {%- if block.settings.button_text != blank -%}
                       <div class="button-container">
-                        {%- if block.settings.cta_type == 'button' -%}                          
+                        {%- if block.settings.cta_type == 'button' -%}
                           <a
                             {% if block.settings.button_url == blank %}
                               role="link" aria-disabled="true"
@@ -128,7 +132,6 @@
                         {%- endif -%}
                       </div>
                     {%- endif -%}
-
                   </div>
                 </div>
               </div>
