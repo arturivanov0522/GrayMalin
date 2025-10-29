@@ -2,7 +2,7 @@
 
 {{ 'section-main-page.css' | asset_url | stylesheet_tag }}
 {{ 'component-accordion.css' | asset_url | stylesheet_tag }}
-{{ 'collapsible-content.css' | asset_url | stylesheet_tag }}
+{% comment %} {{ 'collapsible-content.css' | asset_url | stylesheet_tag }} {% endcomment %}
 
 {%- style -%}
   .section-{{ section.id }}-padding {
@@ -26,15 +26,9 @@
   endif
 -%}
 
-{%-
-  render 'page-header',
-  image: metafields.page_header_image,
-  title: page.title,
-  subheader: false
--%}
+{%- render 'page-header', image: metafields.page_header_image, title: page.title, subheader: false -%}
 
 <div class="section-{{ section.id }}-padding section-accordions">
-
   <div class="page-sidebar">
     <div class="sidebar-container">
       <div class="sidebar-title">
@@ -50,18 +44,15 @@
 
   <div class="page-accordions">
     <div class="collapsible-content collapsible-none-layout isolate content-container content-container--full-width">
-
       {%- for accordion in metafields.accordions.value -%}
-        {% if page.handle == 'design-trade' or page.handle == 'guest-services'%}
+        {% if page.handle == 'design-trade' or page.handle == 'guest-services' %}
           {%- if accordion.label != blank and accordion.accordion_content != blank -%}
             <div class="accordion hidden-1280">
               <details
                 id="Details-{{ forloop.index }}-{{ section.id }}"
               >
                 <summary id="Summary-{{ forloop.index }}-{{ section.id }}">
-                  <div class="accordion__title antia inline-richtext">
-                    Contact Information
-                  </div>
+                  <div class="accordion__title antia inline-richtext">Contact Information</div>
                   <div class="faq-collapse-icon">
                     {% render 'icon-faqs' %}
                     <span>
@@ -112,10 +103,8 @@
           </div>
         {%- endif -%}
       {%- endfor -%}
-
     </div>
   </div>
-
 </div>
 
 {% schema %}
