@@ -8,7 +8,6 @@
     margin-bottom: 4rem;
   }
 
-
   #shopify-section-{{ section.id }} .section-header h2 {
     font-size: 36px;
   }
@@ -55,15 +54,39 @@
   }
 
   @media screen and (max-width: 749px) {
+    #shopify-section-{{ section.id }} {
+      padding: 2rem 0;
+    }
+    #shopify-section-{{ section.id }} .section-header {
+      margin-bottom: 2rem;
+    }
     #shopify-section-{{ section.id }} .section-header h2 {
       font-size: 24px;
+      margin-left: 2rem;
+      margin-right: 2rem;
     }
 
-    .logo-bar__item,
-    .logo-bar--large .logo-bar__item {
-      flex: 1 1 50%;
-      max-width: 50%;
+    .logo-bar-wrapper {
+      width: 100vw;
+      position: relative;
     }
+
+    .logo-bar-wrapper {
+      overflow-x: auto;
+    }
+
+    .logo-bar {
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      padding: 0 2rem;
+      overflow-x: auto;
+    }
+
+    .logo-bar__item {
+      flex: 0 0 250px;
+      min-width: 250px;
+    }
+
   }
 {%- endstyle -%}
 
@@ -74,38 +97,40 @@
     </div>
   {% endif %}
 
-  {% if section.blocks.size > 0 %}
-    <ul class="logo-bar{% if section.settings.title_enable %} logo-bar--large{% endif %}">
-      {% for block in section.blocks %}
-        <li
-          class="logo-bar__item{% if section.settings.title_enable %} logo-bar__item--large{% endif %}"
-          {{ block.shopify_attributes }}
-        >
-          {% if block.settings.link != blank %}
-            <a href="{{ block.settings.link }}" class="logo-bar__link">
-          {% endif %}
-          {% if block.settings.image != blank %}
-            {{
-              block.settings.image
-              | img_url: '160x160', scale: 2
-              | img_tag: block.settings.image.alt, 'logo-bar__image'
-            }}
-          {% else %}
-            {{ 'logo' | placeholder_svg_tag: 'placeholder-svg' }}
-          {% endif %}
-          {% if block.settings.link != blank %}
-            </a>
-          {% endif %}
-          {% if block.settings.block_title != blank %}
-            <h5 class="logo-bar__item-title">{{ block.settings.block_title | escape }}</h5>
-          {% endif %}
-          {% if block.settings.block_text != blank %}
-            <div class="logo-bar__item-text">{{ block.settings.block_text }}</div>
-          {% endif %}
-        </li>
-      {% endfor %}
-    </ul>
-  {% endif %}
+  <div class="logo-bar-wrapper">
+    {% if section.blocks.size > 0 %}
+      <ul class="logo-bar{% if section.settings.title_enable %} logo-bar--large{% endif %}">
+        {% for block in section.blocks %}
+          <li
+            class="logo-bar__item{% if section.settings.title_enable %} logo-bar__item--large{% endif %}"
+            {{ block.shopify_attributes }}
+          >
+            {% if block.settings.link != blank %}
+              <a href="{{ block.settings.link }}" class="logo-bar__link">
+            {% endif %}
+            {% if block.settings.image != blank %}
+              {{
+                block.settings.image
+                | img_url: '160x160', scale: 2
+                | img_tag: block.settings.image.alt, 'logo-bar__image'
+              }}
+            {% else %}
+              {{ 'logo' | placeholder_svg_tag: 'placeholder-svg' }}
+            {% endif %}
+            {% if block.settings.link != blank %}
+              </a>
+            {% endif %}
+            {% if block.settings.block_title != blank %}
+              <h5 class="logo-bar__item-title">{{ block.settings.block_title | escape }}</h5>
+            {% endif %}
+            {% if block.settings.block_text != blank %}
+              <div class="logo-bar__item-text">{{ block.settings.block_text }}</div>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
 
   {% if section.blocks.size == 0 %}
     {% include 'no-blocks' %}
