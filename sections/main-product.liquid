@@ -402,36 +402,8 @@
                   </div>
                 </div>
               {% else %}
-                <div>
-                  {% if block.settings.des_title != blank %}
-                    <h2 class="product__description_heading h4 uppercase">
-                      {% if product.type == 'general' or is_clothing -%}
-                        {{- block.settings.des_title -}}
-                      {%- endif %}
-                    </h2>
-                  {% endif %}
-                  {% assign letter_limit = 300 %}
-                  {% assign short_description = product.description | truncate: letter_limit %}
-                  {% if short_description == product.description %}
-                    <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
-                      {{ product.description }}
-                    </div>
-                  {% else %}
-                    <div
-                      class="product__description product__description__short rte quick-add-hidden"
-                      {{ block.shopify_attributes }}
-                    >
-                      <span>
-                        {{ short_description | replace: '<div', '<span' | replace: '</div>', '</span>' }}
-                      </span>
-                    </div>
-                  {% endif %}
-                  <div class="gray-touch-description">
-                    {% unless is_clothing %}
-                      <h4 class="product__description_heading">About</h4>
-                    {% endunless %}
-                    {{ product.metafields.custom.about | metafield_tag }}
-                  </div>
+                <div class="product__description">
+                  {{ product.metafields.custom.about | metafield_tag }}
                 </div>
               {% endif %}
             </div>            
@@ -942,16 +914,18 @@
                   </div>
                 {%- endif -%}
 
-                {% if template.suffix == 'alternate' and product.metafields.custom.about != blank %}
-                  <div class="gray-touch-description">
-                    {% unless is_clothing %}
-                      <h4 class="product__description_heading {% if product_type_downcase == 'clothing' or product_type_downcase == 'apparel' %}uppercase{% endif %}">
-                        About
-                      </h4>
-                    {% endunless %}
-                    {{ product.metafields.custom.about | metafield_tag }}
-                  </div>
-                {% endif %}
+                {% comment %}
+                  {% if template.suffix == 'alternate' and product.metafields.custom.about != blank %}
+                    <div class="gray-touch-description">
+                      {% unless is_clothing %}
+                        <h4 class="product__description_heading {% if product_type_downcase == 'clothing' or product_type_downcase == 'apparel' %}uppercase{% endif %}">
+                          About
+                        </h4>
+                      {% endunless %}
+                      {{ product.metafields.custom.about | metafield_tag }}
+                    </div>
+                  {% endif %}
+                {% endcomment %}
               {% when 'gray_touch' %}
                 {% unless is_clothing %}
                   {% unless product.type == 'general' %}
@@ -977,7 +951,7 @@
                 {{ block.settings.custom_liquid }}
               {%- when 'collapsible_tab' -%}
                 {% case block.settings.heading %}
-                  {% when 'Sizing' %}
+                  {% when 'Sizing', 'Sizing and Care' %}
                     {% render 'product-collapsible-tab', section: section, block: block, altContent: tabContentSizing %}
                   {% when 'Frame Styles' %}
                     {% render 'product-collapsible-tab',
