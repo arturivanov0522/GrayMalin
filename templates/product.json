@@ -48,14 +48,30 @@
             "text_3": "AUTHENTICITY"
           }
         },
+        "description_ADxwdh": {
+          "type": "description",
+          "settings": {
+            "des_title": "ABOUT THE ART"
+          }
+        },
         "collapsible_tab_VL9tDj": {
           "type": "collapsible_tab",
           "name": "Collapsible row - About the Art",
+          "disabled": true,
           "settings": {
             "heading": "About the Art",
             "icon": "none",
             "metaobject_section": "",
             "content": "{{ product.description }}"
+          }
+        },
+        "collapsible_tab_wwx8xM": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Authenticity & Editions",
+            "icon": "check_mark",
+            "metaobject_section": "",
+            "content": "<p>{{ metaobjects.product_authenticity_editions[\"product-authenticity-editions-0rvklwsm\"].product_tag_to_assign.value }}</p>"
           }
         },
         "collapsible_tab_fLYE4i": {
@@ -66,13 +82,6 @@
             "icon": "none",
             "metaobject_section": "general-photography-module",
             "content": ""
-          }
-        },
-        "description_ADxwdh": {
-          "type": "description",
-          "disabled": true,
-          "settings": {
-            "des_title": "ABOUT THE ART"
           }
         },
         "gray_touch_AN6n7H": {
@@ -94,9 +103,10 @@
         "buy_buttons",
         "pre_order_GPPtdW",
         "value_prop_reEq7B",
-        "collapsible_tab_VL9tDj",
-        "collapsible_tab_fLYE4i",
         "description_ADxwdh",
+        "collapsible_tab_VL9tDj",
+        "collapsible_tab_wwx8xM",
+        "collapsible_tab_fLYE4i",
         "gray_touch_AN6n7H",
         "related_product_KPewWj"
       ],
