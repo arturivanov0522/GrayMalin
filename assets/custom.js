@@ -68,38 +68,6 @@
       },
     });
 
-    $(".value-prop-item-size").on("click", function () {
-      $(".variant-picker__container").addClass("active");
-      $(".size-and-more-detail-popup-close-tab-button").removeClass("active");
-      $(".size-and-more-detail-popup-close-tab-button.detailsButton").addClass(
-        "active"
-      );
-      $(".size-and-more-detail-tab-item").removeClass("active");
-      $(".size-and-more-detail-tab-item.frames-sizes").addClass("active");
-    });
-
-    $(".value-prop-item-authenticity").on("click", function () {
-      $(".variant-picker__container").addClass("active");
-      $(".size-and-more-detail-popup-close-tab-button").removeClass("active");
-      $(
-        ".size-and-more-detail-popup-close-tab-button.authenticityButton"
-      ).addClass("active");
-      $(".size-and-more-detail-tab-item").removeClass("active");
-      $(".size-and-more-detail-tab-item.authenticity-editions").addClass(
-        "active"
-      );
-    });
-
-    $(".value-prop-item-shipping").on("click", function () {
-      $(".variant-picker__container").addClass("active");
-      $(".size-and-more-detail-popup-close-tab-button").removeClass("active");
-      $(".size-and-more-detail-popup-close-tab-button.shippingButton").addClass(
-        "active"
-      );
-      $(".size-and-more-detail-tab-item").removeClass("active");
-      $(".size-and-more-detail-tab-item.shipping").addClass("active");
-    });
-
     /*Grid swatches oh hover changing*/
     $(".cb-product-card").each(function () {
       // $(this).find('.cb-swatch-item').data('url')
@@ -1500,22 +1468,6 @@ $(document).on("click", function () {
   } else if (!$(".variant-picker__container").hasClass("active")) {
     $("body").css({overflow: "scroll"});
   }
-});
-
-$(document).ready(function () {
-  $(".size-and-more-detail-popup-close-tab-button a").on(
-    "click",
-    function (event) {
-      event.preventDefault();
-      $(".size-and-more-detail-popup-close-tab-button").removeClass("active");
-      $(".size-and-more-detail-tab-item").removeClass("active");
-
-      $(this).parent().addClass("active");
-      $(`.size-and-more-detail-tab-item.${$(this).attr("target")}`).addClass(
-        "active"
-      );
-    }
-  );
 });
 
 // Related Products Section Script Start

@@ -155,19 +155,12 @@
           {% endif %}
           {% if option.name == 'Print Size' %}
             {% comment %} <div class="option-label size-error-message">Please Select A Size</div> {% endcomment %}
-            <div class="option-label {{ option.name | handleize }}" id="{{ option.name | handleize }}">
-              {% unless section_id == 'cart-drawer' %}
-                <div class="tool-tip-wrap">
-                  <a
-                    href="javascript:"
-                    class="tool-tip-icon"
-                    onclick="this.closest('.variant-picker__container').classList.add('active')"
-                    aria-label="Open Print Size Information Drawer"
-                    >i</a
-                  >
-                </div>
-              {% endunless %}
-            </div>
+            {% comment %}
+              <div class="option-label {{ option.name | handleize }}" id="{{ option.name | handleize }}">
+                {% unless section_id == 'cart-drawer' %}
+                {% endunless %}
+              </div>
+            {% endcomment %}
           {% else %}
             <div class="option-label {{ option.name | handleize }}" id="{{ option.name | handleize }}">
               <legend class="form__label">
@@ -198,19 +191,6 @@
                     {% endif %}
                   </span>
                 {% endunless %}
-                {% if option.name == 'Frame Style' %}
-                  {% unless section_id == 'cart-drawer' %}
-                    <div class="tool-tip-wrap">
-                      <a
-                        href="javascript:"
-                        class="tool-tip-icon"
-                        onclick="this.closest('.variant-picker__container').classList.add('active')"
-                        aria-label="Open Frame Styles Information Drawer"
-                        >i</a
-                      >
-                    </div>
-                  {% endunless %}
-                {% endif %}
               {% else %}
                 {% unless option.name == 'Print Size' %}
                   <span class="option-title">{{ first_variant_option2.option2 }}</span>
