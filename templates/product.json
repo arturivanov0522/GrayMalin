@@ -68,10 +68,10 @@
         "collapsible_tab_wwx8xM": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "Authenticity & Editions",
+            "heading": "Authenticity",
             "icon": "check_mark",
             "metaobject_section": "",
-            "content": "<p>{{ metaobjects.product_authenticity_editions[\"product-authenticity-editions-0rvklwsm\"].product_tag_to_assign.value }}</p>"
+            "content": "{{ metaobjects.product_authenticity_editions[\"product-authenticity-editions-0rvklwsm\"].edition_description | metafield_tag }}"
           }
         },
         "collapsible_tab_fLYE4i": {
