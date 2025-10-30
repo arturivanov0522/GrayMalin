@@ -1598,8 +1598,6 @@ class VariantSelects extends HTMLElement {
 
     this.updateSelectedOptionValue();
 
-    this.updateInstallmentPrices(this.currentVariant.id);
-
     const currentVariantName = this.currentVariant
       ? this.currentVariant.option1
       : null;
@@ -2267,25 +2265,6 @@ class VariantSelects extends HTMLElement {
         })
         .includes(false);
     });
-  }
-
-  updateInstallmentPrices(variantId) {
-    // trigger rerender of the shopify-payment-terms component
-    // to display correct pricing when variant changes
-
-    if (!variantId) return;
-
-    const scope =
-      this.closest("product-info") ||
-      this.closest("[data-section]") ||
-      document;
-
-    const paymentTerms = scope.querySelector("shopify-payment-terms");
-
-    if (!paymentTerms) return;
-
-    paymentTerms.setAttribute("variant-id", variantId);
-    paymentTerms.setAttribute("data-variant-id", variantId);
   }
 
   // checkMasterId() {
