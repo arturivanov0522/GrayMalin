@@ -17,6 +17,9 @@
     eyebrow: metaobject_tcc_element.eyebrow,
     header: metaobject_tcc_element.header,
     image: metaobject_tcc_element.image,
+    video: metaobject_tcc_element.video,
+    video_url: metaobject_tcc_element.video_url,
+    enable_video_looping: metaobject_tcc_element.enable_video_looping,
     body: metaobject_tcc_element.body,
     button_text: metaobject_tcc_element.button_text,
     button_url: metaobject_tcc_element.button_url,
@@ -28,6 +31,9 @@
     eyebrow: section.settings.eyebrow,
     header: section.settings.header,
     image: section.settings.image,
+    video: section.settings.video,
+    video_url: section.settings.video_url,
+    enable_video_looping: section.settings.enable_video_looping,
     body: section.settings.body,
     button_text: section.settings.button_text,
     button_url: section.settings.button_url,
@@ -45,7 +51,7 @@
     {
       "type": "header",
       "content": "t:sections.all.padding.section_padding_heading"
-    },    
+    },
     {
       "type": "range",
       "id": "padding_top",
@@ -76,7 +82,7 @@
           "type": "text",
           "id": "eyebrow",
           "label": "Eyebrow",
-          "default": "The Gray Malin"
+          "default": "Eyebrow Text"
         },
         {
           "type": "range",
@@ -92,7 +98,7 @@
           "type": "richtext",
           "id": "header",
           "label": "Header",
-          "default": "<p>Getaway House</p>"
+          "default": "<p>Content here</p>"
         },
         {
           "type": "range",
@@ -113,6 +119,24 @@
           "type": "image_picker",
           "id": "image",
           "label": "Image"
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_video_looping",
+          "label": "t:sections.video.settings.enable_video_looping.label",
+          "default": false
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "t:sections.video.settings.video.label"
+        },
+        {
+          "type": "video_url",
+          "id": "video_url",
+          "accept": ["youtube", "vimeo"],
+          "label": "t:sections.video.settings.video_url.label",
+          "info": "t:sections.video.settings.video_url.info"
         },
         {
           "type": "checkbox",
