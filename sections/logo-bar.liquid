@@ -1,6 +1,7 @@
 {%- style -%}
   #shopify-section-{{ section.id }} {
-    background-color: var(--light-blue);
+    background-color: {{ section.settings.bg-color }};
+    /* background-color: var(--light-blue); */
     padding: 4rem 0;
   }
 
@@ -45,8 +46,8 @@
   }
 
   .logo-bar__image {
-    max-width: 60px;
-    max-height: 60px;
+    /* max-width: 60px;
+    max-height: 60px; */
     height: auto;
     display: inline-block;
     vertical-align: middle;
@@ -145,9 +146,6 @@
 {% schema %}
 {
   "name": {
-    "cs": "Seznam log",
-    "da": "Logoliste",
-    "de": "Logo-Liste",
     "en": "Logo list",
     "es": "Lista de logos",
     "fi": "Logoluettelo",
@@ -169,15 +167,12 @@
   },
   "tag": "section",
   "class": "section-logo-bar",
-  "max_blocks": 20,
+  "max_blocks": 4,
   "settings": [
     {
       "type": "text",
       "id": "title",
       "label": {
-        "cs": "Nadpis",
-        "da": "Overskrift",
-        "de": "Titel",
         "en": "Heading",
         "es": "Título",
         "fi": "Otsake",
@@ -198,9 +193,6 @@
         "zh-TW": "標題"
       },
       "default": {
-        "cs": "Seznam log",
-        "da": "Logoliste",
-        "de": "Logo-Liste",
         "en": "Logo list",
         "es": "Lista de logos",
         "fi": "Logoluettelo",
@@ -220,15 +212,17 @@
         "zh-CN": "logo 列表",
         "zh-TW": "標誌清單"
       }
+    },
+    {
+      "type": "color",
+      "id": "bg-color",
+      "label": "Background Color"
     }
   ],
   "blocks": [
     {
       "type": "logo_image",
       "name": {
-        "cs": "Logo",
-        "da": "Logo",
-        "de": "Logo",
         "en": "Logo",
         "es": "Logo",
         "fi": "Logo",
@@ -253,9 +247,6 @@
           "type": "image_picker",
           "id": "image",
           "label": {
-            "cs": "Obrázek",
-            "da": "Billede",
-            "de": "Foto",
             "en": "Image",
             "es": "Imagen",
             "fi": "Kuva",
@@ -280,9 +271,6 @@
           "type": "url",
           "id": "link",
           "label": {
-            "cs": "Odkaz",
-            "da": "Link",
-            "de": "Link",
             "en": "Link",
             "es": "Enlace",
             "fi": "Linkki",
@@ -303,9 +291,6 @@
             "zh-TW": "連結"
           },
           "info": {
-            "cs": "Volitelné",
-            "da": "Valgfri",
-            "de": "Optional",
             "en": "Optional",
             "es": "Opcional",
             "fi": "Valinnainen",
@@ -342,9 +327,6 @@
   "presets": [
     {
       "name": {
-        "cs": "Seznam log",
-        "da": "Logoliste",
-        "de": "Logo-Liste",
         "en": "Logo list",
         "es": "Lista de logos",
         "fi": "Logoluettelo",
@@ -365,9 +347,6 @@
         "zh-TW": "標誌清單"
       },
       "category": {
-        "cs": "Obrázek",
-        "da": "Billede",
-        "de": "Foto",
         "en": "Image",
         "es": "Imagen",
         "fi": "Kuva",
