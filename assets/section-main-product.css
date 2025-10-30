@@ -1934,7 +1934,7 @@ a.product__text {
 
 .custom-options button.selected,
 .custom-options button:not(.selected):hover {
-  border-color: rgb(86 103 139);
+  border-color: var(--dark-blue);
 }
 .custom-options button:after {
   content: "";
@@ -1943,7 +1943,7 @@ a.product__text {
   border: 3px solid transparent;
 }
 .custom-options button.selected:after {
-  border-color: rgb(86 103 139);
+  border-color: var(--dark-blue);
 }
 .custom-options-flex {
   display: flex;
