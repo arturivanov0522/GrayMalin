@@ -516,47 +516,50 @@
                   {% endif %}
                 {% endif %}
               {%- when 'description' -%}
-                {%- if product.description != blank -%}
-                  <div class="product__description-wrap">
-                    {% comment %}
-                      <h2 class="product__description_heading h4">{% if product.type == 'general' %}Description{% else %}{{ block.settings.des_title }}{% endif %}</h2>
-                      {% assign letter_limit = block.settings.letter_limit | plus: 0 %}
-                      {% assign short_description = product.description | truncate: letter_limit %}
-                      {% if short_description == product.description %}
-                    {% endcomment %}
+                {%- unless product.type == 'general' and template.suffix != 'alternate' -%}
+                  {%- if product.description != blank -%}
+                    <div class="product__description-wrap">
+                      {% comment %}
+                        <h2 class="product__description_heading h4">{% if product.type == 'general' %}Description{% else %}{{ block.settings.des_title }}{% endif %}</h2>
+                        {% assign letter_limit = block.settings.letter_limit | plus: 0 %}
+                        {% assign short_description = product.description | truncate: letter_limit %}
+                        {% if short_description == product.description %}
+                      {% endcomment %}
 
-                    <h2 class="product__description_heading h4">
-                      {% if product.type == 'general' or is_clothing -%}
-                        {%- if is_clothing %}DESCRIPTION{% else %}Description{% endif -%}
-                      {%- else -%}
-                        {{- block.settings.des_title -}}
-                      {%- endif %}
-                    </h2>
-                    {% assign paragraphs = product.description | split: '</p>' %}
-                    {% assign short_description = paragraphs[0] %}
-                    {% if short_description == product.description or paragraphs.size < 2 %}
-                      <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
-                        {{ product.description }}
-                      </div>
-                    {% else %}
-                      <div
-                        class="product__description product__description__short rte quick-add-hidden"
-                        {{ block.shopify_attributes }}
-                      >
-                        {{ short_description }}
-                        <span data-read-more>Read More</span>
-                      </div>
-                      <div
-                        class="product__description product__description__long rte quick-add-hidden"
-                        style="display: none;"
-                        {{ block.shopify_attributes }}
-                      >
-                        {{ product.description }}
-                        <span data-read-less>Read Less</span>
-                      </div>
-                    {% endif %}
-                  </div>
-                {%- endif -%}
+                      <h2 class="product__description_heading h4">
+                        {% if product.type == 'general' or is_clothing -%}
+                          {%- if is_clothing %}DESCRIPTION{% else %}Description{% endif -%}
+                        {%- else -%}
+                          {{- block.settings.des_title -}}
+                        {%- endif %}
+                      </h2>
+                      {% assign paragraphs = product.description | split: '</p>' %}
+                      {% assign short_description = paragraphs[0] %}
+                      {% if short_description == product.description or paragraphs.size < 2 %}
+                        <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
+                          {{ product.description }}
+                        </div>
+                      {% else %}
+                        <div
+                          class="product__description product__description__short rte quick-add-hidden"
+                          {{ block.shopify_attributes }}
+                        >
+                          {{ short_description }}
+                          <span data-read-more>Read More</span>
+                        </div>
+                        <div
+                          class="product__description product__description__long rte quick-add-hidden"
+                          style="display: none;"
+                          {{ block.shopify_attributes }}
+                        >
+                          {{ product.description }}
+                          <span data-read-less>Read Less</span>
+                        </div>
+                      {% endif %}
+                    </div>
+                  {%- endif -%}
+                {%- endunless -%}
+
               {% when 'gray_touch' %}
                 {% unless is_clothing %}
                   {% unless product.type == 'general' %}
