@@ -872,7 +872,7 @@
                   {% endif %}
                 {% endif %}
               {%- when 'description' -%}
-                {%- if product.description != blank and product.type != 'general' or template.suffix == 'alternate' -%}
+                {%- if product.description != blank -%}
                   <div class="product__description-wrap">
                     {% comment %}
                       <h2 class="product__description_heading h4">{% if product.type == 'general' %}Description{% else %}{{ block.settings.des_title }}{% endif %}</h2>
@@ -913,19 +913,6 @@
                     {% endif %}
                   </div>
                 {%- endif -%}
-
-                {% comment %}
-                  {% if template.suffix == 'alternate' and product.metafields.custom.about != blank %}
-                    <div class="gray-touch-description">
-                      {% unless is_clothing %}
-                        <h4 class="product__description_heading {% if product_type_downcase == 'clothing' or product_type_downcase == 'apparel' %}uppercase{% endif %}">
-                          About
-                        </h4>
-                      {% endunless %}
-                      {{ product.metafields.custom.about | metafield_tag }}
-                    </div>
-                  {% endif %}
-                {% endcomment %}
               {% when 'gray_touch' %}
                 {% unless is_clothing %}
                   {% unless product.type == 'general' %}
@@ -950,30 +937,51 @@
               {%- when 'custom_liquid' -%}
                 {{ block.settings.custom_liquid }}
               {%- when 'collapsible_tab' -%}
-                {% case block.settings.heading %}
-                  {% when 'Sizing', 'Sizing and Care' %}
-                    {% render 'product-collapsible-tab', section: section, block: block, altContent: tabContentSizing %}
-                  {% when 'Frame Styles' %}
-                    {% render 'product-collapsible-tab',
-                      section: section,
-                      block: block,
-                      altContent: tabContentFrameStyles
-                    %}
-                  {% when 'Authenticity & Editions' %}
-                    {% render 'product-collapsible-tab',
-                      section: section,
-                      block: block,
-                      altContent: tabContentEditions
-                    %}
-                  {% when 'Shipping' %}
-                    {% render 'product-collapsible-tab',
-                      section: section,
-                      block: block,
-                      altContent: tabContentShipping
-                    %}
-                  {% else %}
-                    {% render 'product-collapsible-tab', section: section, block: block %}
-                {% endcase %}
+                {% if product.type == 'general' %}
+                  {% case block.settings.heading %}
+                    {% when 'Shipping' %}
+                      {% render 'product-collapsible-tab',
+                        section: section,
+                        block: block,
+                        altContent: tabContentShipping
+                      %}
+                      {% comment %}
+                        {% else %}
+                        {% render 'product-collapsible-tab', section: section, block: block %}
+                      {% endcomment %}
+                  {% endcase %}
+                {% else %}
+                  {% case block.settings.heading %}
+                    {% when 'Sizing', 'Sizing and Care' %}
+                      {% if tabContentSizing != blankl %}
+                      {% endif %}
+                      {% render 'product-collapsible-tab',
+                        section: section,
+                        block: block,
+                        altContent: tabContentSizing
+                      %}
+                    {% when 'Frame Styles' %}
+                      {% render 'product-collapsible-tab',
+                        section: section,
+                        block: block,
+                        altContent: tabContentFrameStyles
+                      %}
+                    {% when 'Authenticity & Editions' %}
+                      {% render 'product-collapsible-tab',
+                        section: section,
+                        block: block,
+                        altContent: tabContentEditions
+                      %}
+                    {% when 'Shipping' %}
+                      {% render 'product-collapsible-tab',
+                        section: section,
+                        block: block,
+                        altContent: tabContentShipping
+                      %}
+                    {% else %}
+                      {% render 'product-collapsible-tab', section: section, block: block %}
+                  {% endcase %}
+                {% endif %}
 
               {%- when 'quantity_selector' -%}
                 {% if template == 'product.pre-order' %}
