@@ -561,6 +561,24 @@
             </div>
           {% endcapture %}
 
+          SUFFIX: {{ template.suffix }} isCLothing: {{ is_clothing }} title: {{ product.title }}
+
+          {% if template.suffix != 'alternate' %}
+            normal template
+          {% else %}
+            other template
+            {% if is_clothing %}
+              clothing
+            {% else %}
+              not clothing
+              {% if product.title contains 'iPhone Case' %}
+                iphone case
+              {% else %}
+                not iphone case
+              {% endif %}
+            {% endif %}
+          {% endif %}
+
           {% capture tabContentShipping %}
             <div class="size-and-more-detail-tab-item shipping">
               {% if template.suffix != 'alternate' %}
