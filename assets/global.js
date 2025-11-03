@@ -1182,19 +1182,48 @@ class VariantSelects extends HTMLElement {
   }
 
   autoSelectSize(size) {
-    const miniOption = this.querySelector(
-      `#product-select-print-size .input-label-wrap.option-input[data-value-handle="${size}"]`
+    if (!size) return;
+
+    const sizeOptions = this.querySelectorAll(
+      "#product-select-print-size .input-label-wrap.option-input"
     );
 
-    if (miniOption) {
-      const input = miniOption.querySelector('input[type="radio"]');
+    const selectSizeByHandle = (handle) => {
+      const option = this.querySelector(
+        `#product-select-print-size .input-label-wrap.option-input[data-value-handle="${handle}"]`
+      );
+      if (!option) return;
+
+      const input = option.querySelector('input[type="radio"]');
       if (input && !input.checked) {
         input.checked = true;
         input.dispatchEvent(new Event("change", {bubbles: true}));
-        miniOption.click();
-
+        option.click();
         this.toggleSizeSelectorActive(true);
       }
+    };
+
+    // if Mini, show only Mini and select it
+    if (size === "Mini") {
+      sizeOptions.forEach((option) => {
+        option.style.display =
+          option.dataset.valueHandle === "Mini" ? "flex" : "none";
+      });
+
+      selectSizeByHandle("Mini");
+      return;
+    }
+
+    sizeOptions.forEach((option) => {
+      option.style.display = "flex";
+    });
+
+    // if user changes frame style and current size is Mini, select Small instead
+    if (
+      this.currentVariant?.option3 &&
+      this.currentVariant.option3 === "Mini"
+    ) {
+      selectSizeByHandle("Small");
     }
   }
 
@@ -1627,14 +1656,7 @@ class VariantSelects extends HTMLElement {
 
     if (currentVariantName) {
       // auto select Mini size if Mini frame is selected, or auto select Small size
-      if (currentVariantName == "Mini") {
-        this.autoSelectSize("Mini");
-      } else if (
-        this.currentVariant.option3 &&
-        this.currentVariant.option3 == "Mini"
-      ) {
-        this.autoSelectSize("Small");
-      }
+      this.autoSelectSize(currentVariantName);
 
       // Begin: The following code is responsible for setting the scroll position of Frames & Sizes panel to the image that correlates to the size user currently has selected.
       // TODO: does this even work?
