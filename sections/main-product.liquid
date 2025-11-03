@@ -36,14 +36,7 @@
 -%}
 
 <script>
-    window.productJSON = {{ product | json }};
-    document.addEventListener("DOMContentLoaded", function() {
-    var productTags = {{ product.tags | json }};
-
-    if (productTags.includes('Hide')) {
-      window.location.href = '/collections/photography';
-    }
-  });
+  window.productJSON = {{ product | json }};
 </script>
 
 <section
