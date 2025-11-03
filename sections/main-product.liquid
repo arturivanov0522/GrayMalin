@@ -36,7 +36,14 @@
 -%}
 
 <script>
-  window.productJSON = {{ product | json }};
+    window.productJSON = {{ product | json }};
+    document.addEventListener("DOMContentLoaded", function() {
+    var productTags = {{ product.tags | json }};
+
+    if (productTags.includes('Hide')) {
+      window.location.href = '/collections/photography';
+    }
+  });
 </script>
 
 <section
@@ -1710,18 +1717,6 @@
           {%- endfor -%}
         ]
       }
-    </script>
-
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
-        var productTags = {{ product.tags | json }};
-
-        // Check if 'GWP' tag is present
-        if (productTags.includes('Hide')) {
-          // Redirect to the photography collection
-          window.location.href = '/collections/photography';
-        }
-      });
     </script>
   </div>
   <div id="body-overlay"><span style="display:none;">.</span></div>
