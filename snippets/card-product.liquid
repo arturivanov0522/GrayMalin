@@ -31,6 +31,11 @@
     assign url_ns = url_ns | prepend: 'shadow-box-'
     assign is_a_shadow_box_default = true
   endif
+
+  # if product has a tag of "Hide", show_quick_add = false
+  if card_product and card_product.tags contains 'Hide'
+    assign show_quick_add = false
+  endif
 -%}
 
 {%- if card_product and card_product != empty -%}
