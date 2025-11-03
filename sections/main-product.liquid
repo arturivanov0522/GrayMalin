@@ -1717,7 +1717,7 @@
         var productTags = {{ product.tags | json }};
 
         // Check if 'GWP' tag is present
-        if (productTags.includes('GWP')) {
+        if (productTags.includes('Hide')) {
           // Redirect to the photography collection
           window.location.href = '/collections/photography';
         }
