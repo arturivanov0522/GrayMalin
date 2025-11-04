@@ -376,7 +376,8 @@
   <div class="cart-drawer-item-footer">
     <div class="cart-items-button-row">
       <!-- quantity -->
-      <quantity-popover>
+      {%- unless prevent_cart_updates -%}
+        <quantity-popover>
         <div class="cart-item__quantity-wrapper quantity-popover-wrapper hidden-desktop{% if prevent_cart_updates %} cart-item__quantity-wrapper--locked{% endif %}">
           <label class="visually-hidden" for="Quantity-{{ item.index | plus: 1 }}">
             {{ 'products.product.quantity.label' | t }}
@@ -523,7 +524,8 @@
           </svg>
         </div>
         
-      </quantity-popover>
+        </quantity-popover>
+      {%- endunless -%}
 
       <!-- Edit button -->
       {%- liquid
