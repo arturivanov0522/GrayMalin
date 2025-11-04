@@ -10,10 +10,14 @@
             assign arrangement = item.product.metafields['Photography Data']['Panel Arrangement']
           endif
 
-          assign check_gwp = false
-          if item.product.tags contains 'GWP'
-            assign check_gwp = true
-          endif
+          assign prevent_cart_updates = false
+          for tag in item.product.tags
+            assign tag_downcase = tag | downcase
+            if tag_downcase == 'gwp' or tag_downcase == 'hide'
+              assign prevent_cart_updates = true
+              break
+            endif
+          endfor
         -%}
         {%- case arrangement -%}
           {%- when 'default' -%}
@@ -373,7 +377,7 @@
     <div class="cart-items-button-row">
       <!-- quantity -->
       <quantity-popover>
-        <div class="cart-item__quantity-wrapper quantity-popover-wrapper hidden-desktop">
+        <div class="cart-item__quantity-wrapper quantity-popover-wrapper hidden-desktop{% if prevent_cart_updates %} cart-item__quantity-wrapper--locked{% endif %}">
           <label class="visually-hidden" for="Quantity-{{ item.index | plus: 1 }}">
             {{ 'products.product.quantity.label' | t }}
           </label>
@@ -387,13 +391,15 @@
                 {% render 'icon-info' %}
               </button>
             {%- endif -%}
-            <quantity-input class="cart-quantity">
-              <button class="quantity__button no-js-hidden" name="minus" type="button">
-                <span class="visually-hidden">
-                  {{- 'products.product.quantity.decrease' | t: product: item.product.title | escape -}}
-                </span>
-                {% render 'icon-minus' %}
-              </button>
+            <quantity-input class="cart-quantity{% if prevent_cart_updates %} cart-quantity--locked{% endif %}">
+              {%- unless prevent_cart_updates -%}
+                <button class="quantity__button no-js-hidden" name="minus" type="button">
+                  <span class="visually-hidden">
+                    {{- 'products.product.quantity.decrease' | t: product: item.product.title | escape -}}
+                  </span>
+                  {% render 'icon-minus' %}
+                </button>
+              {%- endunless -%}
               <input
                 class="quantity__input"
                 data-quantity-variant-id="{{ item.variant.id }}"
@@ -411,13 +417,16 @@
                 aria-label="{{ 'products.product.quantity.input_label' | t: product: item.product.title | escape }}"
                 id="Quantity-{{ item.index | plus: 1 }}"
                 data-index="{{ item.index | plus: 1 }}"
+                {% if prevent_cart_updates %}readonly aria-readonly="true"{% endif %}
               >
-              <button class="quantity__button no-js-hidden" name="plus" type="button">
-                <span class="visually-hidden">
-                  {{- 'products.product.quantity.increase' | t: product: item.product.title | escape -}}
-                </span>
-                {% render 'icon-plus' %}
-              </button>
+              {%- unless prevent_cart_updates -%}
+                <button class="quantity__button no-js-hidden" name="plus" type="button">
+                  <span class="visually-hidden">
+                    {{- 'products.product.quantity.increase' | t: product: item.product.title | escape -}}
+                  </span>
+                  {% render 'icon-plus' %}
+                </button>
+              {%- endunless -%}
             </quantity-input>
           </div>
         </div>
@@ -580,7 +589,7 @@
       {%- endif -%}
 
       <!-- Remove button -->
-      {%- unless check_gwp -%}
+      {%- unless prevent_cart_updates -%}
         <cart-remove-button
           id="Remove-{{ item.index | plus: 1 }}"
           data-index="{{ item.index | plus: 1 }}"
