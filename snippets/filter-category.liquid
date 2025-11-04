@@ -1,11 +1,34 @@
 {%- assign filters = filters -%}
 {%- assign filter_list_split = filters | newline_to_br | replace: '<br />', ',' | split: ',' -%}
 
+{%- assign constraint_param = request.params.constraint | default: '' -%}
+{%- assign constraint_groups = constraint_param | split: ',' -%}
+{%- assign active_constraint_values = '' -%}
+
+{%- for constraint_group in constraint_groups -%}
+  {%- assign trimmed_group = constraint_group | strip -%}
+  {%- if trimmed_group != '' -%}
+    {%- assign group_values = trimmed_group | split: '+' -%}
+    {%- for constraint_value in group_values -%}
+      {%- assign trimmed_value = constraint_value | strip -%}
+      {%- if trimmed_value != '' -%}
+        {%- assign lookup_token = '|' | append: trimmed_value | append: '|' -%}
+        {%- unless active_constraint_values contains lookup_token -%}
+          {%- assign active_constraint_values = active_constraint_values | append: lookup_token -%}
+        {%- endunless -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endfor -%}
+
 {%- liquid
   assign applied_curr_group = false
 
-  for val in filter.values
-    if val.active
+  for value_entry in filter_list_split
+    assign entry_parts = value_entry | split: ':'
+    assign entry_value = entry_parts[1] | default: '' | strip
+    assign entry_lookup = '|' | append: entry_value | append: '|' 
+    if active_constraint_values contains entry_lookup
       assign applied_curr_group = true
     endif
   endfor
@@ -37,10 +60,10 @@ Wish there were a better way to do this GM filters are so unique that default fi
 {%- for value in filter_list_split -%}
   {%- assign filter = value | split: ":" -%}
   {% comment %} {%- assign filter_label = filter[0] -%} {% endcomment %}
-  {%- assign filter_value = filter[1] -%}
-  {% if the_tags contains filter_value %}
-    {% assign has_any_filters = true %}
-    {% break %}
+          {%- assign filter_value = filter[1] | default: '' | strip -%}
+          {% if the_tags contains filter_value %}
+            {% assign has_any_filters = true %}
+            {% break %}
   {% endif %}
 {% endfor %}
 
@@ -108,16 +131,23 @@ Wish there were a better way to do this GM filters are so unique that default fi
         {%- for value in filter_list_split -%}
           {%- assign filter = value | split: ":" -%}
           {%- assign filter_label = filter[0] -%}
-          {%- assign filter_value = filter[1] -%}
-          {% assign is_active = false %}                    
-  
-          {%- for filter in obj_source.filters -%}          
-            {%- for active_value in filter.active_values -%}              
-              {% if active_value.value == filter_value %}                
+          {%- assign filter_value = filter[1] | default: '' | strip -%}
+          {% assign is_active = false %}
+
+          {%- for filter in obj_source.filters -%}
+            {%- for active_value in filter.active_values -%}
+              {% if active_value.value == filter_value %}
                 {% assign is_active = true %}
               {% endif %}
             {%- endfor -%}
           {%- endfor -%}
+
+          {% unless is_active %}
+            {% assign active_lookup = '|' | append: filter_value | append: '|' %}
+            {% if active_constraint_values contains active_lookup %}
+              {% assign is_active = true %}
+            {% endif %}
+          {% endunless %}
 
           {% liquid
             assign is_disabled = false
@@ -130,7 +160,7 @@ Wish there were a better way to do this GM filters are so unique that default fi
             <li class="mobile-facets__item list-menu__item">
               <label
                 for="Filter-{{ filter_label | handleize }}-mobile-{{ forloop.index }}"
-                class="facets__label js-facets__label mobile-facets__label{% if is_disabled %} mobile-facets__label--disabled disabled{% endif %}{% if has_visual_display %} visual-display-parent visual-display-parent--{{ filter.presentation }}{% endif %}{% if value.active %} active{% endif %} {%- if filter_type == "format" or filter_type == "color" -%} filter-rect-item {% endif %}"
+                class="facets__label js-facets__label mobile-facets__label{% if is_disabled %} mobile-facets__label--disabled disabled{% endif %}{% if has_visual_display %} visual-display-parent visual-display-parent--{{ filter.presentation }}{% endif %}{% if is_active %} active{% endif %} {%- if filter_type == "format" or filter_type == "color" -%} filter-rect-item {% endif %}"
               >
                 {%- assign filter_new_label = filter_label | downcase | strip -%}
                 {%- if filter_type == "format" -%}
@@ -162,12 +192,14 @@ Wish there were a better way to do this GM filters are so unique that default fi
                     <span class="cb-swatch-item no {{ filter_new_label }}-frame"></span>
                   </span>
                 {%- endif -%}
-                <input   
-                  class="mobile-facets__checkbox"             
+                <input
+                  class="mobile-facets__checkbox"
                   type="checkbox"
                   name="filter.p.tag"
                   value="{{ filter_value }}"
                   id="Filter-{{ filter_label | handleize }}-mobile-{{ forloop.index }}"
+                  data-filter-type="{{ filter_type }}"
+                  data-filter-label="{{ filter_label | escape }}"
                   {% if is_active %}
                     checked
                   {% endif %}

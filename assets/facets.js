@@ -54,6 +54,139 @@ class FacetFiltersForm extends HTMLElement {
     });
   }
 
+  static collectSelectedFilters() {
+    const filterInputs = document.querySelectorAll('input[name="filter.p.tag"]:checked');
+    const filtersByType = {};
+
+    filterInputs.forEach((input) => {
+      const type = input.dataset.filterType || input.closest('[data-filter-type]')?.dataset.filterType || 'tag';
+      const value = (input.value || '').trim();
+      if (!value) return;
+
+      const labelSource = input.dataset.filterLabel || input.closest('.facets__label')?.querySelector('.facet-checkbox__text');
+      const label = labelSource ? labelSource.textContent.trim() : value;
+
+      if (!filtersByType[type]) {
+        filtersByType[type] = [];
+      }
+
+      const alreadyAdded = filtersByType[type].some((entry) => entry.value === value);
+      if (!alreadyAdded) {
+        filtersByType[type].push({ type, value, label });
+      }
+    });
+
+    return filtersByType;
+  }
+
+  static buildConstraint(filtersByType) {
+    const types = Object.keys(filtersByType)
+      .filter((type) => filtersByType[type].length > 0)
+      .sort();
+    if (!types.length) return '';
+
+    let combinations = filtersByType[types[0]].map((entry) => [entry.value]);
+
+    for (let index = 1; index < types.length; index += 1) {
+      const currentTypeValues = filtersByType[types[index]];
+      const nextCombinations = [];
+
+      combinations.forEach((combo) => {
+        currentTypeValues.forEach((entry) => {
+          nextCombinations.push([...combo, entry.value]);
+        });
+      });
+
+      combinations = nextCombinations;
+    }
+
+    const constraintValues = combinations.map((combo) => combo.join('+'));
+    const uniqueConstraintValues = [...new Set(constraintValues)];
+    return uniqueConstraintValues.join(',');
+  }
+
+  static createActiveFacetElement(selection) {
+    const facetRemove = document.createElement('facet-remove');
+    facetRemove.className = 'active-facets__button-wrapper';
+
+    const anchor = document.createElement('a');
+    anchor.setAttribute('href', '#');
+    anchor.className = 'active-facets__button active-facets__button--light';
+
+    const buttonInner = document.createElement('span');
+    buttonInner.className = 'active-facets__button-inner button button--tertiary';
+
+    const valueSpan = document.createElement('span');
+    valueSpan.className = 'active-facets__value';
+    valueSpan.textContent = selection.label;
+    valueSpan.dataset.filterType = selection.type;
+    valueSpan.dataset.filterValue = selection.value;
+
+    const closeIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    closeIcon.setAttribute('width', '11');
+    closeIcon.setAttribute('height', '10');
+    closeIcon.setAttribute('viewBox', '0 0 11 10');
+    closeIcon.setAttribute('fill', 'none');
+    closeIcon.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+
+    const closePath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    closePath.setAttribute('d', 'M1.18164 9.30469C1.0957 9.22266 1.03906 9.125 1.01172 9.01172C0.984375 8.89844 0.984375 8.78516 1.01172 8.67188C1.04297 8.55859 1.09961 8.46289 1.18164 8.38477L4.7793 4.77539L1.18164 1.17188C1.09961 1.09375 1.04492 0.998047 1.01758 0.884766C0.990234 0.771484 0.990234 0.658203 1.01758 0.544922C1.04492 0.431641 1.09961 0.333984 1.18164 0.251953C1.26758 0.166016 1.36719 0.109375 1.48047 0.0820312C1.59375 0.0546875 1.70703 0.0546875 1.82031 0.0820312C1.93359 0.109375 2.03125 0.164062 2.11328 0.246094L5.7168 3.84961L9.31445 0.246094C9.39648 0.160156 9.49414 0.105469 9.60742 0.0820312C9.7207 0.0546875 9.83203 0.0546875 9.94141 0.0820312C10.0547 0.109375 10.1562 0.166016 10.2461 0.251953C10.3281 0.333984 10.3828 0.431641 10.4102 0.544922C10.4414 0.658203 10.4414 0.771484 10.4102 0.884766C10.3828 0.994141 10.3281 1.0918 10.2461 1.17773L6.64844 4.77539L10.2461 8.37891C10.3281 8.46484 10.3828 8.56445 10.4102 8.67773C10.4375 8.78711 10.4375 8.89844 10.4102 9.01172C10.3828 9.125 10.3281 9.22266 10.2461 9.30469C10.1602 9.39062 10.0605 9.44727 9.94727 9.47461C9.83398 9.50195 9.7207 9.50195 9.60742 9.47461C9.49414 9.44727 9.39648 9.39258 9.31445 9.31055L5.7168 5.70703L2.11328 9.31055C2.03125 9.39258 1.93359 9.44727 1.82031 9.47461C1.71094 9.50195 1.59766 9.50195 1.48047 9.47461C1.36719 9.44727 1.26758 9.39062 1.18164 9.30469Z');
+    closePath.setAttribute('fill', '#2E5C7C');
+    closeIcon.appendChild(closePath);
+
+    const hiddenLabel = document.createElement('span');
+    hiddenLabel.className = 'visually-hidden';
+    hiddenLabel.textContent = 'Clear filter';
+
+    buttonInner.appendChild(valueSpan);
+    buttonInner.appendChild(closeIcon);
+    buttonInner.appendChild(hiddenLabel);
+
+    anchor.appendChild(buttonInner);
+    facetRemove.appendChild(anchor);
+
+    return facetRemove;
+  }
+
+  static updateActiveFacetsFromSelections() {
+    const filtersByType = FacetFiltersForm.collectSelectedFilters();
+    const selections = [];
+
+    Object.keys(filtersByType).forEach((type) => {
+      filtersByType[type].forEach((entry) => {
+        selections.push(entry);
+      });
+    });
+
+    const containers = document.querySelectorAll('.active-facets');
+
+    containers.forEach((container) => {
+      const existingButtons = container.querySelectorAll('.active-facets__button-wrapper');
+      existingButtons.forEach((button) => {
+        if (!button.classList.contains('active-list-js')) {
+          button.remove();
+        }
+      });
+
+      const clearAllElement = container.querySelector('.active-facets__button-wrapper.active-list-js');
+
+      selections.forEach((selection) => {
+        const activeFacet = FacetFiltersForm.createActiveFacetElement(selection);
+        if (clearAllElement) {
+          container.insertBefore(activeFacet, clearAllElement);
+        } else {
+          container.appendChild(activeFacet);
+        }
+      });
+
+      if (clearAllElement) {
+        clearAllElement.style.display = selections.length ? 'block' : 'none';
+      }
+    });
+
+    FacetFiltersForm.toggleActiveFacets(false);
+  }
+
   static renderPage(searchParams, event, updateURLHash = true) {
     // Keep only search-related parameters and remove filter-related ones
     const currentParams = new URLSearchParams(window.location.search);
@@ -88,13 +221,13 @@ class FacetFiltersForm extends HTMLElement {
         FacetFiltersForm.renderProductCount(html);
         if (typeof initializeScrollAnimationTrigger === 'function') initializeScrollAnimationTrigger(html.innerHTML);
         
-        document.querySelectorAll('.collection .collection-grid-callout').forEach(el => {                        
-          if(searchParams.includes('filter.')){            
+        document.querySelectorAll('.collection .collection-grid-callout').forEach(el => {
+          if(searchParams.includes('filter.') || searchParams.includes('constraint=')){
             el.setAttribute('hidden', '');
-          } else {            
+          } else {
             el.removeAttribute('hidden', '');
-          }           
-        });                
+          }
+        });
       });      
   }
 
@@ -105,13 +238,13 @@ class FacetFiltersForm extends HTMLElement {
     FacetFiltersForm.renderProductCount(html);
     if (typeof initializeScrollAnimationTrigger === 'function') initializeScrollAnimationTrigger(html.innerHTML);
 
-    document.querySelectorAll('.collection .collection-grid-callout').forEach(el => {                    
-      if(url.includes('filter.')){        
+    document.querySelectorAll('.collection .collection-grid-callout').forEach(el => {
+      if(url.includes('filter.') || url.includes('constraint=')){
         el.setAttribute('hidden', '');
-      } else {        
+      } else {
         el.removeAttribute('hidden', '');
-      }          
-    });                
+      }
+    });
   }
 
   static renderProductGridContainer(html) {
@@ -168,6 +301,8 @@ class FacetFiltersForm extends HTMLElement {
     FacetFiltersForm.renderActiveFacets(parsedHTML);
     FacetFiltersForm.renderAdditionalElements(parsedHTML);
 
+    FacetFiltersForm.updateActiveFacetsFromSelections();
+
     if (countsToRender) {
       const closestJSFilterID = event.target.closest('.js-filter').id;
 
@@ -188,7 +323,7 @@ class FacetFiltersForm extends HTMLElement {
     }
     // TODO: This is temporary. Force the Clear All button to display if any filters active on the URL
     const clear_filters = document.querySelectorAll('.active-list-js');
-    if(searchParams.includes('filter')){
+    if(searchParams.includes('filter') || searchParams.includes('constraint=')){
       clear_filters.forEach((element) => {
         element.style.display = 'block';
       })
@@ -320,7 +455,23 @@ class FacetFiltersForm extends HTMLElement {
 
   createSearchParams(form) {
     const formData = new FormData(form);
-    return new URLSearchParams(formData).toString();
+    const params = new URLSearchParams();
+
+    formData.forEach((value, key) => {
+      if (key === 'filter.p.tag') return;
+      if (key === 'constraint') return;
+      if (value === undefined || value === null || value === '') return;
+      params.append(key, value);
+    });
+
+    const filtersByType = FacetFiltersForm.collectSelectedFilters();
+    const constraintValue = FacetFiltersForm.buildConstraint(filtersByType);
+
+    if (constraintValue) {
+      params.set('constraint', constraintValue);
+    }
+
+    return params.toString();
   }
 
   onSubmitForm(searchParams, event) {
@@ -350,7 +501,7 @@ class FacetFiltersForm extends HTMLElement {
         //document.querySelector(".mobile-drawer-filter-result-count").innerHTML = "(" + pro_cnt + ")";
       });     
     } else {
-      const forms = [];
+      const aggregatedParams = new URLSearchParams();
       const isMobile = event.target.closest('form').id === 'FacetFiltersFormMobile';
 
       sortFilterForms.forEach((form) => {
@@ -358,13 +509,32 @@ class FacetFiltersForm extends HTMLElement {
           if (form.id === 'FacetSortForm' || form.id === 'FacetFiltersForm' || form.id === 'FacetSortDrawerForm') {
             const noJsElements = document.querySelectorAll('.no-js-list');
             noJsElements.forEach((el) => el.remove());
-            forms.push(this.createSearchParams(form));
+            const formParams = new URLSearchParams(this.createSearchParams(form));
+            formParams.forEach((value, key) => {
+              if (key === 'constraint') {
+                if (!aggregatedParams.has(key)) {
+                  aggregatedParams.set(key, value);
+                }
+              } else {
+                aggregatedParams.append(key, value);
+              }
+            });
           }
         } else if (form.id === 'FacetFiltersFormMobile') {
-          forms.push(this.createSearchParams(form));
+          const formParams = new URLSearchParams(this.createSearchParams(form));
+          formParams.forEach((value, key) => {
+            if (key === 'constraint') {
+              if (!aggregatedParams.has(key)) {
+                aggregatedParams.set(key, value);
+              }
+            } else {
+              aggregatedParams.append(key, value);
+            }
+          });
         }
       });
-      this.onSubmitForm(forms.join('&'), event);
+
+      this.onSubmitForm(aggregatedParams.toString(), event);
 
       if(document.querySelector('.active-facets-alternate__button-remove')){
         document.querySelector('.active-facets-alternate__button-remove').classList.remove('clear-all--active')
@@ -374,24 +544,27 @@ class FacetFiltersForm extends HTMLElement {
 
   onActiveFilterClick(event) {
     event.preventDefault();
-  
-    // Clear all filters by removing filter params from the URL
-    const searchParams = new URLSearchParams(window.location.search);
-  
-    // Remove filter-related params (those starting with 'filter.')
-    for (const param of searchParams.keys()) {
-      if (param.startsWith('filter.')) {
-        searchParams.delete(param);
+
+    const formElement = this.querySelector('form');
+    const newSearchParams = new URLSearchParams();
+
+    if (formElement) {
+      const createdParams = this.createSearchParams(formElement);
+      if (createdParams) {
+        const createdSearchParams = new URLSearchParams(createdParams);
+        createdSearchParams.forEach((value, key) => {
+          newSearchParams.append(key, value);
+        });
       }
     }
 
-    // Remove sort_by parameter
-    searchParams.delete('sort_by');
+    const currentParams = new URLSearchParams(window.location.search);
+    const currentSort = currentParams.get('sort_by');
+    if (currentSort && !newSearchParams.has('sort_by')) {
+      newSearchParams.append('sort_by', currentSort);
+    }
 
-    // console.log("searchParams after removal is ", window.location.search);
-
-    // Render the page with only search params remaining
-    FacetFiltersForm.renderPage(searchParams.toString(), event);
+    FacetFiltersForm.renderPage(newSearchParams.toString(), event);
   }
 }
 
@@ -450,17 +623,27 @@ class FacetRemove extends HTMLElement {
   }
   
   closeFilter(event) {
-    event.preventDefault();    
+    event.preventDefault();
     const activeCheckboxes = document.querySelectorAll('.facet-checkbox__text')
 
     event.target.querySelectorAll('.active-facets__value').forEach((activeFacet) => {
-      activeCheckboxes.forEach((el) => {        
-        if (el.textContent.toLowerCase().trim() === activeFacet.textContent.toLowerCase().trim()) {          
-          el.closest('.js-facets__label').querySelector('input').checked = false;
+      activeCheckboxes.forEach((el) => {
+        const inputElement = el.closest('.js-facets__label')?.querySelector('input');
+        if (!inputElement) return;
+
+        const facetValue = activeFacet.dataset.filterValue || activeFacet.textContent.trim();
+        const facetType = activeFacet.dataset.filterType;
+        const inputType = inputElement.dataset.filterType || inputElement.closest('[data-filter-type]')?.dataset.filterType;
+        const matchesValue = facetValue && inputElement.value === facetValue;
+        const matchesType = !facetType || (inputType === facetType);
+        const matchesLabel = el.textContent.toLowerCase().trim() === activeFacet.textContent.toLowerCase().trim();
+
+        if ((matchesValue && matchesType) || matchesLabel) {
+          inputElement.checked = false;
         }
       });
     });
-    
+
     if(this.classList.contains('clear-all-filters')){      
       document.querySelectorAll('.mobile-facets__checkbox').forEach((el) => {        
         el.checked = false;
@@ -481,3 +664,7 @@ class FacetRemove extends HTMLElement {
 }
 
 customElements.define('facet-remove', FacetRemove);
+
+document.addEventListener('DOMContentLoaded', () => {
+  FacetFiltersForm.updateActiveFacetsFromSelections();
+});
