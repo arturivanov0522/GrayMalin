@@ -151,10 +151,24 @@
                       filter_value.label == 'Wholesale Products' or 
                       filter_value.label == 'Territories' or 
                       filter_value.label == 'Themes' %}
+                    {%- liquid
+                      assign filter_type_slug = filter_value.label | strip | handleize
+                      case filter_type_slug
+                        when 'colors'
+                          assign filter_type_slug = 'color'
+                        when 'photography-formats'
+                          assign filter_type_slug = 'format'
+                        when 'places'
+                          assign filter_type_slug = 'destinations'
+                        when 'themes'
+                          assign filter_type_slug = 'theme'
+                      endcase
+                    -%}
                     <details
                       id="Details-{{ forloop.index }}-{{ section.id }}"
                       class="{% if filter_type == 'horizontal' %}disclosure-has-popup facets__disclosure{% else %} facets__disclosure-vertical{% endif %} js-filter"
                       data-index="{{ forloop.index }}"
+                      data-filter-type="{{ filter_type_slug }}"
                       {% if filter_type == 'vertical' and forloop.index == 1 %}
                         open
                       {% endif %}
@@ -236,6 +250,8 @@
                                       name="{{ value.param_name }}"
                                       value="{{ value.value }}"
                                       id="Filter-{{ filter.param_name | escape }}-{{ forloop.index }}"
+                                      data-filter-type="{{ filter_type_slug }}"
+                                      data-filter-label="{{ value.label | split: '|' | first | strip | escape }}"
                                       {% if value.active %}checked{% endif %}
                                       {% if is_disabled %}disabled{% endif %}
                                     >
@@ -276,6 +292,8 @@
                                       name="{{ value.param_name }}"
                                       value="{{ value.value }}"
                                       id="Filter-{{ filter.param_name | escape }}-{{ forloop.index }}"
+                                      data-filter-type="{{ filter_type_slug }}"
+                                      data-filter-label="{{ value.label | split: '|' | first | strip | escape }}"
                                       {% if value.active %}checked{% endif %}
                                       {% if is_disabled %}disabled{% endif %}
                                     >
@@ -316,6 +334,8 @@
                                       name="{{ value.param_name }}"
                                       value="{{ value.value }}"
                                       id="Filter-{{ filter.param_name | escape }}-{{ forloop.index }}"
+                                      data-filter-type="{{ filter_type_slug }}"
+                                      data-filter-label="{{ value.label | split: '|' | first | strip | escape }}"
                                       {% if value.active %}checked{% endif %}
                                       {% if is_disabled %}disabled{% endif %}
                                     >
@@ -356,6 +376,8 @@
                                       name="{{ value.param_name }}"
                                       value="{{ value.value }}"
                                       id="Filter-{{ filter.param_name | escape }}-{{ forloop.index }}"
+                                      data-filter-type="{{ filter_type_slug }}"
+                                      data-filter-label="{{ value.label | split: '|' | first | strip | escape }}"
                                       {% if value.active %}checked{% endif %}
                                       {% if is_disabled %}disabled{% endif %}
                                     >
@@ -396,6 +418,8 @@
                                       name="{{ value.param_name }}"
                                       value="{{ value.value }}"
                                       id="Filter-{{ filter.param_name | escape }}-{{ forloop.index }}"
+                                      data-filter-type="{{ filter_type_slug }}"
+                                      data-filter-label="{{ value.label | split: '|' | first | strip | escape }}"
                                       {% if value.active %}checked{% endif %}
                                       {% if is_disabled %}disabled{% endif %}
                                     >
@@ -436,6 +460,8 @@
                                       name="{{ value.param_name }}"
                                       value="{{ value.value }}"
                                       id="Filter-{{ filter.param_name | escape }}-{{ forloop.index }}"
+                                      data-filter-type="{{ filter_type_slug }}"
+                                      data-filter-label="{{ value.label | split: '|' | first | strip | escape }}"
                                       {% if value.active %}checked{% endif %}
                                       {% if is_disabled %}disabled{% endif %}
                                     >
@@ -476,6 +502,8 @@
                                       name="{{ value.param_name }}"
                                       value="{{ value.value }}"
                                       id="Filter-{{ filter.param_name | escape }}-{{ forloop.index }}"
+                                      data-filter-type="{{ filter_type_slug }}"
+                                      data-filter-label="{{ value.label | split: '|' | first | strip | escape }}"
                                       {% if value.active %}checked{% endif %}
                                       {% if is_disabled %}disabled{% endif %}
                                     >
@@ -516,6 +544,8 @@
                                       name="{{ value.param_name }}"
                                       value="{{ value.value }}"
                                       id="Filter-{{ filter.param_name | escape }}-{{ forloop.index }}"
+                                      data-filter-type="{{ filter_type_slug }}"
+                                      data-filter-label="{{ value.label | split: '|' | first | strip | escape }}"
                                       {% if value.active %}checked{% endif %}
                                       {% if is_disabled %}disabled{% endif %}
                                     >
@@ -1032,6 +1062,17 @@
                         assign has_visual_display = false
                         assign visual_layout_class = 'facets-layout-list'
                     endcase
+                    assign mobile_filter_type_slug = filter.label | strip | handleize
+                    case mobile_filter_type_slug
+                      when 'colors'
+                        assign mobile_filter_type_slug = 'color'
+                      when 'photography-formats'
+                        assign mobile_filter_type_slug = 'format'
+                      when 'places'
+                        assign mobile_filter_type_slug = 'destinations'
+                      when 'themes'
+                        assign mobile_filter_type_slug = 'theme'
+                    endcase
                   %}
 
                   {% case filter.type %}
@@ -1040,6 +1081,7 @@
                         id="Details-Mobile-{{ forloop.index }}-{{ section.id }}"
                         class="mobile-facets__details js-filter"
                         data-index="mobile-{{ forloop.index }}"
+                        data-filter-type="{{ mobile_filter_type_slug }}"
                       >
                         <summary class="mobile-facets__summary focus-inset">
                           <div>
@@ -1096,6 +1138,8 @@
                                     name="{{ value.param_name }}"
                                     value="{{ value.value }}"
                                     id="Filter-{{ filter.param_name | escape }}-mobile-{{ forloop.index }}"
+                                    data-filter-type="{{ mobile_filter_type_slug }}"
+                                    data-filter-label="{{ value.label | split: '|' | first | strip | escape }}"
                                     {% if value.active %}
                                       checked
                                     {% endif %}

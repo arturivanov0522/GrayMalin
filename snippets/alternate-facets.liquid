@@ -73,22 +73,24 @@
                 {%- endfor -%}
               {%- endfor -%}
 
-              <li class="list-menu__item facets__item">
-                <label
-                  for="Filter-filter.p.tag-{{ forloop.index }}"
-                  class="facets__label facet-checkbox{% if is_active %} active{% endif %}"
-                >
-                  <input    
-                    class="facets__radio"                
-                    type="radio"
-                    name="filter.p.tag"
-                    value="{{- filter | strip -}}"
-                    id="Filter-filter.p.tag-{{ forloop.index }}"
-                    {% if value.active %}checked{% endif %}                      
-                  >                    
-                  {{- filter_label | strip -}}
-                </label>
-              </li>
+                  <li class="list-menu__item facets__item">
+                    <label
+                      for="Filter-filter.p.tag-{{ forloop.index }}"
+                      class="facets__label facet-checkbox{% if is_active %} active{% endif %}"
+                    >
+                      <input
+                        class="facets__radio"
+                        type="radio"
+                        name="filter.p.tag"
+                        value="{{- filter | strip -}}"
+                        id="Filter-filter.p.tag-{{ forloop.index }}"
+                        data-filter-type="{{ filter_label | strip | handleize }}"
+                        data-filter-label="{{ filter_label | strip | escape }}"
+                        {% if value.active %}checked{% endif %}
+                      >
+                      {{- filter_label | strip -}}
+                    </label>
+                  </li>
             {%- endfor -%}
           </ul>                              
         </div>        

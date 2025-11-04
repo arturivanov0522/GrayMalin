@@ -193,7 +193,8 @@ class FacetFiltersForm extends HTMLElement {
     const combinedParams = new URLSearchParams(searchParams);
     // Preserve only the non-filter params (e.g., `q`, `type`)
     currentParams.forEach((value, key) => {
-      if (!combinedParams.has(key) && !key.startsWith('filter.') && !key.startsWith('sort_by')) {
+      const isFilterParam = key.startsWith('filter.') || key.startsWith('sort_by') || key === 'constraint';
+      if (!combinedParams.has(key) && !isFilterParam) {
         combinedParams.append(key, value);
       }
     });
