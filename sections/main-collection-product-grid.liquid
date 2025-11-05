@@ -12,7 +12,6 @@
 {%- if section.settings.enable_quick_add -%}
   {{ 'quick-add.css' | asset_url | stylesheet_tag }}
   <script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
-  
 {%- endif -%}
 
 {%- style -%}
@@ -62,23 +61,6 @@
 {% endif %}
 
 <div class="section-{{ section.id }}-padding gradient">
-  {% comment %}
-    {% if customer %}
-      {% if customer.tags contains 'wholesale' %}
-        I have a wholesale tag
-      {% else %}
-        I do not have a wholesale tag
-      {% endif %}
-      {% if customer.b2b?%}
-        I am b2b
-      {% else %}
-        I am not b2b
-      {% endif %}
-    {% else %}
-      I am not a customer (not logged in or don't even have an account)
-    {% endif %}
-  {% endcomment %}
-
   {% assign items_per_page = section.settings.products_per_page %}
   {% if metafields_graymalin.pagination_count %}
     {% assign items_per_page = metafields_graymalin.pagination_count %}
@@ -176,7 +158,7 @@
         {% comment %}
           Temporarily disabled for launch in favor of only using the alternate filter view.
         {% endcomment %}
-        {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}          
+        {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
           <filter-drawer class="collection-modal-block js-collection-modal-block modal-filter" style="display: flex;">
             <div class="filter-drawer-details" hidden>
               <div
@@ -300,63 +282,63 @@
               {% endif %}
 
               {%- if section.settings.enable_sorting -%}
-              <details-modal class="collection-modal-block sort-modal">
-                <details>
-                  <summary
-                    class="header__icon--search header__icon--summary focus-inset modal__toggle"
-                    aria-haspopup="dialog"
-                    aria-label="Sort"
-                  >
-                    <span class="filter-title">Sort</span>
-                    <span>
-                      {% render 'icon-arrow' %}
-                    </span>
-                  </summary>
-                  <div
-                    class="modal__content gradient"
-                    role="dialog"
-                    aria-modal="true"
-                    aria-label="Sort"
-                  >
-                    <div class="modal-overlay"></div>
-
-                    <div
-                      class="collection-modal-content"
-                      tabindex="-1"
+                <details-modal class="collection-modal-block sort-modal">
+                  <details>
+                    <summary
+                      class="header__icon--search header__icon--summary focus-inset modal__toggle"
+                      aria-haspopup="dialog"
+                      aria-label="Sort"
                     >
-                      <div class="sort-content">
-                        {%- liquid
-                          assign results_url = ''
-                          if collection.url
-                            assign results_url = collection.url | append: '?sort_by='
-                          endif
-                          if collection.terms
-                            assign terms = collection.terms | escape
-                            assign results_url = results_url | append: '?q=' | append: terms | append: '&options%5Bprefix%5D=last&sort_by='
-                          endif
-                        -%}
-                        {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
-                        {%- for option in collection.sort_options -%}
-                          <div>
-                            <a
-                              href="{{ results_url | append: option.value }}"
-                              data-value="{{ option.value | escape }}"
-                              class="
-                                link
-                                {% if option.value == sort_by %}
-                                  selected
-                                {% endif %}
-                              "
-                            >
-                              {{ option.name | escape }}
-                            </a>
-                          </div>
-                        {%- endfor -%}
+                      <span class="filter-title">Sort</span>
+                      <span>
+                        {% render 'icon-arrow' %}
+                      </span>
+                    </summary>
+                    <div
+                      class="modal__content gradient"
+                      role="dialog"
+                      aria-modal="true"
+                      aria-label="Sort"
+                    >
+                      <div class="modal-overlay"></div>
+
+                      <div
+                        class="collection-modal-content"
+                        tabindex="-1"
+                      >
+                        <div class="sort-content">
+                          {%- liquid
+                            assign results_url = ''
+                            if collection.url
+                              assign results_url = collection.url | append: '?sort_by='
+                            endif
+                            if collection.terms
+                              assign terms = collection.terms | escape
+                              assign results_url = results_url | append: '?q=' | append: terms | append: '&options%5Bprefix%5D=last&sort_by='
+                            endif
+                          -%}
+                          {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+                          {%- for option in collection.sort_options -%}
+                            <div>
+                              <a
+                                href="{{ results_url | append: option.value }}"
+                                data-value="{{ option.value | escape }}"
+                                class="
+                                  link
+                                  {% if option.value == sort_by %}
+                                    selected
+                                  {% endif %}
+                                "
+                              >
+                                {{ option.name | escape }}
+                              </a>
+                            </div>
+                          {%- endfor -%}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </details>
-              </details-modal>
+                  </details>
+                </details-modal>
               {%- endif -%}
             </div>
           </div>
@@ -565,7 +547,7 @@
                       {% for block in content.children %}
                         {% if paragraph_count == 1 and in_accordion == false %}
                           <div class="acc-content">
-                          {% assign in_accordion = true %}
+                            {% assign in_accordion = true %}
                         {% endif %}
                         {% if block.type == 'heading' %}
                           <h{{ block.level }}>
@@ -604,7 +586,16 @@
                         </div>
                         <span style="cursor:pointer; display:inline-block;" class="acc-trigger">
                           <span>READ MORE</span>
-                          <svg aria-hidden="true" focusable="false" class="icon icon-arrow" width="6" height="10" viewBox="0 0 10 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <svg
+                            aria-hidden="true"
+                            focusable="false"
+                            class="icon icon-arrow"
+                            width="6"
+                            height="10"
+                            viewBox="0 0 10 17"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
                             <path d="M9.34863 8.6543C9.34863 8.80664 9.31934 8.94727 9.26074 9.07617C9.20215 9.20508 9.11426 9.32812 8.99707 9.44531L2.15039 16.1426C1.95703 16.3418 1.7168 16.4414 1.42969 16.4414C1.24219 16.4414 1.06934 16.3945 0.911133 16.3008C0.75293 16.2129 0.626953 16.0898 0.533203 15.9316C0.445312 15.7793 0.401367 15.6094 0.401367 15.4219C0.401367 15.1406 0.506836 14.8916 0.717773 14.6748L6.8877 8.6543L0.717773 2.63379C0.506836 2.41699 0.401367 2.1709 0.401367 1.89551C0.401367 1.70215 0.445312 1.5293 0.533203 1.37695C0.626953 1.22461 0.75293 1.10449 0.911133 1.0166C1.06934 0.922852 1.24219 0.875977 1.42969 0.875977C1.7168 0.875977 1.95703 0.972656 2.15039 1.16602L8.99707 7.86328C9.11426 7.98047 9.20215 8.10352 9.26074 8.23242C9.31934 8.36133 9.34863 8.50195 9.34863 8.6543Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/>
                           </svg>
                         </span>
@@ -627,7 +618,6 @@
     {% render 'mask-arch' %}
   {%- endif -%}
 </div>
-
 
 <script>
   document.addEventListener('DOMContentLoaded', function () {

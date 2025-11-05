@@ -153,16 +153,21 @@
   endif
 
   comment
-    D2C vs B2B customer logic
+    Determine mini availability based on shop metafield and customer type
   endcomment
-  assign is_d2c_customer = true
-  if customer and customer.tags contains 'wholesale'
-    assign is_d2c_customer = false
+  assign minis_available_shopwide = true
+  if shop.metafields.custom.mini_available == false
+    assign minis_available_shopwide = false
   endif
 
-  assign hide_mini_from_d2c = false
-  if product.metafields.custom.hide_mini_variants_from_d2c
-    assign hide_mini_from_d2c = true
+  assign is_b2b_customer = false
+  if customer and customer.b2b?
+    assign is_b2b_customer = true
+  endif
+
+  assign hide_mini_for_customer = false
+  if minis_available_shopwide == false and is_b2b_customer == false
+    assign hide_mini_for_customer = true
   endif
 
   assign is_a_final_sale_product = false
@@ -171,18 +176,16 @@
   endif
 -%}
 
-{% if product.metafields.custom.hide_mini_variants_from_d2c %}
-  {% unless customer.tags contains 'wholesale' %}
-    <style>
-      .frame-style-mini {
-        display: none;
-      }
+{% if hide_mini_for_customer %}
+  <style>
+    .frame-style-mini {
+      display: none;
+    }
 
-      {% comment %} .product__info-container .flag {
-        display: none;
-      } {% endcomment %}
-    </style>
-  {% endunless %}
+    {% comment %} .product__info-container .flag {
+      display: none;
+    } {% endcomment %}
+  </style>
 {% endif %}
 
 {%- unless framing_option_position == false -%}
@@ -907,8 +910,8 @@
         endunless
       -%}
 
-      {% comment %} Hide Mini option for D2C customers when metafield is toggled on {% endcomment %}
-      {% unless hide_mini_from_d2c and is_d2c_customer and value == 'Mini' %}
+      {% comment %} Hide Mini option for non-B2B customers when shop mini availability is disabled {% endcomment %}
+      {% unless hide_mini_for_customer and value == 'Mini' %}
         <div
           class="input-label-wrap option-input"
           data-value-type="print-size"
@@ -1424,14 +1427,14 @@
 
       {% assign url_mini = url | prepend: 'mini-' %}
 
-      {% comment %} Hide Mini option for D2C customers when metafield is toggled on {% endcomment %}
-      {% if hide_mini_from_d2c and is_d2c_customer %}
+      {% comment %} Hide Mini option for non-B2B customers when shop mini availability is disabled {% endcomment %}
+      {% if hide_mini_for_customer %}
         {% assign pt_mini_class = '' %}
       {% else %}
         {% assign pt_mini_class = 'padding-top: 20px;' %}
       {% endif %}
 
-      {% unless hide_mini_from_d2c and is_d2c_customer and value == 'Mini' %}
+      {% unless hide_mini_for_customer and value == 'Mini' %}
         <div
           class="input-label-wrap {{ option_downcased | handleize }}"
           {% if value == 'No Frame' %}

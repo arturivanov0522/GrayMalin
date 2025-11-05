@@ -1,8 +1,7 @@
 {{ 'customer.css' | asset_url | stylesheet_tag }}
 {{ 'custom-account.css' | asset_url | stylesheet_tag }}
 <div id="cb-account" class="customer account section-{{ section.id }}-padding">
-  {%-
-    render 'page-header',
+  {%- render 'page-header',
     image: settings.account_header_image,
     title: settings.account_header_title,
     subheader: settings.account_header_subTitle
@@ -199,7 +198,10 @@
                         </a>
                       {%- else -%}
                         {%- if part.title == paginate.current_page -%}
-                          <span aria-current="page" aria-label="{{ 'general.pagination.page' | t: number: part.title }}">
+                          <span
+                            aria-current="page"
+                            aria-label="{{ 'general.pagination.page' | t: number: part.title }}"
+                          >
                             {{- part.title -}}
                           </span>
                         {%- else -%}
@@ -294,11 +296,15 @@
   </div>
 </div>
 
-{% if customer.tags contains 'wholesale' %}
+{% if customer.b2b? %}
   <div class="b2b-reminder" id="b2b-modal">
-    <div role="button" aria-label="close b2b login modal" class="close-b2b-modal" id="close-b2b-modal" tabindex="0">{% render 'icon-close-small' %}</div>
+    <div role="button" aria-label="close b2b login modal" class="close-b2b-modal" id="close-b2b-modal" tabindex="0">
+      {% render 'icon-close-small' %}
+    </div>
     <p>{{ section.settings.b2b_modal_text }}</p>
-    <a href="{{ section.settings.b2b_login_portal}}" class="button button--primary">{{ section.settings.b2b_button_text }}</a>
+    <a href="{{ section.settings.b2b_login_portal}}" class="button button--primary">
+      {{- section.settings.b2b_button_text -}}
+    </a>
   </div>
 {% endif %}
 
@@ -331,20 +337,20 @@
 
     // Check if the customer is B2B.
     // If so, give them a reminder to login to B2B is they intend to shop wholesale.
-    const b2bmodal = document.getElementById('b2b-modal')
+    const b2bmodal = document.getElementById('b2b-modal');
     const closeb2b = document.getElementById('close-b2b-modal');
-    const hasVisitedAccount = sessionStorage.getItem("accountAccessed");
+    const hasVisitedAccount = sessionStorage.getItem('accountAccessed');
 
-    if(hasVisitedAccount == null){
-      sessionStorage.setItem("accountAccessed", "true");
-      setTimeout(function(){
+    if (hasVisitedAccount == null) {
+      sessionStorage.setItem('accountAccessed', 'true');
+      setTimeout(function () {
         b2bmodal.classList.add('show');
       }, 1300);
     }
 
-    closeb2b.addEventListener('click', function(){
+    closeb2b.addEventListener('click', function () {
       b2bmodal.classList.remove('show');
-    });    
+    });
   });
 </script>
 
@@ -376,7 +382,7 @@
       "label": "t:sections.all.padding.padding_bottom",
       "default": 36
     },
-{
+    {
       "type": "text",
       "id": "b2b_modal_text",
       "label": "B2B modal text",
@@ -392,7 +398,7 @@
       "type": "text",
       "id": "b2b_login_portal",
       "label": "B2B login URL"
-    }    
+    }
   ]
 }
 {% endschema %}

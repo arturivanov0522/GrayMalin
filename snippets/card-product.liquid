@@ -92,11 +92,16 @@
     {% endif %}
   {% endif %}
 
+  {% assign shop_mini_available = true %}
+  {% if shop.metafields.custom.mini_available == false %}
+    {% assign shop_mini_available = false %}
+  {% endif %}
+
   <!-- Product metafield data for javascript access -->
   <script type="application/json" data-product-metafields>
     {
       "custom": {
-        "hide_mini_variants_from_d2c": {{ card_product.metafields.custom.hide_mini_variants_from_d2c | json }}
+        "mini_available": {{ shop_mini_available | json }}
       }
     }
   </script>

@@ -30,6 +30,11 @@
     assign is_phone_case = true
   endif
 
+  assign shop_mini_available = true
+  if shop.metafields.custom.mini_available == false
+    assign shop_mini_available = false
+  endif
+
   # If the product contains a tag that starts with "Metaobject Handle:"… # use the value after the colon as a handle to
   # fetch a product information module metaobject.
   assign metaobjectHandleTag = product.tags | where: 'Metaobject Handle:' | first | split: ':' | last | strip
@@ -48,7 +53,7 @@
   <script type="application/json" data-product-metafields>
     {
       "custom": {
-        "hide_mini_variants_from_d2c": {{ product.metafields.custom.hide_mini_variants_from_d2c | json }}
+        "mini_available": {{ shop_mini_available | json }}
       }
     }
   </script>
