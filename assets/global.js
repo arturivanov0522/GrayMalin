@@ -1181,6 +1181,52 @@ class VariantSelects extends HTMLElement {
     this.initStickyScrollButton();
   }
 
+  autoSelectSize(size) {
+    if (!size) return;
+
+    const sizeOptions = this.querySelectorAll(
+      "#product-select-print-size .input-label-wrap.option-input"
+    );
+
+    const selectSizeByHandle = (handle) => {
+      const option = this.querySelector(
+        `#product-select-print-size .input-label-wrap.option-input[data-value-handle="${handle}"]`
+      );
+      if (!option) return;
+
+      const input = option.querySelector('input[type="radio"]');
+      if (input && !input.checked) {
+        input.checked = true;
+        input.dispatchEvent(new Event("change", {bubbles: true}));
+        option.click();
+        this.toggleSizeSelectorActive(true);
+      }
+    };
+
+    // if Mini, show only Mini and select it
+    if (size === "Mini") {
+      sizeOptions.forEach((option) => {
+        option.style.display =
+          option.dataset.valueHandle === "Mini" ? "flex" : "none";
+      });
+
+      selectSizeByHandle("Mini");
+      return;
+    }
+
+    sizeOptions.forEach((option) => {
+      option.style.display = "flex";
+    });
+
+    // if user changes frame style and current size is Mini, select Small instead
+    if (
+      this.currentVariant?.option3 &&
+      this.currentVariant.option3 === "Mini"
+    ) {
+      selectSizeByHandle("Small");
+    }
+  }
+
   handleLeadTimes(variant) {
     const activeVariant = variant || this.currentVariant;
     const sectionId = this.dataset?.section;
@@ -1492,7 +1538,13 @@ class VariantSelects extends HTMLElement {
     );
 
     sizeOptions.forEach((option) => {
-      option.addEventListener("click", function () {
+      option.addEventListener("click", function (event) {
+        if (this.classList.contains("disabled")) {
+          event.preventDefault();
+          event.stopPropagation();
+          return;
+        }
+
         const valueType = this.getAttribute("data-value-type");
         const valueName = this.getAttribute("data-value-handle");
         const valueSize = this.getAttribute("data-value-size");
@@ -1574,9 +1626,10 @@ class VariantSelects extends HTMLElement {
     const paperSizeLabel = this.querySelectorAll(".paper");
     const optionDimensions = this.querySelectorAll(".option-dimensions");
 
-    this.updateOptions();
-    this.updateMasterId();
+    this.setSelectedOptions();
+    this.setSelectedVariant();
 
+    // TODO: clean this up
     // Keep the Anti-Glare checkbox in sync with the selected variant
     if (antiGlareInput && this.currentVariant) {
       const isAntiGlare =
@@ -1592,7 +1645,6 @@ class VariantSelects extends HTMLElement {
     }
 
     this.toggleAddButton(true, "", false);
-    this.updatePickupAvailability();
     this.removeErrorMessage();
     this.updateVariantStatuses();
 
@@ -1602,8 +1654,12 @@ class VariantSelects extends HTMLElement {
       ? this.currentVariant.option1
       : null;
 
-    // Begin: The following code is responsible for setting the scroll position of Frames & Sizes panel to the image that correlates to the size user currently has selected.
     if (currentVariantName) {
+      // auto select Mini size if Mini frame is selected, or auto select Small size
+      this.autoSelectSize(currentVariantName);
+
+      // Begin: The following code is responsible for setting the scroll position of Frames & Sizes panel to the image that correlates to the size user currently has selected.
+      // TODO: does this even work?
       const currentSizeSelected = "size-" + currentVariantName;
       const targetElement = document.getElementById(currentSizeSelected);
       if (targetElement && window.innerWidth < 769) {
@@ -1628,6 +1684,7 @@ class VariantSelects extends HTMLElement {
       this.handleLeadTimes(this.currentVariant);
     }
 
+    // show lead times based on variant selection
     this.handleLeadTimes();
 
     this.updateLineItemProperties();
@@ -2250,14 +2307,14 @@ class VariantSelects extends HTMLElement {
     }
   }
 
-  updateOptions() {
+  setSelectedOptions() {
     this.options = Array.from(
       this.querySelectorAll("select"),
       (select) => select.value
     );
   }
 
-  updateMasterId() {
+  setSelectedVariant() {
     this.currentVariant = this.getVariantData().find((variant) => {
       return !variant.options
         .map((option, index) => {
@@ -3031,15 +3088,25 @@ class VariantRadios extends VariantSelects {
 
   setInputAvailability(listOfOptions, listOfAvailableOptions) {
     listOfOptions.forEach((input) => {
+      const parentOption = input.closest(".input-label-wrap.option-input");
+      const isPrintSizeOption =
+        parentOption?.dataset?.valueType === "print-size";
+
       if (listOfAvailableOptions.includes(input.getAttribute("value"))) {
         input.classList.remove("disabled");
+        if (isPrintSizeOption) {
+          parentOption.classList.remove("disabled");
+        }
       } else {
         input.classList.add("disabled");
+        if (isPrintSizeOption) {
+          parentOption.classList.add("disabled");
+        }
       }
     });
   }
 
-  updateOptions() {
+  setSelectedOptions() {
     const fieldsets = Array.from(this.querySelectorAll("fieldset"));
     this.options = fieldsets.map((fieldset) => {
       const checkValRadio = Array.from(fieldset.querySelectorAll("input")).find(
