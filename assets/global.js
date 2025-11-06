@@ -1727,12 +1727,27 @@ class VariantSelects extends HTMLElement {
     //   antiGlareInput.removeAttribute('disabled');
     // }
     this.onUpdateGallery();
+
+    const setNoFrameAvailability = (shouldDisable) => {
+      if (!noFrameInput) return;
+      const targetInput = noFrameInput.matches("input")
+        ? noFrameInput
+        : noFrameInput.querySelector("input");
+
+      noFrameInput.classList.toggle("disabled", shouldDisable);
+      if (targetInput) {
+        targetInput.toggleAttribute("disabled", shouldDisable);
+        targetInput.disabled = shouldDisable;
+      }
+    };
+
     var frameStyle = this.currentVariant.option1;
+    setNoFrameAvailability(frameStyle === "Mini");
+
     if (this.currentVariant.option1 == "Mini") {
       if (!antiGlareInput.checked) {
         antiGlareInput.setAttribute("disabled", "true");
       }
-      noFrameInput.classList.add("disabled");
 
       colorOptions.forEach((option) => {
         var input = option.querySelector("input");
