@@ -156,12 +156,12 @@
     D2C vs B2B customer logic
   endcomment
   assign is_d2c_customer = true
-  if customer and customer.tags contains 'wholesale'
+  if customer and customer.b2b? == true
     assign is_d2c_customer = false
   endif
 
   assign hide_mini_from_d2c = false
-  if product.metafields.custom.hide_mini_variants_from_d2c
+  if shop.metafields.custom.d2c_hide_minis == true
     assign hide_mini_from_d2c = true
   endif
 
@@ -171,20 +171,21 @@
   endif
 -%}
 
-{% if product.metafields.custom.hide_mini_variants_from_d2c %}
-  {% unless customer.tags contains 'wholesale' %}
-    <style>
-      .frame-style-mini {
-        display: none;
-      }
+{% comment %}
+  {% if product.metafields.custom.hide_mini_variants_from_d2c %}
+    {% unless customer.tags contains 'wholesale' %}
+      <style>
+        .frame-style-mini {
+          display: none;
+        }
 
-      {% comment %} .product__info-container .flag {
-        display: none;
-      } {% endcomment %}
-    </style>
-  {% endunless %}
-{% endif %}
-
+        {% comment %} .product__info-container .flag {
+          display: none;
+        } {% endcomment %}
+      </style>
+    {% endunless %}
+  {% endif %}
+{% endcomment %}
 {%- unless framing_option_position == false -%}
   <div id="cb-framing_option_position" style="display: none;" data-opt_pos="{{ framing_option_position }}"></div>
 {%- endunless -%}
