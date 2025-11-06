@@ -909,7 +909,7 @@
       -%}
 
       {% comment %} Hide Mini option for D2C customers when metafield is toggled on {% endcomment %}
-      {% unless hide_mini_from_d2c and is_d2c_customer and value == 'Mini' %}
+      {% unless hide_mini_from_d2c and is_d2c_customer and value contains 'Mini' %}
         <div
           class="input-label-wrap option-input"
           data-value-type="print-size"

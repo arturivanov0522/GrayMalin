@@ -1181,8 +1181,9 @@ class VariantSelects extends HTMLElement {
     this.initStickyScrollButton();
   }
 
-  autoSelectSize(size) {
-    if (!size) return;
+  updateSizeOptions(selectedOption) {
+    console.log(`selectedOption >>> `, selectedOption);
+    if (!selectedOption) return;
 
     const sizeOptions = this.querySelectorAll(
       "#product-select-print-size .input-label-wrap.option-input"
@@ -1204,7 +1205,7 @@ class VariantSelects extends HTMLElement {
     };
 
     // if Mini, show only Mini and select it
-    if (size === "Mini") {
+    if (selectedOption === "Mini") {
       sizeOptions.forEach((option) => {
         option.style.display =
           option.dataset.valueHandle === "Mini" ? "flex" : "none";
@@ -1656,7 +1657,7 @@ class VariantSelects extends HTMLElement {
 
     if (currentVariantName) {
       // auto select Mini size if Mini frame is selected, or auto select Small size
-      this.autoSelectSize(currentVariantName);
+      this.updateSizeOptions(currentVariantName);
 
       // Begin: The following code is responsible for setting the scroll position of Frames & Sizes panel to the image that correlates to the size user currently has selected.
       // TODO: does this even work?
