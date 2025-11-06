@@ -704,7 +704,7 @@
       {% assign url_mini = url | prepend: 'mini-' %}
 
       {% comment %} Hide Mini option for D2C customers when metafield is toggled on {% endcomment %}
-      {% unless hide_mini_from_d2c and is_d2c_customer and value == 'Mini' %}
+      {% unless hide_mini_from_d2c and is_d2c_customer and value contains 'Mini' %}
         <span
           class="{% if settings.enable_frame_default_selected %}set-order{% endif %} js-cb-framing-swatch-container {{ value | handleize }} {% if value contains 'Anti-Glare' %}anti-glare{% endif %}"
           data-framing_swatch="cb-framing-{{ value }}"
@@ -753,7 +753,7 @@
 
     {% else %}
       {% comment %} Hide Mini option for D2C customers when metafield is toggled on {% endcomment %}
-      {% unless hide_mini_from_d2c and is_d2c_customer and value == 'Mini' %}
+      {% unless hide_mini_from_d2c and is_d2c_customer and value contains 'Mini' %}
         <input
           type="radio"
           id="cart-drawer-{{ option.position }}-{{ forloop.index0 }}"

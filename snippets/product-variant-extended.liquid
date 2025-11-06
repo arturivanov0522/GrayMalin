@@ -173,7 +173,7 @@
                     {% if option.name == 'Frame Color' %}
                       {%- assign premium_or_mini = false -%}
                       {% if product.selected_or_first_available_variant.option1 == 'Premium Archival'
-                        or product.selected_or_first_available_variant.option1 == 'Mini'
+                        or product.selected_or_first_available_variant.option1 contains 'Mini'
                       %}
                         {%- assign premium_or_mini = true -%}
                       {% endif %}
@@ -314,7 +314,7 @@
                 {% if current_is_anti_glare %}
                   checked
                 {% else %}
-                  {% if current_variant.title contains 'No Frame' or current_variant.option1 == 'Mini' -%}
+                  {% if current_variant.title contains 'No Frame' or current_variant.option1 contains 'Mini' -%}
                     disabled
                   {%- endif %}
                   {%- unless anti_glare_variant %}disabled{% endunless -%}
