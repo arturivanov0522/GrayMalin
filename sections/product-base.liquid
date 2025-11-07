@@ -1,0 +1,100 @@
+{% render 'breadcrumbs' %}
+
+<script type="application/json" id="ProductJson-{{ product.id }}">
+  {{ product | json }}
+</script>
+
+<section id="MainProduct-{{ section.id }}">
+  <div class="full-width">
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when '@app' -%}
+          {% render block %}
+        {%- when 'text' -%}
+          text here
+        {%- when 'title' -%}
+          <h1>{{ product.title }}</h1>
+        {%- when 'price' -%}
+          <p>{{ product.price }}</p>
+        {%- when 'variants' -%}
+          {% comment %} these are all built and managed with javascript in global.matthew.js {% endcomment %}
+          <product-variants
+            data-product-id="{{ product.id }}"
+            data-selected-variant="{{ product.selected_or_first_available_variant.id }}"
+          ></product-variants>
+        {%- when 'buy-buttons' -%}
+          {% if template == 'product.pre-order' %}
+            {% if product.metafields.graymalin.preorder_amazon_link.value != blank
+              or product.metafields.graymalin.preorder_indigo_link.value != blank
+              or product.metafields.graymalin.preorder_booksoup_link.value != blank
+              or product.metafields.graymalin.preorder_barnesandnoble_link.value != blank
+              or product.metafields.graymaliln.preorder_barnesandnoble_link.value != blank
+              or product.metafields.graymalin.preorder_waterstones_link.value != blank
+              or product.metafields.graymalin.preorder_book_depository_link.value != blank
+              or product.metafields.graymalin.preorder_booktopia_link.value != blank
+              or product.metafields.graymalin.preorder_bam_link.value != blank
+            %}
+            {% endif %}
+          {% else %}
+            {%- render 'buy-buttons-matthew',
+              block: block,
+              product: product,
+              product_form_id: product_form_id,
+              section_id: section.id,
+              show_pickup_availability: true,
+              product_type: product.type
+            -%}
+          {% endif %}
+      {%- endcase -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product",
+  "tag": "section",
+  "class": "section",
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "title",
+      "name": "Title",
+      "limit": 1
+    },
+    {
+      "type": "price",
+      "name": "Price",
+      "limit": 1
+    },
+    {
+      "type": "variants",
+      "name": "Variants",
+      "limit": 1
+    },
+    {
+      "type": "buy-buttons",
+      "name": "Buy Buttons",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_dynamic_checkout",
+          "default": true,
+          "label": "t:sections.main-product.blocks.buy_buttons.settings.show_dynamic_checkout.label",
+          "info": "t:sections.main-product.blocks.buy_buttons.settings.show_dynamic_checkout.info"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_gift_card_recipient",
+          "default": true,
+          "label": "t:sections.main-product.blocks.buy_buttons.settings.show_gift_card_recipient.label",
+          "info": "t:sections.main-product.blocks.buy_buttons.settings.show_gift_card_recipient.info"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
