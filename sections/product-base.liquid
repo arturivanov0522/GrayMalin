@@ -1,0 +1,43 @@
+{% render 'breadcrumbs' %}
+<section id="MainProduct-{{ section.id }}">
+  <div class="full-width">
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when '@app' -%}
+          {% render block %}
+        {%- when 'text' -%}
+        {%- when 'title' -%}
+        {%- when 'price' -%}
+        {%- when 'variants' -%}
+      {%- endcase -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product",
+  "tag": "section",
+  "class": "section",
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "title",
+      "name": "Title",
+      "limit": 1
+    },
+    {
+      "type": "price",
+      "name": "Price",
+      "limit": 1
+    },
+    {
+      "type": "variants",
+      "name": "Variants",
+      "limit": 1
+    }
+  ]
+}
+{% endschema %}
