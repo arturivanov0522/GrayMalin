@@ -20,10 +20,6 @@
           "type": "price",
           "settings": {}
         },
-        "variant_picker": {
-          "type": "variant_picker",
-          "settings": {}
-        },
         "wishlist_plus_wishlist_pdp_button_HV9Q7E": {
           "type": "shopify://apps/wishlist-plus/blocks/wishlist-pdp-button/80c3b1fc-3a8f-407e-8367-ffdeebb8b612",
           "settings": {
@@ -36,19 +32,23 @@
             "swym_atw_button_alignment": "left",
             "swym_add_to_wishlist_color": "#2e5c7c",
             "swym_added_to_wishlist_color": "#222222",
-            "swym_button_text_color": "#fff",
-            "swym_atw_border_color": "#000",
+            "swym_button_text_color": "#ffffff",
+            "swym_atw_border_color": "#000000",
             "swym_atw_border_thickness": 0,
             "swym_atw_button_border_radius": 0,
             "swym_enable_hover_customization": false,
             "swym_hover_add_to_wishlist_color": "#000000",
             "swym_hover_added_to_wishlist_color": "#222222",
-            "swym_hover_button_text_color": "#fff",
-            "swym_hover_atw_border_color": "#000",
+            "swym_hover_button_text_color": "#ffffff",
+            "swym_hover_atw_border_color": "#000000",
             "swym_hover_atw_border_thickness": 0,
             "swym_hover_atw_button_border_radius": 0,
             "swym_custom_css": ""
           }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {}
         },
         "buy_buttons": {
           "type": "buy_buttons",
@@ -143,8 +143,8 @@
       "block_order": [
         "title",
         "price",
-        "variant_picker",
         "wishlist_plus_wishlist_pdp_button_HV9Q7E",
+        "variant_picker",
         "buy_buttons",
         "affirm_pay_over_time_messaging_product_block_fYjCK8",
         "pre_order_GPPtdW",
