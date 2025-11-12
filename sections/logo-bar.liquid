@@ -1,43 +1,151 @@
-<div class="page-width">
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    background-color: {{ section.settings.bg-color }};
+    /* background-color: var(--light-blue); */
+    padding: 4rem 0;
+  }
+
+  #shopify-section-{{ section.id }} .section-header {
+    margin-bottom: 4rem;
+  }
+
+  #shopify-section-{{ section.id }} .section-header h2 {
+    font-size: 36px;
+  }
+
+  .logo-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    max-width: 1200px;
+  }
+
+  .logo-bar--large .logo-bar__item {
+    flex: 1 1 20%;
+    max-width: 25%;
+  }
+
+  .logo-bar__item {
+    flex: 1 1 16.6667%;
+    padding: 2rem 3rem;
+    box-sizing: border-box;
+    text-align: center;
+  }
+
+  .logo-bar__item-title {
+    color: var(--dark-blue) !important;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: normal;
+    font-family: var(--font-family);
+    text-transform: uppercase;
+  }
+
+  .logo-bar__image {
+    height: auto;
+    display: inline-block;
+    vertical-align: middle;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .logo-bar__item-text {
+    font-size: 12px;
+    line-height: 20px;
+  }
+
+
+  @media screen and (max-width: 749px) {
+    #shopify-section-{{ section.id }} {
+      padding: 2rem 0;
+    }
+    #shopify-section-{{ section.id }} .section-header {
+      margin-bottom: 2rem;
+    }
+    #shopify-section-{{ section.id }} .section-header h2 {
+      font-size: 24px;
+      margin-left: 2rem;
+      margin-right: 2rem;
+    }
+
+    .logo-bar-wrapper {
+      width: 100vw;
+      position: relative;
+    }
+
+    .logo-bar-wrapper {
+      overflow-x: auto;
+    }
+
+    .logo-bar {
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      padding: 0 2rem;
+      overflow-x: auto;
+    }
+
+    .logo-bar__item {
+      flex: 0 0 250px;
+      min-width: 250px;
+    }
+
+  }
+{%- endstyle -%}
+
+<div>
   {% if section.settings.title != blank %}
     <div class="section-header text-center">
       <h2>{{ section.settings.title | escape }}</h2>
     </div>
   {% endif %}
 
-  {% if section.blocks.size > 0 %}
-    <ul class="logo-bar{% if section.settings.title_enable %} logo-bar--large{% endif %}">
-      {% for block in section.blocks %}
-        <li class="logo-bar__item{% if section.settings.title_enable %} logo-bar__item--large{% endif %}" {{ block.shopify_attributes }}>
-          {% if block.settings.link != blank %}
-            <a href="{{ block.settings.link }}" class="logo-bar__link">
-          {% endif %}
-          {% if block.settings.image != blank %}
-            {{ block.settings.image | img_url: '160x160', scale: 2 | img_tag: block.settings.image.alt, 'logo-bar__image' }}
-          {% else %}
-            {{ 'logo' | placeholder_svg_tag: 'placeholder-svg' }}
-          {% endif %}
-          {% if block.settings.link != blank %}
-            </a>
-          {% endif %}
-        </li>
-      {% endfor %}
-    </ul>
-  {% endif %}
+  <div class="logo-bar-wrapper">
+    {% if section.blocks.size > 0 %}
+      <ul class="logo-bar{% if section.settings.title_enable %} logo-bar--large{% endif %}">
+        {% for block in section.blocks %}
+          <li
+            class="logo-bar__item{% if section.settings.title_enable %} logo-bar__item--large{% endif %}"
+            {{ block.shopify_attributes }}
+          >
+            {% if block.settings.link != blank %}
+              <a href="{{ block.settings.link }}" class="logo-bar__link">
+            {% endif %}
+            {% if block.settings.image != blank %}
+              {{
+                block.settings.image
+                | img_url: '160x160', scale: 2
+                | img_tag: block.settings.image.alt, 'logo-bar__image'
+              }}
+            {% else %}
+              {{ 'logo' | placeholder_svg_tag: 'placeholder-svg' }}
+            {% endif %}
+            {% if block.settings.link != blank %}
+              </a>
+            {% endif %}
+            {% if block.settings.block_title != blank %}
+              <h5 class="logo-bar__item-title">{{ block.settings.block_title | escape }}</h5>
+            {% endif %}
+            {% if block.settings.block_text != blank %}
+              <div class="logo-bar__item-text">{{ block.settings.block_text }}</div>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
 
   {% if section.blocks.size == 0 %}
     {% include 'no-blocks' %}
   {% endif %}
 </div>
 
-
-
 {% schema %}
 {
   "name": {
-    "cs": "Seznam log",
-    "da": "Logoliste",
-    "de": "Logo-Liste",
     "en": "Logo list",
     "es": "Lista de logos",
     "fi": "Logoluettelo",
@@ -57,16 +165,14 @@
     "zh-CN": "logo 列表",
     "zh-TW": "標誌清單"
   },
-  "class": "index-section",
-  "max_blocks": 20,
+  "tag": "section",
+  "class": "section-logo-bar",
+  "max_blocks": 4,
   "settings": [
     {
       "type": "text",
       "id": "title",
       "label": {
-        "cs": "Nadpis",
-        "da": "Overskrift",
-        "de": "Titel",
         "en": "Heading",
         "es": "Título",
         "fi": "Otsake",
@@ -87,9 +193,6 @@
         "zh-TW": "標題"
       },
       "default": {
-        "cs": "Seznam log",
-        "da": "Logoliste",
-        "de": "Logo-Liste",
         "en": "Logo list",
         "es": "Lista de logos",
         "fi": "Logoluettelo",
@@ -109,15 +212,17 @@
         "zh-CN": "logo 列表",
         "zh-TW": "標誌清單"
       }
+    },
+    {
+      "type": "color",
+      "id": "bg-color",
+      "label": "Background Color"
     }
   ],
   "blocks": [
     {
       "type": "logo_image",
       "name": {
-        "cs": "Logo",
-        "da": "Logo",
-        "de": "Logo",
         "en": "Logo",
         "es": "Logo",
         "fi": "Logo",
@@ -142,9 +247,6 @@
           "type": "image_picker",
           "id": "image",
           "label": {
-            "cs": "Obrázek",
-            "da": "Billede",
-            "de": "Foto",
             "en": "Image",
             "es": "Imagen",
             "fi": "Kuva",
@@ -169,9 +271,6 @@
           "type": "url",
           "id": "link",
           "label": {
-            "cs": "Odkaz",
-            "da": "Link",
-            "de": "Link",
             "en": "Link",
             "es": "Enlace",
             "fi": "Linkki",
@@ -192,9 +291,6 @@
             "zh-TW": "連結"
           },
           "info": {
-            "cs": "Volitelné",
-            "da": "Valgfri",
-            "de": "Optional",
             "en": "Optional",
             "es": "Opcional",
             "fi": "Valinnainen",
@@ -214,6 +310,16 @@
             "zh-CN": "可选",
             "zh-TW": "(選填)"
           }
+        },
+        {
+          "type": "text",
+          "id": "block_title",
+          "label": "Title"
+        },
+        {
+          "type": "textarea",
+          "id": "block_text",
+          "label": "Text"
         }
       ]
     }
@@ -221,9 +327,6 @@
   "presets": [
     {
       "name": {
-        "cs": "Seznam log",
-        "da": "Logoliste",
-        "de": "Logo-Liste",
         "en": "Logo list",
         "es": "Lista de logos",
         "fi": "Logoluettelo",
@@ -244,9 +347,6 @@
         "zh-TW": "標誌清單"
       },
       "category": {
-        "cs": "Obrázek",
-        "da": "Billede",
-        "de": "Foto",
         "en": "Image",
         "es": "Imagen",
         "fi": "Kuva",

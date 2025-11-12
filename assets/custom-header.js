@@ -1,89 +1,105 @@
-document.addEventListener('DOMContentLoaded', () => {
-  const fNavs = document.querySelectorAll('.mega-menu__content-link');
-  const menuContents = document.querySelectorAll('[js-mega-menu-content]');
-  const hasClass = 'mega-menu__content-link__has-child';
-  const menuItems = document.querySelectorAll('.custom-header__menulist .menu-list .mega-menu .header__menu-item');
+document.addEventListener("DOMContentLoaded", () => {
+  const fNavs = document.querySelectorAll(".mega-menu__content-link");
+  const menuContents = document.querySelectorAll("[js-mega-menu-content]");
+  const hasClass = "mega-menu__content-link__has-child";
+  const menuItems = document.querySelectorAll(
+    ".custom-header__menulist .menu-list .mega-menu .header__menu-item"
+  );
 
-  const menuContent1 = document.querySelectorAll('.mega-menu__content--1');
-  const menuContent2 = document.querySelectorAll('.mega-menu__content--2');
-  const closedNavs = document.querySelectorAll('[js-navigation-closed]');
+  const menuContent1 = document.querySelectorAll(".mega-menu__content--1");
+  const menuContent2 = document.querySelectorAll(".mega-menu__content--2");
+  const closedNavs = document.querySelectorAll("[js-navigation-closed]");
 
-  const destinationEls = document.querySelectorAll('.mega-menu__content--1__search');
-  const searchInputs = document.querySelectorAll('[js-destination-input]');
-  const searchBtns = document.querySelectorAll('[js-destination-searchbtn]');
+  const destinationEls = document.querySelectorAll(
+    ".mega-menu__content--1__search"
+  );
+  const searchInputs = document.querySelectorAll("[js-destination-input]");
+  const searchBtns = document.querySelectorAll("[js-destination-searchbtn]");
+
   //init
-  menuItems.forEach(menu => {
-    menu.addEventListener('mouseover', () => {
-
-      fNavs.forEach(nav => {
-        nav.classList.remove('active');
+  menuItems.forEach((menu) => {
+    menu.addEventListener("mouseover", () => {
+      fNavs.forEach((nav) => {
+        nav.classList.remove("active");
       });
 
-      menuContent1.forEach(content => {
-        content.classList.remove('open');
+      menuContent1.forEach((content) => {
+        content.classList.remove("open");
       });
 
-      menuContent2.forEach(content => {
-        content.classList.remove('open');
+      menuContent2.forEach((content) => {
+        content.classList.remove("open");
       });
-    })
+    });
   });
 
-  fNavs.forEach(nav => {
-    nav.addEventListener('click', (e) => {
+  fNavs.forEach((nav) => {
+    nav.addEventListener("click", (e) => {
       e.preventDefault();
-      const linkHandle = nav.getAttribute('data-link-handle');
-      const contentIdx = nav.getAttribute('data-index');
+      const linkHandle = nav.getAttribute("data-link-handle");
+      const contentIdx = nav.getAttribute("data-index");
 
       // init destination search input
 
-      fNavs.forEach(rmNav => {
-        rmNav.classList.remove('active');
+      fNavs.forEach((rmNav) => {
+        rmNav.classList.remove("active");
       });
 
-      nav.classList.add('active');
+      nav.classList.add("active");
 
-      menuContent2.forEach(content => {
-        content.classList.remove('open');
+      menuContent2.forEach((content) => {
+        content.classList.remove("open");
       });
 
       if (nav.classList.contains(hasClass)) {
-        menuContents.forEach(content => {
-          const menuIdx = content.getAttribute('data-index');
+        menuContents.forEach((content) => {
+          const menuIdx = content.getAttribute("data-index");
           if (menuIdx === contentIdx) {
-            content.classList.add('open');
+            content.classList.add("open");
 
-            const childContents = content.querySelectorAll('.mega-menu__content-child');
-            childContents.forEach(childContent => {
-              const grandChildContents = childContent.querySelectorAll('.mega-menu__content-grandchild');
-              grandChildContents.forEach(grandChildContent => {
-                grandChildContent.addEventListener('click', (e) => {
-                  const menuContent = document.querySelector('.mega-menu__content--2');
-                  const isOpen = document.querySelector('.mega-menu__content--2.open');
+            const childContents = content.querySelectorAll(
+              ".mega-menu__content-child"
+            );
+            childContents.forEach((childContent) => {
+              const grandChildContents = childContent.querySelectorAll(
+                ".mega-menu__content-grandchild"
+              );
+              grandChildContents.forEach((grandChildContent) => {
+                grandChildContent.addEventListener("click", (e) => {
+                  const menuContent = document.querySelector(
+                    ".mega-menu__content--2"
+                  );
+                  const isOpen = document.querySelector(
+                    ".mega-menu__content--2.open"
+                  );
                   if (isOpen) {
-                    menuContent.classList.remove('open');
+                    menuContent.classList.remove("open");
                     const menuTimer = setTimeout(() => {
-                      menuContent.classList.add('open');
+                      menuContent.classList.add("open");
                     }, 400);
                   }
                 });
               });
 
-              if (childContent.getAttribute('data-link-handle') === linkHandle) {
+              if (
+                childContent.getAttribute("data-link-handle") === linkHandle
+              ) {
                 const timer = setTimeout(() => {
-                  childContent.classList.remove('hide');
+                  childContent.classList.remove("hide");
                 }, 300);
-                childContent.classList.remove('transition');
+                childContent.classList.remove("transition");
               } else {
-                const menuContent = childContent.closest('.mega-menu__content--1');
-                menuContent.classList.remove('open');
+                const menuContent = childContent.closest(
+                  ".mega-menu__content--1"
+                );
+                menuContent.classList.remove("open");
                 const menuTimer = setTimeout(() => {
-                  menuContent.classList.add('open');
+                  menuContent.classList.add("open");
                 }, 400);
 
-                childContent.classList.add('transition');
+                childContent.classList.add("transition");
                 const timer = setTimeout(() => {
-                  childContent.classList.add('hide');
+                  childContent.classList.add("hide");
                 }, 300);
               }
             });
@@ -93,16 +109,19 @@ document.addEventListener('DOMContentLoaded', () => {
         window.location.href = nav.href;
       }
 
-      destinationEls.forEach(element => {
-        if (element && linkHandle === element.getAttribute('data-link-handle')) {
+      destinationEls.forEach((element) => {
+        if (
+          element &&
+          linkHandle === element.getAttribute("data-link-handle")
+        ) {
           const timer = setTimeout(() => {
-            element.classList.remove('hide');
+            element.classList.remove("hide");
           }, 300);
-          element.classList.remove('transition');
+          element.classList.remove("transition");
         } else {
-          element.classList.add('transition');
+          element.classList.add("transition");
           const timer = setTimeout(() => {
-            element.classList.add('hide');
+            element.classList.add("hide");
           }, 300);
         }
       });
@@ -131,7 +150,7 @@ document.addEventListener('DOMContentLoaded', () => {
   //       const products = data.products;
   //       if (products.length > 0) {
   //         const collection_title = item.getAttribute('data-link-title');
-          
+
   //         let productHtml = `<div class="product-list"><div class="product-list__slick" id="nav-slick">`;
   //         products.forEach((product, index) => {
   //           const image = product.images[0].src;
@@ -177,137 +196,163 @@ document.addEventListener('DOMContentLoaded', () => {
   // });
 
   // Search inputs
-  searchBtns.forEach(btn => {
-    btn.addEventListener('click', (e) => {
+  searchBtns.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
       e.preventDefault();
-      const input = btn.parentNode.querySelector('input');
+      const input = btn.parentNode.querySelector("input");
       eventSearch(input);
     });
   });
 
-  searchInputs.forEach(input => {
-    input.addEventListener('input', (e) => {
+  searchInputs.forEach((input) => {
+    input.addEventListener("input", (e) => {
       eventSearch(input);
     });
   });
 
   function initSearch() {
-    const cContents = document.querySelectorAll('.mega-menu__content-child');
-    cContents.forEach(content => {
-      if (content.getAttribute('data-link-handle') === 'by-destination') {
-        content.querySelectorAll('li').forEach(el => {
-          el.classList.remove('hide');
+    const cContents = document.querySelectorAll(".mega-menu__content-child");
+    cContents.forEach((content) => {
+      if (content.getAttribute("data-link-handle") === "by-destination") {
+        content.querySelectorAll("li").forEach((el) => {
+          el.classList.remove("hide");
         });
       }
     });
 
-    searchInputs.forEach(input => {
-      input.value = '';
+    searchInputs.forEach((input) => {
+      input.value = "";
     });
   }
 
   function eventSearch(input) {
-    const childContents = document.querySelectorAll('.mega-menu__content-child');
-      const inputVal = input ? input.value.toLowerCase().trim() : '';
-      if (inputVal != '') {
-        childContents.forEach(content => {
-          if (content.getAttribute('data-link-handle') === 'by-destination') {
-            content.querySelectorAll('li').forEach(el => {
-              if (!el.classList.contains('mega-menu__content-grandchild__header')) {
-                const text = el.querySelector('a').getAttribute('data-link-title').toLowerCase().trim();
-                if (!text.includes(inputVal)) {
-                  el.classList.add('hide');
-                } else {
-                  el.classList.remove('hide');
-                }
+    const childContents = document.querySelectorAll(
+      ".mega-menu__content-child"
+    );
+    const inputVal = input ? input.value.toLowerCase().trim() : "";
+    if (inputVal != "") {
+      childContents.forEach((content) => {
+        if (content.getAttribute("data-link-handle") === "by-destination") {
+          content.querySelectorAll("li").forEach((el) => {
+            if (
+              !el.classList.contains("mega-menu__content-grandchild__header")
+            ) {
+              const text = el
+                .querySelector("a")
+                .getAttribute("data-link-title")
+                .toLowerCase()
+                .trim();
+              if (!text.includes(inputVal)) {
+                el.classList.add("hide");
+              } else {
+                el.classList.remove("hide");
               }
-            });
+            }
+          });
 
-            document.querySelectorAll('.mega-menu__content-grandchild__header').forEach(header => {
-              const regionTitle = header.getAttribute('data-region-title');
+          document
+            .querySelectorAll(".mega-menu__content-grandchild__header")
+            .forEach((header) => {
+              const regionTitle = header.getAttribute("data-region-title");
               let isExist = false;
-              if (header.parentNode.getAttribute('data-link-handle') !== 'by-destination') return
-              content.querySelectorAll('li').forEach(el => {
-                if(el.getAttribute('data-region-title') === regionTitle && !el.classList.contains('hide') && el != header) {
+              if (
+                header.parentNode.getAttribute("data-link-handle") !==
+                "by-destination"
+              )
+                return;
+              content.querySelectorAll("li").forEach((el) => {
+                if (
+                  el.getAttribute("data-region-title") === regionTitle &&
+                  !el.classList.contains("hide") &&
+                  el != header
+                ) {
                   isExist = true;
                 }
-              })
+              });
 
               if (isExist) {
-                header.classList.remove('hide');
+                header.classList.remove("hide");
               } else {
-                header.classList.add('hide');
+                header.classList.add("hide");
               }
             });
-          }
-        });
+        }
+      });
+    } else {
+      childContents.forEach((content) => {
+        if (content.getAttribute("data-link-handle") === "by-destination") {
+          content.querySelectorAll("li").forEach((el) => {
+            el.classList.remove("hide");
+          });
+        }
+      });
 
-
-      } else {
-        childContents.forEach(content => {
-          if (content.getAttribute('data-link-handle') === 'by-destination') {
-            content.querySelectorAll('li').forEach(el => {
-              el.classList.remove('hide');
-            });
-          }
+      document
+        .querySelectorAll(".mega-menu__content-grandchild__header")
+        .forEach((header) => {
+          header.classList.remove("hide");
         });
-
-        document.querySelectorAll('.mega-menu__content-grandchild__header').forEach(header => {
-          header.classList.remove('hide');
-        });
-      }
+    }
   }
 
   // mobile menu
 
-  const childItems = document.querySelectorAll('[js-childlink-title] ');
-  const lastContents = document.querySelectorAll('[js-mobile-menu-last-content]');
-  const subMenus = document.querySelectorAll('[js-mobile-submenu]');
-  const backBtns = document.querySelectorAll('[js-mobile-menu-last-back]');
+  const childItems = document.querySelectorAll("[js-childlink-title] ");
+  const lastContents = document.querySelectorAll(
+    "[js-mobile-menu-last-content]"
+  );
+  const subMenus = document.querySelectorAll("[js-mobile-submenu]");
+  const backBtns = document.querySelectorAll("[js-mobile-menu-last-back]");
 
-  childItems.forEach(btn => {
-    btn.addEventListener('click', (e) => {
+  childItems.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
       e.preventDefault();
-      subMenus.forEach(menu => {
-        menu.classList.add('remove');
+      subMenus.forEach((menu) => {
+        menu.classList.add("remove");
       });
 
-      const handle = btn.getAttribute('data-handle');
-      lastContents.forEach(content => {
-        const lastHandle = content.getAttribute('data-handle');
+      const handle = btn.getAttribute("data-handle");
+      lastContents.forEach((content) => {
+        const lastHandle = content.getAttribute("data-handle");
         if (lastHandle === handle) {
-          content.classList.remove('hide');
-          content.parentNode.classList.add('active');
+          content.classList.remove("hide");
+          content.parentNode.classList.add("active");
         } else {
-          content.classList.add('hide');
+          content.classList.add("hide");
         }
       });
 
       initSearch();
-    })
+    });
   });
 
-  backBtns.forEach(btn => {
-    btn.addEventListener('click', (e) => {
+  backBtns.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
       e.preventDefault();
 
-      if (btn.closest('.menu-drawer__inner-submenu--last').classList.contains('active')) {
-        btn.closest('.menu-drawer__inner-submenu--last').classList.remove('active');
+      if (
+        btn
+          .closest(".menu-drawer__inner-submenu--last")
+          .classList.contains("active")
+      ) {
+        btn
+          .closest(".menu-drawer__inner-submenu--last")
+          .classList.remove("active");
       }
 
-      subMenus.forEach(menu => {
-        if (menu.classList.contains('remove')) {
-          menu.classList.remove('remove');
+      subMenus.forEach((menu) => {
+        if (menu.classList.contains("remove")) {
+          menu.classList.remove("remove");
         }
       });
-    })
+    });
   });
 
-    // desktop menu
-  const dMenus = document.querySelectorAll('.mega-menu');
-  closedNavs.forEach(closedNav => {
-    closedNav.addEventListener('click', () => {
-      closedNav.classList.remove('active');
+  // desktop menu
+  const dMenus = document.querySelectorAll(".mega-menu");
+  closedNavs.forEach((closedNav) => {
+    closedNav.addEventListener("click", () => {
+      closedNav.classList.remove("active");
       initMenus();
 
       // document.querySelectorAll('[js-mega-menu-content]').forEach(element => {
@@ -320,38 +365,45 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  dMenus.forEach(menu => {
-    const summary = menu.querySelector('.header__menu-item');
+  dMenus.forEach((menu) => {
+    const summary = menu.querySelector(".header__menu-item");
     if (summary) {
-      summary.addEventListener('click', (e) => {
+      summary.addEventListener("click", (e) => {
         e.preventDefault();
         // get the menu list and add open class
-        document.querySelectorAll('.custom-header__menulist .menu-list').forEach(menuList => {
-          menuList.querySelectorAll('.mega-menu__content .mega-menu__content--0').forEach(content => {
-            if (!content.classList.contains('open')) {
-              content.classList.add('open');
-            }
+        document
+          .querySelectorAll(".custom-header__menulist .menu-list")
+          .forEach((menuList) => {
+            menuList
+              .querySelectorAll(".mega-menu__content .mega-menu__content--0")
+              .forEach((content) => {
+                if (!content.classList.contains("open")) {
+                  content.classList.add("open");
+                }
+              });
           });
-        });
 
-        if (summary.classList.contains('active')) {
-          const href = summary.querySelector('a');
+        if (summary.classList.contains("active")) {
+          const href = summary.querySelector("a");
           if (href) window.location.href = href;
           return;
         }
 
         // Check if another menu is currently open
-        const currentlyOpenMenu = document.querySelector('.mega-menu[open]');
-        const isSwitchingMenus = currentlyOpenMenu && currentlyOpenMenu !== menu;
+        const currentlyOpenMenu = document.querySelector(".mega-menu[open]");
+        const isSwitchingMenus =
+          currentlyOpenMenu && currentlyOpenMenu !== menu;
 
         if (isSwitchingMenus) {
           // Close the currently open menu instantly
-          currentlyOpenMenu.removeAttribute('open');
-          
+          currentlyOpenMenu.removeAttribute("open");
+
           // Remove active state from other menu items
-          document.querySelectorAll('.mega-menu .header__menu-item').forEach(item => {
-            item.classList.remove('active');
-          });
+          document
+            .querySelectorAll(".mega-menu .header__menu-item")
+            .forEach((item) => {
+              item.classList.remove("active");
+            });
 
           // Open new menu instantly
           openNewMenu(menu, summary);
@@ -362,57 +414,57 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
   });
-})
+});
 
 // Helper function to open a new menu
 function openNewMenu(menu, summary) {
-  summary.classList.add('active');
-  menu.setAttribute('open', true);
+  summary.classList.add("active");
+  menu.setAttribute("open", true);
 
   const content = summary.nextElementSibling;
   if (content) {
-    const elements = content.querySelectorAll('[js-mega-menu-content]');
-    if (elements.length > 0) elements[0].classList.add('open');
+    const elements = content.querySelectorAll("[js-mega-menu-content]");
+    if (elements.length > 0) elements[0].classList.add("open");
   }
 
-  document.querySelector('[js-navigation-closed]').classList.add('active');
+  document.querySelector("[js-navigation-closed]").classList.add("active");
 }
 
 function initMenus() {
-  const dMenus = document.querySelectorAll('.mega-menu');
-  const bgOverlay = document.querySelector('.mega-menu__content__bg');
-  
-  dMenus.forEach(menu => {
-    const summary = menu.querySelector('.header__menu-item');
-    summary.classList.remove('active');
-    
+  const dMenus = document.querySelectorAll(".mega-menu");
+  const bgOverlay = document.querySelector(".mega-menu__content__bg");
+
+  dMenus.forEach((menu) => {
+    const summary = menu.querySelector(".header__menu-item");
+    summary.classList.remove("active");
+
     // Close menu instantly without transition
-    if (menu.hasAttribute('open')) {
-      menu.removeAttribute('open');
-      
+    if (menu.hasAttribute("open")) {
+      menu.removeAttribute("open");
+
       // Add closing state to background overlay for instant close
       if (bgOverlay) {
-        bgOverlay.classList.add('closing');
+        bgOverlay.classList.add("closing");
         setTimeout(() => {
-          bgOverlay.classList.remove('closing');
+          bgOverlay.classList.remove("closing");
         }, 10);
       }
     }
 
     const content = summary.nextElementSibling;
     if (content) {
-      const elements = content.querySelectorAll('[js-mega-menu-content]');
-      elements.forEach(element => {
-        element.classList.remove('open');
+      const elements = content.querySelectorAll("[js-mega-menu-content]");
+      elements.forEach((element) => {
+        element.classList.remove("open");
       });
     }
 
-    document.querySelector('[js-navigation-closed]').classList.remove('active');
+    document.querySelector("[js-navigation-closed]").classList.remove("active");
   });
 }
 
 function initSlick() {
-  $('#nav-slick').slick({
+  $("#nav-slick").slick({
     autoplay: false,
     autoplaySpeed: 5000,
     arrows: true,
@@ -420,7 +472,7 @@ function initSlick() {
     infinite: true,
     slidesToShow: 1,
     centerMode: true,
-    centerPadding: '0px',
+    centerPadding: "0px",
     slidesToScroll: 1,
     prevArrow: `<button class="slick-prev slick-arrow" aria-label="Previous" type="button" style="">
       <svg width="7" height="14" viewBox="0 0 7 14" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -431,16 +483,18 @@ function initSlick() {
       <svg width="8" height="14" viewBox="0 0 8 14" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M1.41667 0.875L6.75 6.875L1.41667 12.875" stroke="#3E4856" stroke-linecap="round"/>
       </svg>
-    </button>`
+    </button>`,
   });
 
-  $('#nav-slick').on('afterChange', function(event, slick, currentSlide){
-    const productItems = document.querySelectorAll('.product-list__slick .product-item');
-    const productTitle = document.querySelector('.product-list__bottom-title');
+  $("#nav-slick").on("afterChange", function (event, slick, currentSlide) {
+    const productItems = document.querySelectorAll(
+      ".product-list__slick .product-item"
+    );
+    const productTitle = document.querySelector(".product-list__bottom-title");
 
     productItems.forEach((item, index) => {
       if (index === currentSlide) {
-        const title = item.getAttribute('data-title');
+        const title = item.getAttribute("data-title");
 
         if (productTitle) {
           productTitle.innerHTML = title;

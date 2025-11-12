@@ -7,7 +7,12 @@
 
 {{ 'quantity-popover.css' | asset_url | stylesheet_tag }}
 {{ 'component-card.css' | asset_url | stylesheet_tag }}
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script
+  src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+  integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+  crossorigin="anonymous"
+  referrerpolicy="no-referrer"
+></script>
 <script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'quantity-popover.js' | asset_url }}" defer="defer"></script>
 
@@ -51,7 +56,7 @@
     assign product_key = item.key
 
     assign is_framing = false
-    if cart_product.metafields['Photography Data']['Orientation']
+    if cart_product.metafields['Photography Data'].Orientation
       assign is_framing = true
     endif
 
@@ -74,7 +79,6 @@
 
     if need_to_detect == true
       if product_vendor == 'gift card' or product_vendor == 'gift card'
-
         if product_type == 'gift card' or product_type == 'gift cards'
           assign has_ready = true
           assign ready_products = ready_products | append: '|' | append: product_key
@@ -86,7 +90,6 @@
         endif
 
       elsif product_vendor == 'gray malin' or product_vendor == 'gray malin development'
-
         if product_type == 'books' or product_type == 'rain umbrellas' or product_type == 'iphone cases' or product_type == 'luggage tag' or product_type == 'passport case' or product_type == 'ornaments' or product_type == 'beach towels' or product_type == 'candles' or product_type == 'goals journal' or product_type == 'notecard sets (dtc)' or product_type == 'baby prop album' or product_type == 'coasters' or product_type == 'totes' or product_type == 'towels' or product_type == 'picture frames (dtc)'
           assign has_ready = true
           assign ready_products = ready_products | append: '|' | append: product_key
@@ -102,7 +105,6 @@
         endif
 
       elsif product_vendor == 'tpl'
-
         if product_type == 'puzzles' or product_type == '2-in-1 travel games' or product_type == 'pens' or product_type == 'playing cards' or product_type == 'backgammon' or product_type == 'porcelain trays' or product_type == 'gift wrap' or product_type == 'notecards' or product_type == 'notebooks' or product_type == 'gwp'
           assign has_ready = true
           assign ready_products = ready_products | append: '|' | append: product_key
@@ -114,7 +116,6 @@
         endif
 
       elsif product_vendor == 'breakaway press'
-
         if product_type == 'gift with purchase'
           assign has_ready = true
           assign ready_products = ready_products | append: '|' | append: product_key
@@ -126,7 +127,6 @@
         endif
 
       elsif product_vendor == 'mfa'
-
         if product_type == 'print only' or product_type == 'wholesale picture frames' or product_type == 'notecard sets (wholesale)' or product_type == 'minis' or product_type == 'pink frame'
           assign has_made = true
           assign made_products = made_products | append: '|' | append: product_key
@@ -146,7 +146,6 @@
         endif
 
       elsif product_vendor == 'fourhands'
-
         if product_type == 'acrylic tray' or product_type == 'general'
           assign has_made = true
           assign made_products = made_products | append: '|' | append: product_key
@@ -158,7 +157,6 @@
         endif
 
       elsif product_vendor == 'cloth and co'
-
         if product_type == 'general'
           assign has_made = true
           assign made_products = made_products | append: '|' | append: product_key
@@ -175,7 +173,6 @@
         endif
 
       elsif product_vendor == 'diane james'
-
         if product_type == 'faux florals'
           assign has_made = true
           assign made_products = made_products | append: '|' | append: product_key
@@ -196,26 +193,31 @@
       assign custom_products = custom_products | append: '|' | append: product_key
       assign custom_tooltip = 'These photographs are printed and framed to order and ship from our framing facility. Please expect your product to arrive up to 21 days after your order is placed.'
     endif
-
   endfor
-
 -%}
-
-
 
 <cart-drawer class="drawer{% if cart == empty %} is-empty{% endif %}">
   <div id="CartDrawer" class="cart-drawer">
-
     <div id="CartDrawer-Overlay" class="cart-drawer__overlay"></div>
 
-    <div class="drawer__inner gradient color-{{ settings.cart_color_scheme }}" role="dialog" aria-modal="true" aria-label="{{ 'sections.cart.title' | t }}" tabindex="-1">
-
+    <div
+      class="drawer__inner gradient color-{{ settings.cart_color_scheme }}"
+      role="dialog"
+      aria-modal="true"
+      aria-label="{{ 'sections.cart.title' | t }}"
+      tabindex="-1"
+    >
       {%- if cart == empty -%}
         <div class="drawer__inner-empty">
           <div class="cart-drawer__warnings center{% if settings.cart_drawer_collection != blank %} cart-drawer__warnings--has-collection{% endif %}">
             <div class="cart-drawer__empty-content">
               <h2 class="cart__empty-text">{{ 'sections.cart.empty' | t }}</h2>
-              <button class="drawer__close" type="button" onclick="this.closest('cart-drawer').close()" aria-label="{{ 'accessibility.close' | t }}">
+              <button
+                class="drawer__close"
+                type="button"
+                onclick="this.closest('cart-drawer').close()"
+                aria-label="{{ 'accessibility.close' | t }}"
+              >
                 {% render 'icon-close' %}
               </button>
               <a href="{{ routes.all_products_collection_url }}" class="button">
@@ -233,7 +235,10 @@
       {%- endif -%}
 
       {% if settings.enable_announcement_bar and settings.announcement_text != blank %}
-        <div class="drawer__announcement" style="background-color:{{settings.announcement_bg}}; color : {{ settings.announcement_font_color }}">
+        <div
+          class="drawer__announcement"
+          style="background-color:{{settings.announcement_bg}}; color : {{ settings.announcement_font_color }}"
+        >
           <a href="{{ settings.announcement_link }}">{{ settings.announcement_text }}</a>
         </div>
       {% endif %}
@@ -241,7 +246,7 @@
       <div class="drawer__header">
         <div class="drawer__header_count">
           <h2 class="drawer__heading">
-            {% if settings.cart_type == "drawer" %}
+            {% if settings.cart_type == 'drawer' %}
               your cart
             {% else %}
               {{ 'sections.cart.title' | t }}
@@ -254,40 +259,69 @@
             <span class="visually-hidden">{{ 'sections.header.cart_count' | t: count: cart.item_count }}</span>
           </div>
         </div>
-        <button class="drawer__close" type="button" onclick="this.closest('cart-drawer').close()" aria-label="{{ 'accessibility.close' | t }}">
+        <button
+          class="drawer__close"
+          type="button"
+          onclick="this.closest('cart-drawer').close()"
+          aria-label="{{ 'accessibility.close' | t }}"
+        >
           {% render 'icon-close' %}
         </button>
       </div>
-      
+
       <div class="drawer__scrolling-content">
         <div class="scoll-content-wrap">
           {%- if settings.show_discount_calculator and settings.discount_calculator_values != '' -%}
             {% render 'discount-calculator', cart: cart %}
           {%- endif -%}
-          <cart-drawer-items {% if cart == empty %}class="is-empty"{% endif %}>
+          <cart-drawer-items
+            {% if cart == empty %}
+              class="is-empty"
+            {% endif %}
+          >
             <form action="{{ routes.cart_url }}" id="CartDrawer-Form" class="cart__contents" method="post">
               <div id="CartDrawer-CartItems" class="js-contents">
                 {%- if cart != empty -%}
                   <div class="cart-drawer-items-wrap">
-                      {%- if ready_products != empty -%}
-                        {%- render 'cart-items-ready', block_products: ready_products, note: ready_note, tooltip: ready_tooltip -%}
-                      {%- endif -%}
-                      {%- if has_made and made_products != empty -%}
-                        {%- render 'cart-items-made', block_products: made_products, note: made_note, tooltip: made_tooltip -%}
-                      {%- endif -%}
-                      {%- if has_custom and custom_products != empty -%}
-                        {%- render 'cart-items-custom', block_products: custom_products, note: custom_note, tooltip: custom_tooltip -%}
-                      {%- endif -%}
+                    {%- if ready_products != empty -%}
+                      {%- render 'cart-items-ready',
+                        block_products: ready_products,
+                        note: ready_note,
+                        tooltip: ready_tooltip
+                      -%}
+                    {%- endif -%}
+                    {%- if has_made and made_products != empty -%}
+                      {%- render 'cart-items-made',
+                        block_products: made_products,
+                        note: made_note,
+                        tooltip: made_tooltip
+                      -%}
+                    {%- endif -%}
+                    {%- if has_custom and custom_products != empty -%}
+                      {%- render 'cart-items-custom',
+                        block_products: custom_products,
+                        note: custom_note,
+                        tooltip: custom_tooltip
+                      -%}
+                    {%- endif -%}
                   </div>
                 {%- endif -%}
                 <p id="CartDrawer-LiveRegionText" class="visually-hidden" role="status"></p>
-                <p id="CartDrawer-LineItemStatus" class="visually-hidden" aria-hidden="true" role="status">{{ 'accessibility.loading' | t }}</p>
+                <p id="CartDrawer-LineItemStatus" class="visually-hidden" aria-hidden="true" role="status">
+                  {{ 'accessibility.loading' | t }}
+                </p>
               </div>
               <div id="CartDrawer-CartErrors" role="alert"></div>
             </form>
           </cart-drawer-items>
 
           <div class="drawer__footer">
+            {% if settings.cart_footer_message_2 != blank %}
+              <div class="cart__footer-message--2">
+                <small>{{ settings.cart_footer_message_2 }}</small>
+              </div>
+            {% endif %}
+
             {%- if settings.show_cart_note -%}
               <details id="Details-CartDrawer">
                 <summary>
@@ -298,14 +332,19 @@
                 </summary>
                 <cart-note class="cart__note field">
                   <label class="visually-hidden" for="CartDrawer-Note">{{ 'sections.cart.note' | t }}</label>
-                  <textarea id="CartDrawer-Note" class="text-area text-area--resize-vertical field__input" name="note" placeholder="{{ 'sections.cart.note' | t }}">{{ cart.note }}</textarea>
+                  <textarea
+                    id="CartDrawer-Note"
+                    class="text-area text-area--resize-vertical field__input"
+                    name="note"
+                    placeholder="{{ 'sections.cart.note' | t }}"
+                  >{{ cart.note }}</textarea>
                 </cart-note>
               </details>
             {%- endif -%}
 
             <!-- Start blocks -->
             <!-- Subtotals -->
-            <div class="cart-drawer__footer" {{ block.shopify_attributes }}> 
+            <div class="cart-drawer__footer" {{ block.shopify_attributes }}>
               <div class="totals" role="status">
                 <div class="totals__total cart-font-accent">{{ 'sections.cart.estimated_total' | t }}</div>
                 <p class="totals__total-value cart-font-accent">
@@ -313,7 +352,7 @@
                     {% assign custom_cart_total = 0 %}
 
                     {% for item in cart.items %}
-                      {% assign raw_no_frame = item.properties['__no_frame_price'] %}
+                      {% assign raw_no_frame = item.properties.__no_frame_price %}
 
                       {% if raw_no_frame and customer.b2b? != true %}
                         {%- comment -%}
@@ -331,11 +370,13 @@
                     {% endfor %}
 
                     {{ custom_cart_total | money_without_trailing_zeros }}
+                  {% else %}
+                    {{ cart.total_price | money_without_trailing_zeros }}
                   {% endif %}
                 </p>
               </div>
 
-              <div class="tax-notes">
+              <div class="cart__subtotal--notes">
                 <small class="tax-note caption-large rte">
                   {%- if cart.taxes_included and shop.shipping_policy.body != blank -%}
                     {{ 'sections.cart.taxes_included_and_shipping_policy_html' | t: link: shop.shipping_policy.url }}
@@ -347,11 +388,10 @@
                     {{ 'sections.cart.taxes_and_shipping_at_checkout' | t }}
                   {%- endif -%}
                 </small>
-
-                {% if settings.enable_cart_footer_message %}
-                  <small class="free-framing-note">
-                    {{ settings.cart_footer_message }}
-                  </small>
+                {% if settings.cart_footer_message_1 != blank %}
+                  <div class="cart__footer-message--1">
+                    <small>{{ settings.cart_footer_message_1 }}</small>
+                  </div>
                 {% endif %}
               </div>
 
@@ -360,7 +400,7 @@
                   <ul class="discounts list-unstyled" role="list" aria-label="{{ 'customer.order.discount' | t }}">
                     {%- for discount in cart.cart_level_discount_applications -%}
                       <li class="discounts__discount discounts__discount--end">
-                        {% unless settings.cart_type == "drawer" %}
+                        {% unless settings.cart_type == 'drawer' %}
                           {%- render 'icon-discount' -%}
                         {% endunless %}
                         {{ discount.title }}
@@ -370,7 +410,6 @@
                   </ul>
                 {%- endif -%}
               </div>
-
             </div>
 
             <!-- CTAs -->
@@ -381,7 +420,16 @@
                 </button>
               </noscript>
 
-              <button type="submit" id="CartDrawer-Checkout" class="cart__checkout-button button" name="checkout" form="CartDrawer-Form" {% if cart == empty %}disabled{% endif %}>
+              <button
+                type="submit"
+                id="CartDrawer-Checkout"
+                class="cart__checkout-button button"
+                name="checkout"
+                form="CartDrawer-Form"
+                {% if cart == empty %}
+                  disabled
+                {% endif %}
+              >
                 {{ 'sections.cart.checkout' | t }}
               </button>
             </div>
@@ -402,9 +450,8 @@
                 </div>
                 <div class="related-cart-products-main">
                   {% for _product in settings.related_cart_collection.products %}
-
                     {%- if _product.available == false -%}
-                      {%  continue  %}
+                      {% continue %}
                     {%- endif -%}
 
                     {%- if forloop.index <= 2 -%}
@@ -422,10 +469,11 @@
                         </div>
                         <div class="related-cart-product-card_btn">
                           <button
-                              class="related-cart-product-buy-button rebuy-button"
-                              onclick="cartDrawerQuickView('{{ _product.handle }}')"
-                              type="button">
-                                  <span v-html="">quick shop</span>
+                            class="related-cart-product-buy-button rebuy-button"
+                            onclick="cartDrawerQuickView('{{ _product.handle }}')"
+                            type="button"
+                          >
+                            <span v-html="">quick shop</span>
                           </button>
                         </div>
                       </div>
@@ -435,14 +483,11 @@
               </div>
             {%- endif -%}
           {% endif %}
-
         </div>
       </div>
 
       {%- render 'cart-drawer-product-info' -%}
-
     </div>
-    
   </div>
 </cart-drawer>
 

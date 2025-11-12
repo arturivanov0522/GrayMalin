@@ -38,6 +38,9 @@
   assign product_type_downcase = product.type | downcase
 -%}
 
+{% comment %}
+  TODO: figure out how to collapse this when not needed
+{% endcomment %}
 <div
   class="
     price
@@ -49,7 +52,6 @@
     {%- if show_badges %} price--show-badge{% endif -%}
   "
 >
-
   <div class="price__container">
     {%- comment -%}
       Explanation of description list:
@@ -84,8 +86,9 @@
           {% if customer.b2b? %}
             {% assign price_in_cents = price | money_without_currency | remove: ',' %}
             {% assign msrp_price = price_in_cents | times: 200 %}
-            B2B Price: {{ money_price }} <br/>
-            MSRP: {{ msrp_price |  money }}
+            B2B Price: {{ money_price }}
+            <br>
+            MSRP: {{ msrp_price | money }}
           {% elsif product_type_downcase == 'clothing' or product_type_downcase == 'apparel' %}
             {{ money_price }}
             {% if show_compare_at_price and compare_at_price %}
@@ -97,7 +100,7 @@
                     {{ compare_at_price | money_without_trailing_zeros }}
                   {% endif %}
                 </s>
-              </span>              
+              </span>
             {% endif %}
           {% endif %}
         </span>
@@ -118,9 +121,7 @@
       {%- endunless -%}
       <span class="visually-hidden visually-hidden--inline">{{ 'products.product.price.sale_price' | t }}</span>
       <span class="sale-price-separator">|</span>
-      <span class="price-item price-item--sale price-item--last">
-        NOW {{ money_price }}
-      </span>
+      <span class="price-item price-item--sale price-item--last"> NOW {{ money_price }} </span>
     </div>
     <small class="unit-price caption{% if product.selected_or_first_available_variant.unit_price_measurement == nil %} hidden{% endif %}">
       <span class="visually-hidden">{{ 'products.product.price.unit_price' | t }}</span>
@@ -137,13 +138,15 @@
       </span>
     </small>
   </div>
-  {% comment %} {%- if show_badges -%}
-    <span class="badge price__badge-sale color-{{ settings.sale_badge_color_scheme }}">
-      {{ 'products.product.on_sale' | t }}
-    </span>
+  {% comment %}
+    {%- if show_badges -%}
+      <span class="badge price__badge-sale color-{{ settings.sale_badge_color_scheme }}">
+        {{ 'products.product.on_sale' | t }}
+      </span>
 
-    <span class="badge price__badge-sold-out color-{{ settings.sold_out_badge_color_scheme }}">
-      {{ 'products.product.sold_out' | t }}
-    </span>
-  {%- endif -%} {% endcomment %}
+      <span class="badge price__badge-sold-out color-{{ settings.sold_out_badge_color_scheme }}">
+        {{ 'products.product.sold_out' | t }}
+      </span>
+    {%- endif -%}
+  {% endcomment %}
 </div>

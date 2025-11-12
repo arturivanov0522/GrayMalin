@@ -67,10 +67,10 @@
       crossorigin="anonymous"
     ></script>
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script src="{{ 'slick.min.js' | asset_url }}" defer="defer"></script>
-    {{ 'slick.css' | asset_url | stylesheet_tag }}    
+    {{ 'slick.css' | asset_url | stylesheet_tag }}
     {{ 'flickity.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'flickity.min.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'custom.js' | asset_url }}" defer="defer"></script>
@@ -446,6 +446,10 @@
         unavailable_with_option: `{{ 'products.product.value_unavailable' | t: option_value: '[value]' }}`,
       };
 
+      window.themeSettings = {
+        productLeadTimes: `{{ settings.product__lead-times | escape }}`,
+      };
+
       window.quickOrderListStrings = {
         itemsAdded: `{{ 'sections.quick_order_list.items_added.other' | t: quantity: '[quantity]' }}`,
         itemAdded: `{{ 'sections.quick_order_list.items_added.one' | t: quantity: '[quantity]' }}`,
@@ -473,26 +477,29 @@
     <script type="text/javascript" src="//www.klaviyo.com/media/js/public/klaviyo_subscribe.js"></script>
     {% if customer %}
       <script>
-        document.addEventListener("DOMContentLoaded", function () {
+        document.addEventListener('DOMContentLoaded', function () {
           // Get Shopify customer email (only available for logged-in users)
-          var userEmail = "{{ customer.email | escape }}"; // Shopify Liquid variable
+          var userEmail = '{{ customer.email | escape }}'; // Shopify Liquid variable
           if (userEmail) {
             // Set cookie function (no expiration, session-based)
             function setSessionCookie(name, value) {
-              document.cookie = name + "=" + encodeURIComponent(value) + "; path=/";
+              document.cookie = name + '=' + encodeURIComponent(value) + '; path=/';
             }
             // Store email in a session cookie
-            setSessionCookie("utm_email", userEmail);
-            console.log("utm_email session cookie set:", userEmail);
+            setSessionCookie('utm_email', userEmail);
+            console.log('utm_email session cookie set:', userEmail);
           } else {
-            console.log("No logged-in user found, cookie not set.");
+            console.log('No logged-in user found, cookie not set.');
           }
         });
-        klaviyo.push(['identify', {
-          'email' : '{{ customer.email }}'
-        }]);    
+        klaviyo.push([
+          'identify',
+          {
+            email: '{{ customer.email }}',
+          },
+        ]);
       </script>
-    {% endif %}    
+    {% endif %}
 
     <script>
       KlaviyoSubscribe.attachToForms('.signupform', {
@@ -515,7 +522,7 @@
             cartRemoveButtons.forEach((cartRemoveButton, index) => {
               const removeLink = cartRemoveButton.querySelector('a');
               if (removeLink) {
-                removeLink.id = `remove-link-${index}`;                
+                removeLink.id = `remove-link-${index}`;
               }
             });
           }
@@ -555,70 +562,21 @@
     {% comment %}
       AccessiBe Widget
     {% endcomment %}
-    <script> (function(){ var s = document.createElement('script'); var h = document.querySelector('head') || document.body; s.src = 'https://acsbapp.com/apps/app/dist/js/app.js'; s.async = true; s.onload = function(){ acsbJS.init(); }; h.appendChild(s); })(); </script>
+    <script>
+      (function () {
+        var s = document.createElement('script');
+        var h = document.querySelector('head') || document.body;
+        s.src = 'https://acsbapp.com/apps/app/dist/js/app.js';
+        s.async = true;
+        s.onload = function () {
+          acsbJS.init();
+        };
+        h.appendChild(s);
+      })();
+    </script>
 
     {% render 'klaviyo-custom-metrics' %}
 
-    {% comment %}
-      The sso.js file although loading on the page is not running the functionality found within.
-      It doesn't seem to be able to properly find the elements (at least not on the PDP).
-      Running a customer script for the PDP to do the same job of sso.js for the PDP specifically.
-    {% endcomment %}
-    {% if template contains 'product' %}
-      <script>
-        (function(){
-          // Swap helper
-          function swapAttr(sel, from, to) {
-            document.querySelectorAll(sel).forEach(function(el){
-              var val = el.getAttribute(from);
-              if (val) {
-                el.setAttribute(to, val);
-                el.removeAttribute(from);
-              }
-            });
-          }
-
-          function runOnce(){
-            if (runOnce.done) return;
-            runOnce.done = true;
-
-            // You reported 2 elements; this covers them all safely
-            swapAttr('iframe[data-src]', 'data-src', 'src');
-            swapAttr('script[data-src]', 'data-src', 'src');
-            swapAttr('link[data-href]', 'data-href', 'href');
-
-            // Fire the same events some widgets might listen for
-            try { document.dispatchEvent(new CustomEvent('asyncLazyLoad')); } catch(e){}
-            setTimeout(function(){
-              try { document.dispatchEvent(new CustomEvent('loadBarInjector')); } catch(e){}
-            }, 1200);
-          }
-
-          // Prefer to load when an iframe is near viewport
-          var targets = document.querySelectorAll('iframe[data-src]');
-          if ('IntersectionObserver' in window && targets.length) {
-            var io = new IntersectionObserver(function(entries){
-              if (entries.some(function(e){ return e.isIntersecting; })) {
-                io.disconnect();
-                runOnce();
-              }
-            }, { rootMargin:'300px' });
-            targets.forEach(function(t){ io.observe(t); });
-          }
-        })();
-      </script>
-    {% else %}
-      {{ 'sso.js' | asset_url | script_tag | replace: 'src', 'defer src' }}
-    {% endif %}      
-
-    {% comment %} Load Shopify's XR Library {% endcomment %}
-    {% if template contains 'product' %}
-      <script src="https://cdn.shopify.com/shopifycloud/shopify-xr-js/v1.0/shopify-xr.en.js" defer></script>
-    {% endif %}
-
-    {%- comment -%} Model Viewer web component {%- endcomment -%}
-    <script type="module" src="https://unpkg.com/@google/model-viewer@^3/dist/model-viewer.min.js"></script>
-    <script nomodule src="https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer-legacy.js"></script>
-
+    {{ 'sso.js' | asset_url | script_tag | replace: 'src', 'defer src' }}
   </body>
 </html>
