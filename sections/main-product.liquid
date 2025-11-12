@@ -958,7 +958,8 @@
                     {% render 'product-collapsible-tab', section: section, block: block %}
                 {% endcase %}
                 {% comment %} {% endif %} {% endcomment %}
-
+              {% when 'collapsible-row-pinfo' %}
+                {% render 'product-collapsible-info-tabs', section: section, block: block %}                
               {%- when 'quantity_selector' -%}
                 {% if template == 'product.pre-order' %}
                   {% if product.metafields.graymalin.preorder_amazon_link.value != blank
@@ -3101,9 +3102,35 @@
       ]
     },
     {
-      "type": "related-product",
+      "type": "related-product", 
       "name": "Related Product",
       "settings": []
+    },
+    {
+      "type": "collapsible-row-pinfo",
+      "name": "Collapsible Row - Info",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "metaobject",
+          "metaobject_type": "product_information_module",
+          "id": "metaobject_content",
+          "label": "Select metaobject",
+          "info": "Choose a metaobject instance (set the metaobject type in the theme editor)"
+        },
+        {
+          "type": "metaobject",
+          "metaobject_type": "product_information_module",
+          "id": "metaobject_content_b2b",
+          "label": "Select metaobject for B2B",
+          "info": "Choose a metaobject instance (set the metaobject type in the theme editor)"
+        }
+      ]
     }
   ],
   "settings": [
