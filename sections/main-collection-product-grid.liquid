@@ -16,12 +16,12 @@
 
 {%- style -%}
   .section-{{ section.id }}-padding {
-    {% unless collection.metafields.custom.filter_categories.value.size > 0 %}padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;{% endunless %}
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
     padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
   }
   @media screen and (min-width: 750px) {
     .section-{{ section.id }}-padding {
-      {% unless collection.metafields.custom.filter_categories.value.size > 0 %}padding-top: {{ section.settings.padding_top }}px;{% endunless %}
+      padding-top: {{ section.settings.padding_top }}px;
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
   }
@@ -818,50 +818,6 @@
       "type": "link_list",
       "id": "filter_menu_items_2",
       "label": "Filter Menu Items"
-    },
-    {
-      "type": "text",
-      "id": "filter_1_label",
-      "label": "Filter 1 Label"
-    },
-    {
-      "type": "textarea",
-      "id": "filter_1_filters",
-      "label": "Filter List",
-      "info": "Each value on a new line. Format: Label:tag"
-    },
-    {
-      "type": "text",
-      "id": "filter_2_label",
-      "label": "Filter 2 Label"
-    },
-    {
-      "type": "textarea",
-      "id": "filter_2_filters",
-      "label": "Filter List",
-      "info": "Each value on a new line. Format: Label:tag"
-    },
-    {
-      "type": "text",
-      "id": "filter_3_label",
-      "label": "Filter 3 Label"
-    },
-    {
-      "type": "textarea",
-      "id": "filter_3_filters",
-      "label": "Filter List",
-      "info": "Each value on a new line. Format: Label:tag"
-    },
-    {
-      "type": "text",
-      "id": "filter_4_label",
-      "label": "Filter 4 Label"
-    },
-    {
-      "type": "textarea",
-      "id": "filter_4_filters",
-      "label": "Filter List",
-      "info": "Each value on a new line. Format: Label:tag"
     },
     {
       "type": "checkbox",
