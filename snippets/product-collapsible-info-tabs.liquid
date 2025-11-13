@@ -10,148 +10,47 @@
 {%- endcomment -%}
 
 {% comment %} TODO: Refactor to source the exact fields instead of running conditional here {% endcomment %}
- 
+
 {% if customer.b2b? %}
-{% assign metaobject_content = block.settings.metaobject_content_b2b %}
+  {% assign metaobject_content = block.settings.metaobject_content_b2b %}
 {% else %}
-{% assign metaobject_content = block.settings.metaobject_content %}
+  {% assign metaobject_content = block.settings.metaobject_content %}
 {% endif %}
+
 {% if metaobject_content %}
-  {%- if metaobject_content.product_information_content and metaobject_content.product_information_content != blank -%}
-    <div class="product__accordion accordion" {{ block.shopify_attributes }}>
-      <details id="Details-{{ block.id }}-{{ section.id }}-product-info">
-        <summary>
-          <div class="summary__title">        
-            <h2 class="h4 accordion__title inline-richtext">
-              Product Information
-            </h2>
+  {%- comment -%} Define title mappings for each field {%- endcomment -%}
+  {%- assign field_titles = 'product_information_content:Product Information,shipping_policy_content:Shipping Policy,return_policy_content:Return Policy,frame_details_content:Frame Details,custom_framing_content:Custom Framing,total_frame_size_content:Total Frame Size,matt_border_size_content:Matt Border Size,dimensions_care_content:Dimensions & Care'
+    | split: ','
+  -%}
+
+  {%- comment -%} Loop through each field and render if it has content {%- endcomment -%}
+  {%- for mapping in field_titles -%}
+    {%- assign parts = mapping | split: ':' -%}
+    {%- assign field_name = parts[0] -%}
+    {%- assign field_title = parts[1] -%}
+
+    {%- comment -%} Check if this field exists and has content {%- endcomment -%}
+    {%- assign field_value = metaobject_content[field_name] -%}
+
+    {%- if field_value and field_value != blank -%}
+      <div class="product__accordion accordion" {{ block.shopify_attributes }}>
+        <details id="Details-{{ block.id }}-{{ section.id }}-{{ field_name | handleize }}">
+          <summary>
+            <div class="summary__title">
+              <h2 class="h4 accordion__title inline-richtext">
+                {{ field_title }}
+              </h2>
+            </div>
+            {% render 'icon-caret' %}
+          </summary>
+          <div
+            class="accordion__content rte"
+            id="ProductAccordion-{{ block.id }}-{{ section.id }}-{{ field_name | handleize }}"
+          >
+            {{ field_value | metafield_tag }}
           </div>
-          {% render 'icon-caret' %}
-        </summary>
-        <div class="accordion__content rte" id="ProductAccordion-{{ block.id }}-{{ section.id }}">
-          {{ metaobject_content.product_information_content | metafield_tag }}
-        </div>
-      </details>
-    </div>
-  {% endif %}
-  {%- if metaobject_content.shipping_policy_content and metaobject_content.shipping_policy_content != blank -%}
-    <div class="product__accordion accordion" {{ block.shopify_attributes }}>
-      <details id="Details-{{ block.id }}-{{ section.id }}-product-info">
-        <summary>
-          <div class="summary__title">        
-            <h2 class="h4 accordion__title inline-richtext">
-              Shipping Policy
-            </h2>
-          </div>
-          {% render 'icon-caret' %}
-        </summary>
-        <div class="accordion__content rte" id="ProductAccordion-{{ block.id }}-{{ section.id }}">
-          {{ metaobject_content.shipping_policy_content | metafield_tag }}
-        </div>
-      </details>
-    </div>
-  {% endif %}
-  
-  {%- if metaobject_content.return_policy_content and metaobject_content.return_policy_content != blank -%}
-    <div class="product__accordion accordion" {{ block.shopify_attributes }}>
-      <details id="Details-{{ block.id }}-{{ section.id }}-return-policy">
-        <summary>
-          <div class="summary__title">        
-            <h2 class="h4 accordion__title inline-richtext">
-              Return Policy
-            </h2>
-          </div>
-          {% render 'icon-caret' %}
-        </summary>
-        <div class="accordion__content rte" id="ProductAccordion-{{ block.id }}-{{ section.id }}">
-          {{ metaobject_content.return_policy_content | metafield_tag }}
-        </div>
-      </details>
-    </div>
-  {% endif %}
-  {%- if metaobject_content.frame_details_content and metaobject_content.frame_details_content != blank -%}
-    <div class="product__accordion accordion" {{ block.shopify_attributes }}>
-      <details id="Details-{{ block.id }}-{{ section.id }}-return-policy">
-        <summary>
-          <div class="summary__title">        
-            <h2 class="h4 accordion__title inline-richtext">
-              Frame Details
-            </h2>
-          </div>
-          {% render 'icon-caret' %}
-        </summary>
-        <div class="accordion__content rte" id="ProductAccordion-{{ block.id }}-{{ section.id }}">
-          {{ metaobject_content.frame_details_content | metafield_tag }}
-        </div>
-      </details>
-    </div>
-  {% endif %}
-  {%- if metaobject_content.custom_framing_content and metaobject_content.custom_framing_content != blank -%}
-    <div class="product__accordion accordion" {{ block.shopify_attributes }}>
-      <details id="Details-{{ block.id }}-{{ section.id }}-return-policy">
-        <summary>
-          <div class="summary__title">        
-            <h2 class="h4 accordion__title inline-richtext">
-              Custom Framing
-            </h2>
-          </div>
-          {% render 'icon-caret' %}
-        </summary>
-        <div class="accordion__content rte" id="ProductAccordion-{{ block.id }}-{{ section.id }}">
-          {{ metaobject_content.custom_framing_content | metafield_tag }}
-        </div>
-      </details>
-    </div>
-  {% endif %}
-  {%- if metaobject_content.total_frame_size_content and metaobject_content.total_frame_size_content != blank -%}
-    <div class="product__accordion accordion" {{ block.shopify_attributes }}>
-      <details id="Details-{{ block.id }}-{{ section.id }}-return-policy">
-        <summary>
-          <div class="summary__title">        
-            <h2 class="h4 accordion__title inline-richtext">
-              Total Frame Size
-            </h2>
-          </div>
-          {% render 'icon-caret' %}
-        </summary>
-        <div class="accordion__content rte" id="ProductAccordion-{{ block.id }}-{{ section.id }}">
-          {{ metaobject_content.total_frame_size_content | metafield_tag }}
-        </div>
-      </details>
-    </div>
-  {% endif %}
-  {%- if metaobject_content.matt_border_size_content and metaobject_content.matt_border_size_content != blank -%}
-    <div class="product__accordion accordion" {{ block.shopify_attributes }}>
-      <details id="Details-{{ block.id }}-{{ section.id }}-return-policy">
-        <summary>
-          <div class="summary__title">        
-            <h2 class="h4 accordion__title inline-richtext">
-              Matt Border Size
-            </h2>
-          </div>
-          {% render 'icon-caret' %}
-        </summary>
-        <div class="accordion__content rte" id="ProductAccordion-{{ block.id }}-{{ section.id }}">
-          {{ metaobject_content.matt_border_size_content | metafield_tag }}
-        </div>
-      </details>
-    </div>
-  {% endif %}
-  {%- if metaobject_content.dimensions_care_content and metaobject_content.dimensions_care_content != blank -%}
-    <div class="product__accordion accordion" {{ block.shopify_attributes }}>
-      <details id="Details-{{ block.id }}-{{ section.id }}-return-policy">
-        <summary>
-          <div class="summary__title">        
-            <h2 class="h4 accordion__title inline-richtext">
-              Dimensions & Care
-            </h2>
-          </div>
-          {% render 'icon-caret' %}
-        </summary>
-        <div class="accordion__content rte" id="ProductAccordion-{{ block.id }}-{{ section.id }}">
-          {{ metaobject_content.dimensions_care_content | metafield_tag }}
-        </div>
-      </details>
-    </div>
-  {% endif %}
+        </details>
+      </div>
+    {%- endif -%}
+  {%- endfor -%}
 {% endif %}
