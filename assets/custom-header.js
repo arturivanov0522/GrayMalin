@@ -86,21 +86,16 @@ document.addEventListener("DOMContentLoaded", () => {
               ) {
                 const timer = setTimeout(() => {
                   childContent.classList.remove("hide");
-                }, 300);
+                  childContent.classList.remove("fade-out");
+                }, 150);
                 childContent.classList.remove("transition");
               } else {
-                const menuContent = childContent.closest(
-                  ".mega-menu__content--1"
-                );
-                menuContent.classList.remove("open");
-                const menuTimer = setTimeout(() => {
-                  menuContent.classList.add("open");
-                }, 400);
-
+                // Keep drawer open, just fade content
+                childContent.classList.add("fade-out");
                 childContent.classList.add("transition");
                 const timer = setTimeout(() => {
                   childContent.classList.add("hide");
-                }, 300);
+                }, 150);
               }
             });
           }
@@ -116,13 +111,15 @@ document.addEventListener("DOMContentLoaded", () => {
         ) {
           const timer = setTimeout(() => {
             element.classList.remove("hide");
-          }, 300);
+            element.classList.remove("fade-out");
+          }, 150);
           element.classList.remove("transition");
         } else {
+          element.classList.add("fade-out");
           element.classList.add("transition");
           const timer = setTimeout(() => {
             element.classList.add("hide");
-          }, 300);
+          }, 150);
         }
       });
 
@@ -395,9 +392,9 @@ document.addEventListener("DOMContentLoaded", () => {
           currentlyOpenMenu && currentlyOpenMenu !== menu;
 
         if (isSwitchingMenus) {
-          // Close the currently open menu instantly
-          currentlyOpenMenu.removeAttribute("open");
-
+          // Keep drawer open, just fade content
+          const currentContent = currentlyOpenMenu.querySelector(".mega-menu__content--0.open");
+          
           // Remove active state from other menu items
           document
             .querySelectorAll(".mega-menu .header__menu-item")
@@ -405,8 +402,21 @@ document.addEventListener("DOMContentLoaded", () => {
               item.classList.remove("active");
             });
 
-          // Open new menu instantly
-          openNewMenu(menu, summary);
+          // Fade out current content
+          if (currentContent) {
+            currentContent.classList.add("fade-out");
+          }
+
+          // Close the currently open menu
+          currentlyOpenMenu.removeAttribute("open");
+
+          // Small delay for fade effect, then open new menu
+          setTimeout(() => {
+            if (currentContent) {
+              currentContent.classList.remove("fade-out");
+            }
+            openNewMenu(menu, summary);
+          }, 150);
         } else {
           // No menu is currently open, open directly
           openNewMenu(menu, summary);
