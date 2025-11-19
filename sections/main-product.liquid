@@ -516,7 +516,15 @@
                   {% endif %}
                 {% endif %}
               {%- when 'description' -%}
-                {%- unless product.type == 'general' and template.suffix != 'alternate' -%}
+                {% assign is_alternate = false %}
+                {% if template.suffix == 'alternate' %}
+                  {% assign is_alternate = true %}
+                {% elsif template.suffix == 'tech' %}
+                  {% assign is_alternate = true %}
+                {% elsif template.suffix == 'apparel' %}
+                  {% assign is_alternate = true %}
+                {% endif %}
+                {%- unless product.type == 'general' and is_alternate == false -%}
                   {%- if product.description != blank -%}
                     <div class="product__description-wrap">
                       {% comment %}
@@ -1237,9 +1245,18 @@
                       {% endunless %}
                     {%- endif -%}
 
+                    {% assign is_alternate = false %}
+                    {% if template.suffix == 'alternate' %}
+                      {% assign is_alternate = true %}
+                    {% elsif template.suffix == 'tech' %}
+                      {% assign is_alternate = true %}
+                    {% elsif template.suffix == 'apparel' %}
+                      {% assign is_alternate = true %}
+                    {% endif %}
+
                     {%- if product.description != blank
                       and product.type == 'general'
-                      and template.suffix != 'alternate'
+                      and is_alternate == false
                     -%}
                       <div class="product__description-wrap product__description-wrap--general">
                         {% assign paragraphs = product.description | split: '</p>' %}
