@@ -3404,6 +3404,70 @@ window.Modals = (function() {
 })();
 
 (function() {
+  if (window.__historyNavigationLoggerInstalled) {
+    return;
+  }
+
+  window.__historyNavigationLoggerInstalled = true;
+
+  var originalPushState = window.history.pushState;
+  var originalReplaceState = window.history.replaceState;
+  var originalBack = window.history.back;
+
+  console.info('[HistoryNav] Logger initialized', {
+    location: window.location.href,
+    historyLength: window.history.length
+  });
+
+  window.history.pushState = function(state, title, url) {
+    console.info('[HistoryNav] pushState called', {
+      state: state,
+      title: title,
+      url: url,
+      location: window.location.href
+    });
+
+    return originalPushState.apply(window.history, arguments);
+  };
+
+  window.history.replaceState = function(state, title, url) {
+    console.info('[HistoryNav] replaceState called', {
+      state: state,
+      title: title,
+      url: url,
+      location: window.location.href
+    });
+
+    return originalReplaceState.apply(window.history, arguments);
+  };
+
+  window.history.back = function() {
+    console.info('[HistoryNav] history.back invoked', {
+      location: window.location.href,
+      historyLength: window.history.length
+    });
+
+    return originalBack.apply(window.history, arguments);
+  };
+
+  window.addEventListener('popstate', function(event) {
+    console.info('[HistoryNav] popstate', {
+      state: event.state,
+      location: window.location.href,
+      historyLength: window.history.length
+    });
+  });
+
+  window.addEventListener('pageshow', function(event) {
+    console.info('[HistoryNav] pageshow', {
+      persisted: event.persisted,
+      location: window.location.href,
+      historyLength: window.history.length
+    });
+  });
+})();
+
+(function() {
   var selectors = {
     backButton: '.return-link'
   };

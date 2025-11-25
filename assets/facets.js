@@ -41,6 +41,12 @@ class FacetFiltersForm extends HTMLElement {
 
   static setListeners() {
     const onHistoryChange = (event) => {
+      console.info('[FacetHistory] popstate received', {
+        state: event.state,
+        location: window.location.href,
+        historyLength: window.history.length
+      });
+
       const searchParams = event.state ? event.state.searchParams : FacetFiltersForm.searchParamsInitial;
       if (searchParams === FacetFiltersForm.searchParamsPrev) return;
       FacetFiltersForm.renderPage(searchParams, null, false);
