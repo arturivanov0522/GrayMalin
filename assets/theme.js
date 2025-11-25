@@ -3410,17 +3410,24 @@ window.Modals = (function() {
     return;
   }
 
+  var referrer = document.referrer;
+  var referrerDomain = referrer && urlDomain(referrer);
+  var shopDomain = urlDomain(window.location.href);
+
   backButtons.forEach(function(backButton) {
+    var canNavigateBack = !!referrerDomain && shopDomain === referrerDomain;
+
+    if (canNavigateBack) {
+      backButton.setAttribute('href', referrer);
+    }
+
     backButton.addEventListener('click', function(evt) {
-      var referrerDomain = document.referrer && urlDomain(document.referrer);
-      var shopDomain = urlDomain(window.location.href);
-
-      var canNavigateBack = !!referrerDomain && shopDomain === referrerDomain;
-
-      if (canNavigateBack) {
-        evt.preventDefault();
-        window.location.assign(document.referrer);
+      if (!canNavigateBack) {
+        return;
       }
+
+      evt.preventDefault();
+      window.location.replace(referrer);
     });
   });
 
