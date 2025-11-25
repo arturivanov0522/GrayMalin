@@ -867,6 +867,10 @@ slate.Variants = (function() {
         window.location.pathname +
         '?variant=' +
         variant.id;
+      console.info('[VariantHistory] Updating URL via _updateHistoryState', {
+        newurl: newurl,
+        currentUrl: window.location.href
+      });
       window.history.replaceState({ path: newurl }, '', newurl);
     },
 
@@ -3406,6 +3410,12 @@ window.Modals = (function() {
 
   var backButtons = document.querySelectorAll(selectors.backButton);
 
+  console.info('[ReturnLink] Initializing', {
+    buttonCount: backButtons.length,
+    locationHref: window.location.href,
+    historyLength: window.history.length
+  });
+
   if (!backButtons.length) {
     return;
   }
@@ -3414,20 +3424,46 @@ window.Modals = (function() {
   var referrerDomain = referrer && urlDomain(referrer);
   var shopDomain = urlDomain(window.location.href);
 
-  backButtons.forEach(function(backButton) {
+  console.info('[ReturnLink] Referrer check', {
+    referrer: referrer,
+    referrerDomain: referrerDomain,
+    shopDomain: shopDomain
+  });
+
+  backButtons.forEach(function(backButton, index) {
     var canNavigateBack = !!referrerDomain && shopDomain === referrerDomain;
 
     if (canNavigateBack) {
       backButton.setAttribute('href', referrer);
     }
 
+    console.info('[ReturnLink] Button prepared', {
+      index: index,
+      canNavigateBack: canNavigateBack,
+      href: backButton.getAttribute('href')
+    });
+
     backButton.addEventListener('click', function(evt) {
+      console.info('[ReturnLink] Click captured', {
+        index: index,
+        canNavigateBack: canNavigateBack,
+        referrer: referrer,
+        historyLength: window.history.length
+      });
+
       if (!canNavigateBack) {
         return;
       }
 
       evt.preventDefault();
-      window.location.replace(referrer);
+
+      try {
+        window.location.replace(referrer);
+        console.info('[ReturnLink] location.replace issued');
+      } catch (error) {
+        console.warn('[ReturnLink] location.replace failed, falling back to history.back()', error);
+        window.history.back();
+      }
     });
   });
 

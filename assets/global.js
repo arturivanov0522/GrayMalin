@@ -2396,6 +2396,11 @@ class VariantSelects extends HTMLElement {
 
   updateURL() {
     if (!this.currentVariant || this.dataset.updateUrl === "false") return;
+    console.info('[VariantHistory] updateURL called (global.js)', {
+      variantId: this.currentVariant.id,
+      currentUrl: window.location.href,
+      targetUrl: `${this.dataset.url}?variant=${this.currentVariant.id}`
+    });
     window.history.replaceState(
       {},
       "",

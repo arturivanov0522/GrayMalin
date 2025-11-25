@@ -296,8 +296,13 @@ class FacetFiltersForm extends HTMLElement {
         newParams.append(key, value);
       }
     });
-  
+
     // Update the URL with only non-filter params and any active filters
+    console.info('[FacetHistory] pushState', {
+      currentSearch: window.location.search,
+      newSearch: `?${newParams.toString()}`,
+      path: window.location.pathname
+    });
     history.pushState({ searchParams: newParams.toString() }, '', `${window.location.pathname}?${newParams.toString()}`);
   }
 
