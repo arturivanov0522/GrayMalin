@@ -3404,32 +3404,32 @@ window.Modals = (function() {
     backButton: '.return-link'
   };
 
-  var backButton = document.querySelector(selectors.backButton);
+  var backButtons = document.querySelectorAll(selectors.backButton);
 
-  if (!document.referrer || !backButton || !window.history.length) {
+  if (!backButtons.length) {
     return;
   }
 
-  backButton.addEventListener(
-    'click',
-    function(evt) {
-      evt.preventDefault();
-
-      var referrerDomain = urlDomain(document.referrer);
+  backButtons.forEach(function(backButton) {
+    backButton.addEventListener('click', function(evt) {
+      var referrerDomain = document.referrer && urlDomain(document.referrer);
       var shopDomain = urlDomain(window.location.href);
 
-      if (shopDomain === referrerDomain) {
+      var canNavigateBack =
+        !!referrerDomain &&
+        shopDomain === referrerDomain &&
+        window.history.length > 1;
+
+      if (canNavigateBack) {
+        evt.preventDefault();
         history.back();
       }
-
-      return false;
-    },
-    { once: true }
-  );
+    });
+  });
 
   function urlDomain(url) {
     var anchor = document.createElement('a');
-    anchor.ref = url;
+    anchor.href = url;
 
     return anchor.hostname;
   }
