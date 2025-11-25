@@ -574,6 +574,6 @@
 
     {% render 'klaviyo-custom-metrics' %}
 
-    {{ 'sso.js' | asset_url | script_tag | replace: 'src', 'defer src' }}
+    {{ 'modern-lazy-load.js' | asset_url | script_tag | replace: 'src', 'defer src' }}
   </body>
 </html>
