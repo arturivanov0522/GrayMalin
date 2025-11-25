@@ -3415,14 +3415,11 @@ window.Modals = (function() {
       var referrerDomain = document.referrer && urlDomain(document.referrer);
       var shopDomain = urlDomain(window.location.href);
 
-      var canNavigateBack =
-        !!referrerDomain &&
-        shopDomain === referrerDomain &&
-        window.history.length > 1;
+      var canNavigateBack = !!referrerDomain && shopDomain === referrerDomain;
 
       if (canNavigateBack) {
         evt.preventDefault();
-        history.back();
+        window.location.assign(document.referrer);
       }
     });
   });
