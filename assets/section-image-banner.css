@@ -8,16 +8,6 @@
   text-align: center;
 }
 
-[class*="banner__content--top-"] .banner__box {
-  margin-top: 0;
-  padding-top: 0;
-}
-
-[class*="banner__content--bottom-"] .banner__box {
-  margin-bottom: 0;
-  padding-bottom: 0;
-}
-
 /* Needed for gradient continuity with or without animation, the transform scopes the gradient to its container which happens already when animation are turned on */
 .banner__box.gradient {
   transform: perspective(0);
@@ -34,6 +24,16 @@
 }
 
 @media only screen and (min-width: 750px) {
+  [class*="banner__content--top-"] .banner__box {
+    margin-top: 0;
+    padding-top: 0;
+  }
+
+  [class*="banner__content--bottom-"] .banner__box {
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
   .banner--content-align-right .banner__box {
     text-align: right;
   }
