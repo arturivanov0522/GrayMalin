@@ -9,6 +9,25 @@
  */
 {
   "sections": {
+    "video_background_tyABRk": {
+      "type": "video-background",
+      "name": "Background Video",
+      "settings": {
+        "video": "shopify://files/videos/Holiday Home Tour Horizontal_2.mp4",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "eyebrow": "Black Friday Sale",
+        "eyebrow_size": 20,
+        "heading": "30% Off",
+        "heading_size": 68,
+        "text_color": "#ffffff",
+        "mobile_text_color": "#000000",
+        "description": "",
+        "button_text": "",
+        "button_url": "",
+        "alignment": "left",
+        "vertical_alignment": "up"
+      }
+    },
     "carousel_wE7icV": {
       "type": "carousel",
       "blocks": {
@@ -38,6 +57,7 @@
       "block_order": [
         "slide_GWAmCe"
       ],
+      "disabled": true,
       "settings": {
         "padding_top": 0,
         "padding_bottom": 0,
@@ -606,6 +626,7 @@
     }
   },
   "order": [
+    "video_background_tyABRk",
     "carousel_wE7icV",
     "callout_row_container_k68TJG",
     "callout_row_container_pEhw7i",
