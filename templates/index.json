@@ -284,6 +284,49 @@
         "padding_bottom": 36
       }
     },
+    "rich_text_jLVTQ7": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_C8VJm9": {
+          "type": "heading",
+          "settings": {
+            "heading": "Stocking Stuffers",
+            "heading_size": "h1"
+          }
+        },
+        "text_LPtPfd": {
+          "type": "text",
+          "settings": {
+            "text": "<p><em>Whimsical little surprises, wrapped and ready. Discover Gray’s favorite stocking stuffers they’ll love unwrapping.</em></p>"
+          }
+        },
+        "button_V9eKKR": {
+          "type": "button",
+          "settings": {
+            "button_label": "SHOP NOW",
+            "button_link": "https://graymalin.com/collections/home-products",
+            "button_style_secondary": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_C8VJm9",
+        "text_LPtPfd",
+        "button_V9eKKR"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
     "callout_row_container_aa67m9": {
       "type": "callout-row-container",
       "blocks": {
@@ -331,6 +374,36 @@
         "padding_bottom": 36,
         "style": "three-callouts",
         "header": ""
+      }
+    },
+    "two_column_callout_7mAc48": {
+      "type": "two-column-callout",
+      "blocks": {
+        "image_column_with_text_gJanBP": {
+          "type": "image_column_with_text",
+          "settings": {
+            "eyebrow": "#GRAYMALIN",
+            "eyebrow_size": 14,
+            "header": "<p>Styled By You</p>",
+            "heading_size": 35,
+            "image": "shopify://shop_images/Group_8486.jpg",
+            "enable_video_looping": false,
+            "video_url": "",
+            "picture_alignment": false,
+            "body": "<p>Discover inspiration from our #graymalin community. We love seeing how you style your timeless pieces at home. From gallery walls to cozy corners, every space tells a story. Share your unique perspective and tag us for a chance to be featured. Your creativity might just inspire someone else’s next great moment.</p>",
+            "button_text": "GET INSPIRED",
+            "button_url": "https://graymalin.com/pages/gallery",
+            "cta_type": "button"
+          }
+        }
+      },
+      "block_order": [
+        "image_column_with_text_gJanBP"
+      ],
+      "name": "Two Column Callout - Martha's",
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 36
       }
     },
     "favorite_products_tkcBa8": {
@@ -399,6 +472,7 @@
         "featured_collection_VWCTmy",
         "featured_collection_jQCFNX"
       ],
+      "disabled": true,
       "name": "Top 10",
       "settings": {
         "title": "Favorite Products",
@@ -409,38 +483,6 @@
         "show_view_all": false,
         "columns_mobile": "1",
         "swipe_on_mobile": false,
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
-    },
-    "two_column_callout_cR7NAC": {
-      "type": "two-column-callout",
-      "blocks": {
-        "image_column_with_text_CXQTJw": {
-          "type": "image_column_with_text",
-          "settings": {
-            "eyebrow": "About",
-            "eyebrow_size": 14,
-            "header": "<p>Gray Malin</p>",
-            "heading_size": 35,
-            "image": "shopify://shop_images/gray-photo-snap.jpg",
-            "enable_video_looping": true,
-            "video": "shopify://files/videos/Gray 6 second video.mp4",
-            "video_url": "",
-            "picture_alignment": true,
-            "body": "<p>Gray Malin is a fine art photographer and New York Times bestselling author celebrated for his distinctive aerial compositions and joyful aesthetic. Traveling the globe to capture whimsical scenes of beauty, leisure, and adventure, Malin’s work transforms ordinary moments into extraordinary visual escapes. His photographs invite viewers to experience the world through a lens of optimism, sophistication, and wanderlust.</p><p><em>\"My passion is capturing the timeless magic of iconic destinations around the world for collectors to bring into their home. Every time someone sees my work, they should feel transported to a joyful escape.\" - Gray</em></p>",
-            "button_text": "Learn More",
-            "button_url": "shopify://pages/meet-the-brand",
-            "cta_type": "button"
-          }
-        }
-      },
-      "block_order": [
-        "image_column_with_text_CXQTJw"
-      ],
-      "disabled": true,
-      "name": "Two Column Callout - About Gray",
-      "settings": {
         "padding_top": 36,
         "padding_bottom": 36
       }
@@ -532,17 +574,6 @@
         "padding_bottom": 36
       }
     },
-    "text_callout_CxREL7": {
-      "type": "text-callout",
-      "disabled": true,
-      "name": "Text Callout",
-      "settings": {
-        "title": "<p>The Gray Malin Experience</p>",
-        "body": "<p>For more preserve two extraordinary starlight helmets gathered invent are star stuff cosmic hearts with through.<br/><br/>Glorious concept s matter two tesseract upon figures hypatia mind how stage only.</p>",
-        "button_text": "",
-        "button_url": "#"
-      }
-    },
     "logo_bar_Md86Ca": {
       "type": "logo-bar",
       "blocks": {
@@ -586,40 +617,33 @@
         "bg-color": ""
       }
     },
-    "blockquote_qimtwC": {
-      "type": "blockquote",
-      "disabled": true,
-      "name": "Blockquote",
-      "settings": {
-        "text": "<h4><em>My goal is to capture the timeless magic of iconic destinations around the world, transporting you to a joyful escape.</em></h4><p>– GRAY MALIN</p>",
-        "bg-color": "#e8eef0"
-      }
-    },
-    "two_column_callout_7mAc48": {
+    "two_column_callout_cR7NAC": {
       "type": "two-column-callout",
       "blocks": {
-        "image_column_with_text_gJanBP": {
+        "image_column_with_text_CXQTJw": {
           "type": "image_column_with_text",
           "settings": {
-            "eyebrow": "#GRAYMALIN",
+            "eyebrow": "About",
             "eyebrow_size": 14,
-            "header": "<p>Styled By You</p>",
+            "header": "<p>Gray Malin</p>",
             "heading_size": 35,
-            "image": "shopify://shop_images/Group_8486.jpg",
-            "enable_video_looping": false,
+            "image": "shopify://shop_images/gray-photo-snap.jpg",
+            "enable_video_looping": true,
+            "video": "shopify://files/videos/Gray 6 second video.mp4",
             "video_url": "",
-            "picture_alignment": false,
-            "body": "<p>Discover inspiration from our #graymalin community. We love seeing how you style your timeless pieces at home. From gallery walls to cozy corners, every space tells a story. Share your unique perspective and tag us for a chance to be featured. Your creativity might just inspire someone else’s next great moment.</p>",
-            "button_text": "GET INSPIRED",
-            "button_url": "https://graymalin.com/pages/gallery",
+            "picture_alignment": true,
+            "body": "<p>Gray Malin is a fine art photographer and New York Times bestselling author celebrated for his distinctive aerial compositions and joyful aesthetic. Traveling the globe to capture whimsical scenes of beauty, leisure, and adventure, Malin’s work transforms ordinary moments into extraordinary visual escapes. His photographs invite viewers to experience the world through a lens of optimism, sophistication, and wanderlust.</p><p><em>\"My passion is capturing the timeless magic of iconic destinations around the world for collectors to bring into their home. Every time someone sees my work, they should feel transported to a joyful escape.\" - Gray</em></p>",
+            "button_text": "Learn More",
+            "button_url": "shopify://pages/meet-the-brand",
             "cta_type": "button"
           }
         }
       },
       "block_order": [
-        "image_column_with_text_gJanBP"
+        "image_column_with_text_CXQTJw"
       ],
-      "name": "Two Column Callout - Martha's",
+      "disabled": true,
+      "name": "Two Column Callout - About Gray",
       "settings": {
         "padding_top": 36,
         "padding_bottom": 36
@@ -634,15 +658,14 @@
     "two_column_callout_MiXUDf",
     "rich_text_dMYe3T",
     "section_banner_Yj3hbt",
+    "rich_text_jLVTQ7",
     "callout_row_container_aa67m9",
+    "two_column_callout_7mAc48",
     "favorite_products_tkcBa8",
-    "two_column_callout_cR7NAC",
     "1733435607c7550bbb",
     "image_banner_Qxt988",
     "featured_collection_aqPaVi",
-    "text_callout_CxREL7",
     "logo_bar_Md86Ca",
-    "blockquote_qimtwC",
-    "two_column_callout_7mAc48"
+    "two_column_callout_cR7NAC"
   ]
 }
