@@ -1,5 +1,4 @@
 <style>
-
   {% if button_color %}
     #Slide-{{ section.id }}-{{ index }} .button {
       background-color: {{ button_color }};
@@ -12,7 +11,7 @@
 
     #Slide-{{ section.id }}-{{ index }} .link {
       color: {{ button_color }};
-    }    
+    }
   {% endif %}
 
   {% if transparent_fill and has_static_text != true %}
@@ -59,7 +58,11 @@
           | image_tag: height: height, sizes: sizes, widths: widths, fetchpriority: fetch_priority
         }}
       {%- else -%}
-        {{ image | image_url: width: 2048, format: 'pjpg' | image_tag: loading: 'lazy', height: height, sizes: sizes, widths: widths }}
+        {{
+          image
+          | image_url: width: 2048, format: 'pjpg'
+          | image_tag: loading: 'lazy', height: height, sizes: sizes, widths: widths
+        }}
       {%- endif -%}
     {%- else -%}
       {%- assign placeholder_slide = index | modulo: 2 -%}
@@ -129,7 +132,7 @@
 
   {%- unless has_static_text -%}
     <div class="full-width slideshow__text-wrapper banner__content banner__content--{{ vertical_alignment | append: '-' | append: alignment }} banner--desktop-transparent{% if settings.animations_reveal_on_scroll and index == 1 %} scroll-trigger animate--slide-in{% endif %}">
-      <h1 class="slideshow__text banner__box content-container content-container--full-width-mobile color-background-1 gradient slideshow__text--{{ alignment }} slideshow__text-mobile--alignment">
+      <div class="slideshow__text banner__box content-container content-container--full-width-mobile color-background-1 gradient slideshow__text--{{ alignment }} slideshow__text-mobile--alignment">
         {%- if eyebrow != blank -%}
           <div class="banner__text rte caption-heading " style="font-size: {{ eyebrow_size | divided_by: 10.0  }}rem">
             <p>{{ eyebrow }}</p>
@@ -137,9 +140,9 @@
         {%- endif -%}
 
         {%- if heading != blank -%}
-          <div class="banner__heading inline-richtext h1" style="font-size: {{ heading_size| divided_by: 10.0  }}rem">
+          <h1 class="banner__heading inline-richtext h1" style="font-size: {{ heading_size| divided_by: 10.0  }}rem">
             {{ heading }}
-          </div>
+          </h1>
         {%- endif -%}
 
         {%- if description != blank -%}
@@ -162,8 +165,7 @@
             </a>
           </div>
         {%- endif -%}
-      </h1>
+      </div>
     </div>
   {%- endunless -%}
-
 </div>

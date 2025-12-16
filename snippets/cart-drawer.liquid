@@ -236,8 +236,8 @@
 
       {% if settings.enable_announcement_bar and settings.announcement_text != blank %}
         <div
-          class="drawer__announcement"
-          style="background-color:{{settings.announcement_bg}}; color : {{ settings.announcement_font_color }}"
+          class="drawer__announcement color-{{ settings.announcement_color_scheme }}"
+          style="background-color: rgb(var(--color-background)); color: rgb(var(--color-foreground));"
         >
           <a href="{{ settings.announcement_link }}">{{ settings.announcement_text }}</a>
         </div>
