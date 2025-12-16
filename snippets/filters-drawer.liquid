@@ -17,49 +17,6 @@
 <div class="mobile-facets__main has-submenu gradient">
   <div class="gm-facets-heading">Filter & Sort</div>
 
-  {%- comment -%} Custom navigation menus {%- endcomment -%}
-  {% if settings.filter_menu_text != blank and settings.filter_menu_items.links.size > 0 %}
-    <details class="filter-menu mobile-facets__details js-filter" data-index="mobile-menu-1">
-      <summary class="mobile-facets__summary focus-inset">
-        <div>
-          <span>{{ settings.filter_menu_text }}</span>
-          <span class="mobile-facets__arrow no-js-hidden">{% render 'icon-arrow' %}</span>
-          <noscript>{% render 'icon-caret' %}</noscript>
-        </div>
-      </summary>
-      <div class="mobile-facets__submenu gradient">
-        <ul class="list-unstyled mb filter-links-ul" role="list">
-          {%- for m_item in settings.filter_menu_items.links -%}
-            <li class="facets__label js-facets__label mobile-facets__label">
-              <a href="{{ m_item.url }}" class="mega-menu__link link">{{ m_item.title }}</a>
-            </li>
-          {%- endfor -%}
-        </ul>
-      </div>
-    </details>
-  {% endif %}
-
-  {% if settings.filter_menu_text_2 != blank and settings.filter_menu_items_2.links.size > 0 %}
-    <details class="filter-menu mobile-facets__details js-filter" data-index="mobile-menu-2">
-      <summary class="mobile-facets__summary focus-inset">
-        <div>
-          <span>{{ settings.filter_menu_text_2 }}</span>
-          <span class="mobile-facets__arrow no-js-hidden">{% render 'icon-arrow' %}</span>
-          <noscript>{% render 'icon-caret' %}</noscript>
-        </div>
-      </summary>
-      <div class="mobile-facets__submenu gradient">
-        <ul class="list-unstyled mb filter-links-ul" role="list">
-          {%- for m_item in settings.filter_menu_items_2.links -%}
-            <li class="facets__label js-facets__label mobile-facets__label">
-              <a href="{{ m_item.url }}" class="mega-menu__link link">{{ m_item.title }}</a>
-            </li>
-          {%- endfor -%}
-        </ul>
-      </div>
-    </details>
-  {% endif %}
-
   {%- if enable_filtering -%}
     <facet-filters-form class="facets facet-filters-form">
       <form id="FacetFiltersFormMobile">
