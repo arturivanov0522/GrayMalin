@@ -1,7 +1,6 @@
 {{ 'section-image-banner.css' | asset_url | stylesheet_tag }}
 
 {%- style -%}
-  
   .section-{{ section.id }}-padding {
     padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
     padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
@@ -12,8 +11,8 @@
       padding-top: {{ section.settings.padding_top }}px;
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
-  }   
-{%- endstyle -%}  
+  }
+{%- endstyle -%}
 
 {%- liquid
   assign full_width = '100vw'
@@ -39,9 +38,9 @@
         assign sizes = full_width
       -%}
       {{
-          image
-          | image_url: width: 2048, format: 'pjpg'
-          | image_tag:
+        image
+        | image_url: width: 2048, format: 'pjpg'
+        | image_tag:
           width: image.width,
           height: image_height,
           class: image_class,
@@ -49,26 +48,26 @@
           widths: widths,
           fetchpriority: fetch_priority
       }}
-    </div> 
+    </div>
 
     {%- if display_mobile_image and mobile_image -%}
-        <div class="mobile-img-{{ mobile_image.id | handleize }} mobile__banner banner__media media{% if mobile_image == blank %} placeholder{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
-            {%- liquid
-                assign image_height = mobile_image.width | divided_by: mobile_image.aspect_ratio
-                assign sizes = full_width
-            -%}
-            {{
-                mobile_image
-                | image_url: width: 2048, format: 'pjpg'
-                | image_tag:
-                width: mobile_image.width,
-                height: image_height,
-                class: image_class,
-                sizes: sizes,
-                widths: widths,
-                fetchpriority: fetch_priority
-            }}
-        </div>
+      <div class="mobile-img-{{ mobile_image.id | handleize }} mobile__banner banner__media media{% if mobile_image == blank %} placeholder{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
+        {%- liquid
+          assign image_height = mobile_image.width | divided_by: mobile_image.aspect_ratio
+          assign sizes = full_width
+        -%}
+        {{
+          mobile_image
+          | image_url: width: 2048, format: 'pjpg'
+          | image_tag:
+            width: mobile_image.width,
+            height: image_height,
+            class: image_class,
+            sizes: sizes,
+            widths: widths,
+            fetchpriority: fetch_priority
+        }}
+      </div>
     {%- endif -%}
 
     <style>
@@ -77,7 +76,7 @@
       }
       .mobile-img-{{ mobile_image.id | handleize }} {
           display: none;
-      }    
+      }
       @media screen and (max-width: 768px) {
           .desktop-img-{{ image.id | handleize }} {
               display: none;
@@ -86,7 +85,7 @@
               display: block;
           }
       }
-    </style>    
+    </style>
 
   {%- else -%}
     <div class="banner__media media placeholder{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
@@ -95,50 +94,53 @@
   {%- endif -%}
 
   {%- if vertical_alignment == 'up' -%}
-      {%- assign vertical_alignment = 'top' -%}
+    {%- assign vertical_alignment = 'top' -%}
   {%- elsif vertical_alignment == 'down' -%}
-      {%- assign vertical_alignment = 'bottom' -%}
+    {%- assign vertical_alignment = 'bottom' -%}
   {%- endif -%}
 
   <div class="banner__content banner__content--{{ vertical_alignment }}-{{ alignment }} {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
-    <div class="{% if box_overlay and transparent_fill == false %}box-overlay{% endif %} banner__box content-container content-container--full-width-mobile" style="color: {{ heading_color }}">
+    <div
+      class="{% if box_overlay and transparent_fill == false %}box-overlay{% endif %} banner__box content-container content-container--full-width-mobile"
+      style="color: {{ heading_color }}"
+    >
       {%- if eyebrow != blank -%}
-          <p
-              class="image-with-text__text image-with-text__text--caption caption-with-letter-spacing caption-with-letter-spacing--medium caption-with-letter-spacing"
-              style="font-size: {{ eyebrow_size | divided_by: 10.0  }}rem"
-          >
-              {{ eyebrow | escape }}
-          </p>
+        <p
+          class="image-with-text__text image-with-text__text--caption caption-with-letter-spacing caption-with-letter-spacing--medium caption--bold caption-with-letter-spacing caption--wide"
+          style="font-size: {{ eyebrow_size | divided_by: 10.0  }}rem"
+        >
+          {{ eyebrow | escape }}
+        </p>
       {%- endif -%}
       {%- if heading != blank -%}
-          <h2 class="banner__heading inline-richtext h1"
-            style="font-size: {{ heading_size | divided_by: 10.0  }}rem; color: {{ heading_color }};"
-          >
-              {{ heading }}
-          </h2>
+        <div
+          class="banner__heading inline-richtext h1"
+          style="color: {{ heading_color }};"
+        >
+          {{ heading }}
+        </div>
       {%- endif -%}
 
       {%- if description != blank -%}
-          <div class="banner__text rte body">
-              <p>{{ description }}</p>
-          </div>
+        <div class="banner__text rte body">
+          <p>{{ description }}</p>
+        </div>
       {%- endif -%}
 
       {%- if button_text != blank -%}
-          <div class="button-container">
-              <a
-                  {% if button_url == blank %}
-                      role="link" aria-disabled="true"
-                  {% else %}
-                      href="{{ button_url }}"
-                  {% endif %}
-                  class="button button--primary"
-              >
-                  {{- button_text | escape -}}
-              </a>
-          </div>
+        <div class="button-container">
+          <a
+            {% if button_url == blank %}
+              role="link" aria-disabled="true"
+            {% else %}
+              href="{{ button_url }}"
+            {% endif %}
+            class="button button--primary"
+          >
+            {{- button_text | escape -}}
+          </a>
+        </div>
       {%- endif -%}
     </div>
   </div>
-
 </div>
