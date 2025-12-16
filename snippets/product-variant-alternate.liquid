@@ -71,47 +71,50 @@
     {{ block.shopify_attributes }}
     style="display: flex;flex-flow: column-reverse;"
   >
-    {%- assign product_options_reversed = product.options_with_values | reverse -%}
-    {%- for option in product.options_with_values -%}
-      <fieldset class="js product-form__input option-container option-{{ option.name | replace: ' ', '-' | downcase }} {% if clothing %}clothing{% endif %}">
-        {%- assign opt_name = option.name -%}
-
-        {%- if option.name == 'Framing' -%}
-          {%- if product.selected_or_first_available_variant.option1 == 'Print Only'
-            or product.selected_or_first_available_variant.option2 == 'Print Only'
-            or product.selected_or_first_available_variant.option3 == 'Print Only'
-          -%}
-            {%- assign opt_name = 'PRINT SIZE' -%}
-          {%- else -%}
-            {%- assign opt_name = 'PRINT SIZE' -%}
-          {%- endif -%}
-        {% elsif option.name == 'Tray Size' %}
-          {%- assign opt_name = 'CHOOSE TRAY SIZE' -%}
-        {% elsif option.name == 'Size' %}
-          {%- assign opt_name = 'CHOOSE SIZE' -%}
-        {% endif %}
-        <div class="option-label">
-          <legend class="form__label">{{ opt_name }}:</legend>
-          {% unless clothing %}
-            <a
-              href="javascript:"
-              onclick="this.closest('.variant-picker__container').classList.add('active')"
-              class="size-and-more"
-              >SIZING & MORE</a
-            >
-          {% endunless %}
-        </div>
-        {% render 'product-options-alternate',
-          product: product,
-          option: option,
-          block: block,
-          clothing: clothing,
-          discount_meta: discount_meta
-        %}
-      </fieldset>
-    {%- endfor -%}
+    <div data-variant-render-target></div>
     <script type="application/json">
       {{ product.variants | json }}
+    </script>
+    <script type="text/x-variant-template">
+      {%- assign product_options_reversed = product.options_with_values | reverse -%}
+      {%- for option in product.options_with_values -%}
+        <fieldset class="js product-form__input option-container option-{{ option.name | replace: ' ', '-' | downcase }} {% if clothing %}clothing{% endif %}">
+          {%- assign opt_name = option.name -%}
+
+          {%- if option.name == 'Framing' -%}
+            {%- if product.selected_or_first_available_variant.option1 == 'Print Only'
+              or product.selected_or_first_available_variant.option2 == 'Print Only'
+              or product.selected_or_first_available_variant.option3 == 'Print Only'
+            -%}
+              {%- assign opt_name = 'PRINT SIZE' -%}
+            {%- else -%}
+              {%- assign opt_name = 'PRINT SIZE' -%}
+            {%- endif -%}
+          {% elsif option.name == 'Tray Size' %}
+            {%- assign opt_name = 'CHOOSE TRAY SIZE' -%}
+          {% elsif option.name == 'Size' %}
+            {%- assign opt_name = 'CHOOSE SIZE' -%}
+          {% endif %}
+          <div class="option-label">
+            <legend class="form__label">{{ opt_name }}:</legend>
+            {% unless clothing %}
+              <a
+                href="javascript:"
+                onclick="this.closest('.variant-picker__container').classList.add('active')"
+                class="size-and-more"
+                >SIZING & MORE</a
+              >
+            {% endunless %}
+          </div>
+          {% render 'product-options-alternate',
+            product: product,
+            option: option,
+            block: block,
+            clothing: clothing,
+            discount_meta: discount_meta
+          %}
+        </fieldset>
+      {%- endfor -%}
     </script>
   </variant-radios>
 {%- endunless -%}
