@@ -1672,7 +1672,11 @@ class VariantSelects extends HTMLElement {
     if (!this.currentVariant) {
       this.toggleAddButton(true, "", true);
       this.setUnavailable();
-      antiGlareInput.setAttribute("disabled", "true");
+      if (antiGlareInput) {
+        antiGlareInput.setAttribute("disabled", "true");
+      }
+      // Reset size selector dropdown to default state
+      this.resetSizeSelector();
     } else {
       this.updateMedia();
       this.updateVariantInput();
@@ -2272,6 +2276,45 @@ class VariantSelects extends HTMLElement {
         frameColorLabel.innerHTML = this.currentVariant.option2;
       } else {
         optionLabel.innerHTML = this.currentVariant.option2;
+      }
+    }
+  }
+
+  resetSizeSelector() {
+    // Reset dropdown header text to default
+    const dropdownHeaders = this.querySelectorAll(".custom-select-dropdown-header");
+    dropdownHeaders.forEach((header) => {
+      const selectHeaderText = header.querySelector(".select-header-text");
+      if (selectHeaderText) {
+        // Check if there's a paper span (for No Frame variants)
+        const paperSpan = selectHeaderText.querySelector(".paper");
+        if (paperSpan) {
+          selectHeaderText.innerHTML = 'Select <span class="paper" style="display:none;"> Paper</span> Size';
+        } else {
+          selectHeaderText.innerHTML = "Select Size";
+        }
+      }
+    });
+
+    // Uncheck all size radio buttons
+    const sizeInputs = this.querySelectorAll("#product-select-print-size input[type='radio']:checked");
+    sizeInputs.forEach((input) => {
+      input.checked = false;
+    });
+
+    // Re-enable add to cart button restriction
+    const sectionId = this.dataset?.section;
+    const addToCartButton = document.getElementById(`ProductSubmitButton-${sectionId}`);
+    if (addToCartButton) {
+      addToCartButton.classList.add("no-size-selected-yet");
+      addToCartButton.setAttribute("disabled", "disabled");
+      const buttonText = addToCartButton.querySelector(".button-text");
+      if (buttonText) {
+        buttonText.textContent = "Unavailable";
+      }
+      const buttonPrice = addToCartButton.querySelector(".cb-current-price"); 
+      if (buttonPrice) {
+        buttonPrice.style.display = "none";
       }
     }
   }
@@ -3038,6 +3081,11 @@ class VariantSelects extends HTMLElement {
     const addButton = productForm.querySelector('[name="add"]');
     const addButtonText = productForm.querySelector('[name="add"] > span');
     if (!addButton) return;
+
+    const buttonPrice = addButton.querySelector(".cb-current-price"); 
+    if (buttonPrice) {
+      buttonPrice.style.display = "block";
+    }
 
     if (disable) {
       addButton.setAttribute("disabled", "disabled");
