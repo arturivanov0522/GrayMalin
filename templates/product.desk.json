@@ -1,0 +1,482 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": true
+          }
+        },
+        "affirm_pay_over_time_messaging_product_block_fYjCK8": {
+          "type": "shopify://apps/affirm-pay-over-time-messaging/blocks/product-block/6dce54be-130d-4d13-9636-1e8f611b3071",
+          "settings": {
+            "logo_align": "left",
+            "font_size": 16,
+            "logo_color": "blue",
+            "logo_type": "logo",
+            "public_api_key": "",
+            "price_selector": ""
+          }
+        },
+        "pre_order_GPPtdW": {
+          "type": "pre-order",
+          "settings": {
+            "pre-order-text": "<p>Click to Pre-Order from one of the shops below:</p>"
+          }
+        },
+        "description_ADxwdh": {
+          "type": "description",
+          "settings": {
+            "des_title": "ABOUT THE ART"
+          }
+        },
+        "collapsible_tab_VL9tDj": {
+          "type": "collapsible_tab",
+          "name": "Collapsible row - About the Art",
+          "disabled": true,
+          "settings": {
+            "heading": "About the Art",
+            "icon": "none",
+            "metaobject_section": "",
+            "content": "{{ product.description }}"
+          }
+        },
+        "collapsible_tab_fLYE4i": {
+          "type": "collapsible_tab",
+          "name": "Collapsible row - Dimensions",
+          "settings": {
+            "heading": "Sizing",
+            "icon": "none",
+            "metaobject_section": "general-photography-module",
+            "content": ""
+          }
+        },
+        "collapsible_tab_wwx8xM": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Authenticity",
+            "icon": "none",
+            "metaobject_section": "",
+            "content": "{{ metaobjects.product_authenticity_editions[\"product-authenticity-editions-0rvklwsm\"].edition_description | metafield_tag }}"
+          }
+        },
+        "collapsible_tab_8FqPRT": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Shipping",
+            "icon": "none",
+            "metaobject_section": "",
+            "content": ""
+          }
+        },
+        "collapsible_tab_Ty3tCL": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Frame Styles",
+            "icon": "none",
+            "metaobject_section": "",
+            "content": ""
+          }
+        },
+        "gray_touch_AN6n7H": {
+          "type": "gray_touch",
+          "disabled": true,
+          "settings": {
+            "title": ""
+          }
+        },
+        "related_product_KPewWj": {
+          "type": "related-product",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "title",
+        "price",
+        "variant_picker",
+        "buy_buttons",
+        "affirm_pay_over_time_messaging_product_block_fYjCK8",
+        "pre_order_GPPtdW",
+        "description_ADxwdh",
+        "collapsible_tab_VL9tDj",
+        "collapsible_tab_fLYE4i",
+        "collapsible_tab_wwx8xM",
+        "collapsible_tab_8FqPRT",
+        "collapsible_tab_Ty3tCL",
+        "gray_touch_AN6n7H",
+        "related_product_KPewWj"
+      ],
+      "custom_css": [],
+      "settings": {
+        "enable_pdp_announcement": true,
+        "enable_sticky_info": true,
+        "color_scheme": "background-1",
+        "media_size": "large",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "gallery_layout": "thumbnail_slider",
+        "media_position": "left",
+        "mobile_thumbnails": "hide",
+        "hide_variants": true,
+        "enable_video_looping": false,
+        "padding_top": 36,
+        "padding_bottom": 12
+      }
+    },
+    "blockquote_dHMRJb": {
+      "type": "blockquote",
+      "name": "Blockquote",
+      "settings": {
+        "text": "<h4><em>My goal is to capture the timeless magic of iconic destinations around the world, transporting you to a joyful escape.</em></h4><p>– GRAY MALIN</p>",
+        "bg-color": "#e8eef0"
+      }
+    },
+    "two_column_callout_at8aXQ": {
+      "type": "two-column-callout",
+      "blocks": {
+        "image_column_with_text_YwmjX4": {
+          "type": "image_column_with_text",
+          "settings": {
+            "eyebrow": "About",
+            "eyebrow_size": 14,
+            "header": "<p>Gray</p>",
+            "heading_size": 35,
+            "image": "shopify://shop_images/gray-photo-snap.jpg",
+            "enable_video_looping": true,
+            "video": "shopify://files/videos/Gray 6 second video.mp4",
+            "video_url": "",
+            "picture_alignment": false,
+            "body": "<p>Gray Malin is a fine art photographer and New York Times best-selling author based in Los Angeles. Known for shooting from doorless helicopters and transforming everyday scenes into art, Gray captures the beauty, joy, and escapism of the world from a truly unique perspective. His distinctive aerial and conceptual photography has redefined modern travel and lifestyle imagery, inspiring viewers to see the world through a lens of wonder and possibility.</p><p><br/>Blending photography, design, and adventure, Gray’s work has been featured by leading global brands and collected by art lovers worldwide. From luxury collaborations to exhibitions and publications, his photographs have become icons of a jet-set lifestyle that celebrates color, nostalgia, and joy. With his signature message, Make Every Day a Getaway®, Gray inspires people to bring the spirit of travel and happiness into everyday life.</p>",
+            "button_text": "LEARN MORE",
+            "button_url": "shopify://pages/meet-the-brand",
+            "cta_type": "button"
+          }
+        }
+      },
+      "block_order": [
+        "image_column_with_text_YwmjX4"
+      ],
+      "name": "Two Column Callout - About Gray",
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "logo_bar_Rgjx3Q": {
+      "type": "logo-bar",
+      "blocks": {
+        "logo_image_KdKadh": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify://shop_images/Mask_group_17dab272-1e3c-428c-876d-732a948f153e.jpg",
+            "link": "",
+            "block_title": "100% AUTHENTIC",
+            "block_text": "Personally photographed by Gray Malin, each image captures the timeless spirit of the world’s most iconic locations."
+          }
+        },
+        "logo_image_4j4mLj": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify://shop_images/Mask_group-1_35099556-8135-4ae9-a1f1-4479221a1d73.jpg",
+            "link": "",
+            "block_title": "HANDCRAFTED WITH CARE",
+            "block_text": "Made in the USA with premium craftsmanship and materials: fine wood, archival-grade paper, and UV-protective glass."
+          }
+        },
+        "logo_image_qKYnPx": {
+          "type": "logo_image",
+          "settings": {
+            "image": "shopify://shop_images/Mask_group-2_c2a1e7d4-aef0-4f13-b594-7643d3ac2776.jpg",
+            "link": "",
+            "block_title": "READY TO HANG",
+            "block_text": "Delivered fully assembled and ready to display, complete with nails and easy instructions. Just a hammer required."
+          }
+        }
+      },
+      "block_order": [
+        "logo_image_KdKadh",
+        "logo_image_4j4mLj",
+        "logo_image_qKYnPx"
+      ],
+      "name": "Logo list",
+      "settings": {
+        "title": "Why You’ll Love It",
+        "bg-color": ""
+      }
+    },
+    "rebuy_recent_products_iVinrC": {
+      "type": "rebuy-recent-products",
+      "settings": {}
+    },
+    "1745883365fa6fad85": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "custom_related_prolducts_rK6MCB": {
+      "type": "custom-related-prolducts",
+      "settings": {
+        "section_title": "You May Also Like",
+        "rebuy_widget_id": ""
+      }
+    },
+    "custom_images_banner_DNWKqe": {
+      "type": "custom-images-banner",
+      "name": "Images Banner - Yotpo UGC",
+      "settings": {
+        "yotpo_widget_id": "68efdba4e0e170342c09dd43"
+      }
+    },
+    "custom_text_banner_qUcfiL": {
+      "type": "custom-text-banner",
+      "disabled": true,
+      "settings": {
+        "section_text": "<p><em>\"Shipped fast and professionally. Our Aspen home is becoming an unofficial Gray Malin gallery!\"</em></p><p>-Roger F.</p>"
+      }
+    },
+    "product-tabs": {
+      "type": "product-tabs",
+      "disabled": true,
+      "settings": {}
+    },
+    "custom_liquid_7geipN": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "settings": {
+        "custom_liquid": "<script src=\"https://cdn.dashhudson.com/web/js/product-carousel-embed.js\" type=\"text/javascript\" data-name=\"dhproduct-carousel\" data-id=\"17610\" data-id-type=\"brand_id\" data-row-size=\"4\" data-gap-size=\"4\" data-mobile-row-size=\"4\" data-mobile-gap-size=\"2\" data-call-to-action=\"shop_now\"data-autoplay=\"true\"></script>",
+        "color_scheme": "",
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "the-graymalin-difference": {
+      "type": "the-graymalin-difference",
+      "blocks": {
+        "item_WhY9Lx": {
+          "type": "item",
+          "settings": {
+            "title": "<p>GRAY MALIN SIGNATURE</p>",
+            "image": "shopify://shop_images/gm-difference-01-v1.webp",
+            "show_mobile": false
+          }
+        },
+        "item_qifP86": {
+          "type": "item",
+          "settings": {
+            "title": "<p>FAST SHIPPING</p>",
+            "image": "shopify://shop_images/gm-difference-02-v1.webp",
+            "show_mobile": false
+          }
+        },
+        "item_zVFdPW": {
+          "type": "item",
+          "settings": {
+            "title": "<p>QUALITY FRAMES</p>",
+            "image": "shopify://shop_images/gm-difference-03-v1.webp",
+            "show_mobile": true
+          }
+        },
+        "item_4t6jbY": {
+          "type": "item",
+          "settings": {
+            "title": "<p>EXPERT PRINTING</p>",
+            "image": "shopify://shop_images/gm-difference-04-v1.webp",
+            "show_mobile": false
+          }
+        }
+      },
+      "block_order": [
+        "item_WhY9Lx",
+        "item_qifP86",
+        "item_zVFdPW",
+        "item_4t6jbY"
+      ],
+      "disabled": true,
+      "settings": {
+        "headline": "THE",
+        "headline2": "GRAY MALIN Difference",
+        "description": "When you order from Gray Malin, you receive a piece that stands the test of time.",
+        "footer_text": "QUESTIONS ABOUT FRAMING?",
+        "footer_link": "Visit our information page.",
+        "footer_link_url": "shopify://pages/framing"
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "disabled": true,
+      "settings": {
+        "heading": "You may also like",
+        "heading_size": "h2",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "color_scheme": "background-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "columns_mobile": "2",
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    },
+    "favorite_products_NiycMf": {
+      "type": "favorite-products",
+      "blocks": {
+        "featured_collection_PXatdD": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "display-stand",
+            "image": "shopify://shop_images/Acrylic_Stand_nvlvib_4066010b-13a8-43ce-a321-54d4e6cfd883.jpg",
+            "title": "Display Stand",
+            "link": "shopify://collections/display-stand"
+          }
+        },
+        "featured_collection_XDRX8q": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "candles-home-products",
+            "image": "shopify://shop_images/Frame_1__3.webp",
+            "title": "Candles",
+            "link": "shopify://collections/candles-home-products"
+          }
+        },
+        "featured_collection_fFLjAm": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "luggage-tags-travel-products",
+            "image": "shopify://shop_images/12.webp",
+            "title": "Travel set",
+            "link": "shopify://collections/luggage-tags-travel-products"
+          }
+        },
+        "featured_collection_dywpWy": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "umbrellas-home-products",
+            "image": "shopify://shop_images/Frame_1__4.webp",
+            "title": "Rain Umbrellas",
+            "link": "shopify://collections/umbrellas-home-products"
+          }
+        },
+        "featured_collection_Ny6WTr": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "towels-apparel-products",
+            "image": "shopify://shop_images/towel.webp",
+            "title": "Beach Towels",
+            "link": "shopify://collections/towels-apparel-products"
+          }
+        },
+        "featured_collection_fTPyGz": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "tote-bags-travel-products",
+            "image": "shopify://shop_images/Frame_5.webp",
+            "title": "Tote Bags",
+            "link": "shopify://collections/tote-bags-travel-products"
+          }
+        }
+      },
+      "block_order": [
+        "featured_collection_PXatdD",
+        "featured_collection_XDRX8q",
+        "featured_collection_fFLjAm",
+        "featured_collection_dywpWy",
+        "featured_collection_Ny6WTr",
+        "featured_collection_fTPyGz"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "Explore our <em>favorite</em> products.",
+        "heading_size": "h2",
+        "image_ratio": "portrait",
+        "columns_desktop": 4,
+        "color_scheme": "background-2",
+        "show_view_all": false,
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "custom_liquid_7ixYV8": {
+      "type": "custom-liquid",
+      "name": "Custom Liquid - Yotpo Reviews",
+      "settings": {
+        "custom_liquid": "<div class=\"yotpo-widget-instance\" data-yotpo-instance-id=\"1229725\"></div>",
+        "color_scheme": "",
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "1734712476f5bf2a33": {
+      "type": "apps",
+      "blocks": {
+        "yotpo_product_reviews_reviews_PxtUKz": {
+          "type": "shopify://apps/yotpo-product-reviews/blocks/reviews/eb7dfd7d-db44-4334-bc49-c893b51b36cf",
+          "settings": {
+            "product": "{{product}}"
+          }
+        }
+      },
+      "block_order": [
+        "yotpo_product_reviews_reviews_PxtUKz"
+      ],
+      "disabled": true,
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "17458809097d39dc0f": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "blockquote_dHMRJb",
+    "two_column_callout_at8aXQ",
+    "logo_bar_Rgjx3Q",
+    "rebuy_recent_products_iVinrC",
+    "1745883365fa6fad85",
+    "custom_related_prolducts_rK6MCB",
+    "custom_images_banner_DNWKqe",
+    "custom_text_banner_qUcfiL",
+    "product-tabs",
+    "custom_liquid_7geipN",
+    "the-graymalin-difference",
+    "related-products",
+    "favorite_products_NiycMf",
+    "custom_liquid_7ixYV8",
+    "1734712476f5bf2a33",
+    "17458809097d39dc0f"
+  ]
+}

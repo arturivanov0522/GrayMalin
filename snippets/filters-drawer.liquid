@@ -1,29 +1,6 @@
 <facet-filters-form class="facets facets-pill medium-hide large-up-hide">
   <form id="FacetFiltersPillsForm" class="facets__form FacetFiltersPillsForm">
     <div class="active-facets active-facets-desktop">
-      {% comment %}
-        Temporarily active filter pills
-      {% endcomment %}
-      {% comment %} {%- for filter in results.filters -%}
-        {%- for value in filter.active_values -%}
-          <facet-remove>
-            <a href="{{ value.url_to_remove }}" class="active-facets__button active-facets__button--light">
-              <span class="active-facets__button-inner button button--tertiary">
-                <span class="active-facets__value">
-                  {%- assign label_split = value.label | split: '|' -%}
-                  {{- label_split[0] -}}
-                </span>
-                <svg width="11" height="10" viewBox="0 0 11 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M1.18164 9.30469C1.0957 9.22266 1.03906 9.125 1.01172 9.01172C0.984375 8.89844 0.984375 8.78516 1.01172 8.67188C1.04297 8.55859 1.09961 8.46289 1.18164 8.38477L4.7793 4.77539L1.18164 1.17188C1.09961 1.09375 1.04492 0.998047 1.01758 0.884766C0.990234 0.771484 0.990234 0.658203 1.01758 0.544922C1.04492 0.431641 1.09961 0.333984 1.18164 0.251953C1.26758 0.166016 1.36719 0.109375 1.48047 0.0820312C1.59375 0.0546875 1.70703 0.0546875 1.82031 0.0820312C1.93359 0.109375 2.03125 0.164062 2.11328 0.246094L5.7168 3.84961L9.31445 0.246094C9.39648 0.160156 9.49414 0.105469 9.60742 0.0820312C9.7207 0.0546875 9.83203 0.0546875 9.94141 0.0820312C10.0547 0.109375 10.1562 0.166016 10.2461 0.251953C10.3281 0.333984 10.3828 0.431641 10.4102 0.544922C10.4414 0.658203 10.4414 0.771484 10.4102 0.884766C10.3828 0.994141 10.3281 1.0918 10.2461 1.17773L6.64844 4.77539L10.2461 8.37891C10.3281 8.46484 10.3828 8.56445 10.4102 8.67773C10.4375 8.78711 10.4375 8.89844 10.4102 9.01172C10.3828 9.125 10.3281 9.22266 10.2461 9.30469C10.1602 9.39062 10.0605 9.44727 9.94727 9.47461C9.83398 9.50195 9.7207 9.50195 9.60742 9.47461C9.49414 9.44727 9.39648 9.39258 9.31445 9.31055L5.7168 5.70703L2.11328 9.31055C2.03125 9.39258 1.93359 9.44727 1.82031 9.47461C1.71094 9.50195 1.59766 9.50195 1.48047 9.47461C1.36719 9.44727 1.26758 9.39062 1.18164 9.30469Z" fill="#2E5C7C"/>
-                </svg>
-
-                <span class="visually-hidden">{{ 'products.facets.clear_filter' | t }}</span>
-              </span>
-            </a>
-          </facet-remove>
-        {%- endfor -%}
-      {%- endfor -%} {% endcomment %}
-
       <facet-remove class="active-facets__button-wrapper active-list-js active" style="display:none;">
         <a href="{{ results.url }}" class="active-facets__button active-facets__button--light">
           <span class="active-facets__button-inner button button--tertiary">
@@ -37,178 +14,170 @@
   </form>
 </facet-filters-form>
 
-
 <div class="mobile-facets__main has-submenu gradient">
   <div class="gm-facets-heading">Filter & Sort</div>
-  {% comment %} CUSTOM MENU HERE {% endcomment %}
-  {% if settings.filter_menu_text != blank and settings.filter_menu_items.links.size > 0 %}
-    <details
-      id="Details-Mobile-{{ forloop.index }}-{{ section.id }}"
-      class="filter-menu mobile-facets__details js-filter"
-      data-index="mobile-{{ forloop.index }}"
-      {% if applied_curr_group == true %}
-        open
-      {% endif %}
-    >
-      <summary class="mobile-facets__summary focus-inset">
-        <div>
-          <span>{{ settings.filter_menu_text }}</span>
-          <span class="mobile-facets__arrow no-js-hidden">{% render 'icon-arrow' %}</span>
-          <noscript>{% render 'icon-caret' %}</noscript>
-        </div>
-      </summary>
-      <div id="FacetMobile-{{ forloop.index }}-{{ section.id }}" class="mobile-facets__submenu gradient">
-        <ul class="list-unstyled mb filter-links-ul" role="list">
-          {%- for m_item in settings.filter_menu_items.links -%}
-            <li class="facets__label js-facets__label mobile-facets__label">
-              <a id="" href="{{ m_item.url }}" class="mega-menu__link link">
-                {{ m_item.title }}
-              </a>
-            </li>
-          {%- endfor -%}
-        </ul>
-      </div>
-    </details>
-  {% endif %}
-
-  {% if settings.filter_menu_text_2 != blank and settings.filter_menu_items_2.links.size > 0 %}
-    <details
-      id="Details-Mobile-{{ forloop.index }}-{{ section.id }}"
-      class="filter-menu mobile-facets__details js-filter"
-      data-index="mobile-{{ forloop.index }}"
-      {% if applied_curr_group == true %}
-        open
-      {% endif %}
-    >
-      <summary class="mobile-facets__summary focus-inset">
-        <div>
-          <span>{{ settings.filter_menu_text_2 }}</span>
-          <span class="mobile-facets__arrow no-js-hidden">{% render 'icon-arrow' %}</span>
-          <noscript>{% render 'icon-caret' %}</noscript>
-        </div>
-      </summary>
-      <div id="FacetMobile-{{ forloop.index }}-{{ section.id }}" class="mobile-facets__submenu gradient">
-        <ul class="list-unstyled mb filter-links-ul" role="list">
-          {%- for m_item in settings.filter_menu_items_2.links -%}
-            <li class="facets__label js-facets__label mobile-facets__label">
-              <a id="" href="{{ m_item.url }}" class="mega-menu__link link">
-                {{ m_item.title }}
-              </a>
-            </li>
-          {%- endfor -%}
-        </ul>
-      </div>
-    </details>
-  {% endif %}
 
   {%- if enable_filtering -%}
+    <facet-filters-form class="facets facet-filters-form">
+      <form id="FacetFiltersFormMobile">
+        {%- comment -%} Sort category {%- endcomment -%}
+        {% render 'sort-category' %}
 
-    {% comment %} Disabling Search & Discover filters for now {% endcomment %}
-    {% comment %}
-    {%- for filter in results.filters -%}
-      {% liquid
-        case filter.presentation
-          when 'swatch'
-            assign has_visual_display = true
-            assign visual_layout_class = 'facets-layout-grid facets-layout-grid--' | append: filter.presentation
-          else
-            assign has_visual_display = false
-            assign visual_layout_class = 'facets-layout-list'
-        endcase
-      %}
+        {%- comment -%}
+          Render each filter from S&D as its own section
+        {%- endcomment -%}
+        {%- for filter in results.filters -%}
+          {%- if filter.type == 'list' -%}
+            {%- liquid
+              assign has_active = false
+              for value in filter.values
+                if value.active
+                  assign has_active = true
+                  break
+                endif
+              endfor
 
-      {% case filter.type %}
-        {% when 'boolean', 'list' %}
-          {%- liquid
-            assign applied_curr_group = false
+              # Detect filter type from label
+              assign filter_label_lower = filter.label | downcase
+              assign is_color_filter = false
+              assign is_format_filter = false
+              assign is_destination_filter = false
+              assign filter_type = ''
 
-            for val in filter.values
-              if val.active
-                assign applied_curr_group = true
+              if filter_label_lower contains 'color'
+                assign is_color_filter = true
+                assign filter_type = 'color'
+              elsif filter_label_lower contains 'format'
+                assign is_format_filter = true
+                assign filter_type = 'format'
+              elsif filter_label_lower contains 'destination'
+                assign is_destination_filter = true
+                assign filter_type = 'destinations'
               endif
-            endfor
-          -%}
-          <details
-            id="Details-Mobile-{{ forloop.index }}-{{ section.id }}"
-            class="mobile-facets__details js-filter"
-            data-index="mobile-{{ forloop.index }}"
-            {% if applied_curr_group == true %}
-              open
-            {% endif %}
-          >
-            <summary class="mobile-facets__summary focus-inset">
-              <div>
-                <span>{{ filter.label | escape }}</span>
-                <span class="mobile-facets__arrow no-js-hidden">{% render 'icon-arrow' %}</span>
-                <noscript>{% render 'icon-caret' %}</noscript>
-              </div>
-            </summary>
-            <div
-              id="FacetMobile-{{ forloop.index }}-{{ section.id }}"
-              class="mobile-facets__submenu gradient"
+            -%}
+
+            <details
+              class="mobile-facets__details js-filter"
+              data-filter-param="{{ filter.param_name }}"
+              data-filter-type="{{ filter_type }}"
+              data-index="mobile-{{ forloop.index }}"
+              {% if has_active %}
+                open
+              {% endif %}
             >
-              {% unless filter_type == 'drawer' %}
-                <button
-                  class="mobile-facets__close-button link link--text focus-inset"
-                  aria-expanded="true"
-                  type="button"
-                >
-                  {% render 'icon-arrow' %}
+              <summary class="mobile-facets__summary focus-inset">
+                <div>
                   <span>{{ filter.label | escape }}</span>
-                  {%- if filter.operator == 'AND' -%}
-                    <span class="facets__and-helptext">
-                      {{ 'products.facets.filter_and_operator_subtitle' | t }}
-                    </span>
-                  {%- endif -%}
-                </button>
-              {% endunless %}
-              <ul class="{{ visual_layout_class }} mobile-facets__list list-unstyled" role="list">
-                {%- liquid
-                  assign sorted_values = filter.values
-                  # Keep the selected values grouped together when operator is AND
-                  if filter.operator == 'AND'
-                    assign active_filter_values = filter.values | where: 'active', true
-                    assign inactive_filter_values = filter.values | where: 'active', false
-                    assign sorted_values = active_filter_values | concat: inactive_filter_values
-                  endif
-                -%}
-                {%- for value in sorted_values -%}
-                  {% liquid
-                    assign is_disabled = false
-                    if value.count == 0 and value.active == false
-                      assign is_disabled = true
-                    endif
-                  %}
+                  <span class="mobile-facets__arrow no-js-hidden">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="7" viewBox="0 0 13 7" fill="none">
+                      <path d="M0.5 6.19857L6.5 0.865234L12.5 6.19857" stroke="#3E4856" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                </div>
+              </summary>
 
-                  <li class="mobile-facets__item list-menu__item">
-                    <label
-                      for="Filter-{{ filter.param_name | escape }}-mobile-{{ forloop.index }}"
-                      class="facets__label js-facets__label mobile-facets__label{% if is_disabled %} mobile-facets__label--disabled disabled{% endif %}{% if has_visual_display %} visual-display-parent visual-display-parent--{{ filter.presentation }}{% endif %}{% if value.active %} active{% endif %}"
-                    >
-                      <input
-                        class="mobile-facets__checkbox"
-                        type="checkbox"
-                        name="{{ value.param_name }}"
-                        value="{{ value.value }}"
-                        id="Filter-{{ filter.param_name | escape }}-mobile-{{ forloop.index }}"
-                        {% if value.active %}
-                          checked
-                        {% endif %}
-                        {% if is_disabled %}
-                          disabled
-                        {% endif %}
+              <div class="mobile-facets__submenu gradient">
+                {%- if is_destination_filter -%}
+                  <div class="gm-filter-search-container">
+                    <input type="text" placeholder="Search a destination" class="gm-filter-search-input">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M0.570312 5.7793C0.570312 5.02734 0.711589 4.32324 0.994141 3.66699C1.27669 3.00618 1.66862 2.42513 2.16992 1.92383C2.67122 1.42253 3.25 1.0306 3.90625 0.748047C4.56706 0.465495 5.27344 0.324219 6.02539 0.324219C6.77734 0.324219 7.48145 0.465495 8.1377 0.748047C8.7985 1.0306 9.37956 1.42253 9.88086 1.92383C10.3822 2.42513 10.7741 3.00618 11.0566 3.66699C11.3392 4.32324 11.4805 5.02734 11.4805 5.7793C11.4805 6.40365 11.3802 6.99609 11.1797 7.55664C10.9837 8.11719 10.7103 8.62533 10.3594 9.08105L13.7021 12.4443C13.7751 12.5173 13.8298 12.6016 13.8662 12.6973C13.9072 12.793 13.9277 12.8955 13.9277 13.0049C13.9277 13.1553 13.8936 13.292 13.8252 13.415C13.7614 13.5381 13.6702 13.6338 13.5518 13.7021C13.4333 13.7751 13.2965 13.8115 13.1416 13.8115C13.0322 13.8115 12.9274 13.791 12.8271 13.75C12.7314 13.7135 12.6426 13.6566 12.5605 13.5791L9.19727 10.209C8.75065 10.528 8.25846 10.7786 7.7207 10.9609C7.18294 11.1432 6.61784 11.2344 6.02539 11.2344C5.27344 11.2344 4.56706 11.0931 3.90625 10.8105C3.25 10.528 2.67122 10.1361 2.16992 9.63477C1.66862 9.13346 1.27669 8.55469 0.994141 7.89844C0.711589 7.23763 0.570312 6.53125 0.570312 5.7793ZM1.73926 5.7793C1.73926 6.37174 1.84863 6.92773 2.06738 7.44727C2.29069 7.96224 2.59831 8.41569 2.99023 8.80762C3.38672 9.19954 3.84245 9.50716 4.35742 9.73047C4.87695 9.95378 5.43294 10.0654 6.02539 10.0654C6.61784 10.0654 7.17155 9.95378 7.68652 9.73047C8.20605 9.50716 8.66178 9.19954 9.05371 8.80762C9.44564 8.41569 9.75326 7.96224 9.97656 7.44727C10.1999 6.92773 10.3115 6.37174 10.3115 5.7793C10.3115 5.18685 10.1999 4.63314 9.97656 4.11816C9.75326 3.59863 9.44564 3.1429 9.05371 2.75098C8.66178 2.35449 8.20605 2.04688 7.68652 1.82812C7.17155 1.60482 6.61784 1.49316 6.02539 1.49316C5.43294 1.49316 4.87695 1.60482 4.35742 1.82812C3.84245 2.04688 3.38672 2.35449 2.99023 2.75098C2.59831 3.1429 2.29069 3.59863 2.06738 4.11816C1.84863 4.63314 1.73926 5.18685 1.73926 5.7793Z" fill="#3E4856"/>
+                    </svg>
+                  </div>
+                {%- endif -%}
+
+                <ul
+                  class="mobile-facets__list list-unstyled mb"
+                  role="list"
+                >
+                  {%- for value in filter.values -%}
+                    {%- liquid
+                      assign is_disabled = false
+                      if value.count == 0 and value.active == false
+                        assign is_disabled = true
+                      endif
+
+                      # Get lowercase version for comparison
+                      assign value_label_lower = value.label | downcase
+                      assign value_label_handle = value.label | handleize
+                    -%}
+
+                    <li class="mobile-facets__item list-menu__item">
+                      <label
+                        for="Filter-{{ filter.param_name | handleize }}-{{ forloop.index }}"
+                        class="facets__label js-facets__label mobile-facets__label{% if is_color_filter or is_format_filter %} filter-rect-item{% endif %}{% if is_disabled %} mobile-facets__label--disabled disabled{% endif %}{% if value.active %} active{% endif %}"
                       >
+                        {%- if is_color_filter -%}
+                          {%- comment -%}Color swatch before checkbox{%- endcomment -%}
+                          <span class="cb-swatches-container">
+                            <span class="cb-swatch-item no {{ value_label_handle }}-frame"></span>
+                          </span>
+                        {%- elsif is_format_filter -%}
+                          {%- comment -%}Format icon before checkbox{%- endcomment -%}
+                          <div class="gm-filter-format-type">
+                            {%- if value_label_lower contains 'vertical' -%}
+                              <svg
+                                width="12"
+                                height="16"
+                                viewBox="0 0 12 16"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                              >
+                                <rect width="12" height="16" fill="#D9D9D9"/>
+                              </svg>
+                            {%- elsif value_label_lower contains 'horizontal' -%}
+                              <svg
+                                width="20"
+                                height="16"
+                                viewBox="0 0 20 16"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                              >
+                                <rect width="20" height="16" fill="#D9D9D9"/>
+                              </svg>
+                            {%- elsif value_label_lower contains 'diptych' -%}
+                              <svg
+                                width="20"
+                                height="16"
+                                viewBox="0 0 20 16"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                              >
+                                <rect width="9" height="16" fill="#D9D9D9"/>
+                                <rect x="11" width="9" height="16" fill="#D9D9D9"/>
+                              </svg>
+                            {%- elsif value_label_lower contains 'triptych' -%}
+                              <svg
+                                width="20"
+                                height="16"
+                                viewBox="0 0 20 16"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                              >
+                                <rect width="5.5" height="16" fill="#D9D9D9"/>
+                                <rect x="7.25" width="5.5" height="16" fill="#D9D9D9"/>
+                                <rect x="14.5" width="5.5" height="16" fill="#D9D9D9"/>
+                              </svg>
+                            {%- endif -%}
+                          </div>
+                        {%- endif -%}
 
-                      {% if has_visual_display %}
-                        <div class="facets__visual-display-wrapper">
-                          {% render 'visual-display',
-                            type: value.display.type,
-                            value: value.display.value,
-                            presentation: filter.presentation
-                          %}
-                        </div>
-                      {% else %}
+                        <input
+                          class="mobile-facets__checkbox"
+                          type="checkbox"
+                          name="{{ value.param_name }}"
+                          value="{{ value.value }}"
+                          id="Filter-{{ filter.param_name | handleize }}-{{ forloop.index }}"
+                          {% if value.active %}
+                            checked
+                          {% endif %}
+                          {% if is_disabled %}
+                            disabled
+                          {% endif %}
+                        >
+
                         <span class="mobile-facets__highlight"></span>
+
                         <svg width="13" height="14" viewBox="0 0 13 14" fill="none" xmlns="http://www.w3.org/2000/svg">
                           <path d="M2.48535 13.4561C1.74707 13.4561 1.1888 13.2669 0.810547 12.8887C0.432292 12.515 0.243164 11.9635 0.243164 11.2344V2.91504C0.243164 2.18132 0.432292 1.6276 0.810547 1.25391C1.1888 0.880208 1.74707 0.693359 2.48535 0.693359H10.7637C11.502 0.693359 12.0602 0.880208 12.4385 1.25391C12.8167 1.6276 13.0059 2.18132 13.0059 2.91504V11.2344C13.0059 11.9635 12.8167 12.515 12.4385 12.8887C12.0602 13.2669 11.502 13.4561 10.7637 13.4561H2.48535ZM2.56738 12.1094H10.6816C10.9961 12.1094 11.2376 12.0273 11.4062 11.8633C11.5749 11.6992 11.6592 11.4508 11.6592 11.1182V3.02441C11.6592 2.69629 11.5749 2.4502 11.4062 2.28613C11.2376 2.12207 10.9961 2.04004 10.6816 2.04004H2.56738C2.24837 2.04004 2.00456 2.12207 1.83594 2.28613C1.67188 2.4502 1.58984 2.69629 1.58984 3.02441V11.1182C1.58984 11.4508 1.67188 11.6992 1.83594 11.8633C2.00456 12.0273 2.24837 12.1094 2.56738 12.1094Z" fill="#2E5C7C"/>
                         </svg>
@@ -224,73 +193,34 @@
                         >
                           <path d="M1.5 3.5L2.83333 4.75L4.16667 6L9.5 1" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
                         </svg>
-                      {% endif %}
 
-                      <span class="facet-checkbox__text" aria-hidden="true">
-                        {{- value.label | escape }} ({{ value.count }})</span
-                      >
-                      <span class="visually-hidden">
-                        {{- value.label | escape }} (
-                        {%- if value.count == '1' -%}
-                          {{- 'products.facets.product_count_simple.one' | t: count: value.count -}}
-                        {%- else -%}
-                          {{- 'products.facets.product_count_simple.other' | t: count: value.count -}}
-                        {%- endif -%}
-                        )</span
-                      >
-                    </label>
-                  </li>
-                {%- endfor -%}
-              </ul>
-            </div>
-          </details>
-      {% endcase %}
-    {%- endfor -%}
-    {% endcomment %}
-
-    <facet-filters-form class="facets facet-filters-form">
-      <form
-        id="FacetFiltersFormMobile"        
-      >    
-        {% comment %} Custom filter categories form Theme Settings {% endcomment %}
-        {% render 'sort-category' %}
-        {% render 'filter-category' source: source, filter_label: section.settings.filter_1_label, filters: section.settings.filter_1_filters, filter_type : "theme", index: 1 %}
-        {% render 'filter-category' source: source, filter_label: section.settings.filter_3_label, filters: section.settings.filter_3_filters, filter_type : "format", index: 2 %}
-        {% render 'filter-category' source: source, filter_label: section.settings.filter_2_label, filters: section.settings.filter_2_filters, filter_type : "color", index: 3 %}
-        {% render 'filter-category' source: source, filter_label: section.settings.filter_4_label, filters: section.settings.filter_4_filters, filter_type : "destinations", index: 4 %}
+                        <span class="facet-checkbox__text" aria-hidden="true">{{ value.label | escape }}</span>
+                      </label>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              </div>
+            </details>
+          {%- endif -%}
+        {%- endfor -%}
 
         <div class="mobile-facets__footer js-mobile-facets__footer fixed-button-footer">
           <facet-remove class="mobile-facets__clear-wrapper clear-all-filters">
-            <a href="{{ results.url }}" class="mobile-facets__clear underlined-link">
-              Remove filters
-            </a>
+            <a href="{{ results.url }}" class="mobile-facets__clear underlined-link">Remove filters</a>
           </facet-remove>
-      
-          <button
-            class="no-js-hidden button button--primary apply-button"
-            type="submit"
-          >
+
+          <button class="no-js-hidden button button--primary apply-button" type="submit">
             <span>{{ 'products.facets.apply' | t }}</span>
-            {% comment %} Product count withing the drawer button | Temp hide {% endcomment %}
-            {% comment %} 
-              {%- if collection.products_count -%}
-                <span class="mobile-drawer-filter-result-count">({{ collection.products_count }})</span>
-              {%- endif -%} 
-             {% endcomment %}
           </button>
-      
-          <noscript
-            ><button class="button button--outline button--blue">{{ 'products.facets.apply' | t }}</button></noscript
-          >
+
+          <noscript>
+            <button class="button button--outline button--blue">{{ 'products.facets.apply' | t }}</button>
+          </noscript>
         </div>
       </form>
     </facet-filters-form>
-  {%- endif -%}  
+  {%- endif -%}
 </div>
-
-{% if results.current_vendor or results.current_type %}
-  <input type="hidden" name="q" value="{{ results.current_vendor }}{{ results.current_type }}">
-{% endif %}
 
 {%- if results.terms -%}
   <input type="hidden" name="q" value="{{ results.terms | escape }}">
