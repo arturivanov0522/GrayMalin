@@ -1,12 +1,39 @@
 {{ 'component-image-with-text.css' | asset_url | stylesheet_tag }}
 
 {%- style -%}
+  .image-with-text__media--placeholder:after {
+    background: none;
+  }
+
   .cb-two-column-callout-slider.hide-pag-buttons .flickity-page-dots {
     display: none;
   }
   .section-{{ section.id }}-padding {
     padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
     padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  .callout-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+  }
+
+  .callout-media img,
+  .callout-media video,
+  .callout-media svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .callout-media iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
   }
 
   .section-{{ section.id }}-padding .callout-list {
@@ -19,7 +46,7 @@
       padding-top: {{ section.settings.padding_top }}px;
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
-  } 
+  }
 {%- endstyle -%}
 
 {%- liquid
@@ -39,13 +66,71 @@
             <div class="image-with-text image-with-text--no-overlap isolate{% if settings.text_boxes_border_thickness > 0 and settings.text_boxes_border_opacity > 0 and settings.media_border_thickness > 0 and settings.media_border_opacity > 0 %} collapse-borders{% endif %}{% unless settings.media_border_thickness > 0 and settings.text_boxes_shadow_opacity == 0 and settings.text_boxes_border_thickness == 0 or settings.text_boxes_border_opacity == 0 %} collapse-corners{% endunless %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
               <div class="image-with-text__grid grid grid--gapless grid--1-col grid--3-col-tablet{% if block.settings.picture_alignment %} image-with-text__grid--reverse{% endif %}">
                 <div class="image-with-text__media-item image-with-text__media-item--large image-with-text__media-item--middle grid__item">
+                  {%- liquid
+                    assign block_video = block.settings.video
+                    assign block_video_url = block.settings.video_url
+                    assign enable_loop = block.settings.enable_video_looping
+                    assign has_uploaded_video = false
+                    if block_video != blank
+                      assign has_uploaded_video = true
+                    endif
+                    assign has_external_video = false
+                    if block_video_url != blank
+                      assign has_external_video = true
+                    endif
+                    assign has_video = false
+                    if has_uploaded_video or has_external_video
+                      assign has_video = true
+                    endif
+                    assign has_image = false
+                    if block.settings.image != blank
+                      assign has_image = true
+                    endif
+                    assign media_title = block.settings.header | strip_html | default: block.settings.eyebrow | strip_html | default: 'Video'
+                  -%}
                   <div
-                    class="image-with-text__media image-with-text__media--adapt global-media-settings{% unless remove_color_classes %} gradient color-background-1{% else %} background-transparent{% endunless %}{% if image != blank %} media{% else %} image-with-text__media--placeholder placeholder{% endif %}"
-                    {% if block.settings.image != blank %}
-                      style="padding-bottom: 100%;"
-                    {% endif %}
+                    class="image-with-text__media image-with-text__media--adapt callout-media global-media-settings{% unless remove_color_classes %} gradient color-background-1{% else %} background-transparent{% endunless %}{% if has_video or has_image %} media{% else %} image-with-text__media--placeholder placeholder{% endif %}"
                   >
-                    {%- if block.settings.image != blank -%}
+                    {%- if has_video -%}
+                      {%- if has_uploaded_video -%}
+                        {{
+                          block_video
+                          | video_tag:
+                            autoplay: true,
+                            loop: enable_loop,
+                            controls: false,
+                            muted: true,
+                            playsinline: true,
+                            class: 'callout-video'
+                        }}
+                      {%- else -%}
+                        {%- liquid
+                          assign video_id = block_video_url.id
+                          assign loop_params = ''
+                          if enable_loop
+                            if block_video_url.type == 'youtube'
+                              assign loop_params = '&loop=1&playlist=' | append: video_id
+                            else
+                              assign loop_params = '&loop=1'
+                            endif
+                          endif
+                          assign src = ''
+                          if block_video_url.type == 'youtube'
+                            assign src = 'https://www.youtube.com/embed/' | append: video_id | append: '?autoplay=1&mute=1&playsinline=1' | append: loop_params
+                          else
+                            assign src = 'https://player.vimeo.com/video/' | append: video_id | append: '?autoplay=1&muted=1&playsinline=1' | append: loop_params
+                          endif
+                        -%}
+                        <iframe
+                          class="callout-video-embed"
+                          src="{{ src }}"
+                          allow="autoplay; encrypted-media; picture-in-picture"
+                          allowfullscreen
+                          title="{{ media_title | escape }}"
+                          frameborder="0"
+                        ></iframe>
+                      {%- endif -%}
+                    {%- elsif has_image -%}
                       {%- assign widths = '165, 360, 535, 750, 1070, 1500' -%}
                       {%- capture sizes -%}
                                 (min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | divided_by: 2 }}px,
@@ -102,7 +187,7 @@
 
                     {%- if block.settings.button_text != blank -%}
                       <div class="button-container">
-                        {%- if block.settings.cta_type == 'button' -%}                          
+                        {%- if block.settings.cta_type == 'button' -%}
                           <a
                             {% if block.settings.button_url == blank %}
                               role="link" aria-disabled="true"
@@ -128,7 +213,6 @@
                         {%- endif -%}
                       </div>
                     {%- endif -%}
-
                   </div>
                 </div>
               </div>

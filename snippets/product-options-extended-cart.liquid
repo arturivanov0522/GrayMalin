@@ -5,7 +5,6 @@
   - product: {Object} product object.
   - option: {Object} current product_option object.
   - block: {Object} block object.
-
 {% endcomment %}
 {%- liquid
   assign variants_available_arr = product.variants | map: 'available'
@@ -27,7 +26,7 @@
 
   assign po_option1 = first_variant.option1 | downcase
   assign po_option2 = first_variant.option2 | downcase
-  assign po_option3 = first_variant.option3 | downcase  
+  assign po_option3 = first_variant.option3 | downcase
   if po_option1 contains 'print only' or po_option2 contains 'print only' or po_option3 contains 'print only'
     assign is_printonly = true
   endif
@@ -68,7 +67,7 @@
   elsif option.selected_value contains '30" x 45"' or option.selected_value contains 'X-Large'
     assign size_tip = 'size-x-large'
   elsif option.selected_value contains '24" x 36"' or option.selected_value contains '32" x 48"' or option.selected_value contains 'Large'
-    assign size_tip = 'size-large'    
+    assign size_tip = 'size-large'
   elsif option.selected_value contains '36" x 54"' or option.selected_value contains 'Oversized'
     assign size_tip = 'size-oversized'
   endif
@@ -103,12 +102,12 @@
     D2C and B2B customer logic
   endcomment
   assign is_d2c_customer = true
-  if customer and customer.tags contains 'wholesale'
+  if customer and customer.b2b? == true
     assign is_d2c_customer = false
   endif
 
   assign hide_mini_from_d2c = false
-  if product.metafields.custom.hide_mini_variants_from_d2c
+  if shop.metafields.custom.d2c_hide_minis == true
     assign hide_mini_from_d2c = true
   endif
 
@@ -191,11 +190,20 @@
 {% endcapture %}
 
 {% if option_downcased == 'print size' %}
-  <div class="custom-select-dropdown" role="button" tabindex="0" aria-expanded="false" aria-controls="product-select-{{ option_downcased | handleize }}">
-  {{ select_trigger }}
+  <div
+    class="custom-select-dropdown"
+    role="button"
+    tabindex="0"
+    aria-expanded="false"
+    aria-controls="product-select-{{ option_downcased | handleize }}"
+  >
+    {{ select_trigger }}
 {% endif %}
 
-<div id="product-select-{{ option_downcased | handleize }}" class="product-form-flex {% if option_downcased == 'framing' or option_downcased == 'frame color' %}framing{% endif %}">
+<div
+  id="product-select-{{ option_downcased | handleize }}"
+  class="product-form-flex {% if option_downcased == 'framing' or option_downcased == 'frame color' %}framing{% endif %}"
+>
   {% if option_downcased == 'print size' %}
     <div class="open-show">
       {{ select_trigger }}
@@ -239,13 +247,13 @@
           when 'Mini (x3)'
             assign size_value = '10" x 13.5" (x3)'
             assign size_value_print = '10" x 13.5" (x3)'
-          when '11.5" x 17"' or 'Small'
+          when '11.5" x 17"', 'Small'
             assign size_value = '15.5" x 21"'
             assign size_value_print = '14.5” x 20”'
-          when '11.5" x 17" (x2)' or 'Small (x2)'
+          when '11.5" x 17" (x2)', 'Small (x2)'
             assign size_value = '15.5" x 21" (x2)'
             assign size_value_print = '14.5” x 20" (x2)'
-          when '11.5" x 17" (x3)' or 'Small (x3)'
+          when '11.5" x 17" (x3)', 'Small (x3)'
             assign size_value = '15.5" x 21" (x3)'
             assign size_value_print = '14.5” x 20" (x3)'
           when '12" x 15.2"'
@@ -260,13 +268,13 @@
           when '13" x 19.5" (x3)'
             assign size_value = '21.5" x 28" (x3)'
             assign size_value = '16” x 22.5” (x3)'
-          when '18" x 27"' or 'Medium'
+          when '18" x 27"', 'Medium'
             assign size_value = '22" X 31"'
             assign size_value_print = '21” x 30”'
-          when '18" x 27" (x2)' or 'Medium (x2)'
+          when '18" x 27" (x2)', 'Medium (x2)'
             assign size_value = '22" x 31" (x2)'
             assign size_value_print = '21” x 30” (x2)'
-          when '18" x 27" (x3)' or 'Medium (x3)'
+          when '18" x 27" (x3)', 'Medium (x3)'
             assign size_value = '22” x 31” (x3)'
             assign size_value = '21” x 30” (x3)'
           when '20" x 30"'
@@ -278,22 +286,22 @@
           when '20" x 30" (x3)'
             assign size_value = '30.75" x 40.75" (x3)'
             assign size_value_print = '24” x 34” (x3)'
-          when '24" x 36"' or 'Large'
+          when '24" x 36"', 'Large'
             assign size_value = '29.5" x 41.5"'
             assign size_value_print = '28.5” x 40.5”'
-          when '24" x 36" (x2)' or 'Large (x2)'
+          when '24" x 36" (x2)', 'Large (x2)'
             assign size_value = '29.5" x 41.5" (x2)'
             assign size_value_print = '28.5” x 40.5” (x2)'
-          when '24" x 36" (x3)' or 'Large (x3)'
+          when '24" x 36" (x3)', 'Large (x3)'
             assign size_value = '29.5" x 41.5" (x3)'
             assign size_value_print = '28.5” x 40.5” (x3)'
-          when '30" x 45"' or 'X-Large'
+          when '30" x 45"', 'X-Large'
             assign size_value = '36" x 51"'
             assign size_value_print = '34.5”x 49.5”'
-          when '30" x 45" (x2)' or 'X-Large (x2)' or 'X-Large(x2)'
+          when '30" x 45" (x2)', 'X-Large (x2)', 'X-Large(x2)'
             assign size_value = '36" x 51" (x2)'
             assign size_value_print = '34.5”x 49.5” (x2)'
-          when '30" x 45" (x3)' or 'X-Large (x3)'
+          when '30" x 45" (x3)', 'X-Large (x3)'
             assign size_value = '36" x 51" (x3)'
             assign size_value_print = '34.5”x 49.5” (x3)'
           when '32" x 48"'
@@ -305,13 +313,13 @@
           when '32" x 48" (x3)'
             assign size_value = '42" x 58.5" (x3)'
             assign size_value_print = '36” x 52” (x3)'
-          when '36" x 54"' or 'Oversized'
+          when '36" x 54"', 'Oversized'
             assign size_value = '43" x 61"'
             assign size_value_print = '40” x 58”'
-          when '36" x 54" (x2)' or 'Oversized (x2)'
+          when '36" x 54" (x2)', 'Oversized (x2)'
             assign size_value = '43" x 61" (x2)'
             assign size_value_print = '40” x 58” (x2)'
-          when '36" x 54" (x3)' or 'Oversized (x3)'
+          when '36" x 54" (x3)', 'Oversized (x3)'
             assign size_value = '43" x 61" (x3)'
             assign size_value_print = '40” x 58” (x3)'
           when '42" x 63"'
@@ -326,10 +334,10 @@
           when '48" x 72" (x3)'
             assign size_value = '42" x 58.5" (x3)'
             assign size_value_print = '42" x 58.5" (x3)'
-          when '10" x 13.5"' or 'Mini'
+          when '10" x 13.5"', 'Mini'
             assign size_value = '10" x 13.5"'
             assign size_value_print = '10" x 13.5"'
-        endcase        
+        endcase
 
         comment
           PRIVATE_FRAMED_DIMENSIONS
@@ -425,7 +433,7 @@
           assign size_title = 'X-Large'
         elsif value contains '24" x 36"' or value contains 'Large'
           assign size_class = 'size-large'
-          assign size_title = 'Large'        
+          assign size_title = 'Large'
         elsif value contains '36" x 54"' or value contains 'Oversized'
           assign size_class = 'size-oversized'
           assign size_title = 'Oversized'
@@ -486,23 +494,23 @@
           endif
 
           if settings.enable_frame_default_selected
-            if product.selected_variant == nil
+            if product.selected_variant == null
               if variant.option1 == option_val1 and variant.option2 == 'White'
                 assign current_variant_current_option = variant
                 break
-              endif 
-            else 
+              endif
+            else
               if variant.option1 == option_val1 and variant.option2 == option_val2 and variant.option3 == option_val3
                 assign current_variant_current_option = variant
                 break
-              endif          
+              endif
             endif
-          else 
+          else
             if variant.option1 == option_val1 and variant.option2 == option_val2 and variant.option3 == option_val3
               assign current_variant_current_option = variant
               break
             endif
-          endif 
+          endif
         endfor
 
         unless current_variant_current_option == false
@@ -571,7 +579,11 @@
           class="disabled"
         {% endif %}
       >
-      <label for="cart-drawer-{{ option.position }}-{{ forloop.index0 }}" class="frame-option" id="size-{{ size_title | handleize }}-trigger">
+      <label
+        for="cart-drawer-{{ option.position }}-{{ forloop.index0 }}"
+        class="frame-option"
+        id="size-{{ size_title | handleize }}-trigger"
+      >
         <div class="first-row">
           <div class="option-name">
             <div class="name">
@@ -579,15 +591,31 @@
             </div>
           </div>
           <div class="value">
-            <span class="framed-size" style="display:{% if current_variant.option1 == 'No Frame' %}none{% else %}inline{% endif %};">{{ size_value -}}</span>
-            <span class="print-size" style="display:{% if current_variant.option1 == 'No Frame' %}inline{% else %}none{% endif %};">{{ size_value_print -}}</span>
+            <span
+              class="framed-size"
+              style="display:{% if current_variant.option1 == 'No Frame' %}none{% else %}inline{% endif %};"
+            >
+              {{- size_value -}}
+            </span>
+            <span
+              class="print-size"
+              style="display:{% if current_variant.option1 == 'No Frame' %}inline{% else %}none{% endif %};"
+            >
+              {{- size_value_print -}}
+            </span>
           </div>
           <div class="option-price">
             {% unless current_variant_current_option == false %}
               {% unless glare_variant == false %}
                 <div style="display:flex;flex-direction:column;align-items:flex-end;">
-                  {% if glare_variant.compare_at_price and glare_variant.compare_at_price > glare_variant.price %}<s style="margin-bottom:10px;display:inline-block;">{{ glare_variant.compare_at_price | money_without_trailing_zeros }}</s>{% endif %}
-                  <span class="{% if glare_variant.compare_at_price and glare_variant.compare_at_price > glare_variant.price %}orange{% endif %}">{{ glare_variant.price | money }}</span>
+                  {% if glare_variant.compare_at_price and glare_variant.compare_at_price > glare_variant.price -%}
+                    <s style="margin-bottom:10px;display:inline-block;">
+                      {{- glare_variant.compare_at_price | money_without_trailing_zeros -}}
+                    </s>
+                  {%- endif %}
+                  <span class="{% if glare_variant.compare_at_price and glare_variant.compare_at_price > glare_variant.price %}orange{% endif %}">
+                    {{- glare_variant.price | money -}}
+                  </span>
                 </div>
               {% else %}
                 {{ current_variant_current_option.price | money }}
@@ -596,25 +624,26 @@
           </div>
         </div>
         {% if print_only_variant and print_only_variant.metafields.editions.editionCount %}
-        <div class="second-row">
-          <div class="edition">
+          <div class="second-row">
+            <div class="edition">
               {% if print_only_variant.metafields.editions.editionCount %}
-                {% if print_only_variant.metafields.editions.editionType == 'Second' %}                
+                {% if print_only_variant.metafields.editions.editionType == 'Second' %}
                   <span>Second Edition</span>
                 {% else %}
-                  
                   {% render 'icon-star' %}
-                  
-                  <span>First Edition of </span><span>{{ print_only_variant.metafields.editions.editionCount }}</span>                
+
+                  <span>First Edition of </span><span>{{ print_only_variant.metafields.editions.editionCount }}</span>
                 {% endif %}
-                
+
               {% else %}
-                {% if print_only_variant.metafields.editions.editionType and print_only_variant.metafields.editions.editionType == 'Second' %}
+                {% if print_only_variant.metafields.editions.editionType
+                  and print_only_variant.metafields.editions.editionType == 'Second'
+                %}
                   <span>Second Edition</span>
                 {% endif %}
               {% endif %}
+            </div>
           </div>
-        </div>
         {% endif %}
         <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
       </label>
@@ -673,10 +702,13 @@
       -%}
 
       {% assign url_mini = url | prepend: 'mini-' %}
-      
+
       {% comment %} Hide Mini option for D2C customers when metafield is toggled on {% endcomment %}
-      {% unless hide_mini_from_d2c and is_d2c_customer and value == 'Mini' %}
-        <span class="{% if settings.enable_frame_default_selected %}set-order{% endif %} js-cb-framing-swatch-container {{ value | handleize }} {% if value contains 'Anti-Glare' %}anti-glare{% endif %}" data-framing_swatch="cb-framing-{{ value }}">
+      {% unless hide_mini_from_d2c and is_d2c_customer and value contains 'Mini' %}
+        <span
+          class="{% if settings.enable_frame_default_selected %}set-order{% endif %} js-cb-framing-swatch-container {{ value | handleize }} {% if value contains 'Anti-Glare' %}anti-glare{% endif %}"
+          data-framing_swatch="cb-framing-{{ value }}"
+        >
           <input
             data-url="{{ url | asset_url }}"
             data-url-ns="{{ url_ns |  asset_url }}"
@@ -687,7 +719,7 @@
             value="{{ value | escape }}"
             form="{{ product_form_id }}"
             {% if settings.enable_frame_default_selected %}
-              {% if product.selected_variant == nil and value == 'White' %}
+              {% if product.selected_variant == null and value == 'White' %}
                 checked
               {% elsif option.selected_value == value %}
                 checked
@@ -718,10 +750,10 @@
           <span class="option-title">{{ value | replace: ' Anti-Glare', '' }}</span>
         </span>
       {% endunless %}
-      
+
     {% else %}
       {% comment %} Hide Mini option for D2C customers when metafield is toggled on {% endcomment %}
-      {% unless hide_mini_from_d2c and is_d2c_customer and value == 'Mini' %}
+      {% unless hide_mini_from_d2c and is_d2c_customer and value contains 'Mini' %}
         <input
           type="radio"
           id="cart-drawer-{{ option.position }}-{{ forloop.index0 }}"

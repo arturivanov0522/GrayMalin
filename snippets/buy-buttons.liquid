@@ -28,145 +28,167 @@
   {% endif %}
 {% endif %}
 
-  {% assign discount_meta = '' %}
-  {%- for collection in product.collections -%}
-    {% assign discount_metaobject = collection.metafields.custom.collection_discount.value %}
+{% assign print_size_index = -1 %}
+{% for option in product.options_with_values %}
+  {% if option.name == 'Print Size' %}
+    {% assign print_size_index = forloop.index0 %}
+    {% break %}
+  {% endif %}
+{% endfor %}
 
-    {% if discount_metaobject %}
-      {% assign now = 'now' | date: "%s" %}
-      {% assign today_start = 'now' | date: "%Y-%m-%d 00:00:00" | date: "%s" %}
-      {% assign today_end = 'now' | date: "%Y-%m-%d 23:59:59" | date: "%s" %}
+{% assign discount_meta = '' %}
+{%- for collection in product.collections -%}
+  {% assign discount_metaobject = collection.metafields.custom.collection_discount.value %}
 
-      {%- assign start_raw = discount_metaobject.start_date %}
-      {%- assign end_raw = discount_metaobject.end_date %}
+  {% if discount_metaobject %}
+    {% assign now = 'now' | date: '%s' %}
+    {% assign today_start = 'now' | date: '%Y-%m-%d 00:00:00' | date: '%s' %}
+    {% assign today_end = 'now' | date: '%Y-%m-%d 23:59:59' | date: '%s' %}
 
-      {%- assign start_date = start_raw | default: today_start | date: "%s" %}
-      {%- assign end_date = end_raw | default: today_end | date: "%s" %}
+    {%- assign start_raw = discount_metaobject.start_date %}
+    {%- assign end_raw = discount_metaobject.end_date %}
 
-      {% if now >= start_date and now <= end_date %}
-        {% assign discount_meta = discount_metaobject.percentage | append: ':' | append: discount_metaobject.discount_value %}
-      {% endif %}
+    {%- assign start_date = start_raw | default: today_start | date: '%s' %}
+    {%- assign end_date = end_raw | default: today_end | date: '%s' %}
+
+    {% if now >= start_date and now <= end_date %}
+      {% assign discount_meta = discount_metaobject.percentage
+        | append: ':'
+        | append: discount_metaobject.discount_value
+      %}
     {% endif %}
-  {%- endfor -%}
+  {% endif %}
+{%- endfor -%}
 
-  {%- if product.metafields.custom.product_discounts.value != blank -%}
-    {%- assign discount_metaobject = product.metafields.custom.product_discounts.value -%}
-    {% if discount_metaobject %}
-      {% assign now = 'now' | date: "%s" %}
-      {% assign today_start = 'now' | date: "%Y-%m-%d 00:00:00" | date: "%s" %}
-      {% assign today_end = 'now' | date: "%Y-%m-%d 23:59:59" | date: "%s" %}
+{%- if product.metafields.custom.product_discounts.value != blank -%}
+  {%- assign discount_metaobject = product.metafields.custom.product_discounts.value -%}
+  {% if discount_metaobject %}
+    {% assign now = 'now' | date: '%s' %}
+    {% assign today_start = 'now' | date: '%Y-%m-%d 00:00:00' | date: '%s' %}
+    {% assign today_end = 'now' | date: '%Y-%m-%d 23:59:59' | date: '%s' %}
 
-      {%- assign start_raw = discount_metaobject.start_date %}
-      {%- assign end_raw = discount_metaobject.end_date %}
+    {%- assign start_raw = discount_metaobject.start_date %}
+    {%- assign end_raw = discount_metaobject.end_date %}
 
-      {%- assign start_date = start_raw | default: today_start | date: "%s" %}
-      {%- assign end_date = end_raw | default: today_end | date: "%s" %}
+    {%- assign start_date = start_raw | default: today_start | date: '%s' %}
+    {%- assign end_date = end_raw | default: today_end | date: '%s' %}
 
-      {% if now >= start_date and now <= end_date %}
-        {% assign discount_meta = discount_metaobject.percentage | append: ':' | append: discount_metaobject.discount_value %}
-      {% endif %}
+    {% if now >= start_date and now <= end_date %}
+      {% assign discount_meta = discount_metaobject.percentage
+        | append: ':'
+        | append: discount_metaobject.discount_value
+      %}
     {% endif %}
-  {%- endif -%}
+  {% endif %}
+{%- endif -%}
 
 <div class="button-wrapper">
-<div {% unless section_id == 'cart-drawer' %}class="mobile-fix-addtocart"{% endunless %} {{ block.shopify_attributes }}>
-  {%- if product != blank -%}
-    {%- liquid
-      assign gift_card_recipient_feature_active = false
-      if block.settings.show_gift_card_recipient and product.gift_card?
-        assign gift_card_recipient_feature_active = true
-      endif
+  <div
+    {% unless section_id == 'cart-drawer' %}
+      class="mobile-fix-addtocart"
+    {% endunless %}
+    {{ block.shopify_attributes }}
+  >
+    {%- if product != blank -%}
+      {%- liquid
+        assign gift_card_recipient_feature_active = false
+        if block.settings.show_gift_card_recipient and product.gift_card?
+          assign gift_card_recipient_feature_active = true
+        endif
 
-      assign show_dynamic_checkout = false
-      if block.settings.show_dynamic_checkout and gift_card_recipient_feature_active == false
-        assign show_dynamic_checkout = true
-      endif
-    -%}
-
-    <product-form
-      class="product-form"
-      data-hide-errors="{{ gift_card_recipient_feature_active }}"
-      data-section-id="{{ section_id }}"
-    >
-      <div class="product-form__error-message-wrapper" role="alert" hidden>
-        <svg
-          aria-hidden="true"
-          focusable="false"
-          class="icon icon-error"
-          viewBox="0 0 13 13"
-        >
-          <circle cx="6.5" cy="6.50049" r="5.5" stroke="white" stroke-width="2"/>
-          <circle cx="6.5" cy="6.5" r="5.5" fill="#EB001B" stroke="#EB001B" stroke-width="0.7"/>
-          <path d="M5.87413 3.52832L5.97439 7.57216H7.02713L7.12739 3.52832H5.87413ZM6.50076 9.66091C6.88091 9.66091 7.18169 9.37267 7.18169 9.00504C7.18169 8.63742 6.88091 8.34917 6.50076 8.34917C6.12061 8.34917 5.81982 8.63742 5.81982 9.00504C5.81982 9.37267 6.12061 9.66091 6.50076 9.66091Z" fill="white"/>
-          <path d="M5.87413 3.17832H5.51535L5.52424 3.537L5.6245 7.58083L5.63296 7.92216H5.97439H7.02713H7.36856L7.37702 7.58083L7.47728 3.537L7.48617 3.17832H7.12739H5.87413ZM6.50076 10.0109C7.06121 10.0109 7.5317 9.57872 7.5317 9.00504C7.5317 8.43137 7.06121 7.99918 6.50076 7.99918C5.94031 7.99918 5.46982 8.43137 5.46982 9.00504C5.46982 9.57872 5.94031 10.0109 6.50076 10.0109Z" fill="white" stroke="#EB001B" stroke-width="0.7">
-        </svg>
-        <span class="product-form__error-message"></span>
-      </div>
-
-      {%- form 'product',
-        product,
-        id: product_form_id,
-        class: 'form',
-        novalidate: 'novalidate',
-        data-type: 'add-to-cart-form'
+        assign show_dynamic_checkout = false
+        if block.settings.show_dynamic_checkout and gift_card_recipient_feature_active == false
+          assign show_dynamic_checkout = true
+        endif
       -%}
-        
-        {% assign first_variant = product.selected_or_first_available_variant %}
-        {% if settings.enable_frame_default_selected and product.selected_variant == nil %}
-          {% for var in product.variants %}
-            {% if var.title contains 'White' %}
-              {% unless var.title contains 'Anti-Glare' %}
-                {% assign first_variant = var %}
-                {% break %}
-              {% endunless %}
+
+      <product-form
+        class="product-form"
+        data-hide-errors="{{ gift_card_recipient_feature_active }}"
+        data-section-id="{{ section_id }}"
+        data-product-type="{{ product.type | escape }}"
+        data-print-size-index="{{ print_size_index }}"
+      >
+        <div class="product-form__error-message-wrapper" role="alert" hidden>
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            class="icon icon-error"
+            viewBox="0 0 13 13"
+          >
+            <circle cx="6.5" cy="6.50049" r="5.5" stroke="white" stroke-width="2"/>
+            <circle cx="6.5" cy="6.5" r="5.5" fill="#EB001B" stroke="#EB001B" stroke-width="0.7"/>
+            <path d="M5.87413 3.52832L5.97439 7.57216H7.02713L7.12739 3.52832H5.87413ZM6.50076 9.66091C6.88091 9.66091 7.18169 9.37267 7.18169 9.00504C7.18169 8.63742 6.88091 8.34917 6.50076 8.34917C6.12061 8.34917 5.81982 8.63742 5.81982 9.00504C5.81982 9.37267 6.12061 9.66091 6.50076 9.66091Z" fill="white"/>
+            <path d="M5.87413 3.17832H5.51535L5.52424 3.537L5.6245 7.58083L5.63296 7.92216H5.97439H7.02713H7.36856L7.37702 7.58083L7.47728 3.537L7.48617 3.17832H7.12739H5.87413ZM6.50076 10.0109C7.06121 10.0109 7.5317 9.57872 7.5317 9.00504C7.5317 8.43137 7.06121 7.99918 6.50076 7.99918C5.94031 7.99918 5.46982 8.43137 5.46982 9.00504C5.46982 9.57872 5.94031 10.0109 6.50076 10.0109Z" fill="white" stroke="#EB001B" stroke-width="0.7">
+          </svg>
+          <span class="product-form__error-message"></span>
+        </div>
+
+        {%- form 'product',
+          product,
+          id: product_form_id,
+          class: 'form',
+          novalidate: 'novalidate',
+          data-type: 'add-to-cart-form',
+          data-product-type: product.type,
+          data-print-size-index: print_size_index
+        -%}
+          {% assign first_variant = product.selected_or_first_available_variant %}
+          {% if settings.enable_frame_default_selected and product.selected_variant == null %}
+            {% for var in product.variants %}
+              {% if var.title contains 'White' %}
+                {% unless var.title contains 'Anti-Glare' %}
+                  {% assign first_variant = var %}
+                  {% break %}
+                {% endunless %}
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+
+          <input
+            type="hidden"
+            name="id"
+            value="{{ first_variant.id }}"
+            {% if first_variant.available == false or quantity_rule_soldout %}
+              disabled
             {% endif %}
-          {% endfor %}
-        {% endif %}
+            class="product-variant-id"
+          >
 
-        <input
-          type="hidden"
-          name="id"
-          value="{{ first_variant.id }}"
-          {% if first_variant.available == false or quantity_rule_soldout %}
-            disabled
-          {% endif %}
-          class="product-variant-id"
-        >
+          <input
+            type="hidden"
+            name="sku"
+            value="{{ first_variant.sku }}"
+            {% if first_variant.available == false or quantity_rule_soldout %}
+              disabled
+            {% endif %}
+          >
+          <input
+            type="hidden"
+            name="price"
+            value="{{ first_variant.price }}"
+            {% if first_variant.available == false or quantity_rule_soldout %}
+              disabled
+            {% endif %}
+          >
 
-        <input
-          type="hidden"
-          name="sku"
-          value="{{ first_variant.sku }}"
-          {% if first_variant.available == false or quantity_rule_soldout %}
-            disabled
-          {% endif %}
-        > 
-        <input
-          type="hidden"
-          name="price"
-          value="{{ first_variant.price }}"
-          {% if first_variant.available == false or quantity_rule_soldout %}
-            disabled
-          {% endif %}
-        >
+          <input type="hidden" name="variant_name" value="{{ first_variant.title }}" class="ga-variant-name">
 
-        <input type="hidden" name="variant_name" value="{{ first_variant.title }}" class="ga-variant-name" />
+          {%- if gift_card_recipient_feature_active -%}
+            {%- render 'gift-card-recipient-form', product: product, form: form, section: section -%}
 
-        {%- if gift_card_recipient_feature_active -%}
-          {%- render 'gift-card-recipient-form', product: product, form: form, section: section -%}
+            {% comment %} If product is gift card {% endcomment %}
+            <input id="shopify_offset" type="hidden" name="properties[__shopify_offset]" value="360">
 
-          {% comment %} If product is gift card {% endcomment %}
-          <input id="shopify_offset" type="hidden" name="properties[__shopify_offset]" value="360">
+            <style>
+              .main-thubnails {
+                display: none;
+              }
+            </style>
+          {%- endif -%}
 
-          <style>
-            .main-thubnails {
-              display: none;
-            }
-          </style>
-        {%- endif -%}
-
-        {% comment %} To do: Finish this custom attribute logic based on the current Headless site /utils/cart/getCustomAttributes {% endcomment %}
-        {%- capture is_panel_arrangement -%}
+          {% comment %} To do: Finish this custom attribute logic based on the current Headless site /utils/cart/getCustomAttributes {% endcomment %}
+          {%- capture is_panel_arrangement -%}
           {%- assign panel_arrangement_metafield = product.metafields['Photography Data']['Panel Arrangement'] | handleize -%}
           {%- if panel_arrangement_metafield == 'diptych' or panel_arrangement_metafield == 'triptych' -%}
             true
@@ -175,19 +197,19 @@
           {%- endif -%}
         {%- endcapture -%}
 
-        {% if product.type == 'photography' %}
-          <input id="variant-display" type="hidden">
+          {% if product.type == 'photography' %}
+            <input id="variant-display" type="hidden">
 
-          <input
-            id="is_panel_arrangement"
-            type="hidden"
-            name="properties[__is_panel_arrangement]"
-            value="{{ is_panel_arrangement }}"
-          >
-        {% endif %}
+            <input
+              id="is_panel_arrangement"
+              type="hidden"
+              name="properties[__is_panel_arrangement]"
+              value="{{ is_panel_arrangement }}"
+            >
+          {% endif %}
 
-        {%- if is_panel_arrangement == 'true' -%}
-          {%- capture media_images -%}
+          {%- if is_panel_arrangement == 'true' -%}
+            {%- capture media_images -%}
             {%- for media in product.media -%}
               {{ media | image_url }}
               {%- unless forloop.last -%}
@@ -195,175 +217,256 @@
               {%- endunless -%}
             {%- endfor -%}  
           {%- endcapture -%}
-          <input id="panel_images" type="hidden" name="properties[__panel_images]" value="{{ media_images }}">
-        {%- else -%}
-          <input
-            id="main_product_images"
-            type="hidden"
-            name="properties[__main_product_images]"
-            value="{{ product.media[0].image | image_url }}"
-          >
-        {%- endif -%}
+            <input id="panel_images" type="hidden" name="properties[__panel_images]" value="{{ media_images }}">
+          {%- else -%}
+            <input
+              id="main_product_images"
+              type="hidden"
+              name="properties[__main_product_images]"
+              value="{{ product.media[0].image | image_url }}"
+            >
+          {%- endif -%}
 
-        {% if customer and customer.id %}
-          <input id="_intuitive_cid" type="hidden" name="properties[_intuitive_cid]" value="{{ customer.id }}">
-        {% endif %}
-
-        {% if product.tags contains 'Picture Frames' %}
-          <input id="is_picture_frame" type="hidden" name="properties[__is_picture_frame]" value="true">
-        {% endif %}
-
-        {% if product.tags contains 'Notecard Set' %}
-          <input id="is_card_set" type="hidden" name="properties[__is_card_set]" value="true">
-        {% endif %}
-
-        <input id="product_handle" type="hidden" name="properties[__product_handle]" value="{{ product.handle }}">
-
-        {% assign no_frame_variant = blank %}
-        {% assign base_price_cents = first_variant.price %}
-
-        {% if settings.enable_pdp_ui_price_slash %} 
-          {% assign anti_glare_variant = false %}
-          {%- comment -%} FIND THE 'NO FRAME' SIBLING THAT MATCHES SIZE (option3) {%- endcomment -%}
-          {% for variant in product.variants %}
-            {% comment %} {% if variant.option1 == 'No Frame' and variant.option2 == 'No Frame' and variant.option3 == first_variant.option3 %} {% endcomment %}
-            {% if variant.option1 == product.selected_or_first_available_variant.option1 and variant.option2 == 'No Frame' and variant.option3 == product.selected_or_first_available_variant.option3 %}
-              {% assign no_frame_variant = variant %}
-              {% break %}
-            {% endif %}
-          {% endfor %}
-
-          {% for variant in product.variants %}
-            {% if variant.option1 == 'Premium Archival' and variant.option2 == 'No Frame Anti-Glare' and variant.option3 == product.selected_or_first_available_variant.option3 %}
-              {% assign anti_glare_variant = variant %}
-              {% break %}
-            {% endif %}
-          {% endfor %}
-
-          {%- comment -%} Use this price for the button on first paint {%- endcomment -%}
-          {% if no_frame_variant != blank %}
-            {% assign base_price_cents = no_frame_variant.price %}
+          {% if customer and customer.id %}
+            <input id="_intuitive_cid" type="hidden" name="properties[_intuitive_cid]" value="{{ customer.id }}">
           {% endif %}
 
-        {% else %}
-          {% for variant in product.variants %}
-            {% if variant.option1 == product.selected_or_first_available_variant.option1 and variant.option2 == 'No Frame' and variant.option3 == product.selected_or_first_available_variant.option3 %}
-            {% comment %} {% if variant.option2 == 'No Frame' and variant.option1 == first_variant.option1 %} {% endcomment %}
-              {% assign no_frame_variant = variant %}
+          {% if product.tags contains 'Picture Frames' %}
+            <input id="is_picture_frame" type="hidden" name="properties[__is_picture_frame]" value="true">
+          {% endif %}
+
+          {% if product.tags contains 'Notecard Set' %}
+            <input id="is_card_set" type="hidden" name="properties[__is_card_set]" value="true">
+          {% endif %}
+
+          <input id="product_handle" type="hidden" name="properties[__product_handle]" value="{{ product.handle }}">
+
+          {% assign no_frame_variant = blank %}
+          {% assign base_price_cents = first_variant.price %}
+
+          {% if settings.enable_pdp_ui_price_slash %}
+            {% assign anti_glare_variant = false %}
+            {%- comment -%} FIND THE 'NO FRAME' SIBLING THAT MATCHES SIZE (option3) {%- endcomment -%}
+            {% for variant in product.variants %}
+              {% comment %} {% if variant.option1 == 'No Frame' and variant.option2 == 'No Frame' and variant.option3 == first_variant.option3 %} {% endcomment %}
+              {% if variant.option1 == product.selected_or_first_available_variant.option1
+                and variant.option2 == 'No Frame'
+                and variant.option3 == product.selected_or_first_available_variant.option3
+              %}
+                {% assign no_frame_variant = variant %}
+                {% break %}
+              {% endif %}
+            {% endfor %}
+
+            {% for variant in product.variants %}
+              {% if variant.option1 == 'Premium Archival'
+                and variant.option2 == 'No Frame Anti-Glare'
+                and variant.option3 == product.selected_or_first_available_variant.option3
+              %}
+                {% assign anti_glare_variant = variant %}
+                {% break %}
+              {% endif %}
+            {% endfor %}
+
+            {%- comment -%} Use this price for the button on first paint {%- endcomment -%}
+            {% if no_frame_variant != blank %}
+              {% assign base_price_cents = no_frame_variant.price %}
             {% endif %}
-          {% endfor %}
-        {% endif %}
 
-        {% assign eligible_customer = true %}
-        
-        {% if settings.need_customer_tag %}
-          {% assign eligible_customer = false %}
-        {% endif %}
-        {% if customer.tags contains settings.discount_customer_tag1 %}
-          {% assign eligible_customer = true %}
-        {% endif %}
-        {% if customer.tags contains settings.discount_customer_tag2 %}
-          {% assign eligible_customer = true %}
-        {% endif %}
-        {% if customer.tags contains settings.discount_customer_tag3 %}
-          
-          {% assign eligible_customer = true %}
-        {% endif %}
-        {% if customer.tags contains settings.discount_customer_tag4 %}
-          {% assign eligible_customer = true %}
-        {% endif %}
-        {% if customer.tags contains settings.discount_customer_tag5 %}
-          {% assign eligible_customer = true %}
-        {% endif %}
+          {% else %}
+            {% for variant in product.variants %}
+              {% if variant.option1 == product.selected_or_first_available_variant.option1
+                and variant.option2 == 'No Frame'
+                and variant.option3 == product.selected_or_first_available_variant.option3
+              %}
+                {% comment %} {% if variant.option2 == 'No Frame' and variant.option1 == first_variant.option1 %} {% endcomment %}
+                {% assign no_frame_variant = variant %}
+              {% endif %}
+            {% endfor %}
+          {% endif %}
 
-        {% assign eligible_frame = false %}
-        {% if settings.allow_all_frame %}
-          {% assign eligible_frame = true %}
-        {% endif %}
-        {%- if first_variant.option1 == 'Black'
-          or first_variant.option2 == 'Black'
-        -%}
-          {% if settings.allow_black_frame %}
-            {% assign eligible_frame = true %}
-          {%endif %}
-        {% endif %}
-        {%- if first_variant.option1 == 'White'
-          or first_variant.option2 == 'White'
-        -%}
-          {% if settings.allow_white_frame %}
-            {% assign eligible_frame = true %}
-          {%endif %}
-        {% endif %}
-        {%- if first_variant.option1 == 'Natural'
-          or first_variant.option2 == 'Natural'
-        -%}        
-          {% if settings.allow_natural_frame %}
-            {% assign eligible_frame = true %}
-          {%endif %}
-        {% endif %}
-        {%- if first_variant.option1 == 'Blue'
-          or first_variant.option2 == 'Blue'
-        -%}
-          {% if settings.allow_blue_frame %}
-            {% assign eligible_frame = true %}
-          {%endif %}
-        {% endif %}
+          {% assign eligible_customer = true %}
 
-        {%  assign allow_editions = false %}
-        {% if product.tags contains 'Product | Limited' and settings.allow_limited_editions %}
-          {% assign allow_editions = true %}
-        {% endif %}
-        {% unless product.tags contains 'Product | Limited' %}
-          {% if settings.allow_standard_editions %}
+          {% if settings.need_customer_tag %}
+            {% assign eligible_customer = false %}
+          {% endif %}
+          {% if customer.tags contains settings.discount_customer_tag1 %}
+            {% assign eligible_customer = true %}
+          {% endif %}
+          {% if customer.tags contains settings.discount_customer_tag2 %}
+            {% assign eligible_customer = true %}
+          {% endif %}
+          {% if customer.tags contains settings.discount_customer_tag3 %}
+            {% assign eligible_customer = true %}
+          {% endif %}
+          {% if customer.tags contains settings.discount_customer_tag4 %}
+            {% assign eligible_customer = true %}
+          {% endif %}
+          {% if customer.tags contains settings.discount_customer_tag5 %}
+            {% assign eligible_customer = true %}
+          {% endif %}
+
+          {% assign eligible_frame = false %}
+          {% if settings.allow_all_frame %}
+            {% assign eligible_frame = true %}
+          {% endif %}
+          {%- if first_variant.option1 == 'Black' or first_variant.option2 == 'Black' -%}
+            {% if settings.allow_black_frame %}
+              {% assign eligible_frame = true %}
+            {% endif %}
+          {% endif %}
+          {%- if first_variant.option1 == 'White' or first_variant.option2 == 'White' -%}
+            {% if settings.allow_white_frame %}
+              {% assign eligible_frame = true %}
+            {% endif %}
+          {% endif %}
+          {%- if first_variant.option1 == 'Natural' or first_variant.option2 == 'Natural' -%}
+            {% if settings.allow_natural_frame %}
+              {% assign eligible_frame = true %}
+            {% endif %}
+          {% endif %}
+          {%- if first_variant.option1 == 'Blue' or first_variant.option2 == 'Blue' -%}
+            {% if settings.allow_blue_frame %}
+              {% assign eligible_frame = true %}
+            {% endif %}
+          {% endif %}
+
+          {% assign allow_editions = false %}
+          {% if product.tags contains 'Product | Limited' and settings.allow_limited_editions %}
             {% assign allow_editions = true %}
           {% endif %}
-        {% endunless %}
-
-        {% assign print_only_var = blank %}
-        {% for variant in product.variants %}
-          {% if variant.option1 == 'No Frame' and variant.option2 == 'No Frame' and variant.option3 == product.selected_or_first_available_variant.option3 %}
-            {% assign print_only_var = variant %}
-            {% break %}
-          {% endif %}
-        {% endfor %}
-
-        {% if eligible_customer and eligible_frame and allow_editions and no_frame_variant != blank and customer.b2b? != true %}
-          <input id="no_frame_eligible" type="hidden" name="properties[__no_frame_eligible]" value="Yes">
-        {% else %}
-          <input id="no_frame_eligible" type="hidden" name="properties[__no_frame_eligible]" value="No">
-        {% endif %}
-
-        {%- if print_only_var.option1 == 'No Frame' and print_only_var.option2 == 'No Frame' -%}
-          <input
-            id="print_only_variant_id{% if section_id contains 'cart-drawer' %}-{{ section_id }}{% endif %}"
-            type="hidden"
-            name="properties[__print_only_variant_id]"
-            value="{{ print_only_var.id }}"
-          >
-        {%- else -%}
-          <input id="print_only_variant_id{% if section_id contains 'cart-drawer' %}-{{ section_id }}{% endif %}" data-variant-id="{{ print_only_var.id }}" type="hidden">
-        {%- endif -%}
-
-        {% comment %} If customer belongs to b2b and has product tag 'Wholesale Products' {% endcomment %}
-        {% comment %} b2b data is only available when user is logged in and is approved for b2b {% endcomment %}
-        {% if customer.b2b? and product.tags contains 'Wholesale Products' %}
-          <input
-            id="wholesale_price"
-            type="hidden"
-            name="properties[__wholesale_price]"
-            value="{{ first_variant.price | money_with_currency }}"
-          >
-        {% endif %}
-        {% comment %} Compare at price {% endcomment %}
-        {% comment %}
-          <input id="compare_price" type="hidden" form="{{ product_form_id }}"
-            {% if first_variant.compare_at_price > first_variant.price %}
-              name="properties[Free Framing]" value="Original Price ${{ first_variant.compare_at_price | money_without_currency }}"
+          {% unless product.tags contains 'Product | Limited' %}
+            {% if settings.allow_standard_editions %}
+              {% assign allow_editions = true %}
             {% endif %}
-          >
-        {% endcomment %}
+          {% endunless %}
 
-        {% comment %} {% if settings.cart_type == "drawer" %}
+          {% assign print_only_var = blank %}
+          {% for variant in product.variants %}
+            {% if variant.option1 == 'No Frame'
+              and variant.option2 == 'No Frame'
+              and variant.option3 == product.selected_or_first_available_variant.option3
+            %}
+              {% assign print_only_var = variant %}
+              {% break %}
+            {% endif %}
+          {% endfor %}
+
+          {% if eligible_customer
+            and eligible_frame
+            and allow_editions
+            and no_frame_variant != blank
+            and customer.b2b? != true
+          %}
+            <input id="no_frame_eligible" type="hidden" name="properties[__no_frame_eligible]" value="Yes">
+          {% else %}
+            <input id="no_frame_eligible" type="hidden" name="properties[__no_frame_eligible]" value="No">
+          {% endif %}
+
+          {%- if print_only_var.option1 == 'No Frame' and print_only_var.option2 == 'No Frame' -%}
+            <input
+              id="print_only_variant_id{% if section_id contains 'cart-drawer' %}-{{ section_id }}{% endif %}"
+              type="hidden"
+              name="properties[__print_only_variant_id]"
+              value="{{ print_only_var.id }}"
+            >
+          {%- else -%}
+            <input
+              id="print_only_variant_id{% if section_id contains 'cart-drawer' %}-{{ section_id }}{% endif %}"
+              data-variant-id="{{ print_only_var.id }}"
+              type="hidden"
+            >
+          {%- endif -%}
+
+          {% comment %} If customer belongs to b2b and has product tag 'Wholesale Products' {% endcomment %}
+          {% comment %} b2b data is only available when user is logged in and is approved for b2b {% endcomment %}
+          {% if customer.b2b? and product.tags contains 'Wholesale Products' %}
+            <input
+              id="wholesale_price"
+              type="hidden"
+              name="properties[__wholesale_price]"
+              value="{{ first_variant.price | money_with_currency }}"
+            >
+          {% endif %}
+          {% comment %} Compare at price {% endcomment %}
+          {% comment %}
+            <input id="compare_price" type="hidden" form="{{ product_form_id }}"
+              {% if first_variant.compare_at_price > first_variant.price %}
+                name="properties[Free Framing]" value="Original Price ${{ first_variant.compare_at_price | money_without_currency }}"
+              {% endif %}
+            >
+          {% endcomment %}
+
+          {% comment %}
+            {% if settings.cart_type == "drawer" %}
+              <div class="product-form__buttons">
+                {%- liquid
+                  assign check_against_inventory = true
+                  assign check_gwp = false
+                  if first_variant.inventory_management != 'shopify' or first_variant.inventory_policy == 'continue'
+                    assign check_against_inventory = false
+                  endif
+                  if first_variant.quantity_rule.min > first_variant.inventory_quantity and check_against_inventory
+                    assign quantity_rule_soldout = true
+                  endif
+                  if product.tags contains 'GWP'
+                    assign check_gwp = true
+                  endif
+                -%}
+                <button
+                  id="ProductSubmitButton-{{ section_id }}"
+                  type="submit"
+                  name="add"
+                  class="{{ productClass }} product-form__submit button button--full-width {% if show_dynamic_checkout %}button--secondary{% else %}button--primary{% endif %}"
+                  {% if first_variant.available == false or quantity_rule_soldout or check_gwp %}
+                    disabled
+                  {% endif %}
+                >
+                  <svg
+                    class="w-5 h-5 mb-1 stroke-1 current-color"
+                    width="13"
+                    height="18"
+                    viewBox="0 0 13 18"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path d="M9.23059 5.24963H11.7306V16.4996H0.730591V5.24963H3.23059H9.23059Z" stroke-width="1.25" stroke-miterlimit="10" stroke="currentColor"></path><path d="M3.72668 6.75V3.5C3.72668 2.11925 4.84593 1 6.22668 1C7.60743 1 8.72668 2.11925 8.72668 3.5V6.75" stroke-width="1.25" stroke-miterlimit="10" stroke="currentColor"></path>
+                  </svg>
+                  {% unless check_gwp %}
+                    <span>
+                      {%- if first_variant.available == false or quantity_rule_soldout -%}
+                        {{ 'products.product.sold_out' | t }}
+                      {%- else -%}
+                        {% if isWholesaleCustomer %}
+                          {% if product.tags contains 'Wholesale Only' or product.tags contains 'Wholesale Products' %}
+                            {{ 'products.product.add_to_cart' | t }}
+                          {% else %}
+                            Not Available
+                          {% endif %}
+                        {% else %}
+                          {% if product.tags contains 'Wholesale Only' %}
+                            Not Available
+                          {% else %}
+                            {{ 'products.product.add_to_cart' | t }}
+                          {% endif %}
+                        {% endif %}
+                      {%- endif -%}
+                    </span>
+                    <span class="cb-current-price">
+                      {{- first_variant.price | money_without_trailing_zeros -}}
+                    </span>
+                  {% else %}
+                    <span>Not Available</span>
+                  {% endunless %}
+                  {%- render 'loading-spinner' -%}
+                </button>
+                {%- if show_dynamic_checkout -%}
+                  {{ form | payment_button }}
+                {%- endif -%}
+              </div>
+            {% endif %}
+          {% endcomment %}
+
           <div class="product-form__buttons">
             {%- liquid
               assign check_against_inventory = true
@@ -378,14 +481,21 @@
                 assign check_gwp = true
               endif
             -%}
+
             <button
               id="ProductSubmitButton-{{ section_id }}"
               type="submit"
               name="add"
-              class="{{ productClass }} product-form__submit button button--full-width {% if show_dynamic_checkout %}button--secondary{% else %}button--primary{% endif %}"
-              {% if first_variant.available == false or quantity_rule_soldout or check_gwp %}
+              class="{% if product_type == 'photography' or product.handle contains 'phone-case' and product.selected_variant == nil %}no-size-selected-yet{% endif %} {{ productClass }} product-form__submit button button--full-width {% if show_dynamic_checkout %}button--secondary{% else %}button--primary{% endif %}"
+              {% if first_variant.available == false
+                or quantity_rule_soldout
+                or check_gwp
+                or product.selected_variant == null
+                and product_type == 'photography'
+              %}
                 disabled
               {% endif %}
+              onClick="gaAddToCartEvent(this);"
             >
               <svg
                 class="w-5 h-5 mb-1 stroke-1 current-color"
@@ -398,7 +508,7 @@
                 <path d="M9.23059 5.24963H11.7306V16.4996H0.730591V5.24963H3.23059H9.23059Z" stroke-width="1.25" stroke-miterlimit="10" stroke="currentColor"></path><path d="M3.72668 6.75V3.5C3.72668 2.11925 4.84593 1 6.22668 1C7.60743 1 8.72668 2.11925 8.72668 3.5V6.75" stroke-width="1.25" stroke-miterlimit="10" stroke="currentColor"></path>
               </svg>
               {% unless check_gwp %}
-                <span>
+                <span class="button-text">
                   {%- if first_variant.available == false or quantity_rule_soldout -%}
                     {{ 'products.product.sold_out' | t }}
                   {%- else -%}
@@ -417,9 +527,74 @@
                     {% endif %}
                   {%- endif -%}
                 </span>
-                <span class="cb-current-price">
-                  {{- first_variant.price | money_without_trailing_zeros -}}
+
+                {%- if discount_meta != blank -%}
+                  {% assign discount_percentage = discount_meta | split: ':' | first %}
+                  {% assign discount_value = discount_meta | split: ':' | last %}
+
+                  {% if discount_percentage != 'true' %}
+                    {%- assign discount_value = discount_value | times: 100 -%}
+                  {%- else -%}
+                    {%- assign discount_value = discount_value | plus: 0 | times: 0.01 -%}
+                  {% endif %}
+                {%- endif -%}
+
+                <span
+                  class="cb-current-price"
+                  {% if settings.enable_pdp_ui_price_slash and section_id != 'cart-drawer' %}
+                    id="no-frame-discount-price"
+                  {% endif %}
+                  {% if discount_meta != blank %}
+                    {% if discount_percentage == 'true' %}
+                      data-percentage="{{ discount_value }}"
+                    {% else %}
+                      data-amount="{{ discount_value }}"
+                    {% endif %}
+                  {% endif %}
+                >
+                  {% if settings.enable_pdp_ui_price_slash %}
+                    {%- if discount_meta != blank -%}
+                      {% if discount_percentage == 'true' %}
+                        {% assign discount_price = base_price_cents | times: discount_value %}
+                        {% assign new_price = base_price_cents | minus: discount_price %}
+                      {% else %}
+                        {% assign new_price = base_price_cents | minus: discount_value %}
+                      {% endif %}
+                    {%- else -%}
+                      {% assign new_price = base_price_cents %}
+                      {% if anti_glare_variant
+                        and product.selected_variant.option1 == 'Premium Archival'
+                        and product.selected_variant.option2 contains 'Anti-Glare'
+                      %}
+                        {% assign new_price = anti_glare_variant.price %}
+                      {% endif %}
+                    {%- endif -%}
+
+                    {% if customer.b2b? %}
+                      {{ product.selected_or_first_available_variant.price | money }}
+                    {% else %}
+                      {{- new_price | money -}}
+                    {% endif %}
+                  {% else %}
+                    {%- if discount_meta != blank -%}
+                      {% if discount_percentage == 'true' %}
+                        {% assign discount_price = first_variant.price | times: discount_value %}
+                        {% assign new_price = first_variant.price | minus: discount_price %}
+                      {% else %}
+                        {% assign new_price = first_variant.price | minus: discount_value %}
+                      {% endif %}
+                    {% else %}
+                      {% assign new_price = first_variant.price %}
+                    {%- endif -%}
+
+                    {% if customer.b2b? %}
+                      {{ product.selected_or_first_available_variant.price | money }}
+                    {% else %}
+                      {{- new_price | money -}}
+                    {% endif %}
+                  {% endif %}
                 </span>
+
               {% else %}
                 <span>Not Available</span>
               {% endunless %}
@@ -429,36 +604,27 @@
               {{ form | payment_button }}
             {%- endif -%}
           </div>
-        {% endif %} {% endcomment %}
-
-        <div class="product-form__buttons">
-          {%- liquid
-            assign check_against_inventory = true
-            assign check_gwp = false
-            if first_variant.inventory_management != 'shopify' or first_variant.inventory_policy == 'continue'
-              assign check_against_inventory = false
-            endif
-            if first_variant.quantity_rule.min > first_variant.inventory_quantity and check_against_inventory
-              assign quantity_rule_soldout = true
-            endif
-            if product.tags contains 'GWP'
-              assign check_gwp = true
-            endif
-          -%}
-          
+          <input
+            {% if section_id == 'cart-drawer' %}
+              id="no_frame_price_drawer"
+            {% else %}
+              id="no_frame_price"
+            {% endif %}
+            class="no_frame_price"
+            type="hidden"
+            name="properties[__no_frame_price]"
+            value="{{ new_price }}"
+          >
+        {%- endform -%}
+      </product-form>
+    {%- else -%}
+      <div class="product-form">
+        <div class="product-form__buttons form">
           <button
-            id="ProductSubmitButton-{{ section_id }}"
             type="submit"
             name="add"
-            class="{% if product_type == 'photography' or product.handle contains 'phone-case' and product.selected_variant == nil %}no-size-selected-yet{% endif %} {{ productClass }} product-form__submit button button--full-width {% if show_dynamic_checkout %}button--secondary{% else %}button--primary{% endif %}"
-            {% if first_variant.available == false
-              or quantity_rule_soldout
-              or check_gwp
-              or product.selected_variant == nil and product_type == 'photography'
-            %}
-              disabled
-            {% endif %}
-            onClick="gaAddToCartEvent(this);"
+            class="product-form__submit button button--full-width button--primary "
+            disabled
           >
             <svg
               class="w-5 h-5 mb-1 stroke-1 current-color"
@@ -470,174 +636,54 @@
             >
               <path d="M9.23059 5.24963H11.7306V16.4996H0.730591V5.24963H3.23059H9.23059Z" stroke-width="1.25" stroke-miterlimit="10" stroke="currentColor"></path><path d="M3.72668 6.75V3.5C3.72668 2.11925 4.84593 1 6.22668 1C7.60743 1 8.72668 2.11925 8.72668 3.5V6.75" stroke-width="1.25" stroke-miterlimit="10" stroke="currentColor"></path>
             </svg>
-            {% unless check_gwp %}
-              <span class="button-text">
-                {%- if first_variant.available == false or quantity_rule_soldout -%}
-                  {{ 'products.product.sold_out' | t }}
-                {%- else -%}
-                  {% if isWholesaleCustomer %}
-                    {% if product.tags contains 'Wholesale Only' or product.tags contains 'Wholesale Products' %}
-                      {{ 'products.product.add_to_cart' | t }}
-                    {% else %}
-                      Not Available
-                    {% endif %}
-                  {% else %}
-                    {% if product.tags contains 'Wholesale Only' %}
-                      Not Available
-                    {% else %}
-                      {{ 'products.product.add_to_cart' | t }}
-                    {% endif %}
-                  {% endif %}
-                {%- endif -%}
-              </span>
-
-              {%- if discount_meta != blank -%}
-                {% assign discount_percentage = discount_meta | split: ':' | first %}
-                {% assign discount_value = discount_meta | split: ':' | last %}
-
-                {% if discount_percentage != 'true' %}
-                  {%- assign discount_value = discount_value | times: 100 -%}
-                {%- else -%}
-                  {%- assign discount_value = discount_value | plus: 0 | times: 0.01 -%}
-                {% endif %}
-              {%- endif -%}
-
-              <span 
-                class="cb-current-price"
-                {% if settings.enable_pdp_ui_price_slash and section_id != 'cart-drawer' %}id="no-frame-discount-price"{% endif %}
-                {% if discount_meta != blank %}
-                  {% if discount_percentage == 'true' %}
-                    data-percentage="{{ discount_value }}"
-                  {% else %}
-                    data-amount="{{ discount_value }}"
-                  {% endif %}
-                {% endif %}
-              >
-              
-              {% if settings.enable_pdp_ui_price_slash %}
-                {%- if discount_meta != blank -%}
-                  {% if discount_percentage == 'true' %}
-                    {% assign discount_price = base_price_cents | times: discount_value %}
-                    {% assign new_price = base_price_cents | minus: discount_price %}
-                  {% else %}
-                    {% assign new_price = base_price_cents | minus: discount_value %}
-                  {% endif %}
-                {%- else -%}
-                  {% assign new_price = base_price_cents %}
-                  {% if anti_glare_variant and product.selected_variant.option1 == 'Premium Archival' and product.selected_variant.option2 contains 'Anti-Glare' %}
-                    {% assign new_price = anti_glare_variant.price %}
-                  {% endif %}
-                {%- endif -%}
-
-                {% if customer.b2b? %}
-                  {{ product.selected_or_first_available_variant.price | money }}
-                {% else %}
-
-                  {{- new_price | money -}}
-                {% endif %}
-              {% else %}
-                {%- if discount_meta != blank -%}
-                  {% if discount_percentage == 'true' %}
-                    {% assign discount_price = first_variant.price | times: discount_value %}
-                    {% assign new_price = first_variant.price | minus: discount_price %}
-                  {% else %}
-                    {% assign new_price = first_variant.price | minus: discount_value %}
-                  {% endif %}
-                {% else %}
-                  {% assign new_price = first_variant.price %}
-                {%- endif -%}
-
-                {% if customer.b2b? %}
-                  {{ product.selected_or_first_available_variant.price | money }}
-                {% else %}
-
-                {{- new_price | money -}}
-                {% endif %}
-              {% endif %}
-              </span>
-
-            {% else %}
-              <span>Not Available</span>
-            {% endunless %}
-            {%- render 'loading-spinner' -%}
+            {{ 'products.product.sold_out' | t }}
           </button>
-          {%- if show_dynamic_checkout -%}
-            {{ form | payment_button }}
-          {%- endif -%}
         </div>
-        <input {% if section_id == 'cart-drawer' %}id="no_frame_price_drawer"{% else %}id="no_frame_price"{% endif %} class="no_frame_price" type="hidden" name="properties[__no_frame_price]" value="{{ new_price }}">
-      {%- endform -%}
-    </product-form>
-  {%- else -%}
-    <div class="product-form">
-      <div class="product-form__buttons form">
-        <button
-          type="submit"
-          name="add"
-          class="product-form__submit button button--full-width button--primary "
-          disabled
-        >
-          <svg
-            class="w-5 h-5 mb-1 stroke-1 current-color"
-            width="13"
-            height="18"
-            viewBox="0 0 13 18"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path d="M9.23059 5.24963H11.7306V16.4996H0.730591V5.24963H3.23059H9.23059Z" stroke-width="1.25" stroke-miterlimit="10" stroke="currentColor"></path><path d="M3.72668 6.75V3.5C3.72668 2.11925 4.84593 1 6.22668 1C7.60743 1 8.72668 2.11925 8.72668 3.5V6.75" stroke-width="1.25" stroke-miterlimit="10" stroke="currentColor"></path>
-          </svg>
-          {{ 'products.product.sold_out' | t }}
-        </button>
       </div>
-    </div>
-  {%- endif -%}
+    {%- endif -%}
 
-  {% if product_form_id == 'product-form-cart-drawer' %}
-    <div id="view-product-details-wrap">
-      <a href="{{ product.url }}" id="view-product-details">{{ 'products.product.view_product_details' | t }}</a>
-    </div>
-  {% endif %}
+    {% if product_form_id == 'product-form-cart-drawer' %}
+      <div id="view-product-details-wrap">
+        <a href="{{ product.url }}" id="view-product-details">{{ 'products.product.view_product_details' | t }}</a>
+      </div>
+    {% endif %}
 
-  {%- if show_pickup_availability -%}
-    {{ 'component-pickup-availability.css' | asset_url | stylesheet_tag }}
+    {%- if show_pickup_availability -%}
+      {{ 'component-pickup-availability.css' | asset_url | stylesheet_tag }}
 
-    {%- assign pick_up_availabilities = first_variant.store_availabilities
-      | where: 'pick_up_enabled', true
-    -%}
+      {%- assign pick_up_availabilities = first_variant.store_availabilities | where: 'pick_up_enabled', true -%}
 
-    <pickup-availability
-      class="product__pickup-availabilities no-js-hidden quick-add-hidden"
-      {% if first_variant.available and pick_up_availabilities.size > 0 %}
-        available
-      {% endif %}
-      data-root-url="{{ routes.root_url }}"
-      data-variant-id="{{ first_variant.id }}"
-      data-has-only-default-variant="{{ product.has_only_default_variant }}"
-      data-product-page-color-scheme="gradient color-{{ section.settings.color_scheme }}"
-    >
-      <template>
-        <pickup-availability-preview class="pickup-availability-preview">
-          {% render 'icon-unavailable' %}
-          <div class="pickup-availability-info">
-            <p class="caption-large">{{ 'products.product.pickup_availability.unavailable' | t }}</p>
-            <button class="pickup-availability-button link link--text underlined-link">
-              {{ 'products.product.pickup_availability.refresh' | t }}
-            </button>
-          </div>
-        </pickup-availability-preview>
-      </template>
-    </pickup-availability>
+      <pickup-availability
+        class="product__pickup-availabilities no-js-hidden quick-add-hidden"
+        {% if first_variant.available and pick_up_availabilities.size > 0 %}
+          available
+        {% endif %}
+        data-root-url="{{ routes.root_url }}"
+        data-variant-id="{{ first_variant.id }}"
+        data-has-only-default-variant="{{ product.has_only_default_variant }}"
+        data-product-page-color-scheme="gradient color-{{ section.settings.color_scheme }}"
+      >
+        <template>
+          <pickup-availability-preview class="pickup-availability-preview">
+            {% render 'icon-unavailable' %}
+            <div class="pickup-availability-info">
+              <p class="caption-large">{{ 'products.product.pickup_availability.unavailable' | t }}</p>
+              <button class="pickup-availability-button link link--text underlined-link">
+                {{ 'products.product.pickup_availability.refresh' | t }}
+              </button>
+            </div>
+          </pickup-availability-preview>
+        </template>
+      </pickup-availability>
 
-    <script src="{{ 'pickup-availability.js' | asset_url }}" defer="defer"></script>
-  {%- endif -%}
-</div>
+      <script src="{{ 'pickup-availability.js' | asset_url }}" defer="defer"></script>
+    {%- endif -%}
+  </div>
 </div>
 
 {% comment %} GA add_to_cart event {% endcomment %}
 <script>
-  function gaAddToCartEvent($this){
-    
+  function gaAddToCartEvent($this) {
     function getShopifyClientId() {
       const match = document.cookie.match(/(?:^|; )_shopify_y=([^;]*)/);
       return match ? decodeURIComponent(match[1]) : null;
@@ -663,20 +709,22 @@
       ecommerce: {
         currency: '{{ shop.currency }}',
         value: priceNumber ? priceNumber : "{{ first_variant.price | remove: '.00' }}",
-        items: [{
-          item_id: variantSku ? variantSku.value : '{{ first_variant.sku }}',
-          item_name: '{{ product.title | escape }}',
-          item_brand: '{{ product.vendor | escape }}',
-          item_variant: variantTitle.value,
-          price: priceNumber ? priceNumber : "{{ first_variant.price | remove: '.00' }}",
-          quantity: quantityInput ? parseInt(quantityInput.value, 10) : 1
-        }],
+        items: [
+          {
+            item_id: variantSku ? variantSku.value : '{{ first_variant.sku }}',
+            item_name: '{{ product.title | escape }}',
+            item_brand: '{{ product.vendor | escape }}',
+            item_variant: variantTitle.value,
+            price: priceNumber ? priceNumber : "{{ first_variant.price | remove: '.00' }}",
+            quantity: quantityInput ? parseInt(quantityInput.value, 10) : 1,
+          },
+        ],
         timestamp: timestamp,
         client_id: shopifyClientId,
         url: currentUrl,
         price: priceNumber ? priceNumber : "{{ first_variant.price | remove: '.00' }}",
         product_title: '{{ product.title | escape }}',
-      }
+      },
     });
   }
 </script>

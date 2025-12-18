@@ -31,6 +31,11 @@
     assign url_ns = url_ns | prepend: 'shadow-box-'
     assign is_a_shadow_box_default = true
   endif
+
+  # if product has a tag of "Hide", show_quick_add = false
+  if card_product and card_product.tags contains 'Hide'
+    assign show_quick_add = false
+  endif
 -%}
 
 {%- if card_product and card_product != empty -%}
@@ -91,7 +96,7 @@
   <script type="application/json" data-product-metafields>
     {
       "custom": {
-        "hide_mini_variants_from_d2c": {{ card_product.metafields.custom.hide_mini_variants_from_d2c | json }}
+        "hide_mini_variants_from_d2c": {{ shop.metafields.custom.d2c_hide_minis | json }}
       }
     }
   </script>
@@ -116,7 +121,7 @@
                   --flag-bg: {{ flag.background_color }};
                   background-color: var(--flag-bg) !important;
                 }
-              </style>              
+              </style>
               <div class="card__flag" >
                 <div class="card__flag-inner" style="--color: {{ flag.text_color }};--background-color: {{ flag.background_color }}">
                   {{ flag.text | metafield_tag }}
@@ -129,6 +134,7 @@
       {%- endfor -%}
     {% endcapture %}
 
+    {% comment %} TODO: only show wrap if condition is met {% endcomment %}
     <div class="card__flag-wrap">
       {% if has_collection_flags %}
         {% for flag in collection_flags.value %}

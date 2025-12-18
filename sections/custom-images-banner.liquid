@@ -1,56 +1,69 @@
 {% if section.settings.yotpo_widget_id != blank %}
+  {% comment %}
+    To use the Yotpo Pictures Widget, you need to set the "Yotpo Widget Id" in the section settings.
+    You also need to have Yotpo installed and configured on your store.
+  {% endcomment %}
   <div
     class="yotpo yotpo-pictures-widget"
-    data-gallery-id="{{ section.settings.yotpo_widget_id }}">
-  </div>
+    data-gallery-id="{{ section.settings.yotpo_widget_id }}"
+    {% if product %}
+      data-product-id="{{ product.id }}"
+    {% endif %}
+  ></div>
 {% else %}
-{% for meta_object in shop.metaobjects['see_what_others_have'].values %}
-  {% assign show_section = false %}
-  {% if product.tags contains meta_object.product_tag_to_assign %}
-    {% assign show_section = true %}
-  {% endif %}
-  {% for collection in product.collections %}
-    {% if collection.id == meta_object.collection_to_assign.value.id %}
+  {% for meta_object in shop.metaobjects.see_what_others_have.values %}
+    {% assign show_section = false %}
+    {% if product.tags contains meta_object.product_tag_to_assign %}
       {% assign show_section = true %}
     {% endif %}
-  {% endfor %}
-  {% if product.id == meta_object.product_to_assign.value.id %}
-    {% assign show_section = true %}
-  {% endif %}
-  {% if show_section %}
-    <div class="custom-images-banner-container">
-      <div class="images-banner-title-wrapper">
-        {{ meta_object.title |  capitalize}}
-      </div>
-      <div class="images-banner-item-wrapper">
-        <div class="images-banner-item-inner swiper-wrapper">
-          {% for image in meta_object.images.value %}
-            <div class="images-banner-item-card swiper-slide">
-              <img src="{{ image |  img_url: 'master' }}" alt="{{ image.alt }}">
-            </div>
-          {% endfor %}
+    {% for collection in product.collections %}
+      {% if collection.id == meta_object.collection_to_assign.value.id %}
+        {% assign show_section = true %}
+      {% endif %}
+    {% endfor %}
+    {% if product.id == meta_object.product_to_assign.value.id %}
+      {% assign show_section = true %}
+    {% endif %}
+
+    {% if show_section %}
+      <div class="custom-images-banner-container">
+        <div class="images-banner-title-wrapper">
+          {{ meta_object.title | capitalize }}
+        </div>
+
+        {%- comment -%}
+          If you don't want to use the Yotpo Pictures Widget, you can upload images directly to the metaobject.
+          Just make sure to add images to the "images" field of the metaobject.
+        {%- endcomment -%}
+        <div class="images-banner-item-wrapper">
+          <div class="images-banner-item-inner swiper-wrapper">
+            {% for image in meta_object.images.value %}
+              <div class="images-banner-item-card swiper-slide">
+                <img src="{{ image |  img_url: 'master' }}" alt="{{ image.alt }}">
+              </div>
+            {% endfor %}
+          </div>
         </div>
       </div>
-    </div>
-  {% endif %}
-{% endfor %}
+    {% endif %}
+  {% endfor %}
 {% endif %}
 
 {% schema %}
+{
+  "name": "Images Banner",
+  "class": "product product-section images-banner-slider",
+  "settings": [
     {
-        "name": "Images Banner",
-        "class": "product product-section images-banner-slider",
-        "settings": [
-          {
-            "type": "text",
-            "id": "yotpo_widget_id",
-            "label": "Yotpo Widget Id"
-          }           
-        ],
-        "presets": [
-          {
-            "name": "Custom Images Banner"
-          }
-        ],
+      "type": "text",
+      "id": "yotpo_widget_id",
+      "label": "Yotpo Widget Id"
     }
+  ],
+  "presets": [
+    {
+      "name": "Custom Images Banner"
+    }
+  ]
+}
 {% endschema %}

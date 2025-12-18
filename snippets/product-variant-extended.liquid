@@ -27,23 +27,34 @@
   {%- assign product_has_3_options = true -%}
 {%- endif -%}
 
+{% assign print_size_index = -1 %}
+{% for option in product.options_with_values %}
+  {% if option.name == 'Print Size' %}
+    {% assign print_size_index = forloop.index0 %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+
 {% assign discount_meta = '' %}
 {%- for collection in product.collections -%}
   {% assign discount_metaobject = collection.metafields.custom.collection_discount.value %}
 
   {% if discount_metaobject %}
-    {% assign now = 'now' | date: "%s" %}
-    {% assign today_start = 'now' | date: "%Y-%m-%d 00:00:00" | date: "%s" %}
-    {% assign today_end = 'now' | date: "%Y-%m-%d 23:59:59" | date: "%s" %}
+    {% assign now = 'now' | date: '%s' %}
+    {% assign today_start = 'now' | date: '%Y-%m-%d 00:00:00' | date: '%s' %}
+    {% assign today_end = 'now' | date: '%Y-%m-%d 23:59:59' | date: '%s' %}
 
     {%- assign start_raw = discount_metaobject.start_date %}
     {%- assign end_raw = discount_metaobject.end_date %}
 
-    {%- assign start_date = start_raw | default: today_start | date: "%s" %}
-    {%- assign end_date = end_raw | default: today_end | date: "%s" %}
+    {%- assign start_date = start_raw | default: today_start | date: '%s' %}
+    {%- assign end_date = end_raw | default: today_end | date: '%s' %}
 
     {% if now >= start_date and now <= end_date %}
-      {% assign discount_meta = discount_metaobject.percentage | append: ':' | append: discount_metaobject.discount_value %}
+      {% assign discount_meta = discount_metaobject.percentage
+        | append: ':'
+        | append: discount_metaobject.discount_value
+      %}
     {% endif %}
   {% endif %}
 {%- endfor -%}
@@ -51,18 +62,21 @@
 {%- if product.metafields.custom.product_discounts.value != blank -%}
   {%- assign discount_metaobject = product.metafields.custom.product_discounts.value -%}
   {% if discount_metaobject %}
-    {% assign now = 'now' | date: "%s" %}
-    {% assign today_start = 'now' | date: "%Y-%m-%d 00:00:00" | date: "%s" %}
-    {% assign today_end = 'now' | date: "%Y-%m-%d 23:59:59" | date: "%s" %}
+    {% assign now = 'now' | date: '%s' %}
+    {% assign today_start = 'now' | date: '%Y-%m-%d 00:00:00' | date: '%s' %}
+    {% assign today_end = 'now' | date: '%Y-%m-%d 23:59:59' | date: '%s' %}
 
     {%- assign start_raw = discount_metaobject.start_date %}
     {%- assign end_raw = discount_metaobject.end_date %}
 
-    {%- assign start_date = start_raw | default: today_start | date: "%s" %}
-    {%- assign end_date = end_raw | default: today_end | date: "%s" %}
+    {%- assign start_date = start_raw | default: today_start | date: '%s' %}
+    {%- assign end_date = end_raw | default: today_end | date: '%s' %}
 
     {% if now >= start_date and now <= end_date %}
-      {% assign discount_meta = discount_metaobject.percentage | append: ':' | append: discount_metaobject.discount_value %}
+      {% assign discount_meta = discount_metaobject.percentage
+        | append: ':'
+        | append: discount_metaobject.discount_value
+      %}
     {% endif %}
   {% endif %}
 {%- endif -%}
@@ -73,6 +87,8 @@
     class="no-js-hidden"
     data-section="{{ section_id }}"
     data-url="{{ product.url }}"
+    data-product-type="{{ product.type | escape }}"
+    data-print-size-index="{{ print_size_index }}"
     {% if update_url == false %}
       data-update-url="false"
     {% endif %}
@@ -82,7 +98,7 @@
     {%- assign product_options_reversed = product.options_with_values | reverse -%}
 
     {% assign first_variant_option2 = product.selected_or_first_available_variant %}
-    {% if settings.enable_frame_default_selected and product.selected_variant == nil %}
+    {% if settings.enable_frame_default_selected and product.selected_variant == null %}
       {% for var in product.variants %}
         {% if var.title contains 'White' %}
           {% unless var.title contains 'Anti-Glare' %}
@@ -92,7 +108,7 @@
         {% endif %}
       {% endfor %}
     {% endif %}
-  
+
     {%- for option in product.options_with_values -%}
       {%- if product_limited -%}
         {%- unless option.name == 'Framing' or option.name == 'Color' -%}
@@ -113,11 +129,17 @@
               {%- endif -%}
             {% endif %}
             <legend class="form__label">Frame Size</legend>
-            {% render 'product-options-extended', product: product, first_variant: first_variant_option2, option: option, block: block, section_id: section_id, has_3_options: product_has_3_options %}
+            {% render 'product-options-extended',
+              product: product,
+              first_variant: first_variant_option2,
+              option: option,
+              block: block,
+              section_id: section_id,
+              has_3_options: product_has_3_options
+            %}
           </fieldset>
         {%- endunless -%}
       {%- else -%}
-      
         <fieldset class="{% if product_has_3_options %}has-3{% endif %} js product-form__input option-container {% if option.name == 'Frame Color' %}option-framing{% endif%} option-{{ option.name | replace: " ", "-" | downcase }}">
           {%- assign opt_name = option.name -%}
           {%- if option.name == 'Frame Style' -%}
@@ -133,50 +155,67 @@
           {% endif %}
           {% if option.name == 'Print Size' %}
             {% comment %} <div class="option-label size-error-message">Please Select A Size</div> {% endcomment %}
-            <div class="option-label {{ option.name | handleize }}" id="{{ option.name | handleize }}">
-              {% unless section_id == 'cart-drawer' %}
-                <div class="tool-tip-wrap">
-                  <a href="javascript:" class="tool-tip-icon" onclick="this.closest('.variant_picer-container').classList.add('active')" aria-label="Open Print Size Information Drawer">i</a>
-                </div>
-              {% endunless %}
-            </div>
+            {% comment %}
+              <div class="option-label {{ option.name | handleize }}" id="{{ option.name | handleize }}">
+                {% unless section_id == 'cart-drawer' %}
+                {% endunless %}
+              </div>
+            {% endcomment %}
           {% else %}
             <div class="option-label {{ option.name | handleize }}" id="{{ option.name | handleize }}">
-              <legend class="form__label">{{ opt_name }}{% unless option.name == 'Print Size' or option.name == 'Frame Style' %}:{% endunless %}</legend>
+              <legend class="form__label">
+                {{ opt_name -}}
+                {%- unless option.name == 'Print Size' or option.name == 'Frame Style' %}:{% endunless %}
+              </legend>
               {% if product_has_3_options %}
                 {% unless option.name == 'Frame Style' %}
                   <span class="option-title">
                     {% if option.name == 'Frame Color' %}
                       {%- assign premium_or_mini = false -%}
-                      {% if product.selected_or_first_available_variant.option1 == 'Premium Archival' or product.selected_or_first_available_variant.option1 == 'Mini' %}
+                      {% if product.selected_or_first_available_variant.option1 == 'Premium Archival'
+                        or product.selected_or_first_available_variant.option1 contains 'Mini'
+                      %}
                         {%- assign premium_or_mini = true -%}
                       {% endif %}
-                      <span class="option-title-text" data-option1="{{ product.selected_or_first_available_variant.option1 }}">{{ first_variant_option2.option2 }}</span>
-                      <span class="only-pa {% if premium_or_mini != true and product.selected_or_first_available_variant.option2 contains 'Blue' or product.selected_or_first_available_variant.option2 contains 'Natural' %}show{% endif %}">(Only available in Premium Archival)</span>
+                      <span
+                        class="option-title-text"
+                        data-option1="{{ product.selected_or_first_available_variant.option1 }}"
+                      >
+                        {{- first_variant_option2.option2 -}}
+                      </span>
+                      <span class="only-pa {% if premium_or_mini != true and product.selected_or_first_available_variant.option2 contains 'Blue' or product.selected_or_first_available_variant.option2 contains 'Natural' %}show{% endif %}"
+                        >(Only available in Premium Archival)</span
+                      >
                     {% elsif option.name == 'Print Size' %}
                       {{ product.selected_or_first_available_variant.option3 }}
                     {% endif %}
                   </span>
                 {% endunless %}
-                {% if option.name == 'Frame Style' %}
-                  {% unless section_id == 'cart-drawer' %}
-                    <div class="tool-tip-wrap">
-                      <a href="javascript:" class="tool-tip-icon" onclick="this.closest('.variant_picer-container').classList.add('active')" aria-label="Open Frame Styles Information Drawer">i</a>
-                    </div>
-                  {% endunless %}
-                {% endif %}
               {% else %}
                 {% unless option.name == 'Print Size' %}
                   <span class="option-title">{{ first_variant_option2.option2 }}</span>
                 {% else %}
                   {% unless product.type == 'general' %}
-                    <a href="javascript:" onclick="this.closest('.variant_picer-container').classList.add('active')" class="size-and-more">Sizing & More</a>
+                    <a
+                      href="javascript:"
+                      onclick="this.closest('.variant-picker__container').classList.add('active')"
+                      class="size-and-more"
+                      >Sizing & More</a
+                    >
                   {% endunless %}
                 {% endunless %}
               {% endif %}
             </div>
-          {% endif  %}
-          {% render 'product-options-extended', product: product, first_variant: first_variant_option2, option: option, block: block, section_id: section_id, has_3_options: product_has_3_options, discount_meta: discount_meta %}
+          {% endif %}
+          {% render 'product-options-extended',
+            product: product,
+            first_variant: first_variant_option2,
+            option: option,
+            block: block,
+            section_id: section_id,
+            has_3_options: product_has_3_options,
+            discount_meta: discount_meta
+          %}
         </fieldset>
 
         {% if option.name == 'Frame Color' or option.name == 'Framing' and product_limited == false %}
@@ -193,12 +232,12 @@
             assign current_variant = product.selected_or_first_available_variant
             if settings.enable_frame_default_selected
               unless product.selected_variant
-                if first_variant_option2 
+                if first_variant_option2
                   assign current_variant = first_variant_option2
-                endif 
+                endif
               endunless
-            endif 
-              
+            endif
+
             assign current_is_anti_glare = false
             assign anti_glare_variant = false
             assign glare_variant = false
@@ -255,19 +294,18 @@
                 if variant.option1 == option_val1 and variant.option2 == 'No Frame Anti-Glare' and variant.option3 == option_val3
                   assign anti_glare_variant = variant
                   break
-                endif 
+                endif
               endfor
               for variant in product.variants
                 if variant.option1 == option_val1 and variant.option2 == 'No Frame' and variant.option3 == option_val3
                   assign glare_variant = variant
                   break
-                endif 
+                endif
               endfor
             endif
           -%}
 
           <div class="option-glare {% if product_has_3_options %}has-3{% endif %} {% if is_a_final_sale_product%}{%- unless anti_glare_variant %}hide{% endunless -%}{% endif %}">
-          
             <div class="input-block" {{ option.selected_value }}>
               <input
                 type="checkbox"
@@ -276,7 +314,9 @@
                 {% if current_is_anti_glare %}
                   checked
                 {% else %}
-                  {% if current_variant.title contains 'No Frame' or current_variant.option1 == 'Mini' %}disabled{% endif %}
+                  {% if current_variant.title contains 'No Frame' or current_variant.option1 contains 'Mini' -%}
+                    disabled
+                  {%- endif %}
                   {%- unless anti_glare_variant %}disabled{% endunless -%}
                 {% endif %}
               >
@@ -321,10 +361,8 @@
                 {% endif %}
               {% endif %}
             </div>
-
           </div>
         {% endif %}
-
       {%- endif -%}
     {%- endfor -%}
 

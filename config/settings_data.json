@@ -12,8 +12,6 @@
     "enable_frame_default_selected": true,
     "enable_headless_redirect": false,
     "enable_announcement_bar": false,
-    "announcement_bg": "#2e5c7c",
-    "announcement_font_color": "#ffffff",
     "announcement_text": "<p>Save Up to 30% Off</p>",
     "announcement_link": "shopify://collections/most-popular",
     "enable_tracking": false,
@@ -63,6 +61,7 @@
     "card_shadow_horizontal_offset": 0,
     "card_shadow_vertical_offset": 4,
     "card_shadow_blur": 5,
+    "product__lead-times": "[photography][Small]:5 business days\n[photography][Medium]:5 business days\n[photography][Large]:5 business days\n[photography][X-Large]:5 business days\n[photography][Oversized]:5 business days\n[diptych][Small (x2)]:5 business days\n[diptych][Medium (x2)]:5 business days\n[diptych][Large (x2)]:5 business days\n[diptych][X-Large (x2)]:5 business days\n[diptych][Oversized (x2)]:5 business days\n[Clothing][L]:3 days\n[triptych][Small (x3)]:5 business days\n[triptych][Medium (x3)]:5 business days\n[triptych][Large (x3)]:5 business days\n[triptych][X-Large (x3)]:5 business days\n[triptych][Oversized (x3)]:5 business days",
     "collection_card_style": "standard",
     "collection_card_image_padding": 0,
     "collection_card_text_alignment": "left",
@@ -157,10 +156,10 @@
     "show_discount_calculator": false,
     "discount_calculator_single": false,
     "single_discount_threshold": "999: Gift With Purchase",
-    "discount_calculator_values": "100-499: 15% | 500-999: 20% | 1000-2999: 25% | 3000-100000: 30%",
+    "discount_calculator_values": "100-499: 15% | 500-999: 20% | 1000-2499: 25% | 2500-100000: 30%",
     "rebuy_cart_widget": "170371",
-    "enable_cart_footer_message": false,
-    "cart_footer_message": "Total Reflects Free Framing Discount",
+    "cart_footer_message_2": "FREE GROUND SHIPPING OVER $499",
+    "cart_footer_message_1": "",
     "made_to_order_rich": "<p></p><p><strong>Made to order</strong></p><p>These products are made to order and ship from our manufacturing partner. Please expect your product to arrive up to 14 days after your order was placed. </p><p></p><p><strong>Custom Order</strong></p><p>These are printed and framed to order and ship from our framing facility. Please expect your product to arrive up to 21 days after your order was placed. </p><p></p><p><strong>Ready to ship</strong></p><p>These products are ready to ship, unlike other products, which are made to order. </p>",
     "custom_order_rich": "<p></p><p><strong>Made to order</strong></p><p>These products are made to order and ship from our manufacturing partner. Please expect your product to arrive up to 14 days after your order was placed. </p><p></p><p><strong>Custom Order</strong></p><p>These are printed and framed to order and ship from our framing facility. Please expect your product to arrive up to 21 days after your order was placed. </p><p></p><p><strong>Ready to ship</strong></p><p>These products are ready to ship, unlike other products, which are made to order. </p>",
     "ready_rich": "<p></p><p><strong>Made to order</strong></p><p>These products are made to order and ship from our manufacturing partner. Please expect your product to arrive up to 14 days after your order was placed. </p><p></p><p><strong>Custom Order</strong></p><p>These are printed and framed to order and ship from our framing facility. Please expect your product to arrive up to 21 days after your order was placed. </p><p></p><p><strong>Ready to ship</strong></p><p>These products are ready to ship, unlike other products, which are made to order. </p>",
@@ -168,6 +167,10 @@
     "need_customer_tag": false,
     "discount_customer_tag1": "Lemonade",
     "allow_all_frame": true,
+    "announcement_bg": "#2e5c7c",
+    "announcement_font_color": "#ffffff",
+    "enable_cart_footer_message": true,
+    "cart_footer_message": "Total Reflects Free Framing Discount",
     "sections": {
       "main-password-header": {
         "type": "main-password-header",
@@ -209,11 +212,6 @@
           "inject_sdk_loader": false
         }
       },
-      "10641372206048101839": {
-        "type": "shopify://apps/rebuy-personalization-engine/blocks/rebuy-global-embed/a26ae9b9-933b-40bf-bbc6-bf1220bbc4dc",
-        "disabled": false,
-        "settings": {}
-      },
       "11945366711752539959": {
         "type": "shopify://apps/zendesk/blocks/zendesk_web_widget/c0b417b1-b90b-4754-baaf-f55627e6acd4",
         "disabled": true,
@@ -229,26 +227,57 @@
         "disabled": false,
         "settings": {}
       },
+      "5057006142565981955": {
+        "type": "shopify://apps/affirm-pay-over-time-messaging/blocks/cart-drawer-embed-block/6dce54be-130d-4d13-9636-1e8f611b3071",
+        "disabled": false,
+        "settings": {
+          "logo_align_drawer": "left",
+          "font_size_drawer": 16,
+          "logo_color_drawer": "blue",
+          "logo_type_drawer": "logo",
+          "public_api_key_drawer": "",
+          "cart_drawer_selector": "",
+          "cart_drawer_total_selector": "",
+          "add_to_cart_selector": "",
+          "adjacent_element_selector": ""
+        }
+      },
+      "12971870119081462041": {
+        "type": "shopify://apps/novo-ticker-marquee/blocks/app-embed/b969990f-b28c-4b2c-b342-776cd6183622",
+        "disabled": true,
+        "settings": {
+          "flickity": false
+        }
+      },
+      "13485262428272640058": {
+        "type": "shopify://apps/meta-business-ai/blocks/mwp-embed/a4b3e14c-421b-4c0e-977a-2558fbce5052",
+        "disabled": false,
+        "settings": {}
+      },
       "11260423399377097230": {
         "type": "shopify://apps/infinite-color-search-by-hoppn/blocks/color-wheel/fe3493c6-4cbe-422f-af57-5a01dd968599",
         "disabled": true,
         "settings": {
           "store_logo": "shopify://shop_images/gray-malin-logo.svg",
           "layout_type": "standard",
+          "ratios": "default",
           "show_brand_name": false,
           "show_product_title": true,
           "show_price": false,
           "show_second_image": true,
+          "theme_font": true,
           "widget_scale_desktop": 100,
           "right_position_desktop": 30,
           "bottom_position_desktop": 30,
           "widget_scale_mobile": 80,
           "right_position_mobile": 15,
           "bottom_position_mobile": 45,
+          "widget_position": "right",
           "widget_style": "custom",
           "widget_text_color": "#2e5c7c",
           "widget_bg_color": "#e8eef0",
-          "spelling_style": "color"
+          "spelling_style": "color",
+          "show_widget": true
         }
       }
     },
@@ -327,6 +356,28 @@
           "button": "#2e5c7c",
           "button_label": "#ffffff",
           "secondary_button_label": "#ffffff",
+          "shadow": "#3e4856"
+        }
+      },
+      "scheme-holiday": {
+        "settings": {
+          "background": "#84090f",
+          "background_gradient": "",
+          "text": "#ffffff",
+          "button": "#84090f",
+          "button_label": "#ffffff",
+          "secondary_button_label": "#84090f",
+          "shadow": "#500d10"
+        }
+      },
+      "scheme-b704a1b8-31b4-4e96-ab46-577aa0318c00": {
+        "settings": {
+          "background": "#e8eef0",
+          "background_gradient": "",
+          "text": "#2e5c7c",
+          "button": "#2e5c7c",
+          "button_label": "#ffffff",
+          "secondary_button_label": "#2e5c7c",
           "shadow": "#3e4856"
         }
       }
