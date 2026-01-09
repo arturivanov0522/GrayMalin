@@ -12,29 +12,10 @@
 {% endcomment %}
 
 {%- liquid
-  if section.settings.hide_variants and variant_images.size == product.media.size
-    assign single_media_visible = true
-  endif
-
+  
   assign media_count = product.media.size
   if section.settings.hide_variants and media_count > 1 and variant_images.size > 0
     assign media_count = media_count | minus: variant_images.size | plus: 1
-  endif
-
-  if media_count == 1 or single_media_visible
-    assign single_media_visible_mobile = true
-  endif
-
-  if media_count == 0 or single_media_visible_mobile or section.settings.mobile_thumbnails == 'show' or section.settings.mobile_thumbnails == 'columns' and media_count < 3
-    assign hide_mobile_slider = true
-  endif
-
-  if section.settings.media_size == 'large'
-    assign media_width = 0.65
-  elsif section.settings.media_size == 'medium'
-    assign media_width = 0.55
-  elsif section.settings.media_size == 'small'
-    assign media_width = 0.45
   endif
 
   assign id_append = ''
@@ -45,45 +26,11 @@
 
 {{ 'component-card.css' | asset_url | stylesheet_tag }}
 
-{%- liquid
-  assign is_framing = false
-  assign is_vertical = false
-  if product.metafields['Photography Data'].Orientation
-    assign is_framing = true
-    if product.metafields['Photography Data'].Orientation == 'vertical'
-      assign is_vertical = true
-    endif
-  endif
-
-  assign arrangement = 'default'
-  if product.metafields['Photography Data']['Panel Arrangement']
-    assign arrangement = product.metafields['Photography Data']['Panel Arrangement']
-  endif
-
-  comment
-    // TODO: rebuild this
-  endcomment
-
-  assign framed = false
-  if product.title contains 'Frame'
-    unless product.handle contains 'final-sale'
-      assign framed = true
-    endunless
-  endif
-
-  assign is_final_sale = false
-  if product.handle contains 'final-sale'
-    assign is_final_sale = true
-  endif   
-
-  assign handleizedProductType = product.type | handleize
--%}
-
 
 <media-gallery
   id="MediaGallery-{{ section.id }}{{ id_append }}"
   role="region"
-  class="{% if product.selected_variant.title contains 'Mini' %}is-mini{% endif %} pdp-carousel-wrap loading cb-product-card {% if is_framing %}{% if is_vertical %}product-vertical vertical-type-{{ arrangement }} {% else %}horizontal-type-{{ arrangement }} {% endif %}{% endif %}{% if section.settings.enable_sticky_info %} product__column-sticky {% endif %} {% if framed %} framed{% endif %}"
+  class="pdp-carousel-wrap loading cb-product-card{% if section.settings.enable_sticky_info %} product__column-sticky {% endif %} {% if framed %} framed{% endif %}"
   aria-label="{{ 'products.product.media.gallery_viewer' | t }}"
   data-desktop-layout="{{ section.settings.gallery_layout }}"
 >
@@ -119,7 +66,7 @@
                   "
                   src="{{ product.featured_image | image_url: width: product.featured_image.width }}"
                   sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
-                  alt="{% if product.featured_image.alt == product.title %}{% if handleizedProductType == 'photography' %}Photography by Gray Malin of {{ product.title }}{% else %}{{ product.title }} by Gray Malin{% endif %}{% elsif product.featured_image.alt %}{{ product.featured_image.alt | escape }}{% endif %}"
+                  alt="{% if product.featured_image.alt == product.title %}{{ product.title }} by Gray Malin{% elsif product.featured_image.alt %}{{ product.featured_image.alt | escape }}{% endif %}"
                   class="motion-reduce{% if section.settings.image_zoom %} zoom--enabled{% endif %}"
                   loading="lazy"
                   width="{{ product.featured_image.width }}"
@@ -161,7 +108,7 @@
                       "
                       src="{{ image | image_url: width: image.width }}"
                       sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
-                      alt="{% if image.alt == product.title %}{% if handleizedProductType == 'photography' %}Photography by Gray Malin of {{ product.title }}{% else %}{{ product.title }} by Gray Malin{% endif %}{% elsif image.alt %}{{ image.alt | escape }}{% endif %}"
+                      alt="{% if image.alt == product.title %}{{ product.title }} by Gray Malin{% elsif image.alt %}{{ image.alt | escape }}{% endif %}"
                       class="motion-reduce{% if section.settings.image_zoom %} zoom--enabled{% endif %}"
                       loading="lazy"
                       width="{{ image.width }}"
@@ -231,7 +178,7 @@
                         "
                         src="{{ image | image_url: width: 533 }}"
                         sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
-                        alt="{% if image.alt == product.title %}{% if handleizedProductType == 'photography' %}Photography by Gray Malin of {{ product.title }}{% else %}{{ product.title }} by Gray Malin{% endif %}{% elsif image.alt %}{{ image.alt | escape }}{% endif %}"
+                        alt="{% if image.alt == product.title %}{{ product.title }} by Gray Malin{% elsif image.alt %}{{ image.alt | escape }}{% endif %}"
                         class="motion-reduce"
                         loading="lazy"
                         width="{{ image.width }}"
