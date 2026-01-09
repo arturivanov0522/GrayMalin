@@ -1,0 +1,88 @@
+{% comment %}
+  Renders product variant options
+
+  Accepts:
+  - product: {Object} product object.
+  - option: {Object} current product_option object.
+  - block: {Object} block object.
+
+{% endcomment %}
+{%- liquid
+  assign variants_available_arr = product.variants | map: 'available'
+  assign variants_option1_arr = product.variants | map: 'option1'
+
+  assign product_form_id = 'product-form-' | append: section.id
+
+  assign current_variant = product.selected_or_first_available_variant
+  assign option_downcased = option.name | downcase
+-%}
+
+{%- unless framing_option_position == false -%}
+  <div id="cb-framing_option_position" style="display: none;" data-opt_pos="{{ framing_option_position }}"></div>
+{%- endunless -%}
+
+
+<div class="product-form-flex alternate {% if option_downcased == 'framing' %}framing{% endif %}">
+  {%- for value in option.values -%}
+    {%- liquid
+      assign value_downcased = value | downcase
+      assign option_disabled = true
+
+      for option1_name in variants_option1_arr
+        case option.position
+          when 1
+            if variants_option1_arr[forloop.index0] == value and variants_available_arr[forloop.index0]
+              assign option_disabled = false
+            endif
+          when 2
+            if option1_name == product.selected_or_first_available_variant.option1 and variants_option2_arr[forloop.index0] == value and variants_available_arr[forloop.index0]
+              assign option_disabled = false
+            endif
+          when 3
+            if option1_name == product.selected_or_first_available_variant.option1 and variants_option2_arr[forloop.index0] == product.selected_or_first_available_variant.option2 and variants_option3_arr[forloop.index0] == value and variants_available_arr[forloop.index0]
+              assign option_disabled = false
+            endif
+        endcase
+      endfor
+    -%}
+    
+    {%- liquid
+      assign size_class = 'size-large'
+      assign size_title = ''
+      assign size_value = value
+
+      assign value_split = value | split: ' '
+      assign size_title = value_split[0]
+      assign size_value = value | replace_first: size_title, ''
+
+    -%}
+
+    {% for variant in product.variants %}
+      {% if variant.options[0] == value %}
+        {% assign current_variant_current_option = variant %}
+      {% endif %}
+    {% endfor %}
+
+    
+      <input
+        data-frame-size="{{ size_class }}"
+        type="radio"
+        id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+        name="{{ option.name }}"
+        value="{{ value | escape }}"
+        form="{{ product_form_id }}"
+        {% if option.selected_value == value %}
+          checked
+        {% endif %}
+        {% if option_disabled %}
+          class="disabled"
+        {% endif %}
+      >
+      <label for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}" class="{% if clothing %}clothing-selector{% endif %} frame-option">
+        {{ size_title | uppercase }}        
+        
+        <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
+      </label>
+    
+  {%- endfor -%}
+</div>
