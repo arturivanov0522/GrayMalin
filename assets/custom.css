@@ -764,10 +764,10 @@
   background-color: #8b8a8a;
 }
 
-.cb-swatches-container .cb-swatch-item.multi-frame {
+/* .cb-swatches-container .cb-swatch-item.multi-frame {
   border-color: #000000;
   background-color: #000000;
-}
+} */
 
 .cb-swatches-container .cb-swatch-item.navy-frame {
   border-color: #13266c;
@@ -828,9 +828,14 @@
   border-color: #d3d3d3;
   background-color: #d3d3d3;
 }
-.cb-swatches-container .cb-swatch-item.multi {
-  /* background-color: #000000 */
+.cb-swatches-container .cb-swatch-item.multi-frame {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: conic-gradient(#6495ed, #c4a484, #ffc0cb, #008000, #6495ed);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12) inset, 0 2px 8px rgba(0, 0, 0, 0.15);
 }
+
 .cb-swatches-container .cb-swatch-item.navy-frame {
   border-color: #000080;
   background-color: #000080;
