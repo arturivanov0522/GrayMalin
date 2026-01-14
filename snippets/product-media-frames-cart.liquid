@@ -57,7 +57,7 @@
 
   assign arrangement = 'default'
   if product.metafields['Photography Data']['Panel Arrangement']
-    assign arrangement = product.metafields['Photography Data']['Panel Arrangement']
+    assign arrangement = product.metafields['Photography Data']['Panel Arrangement'] | downcase
   endif
 
   comment

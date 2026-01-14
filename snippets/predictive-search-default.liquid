@@ -106,7 +106,7 @@
               {%- liquid
                 assign arrangement = 'default'
                 if ds_product.object.metafields['Photography Data']['Panel Arrangement']
-                  assign arrangement = ds_product.object.metafields['Photography Data']['Panel Arrangement']
+                  assign arrangement = ds_product.object.metafields['Photography Data']['Panel Arrangement'] | downcase
                 endif
 
                 assign is_framing = false
