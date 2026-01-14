@@ -14,9 +14,6 @@
 
 {{ 'component-visual-display.css' | asset_url | stylesheet_tag }}
 
-{%- assign temp = custom_filters.value | replace: '[', '' | replace: ']', '' | replace: '"', '' -%}
-{%- assign custom_filters_list = temp | split: ',' -%}
-
 <div class="facets-container{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
   <facet-filters-form class="facets facet-filters-form">
     <form
@@ -28,72 +25,11 @@
         <input name="options[prefix]" type="hidden" value="last">
       {%- endif -%}
 
-      {% if enable_filtering %}
-        {% comment %} Heading is the first tabbable element on filter type horizontal {% endcomment %}
-        <div
-          id="FacetsWrapperDesktop"
-          class="facets__wrapper facets__wrapper--alternate"
-        >
-          <h2 class="facets__heading caption-large text-body">
-            {{ 'products.facets.filter_by_label' | t }}
-          </h2>
-          <ul
-            class="facets-layout-list facets__list list-unstyled no-js-hidden"
-            role="list"
-          >
-            {%- assign active_filters_size = 0 -%}
-            {%- for item in collection.filters -%}          
-              {%- for active_value in item.active_values -%}              
-                {%- assign active_filters_size = forloop.length -%}
-              {%- endfor -%}
-            {%- endfor -%}
+      {%- comment -%}
+        Desktop filters are hidden - all filtering happens in mobile drawer.
+        This form is just here to maintain the structure.
+      {%- endcomment -%}
 
-            <li class="list-menu__item facets__item">
-              <facet-remove>                              
-                <a href="/collections/all" class="active-facets__button-remove active-facets-alternate__button-remove{% if active_filters_size == 0 %} clear-all--active{% endif %}">
-                  All
-                </a>
-              </facet-remove>
-            </li>              
-            {%- for filter in custom_filters_list -%}
-              {% assign filter_label = filter %}
-              {% if filter contains '|' %}
-                {%- assign filter_split = filter | split: '|' -%}
-                {%- assign filter_label = filter_split[0] -%}
-              {% endif %}
-
-              {% assign is_active = false %}                    
-    
-              {%- for item in collection.filters -%}          
-                {%- for active_value in item.active_values -%}              
-                
-                  {% if active_value.value == filter %}                
-                    {% assign is_active = true %}
-                  {% endif %}
-                {%- endfor -%}
-              {%- endfor -%}
-
-              <li class="list-menu__item facets__item">
-                <label
-                  for="Filter-filter.p.tag-{{ forloop.index }}"
-                  class="facets__label facet-checkbox{% if is_active %} active{% endif %}"
-                >
-                  <input    
-                    class="facets__radio"                
-                    type="radio"
-                    name="filter.p.tag"
-                    value="{{- filter | strip -}}"
-                    id="Filter-filter.p.tag-{{ forloop.index }}"
-                    {% if value.active %}checked{% endif %}                      
-                  >                    
-                  {{- filter_label | strip -}}
-                </label>
-              </li>
-            {%- endfor -%}
-          </ul>                              
-        </div>        
-      {% endif %}      
-      
       <div class="product-count visually-hidden" role="status">
         <h2 class="product-count__text text-body">
           <span id="ProductCount">
@@ -103,8 +39,8 @@
               {{ 'products.facets.product_count_simple' | t: count: results.products_count }}
             {%- else -%}
               {{
-              'products.facets.product_count'
-              | t: product_count: results.products_count, count: results.all_products_count
+                'products.facets.product_count'
+                | t: product_count: results.products_count, count: results.all_products_count
               }}
             {%- endif -%}
           </span>
@@ -112,5 +48,5 @@
         {%- render 'loading-spinner' -%}
       </div>
     </form>
-  </facet-filters-form>      
+  </facet-filters-form>
 </div>
