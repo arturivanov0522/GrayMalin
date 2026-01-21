@@ -11,58 +11,6 @@
   "name": "t:sections.header.name",
   "type": "header",
   "sections": {
-    "header": {
-      "type": "header",
-      "blocks": {
-        "menu_g9DLc8": {
-          "type": "menu",
-          "settings": {
-            "mobile-drawer-bottom-menu": ""
-          }
-        },
-        "search_ds_collections_JA3crY": {
-          "type": "search_ds_collections",
-          "settings": {
-            "search_ds_collections": "search-default-collections"
-          }
-        },
-        "search_ds_products_mHRDbp": {
-          "type": "search_ds_products",
-          "settings": {
-            "search_ds_products": "search-default-products"
-          }
-        }
-      },
-      "block_order": [
-        "menu_g9DLc8",
-        "search_ds_collections_JA3crY",
-        "search_ds_products_mHRDbp"
-      ],
-      "disabled": true,
-      "settings": {
-        "b2b_account_url": "https://shopify.com/59460780229/account/orders",
-        "logo_position": "middle-left",
-        "hide_subnavigation": false,
-        "is_wholesale": false,
-        "sublink_color": "#000000",
-        "menu": "main-menu",
-        "menu_type_desktop": "mega",
-        "sticky_header_type": "always",
-        "show_line_separator": false,
-        "color_scheme": "scheme-83f49eef-ed08-43cc-954f-39ff709c596b",
-        "menu_color_scheme": "background-1",
-        "enable_country_selector": false,
-        "enable_language_selector": false,
-        "mobile_logo_position": "center",
-        "secondary_announcement_bar_checkbox": true,
-        "secondary_announcement_bar_color_scheme": "scheme-holiday",
-        "secondary_announcement_bar_text": "TODAY: 4 MINIS FOR THE PRICE OF THREE",
-        "secondary_announcement_bar_link": "shopify://collections/most-popular",
-        "margin_bottom": 0,
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
-    },
     "announcement-bar": {
       "type": "announcement-bar",
       "blocks": {
@@ -152,11 +100,63 @@
         "mobile_nav_image_text": "MINIS ARE BACK!",
         "mobile_nav_image_text_link": "shopify://collections/most-popular"
       }
+    },
+    "header": {
+      "type": "header",
+      "blocks": {
+        "menu_g9DLc8": {
+          "type": "menu",
+          "settings": {
+            "mobile-drawer-bottom-menu": ""
+          }
+        },
+        "search_ds_collections_JA3crY": {
+          "type": "search_ds_collections",
+          "settings": {
+            "search_ds_collections": "search-default-collections"
+          }
+        },
+        "search_ds_products_mHRDbp": {
+          "type": "search_ds_products",
+          "settings": {
+            "search_ds_products": "search-default-products"
+          }
+        }
+      },
+      "block_order": [
+        "menu_g9DLc8",
+        "search_ds_collections_JA3crY",
+        "search_ds_products_mHRDbp"
+      ],
+      "disabled": true,
+      "settings": {
+        "b2b_account_url": "https://shopify.com/59460780229/account/orders",
+        "logo_position": "middle-left",
+        "hide_subnavigation": false,
+        "is_wholesale": false,
+        "sublink_color": "#000000",
+        "menu": "main-menu",
+        "menu_type_desktop": "mega",
+        "sticky_header_type": "always",
+        "show_line_separator": false,
+        "color_scheme": "scheme-83f49eef-ed08-43cc-954f-39ff709c596b",
+        "menu_color_scheme": "background-1",
+        "enable_country_selector": false,
+        "enable_language_selector": false,
+        "mobile_logo_position": "center",
+        "secondary_announcement_bar_checkbox": true,
+        "secondary_announcement_bar_color_scheme": "scheme-holiday",
+        "secondary_announcement_bar_text": "TODAY: 4 MINIS FOR THE PRICE OF THREE",
+        "secondary_announcement_bar_link": "shopify://collections/most-popular",
+        "margin_bottom": 0,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
     }
   },
   "order": [
-    "header",
     "announcement-bar",
-    "custom_header_ibxTHw"
+    "custom_header_ibxTHw",
+    "header"
   ]
 }
