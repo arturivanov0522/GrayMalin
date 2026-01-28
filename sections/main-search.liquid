@@ -531,7 +531,7 @@
 
                               assign arrangement = 'default'
                               if item.metafields['Photography Data']['Panel Arrangement']
-                                assign arrangement = item.metafields['Photography Data']['Panel Arrangement']
+                                assign arrangement = item.metafields['Photography Data']['Panel Arrangement'] | downcase
                               endif
                             -%}
                             {% render 'card-product',
