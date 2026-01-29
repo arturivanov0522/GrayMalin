@@ -183,11 +183,22 @@
           aria-label="Navigate to {{ card_product.url }}"
         ></a>
 
+        {%- comment -%} Hide hover image for Prints with final sale tag {%- endcomment -%}
+        {%- if card_product.category.name == 'Prints' or card_product.category.name == 'Uncategorized' -%}
+          {%- for tag in card_product.tags -%}
+            {%- assign tag_downcase = tag | downcase -%}
+            {%- if tag_downcase == 'final sale' -%}
+              {%- assign show_secondary_image = false -%}
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+
         {%- case arrangement -%}
           {%- when 'default' -%}
             {%- if card_product.images.size > 0 -%}
               <div class="card__media {% if image_shape and image_shape != 'default' %} shape--{{ image_shape }} color-{{ settings.card_color_scheme }} gradient{% endif %}">
-                <div class="media media--transparent media--hover-effect">
+                <div class="media media--transparent {% if show_secondary_image %}media--hover-effect{% endif %}">
                   {%- assign iterator = 1 -%}
                   {%- for card_image in card_product.images -%}
                     {%- if iterator <= 2 -%}
