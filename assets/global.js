@@ -1606,6 +1606,8 @@ class VariantSelects extends HTMLElement {
   onVariantChange() {
     const currentSection = this.dataset.section;
     const antiGlareInput = this.querySelector(".option-glare input");
+    const antiGlareTitle = this.querySelector(".anti-glare-title");
+    const antiGlareDescription = this.querySelector(".anti-glare-description");
     const noFrameInput = this.querySelector(".noframe-input");
     const sizeOptions = this.querySelectorAll(".input-label-wrap.print-size");
     const frameOptions = this.querySelectorAll(".input-label-wrap.frame-style");
@@ -1629,6 +1631,22 @@ class VariantSelects extends HTMLElement {
 
     this.setSelectedOptions();
     this.setSelectedVariant();
+
+    // Update Anti-Glare helper copy based on selected frame style
+    if (this.currentVariant && antiGlareTitle && antiGlareDescription) {
+      const isShadowBox =
+        this.currentVariant.option1 === "Shadow Box" ||
+        (this.currentVariant.title &&
+          this.currentVariant.title.indexOf("Shadow Box") > -1);
+
+      if (isShadowBox) {
+        antiGlareTitle.textContent = "Anti-glare";
+        antiGlareDescription.textContent = "Available only on PA";
+      } else {
+        antiGlareTitle.textContent = "Add Anti-Glare";
+        antiGlareDescription.textContent = "Ideal for bright rooms";
+      }
+    }
 
     // TODO: clean this up
     // Keep the Anti-Glare checkbox in sync with the selected variant
