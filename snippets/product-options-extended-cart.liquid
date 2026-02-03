@@ -597,6 +597,7 @@
           endunless
         endunless
       -%}
+      <div class="input-label-wrap" {% if value contains 'Mini' %}style="order: 99;"{% endif %}>
       <input
         data-frame-size="{{ size_class }}"
         type="radio"
@@ -679,6 +680,7 @@
         {% endif %}
         <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
       </label>
+      </div>
     {% elsif option_downcased == 'framing' or option_downcased == 'frame color' %}
       {%- assign is_anti_glare = false -%}
       {%- if value_downcased contains 'anti-glare' -%}

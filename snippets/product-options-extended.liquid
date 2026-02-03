@@ -969,6 +969,7 @@
           data-value-edition-count="{{ current_variant_current_option.metafields.editions.editionCount }}"
           data-value-edition-type="{{ current_variant_current_option.metafields.editions.editionType }}"
           data-add-to-cart-form="ProductSubmitButton-{{ section_id }}"
+          {% if value contains 'Mini' %}style="order: 99;"{% endif %}
         >
           {% comment %}
             Original Code
