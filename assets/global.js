@@ -1641,7 +1641,7 @@ class VariantSelects extends HTMLElement {
 
       if (isShadowBox) {
         antiGlareTitle.textContent = "Anti-glare";
-        antiGlareDescription.textContent = "Available only on PA";
+        antiGlareDescription.textContent = "Available only on Premium Archival";
       } else {
         antiGlareTitle.textContent = "Add Anti-Glare";
         antiGlareDescription.textContent = "Ideal for bright rooms";
