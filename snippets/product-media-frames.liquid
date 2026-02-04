@@ -136,6 +136,7 @@
           </div>
           <!-- Other/additional product images -->
           {%- for image in product.images -%}
+            {%- if image.alt contains '(hidden)' -%}{%- continue -%}{%- endif -%}
             {%- unless image.position == 1 -%}
               <div class="other">
                 <div class="card card--standard card--media">
@@ -181,6 +182,7 @@
       {% else %}
         {% if product.selected_or_first_available_variant.metafields.custom.image_gallery.value %}
           {%- for image in product.selected_or_first_available_variant.metafields.custom.image_gallery.value -%}
+            {%- if image.alt contains '(hidden)' -%}{%- continue -%}{%- endif -%}
             <div class="other">
               <div class="card card--standard card--media">
                 <div class="card__inner clothing color-background-1 gradient " style="--ratio-percent: 100%;">
@@ -354,6 +356,7 @@
             <div class="card card--standard card--media">
               <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
                 {% for image in product.images limit: limit %}
+                  {%- if image.alt contains '(hidden)' -%}{%- continue -%}{%- endif -%}
                   {% assign main_image = image %}
                   <div class="card__media main_product_card_media" data-alt="{% if arrangement == 'default' %}{{ main_image.alt }}{% endif %}">
                     <div class="media media--transparent media--hover-effect">
@@ -421,6 +424,7 @@
                     >           
                     <div class="mini-image mini-image_{{ limit }}">
                       {% for image in product.images limit: limit %}
+                        {%- if image.alt contains '(hidden)' -%}{%- continue -%}{%- endif -%}
                         {% assign main_image = image %}
                         <div class="size-compare-frame image_{{ forloop.index }}">
                           <img src="{{ main_image | image_url : width: 400 }}">
@@ -429,6 +433,7 @@
                     </div>  
                     <div class="small-image small-image_{{ limit }}">
                       {% for image in product.images limit: limit %}
+                        {%- if image.alt contains '(hidden)' -%}{%- continue -%}{%- endif -%}
                         {% assign main_image = image %}
                         <div class="size-compare-frame image_{{ forloop.index }}">
                           <img src="{{ main_image | image_url : width: 400 }}">
@@ -447,6 +452,7 @@
               <div class="card card--standard card--media">
                 <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
                   {%- for image in product.images limit: limit -%}
+                    {%- if image.alt contains '(hidden)' -%}{%- continue -%}{%- endif -%}
                     <div class="card__media wall_table_preview" data-alt="{{ image.alt }}">
                       <div class="media media--transparent media--hover-effect">
                         <img
@@ -491,6 +497,7 @@
           <!-- Other/additional product images -->
           {% if limit > 1 %}
             {% assign image = product.images | last %}
+            {%- unless image.alt contains '(hidden)' -%}
               <div class="other" data-alt="{{ image.alt }}">
                 <div class="card card--standard card--media">
                   <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
@@ -518,9 +525,11 @@
                     </div>
                   </div>
                 </div>
-              </div>            
+              </div>  
+            {%- endunless -%}          
           {% else %}
             {%- for image in product.images offset: 1 -%}
+              {%- if image.alt contains '(hidden)' -%}{%- continue -%}{%- endif -%}
               <div class="other" data-alt="{{ image.alt }}">
                 <div class="card card--standard card--media">
                   <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
@@ -568,6 +577,7 @@
                 <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
                   <div class="card__media">
                     <div class="media media--transparent media--hover-effect">
+                    {%- unless product.featured_image.alt contains '(hidden)' -%}
                       <img
                         srcset="
                           {%- if product.featured_image.width >= 165 -%}{{ product.featured_image | image_url: width: 165 }} 165w,{%- endif -%}
@@ -587,6 +597,7 @@
                         height="{{ product.featured_image.height }}"
                         oncontextmenu="return false;"
                       >
+                    {%- endunless -%}
                     </div>
                   </div>
                 </div>
@@ -594,6 +605,7 @@
             </div>        
           {%- if product.images.size > 0 -%}
             {%- for image in product.images -%}
+            {%- if image.alt contains '(hidden)' -%}{%- continue -%}{%- endif -%}
               {%- unless image.position == 1 -%}
                 <div class="slides-other">
                   <div class="card card--standard card--media">
@@ -629,6 +641,7 @@
           {%- endif -%}
         {% else %}
           {%- for image in product.selected_or_first_available_variant.metafields.custom.image_gallery.value -%}
+          {%- if image.alt contains '(hidden)' -%}{%- continue -%}{%- endif -%}
             <div class="slides-other">
               <div class="card card--standard card--media">
                 <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
@@ -695,6 +708,7 @@
             </div>
             <!-- Other/additional product images -->
             {%- for image in product.images -%}
+            {%- if image.alt contains '(hidden)' -%}{%- continue -%}{%- endif -%}
               {%- unless image.position == 1 -%}
                 <div class="slides-other">
                   <div class="card card--standard card--media">
@@ -743,8 +757,7 @@
             <div class="slide-main">
               <div class="card card--standard card--media">
                 <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
-                  {% for image in product.images limit: limit %}
-                    {% assign main_image = image %}
+                  {% for image in product.images limit: limit %}                  {%- if image.alt contains '(hidden)' -%}{%- continue -%}{%- endif -%}                    {% assign main_image = image %}
                     <div class="card__media" data-alt="{{ main_image.alt }}">
                       <div class="media media--transparent media--hover-effect">
                         <img
@@ -801,6 +814,7 @@
                         >           
                         <div class="mini-image mini-image_{{ limit }}">
                           {% for image in product.images limit: limit %}
+                            {%- if image.alt contains '(hidden)' -%}{%- continue -%}{%- endif -%}
                             {% assign main_image = image %}
                             <div class="size-compare-frame image_{{ forloop.index }}">
                               <img src="{{ main_image | image_url : width: 400 }}">
@@ -810,6 +824,7 @@
 
                         <div class="small-image small-image_{{ limit }}">
                           {% for image in product.images limit: limit %}
+                            {%- if image.alt contains '(hidden)' -%}{%- continue -%}{%- endif -%}
                             {% assign main_image = image %}
                             <div class="size-compare-frame image_{{ forloop.index }}">
                               <img src="{{ main_image | image_url : width: 400 }}">
@@ -831,6 +846,7 @@
                   <div class="card card--standard card--media">
                     <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
                       {% for image in product.images limit: limit %}
+                        {%- if image.alt contains '(hidden)' -%}{%- continue -%}{%- endif -%}
                         {% assign main_image = image %}
                         <div class="card__media" data-alt="{{ main_image.alt }}">
                           <div class="media media--transparent media--hover-effect">
@@ -868,6 +884,7 @@
             <!-- Other/additional product images -->
             {% if limit > 1 %}
               {% assign image = product.images | last %}
+              {%- unless image.alt contains '(hidden)' -%}
               <div class="slides-other" data-alt="{{ image.alt }}">
                 <div class="card card--standard card--media">
                   <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
@@ -897,8 +914,10 @@
                   </div>
                 </div>
               </div>
+              {%- endunless -%}
             {% else %}
               {%- for image in product.images offset: 1 -%}
+                {%- if image.alt contains '(hidden)' -%}{%- continue -%}{%- endif -%}
                 <div class="slides-other" data-alt="{{ image.alt }}">
                   <div class="card card--standard card--media">
                     <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
