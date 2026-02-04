@@ -395,16 +395,6 @@
                 data-id="{{ section.id }}"
                 role="list"
               >
-                {% comment %} Debug Metafield at Collection Level {% endcomment %}
-                <script>
-                  console.group("Collection Metafield Debug");
-                  console.log("Collection Title:", "{{ collection.title }}");
-                  console.log("Collection Handle:", "{{ collection.handle }}");
-                  console.log("Metafield (exposed_frame_color) Object:", {{ collection.metafields.custom.exposed_frame_color | json }});
-                  console.log("Metafield Value:", {{ collection.metafields.custom.exposed_frame_color.value | json }});
-                  console.groupEnd();
-                </script>
-
                 {%- for product in collection.products -%}
                   {% assign product_loop_index = forloop.index %}
                   {% assign lazy_load = false %}
