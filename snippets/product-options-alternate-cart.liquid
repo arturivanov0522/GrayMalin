@@ -78,9 +78,9 @@
     assign size_tip = 'size-large'    
   elsif option.selected_value contains '36" x 54"' or option.selected_value contains 'Oversized'
     assign size_tip = 'size-oversized'
-  elsif option.selected_value contains '48" x 72"' or option.selected_value contains 'Mega'
+  elsif option.selected_value contains '48" x 72"' or option.selected_value contains 'Grand'
     assign size_tip = 'size-mega'
-  elsif option.selected_value contains '60" x 90"' or option.selected_value contains 'Super'
+  elsif option.selected_value contains '60" x 90"' or option.selected_value contains 'Collector'
     assign size_tip = 'size-super'
   endif
 
@@ -125,9 +125,9 @@
     when 'size-oversized'
       assign size_tip_text = 'Design Tip: Oversized completes a dining or living room'
     when 'size-mega'
-      assign size_tip_text = 'Design Tip: Mega makes a stunning statement in grand spaces'
+      assign size_tip_text = 'Design Tip: Grand makes a stunning statement in grand spaces'
     when 'size-super'
-      assign size_tip_text = 'Design Tip: Super transforms any room into a gallery'
+      assign size_tip_text = 'Design Tip: Collector transforms any room into a gallery'
   endcase
 
   if is_private
