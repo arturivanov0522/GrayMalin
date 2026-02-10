@@ -485,7 +485,7 @@
   object-fit: contain;
   width: 80%;
   height: 80%;
-  transform: translate(-50%, -50%) !important;
+  transform: translate(-50%, -50%) scale(0.9) !important;
   top: 50%;
   left: 50%;
 }
@@ -12524,4 +12524,29 @@ media-gallery .hidden {
 
 .affirm-as-low-as {
   font-size: 12px !important;
+}
+
+.cb-swatch-item.no.frame-frame {
+  position: relative;
+  border: 1px solid #ccc;
+}
+
+.cb-swatch-item.no.frame-frame::after {
+  content: "";
+  width: 1px;
+  height: 100%;
+  background: #ccc;
+  z-index: 9;
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: rotate(-45deg) translate3d(-50%, -50%, 0);
+  transform-origin: 0 0;
+  opacity: 1;
+  border: none;
+}
+
+.product-block.grid__item {
+  padding-top: 16px;
 }
