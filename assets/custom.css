@@ -12545,15 +12545,17 @@ media-gallery .hidden {
   border: none;
 }
 
-.product-block.grid__item {
+/* .product-block.grid__item {
   padding-top: 16px;
-}
+} */
 
-.product-grid-container .grid__item .card__media {
+
+
+.product-grid-container .grid__item .card__inner  {
   scale: 0.9;
   transition: scale 0.3s ease-in-out;
 }
 
-.product-grid-container .grid__item .card:hover .card__media {
+.product-grid-container .grid__item .card:hover .card__inner  {
   scale: 1;
 }

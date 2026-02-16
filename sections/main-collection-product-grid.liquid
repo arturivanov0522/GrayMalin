@@ -38,16 +38,7 @@
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
   }
-  /* Collection grid: 10% smaller images + zoom on hover */
-  .section-{{ section.id }}-padding .product-card-wrapper .card__media {
-    overflow: hidden;
-  }
-  .section-{{ section.id }}-padding .product-card-wrapper .card__media .media img {    
-    transition: transform 0.4s ease;
-  }
-  .section-{{ section.id }}-padding .product-card-wrapper:hover .card__media .media img {
-    transform: scale(1.03);
-  }
+  
 {%- endstyle -%}
 
 {% if collection.title contains 'Places'
