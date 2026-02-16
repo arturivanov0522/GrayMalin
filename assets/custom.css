@@ -436,9 +436,7 @@
   }
 }
 
-.grid-block .product-block.grid__item:hover {
-  background-color: #f9f9f9;
-}
+
 
 .grid-block .frame-product.grid__item:hover .product-vertical .card__media {
   background-image: url("no-frame-vert-ns-v1.webp");
@@ -485,7 +483,7 @@
   object-fit: contain;
   width: 80%;
   height: 80%;
-  transform: translate(-50%, -50%) scale(0.9) !important;
+  transform: translate(-50%, -50%) !important;
   top: 50%;
   left: 50%;
 }
@@ -12549,4 +12547,13 @@ media-gallery .hidden {
 
 .product-block.grid__item {
   padding-top: 16px;
+}
+
+.grid__item .card__media {
+  scale: 0.9;
+  transition: scale 0.3s ease-in-out;
+}
+
+.grid__item .card:hover .card__media {
+  scale: 1;
 }
