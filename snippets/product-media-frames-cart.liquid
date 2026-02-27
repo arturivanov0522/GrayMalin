@@ -166,7 +166,11 @@
             <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
               {%- for image in product.images limit: limit -%}
                 <div class="card__media main_product_card_media">
-                  <div class="media media--transparent media--hover-effect">
+                  <div class="frame frame-style--pa frame-color--black">
+                    <div class="mat">
+                      <div class="mat--edge">
+                        <div class="print--edge">
+                          <div class="media media--transparent media--hover-effect">
                     <img
                       srcset="
                         {%- if image.width >= 165 -%}{{ image | image_url: width: 165 }} 165w,{%- endif -%}
@@ -186,6 +190,10 @@
                       height="{{ image.height }}"
                       oncontextmenu="return false;"
                     >
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
               {%- endfor -%}
@@ -199,7 +207,11 @@
               <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
                 {%- for image in product.images limit: limit -%}
                   <div class="card__media wall_table_preview">
-                    <div class="media media--transparent media--hover-effect">
+                    <div class="frame frame-style--pa frame-color--black">
+                      <div class="mat">
+                        <div class="mat--edge">
+                          <div class="print--edge">
+                            <div class="media media--transparent media--hover-effect">
                       <img
                         srcset="
                           {%- if image.width >= 165 -%}{{ image | image_url: width: 165 }} 165w,{%- endif -%}
@@ -219,6 +231,10 @@
                         height="{{ image.height }}"
                         oncontextmenu="return false;"
                       >
+                            </div>
+                          </div>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 {%- endfor -%}

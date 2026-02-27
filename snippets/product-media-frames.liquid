@@ -356,7 +356,11 @@
                 {% for image in product.images limit: limit %}
                   {% assign main_image = image %}
                   <div class="card__media main_product_card_media" data-alt="{% if arrangement == 'default' %}{{ main_image.alt }}{% endif %}">
-                    <div class="media media--transparent media--hover-effect">
+                    <div class="frame frame-style--pa frame-color--black">
+                      <div class="mat">
+                        <div class="mat--edge">
+                          <div class="print--edge">
+                            <div class="media media--transparent media--hover-effect">
                       {% if arrangement == 'default' %}
                         <a
                           class="zoom-wrap-anchor {% if is_vertical %}vertical-image{% endif %}"
@@ -388,6 +392,10 @@
                           oncontextmenu="return false;"
                         >
                       {% if arrangement == 'default' %}</a>{% endif %}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 {% endfor %}
@@ -448,7 +456,11 @@
                 <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
                   {%- for image in product.images limit: limit -%}
                     <div class="card__media wall_table_preview" data-alt="{{ image.alt }}">
-                      <div class="media media--transparent media--hover-effect">
+                      <div class="frame frame-style--pa frame-color--black">
+                        <div class="mat">
+                          <div class="mat--edge">
+                            <div class="print--edge">
+                              <div class="media media--transparent media--hover-effect">
                         <img
                           srcset="
                             {%- if image.width >= 165 -%}{{ image | image_url: width: 165 }} 165w,{%- endif -%}
@@ -468,6 +480,10 @@
                           height="{{ image.height }}"
                           oncontextmenu="return false;"
                         >
+                              </div>
+                            </div>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   {%- endfor -%}

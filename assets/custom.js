@@ -500,6 +500,56 @@
       );
     }
 
+    function normalizeFrameStyleClass(frameStyleValue) {
+      const value = (frameStyleValue || "").toLowerCase();
+      if (value.includes("shadow")) return "frame-style--sb";
+      if (value.includes("no frame") || value.includes("print only"))
+        return "frame-style--none";
+      return "frame-style--pa";
+    }
+
+    function normalizeFrameColorClass(frameColorValue) {
+      const value = (frameColorValue || "")
+        .toLowerCase()
+        .replace(" anti-glare", "")
+        .trim();
+      if (!value || value.includes("no frame") || value.includes("print only"))
+        return "frame-color--none";
+      return `frame-color--${value.replace(/[^a-z0-9]+/g, "-")}`;
+    }
+
+    function updateMainProductCardFrameClasses() {
+      const $frameColorInput = $(
+        ".product__info-wrapper .option-framing input:checked, product-info .option-framing input:checked"
+      ).first();
+      const $frameStyleInput = $(
+        ".product__info-wrapper .option-frame-style input:checked, product-info .option-frame-style input:checked"
+      ).first();
+
+      const frameStyleClass = normalizeFrameStyleClass($frameStyleInput.val());
+      const frameColorClass = normalizeFrameColorClass($frameColorInput.val());
+
+      $(".card__media.main_product_card_media .frame, .card__media.wall_table_preview .frame").each(function () {
+        const classList = (this.className.match(/frame-style--[^\s]+|frame-color--[^\s]+/g) || []).join(" ");
+        if (classList) {
+          $(this).removeClass(classList);
+        }
+        $(this).addClass(`${frameStyleClass} ${frameColorClass}`);
+      });
+    }
+
+    updateMainProductCardFrameClasses();
+
+    $(document).on("click", ".option-framing label, .option-frame-style label", function () {
+      setTimeout(updateMainProductCardFrameClasses, 50);
+    });
+
+    if (typeof subscribe !== "undefined" && typeof PUB_SUB_EVENTS !== "undefined") {
+      subscribe(PUB_SUB_EVENTS.variantChange, function () {
+        setTimeout(updateMainProductCardFrameClasses, 50);
+      });
+    }
+
     //Product page tabs
     if ($(".product-tabs-container").length) {
       if (window.matchMedia("(max-width: 767px)").matches) {
