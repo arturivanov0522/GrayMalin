@@ -7,7 +7,7 @@
     {% comment %} {%- assign has_breadcrumbs = false -%} {% endcomment %}
     {% assign seriesName = product.metafields['Series Data']['Series Name'] | split: '|' %}
     {% assign product_type_downcase = product.type | downcase %}
-    {% if product.type == 'photography' %}
+    {% if product_type_downcase == 'photography' %}
       <div class="breadcrumbs">
         <div class="bread-item">
           <a href="/collections/photography">Photography</a>
@@ -43,32 +43,32 @@
           {{ product.title | truncate: 55 }}
         </div>
       </div>
-    {% elsif product.type == 'general' %}
+    {% elsif product_type_downcase == 'general' %}
       <div class="breadcrumbs">
         <div class="bread-item">
           <a href="/collections/products">Products</a>
         </div>
         <span>|</span>
-          <div class="bread-item">
-            {% assign collection_level_label = 'Home' %}
-            {% assign collection_level_link = '/collections/products' %}
-            {% if product.handle contains 'phone-case' %}
-              {% assign collection_level_link = '/collections/iphone-cases' %}
-              {% assign collection_level_label = 'Tech' %}        
-            {% elsif product.handle contains 'tray' %}
-              {% assign collection_level_label = 'Tray' %}
-              {% assign collection_level_link = '/collections/trays-home-products' %}
-            {% elsif product.metafields.graymalin.custom_breadcrumb_link != blank %}
-              {% assign collection_level_link = product.metafields.graymalin.custom_breadcrumb_link.value %}
-              {% assign collection_level_link = collection_level_link.url %}
-            {% endif %}
-            <a href="{{ collection_level_link }}">{{ collection_level_label }}</a>
-          </div>
-          <span>|</span>
+        <div class="bread-item">
+          {% assign collection_level_label = 'Home' %}
+          {% assign collection_level_link = '/collections/products' %}
+          {% if product.handle contains 'phone-case' %}
+            {% assign collection_level_link = '/collections/iphone-cases' %}
+            {% assign collection_level_label = 'Tech' %}
+          {% elsif product.handle contains 'tray' %}
+            {% assign collection_level_label = 'Tray' %}
+            {% assign collection_level_link = '/collections/trays-home-products' %}
+          {% elsif product.metafields.graymalin.custom_breadcrumb_link != blank %}
+            {% assign collection_level_link = product.metafields.graymalin.custom_breadcrumb_link.value %}
+            {% assign collection_level_link = collection_level_link.url %}
+          {% endif %}
+          <a href="{{ collection_level_link }}">{{ collection_level_label }}</a>
+        </div>
+        <span>|</span>
         <div class="bread-current">
           <a>{{ product.title | truncate: 55 }}</a>
         </div>
-      </div> 
+      </div>
     {% endif %}
 
     {% comment %}
