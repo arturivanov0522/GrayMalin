@@ -1,0 +1,384 @@
+{% schema %}
+{
+  "name": "In-Room Hero",
+  "tag": "section",
+  "class": "section in-room-hero-section",
+  "settings": [],
+  "presets": [
+    {
+      "name": "In-Room Hero"
+    }
+  ]
+}
+{% endschema %}
+
+{%- liquid
+  assign metaobject_ref = product.metafields.custom.inroom_images.value
+
+  if metaobject_ref == blank
+    assign metaobject_ref = shop.metaobjects.product_inroom_images.default
+  endif
+-%}
+
+{%- if metaobject_ref != blank -%}
+  <style>
+    .in-room-hero-section {
+      width: 100%;
+      padding: 0;
+      margin: 0;
+    }
+
+    .in-room-hero {
+      position: relative;
+      width: 100%;
+      height: calc(100vh - var(--header-height, 70px));
+      overflow: hidden;
+    }
+
+    .in-room-hero__desktop,
+    .in-room-hero__mobile {
+      width: 100%;
+      height: 100%;
+      position: absolute; /* Using absolute to fill the container */
+      top: 0;
+      left: 0;
+    }
+
+    .in-room-hero__image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center; /* Anchor to top */
+      opacity: 0;
+      transition: opacity 0.5s ease-in-out;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Deleted the weird first-child comment block */
+
+    .in-room-hero__image.active {
+      opacity: 1;
+      z-index: 2;
+    }
+
+    /* Mobile styles */
+    @media screen and (max-width: 767px) {
+      .in-room-hero__desktop {
+        display: none;
+      }
+      .in-room-hero__mobile {
+        display: block;
+      }
+    }
+
+    /* Desktop styles */
+    @media screen and (min-width: 768px) {
+      .in-room-hero__desktop {
+        display: block;
+      }
+      .in-room-hero__mobile {
+        display: none;
+      }
+    }
+
+    .in-room-hero__floater {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #ffffff;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      cursor: pointer;
+      z-index: 10;
+      box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s ease;
+      max-width: 90%;
+      width: auto;
+      border-radius: 4px;
+    }
+
+    .in-room-hero__floater:hover {
+      transform: translateX(-50%) translateY(-2px);
+    }
+
+    .in-room-hero__featured-print {
+      position: absolute;
+      top: 32%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      /* Frame styling */
+      background-image: url("{{ 'black-hor-v1.webp' | asset_url }}");
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      padding: 3% 3%; /* Adjusted for visual balance */
+
+      /* Sizing - adjust as needed */
+      width: 24%;
+      /* Remove max-width to ensure it scales with the background image effectively */
+      /* max-width: 600px; */
+      aspect-ratio: 1.33333; /* 1.33333 ratio */
+
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); /* Drop shadow behind the whole frame */
+    }
+
+    .in-room-hero__featured-print img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      /* Inner shadow for depth */
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .in-room-hero__floater-image {
+      width: 60px;
+      height: 60px;
+      flex-shrink: 0;
+      background-color: #f4f4f4;
+    }
+
+    .in-room-hero__floater-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .in-room-hero__floater-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .in-room-hero__floater-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #000;
+      line-height: 1.2;
+    }
+
+    .in-room-hero__floater-cta {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #666;
+    }
+
+    @media screen and (max-width: 767px) {
+      .in-room-hero__floater {
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%;
+        max-width: 400px;
+      }
+
+      .in-room-hero__featured-print {
+        width: 48%;
+      }
+    }
+  </style>
+
+  <div class="in-room-hero" data-section-id="{{ section.id }}">
+    <div class="in-room-hero__desktop">
+      {%- for image in metaobject_ref.desktop_images.value -%}
+        {%- if image -%}
+          {{
+            image
+            | image_url: width: 3000
+            | image_tag:
+              loading: 'eager',
+              class: 'in-room-hero__image',
+              sizes: '100vw',
+              widths: '375, 550, 750, 1100, 1500, 1780, 2000, 3000',
+              data-index: forloop.index0
+          }}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <div class="in-room-hero__mobile">
+      {%- for image in metaobject_ref.mobile_images.value -%}
+        {%- if image -%}
+          {{
+            image
+            | image_url: width: 1500
+            | image_tag:
+              loading: 'eager',
+              class: 'in-room-hero__image',
+              sizes: '100vw',
+              widths: '375, 550, 750, 1100, 1500',
+              data-index: forloop.index0
+          }}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <div class="in-room-hero__featured-print">
+      {{
+        product.featured_image
+        | image_url: width: 1200
+        | image_tag: loading: 'eager', sizes: '(min-width: 768px) 40vw, 80vw'
+      }}
+    </div>
+
+    <div class="in-room-hero__floater">
+      <div class="in-room-hero__floater-image">
+        {{ product.featured_image | image_url: width: 120 | image_tag: loading: 'lazy' }}
+      </div>
+      <div class="in-room-hero__floater-content">
+        <span class="in-room-hero__floater-title">{{ product.title }}</span>
+        <span class="in-room-hero__floater-cta">Shop Now</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const section = document.querySelector('[data-section-id="{{ section.id }}"]');
+      if (!section) return;
+
+      const heroContainer = section.querySelector('.in-room-hero');
+      const floater = section.querySelector('.in-room-hero__floater');
+
+      if (floater) {
+        floater.addEventListener('click', function () {
+          const variantPicker =
+            document.querySelector('.variant-picker__container') ||
+            document.querySelector('variant-radios') ||
+            document.querySelector('variant-selects');
+          if (variantPicker) {
+            const header = document.querySelector('.custom-header');
+            const headerOffset = header ? header.offsetHeight : 0;
+            const elementPosition = variantPicker.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+            window.scrollTo({
+              top: offsetPosition,
+              behavior: 'smooth',
+            });
+          }
+        });
+      }
+
+      const desktopImages = section.querySelectorAll('.in-room-hero__desktop .in-room-hero__image');
+      const mobileImages = section.querySelectorAll('.in-room-hero__mobile .in-room-hero__image');
+
+      function activateImage(index) {
+        // Safe check for index bounds
+        const desktopIndex = Math.min(index, desktopImages.length - 1);
+        const mobileIndex = Math.min(index, mobileImages.length - 1);
+
+        // Desktop
+        desktopImages.forEach((img) => img.classList.remove('active'));
+        if (desktopImages[desktopIndex]) desktopImages[desktopIndex].classList.add('active');
+
+        // Mobile
+        mobileImages.forEach((img) => img.classList.remove('active'));
+        if (mobileImages[mobileIndex]) mobileImages[mobileIndex].classList.add('active');
+      }
+
+      function getPrintSizeValue(variant) {
+        if (!variant) return null;
+
+        // Try to access window.productJSON for option names
+        if (window.productJSON && window.productJSON.options) {
+          const options = window.productJSON.options;
+          // Find index of 'Print Size'
+          const printSizeIndex = options.indexOf('Print Size');
+          if (printSizeIndex !== -1 && variant.options && variant.options.length > printSizeIndex) {
+            return variant.options[printSizeIndex];
+          }
+        }
+
+        // Fallback: Check if variant options contain one of the known sizes
+        const knownSizes = ['Mini', 'Small', 'Medium', 'Large', 'X-Large', 'Oversized', 'Grand', 'Collector'];
+        if (variant.options) {
+          return variant.options.find((opt) => knownSizes.includes(opt));
+        }
+
+        return null;
+      }
+
+      function updateHero(variant) {
+        if (!variant) return;
+
+        const printSizeValue = getPrintSizeValue(variant);
+        let imageIndex = 0; // Default to first image
+
+        if (printSizeValue) {
+          if (['Mini', 'Small', 'Medium', 'Large'].includes(printSizeValue)) {
+            imageIndex = 0;
+          } else if (['X-Large', 'Oversized'].includes(printSizeValue)) {
+            imageIndex = 1;
+          } else if (['Grand', 'Collector'].includes(printSizeValue)) {
+            imageIndex = 2;
+          }
+        }
+
+        activateImage(imageIndex);
+      }
+
+      // Initial Load Logic
+      const productJson = window.productJSON;
+      let currentVariant = null;
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const urlVariantId = urlParams.get('variant');
+
+      if (urlVariantId && productJson) {
+        currentVariant = productJson.variants.find((v) => v.id == urlVariantId);
+      } else if (productJson) {
+        currentVariant = productJson.variants[0];
+      }
+
+      if (currentVariant) {
+        updateHero(currentVariant);
+      } else {
+        // Fallback if no variant found
+        activateImage(0);
+      }
+
+      // Listen for changes
+      if (typeof subscribe !== 'undefined' && typeof PUB_SUB_EVENTS !== 'undefined') {
+        subscribe(PUB_SUB_EVENTS.variantChange, (event) => {
+          if (event.data && event.data.variant) {
+            updateHero(event.data.variant);
+          }
+        });
+      }
+
+      // Dynamic Height adjustment
+      function adjustHeight() {
+        const header = document.querySelector('.custom-header');
+        const announcementBar = document.querySelector('#shopify-section-announcement-bar');
+
+        let totalHeaderHeight = 0;
+        if (header) totalHeaderHeight += header.offsetHeight;
+        if (announcementBar) totalHeaderHeight += announcementBar.offsetHeight;
+
+        // Use 70px as minimum fallback if header not found
+        const finalHeight = totalHeaderHeight > 0 ? totalHeaderHeight : 70;
+
+        heroContainer.style.height = `calc(100vh - ${finalHeight}px)`;
+      }
+
+      window.addEventListener('resize', adjustHeight);
+      // Run on load and slightly delayed to ensure elements are rendered
+      adjustHeight();
+      setTimeout(adjustHeight, 500);
+    });
+  </script>
+{%- endif -%}
