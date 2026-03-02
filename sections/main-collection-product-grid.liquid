@@ -1,6 +1,19 @@
 {%- assign metafields_graymalin = collection.metafields.graymalin -%}
 {%- assign metafields_cd = collection.metafields['Collection Data'] -%}
 
+{%- comment -%} Exposed frame color: collection preferred over shop. Use shop only when collection is blank or "none"; otherwise collection's value is used and shop's is ignored. {%- endcomment -%}
+{%- liquid
+  assign coll_frame_raw = collection.metafields.custom.exposed_frame_color.value | default: collection.metafields.custom.exposed_frame_color
+  assign shop_frame_raw = shop.metafields.custom.exposed_frame_color.value | default: shop.metafields.custom.exposed_frame_color
+  assign coll_frame_str = coll_frame_raw | downcase | strip
+  assign shop_frame_str = shop_frame_raw | downcase | strip
+  if coll_frame_str != blank and coll_frame_str != 'none'
+    assign effective_exposed_frame_color = coll_frame_str
+  else
+    assign effective_exposed_frame_color = shop_frame_str
+  endif
+-%}
+
 {{ 'template-collection.css' | asset_url | stylesheet_tag }}
 {{ 'component-card.css' | asset_url | stylesheet_tag }}
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
@@ -433,7 +446,7 @@
 
                         assign arrangement = 'default'
                         if product.metafields['Photography Data']['Panel Arrangement']
-                          assign arrangement = product.metafields['Photography Data']['Panel Arrangement']
+                          assign arrangement = product.metafields['Photography Data']['Panel Arrangement'] | downcase
                         endif
                       -%}
 
@@ -455,7 +468,8 @@
                         vertical_image: is_vertical,
                         arrangement: arrangement,
                         has_collection_flags: has_flags,
-                        collection_flags: collection.metafields.graymalin.product_flags
+                        collection_flags: collection.metafields.graymalin.product_flags,
+                        exposed_frame_color_setting: effective_exposed_frame_color
                       %}
                     </div>
                   </li>

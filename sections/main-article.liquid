@@ -177,7 +177,7 @@
 
                       assign arrangement = 'default'
                       if insert_product.metafields['Photography Data']['Panel Arrangement']
-                        assign arrangement = insert_product.metafields['Photography Data']['Panel Arrangement']
+                        assign arrangement = insert_product.metafields['Photography Data']['Panel Arrangement'] | downcase
                       endif
 
                       assign show_secondary_image = false

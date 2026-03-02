@@ -11,6 +11,96 @@
   "name": "t:sections.header.name",
   "type": "header",
   "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "announcement-bar-0": {
+          "type": "announcement",
+          "settings": {
+            "text": "<p>TODAY: UP TO 30% OFF ALL PRINTS & PRODUCTS</p>",
+            "link": "shopify://collections/most-popular"
+          }
+        }
+      },
+      "block_order": [
+        "announcement-bar-0"
+      ],
+      "settings": {
+        "announcement_bar_enable": true,
+        "announcement_bar_type": "general",
+        "color_scheme": "scheme-b704a1b8-31b4-4e96-ab46-577aa0318c00",
+        "show_line_separator": true,
+        "show_social": false,
+        "auto_rotate": false,
+        "change_slides_speed": 5,
+        "enable_country_selector": false,
+        "enable_language_selector": false,
+        "target_datetime": "2026-02-03 07:59:59",
+        "countdown_text": "MINIS ENDING IN"
+      }
+    },
+    "custom_header_ibxTHw": {
+      "type": "custom-header",
+      "blocks": {
+        "image_content_BGzEB8": {
+          "type": "image-content",
+          "settings": {
+            "menu_title": "FRIENDS & FAMILY",
+            "image": "shopify://shop_images/Callout_1_2aff16ed-0542-428e-a080-7472c587224b.jpg",
+            "image_link": "shopify://collections/most-popular",
+            "caption": "",
+            "caption_link": ""
+          }
+        },
+        "image_content_eFNkCN": {
+          "type": "image-content",
+          "settings": {
+            "menu_title": "SHOP ALL",
+            "image": "shopify://shop_images/Frame_93.jpg",
+            "image_link": "shopify://collections/photography",
+            "caption": "",
+            "caption_link": ""
+          }
+        },
+        "image_content_yYC7Az": {
+          "type": "image-content",
+          "settings": {
+            "menu_title": "About Gray",
+            "image": "shopify://shop_images/gray_015c8b23-406e-4a9d-a816-492a1bb228e6.jpg",
+            "image_link": "shopify://pages/meet-the-brand",
+            "caption": "<p>Meet Gray</p>",
+            "caption_link": "shopify://pages/meet-the-brand"
+          }
+        }
+      },
+      "block_order": [
+        "image_content_BGzEB8",
+        "image_content_eFNkCN",
+        "image_content_yYC7Az"
+      ],
+      "name": "Custom header",
+      "settings": {
+        "menu": "new-main-menu",
+        "sticky_header_type": "always",
+        "enable_country_selector": false,
+        "secondary_announcement_bar_checkbox": false,
+        "secondary_announcement_bar_color_scheme": "scheme-b704a1b8-31b4-4e96-ab46-577aa0318c00",
+        "secondary_announcement_bar_text": "",
+        "secondary_announcement_bar_link": "shopify://collections/most-popular",
+        "mobile_nav_small_image_1": "shopify://shop_images/Callout_2_980c20ad-6779-4992-af04-bcc905f807c6.jpg",
+        "mobile_nav_small_image_1_link": "shopify://collections/most-popular",
+        "mobile_nav_small_image_1_text": "FREE GIFT",
+        "mobile_nav_small_image_1_text_link": "shopify://collections/most-popular",
+        "mobile_nav_small_image_2": "shopify://shop_images/Screenshot_2025-10-20_at_9.11.33_AM_2.jpg",
+        "mobile_nav_small_image_2_link": "https://graymalin.com/collections/oversized-photography-formats",
+        "mobile_nav_small_image_2_text": "OVERSIZED ART",
+        "mobile_nav_small_image_2_text_link": "https://graymalin.com/collections/oversized-photography-formats",
+        "mobile_nav_image": "shopify://shop_images/Callout_1_2aff16ed-0542-428e-a080-7472c587224b.jpg",
+        "mobile_nav_image_link": "shopify://collections/most-popular",
+        "mobile_nav_image_text": "FRIENDS & FAMILY",
+        "mobile_nav_image_text_link": "shopify://collections/most-popular"
+      }
+    },
     "header": {
       "type": "header",
       "blocks": {
@@ -54,109 +144,19 @@
         "enable_country_selector": false,
         "enable_language_selector": false,
         "mobile_logo_position": "center",
-        "secondary_announcement_bar_checkbox": false,
+        "secondary_announcement_bar_checkbox": true,
         "secondary_announcement_bar_color_scheme": "scheme-holiday",
-        "secondary_announcement_bar_text": "30% OFF ALL PHOTOGRAPHY + FREE SHIPPING OVER $499",
+        "secondary_announcement_bar_text": "TODAY: 4 MINIS FOR THE PRICE OF THREE",
         "secondary_announcement_bar_link": "shopify://collections/most-popular",
         "margin_bottom": 0,
         "padding_top": 0,
         "padding_bottom": 0
       }
-    },
-    "announcement-bar": {
-      "type": "announcement-bar",
-      "blocks": {
-        "announcement-bar-0": {
-          "type": "announcement",
-          "settings": {
-            "text": "<p>48 HOURS ONLY: FREE FRAMING & SHIPPING</p>",
-            "link": "shopify://collections/most-popular"
-          }
-        }
-      },
-      "block_order": [
-        "announcement-bar-0"
-      ],
-      "settings": {
-        "announcement_bar_enable": true,
-        "announcement_bar_type": "general",
-        "color_scheme": "scheme-b704a1b8-31b4-4e96-ab46-577aa0318c00",
-        "show_line_separator": true,
-        "show_social": false,
-        "auto_rotate": false,
-        "change_slides_speed": 5,
-        "enable_country_selector": false,
-        "enable_language_selector": true,
-        "target_datetime": "2026-01-21 07:59:59",
-        "countdown_text": "FREE FRAMING & SHIPPING EXTENDED FOR"
-      }
-    },
-    "custom_header_ibxTHw": {
-      "type": "custom-header",
-      "blocks": {
-        "image_content_BGzEB8": {
-          "type": "image-content",
-          "settings": {
-            "menu_title": "SHOP",
-            "image": "shopify://shop_images/Frame_386_d35b34de-550b-4de5-bdee-de64a5af5a71.jpg",
-            "image_link": "shopify://collections/most-popular",
-            "caption": "",
-            "caption_link": ""
-          }
-        },
-        "image_content_eFNkCN": {
-          "type": "image-content",
-          "settings": {
-            "menu_title": "SHOP ALL",
-            "image": "shopify://shop_images/Mask_group_63bf169a-621f-42e9-a861-02ca37636181.jpg",
-            "image_link": "shopify://collections/photography",
-            "caption": "",
-            "caption_link": ""
-          }
-        },
-        "image_content_yYC7Az": {
-          "type": "image-content",
-          "settings": {
-            "menu_title": "About Gray",
-            "image": "shopify://shop_images/gray_015c8b23-406e-4a9d-a816-492a1bb228e6.jpg",
-            "image_link": "shopify://pages/meet-the-brand",
-            "caption": "<p>Meet Gray</p>",
-            "caption_link": "shopify://pages/meet-the-brand"
-          }
-        }
-      },
-      "block_order": [
-        "image_content_BGzEB8",
-        "image_content_eFNkCN",
-        "image_content_yYC7Az"
-      ],
-      "name": "Custom header",
-      "settings": {
-        "menu": "new-main-menu",
-        "sticky_header_type": "always",
-        "enable_country_selector": false,
-        "secondary_announcement_bar_checkbox": false,
-        "secondary_announcement_bar_color_scheme": "scheme-b704a1b8-31b4-4e96-ab46-577aa0318c00",
-        "secondary_announcement_bar_text": "Holiday Order Information",
-        "secondary_announcement_bar_link": "shopify://pages/holiday-order-information",
-        "mobile_nav_small_image_1": "shopify://shop_images/16_621add85-d8c5-4de7-88d8-b6bab35939fc.jpg",
-        "mobile_nav_small_image_1_link": "shopify://collections/most-popular",
-        "mobile_nav_small_image_1_text": "MOST POPULAR",
-        "mobile_nav_small_image_1_text_link": "shopify://collections/most-popular",
-        "mobile_nav_small_image_2": "shopify://shop_images/Screenshot_2025-10-20_at_9.11.33_AM_2.jpg",
-        "mobile_nav_small_image_2_link": "https://graymalin.com/collections/oversized-photography-formats",
-        "mobile_nav_small_image_2_text": "OVERSIZED ART",
-        "mobile_nav_small_image_2_text_link": "https://graymalin.com/collections/oversized-photography-formats",
-        "mobile_nav_image": "shopify://shop_images/Frame_386_d35b34de-550b-4de5-bdee-de64a5af5a71.jpg",
-        "mobile_nav_image_link": "shopify://collections/most-popular",
-        "mobile_nav_image_text": "20% OFF",
-        "mobile_nav_image_text_link": "shopify://collections/most-popular"
-      }
     }
   },
   "order": [
-    "header",
     "announcement-bar",
-    "custom_header_ibxTHw"
+    "custom_header_ibxTHw",
+    "header"
   ]
 }
