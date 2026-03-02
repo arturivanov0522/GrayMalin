@@ -7,7 +7,7 @@
         {%- liquid
           assign arrangement = 'default'
           if item.product.metafields['Photography Data']['Panel Arrangement']
-            assign arrangement = item.product.metafields['Photography Data']['Panel Arrangement']
+            assign arrangement = item.product.metafields['Photography Data']['Panel Arrangement'] | downcase
           endif
 
           assign check_gwp = false

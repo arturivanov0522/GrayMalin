@@ -227,8 +227,20 @@
                 >
                 <label for="anti-glare-cart-drawer">
                   <span class="visually-hidden">Anti-glare option</span>
-                  <span class="anti-glare-title">Add Anti-Glare</span>
-                  <span class="anti-glare-description">Ideal for bright rooms</span>
+                  <span class="anti-glare-title">
+                    {% if product.selected_or_first_available_variant.option1 == 'Shadow Box' %}
+                      Anti-glare
+                    {% else %}
+                      Add Anti-Glare
+                    {% endif %}
+                  </span>
+                  <span class="anti-glare-description">
+                    {% if product.selected_or_first_available_variant.option1 == 'Shadow Box' %}
+                      Available only on Premium Archival
+                    {% else %}
+                      Ideal for bright rooms
+                    {% endif %}
+                  </span>
                 </label>
               </div>
               <div id="glare-price-cart-drawer" class="glare-price">
