@@ -12986,7 +12986,7 @@ h1.slideshow__text .banner__text {
 .card__media:is(.main_product_card_media, .wall_table_preview) .print--edge .zoom-wrap-anchor {
   display: block;
   position: relative !important;
-  max-height: 50vh;
+  
   width: fit-content !important;
   height: 100% !important;
 }
@@ -13345,3 +13345,62 @@ media-gallery .hidden {
   font-size: 12px !important;
 }
 
+.main-view.slide-main.diptych .card__media:is(.main_product_card_media,.wall_table_preview) .print--edge .media,
+.main-view.slide-main.triptych .card__media:is(.main_product_card_media,.wall_table_preview) .print--edge .media {
+  height: fit-content;
+  width: 100% !important;
+}
+
+.main-view.slide-main.diptych .card__media .media img, 
+.main-view.slide-main.triptych .card__media .media img {
+  width: 100%;
+  transform: none !important;
+  top: 0;
+  left: 0;
+}
+
+.main-view.slide-main.diptych .card__media .frame,
+.slide-wall-preview.diptych .card__media .frame,
+.main-view.slide-main.triptych .card__media .frame,
+.slide-wall-preview.triptych .card__media .frame {
+  --frame-unit: .58cqw;
+}
+
+.slide-wall-preview.diptych .print--edge .media,
+.slide-wall-preview.triptych .print--edge .media {
+  height: fit-content;
+  width: 100% !important;
+}
+
+.slide-wall-preview.diptych .card__media .media img,
+.slide-wall-preview.triptych .card__media .media img {
+  width: 100%;
+  transform: none !important;
+  top: 0;
+  left: 0;
+}
+
+.slide-wall-preview.diptych .card__media .frame,
+.slide-wall-preview.diptych .card__media .mat,
+.slide-wall-preview.diptych .card__media .mat--edge,
+.slide-wall-preview.diptych .card__media .print--edge,
+.slide-wall-preview.triptych .card__media .print--edge,
+.slide-wall-preview.triptych .card__media .frame,
+.slide-wall-preview.triptych .card__media .mat,
+.slide-wall-preview.triptych .card__media .mat--edge,
+.main-view.slide-main.diptych .card__media .frame,
+.main-view.slide-main.diptych .card__media .mat,
+.main-view.slide-main.diptych .card__media .mat--edge,
+.main-view.slide-main.diptych .card__media .print--edge,
+.main-view.slide-main.triptych .card__media .print--edge,
+.main-view.slide-main.triptych .card__media .frame,
+.main-view.slide-main.triptych .card__media .mat,
+.main-view.slide-main.triptych .card__media .mat--edge 
+{
+  height: fit-content;
+  width: 100%;
+}
+
+.main-view.slide-main.vertical .zoom-wrap-anchor {
+  max-height: 60vh;
+}

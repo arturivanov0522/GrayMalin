@@ -60,6 +60,14 @@
     assign arrangement = product.metafields['Photography Data']['Panel Arrangement']
   endif
 
+  assign main_view_type = 'horizontal'
+  if is_vertical
+    assign main_view_type = 'vertical'
+  endif
+  if arrangement == 'diptych' or arrangement == 'triptych'
+    assign main_view_type = arrangement
+  endif
+
   comment
     // TODO: rebuild this
   endcomment
@@ -83,7 +91,7 @@
       {%- unless is_framing -%}
         <!-- Main  slide -->
         <div
-          class="main-view slide-main {{product.type | handleize}}"
+          class="main-view slide-main {{ main_view_type }} {{product.type | handleize}}"
           id="Slider-Gallery-cart-drawer{{ id_append }}"
         >
           <div class="card card--standard card--media">
@@ -161,7 +169,7 @@
             {%- assign limit = 3 -%}
         {%- endcase -%}
         <!-- Main  slide -->
-        <div class="main-view slide-main" id="Slider-Gallery-cart-drawer{{ id_append }}">
+        <div class="main-view slide-main {{ main_view_type }}" id="Slider-Gallery-cart-drawer{{ id_append }}">
           <div class="card card--standard card--media">
             <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
               {%- for image in product.images limit: limit -%}
@@ -202,7 +210,7 @@
         </div>
         <!-- wall/table preview  slide -->
         {%- unless product.tags contains 'Product | Limited' -%}
-          <div class="slide-wall-preview card card--standard card--media">
+          <div class="slide-wall-preview {{ main_view_type }} card card--standard card--media">
             <div class="card card--standard card--media">
               <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
                 {%- for image in product.images limit: limit -%}
@@ -397,7 +405,7 @@
           </div>
           <!-- wall/table preview  thumbnail -->
           {%- unless product.tags contains 'Product | Limited' -%}
-            <div class="slide-wall-preview">
+            <div class="slide-wall-preview {{ main_view_type }}">
               <div class="wall-images">
                 <div class="card card--standard card--media">
                   <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
