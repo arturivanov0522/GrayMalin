@@ -440,35 +440,35 @@
   background-color: #f9f9f9;
 }
 
-.grid-block .frame-product.grid__item:hover .product-vertical .card__media {
+.grid-block .frame-product.grid__item:hover .product-vertical .card__media:not(.main_product_card_media) {
   background-image: url("no-frame-vert-ns-v1.webp");
 }
 
-.grid-block .frame-product.grid__item:hover .product-vertical.shadow-box-default .card__media {
+.grid-block .frame-product.grid__item:hover .product-vertical.shadow-box-default .card__media:not(.main_product_card_media) {
   background-image: url("no-frame-vert-ns-v1.webp");
 }
 
-.grid-block .frame-product.grid__item:hover .product-vertical.shadow-box-default .card__media:last-child {
+.grid-block .frame-product.grid__item:hover .product-vertical.shadow-box-default .card__media:not(.main_product_card_media):last-child {
   background-image: url("no-frame-vert-ns-v1.webp");
 }
 
-.grid-block .frame-product.grid__item:hover .product-vertical .card__media:last-child {
+.grid-block .frame-product.grid__item:hover .product-vertical .card__media:not(.main_product_card_media):last-child {
   background-image: url("no-frame-vert-v1.webp");
 }
 
-.grid-block .frame-product.grid__item:hover .card__media {
+.grid-block .frame-product.grid__item:hover .card__media:not(.main_product_card_media) {
   background-image: url("no-frame-hor-ns-v1.webp");
 }
 
-.grid-block .frame-product.grid__item:hover .shadow-box-default .card__media {
+.grid-block .frame-product.grid__item:hover .shadow-box-default .card__media:not(.main_product_card_media) {
   background-image: url("no-frame-hor-ns-v1.webp");
 }
 
-.grid-block .frame-product.grid__item:hover .card__media:last-child {
+.grid-block .frame-product.grid__item:hover .card__media:not(.main_product_card_media):last-child {
   background-image: url("no-frame-hor-v1.webp");
 }
 
-.grid-block .frame-product.grid__item:hover .shadow-box-default .card__media:last-child {
+.grid-block .frame-product.grid__item:hover .shadow-box-default .card__media:not(.main_product_card_media):last-child {
   background-image: url("no-frame-hor-ns-v1.webp");
 }
 
@@ -672,9 +672,7 @@
   }
 }
 
-.grid-block .card-wrapper:hover .media.media--hover-effect > img:first-child:only-child {
-  transform: translate(-50%, -50%) !important;
-}
+
 
 .aspect-1500-1000 {
   aspect-ratio: 1500 / 1000;
@@ -12704,4 +12702,46 @@ media-gallery .hidden {
 
 .main-view.slide-main.vertical .zoom-wrap-anchor {
   max-height: 60vh;
+}
+
+.cb-product-card.horizontal-type-diptych .card__media.main_product_card_media .frame,
+.cb-product-card.vertical-type-diptych .card__media.main_product_card_media .frame,
+.cb-product-card.horizontal-type-triptych .card__media.main_product_card_media .frame,
+.cb-product-card.vertical-type-triptych .card__media.main_product_card_media .frame {
+  --frame-unit: .58cqw;
+}
+
+.cb-product-card.horizontal-type-diptych .card__media.main_product_card_media .print--edge .media,
+.cb-product-card.vertical-type-diptych .card__media.main_product_card_media .print--edge .media,
+.cb-product-card.horizontal-type-triptych .card__media.main_product_card_media .print--edge .media,
+.cb-product-card.vertical-type-triptych .card__media.main_product_card_media .print--edge .media {
+  height: fit-content;
+  width: 100% !important;
+}
+
+.cb-product-card.horizontal-type-diptych .card__media.main_product_card_media .media img,
+.cb-product-card.vertical-type-diptych .card__media.main_product_card_media .media img,
+.cb-product-card.horizontal-type-triptych .card__media.main_product_card_media .media img,
+.cb-product-card.vertical-type-triptych .card__media.main_product_card_media .media img {
+  width: 100%;
+  transform: none !important;
+  top: 0;
+  left: 0;
+}
+
+.product-card-wrapper .card__media:is(.main_product_card_media,.wall_table_preview) .print--edge img {
+  position: relative;
+  transform: none !important;
+  top: 0;
+  left: 0;
+}
+
+.product-card-wrapper.vertical-type-default .card__media {
+  display: flex;
+  justify-content: center;
+}
+
+.product-card-wrapper.vertical-type-default.cb-product-card.product-vertical .print--edge img {
+  width: 100%;
+  height: 100%;
 }
