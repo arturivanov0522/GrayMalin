@@ -43,7 +43,7 @@
             "mobile_text_color": "#3e4856",
             "description": "",
             "button_text": "SHOP NOW",
-            "button_url": "shopify://collections/gray-malin-on-safari",
+            "button_url": "shopify://collections/most-popular",
             "button_color": "#2e5c7c",
             "button_color_hover": "#2e5c7c",
             "image": "shopify://shop_images/desktop_7561b1ca-2e67-485d-9a14-5724bd84a302.jpg",
@@ -106,6 +106,17 @@
     "callout_row_container_k68TJG": {
       "type": "callout-row-container",
       "blocks": {
+        "callout_MhNkmE": {
+          "type": "callout",
+          "settings": {
+            "image": "shopify://shop_images/Group_8492_99147642-9481-4d89-9f01-ea2abeb7b673.jpg",
+            "display_mobile_image": true,
+            "button_text": "SHOP ALL",
+            "cta_type": "text",
+            "title": "",
+            "button_url": "shopify://collections/most-popular"
+          }
+        },
         "callout_pRNaJT": {
           "type": "callout",
           "settings": {
@@ -116,22 +127,11 @@
             "title": "",
             "button_url": "shopify://collections/most-popular"
           }
-        },
-        "callout_MhNkmE": {
-          "type": "callout",
-          "settings": {
-            "image": "shopify://shop_images/Group_8492_99147642-9481-4d89-9f01-ea2abeb7b673.jpg",
-            "display_mobile_image": true,
-            "button_text": "SHOP ALL",
-            "cta_type": "text",
-            "title": "",
-            "button_url": "https://graymalin.com/collections/all-photography"
-          }
         }
       },
       "block_order": [
-        "callout_pRNaJT",
-        "callout_MhNkmE"
+        "callout_MhNkmE",
+        "callout_pRNaJT"
       ],
       "settings": {
         "padding_top": 36,
@@ -163,6 +163,37 @@
       },
       "block_order": [
         "image_column_with_text_R4Nt4j"
+      ],
+      "disabled": true,
+      "name": "Two Column Callout - Bon Voyage",
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "two_column_callout_TePz7C": {
+      "type": "two-column-callout",
+      "blocks": {
+        "image_column_with_text_EhUgTM": {
+          "type": "image_column_with_text",
+          "settings": {
+            "eyebrow": "DISCOVER NEW",
+            "eyebrow_size": 14,
+            "header": "<p>Bon Voyage</p>",
+            "heading_size": 35,
+            "image": "shopify://shop_images/BV.jpg",
+            "enable_video_looping": false,
+            "video_url": "",
+            "picture_alignment": false,
+            "body": "<p>You’re invited back aboard a first-class journey. Introducing seven new Bon Voyage characters to our collection—each with their own personality and destination in mind. Discover your travel persona and tell us: which first-class flyer are you? Explore them all and find the one that speaks to your inner jet-setter.</p>",
+            "button_text": "Meet the jet-setters",
+            "button_url": "shopify://collections/bon-voyage",
+            "cta_type": "button"
+          }
+        }
+      },
+      "block_order": [
+        "image_column_with_text_EhUgTM"
       ],
       "name": "Two Column Callout - Bon Voyage",
       "settings": {
@@ -517,6 +548,7 @@
     "carousel_wE7icV",
     "callout_row_container_k68TJG",
     "two_column_callout_7mAc48",
+    "two_column_callout_TePz7C",
     "callout_row_container_e6rM4q",
     "section_banner_Yj3hbt",
     "two_column_callout_MiXUDf",
