@@ -6,6 +6,9 @@
   - option: {Object} current product_option object.
   - block: {Object} block object.
 {% endcomment %}
+
+{% comment %} TODO: get size_tip for GR and CL {% endcomment %}
+
 {%- liquid
   assign variants_available_arr = product.variants | map: 'available'
   assign variants_option1_arr = product.variants | map: 'option1'
@@ -70,10 +73,10 @@
     assign size_tip = 'size-large'
   elsif option.selected_value contains '36" x 54"' or option.selected_value contains 'Oversized'
     assign size_tip = 'size-oversized'
-  elsif option.selected_value contains '48" x 72"' or option.selected_value contains 'Grand'
-    assign size_tip = 'size-mega'
-  elsif option.selected_value contains '60" x 90"' or option.selected_value contains 'Collector'
-    assign size_tip = 'size-super'
+  elsif option.selected_value contains 'Grand'
+    assign size_tip = 'size-grand'
+  elsif option.selected_value contains 'Collector'
+    assign size_tip = 'size-collector'
   endif
 
   if is_private
@@ -116,10 +119,10 @@
       assign size_tip_text = 'Design Tip: X-Large is perfect above a bed or sofa'
     when 'size-oversized'
       assign size_tip_text = 'Design Tip: Oversized completes a dining or living room'
-    when 'size-mega'
-      assign size_tip_text = 'Design Tip: Grand makes a stunning statement in grand spaces'
-    when 'size-super'
-      assign size_tip_text = 'Design Tip: Collector transforms any room into a gallery'
+    when 'size-grand'
+      assign size_tip_text = 'Design Tip: Grand is perfect for a large wall or open space'
+    when 'size-collector'
+      assign size_tip_text = 'Design Tip: Collector is perfect for a great wall'
   endcase
 
   if is_private
@@ -198,11 +201,16 @@
   <div id="cb-framing_option_position" style="display: none;" data-opt_pos="{{ framing_option_position }}"></div>
 {%- endunless -%}
 
+{% comment %} TODO: look for any products with a variant as a dimension {% endcomment %}
+
 {% capture select_trigger %}
   {%- liquid
     assign size_value = option.selected_value
 
     case option.selected_value
+      when '10" x 13.5"' or 'Mini'
+        assign size_value = '10" x 13.5"'
+        assign size_value_print = '10" x 13.5"'
       when 'Mini (x2)'
         assign size_value = '10" x 13.5" (x2)'
         assign size_value_print = '10" x 13.5" (x2)'
@@ -296,27 +304,13 @@
       when '48" x 72" (x3)'
         assign size_value = '42" x 58.5" (x3)'
         assign size_value_print = '42" x 58.5" (x3)'
-      when '10" x 13.5"' or 'Mini'
-        assign size_value = '10" x 13.5"'
-        assign size_value_print = '10" x 13.5"'
-      when '48" x 72"' or 'Grand'
-        assign size_value = '55" x 79"'
-        assign size_value_print = '48" x 72"'
-      when '48" x 72" (x2)' or 'Grand (x2)'
-        assign size_value = '55" x 79" (x2)'
-        assign size_value_print = '48" x 72" (x2)'
-      when '48" x 72" (x3)' or 'Grand (x3)'
-        assign size_value = '55" x 79" (x3)'
-        assign size_value_print = '48" x 72" (x3)'
-      when '60" x 90"' or 'Collector'
-        assign size_value = '67" x 97"'
-        assign size_value_print = '60" x 90"'
-      when '60" x 90" (x2)' or 'Collector (x2)'
-        assign size_value = '67" x 97" (x2)'
-        assign size_value_print = '60" x 90" (x2)'
-      when '60" x 90" (x3)' or 'Collector (x3)'
-        assign size_value = '67" x 97" (x3)'
-        assign size_value_print = '60" x 90" (x3)'
+      when 'Grand'
+        assign size_value = '48" x 68"'
+        assign size_value_print = '49" x 69"'
+      when 'Collector'
+        assign size_value = '58" x 78"'
+        assign size_value_print = '59" x 79"'
+        
     endcase
 
     comment
@@ -613,6 +607,12 @@
           when '48" x 72" (x3)'
             assign size_value = '42" x 58.5" (x3)'
             assign size_value_print = '42" x 58.5" (x3)'
+          when 'Grand'
+            assign size_value = '48" x 68"'
+            assign size_value_print = '49” x 69”'
+          when 'Collector'
+            assign size_value = '58" x 78"'
+            assign size_value_print = '59” x 79”'
           when '10" x 13.5"', 'Mini'
             assign size_value = '10" x 13.5"'
             assign size_value_print = '10" x 13.5"'
@@ -713,6 +713,14 @@
               assign size_class = 'size-large'
               assign size_title = 'Large'
               assign size_value = '36” x 52” (x3)'
+            when 'Grand'
+              assign size_class = 'size-grand'
+              assign size_title = 'Grand'
+              assign size_value = '48" x 68"'
+            when 'Collector'
+              assign size_class = 'size-collector'
+              assign size_title = 'Collector'
+              assign size_value = '58" x 78"'
           endcase
         endif
 
@@ -725,15 +733,21 @@
         elsif value contains '18" x 27"' or value contains '20" x 30"' or value contains 'Medium'
           assign size_class = 'size-medium'
           assign size_title = 'Medium'
-        elsif value contains '30" x 45"' or value contains '32" x 48"' or value contains 'X-Large'
-          assign size_class = 'size-x-large'
-          assign size_title = 'X-Large'
         elsif value contains '24" x 36"' or value contains 'Large'
           assign size_class = 'size-large'
           assign size_title = 'Large'
+        elsif value contains '30" x 45"' or value contains '32" x 48"' or value contains 'X-Large'
+          assign size_class = 'size-x-large'
+          assign size_title = 'X-Large'
         elsif value contains '36" x 54"' or value contains 'Oversized'
           assign size_class = 'size-oversized'
           assign size_title = 'Oversized'
+        elsif value contains '48" x 68"' or value contains 'Grand'
+          assign size_class = 'size-grand'
+          assign size_title = 'Grand'
+        elsif value contains '58" x 78"' or value contains 'Collector'
+          assign size_class = 'size-collector'
+          assign size_title = 'Collector'
         elsif value contains '10" x 13.5"' or value contains 'Mini'
           assign size_class = 'size-mini'
           assign size_title = 'Mini'
@@ -969,7 +983,9 @@
           data-value-edition-count="{{ current_variant_current_option.metafields.editions.editionCount }}"
           data-value-edition-type="{{ current_variant_current_option.metafields.editions.editionType }}"
           data-add-to-cart-form="ProductSubmitButton-{{ section_id }}"
-          {% if value contains 'Mini' %}style="order: 99;"{% endif %}
+          {% if value contains 'Mini' %}
+            style="order: 99;"
+          {% endif %}
         >
           {% comment %}
             Original Code
