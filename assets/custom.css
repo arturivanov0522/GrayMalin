@@ -922,6 +922,9 @@ quick-add-modal .cb-product-card .card .card__inner {
 .grid__item .cb-product-card .card .card__inner .card__media {
   display: flex;
   align-items: center;
+  padding-right: 8px;
+  padding-bottom: 8px;
+  justify-content: center;
 }
 
 .cb-product-card.product-vertical .card__media,
@@ -12325,6 +12328,12 @@ h1.slideshow__text .banner__text {
   background-repeat: no-repeat;
   background-size: cover;
   box-shadow: 5px 5px 8px #ccc;
+  transition: .1s all;
+}
+
+.card__media:is(.main_product_card_media, .wall_table_preview) .frame.frame-color--frame {
+  background-color: #fff;
+  padding: 0;
 }
 
 .grid__item .card__media:is(.main_product_card_media, .wall_table_preview) .frame {
