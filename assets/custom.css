@@ -12312,8 +12312,12 @@ h1.slideshow__text .banner__text {
 }
 
 .card__media:is(.main_product_card_media, .wall_table_preview) .frame.frame-color--frame {
-  background-color: #fff;
-  padding: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.card__media:is(.main_product_card_media, .wall_table_preview) .frame.frame-color--frame .mat {
+  box-shadow: 5px 5px 8px #ccc;
 }
 
 .grid__item .card__media:is(.main_product_card_media, .wall_table_preview) .frame {
