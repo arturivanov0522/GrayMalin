@@ -70,14 +70,25 @@
     /*Grid swatches oh hover changing*/
     $(".cb-product-card").each(function () {
       var $card = $(this);
+      var defaultFrameColorClass = $card.data("default-frame-color-class") || "frame-color--black";
 
-      function setCardImages(url, urlNs) {
-        if ($card.find(".card__media").length > 1) {
-          $card.find(".card__media").css("background-image", "url(" + urlNs + ")");
-          $card.find(".card__media:last-child").css("background-image", "url(" + url + ")");
-        } else {
-          $card.find(".card__media").css("background-image", "url(" + url + ")");
-        }
+      function getFrameColorClassFromSwatch($swatch) {
+        const frameToken = (($swatch.attr("class") || "").match(/(?:^|\s)([a-z0-9-]+)-frame(?:\s|$)/i) || [])[1];
+        if (!frameToken || frameToken === "default") return defaultFrameColorClass;
+        if (frameToken === "no") return "frame-color--none";
+        return normalizeFrameColorClass(frameToken);
+      }
+
+      function setCardFrameClasses($swatch) {
+        if (!$swatch || !$swatch.length) return;
+        const frameColorClass = getFrameColorClassFromSwatch($swatch);
+        $card.find(".card__media.main_product_card_media .frame").each(function () {
+          const frameColorClasses = (this.className.match(/frame-color--[^\s]+/g) || []).join(" ");
+          if (frameColorClasses) {
+            $(this).removeClass(frameColorClasses);
+          }
+          $(this).addClass(frameColorClass);
+        });
       }
 
       // Default to the selected frame on load if available
@@ -85,23 +96,27 @@
       if ($defaultFrame.length > 0) {
         // Use requestAnimationFrame to ensure the DOM is ready for style changes
         requestAnimationFrame(function () {
-          setCardImages($defaultFrame.data("url"), $defaultFrame.data("url-ns"));
+          setCardFrameClasses($defaultFrame);
         });
       }
 
       $card
         .find(".cb-swatch-item")
         .on("mouseenter", function () {
-          const imgUrl = $(this).data("url"),
-            imgUrlNoSign = $(this).data("url-ns");
-          setCardImages(imgUrl, imgUrlNoSign);
+          setCardFrameClasses($(this));
         })
         .on("mouseout", function () {
           var $default = $card.find(".cb-swatch-item.default-frame");
           if ($default.length > 0) {
-            setCardImages($default.data("url"), $default.data("url-ns"));
+            setCardFrameClasses($default);
           } else {
-            $card.find(".card__media").css("background-image", "");
+            $card.find(".card__media.main_product_card_media .frame").each(function () {
+              const frameColorClasses = (this.className.match(/frame-color--[^\s]+/g) || []).join(" ");
+              if (frameColorClasses) {
+                $(this).removeClass(frameColorClasses);
+              }
+              $(this).addClass(defaultFrameColorClass);
+            });
           }
         });
     });
@@ -333,6 +348,67 @@
         "data-frame-size",
         $(".product__info-wrapper .option-print-size input:checked").data("frame-size"),
       );
+    }
+
+    function normalizeFrameStyleClass(frameStyleValue) {
+      const value = (frameStyleValue || "").toLowerCase();
+      if (value.includes("shadow")) return "frame-style--sb";
+      if (value.includes("no frame") || value.includes("print only"))
+        return "frame-style--none";
+      return "frame-style--pa";
+    }
+
+    function normalizeFrameColorClass(frameColorValue) {
+      const value = (frameColorValue || "")
+        .toLowerCase()
+        .replace(" anti-glare", "")
+        .trim();
+      if (!value || value.includes("no frame") || value.includes("print only"))
+        return "frame-color--none";
+      return `frame-color--${value.replace(/[^a-z0-9]+/g, "-")}`;
+    }
+
+    function updateMainProductCardFrameClasses() {
+      const $frameColorInput = $(
+        ".product__info-wrapper .option-framing input:checked, product-info .option-framing input:checked"
+      ).first();
+      const $frameStyleInput = $(
+        ".product__info-wrapper .option-frame-style input:checked, product-info .option-frame-style input:checked"
+      ).first();
+
+      if (!$frameColorInput.length && !$frameStyleInput.length) {
+        return;
+      }
+
+      const frameStyleClass = normalizeFrameStyleClass($frameStyleInput.val());
+      const frameColorClass = normalizeFrameColorClass($frameColorInput.val());
+
+      $(
+        ".main-product-gallery .card__media.main_product_card_media .frame, " +
+          ".main-product-gallery .card__media.wall_table_preview .frame, " +
+          ".product-images-zoom-slider .card__media.main_product_card_media .frame, " +
+          ".product-images-zoom-slider .card__media.wall_table_preview .frame, " +
+          ".drawer__upsell-mian-content .card__media.main_product_card_media .frame, " +
+          ".drawer__upsell-mian-content .card__media.wall_table_preview .frame"
+      ).each(function () {
+        const classList = (this.className.match(/frame-style--[^\s]+|frame-color--[^\s]+/g) || []).join(" ");
+        if (classList) {
+          $(this).removeClass(classList);
+        }
+        $(this).addClass(`${frameStyleClass} ${frameColorClass}`);
+      });
+    }
+
+    updateMainProductCardFrameClasses();
+
+    $(document).on("click", ".option-framing label, .option-frame-style label", function () {
+      setTimeout(updateMainProductCardFrameClasses, 50);
+    });
+
+    if (typeof subscribe !== "undefined" && typeof PUB_SUB_EVENTS !== "undefined") {
+      subscribe(PUB_SUB_EVENTS.variantChange, function () {
+        setTimeout(updateMainProductCardFrameClasses, 50);
+      });
     }
 
     //Product page tabs
