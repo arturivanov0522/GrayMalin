@@ -124,7 +124,7 @@
       padding: 3% 3%; /* Adjusted for visual balance */
 
       /* Sizing - adjust as needed */
-      width: 24%;
+      width: var(--in-room-featured-print-width-desktop, 24%);
       /* Remove max-width to ensure it scales with the background image effectively */
       /* max-width: 600px; */
       aspect-ratio: 1.33333; /* 1.33333 ratio */
@@ -210,7 +210,7 @@
       }
 
       .in-room-hero__featured-print {
-        width: 48%;
+        width: var(--in-room-featured-print-width-mobile, 48%);
       }
 
       .in-room-hero__featured-print.size-mini {
@@ -236,6 +236,12 @@
       .in-room-hero__featured-print.size-oversized {
         width: 72%;
       }
+    }
+
+    .in-room-hero__featured-print[data-has-frame='false'] {
+      background-image: none !important;
+      padding: 0;
+      box-shadow: none;
     }
   </style>
 
@@ -431,6 +437,56 @@
         }
       }
 
+      function getSelectedFrameInput() {
+        return document.querySelector(
+          '.product__info-wrapper .option-framing input:checked, product-info .option-framing input:checked'
+        );
+      }
+
+      function getSelectedPrintSizeInput() {
+        return document.querySelector(
+          '.product__info-wrapper .option-print-size input:checked, product-info .option-print-size input:checked'
+        );
+      }
+
+      function updateFeaturedPrintFrame() {
+        if (!featuredPrint) return;
+        const frameInput = getSelectedFrameInput();
+        if (!frameInput) return;
+
+        const frameUrl = frameInput.getAttribute('data-url');
+        const frameValue = (frameInput.value || '').toLowerCase();
+        const hasFrame = !frameValue.includes('no frame') && !frameValue.includes('print only');
+
+        featuredPrint.dataset.hasFrame = hasFrame ? 'true' : 'false';
+        featuredPrint.style.backgroundImage = hasFrame && frameUrl ? `url("${frameUrl}")` : 'none';
+      }
+
+      function updateFeaturedPrintSize() {
+        if (!featuredPrint) return;
+        const printSizeInput = getSelectedPrintSizeInput();
+        const sizeClass = printSizeInput?.getAttribute('data-frame-size') || 'size-large';
+
+        const widthMap = {
+          'size-mini': { desktop: '14%', mobile: '30%' },
+          'size-small': { desktop: '18%', mobile: '36%' },
+          'size-medium': { desktop: '21%', mobile: '42%' },
+          'size-large': { desktop: '24%', mobile: '48%' },
+          'size-x-large': { desktop: '30%', mobile: '56%' },
+          'size-oversized': { desktop: '36%', mobile: '64%' },
+        };
+
+        const widths = widthMap[sizeClass] || widthMap['size-large'];
+        featuredPrint.dataset.frameSize = sizeClass;
+        featuredPrint.style.setProperty('--in-room-featured-print-width-desktop', widths.desktop);
+        featuredPrint.style.setProperty('--in-room-featured-print-width-mobile', widths.mobile);
+      }
+
+      function syncFeaturedPrintFromOptions() {
+        updateFeaturedPrintFrame();
+        updateFeaturedPrintSize();
+      }
+
       // Initial Load Logic
       const productJson = window.productJSON;
       let currentVariant = null;
@@ -451,6 +507,7 @@
         activateImage(0);
         updateFeaturedPrintFromSelectors(null);
       }
+      syncFeaturedPrintFromOptions();
 
       // Listen for changes
       if (typeof subscribe !== 'undefined' && typeof PUB_SUB_EVENTS !== 'undefined') {
@@ -459,17 +516,13 @@
             currentVariant = event.data.variant;
             updateHero(event.data.variant);
           }
+          setTimeout(syncFeaturedPrintFromOptions, 50);
         });
       }
 
-      // Keep section in sync even before/without pub-sub updates.
-      const optionsRoot = getProductOptionsContainer();
-      optionsRoot.addEventListener('change', function (event) {
-        if (
-          event.target &&
-          (event.target.closest('.option-framing') || event.target.closest('.option-print-size'))
-        ) {
-          updateFeaturedPrintFromSelectors(currentVariant);
+      document.addEventListener('click', function (event) {
+        if (event.target.closest('.option-framing label, .option-print-size label')) {
+          setTimeout(syncFeaturedPrintFromOptions, 50);
         }
       });
 
