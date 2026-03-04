@@ -95,7 +95,7 @@
           {% unless clothing %}
             <a
               href="javascript:"
-              onclick="this.closest('.variant-picker__container').classList.add('active')"
+              onclick="event.stopPropagation(); this.closest('.variant-picker__container').classList.add('active')"
               class="size-and-more"
               >SIZING & MORE</a
             >
