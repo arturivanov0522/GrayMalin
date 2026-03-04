@@ -1,0 +1,44 @@
+<div class="product__title" {{ block.shopify_attributes }}>
+  <h1>{{ product.title | escape }}</h1>
+  <a href="{{ product.url }}" class="product__title">
+    <h2 class="h1">
+      {{ product.title | escape }}
+    </h2>
+  </a>
+</div>
+
+{% render 'product-discount' %}
+
+{% if section.settings.enable_pdp_announcement %}
+  <div class="desktop-only">
+    {%- for pdp_announcement in shop.metaobjects.pdp_announcements.values -%}
+      {%- if pdp_announcement.tag.value -%}
+        {%- for pa_tag in pdp_announcement.tag.value -%}
+          {%- if product.tags contains pa_tag -%}
+            {% render 'pdp-announcement', announcement: pdp_announcement %}
+            {% break %}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- elsif pdp_announcement.collection.value -%}
+        {%- for pa_collection in pdp_announcement.collection.value -%}
+          {%- for product_collection in product.collections -%}
+            {%- if product_collection.title contains pa_collection.title -%}
+              {% render 'pdp-announcement', announcement: pdp_announcement %}
+              {% break %}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endfor -%}
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+{% endif %}
+{% if customer %}
+  {% if product.tags contains 'Wholesale Only' %}
+    {% unless customer.b2b? %}
+      <p class="wholesale-tag">Wholesale Only</p>
+    {% endunless %}
+  {% elsif customer.b2b? %}
+    {% unless product.tags contains 'Wholesale Only' %}
+    {% endunless %}
+  {% endif %}
+{% endif %}
