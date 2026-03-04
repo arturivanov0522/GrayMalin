@@ -12321,7 +12321,6 @@ h1.slideshow__text .banner__text {
 }
 
 .product-grid-container .card__media:is(.main_product_card_media, .wall_table_preview) .frame {
-  height: auto;
 }
 
 .card__media:is(.main_product_card_media, .wall_table_preview) .mat {
@@ -12768,6 +12767,11 @@ media-gallery .hidden {
 .product-card-wrapper.vertical-type-default .card__media {
   display: flex;
   justify-content: center;
+  aspect-ratio: 1.4;
+}
+
+.product-card-wrapper .card--standard .card__inner {
+  align-items: center !important;
 }
 
 .product-card-wrapper.vertical-type-default.cb-product-card.product-vertical .print--edge img {
