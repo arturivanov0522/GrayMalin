@@ -43,7 +43,6 @@
   endif
 -%}
 
-{{ 'component-card.css' | asset_url | stylesheet_tag }}
 
 {%- liquid
   assign is_framing = false
@@ -58,6 +57,14 @@
   assign arrangement = 'default'
   if product.metafields['Photography Data']['Panel Arrangement']
     assign arrangement = product.metafields['Photography Data']['Panel Arrangement'] | downcase
+  endif
+
+  assign main_view_type = 'horizontal'
+  if is_vertical
+    assign main_view_type = 'vertical'
+  endif
+  if arrangement == 'diptych' or arrangement == 'triptych'
+    assign main_view_type = arrangement
   endif
 
   comment
@@ -93,7 +100,7 @@
     {% if template.suffix == 'alternate' %}
       {% if is_clothing %}
           <div
-            class="main-view slide-main {{product.type | handleize}}"
+            class="main-view slide-main {{ main_view_type }} {{product.type | handleize}}"
             id="Slider-Gallery-{{ section.id }}{{ id_append }}"
           >
             <div class="card card--standard card--media">
@@ -274,7 +281,7 @@
         
           <!-- Main  slide -->
           <div
-            class="main-view slide-main {{product.type | handleize}}"
+            class="main-view slide-main {{ main_view_type }} {{product.type | handleize}}"
             id="Slider-Gallery-{{ section.id }}{{ id_append }}"
           >
             <div class="card card--standard card--media">
@@ -352,14 +359,18 @@
           {%- endcase -%}
 
           <!-- Main  slide -->
-          <div class="main-view slide-main" id="Slider-Gallery-{{ section.id }}{{ id_append }}">
+          <div class="main-view slide-main {{ main_view_type }}" id="Slider-Gallery-{{ section.id }}{{ id_append }}">
             <div class="card card--standard card--media">
               <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
                 {% for image in product.images limit: limit %}
                   {%- if image.alt contains '(hidden)' -%}{%- continue -%}{%- endif -%}
                   {% assign main_image = image %}
                   <div class="card__media main_product_card_media" data-alt="{% if arrangement == 'default' %}{{ main_image.alt }}{% endif %}">
-                    <div class="media media--transparent media--hover-effect">
+                    <div class="frame frame-style--pa frame-color--black">
+                      <div class="mat">
+                        <div class="mat--edge">
+                          <div class="print--edge">
+                            <div class="media media--transparent media--hover-effect">
                       {% if arrangement == 'default' %}
                         <a
                           class="zoom-wrap-anchor {% if is_vertical %}vertical-image{% endif %}"
@@ -391,6 +402,13 @@
                           oncontextmenu="return false;"
                         >
                       {% if arrangement == 'default' %}</a>{% endif %}
+                            </div>
+                            <div class="print--signature" aria-hidden="true">
+                              <img src="{{ 'gray-malin-signature.svg' | asset_url }}" alt="" loading="lazy" width="140" height="45">
+                            </div>
+                          </div>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 {% endfor %}
@@ -448,13 +466,17 @@
           
           <!-- wall/table preview  slide -->
           {%- unless product.tags contains 'Product | Limited' -%}
-            <div class="slide-wall-preview card card--standard card--media">
+            <div class="slide-wall-preview {{ main_view_type }} card card--standard card--media">
               <div class="card card--standard card--media">
                 <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
                   {%- for image in product.images limit: limit -%}
                     {%- if image.alt contains '(hidden)' -%}{%- continue -%}{%- endif -%}
                     <div class="card__media wall_table_preview" data-alt="{{ image.alt }}">
-                      <div class="media media--transparent media--hover-effect">
+                      <div class="frame frame-style--pa frame-color--black">
+                        <div class="mat">
+                          <div class="mat--edge">
+                            <div class="print--edge">
+                              <div class="media media--transparent media--hover-effect">
                         <img
                           srcset="
                             {%- if image.width >= 165 -%}{{ image | image_url: width: 165 }} 165w,{%- endif -%}
@@ -474,6 +496,13 @@
                           height="{{ image.height }}"
                           oncontextmenu="return false;"
                         >
+                              </div>
+                              <div class="print--signature" aria-hidden="true">
+                                <img src="{{ 'gray-malin-signature.svg' | asset_url }}" alt="" loading="lazy" width="140" height="45">
+                              </div>
+                            </div>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   {%- endfor -%}
@@ -841,7 +870,7 @@
             
             <!-- wall/table preview  thumbnail -->
             {%- unless product.tags contains 'Product | Limited' -%}
-              <div class="slide-wall-preview">
+              <div class="slide-wall-preview {{ main_view_type }}">
                 <div class="wall-images">
                   <div class="card card--standard card--media">
                     <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
