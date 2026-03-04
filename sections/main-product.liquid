@@ -768,6 +768,66 @@
                                   </div>
                                 </div>
                               </div>
+
+                              <div id="size-Grand" class="size-and-more-detail-tab-item-card">
+                                <div class="card-item-image-wrapper size-guide-image">
+                                  <div class="card-flex">
+                                    {%- for image in product.images limit: img_limit -%}
+                                      <div
+                                        class="size-and-more-img-wrap {% if is_vertical %}size-guide-grand-vertical{% else %}size-guide-grand{% endif %}"
+                                        style="background-image: url('https://graymalin.com/cdn/shop/t/146/assets/no-frame-hor-v1.webp');"
+                                      >
+                                        <img
+                                          src="{{ product.featured_image | img_url: '200x' | format: 'pjpg' }}"
+                                          width=""
+                                          height=""
+                                          alt=""
+                                        >
+                                      </div>
+                                    {%- endfor -%}
+                                  </div>
+                                </div>
+                                <div class="card-item-info-wrapper">
+                                  <div class="card-item-info-size">GRAND</div>
+                                  <div class="card-item-info-size-group">
+                                    <div class="card-item-info-print-size">Print size: 48" x 72"</div>
+                                    <div class="card-item-info-final-size">Final Framed Size: 53" x 77"</div>
+                                  </div>
+                                  <div class="card-item-info-design-tip">
+                                    Design Tip: Grand makes a stunning statement in grand spaces
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div id="size-Collector" class="size-and-more-detail-tab-item-card">
+                                <div class="card-item-image-wrapper size-guide-image">
+                                  <div class="card-flex">
+                                    {%- for image in product.images limit: img_limit -%}
+                                      <div
+                                        class="size-and-more-img-wrap {% if is_vertical %}size-guide-collector-vertical{% else %}size-guide-collector{% endif %}"
+                                        style="background-image: url('https://graymalin.com/cdn/shop/t/146/assets/no-frame-hor-v1.webp');"
+                                      >
+                                        <img
+                                          src="{{ product.featured_image | img_url: '200x' | format: 'pjpg' }}"
+                                          width=""
+                                          height=""
+                                          alt=""
+                                        >
+                                      </div>
+                                    {%- endfor -%}
+                                  </div>
+                                </div>
+                                <div class="card-item-info-wrapper">
+                                  <div class="card-item-info-size">COLLECTOR</div>
+                                  <div class="card-item-info-size-group">
+                                    <div class="card-item-info-print-size">Print size: 60" x 90"</div>
+                                    <div class="card-item-info-final-size">Final Framed Size: 65" x 95"</div>
+                                  </div>
+                                  <div class="card-item-info-design-tip">
+                                    Design Tip: Collector transforms any room into a gallery
+                                  </div>
+                                </div>
+                              </div>
                             </div>
                           {% endif %}
                           <div class="product__description">

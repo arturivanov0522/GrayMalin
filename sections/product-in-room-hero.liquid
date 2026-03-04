@@ -1,23 +1,5 @@
-{% schema %}
-{
-  "name": "In-Room Hero",
-  "tag": "section",
-  "class": "section in-room-hero-section",
-  "settings": [],
-  "presets": [
-    {
-      "name": "In-Room Hero"
-    }
-  ]
-}
-{% endschema %}
-
 {%- liquid
-  assign metaobject_ref = product.metafields.custom.inroom_images.value
-
-  if metaobject_ref == blank
-    assign metaobject_ref = shop.metaobjects.product_inroom_images.default
-  endif
+  assign metaobject_ref = product.metafields.custom.inroom_images.value | default: shop.metaobjects.product_inroom_images.default
 -%}
 
 {%- if metaobject_ref != blank -%}
@@ -548,3 +530,17 @@
     });
   </script>
 {%- endif -%}
+
+{% schema %}
+{
+  "name": "In-Room Hero",
+  "tag": "section",
+  "class": "section in-room-hero-section",
+  "settings": [],
+  "presets": [
+    {
+      "name": "In-Room Hero"
+    }
+  ]
+}
+{% endschema %}
