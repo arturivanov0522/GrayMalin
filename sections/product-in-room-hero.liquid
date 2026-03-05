@@ -1,8 +1,8 @@
 {%- liquid
-  assign metaobject_ref = product.metafields.custom.inroom_images.value | default: shop.metaobjects.product_inroom_images.default
+  assign inroom_metaobject = product.metafields.custom.inroom_images.value | default: shop.metaobjects.product_inroom_images.default
 -%}
 
-{%- if metaobject_ref != blank -%}
+{%- if inroom_metaobject != blank -%}
   <style>
     .in-room-hero-section {
       width: 100%;
@@ -229,7 +229,7 @@
 
   <div class="in-room-hero" data-section-id="{{ section.id }}">
     <div class="in-room-hero__desktop">
-      {%- for image in metaobject_ref.desktop_images.value -%}
+      {%- for image in inroom_metaobject.desktop_images.value -%}
         {%- if image -%}
           {{
             image
@@ -246,7 +246,7 @@
     </div>
 
     <div class="in-room-hero__mobile">
-      {%- for image in metaobject_ref.mobile_images.value -%}
+      {%- for image in inroom_metaobject.mobile_images.value -%}
         {%- if image -%}
           {{
             image
