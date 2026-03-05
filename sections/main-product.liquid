@@ -531,13 +531,100 @@
                                   {%- assign img_limit = 3 -%}
                               {%- endcase -%}
 
+                              {%- comment -%} Build list of available sizes from product variants (Print Size option) {%- endcomment -%}
+                              {%- assign available_sizes_str = '|' -%}
+                              {%- assign print_size_option_index = 0 -%}
+                              {%- for opt in product.options_with_values -%}
+                                {%- assign opt_name_downcase = opt.name | downcase -%}
+                                {%- if opt_name_downcase == 'print size' -%}
+                                  {%- assign print_size_option_index = forloop.index -%}
+                                  {%- break -%}
+                                {%- endif -%}
+                              {%- endfor -%}
+                              {%- if print_size_option_index > 0 -%}
+                                {%- for variant in product.variants -%}
+                                  {%- assign size_val = '' -%}
+                                  {%- if print_size_option_index == 1 -%}
+                                    {%- assign size_val = variant.option1 -%}
+                                  {%- elsif print_size_option_index == 2 -%}
+                                    {%- assign size_val = variant.option2 -%}
+                                  {%- else -%}
+                                    {%- assign size_val = variant.option3 -%}
+                                  {%- endif -%}
+                                  {%- assign size_slug = '' -%}
+                                  {%- if size_val contains '11.5" x 17"' or size_val contains '13" x 19.5"' or size_val contains 'Small' -%}
+                                    {%- assign size_slug = 'Small' -%}
+                                  {%- elsif size_val contains '18" x 27"' or size_val contains '20" x 30"' or size_val contains 'Medium' -%}
+                                    {%- assign size_slug = 'Medium' -%}
+                                  {%- elsif size_val contains '24" x 36"' or size_val contains '32" x 48"' or size_val contains 'Large' -%}
+                                    {%- assign size_slug = 'Large' -%}
+                                  {%- elsif size_val contains '30" x 45"' or size_val contains 'X-Large' -%}
+                                    {%- assign size_slug = 'X-Large' -%}
+                                  {%- elsif size_val contains '36" x 54"' or size_val contains 'Oversized' -%}
+                                    {%- assign size_slug = 'Oversized' -%}
+                                  {%- elsif size_val contains '48" x 72"' or size_val contains 'Grand' -%}
+                                    {%- assign size_slug = 'Grand' -%}
+                                  {%- elsif size_val contains '60" x 90"' or size_val contains 'Collector' -%}
+                                    {%- assign size_slug = 'Collector' -%}
+                                  {%- elsif size_val contains '42" x 63"' -%}
+                                    {%- assign size_slug = 'Large' -%}
+                                  {%- endif -%}
+                                  {%- if size_slug != '' -%}
+                                    {%- assign size_check = '|' | append: size_slug | append: '|' -%}
+                                    {%- unless available_sizes_str contains size_check -%}
+                                      {%- assign available_sizes_str = available_sizes_str | append: size_slug | append: '|' -%}
+                                    {%- endunless -%}
+                                  {%- endif -%}
+                                {%- endfor -%}
+                              {%- endif -%}
+
+                              {%- assign show_size_small = false -%}
+                              {%- assign show_size_medium = false -%}
+                              {%- assign show_size_large = false -%}
+                              {%- assign show_size_x_large = false -%}
+                              {%- assign show_size_oversized = false -%}
+                              {%- assign show_size_grand = false -%}
+                              {%- assign show_size_collector = false -%}
+                              {%- if print_size_option_index == 0 -%}
+                                {%- assign show_size_small = true -%}
+                                {%- assign show_size_medium = true -%}
+                                {%- assign show_size_large = true -%}
+                                {%- assign show_size_x_large = true -%}
+                                {%- assign show_size_oversized = true -%}
+                                {%- assign show_size_grand = true -%}
+                                {%- assign show_size_collector = true -%}
+                              {%- else -%}
+                                {%- if available_sizes_str contains '|Small|' -%}
+                                  {%- assign show_size_small = true -%}
+                                {%- endif -%}
+                                {%- if available_sizes_str contains '|Medium|' -%}
+                                  {%- assign show_size_medium = true -%}
+                                {%- endif -%}
+                                {%- if available_sizes_str contains '|Large|' -%}
+                                  {%- assign show_size_large = true -%}
+                                {%- endif -%}
+                                {%- if available_sizes_str contains '|X-Large|' -%}
+                                  {%- assign show_size_x_large = true -%}
+                                {%- endif -%}
+                                {%- if available_sizes_str contains '|Oversized|' -%}
+                                  {%- assign show_size_oversized = true -%}
+                                {%- endif -%}
+                                {%- if available_sizes_str contains '|Grand|' -%}
+                                  {%- assign show_size_grand = true -%}
+                                {%- endif -%}
+                                {%- if available_sizes_str contains '|Collector|' -%}
+                                  {%- assign show_size_collector = true -%}
+                                {%- endif -%}
+                              {%- endif -%}
+
+                              {%- if show_size_small -%}
                               <div id="size-Small" class="size-and-more-detail-tab-item-card">
                                 <div class="card-item-image-wrapper size-guide-image">
                                   <div class="card-flex">
                                     {%- for image in product.images limit: img_limit -%}
                                       <div
                                         class="size-and-more-img-wrap {% if is_vertical %}size-guide-small-vertical{% else %}size-guide-small{% endif %}"
-                                        style="background-image: url('https://graymalin.com/cdn/shop/t/146/assets/no-frame-hor-v1.webp');"
+                                        style="background-image: url('{{ 'no-frame-hor-v1.webp' | asset_url }}');"
                                       >
                                         <img
                                           src="{{ image |  img_url: '200x' | format: 'pjpg' }}"
@@ -560,14 +647,16 @@
                                   </div>
                                 </div>
                               </div>
+                              {%- endif -%}
 
+                              {%- if show_size_medium -%}
                               <div id="size-Medium" class="size-and-more-detail-tab-item-card">
                                 <div class="card-item-image-wrapper size-guide-image">
                                   <div class="card-flex">
                                     {%- for image in product.images limit: img_limit -%}
                                       <div
                                         class="size-and-more-img-wrap {% if is_vertical %}size-guide-medium-vertical{% else %}size-guide-medium{% endif %}"
-                                        style="background-image: url('https://graymalin.com/cdn/shop/t/146/assets/no-frame-hor-v1.webp');"
+                                        style="background-image: url('{{ 'no-frame-hor-v1.webp' | asset_url }}');"
                                       >
                                         <img
                                           src="{{ product.featured_image | img_url: '200x' | format: 'pjpg' }}"
@@ -590,14 +679,16 @@
                                   </div>
                                 </div>
                               </div>
+                              {%- endif -%}
 
+                              {%- if show_size_large -%}
                               <div id="size-Large" class="size-and-more-detail-tab-item-card">
                                 <div class="card-item-image-wrapper size-guide-image">
                                   <div class="card-flex">
                                     {%- for image in product.images limit: img_limit -%}
                                       <div
                                         class="size-and-more-img-wrap {% if is_vertical %}size-guide-large-vertical{% else %}size-guide-large{% endif %}"
-                                        style="background-image: url('https://graymalin.com/cdn/shop/t/146/assets/no-frame-hor-v1.webp');"
+                                        style="background-image: url('{{ 'no-frame-hor-v1.webp' | asset_url }}');"
                                       >
                                         <img
                                           src="{{ product.featured_image | img_url: '200x' | format: 'pjpg' }}"
@@ -620,14 +711,16 @@
                                   </div>
                                 </div>
                               </div>
+                              {%- endif -%}
 
+                              {%- if show_size_x_large -%}
                               <div id="size-X-Large" class="size-and-more-detail-tab-item-card">
                                 <div class="card-item-image-wrapper size-guide-image">
                                   <div class="card-flex">
                                     {%- for image in product.images limit: img_limit -%}
                                       <div
                                         class="size-and-more-img-wrap {% if is_vertical %}size-guide-x-large-vertical{% else %}size-guide-x-large{% endif %}"
-                                        style="background-image: url('https://graymalin.com/cdn/shop/t/146/assets/no-frame-hor-v1.webp');"
+                                        style="background-image: url('{{ 'no-frame-hor-v1.webp' | asset_url }}');"
                                       >
                                         <img
                                           src="{{ product.featured_image | img_url: '200x' | format: 'pjpg' }}"
@@ -650,14 +743,16 @@
                                   </div>
                                 </div>
                               </div>
+                              {%- endif -%}
 
+                              {%- if show_size_oversized -%}
                               <div id="size-Oversized" class="size-and-more-detail-tab-item-card">
                                 <div class="card-item-image-wrapper size-guide-image">
                                   <div class="card-flex">
                                     {%- for image in product.images limit: img_limit -%}
                                       <div
                                         class="size-and-more-img-wrap {% if is_vertical %}size-guide-oversize-vertical{% else %}size-guide-oversize{% endif %}"
-                                        style="background-image: url('https://graymalin.com/cdn/shop/t/146/assets/no-frame-hor-v1.webp');"
+                                        style="background-image: url('{{ 'no-frame-hor-v1.webp' | asset_url }}');"
                                       >
                                         <img
                                           src="{{ product.featured_image | img_url: '200x' | format: 'pjpg' }}"
@@ -680,14 +775,16 @@
                                   </div>
                                 </div>
                               </div>
+                              {%- endif -%}
 
+                              {%- if show_size_grand -%}
                               <div id="size-Grand" class="size-and-more-detail-tab-item-card">
                                 <div class="card-item-image-wrapper size-guide-image">
                                   <div class="card-flex">
                                     {%- for image in product.images limit: img_limit -%}
                                       <div
                                         class="size-and-more-img-wrap {% if is_vertical %}size-guide-grand-vertical{% else %}size-guide-grand{% endif %}"
-                                        style="background-image: url('https://graymalin.com/cdn/shop/t/146/assets/no-frame-hor-v1.webp');"
+                                        style="background-image: url('{{ 'no-frame-hor-v1.webp' | asset_url }}');"
                                       >
                                         <img
                                           src="{{ product.featured_image | img_url: '200x' | format: 'pjpg' }}"
@@ -710,14 +807,16 @@
                                   </div>
                                 </div>
                               </div>
+                              {%- endif -%}
 
+                              {%- if show_size_collector -%}
                               <div id="size-Collector" class="size-and-more-detail-tab-item-card">
                                 <div class="card-item-image-wrapper size-guide-image">
                                   <div class="card-flex">
                                     {%- for image in product.images limit: img_limit -%}
                                       <div
                                         class="size-and-more-img-wrap {% if is_vertical %}size-guide-collector-vertical{% else %}size-guide-collector{% endif %}"
-                                        style="background-image: url('https://graymalin.com/cdn/shop/t/146/assets/no-frame-hor-v1.webp');"
+                                        style="background-image: url('{{ 'no-frame-hor-v1.webp' | asset_url }}');"
                                       >
                                         <img
                                           src="{{ product.featured_image | img_url: '200x' | format: 'pjpg' }}"
@@ -740,6 +839,7 @@
                                   </div>
                                 </div>
                               </div>
+                              {%- endif -%}
                             </div>
                           {% endif %}
                           <div class="product__description">
