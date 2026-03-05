@@ -281,6 +281,7 @@
 /*Universal reusable seaction settings*/
 .banner--medium:not(.banner--adapt) {
   height: 100% !important;
+  max-width: 100%;
 }
 
 .text-box-on-hover .banner__content {
@@ -379,8 +380,8 @@
 }
 
 .grid-block .full-width {
-  padding-left: 52px;
-  padding-right: 52px;
+  padding-left: 40px;
+  padding-right: 40px;
 }
 
 .grid-block .card__content {
@@ -594,9 +595,7 @@
 }
 
 .grid-block .multicolumn-list li.product-block {
-  padding-left: 18px;
-  padding-right: 18px;
-  padding-bottom: 18px;
+  padding: 15px 25px;
   align-items: center;
 }
 
@@ -7001,6 +7000,7 @@ body:has(.variant-picker__container.active) .section-header.shopify-section-grou
 .grid-block .grid.use-grid .grid__item {
   width: 100%;
   max-width: 100%;
+  min-width: 0;
 }
 
 .grid-block .grid.use-grid .grid__item.first {
