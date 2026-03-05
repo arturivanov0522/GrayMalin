@@ -117,7 +117,10 @@
     }
   </script>
 
-  <div class="{% if is_a_shadow_box_default %}shadow-box-default{% endif %} card-wrapper cb-product-card product-card-wrapper underline-links-hover {% if is_private %} private {% endif %} {% if vertical_image %}product-vertical vertical-type-{{ arrangement }} {% else %}horizontal-type-{{ arrangement }} {% endif %} " data-default-frame-color-class="{{ card_default_frame_color_class }}">
+  <div
+    class="{% if is_a_shadow_box_default %}shadow-box-default{% endif %} card-wrapper cb-product-card product-card-wrapper underline-links-hover {% if is_private %} private {% endif %} {% if vertical_image %}product-vertical vertical-type-{{ arrangement }} {% else %}horizontal-type-{{ arrangement }} {% endif %} "
+    data-default-frame-color-class="{{ card_default_frame_color_class }}"
+  >
     {% comment %}
       Product Card flags feature:
         - Flags live in metaobjects
@@ -271,7 +274,13 @@
                         </div>
                         {% if is_framing %}
                           <div class="print--signature" aria-hidden="true">
-                            <img src="{{ 'gray-malin-signature.svg' | asset_url }}" alt="" loading="lazy" width="140" height="45">
+                            <img
+                              src="{{ 'gray-malin-signature.svg' | asset_url }}"
+                              alt=""
+                              loading="lazy"
+                              width="140"
+                              height="45"
+                            >
                           </div>
                         {% endif %}
                       </div>
@@ -318,7 +327,13 @@
                           </div>
                           {% if is_framing %}
                             <div class="print--signature" aria-hidden="true">
-                              <img src="{{ 'gray-malin-signature.svg' | asset_url }}" alt="" loading="lazy" width="140" height="45">
+                              <img
+                                src="{{ 'gray-malin-signature.svg' | asset_url }}"
+                                alt=""
+                                loading="lazy"
+                                width="140"
+                                height="45"
+                              >
                             </div>
                           {% endif %}
                         </div>
@@ -367,7 +382,13 @@
                           </div>
                           {% if is_framing %}
                             <div class="print--signature" aria-hidden="true">
-                              <img src="{{ 'gray-malin-signature.svg' | asset_url }}" alt="" loading="lazy" width="140" height="45">
+                              <img
+                                src="{{ 'gray-malin-signature.svg' | asset_url }}"
+                                alt=""
+                                loading="lazy"
+                                width="140"
+                                height="45"
+                              >
                             </div>
                           {% endif %}
                         </div>
@@ -417,7 +438,7 @@
             </a>
           </div>
 
-          <div class="vendor-block">
+          <div class="card__subheading">
             {% assign series_name = card_product.metafields['Series Data']['Series Name'] %}
             {% if series_name contains '|' %}
               {{ series_name | split: '|' | first | strip }}
@@ -766,7 +787,7 @@
               {{ 'onboarding.product_title' | t }}
             </a>
           </h3>
-          <div class="vendor-block">
+          <div class="card__subheading">
             {%- if show_vendor -%}
               <span class="visually-hidden">{{ 'accessibility.vendor' | t }}</span>
               <div class="caption-with-letter-spacing light">{{ 'products.product.vendor' | t }}</div>
