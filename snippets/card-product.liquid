@@ -40,6 +40,13 @@
 
 {%- if card_product and card_product != empty -%}
   {%- liquid
+    assign is_framing = false
+    if card_product.metafields['Photography Data'].Orientation
+      unless card_product.tags contains 'Product | Limited'
+        assign is_framing = true
+      endunless
+    endif
+
     assign ratio = 1
     if card_product.featured_media and media_aspect_ratio == 'portrait'
       assign ratio = 0.8
@@ -207,7 +214,7 @@
           {%- when 'default' -%}
             {%- if card_product.images.size > 0 -%}
               <div class="card__media main_product_card_media {% if image_shape and image_shape != 'default' %} shape--{{ image_shape }} color-{{ settings.card_color_scheme }} gradient{% endif %}">
-                <div class="frame frame-style--pa {{ card_default_frame_color_class }}">
+                <div class="{% if is_framing %}frame{% else %}no__frame{% endif %} frame-style--pa {{ card_default_frame_color_class }}">
                   <div class="mat">
                     <div class="mat--edge">
                       <div class="print--edge">
@@ -262,9 +269,11 @@
                             {%- assign iterator = iterator | plus: 1 -%}
                           {%- endfor -%}
                         </div>
-                        <div class="print--signature" aria-hidden="true">
-                          <img src="{{ 'gray-malin-signature.svg' | asset_url }}" alt="" loading="lazy" width="140" height="45">
-                        </div>
+                        {% if is_framing %}
+                          <div class="print--signature" aria-hidden="true">
+                            <img src="{{ 'gray-malin-signature.svg' | asset_url }}" alt="" loading="lazy" width="140" height="45">
+                          </div>
+                        {% endif %}
                       </div>
                     </div>
                   </div>
@@ -280,7 +289,7 @@
               {%- endif -%}
               {%- if iterator <= 2 -%}
                 <div class="card__media main_product_card_media{% if image_shape and image_shape != 'default' %} shape--{{ image_shape }} color-{{ settings.card_color_scheme }} gradient{% endif %}">
-                  <div class="frame frame-style--pa {{ card_default_frame_color_class }}">
+                  <div class="{% if is_framing %}frame{% else %}no__frame{% endif %} frame-style--pa {{ card_default_frame_color_class }}">
                     <div class="mat">
                       <div class="mat--edge">
                         <div class="print--edge">
@@ -307,9 +316,11 @@
                               height="{{ card_image.height }}"
                             >
                           </div>
-                          <div class="print--signature" aria-hidden="true">
-                            <img src="{{ 'gray-malin-signature.svg' | asset_url }}" alt="" loading="lazy" width="140" height="45">
-                          </div>
+                          {% if is_framing %}
+                            <div class="print--signature" aria-hidden="true">
+                              <img src="{{ 'gray-malin-signature.svg' | asset_url }}" alt="" loading="lazy" width="140" height="45">
+                            </div>
+                          {% endif %}
                         </div>
                       </div>
                     </div>
@@ -327,7 +338,7 @@
               {%- endif -%}
               {%- if iterator <= 3 -%}
                 <div class="card__media main_product_card_media{% if image_shape and image_shape != 'default' %} shape--{{ image_shape }} color-{{ settings.card_color_scheme }} gradient{% endif %}">
-                  <div class="frame frame-style--pa {{ card_default_frame_color_class }}">
+                  <div class="{% if is_framing %}frame{% else %}no__frame{% endif %} frame-style--pa {{ card_default_frame_color_class }}">
                     <div class="mat">
                       <div class="mat--edge">
                         <div class="print--edge">
@@ -354,9 +365,11 @@
                               height="{{ card_image.height }}"
                             >
                           </div>
-                          <div class="print--signature" aria-hidden="true">
-                            <img src="{{ 'gray-malin-signature.svg' | asset_url }}" alt="" loading="lazy" width="140" height="45">
-                          </div>
+                          {% if is_framing %}
+                            <div class="print--signature" aria-hidden="true">
+                              <img src="{{ 'gray-malin-signature.svg' | asset_url }}" alt="" loading="lazy" width="140" height="45">
+                            </div>
+                          {% endif %}
                         </div>
                       </div>
                     </div>
