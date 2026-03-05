@@ -624,7 +624,7 @@
                                     {%- for image in product.images limit: img_limit -%}
                                       <div
                                         class="size-and-more-img-wrap {% if is_vertical %}size-guide-small-vertical{% else %}size-guide-small{% endif %}"
-                                        style="background-image: url('https://graymalin.com/cdn/shop/t/146/assets/no-frame-hor-v1.webp');"
+                                        style="background-image: url('{{ 'no-frame-hor-v1.webp' | asset_url }}');"
                                       >
                                         <img
                                           src="{{ image |  img_url: '200x' | format: 'pjpg' }}"
@@ -656,7 +656,7 @@
                                     {%- for image in product.images limit: img_limit -%}
                                       <div
                                         class="size-and-more-img-wrap {% if is_vertical %}size-guide-medium-vertical{% else %}size-guide-medium{% endif %}"
-                                        style="background-image: url('https://graymalin.com/cdn/shop/t/146/assets/no-frame-hor-v1.webp');"
+                                        style="background-image: url('{{ 'no-frame-hor-v1.webp' | asset_url }}');"
                                       >
                                         <img
                                           src="{{ product.featured_image | img_url: '200x' | format: 'pjpg' }}"
@@ -688,7 +688,7 @@
                                     {%- for image in product.images limit: img_limit -%}
                                       <div
                                         class="size-and-more-img-wrap {% if is_vertical %}size-guide-large-vertical{% else %}size-guide-large{% endif %}"
-                                        style="background-image: url('https://graymalin.com/cdn/shop/t/146/assets/no-frame-hor-v1.webp');"
+                                        style="background-image: url('{{ 'no-frame-hor-v1.webp' | asset_url }}');"
                                       >
                                         <img
                                           src="{{ product.featured_image | img_url: '200x' | format: 'pjpg' }}"
@@ -720,7 +720,7 @@
                                     {%- for image in product.images limit: img_limit -%}
                                       <div
                                         class="size-and-more-img-wrap {% if is_vertical %}size-guide-x-large-vertical{% else %}size-guide-x-large{% endif %}"
-                                        style="background-image: url('https://graymalin.com/cdn/shop/t/146/assets/no-frame-hor-v1.webp');"
+                                        style="background-image: url('{{ 'no-frame-hor-v1.webp' | asset_url }}');"
                                       >
                                         <img
                                           src="{{ product.featured_image | img_url: '200x' | format: 'pjpg' }}"
@@ -752,7 +752,7 @@
                                     {%- for image in product.images limit: img_limit -%}
                                       <div
                                         class="size-and-more-img-wrap {% if is_vertical %}size-guide-oversize-vertical{% else %}size-guide-oversize{% endif %}"
-                                        style="background-image: url('https://graymalin.com/cdn/shop/t/146/assets/no-frame-hor-v1.webp');"
+                                        style="background-image: url('{{ 'no-frame-hor-v1.webp' | asset_url }}');"
                                       >
                                         <img
                                           src="{{ product.featured_image | img_url: '200x' | format: 'pjpg' }}"
@@ -784,7 +784,7 @@
                                     {%- for image in product.images limit: img_limit -%}
                                       <div
                                         class="size-and-more-img-wrap {% if is_vertical %}size-guide-grand-vertical{% else %}size-guide-grand{% endif %}"
-                                        style="background-image: url('https://graymalin.com/cdn/shop/t/146/assets/no-frame-hor-v1.webp');"
+                                        style="background-image: url('{{ 'no-frame-hor-v1.webp' | asset_url }}');"
                                       >
                                         <img
                                           src="{{ product.featured_image | img_url: '200x' | format: 'pjpg' }}"
@@ -816,7 +816,7 @@
                                     {%- for image in product.images limit: img_limit -%}
                                       <div
                                         class="size-and-more-img-wrap {% if is_vertical %}size-guide-collector-vertical{% else %}size-guide-collector{% endif %}"
-                                        style="background-image: url('https://graymalin.com/cdn/shop/t/146/assets/no-frame-hor-v1.webp');"
+                                        style="background-image: url('{{ 'no-frame-hor-v1.webp' | asset_url }}');"
                                       >
                                         <img
                                           src="{{ product.featured_image | img_url: '200x' | format: 'pjpg' }}"
