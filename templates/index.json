@@ -9,35 +9,15 @@
  */
 {
   "sections": {
-    "video_background_tyABRk": {
-      "type": "video-background",
-      "disabled": true,
-      "name": "Background Video",
-      "settings": {
-        "video": "shopify://files/videos/Holiday Home Tour Horizontal_2.mp4",
-        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
-        "eyebrow": "Cyber Monday Sale",
-        "eyebrow_size": 20,
-        "heading": "30% Off",
-        "heading_size": 68,
-        "text_color": "#ffffff",
-        "mobile_text_color": "#000000",
-        "description": "",
-        "button_text": "SHOP NOW",
-        "button_url": "https://graymalin.com/collections/most-popular",
-        "alignment": "left",
-        "vertical_alignment": "up"
-      }
-    },
     "carousel_wE7icV": {
       "type": "carousel",
       "blocks": {
         "slide_jhLDW6": {
           "type": "slide",
           "settings": {
-            "eyebrow": "TRENDING NOW",
+            "eyebrow": "THIS WEEK ONLY",
             "eyebrow_size": 18,
-            "heading": "Top Sellers",
+            "heading": "Free Framing",
             "heading_size": 50,
             "text_color": "#3e4856",
             "mobile_text_color": "#3e4856",
@@ -46,10 +26,10 @@
             "button_url": "shopify://collections/most-popular",
             "button_color": "#2e5c7c",
             "button_color_hover": "#2e5c7c",
-            "image": "shopify://shop_images/desktop_7561b1ca-2e67-485d-9a14-5724bd84a302.jpg",
-            "mobile_image": "shopify://shop_images/The_Arrival_St._Barths.new.jpg",
+            "image": "shopify://shop_images/Nantucket_b8d7345b-4be0-45af-a05e-06c52f315679.jpg",
+            "mobile_image": "shopify://shop_images/Mobile_a036ea78-6c53-4458-abad-5b06c6924370.jpg",
             "display_mobile_image": true,
-            "alignment": "left",
+            "alignment": "center",
             "vertical_alignment": "up",
             "transparent_fill": false
           }
@@ -249,6 +229,7 @@
     },
     "section_banner_Yj3hbt": {
       "type": "section-banner",
+      "disabled": true,
       "name": "Section Banner",
       "settings": {
         "eyebrow": "SPOTLIGHT ON:",
@@ -267,6 +248,25 @@
         "box_overlay": false,
         "padding_top": 36,
         "padding_bottom": 36
+      }
+    },
+    "video_background_tyABRk": {
+      "type": "video-background",
+      "name": "Background Video",
+      "settings": {
+        "video": "shopify://files/videos/mfa_v1 (1080p).mp4",
+        "video_url": "",
+        "eyebrow": "",
+        "eyebrow_size": 20,
+        "heading": "The Art of Framing",
+        "heading_size": 68,
+        "text_color": "#ffffff",
+        "mobile_text_color": "#000000",
+        "description": "",
+        "button_text": "SHOP NOW",
+        "button_url": "shopify://pages/framing",
+        "alignment": "center",
+        "vertical_alignment": "middle"
       }
     },
     "two_column_callout_MiXUDf": {
@@ -440,12 +440,12 @@
       "type": "featured-collection",
       "name": "t:sections.featured-collection.presets.name",
       "settings": {
-        "title": "Black & White Edit",
+        "title": "The Floral Edit",
         "heading_size": "h1",
-        "description": "<p>Forever classic. Black & white photography that never goes out of style.</p>",
+        "description": "<p>Discover March in bloom, where spring showers bring flowers. </p>",
         "show_description": false,
         "description_style": "body",
-        "collection": "black-white",
+        "collection": "florals",
         "products_to_show": 4,
         "columns_desktop": 4,
         "full_width": false,
@@ -541,13 +541,13 @@
     }
   },
   "order": [
-    "video_background_tyABRk",
     "carousel_wE7icV",
     "callout_row_container_k68TJG",
     "two_column_callout_TePz7C",
     "two_column_callout_7mAc48",
     "callout_row_container_e6rM4q",
     "section_banner_Yj3hbt",
+    "video_background_tyABRk",
     "two_column_callout_MiXUDf",
     "callout_row_container_aa67m9",
     "two_column_callout_P66BUe",
