@@ -1303,13 +1303,13 @@ class VariantSelects extends HTMLElement {
         .filter((line) => line.trim());
 
       // Look for matching [type][selectedSize]:message format
-      const targetKey = `[${type}][${selectedSize}]`;
+      const targetKey = `[${type}][${selectedSize}]`.toLowerCase();
 
       for (const entry of leadTimeEntries) {
         const trimmedEntry = entry.trim();
 
         // Check if entry matches the pattern [type][selectedSize]:message
-        if (trimmedEntry.startsWith(targetKey + ":")) {
+        if (trimmedEntry.toLowerCase().startsWith(targetKey + ":")) {
           // Extract the message part after the colon
           const colonIndex = trimmedEntry.indexOf(":");
           if (colonIndex !== -1 && colonIndex < trimmedEntry.length - 1) {
