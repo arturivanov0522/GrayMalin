@@ -621,19 +621,6 @@
   height: 80%;
 }
 
-/* 
-.grid-lines.multicolumn-list {
-  border-top: 1px solid rgb(242, 242, 242);
-  border-left: 1px solid rgb(242, 242, 242);
-  gap: 0;
-}
-
-.grid-lines.multicolumn-list > * {
-  border-bottom: 1px solid rgb(242, 242, 242);
-  border-right: 1px solid rgb(242, 242, 242);
-}
-*/
-
 .grid-block .multicolumn-list li {
   position: relative;
   aspect-ratio: unset;
@@ -8133,12 +8120,6 @@ body:has(.variant-picker__container.active) .section-header.shopify-section-grou
   .grid-lines.multicolumn-list {
     border-left: none;
     border-top: none;
-  }
-
-  .grid-lines.multicolumn-list > * {
-    border-bottom: none;
-    border-right: none;
-    border-top: 1px solid rgb(242, 242, 242);
   }
 
   #page-header.hero-banner .banner__media {
