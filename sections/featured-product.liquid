@@ -94,7 +94,6 @@
                 endfor
               -%}
               {%- for media in product.media -%}
-                {%- if media.alt contains '(hidden)' -%}{%- continue -%}{%- endif -%}
                 {%- if media_to_render contains media.id
                   and media.id != product.selected_or_first_available_variant.featured_media.id
                 -%}
@@ -544,7 +543,6 @@
                   </div>
                 {%- endif -%}
                 {%- for media in product.media -%}
-                  {%- if media.alt contains '(hidden)' -%}{%- continue -%}{%- endif -%}
                   {%- if media_to_render contains media.id
                     and media.id != product.selected_or_first_available_variant.featured_media.id
                   -%}

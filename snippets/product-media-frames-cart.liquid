@@ -116,7 +116,6 @@
         </div>
         <!-- Other/additional product images -->
         {%- for image in product.images -%}
-        {%- if image.alt contains '(hidden)' -%}{%- continue -%}{%- endif -%}
           {%- unless image.position == 1 -%}
             <div class="other">
               <div class="card card--standard card--media">
@@ -166,7 +165,6 @@
           <div class="card card--standard card--media">
             <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
               {%- for image in product.images limit: limit -%}
-                {%- if image.alt contains '(hidden)' -%}{%- continue -%}{%- endif -%}
                 <div class="card__media main_product_card_media">
                   <div class="media media--transparent media--hover-effect">
                     <img
@@ -200,7 +198,6 @@
             <div class="card card--standard card--media">
               <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
                 {%- for image in product.images limit: limit -%}
-                  {%- if image.alt contains '(hidden)' -%}{%- continue -%}{%- endif -%}
                   <div class="card__media wall_table_preview">
                     <div class="media media--transparent media--hover-effect">
                       <img
@@ -235,7 +232,6 @@
 
         <!-- Other/additional product images -->
         {%- for image in product.images -%}
-        {%- if image.alt contains '(hidden)' -%}{%- continue -%}{%- endif -%}
           {%- if image.position > limit -%}
             <div class="other">
               <div class="card card--standard card--media">
@@ -308,7 +304,6 @@
           </div>
           <!-- Other/additional product images -->
           {%- for image in product.images -%}
-          {%- if image.alt contains '(hidden)' -%}{%- continue -%}{%- endif -%}
             {%- unless image.position == 1 -%}
               <div class="slides-other">
                 <div class="card card--standard card--media">
@@ -357,7 +352,6 @@
             <div class="card card--standard card--media">
               <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
                 {%- for image in product.images limit: limit -%}
-                  {%- if image.alt contains '(hidden)' -%}{%- continue -%}{%- endif -%}
                   <div class="card__media">
                     <div class="media media--transparent media--hover-effect">
                       <img
@@ -392,7 +386,6 @@
                 <div class="card card--standard card--media">
                   <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
                     {%- for image in product.images limit: limit -%}
-                      {%- if image.alt contains '(hidden)' -%}{%- continue -%}{%- endif -%}
                       <div class="card__media">
                         <div class="media media--transparent media--hover-effect">
                           <img
@@ -428,7 +421,6 @@
 
           <!-- Other/additional product images -->
           {%- for image in product.images -%}
-          {%- if image.alt contains '(hidden)' -%}{%- continue -%}{%- endif -%}
             {%- if image.position > limit -%}
               <div class="slides-other">
                 <div class="card card--standard card--media">
