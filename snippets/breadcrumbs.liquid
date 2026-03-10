@@ -15,7 +15,7 @@
         <span>|</span>
         {% if seriesName != blank %}
           <div class="bread-item">
-            <a href="/collections/{{ seriesName[0] | handleize }}">{{ seriesName[0] }}</a>
+            <a href="/collections/{{ seriesName[0] | replace: '&#8482;', '' | replace: '&#174;', '' | replace: '&trade;', '' | replace: '™', '' | replace: '&reg;', '' | replace: '®', '' | handleize }}">{{ seriesName[0] }}</a>
           </div>
           <span>|</span>
         {% endif %}
