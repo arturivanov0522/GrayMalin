@@ -201,9 +201,6 @@
                 <div class="media media--transparent {% if show_secondary_image %}media--hover-effect{% endif %}">
                   {%- assign iterator = 1 -%}
                   {%- for card_image in card_product.images -%}
-                    {%- if card_image.alt contains '(hidden)' -%}
-                      {%- continue -%}
-                    {%- endif -%}
                     {%- if iterator <= 2 -%}
                       {%- liquid
                         assign insert = false
@@ -255,9 +252,6 @@
           {%- when 'diptych' -%}
             {%- assign iterator = 1 -%}
             {%- for card_image in card_product.images -%}
-              {%- if card_image.alt contains '(hidden)' -%}
-                {%- continue -%}
-              {%- endif -%}
               {%- if iterator <= 2 -%}
                 <div class="card__media{% if image_shape and image_shape != 'default' %} shape--{{ image_shape }} color-{{ settings.card_color_scheme }} gradient{% endif %}">
                   <div class="media media--transparent media--hover-effect">
@@ -291,9 +285,6 @@
           {%- when 'triptych' -%}
             {%- assign iterator = 1 -%}
             {%- for card_image in card_product.images -%}
-              {%- if card_image.alt contains '(hidden)' -%}
-                {%- continue -%}
-              {%- endif -%}
               {%- if iterator <= 3 -%}
                 <div class="card__media{% if image_shape and image_shape != 'default' %} shape--{{ image_shape }} color-{{ settings.card_color_scheme }} gradient{% endif %}">
                   <div class="media media--transparent media--hover-effect">

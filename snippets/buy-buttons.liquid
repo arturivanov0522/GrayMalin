@@ -210,17 +210,12 @@
 
           {%- if is_panel_arrangement == 'true' -%}
             {%- capture media_images -%}
-            {%- assign visible_media_list = '' -%}
             {%- for media in product.media -%}
-              {%- unless media.alt contains '(hidden)' -%}
-                {%- if visible_media_list != '' -%}
-                  {%- assign visible_media_list = visible_media_list | append: ',' -%}
-                {%- endif -%}
-                {%- assign temp_url = media | image_url -%}
-                {%- assign visible_media_list = visible_media_list | append: temp_url -%}
+              {{ media | image_url }}
+              {%- unless forloop.last -%}
+                ,
               {%- endunless -%}
-            {%- endfor -%}
-            {{ visible_media_list }}
+            {%- endfor -%}  
           {%- endcapture -%}
             <input id="panel_images" type="hidden" name="properties[__panel_images]" value="{{ media_images }}">
           {%- else -%}
