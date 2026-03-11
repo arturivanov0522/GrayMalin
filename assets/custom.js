@@ -433,16 +433,13 @@
       return `frame-color--${value.replace(/[^a-z0-9]+/g, "-")}`;
     }
 
-    function updateMainProductCardFrameClasses($scope) {
-      const $container = $scope && $scope.length ? $scope : $(document);
-      let $frameColorInput = $container.find(".option-framing input:checked").first();
-      if (!$frameColorInput.length) {
-        $frameColorInput = $(".product__info-wrapper .option-framing input:checked, product-info .option-framing input:checked").first();
-      }
-      let $frameStyleInput = $container.find(".option-frame-style input:checked").first();
-      if (!$frameStyleInput.length) {
-        $frameStyleInput = $(".product__info-wrapper .option-frame-style input:checked, product-info .option-frame-style input:checked").first();
-      }
+    function updateMainProductCardFrameClasses() {
+      const $frameColorInput = $(
+        ".product__info-wrapper .option-framing input:checked, product-info .option-framing input:checked"
+      ).first();
+      const $frameStyleInput = $(
+        ".product__info-wrapper .option-frame-style input:checked, product-info .option-frame-style input:checked"
+      ).first();
 
       if (!$frameColorInput.length && !$frameStyleInput.length) {
         return;
@@ -451,17 +448,14 @@
       const frameStyleClass = normalizeFrameStyleClass($frameStyleInput.val());
       const frameColorClass = normalizeFrameColorClass($frameColorInput.val());
 
-      const $frames = $scope && $scope.length
-        ? $scope.find(".card__media.main_product_card_media .frame, .card__media.wall_table_preview .frame")
-        : $(
-            ".main-product-gallery .card__media.main_product_card_media .frame, " +
-            ".main-product-gallery .card__media.wall_table_preview .frame, " +
-            ".product-images-zoom-slider .card__media.main_product_card_media .frame, " +
-            ".product-images-zoom-slider .card__media.wall_table_preview .frame, " +
-            ".drawer__upsell-mian-content .card__media.main_product_card_media .frame, " +
-            ".drawer__upsell-mian-content .card__media.wall_table_preview .frame"
-          );
-      $frames.each(function () {
+      $(
+        ".main-product-gallery .card__media.main_product_card_media .frame, " +
+          ".main-product-gallery .card__media.wall_table_preview .frame, " +
+          ".product-images-zoom-slider .card__media.main_product_card_media .frame, " +
+          ".product-images-zoom-slider .card__media.wall_table_preview .frame, " +
+          ".drawer__upsell-mian-content .card__media.main_product_card_media .frame, " +
+          ".drawer__upsell-mian-content .card__media.wall_table_preview .frame"
+      ).each(function () {
         const classList = (this.className.match(/frame-style--[^\s]+|frame-color--[^\s]+/g) || []).join(" ");
         if (classList) {
           $(this).removeClass(classList);
@@ -469,15 +463,11 @@
         $(this).addClass(`${frameStyleClass} ${frameColorClass}`);
       });
     }
-    window.updateMainProductCardFrameClasses = updateMainProductCardFrameClasses;
 
     updateMainProductCardFrameClasses();
 
     $(document).on("click", ".option-framing label, .option-frame-style label", function () {
-      const $scope = $(this).closest(".drawer__upsell-mian-content, .product__info-wrapper, product-info");
-      setTimeout(function () {
-        updateMainProductCardFrameClasses($scope.length ? $scope : null);
-      }, 50);
+      setTimeout(updateMainProductCardFrameClasses, 50);
     });
 
     if (typeof subscribe !== "undefined" && typeof PUB_SUB_EVENTS !== "undefined") {
