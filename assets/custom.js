@@ -434,6 +434,7 @@
     }
 
     function updateMainProductCardFrameClasses() {
+      // Keep PDP behavior (global selectors) to avoid breaking the product page picker
       const $frameColorInput = $(
         ".product__info-wrapper .option-framing input:checked, product-info .option-framing input:checked"
       ).first();
@@ -452,9 +453,7 @@
         ".main-product-gallery .card__media.main_product_card_media .frame, " +
           ".main-product-gallery .card__media.wall_table_preview .frame, " +
           ".product-images-zoom-slider .card__media.main_product_card_media .frame, " +
-          ".product-images-zoom-slider .card__media.wall_table_preview .frame, " +
-          ".drawer__upsell-mian-content .card__media.main_product_card_media .frame, " +
-          ".drawer__upsell-mian-content .card__media.wall_table_preview .frame"
+          ".product-images-zoom-slider .card__media.wall_table_preview .frame"
       ).each(function () {
         const classList = (this.className.match(/frame-style--[^\s]+|frame-color--[^\s]+/g) || []).join(" ");
         if (classList) {
@@ -464,15 +463,72 @@
       });
     }
 
+    function updateDrawerUpsellFrameClasses() {
+      $(".drawer__upsell-main").each(function () {
+        const $drawer = $(this);
+
+        const $frameColorInput = $drawer
+          .find(
+            ".option-framing input:checked, " +
+              'input[type="radio"][name="Framing"]:checked, ' +
+              'input[type="radio"][name="Frame Color"]:checked'
+          )
+          .first();
+        const $frameStyleInput = $drawer.find(".option-frame-style input:checked").first();
+
+        if (!$frameColorInput.length && !$frameStyleInput.length) {
+          return;
+        }
+
+        const hasStyle = $frameStyleInput.length > 0;
+        const hasColor = $frameColorInput.length > 0;
+        const frameStyleClass = hasStyle ? normalizeFrameStyleClass($frameStyleInput.val()) : "";
+        const frameColorClass = hasColor ? normalizeFrameColorClass($frameColorInput.val()) : "";
+
+        $drawer
+          .find(
+            ".drawer__upsell-mian-content .card__media.main_product_card_media .frame, " +
+              ".drawer__upsell-mian-content .card__media.wall_table_preview .frame"
+          )
+          .each(function () {
+            let toRemove = [];
+            if (hasStyle) toRemove = toRemove.concat(this.className.match(/frame-style--[^\s]+/g) || []);
+            if (hasColor) toRemove = toRemove.concat(this.className.match(/frame-color--[^\s]+/g) || []);
+            if (toRemove.length) $(this).removeClass(toRemove.join(" "));
+
+            const toAdd = [hasStyle ? frameStyleClass : "", hasColor ? frameColorClass : ""].filter(Boolean).join(" ");
+            if (toAdd) $(this).addClass(toAdd);
+          });
+      });
+    }
+
     updateMainProductCardFrameClasses();
+    updateDrawerUpsellFrameClasses();
 
     $(document).on("click", ".option-framing label, .option-frame-style label", function () {
-      setTimeout(updateMainProductCardFrameClasses, 50);
+      setTimeout(() => {
+        updateMainProductCardFrameClasses();
+        updateDrawerUpsellFrameClasses();
+      }, 50);
     });
+
+    $(document).on(
+      "change",
+      ".option-framing input, .option-frame-style input, input[type='radio'][name='Framing'], input[type='radio'][name='Frame Color']",
+      function () {
+        setTimeout(() => {
+          updateMainProductCardFrameClasses();
+          updateDrawerUpsellFrameClasses();
+        }, 50);
+      }
+    );
 
     if (typeof subscribe !== "undefined" && typeof PUB_SUB_EVENTS !== "undefined") {
       subscribe(PUB_SUB_EVENTS.variantChange, function (event) {
-        setTimeout(updateMainProductCardFrameClasses, 50);
+        setTimeout(() => {
+          updateMainProductCardFrameClasses();
+          updateDrawerUpsellFrameClasses();
+        }, 50);
         setTimeout(function () {
           const frameSize = $(
             ".product__info-wrapper .option-print-size input:checked, product-info .option-print-size input:checked"
