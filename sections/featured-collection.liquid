@@ -14,7 +14,6 @@
   <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
 {%- endif -%}
 
-
 {%- style -%}
   .section-{{ section.id }}-padding {
     padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
@@ -30,10 +29,10 @@
       padding-top: {{ section.settings.padding_top }}px;
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
-    
+
     .section-{{ section.id }}-padding slider-component {
       margin-bottom: 7rem;
-    }    
+    }
   }
 {%- endstyle -%}
 
@@ -86,6 +85,22 @@
         role="list"
         aria-label="{{ 'general.slider.name' | t }}"
       >
+        {%- liquid
+          assign collection_obj = section.settings.collection
+          if collection_obj != blank
+            assign coll_frame_raw = collection_obj.metafields.custom.exposed_frame_color.value | default: collection_obj.metafields.custom.exposed_frame_color
+          else
+            assign coll_frame_raw = blank
+          endif
+          assign shop_frame_raw = shop.metafields.custom.exposed_frame_color.value | default: shop.metafields.custom.exposed_frame_color
+          assign coll_frame_str = coll_frame_raw | downcase | strip
+          assign shop_frame_str = shop_frame_raw | downcase | strip
+          if coll_frame_str != blank and coll_frame_str != 'none'
+            assign effective_exposed_frame_color = coll_frame_str
+          else
+            assign effective_exposed_frame_color = shop_frame_str
+          endif
+        -%}
 
         {%- for product in section.settings.collection.products limit: section.settings.products_to_show -%}
           {%- liquid
@@ -116,7 +131,8 @@
               show_quick_add: section.settings.enable_quick_add,
               section_id: section.id,
               vertical_image: is_vertical,
-              arrangement: arrangement
+              arrangement: arrangement,
+              exposed_frame_color_setting: effective_exposed_frame_color
             %}
           </li>
         {%- else -%}
@@ -131,7 +147,8 @@
               {%- assign placeholder_image = 'product-apparel-' | append: forloop.rindex -%}
               {% render 'card-product',
                 show_vendor: section.settings.show_vendor,
-                placeholder_image: placeholder_image
+                placeholder_image: placeholder_image,
+                exposed_frame_color_setting: effective_exposed_frame_color
               %}
             </li>
           {%- endfor -%}
