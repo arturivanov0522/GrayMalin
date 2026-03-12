@@ -15,9 +15,12 @@
       width: 100vw;
       /* Remove fixed height, let children drive the aspect ratio or set an aspect ratio if needed, but we can do display: grid trick */
       height: auto;
-      overflow: hidden;
-      display: block;
-      margin-left: calc(-50vw + 50%);  /* Ensure full viewport width even in constrained containers */
+      display: grid;
+      margin-left: calc(-50vw + 50%); /* Ensure full viewport width even in constrained containers */
+    }
+
+    .in-room-hero > * {
+      grid-area: 1 / 1;
     }
 
     .in-room-hero__desktop,
@@ -32,7 +35,7 @@
       grid-area: 1 / 1;
       width: 100%;
       height: auto;
-      object-fit: contain;   /* or just width 100%, height auto since object-fit contain on an absolute element can leave whitespace */
+      object-fit: contain; /* or just width 100%, height auto since object-fit contain on an absolute element can leave whitespace */
       opacity: 0;
       transition: opacity 0.5s ease-in-out;
       pointer-events: none;
@@ -68,26 +71,28 @@
     }
 
     .in-room-hero__floater {
-      position: absolute;
-      bottom: 30px;
-      left: 50%;
-      transform: translateX(-50%);
+      align-self: end;
+      justify-self: center;
+      position: sticky;
+      bottom: 40px; /* Viewport threshold - keeping this explicit is safer cross-browser if margin-bottom is used for placement */
+      margin-bottom: 40px;
       background: #ffffff;
       padding: 10px;
       display: flex;
       align-items: center;
-      gap: 15px;
+      gap: 10px;
       cursor: pointer;
-      z-index: 10;
-      box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+      z-index: 2;
+      box-shadow: 0px 0px 14px rgba(0, 0, 0, 0.1);
       transition: transform 0.2s ease;
       max-width: 90%;
-      width: auto;
-      border-radius: 4px;
+      width: max-content;
+      border-radius: 80px;
+      padding: 5px 25px 5px 5px;
     }
 
     .in-room-hero__floater:hover {
-      transform: translateX(-50%) translateY(-2px);
+      transform: translateY(-2px);
     }
 
     .in-room-hero__featured-print {
@@ -151,7 +156,6 @@
       width: 60px;
       height: 60px;
       flex-shrink: 0;
-      background-color: #f4f4f4;
     }
 
     .in-room-hero__floater-image img {
@@ -159,6 +163,7 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      border-radius: 40px;
     }
 
     .in-room-hero__floater-content {
@@ -179,16 +184,15 @@
       font-size: 12px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      color: #666;
+      color: #2e5c7c;
     }
 
     @media screen and (max-width: 767px) {
       .in-room-hero__floater {
-        bottom: 20px;
-        left: 50%;
-        transform: translateX(-50%);
+        bottom: 40px;
+        margin-bottom: 40px;
         width: 90%;
-        max-width: 400px;
+        max-width: 350px;
       }
 
       .in-room-hero__featured-print {
@@ -276,7 +280,7 @@
       </div>
       <div class="in-room-hero__floater-content">
         <span class="in-room-hero__floater-title">{{ product.title }}</span>
-        <span class="in-room-hero__floater-cta">Shop Now</span>
+        <span class="in-room-hero__floater-cta cta--primary">Shop Now</span>
       </div>
     </div>
   </div>
