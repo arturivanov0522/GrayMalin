@@ -12,32 +12,32 @@
 
     .in-room-hero {
       position: relative;
-      width: 100%;
-      height: calc(100vh - var(--header-height, 70px));
+      width: 100vw;
+      /* Remove fixed height, let children drive the aspect ratio or set an aspect ratio if needed, but we can do display: grid trick */
+      height: auto;
       overflow: hidden;
+      display: block;
+      margin-left: calc(-50vw + 50%);  /* Ensure full viewport width even in constrained containers */
     }
 
     .in-room-hero__desktop,
     .in-room-hero__mobile {
       width: 100%;
-      height: 100%;
-      position: absolute; /* Using absolute to fill the container */
-      top: 0;
-      left: 0;
+      height: auto;
+      position: relative;
+      display: grid;
     }
 
     .in-room-hero__image {
-      position: absolute;
-      top: 0;
-      left: 0;
+      grid-area: 1 / 1;
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center; /* Anchor to top */
+      height: auto;
+      object-fit: contain;   /* or just width 100%, height auto since object-fit contain on an absolute element can leave whitespace */
       opacity: 0;
       transition: opacity 0.5s ease-in-out;
       pointer-events: none;
       z-index: 1;
+      display: block;
     }
 
     /* Deleted the weird first-child comment block */
@@ -53,14 +53,14 @@
         display: none;
       }
       .in-room-hero__mobile {
-        display: block;
+        display: grid;
       }
     }
 
     /* Desktop styles */
     @media screen and (min-width: 768px) {
       .in-room-hero__desktop {
-        display: block;
+        display: grid;
       }
       .in-room-hero__mobile {
         display: none;
@@ -370,11 +370,7 @@
       }
 
       function getProductOptionsContainer() {
-        return (
-          document.querySelector('product-info') ||
-          document.querySelector('.product__info-wrapper') ||
-          document
-        );
+        return document.querySelector('product-info') || document.querySelector('.product__info-wrapper') || document;
       }
 
       function getFrameSizeClassFromVariant(variant) {
@@ -385,7 +381,11 @@
         if (printSizeValue.includes('Small')) return 'size-small';
         if (printSizeValue.includes('Medium')) return 'size-medium';
         if (printSizeValue.includes('Large') && !printSizeValue.includes('X-Large')) return 'size-large';
-        if (printSizeValue.includes('X-Large') || printSizeValue.includes('Grand') || printSizeValue.includes('Collector'))
+        if (
+          printSizeValue.includes('X-Large') ||
+          printSizeValue.includes('Grand') ||
+          printSizeValue.includes('Collector')
+        )
           return 'size-x-large';
         if (printSizeValue.includes('Oversized')) return 'size-oversized';
 
@@ -404,8 +404,7 @@
           featuredPrint.style.backgroundImage = `url("${frameUrl}")`;
         }
 
-        const sizeClass =
-          checkedSizeInput?.getAttribute('data-frame-size') || getFrameSizeClassFromVariant(variant);
+        const sizeClass = checkedSizeInput?.getAttribute('data-frame-size') || getFrameSizeClassFromVariant(variant);
         featuredPrint.classList.remove(
           'size-mini',
           'size-small',
