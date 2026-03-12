@@ -114,9 +114,29 @@
       container-type: inline-size;
     }
 
-    /* Vertical orientation: portrait aspect ratio */
+    /* Vertical orientation: portrait aspect ratio, slightly narrower width */
     .in-room-hero--vertical .in-room-hero__featured-print {
       aspect-ratio: 3 / 4;
+      width: calc(var(--in-room-featured-print-width-desktop, 24%) * 0.82) !important;
+    }
+
+    .in-room-hero--vertical .in-room-hero__featured-print.size-mini {
+      width: 13% !important;
+    }
+    .in-room-hero--vertical .in-room-hero__featured-print.size-small {
+      width: 16% !important;
+    }
+    .in-room-hero--vertical .in-room-hero__featured-print.size-medium {
+      width: 20% !important;
+    }
+    .in-room-hero--vertical .in-room-hero__featured-print.size-large {
+      width: 23% !important;
+    }
+    .in-room-hero--vertical .in-room-hero__featured-print.size-x-large {
+      width: 25% !important;
+    }
+    .in-room-hero--vertical .in-room-hero__featured-print.size-oversized {
+      width: 28% !important;
     }
 
     .in-room-hero--vertical .in-room-hero__featured-print .print--edge img {
@@ -339,6 +359,28 @@
 
       .in-room-hero__featured-print.size-oversized {
         width: 72%;
+      }
+
+      .in-room-hero--vertical .in-room-hero__featured-print {
+        width: calc(var(--in-room-featured-print-width-mobile, 48%) * 0.82) !important;
+      }
+      .in-room-hero--vertical .in-room-hero__featured-print.size-mini {
+        width: 26% !important;
+      }
+      .in-room-hero--vertical .in-room-hero__featured-print.size-small {
+        width: 33% !important;
+      }
+      .in-room-hero--vertical .in-room-hero__featured-print.size-medium {
+        width: 39% !important;
+      }
+      .in-room-hero--vertical .in-room-hero__featured-print.size-large {
+        width: 46% !important;
+      }
+      .in-room-hero--vertical .in-room-hero__featured-print.size-x-large {
+        width: 52% !important;
+      }
+      .in-room-hero--vertical .in-room-hero__featured-print.size-oversized {
+        width: 59% !important;
       }
     }
 
