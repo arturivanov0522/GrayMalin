@@ -331,32 +331,39 @@
         if (mobileImages[mobileIndex]) mobileImages[mobileIndex].classList.add('active');
       }
 
-      function getPrintSizeValue(variant) {
-        if (!variant) return null;
-
-        // Try to access window.productJSON for option names
-        if (window.productJSON && window.productJSON.options) {
-          const options = window.productJSON.options;
-          // Find index of 'Print Size'
-          const printSizeIndex = options.indexOf('Print Size');
-          if (printSizeIndex !== -1 && variant.options && variant.options.length > printSizeIndex) {
-            return variant.options[printSizeIndex];
-          }
-        }
-
-        // Fallback: Check if variant options contain one of the known sizes
+      function getPrintSizeValue() {
+        let largestSize = null;
+        let maxIndex = -1;
         const knownSizes = ['Mini', 'Small', 'Medium', 'Large', 'X-Large', 'Oversized', 'Grand', 'Collector'];
-        if (variant.options) {
-          return variant.options.find((opt) => knownSizes.includes(opt));
+
+        if (window.productJSON && window.productJSON.variants) {
+          const options = window.productJSON.options || [];
+          const printSizeIndex = options.indexOf('Print Size');
+
+          window.productJSON.variants.forEach((v) => {
+            let sizeValue = null;
+            if (printSizeIndex !== -1 && v.options && v.options.length > printSizeIndex) {
+              sizeValue = v.options[printSizeIndex];
+            } else if (v.options) {
+              sizeValue = v.options.find((opt) => knownSizes.includes(opt));
+            }
+
+            if (sizeValue) {
+              // Find matching known size to determine rank
+              const matchIdx = knownSizes.findIndex((ks) => sizeValue.includes(ks));
+              if (matchIdx > maxIndex) {
+                maxIndex = matchIdx;
+                largestSize = sizeValue;
+              }
+            }
+          });
         }
 
-        return null;
+        return largestSize || 'Large';
       }
 
-      function updateHero(variant) {
-        if (!variant) return;
-
-        const printSizeValue = getPrintSizeValue(variant);
+      function updateHero() {
+        const printSizeValue = getPrintSizeValue();
         let imageIndex = 0; // Default to first image
 
         if (printSizeValue) {
@@ -370,15 +377,15 @@
         }
 
         activateImage(imageIndex);
-        updateFeaturedPrintFromSelectors(variant);
+        updateFeaturedPrintFromSelectors();
       }
 
       function getProductOptionsContainer() {
         return document.querySelector('product-info') || document.querySelector('.product__info-wrapper') || document;
       }
 
-      function getFrameSizeClassFromVariant(variant) {
-        const printSizeValue = getPrintSizeValue(variant);
+      function getFrameSizeClassFromVariant() {
+        const printSizeValue = getPrintSizeValue();
         if (!printSizeValue) return '';
 
         if (printSizeValue.includes('Mini')) return 'size-mini';
@@ -396,19 +403,18 @@
         return '';
       }
 
-      function updateFeaturedPrintFromSelectors(variant) {
+      function updateFeaturedPrintFromSelectors() {
         if (!featuredPrint) return;
 
         const optionsRoot = getProductOptionsContainer();
         const checkedFrameInput = optionsRoot.querySelector('.option-framing input:checked');
-        const checkedSizeInput = optionsRoot.querySelector('.option-print-size input:checked');
 
         const frameUrl = checkedFrameInput?.getAttribute('data-url');
         if (frameUrl) {
           featuredPrint.style.backgroundImage = `url("${frameUrl}")`;
         }
 
-        const sizeClass = checkedSizeInput?.getAttribute('data-frame-size') || getFrameSizeClassFromVariant(variant);
+        const sizeClass = getFrameSizeClassFromVariant();
         featuredPrint.classList.remove(
           'size-mini',
           'size-small',
@@ -428,12 +434,6 @@
         );
       }
 
-      function getSelectedPrintSizeInput() {
-        return document.querySelector(
-          '.product__info-wrapper .option-print-size input:checked, product-info .option-print-size input:checked'
-        );
-      }
-
       function updateFeaturedPrintFrame() {
         if (!featuredPrint) return;
         const frameInput = getSelectedFrameInput();
@@ -449,8 +449,7 @@
 
       function updateFeaturedPrintSize() {
         if (!featuredPrint) return;
-        const printSizeInput = getSelectedPrintSizeInput();
-        const sizeClass = printSizeInput?.getAttribute('data-frame-size') || 'size-large';
+        const sizeClass = getFrameSizeClassFromVariant(); // This now always returns the largest size class
 
         const widthMap = {
           'size-mini': { desktop: '14%', mobile: '30%' },
@@ -486,11 +485,11 @@
       }
 
       if (currentVariant) {
-        updateHero(currentVariant);
+        updateHero();
       } else {
         // Fallback if no variant found
         activateImage(0);
-        updateFeaturedPrintFromSelectors(null);
+        updateFeaturedPrintFromSelectors();
       }
       syncFeaturedPrintFromOptions();
 
@@ -499,14 +498,14 @@
         subscribe(PUB_SUB_EVENTS.variantChange, (event) => {
           if (event.data && event.data.variant) {
             currentVariant = event.data.variant;
-            updateHero(event.data.variant);
+            // Removed updateHero() since background image and size should stay static
           }
           setTimeout(syncFeaturedPrintFromOptions, 50);
         });
       }
 
       document.addEventListener('click', function (event) {
-        if (event.target.closest('.option-framing label, .option-print-size label')) {
+        if (event.target.closest('.option-framing label')) {
           setTimeout(syncFeaturedPrintFromOptions, 50);
         }
       });
