@@ -6,10 +6,12 @@
   - product: {Object} Product liquid object
   - variant_images: {Array} Product images associated with a variant
   - is_duplicate: {Boolean} Prevents rendering uneeded elements and duplicate ids for subsequent instances
+  - default_frame_color_class: {String} Default frame color class (e.g. frame-color--natural). Default: frame-color--black
 
   Usage:
   {% render 'product-media-frames', is_duplicate: true %}
 {% endcomment %}
+{%- assign frame_color_class = default_frame_color_class | default: 'frame-color--black' -%}
 
 {%- liquid
   if section.settings.hide_variants and variant_images.size == product.media.size
@@ -175,7 +177,7 @@
               {%- for image in product.images limit: limit -%}
                 {%- if image.alt contains '(hidden)' -%}{%- continue -%}{%- endif -%}
                 <div class="card__media main_product_card_media">
-                  <div class="frame frame-style--pa frame-color--black">
+                  <div class="frame frame-style--pa {{ frame_color_class }}">
                     <div class="mat">
                       <div class="mat--edge">
                         <div class="print--edge">
@@ -217,7 +219,7 @@
                 {%- for image in product.images limit: limit -%}
                   {%- if image.alt contains '(hidden)' -%}{%- continue -%}{%- endif -%}
                   <div class="card__media wall_table_preview">
-                    <div class="frame frame-style--pa frame-color--black">
+                    <div class="frame frame-style--pa {{ frame_color_class }}">
                       <div class="mat">
                         <div class="mat--edge">
                           <div class="print--edge">
