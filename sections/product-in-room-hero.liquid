@@ -1,5 +1,9 @@
 {%- liquid
   assign inroom_metaobject = product.metafields.custom.inroom_images.value | default: shop.metaobjects.product_inroom_images.default
+  assign is_vertical = false
+  if product.metafields['Photography Data'].Orientation == 'vertical'
+    assign is_vertical = true
+  endif
 -%}
 
 {%- if inroom_metaobject != blank -%}
@@ -12,11 +16,10 @@
 
     .in-room-hero {
       position: relative;
-      width: 100vw;
+      width: 100%;
       /* Remove fixed height, let children drive the aspect ratio or set an aspect ratio if needed, but we can do display: grid trick */
       height: auto;
       display: grid;
-      margin-left: calc(-50vw + 50%); /* Ensure full viewport width even in constrained containers */
     }
 
     .in-room-hero > * {
@@ -104,19 +107,143 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      /* Frame styling */
-      background-image: url("{{ 'black-hor-v1.webp' | asset_url }}");
-      background-size: 100% 100%;
-      background-repeat: no-repeat;
-      padding: 3% 3%; /* Adjusted for visual balance */
-
-      /* Sizing - adjust as needed */
+      /* Sizing - horizontal default */
       width: var(--in-room-featured-print-width-desktop, 24%);
-      /* Remove max-width to ensure it scales with the background image effectively */
-      /* max-width: 600px; */
-      aspect-ratio: 1.33333; /* 1.33333 ratio */
+      aspect-ratio: 1.33333; /* 4:3 horizontal */
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      container-type: inline-size;
+    }
 
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); /* Drop shadow behind the whole frame */
+    /* Vertical orientation: portrait aspect ratio */
+    .in-room-hero--vertical .in-room-hero__featured-print {
+      aspect-ratio: 3 / 4;
+    }
+
+    .in-room-hero--vertical .in-room-hero__featured-print .print--edge img {
+      object-fit: contain;
+    }
+
+    /* Coded frame (same structure as main-product) - match main-product frame styles */
+    .in-room-hero__featured-print .frame {
+      --frame-unit: 0.35cqw;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      min-height: 0;
+      padding: calc(var(--frame-unit) * 8.9);
+      background-color: #eff4f7;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      box-shadow: 5px 5px 8px #ccc;
+      transition: 0.1s all;
+    }
+
+    .in-room-hero__featured-print .mat {
+      width: 100%;
+      height: 100%;
+      padding: calc(var(--frame-unit) * 8.6);
+      background: #f7f6fd;
+      box-shadow: inset calc(var(--frame-unit) * 0.36) calc(var(--frame-unit) * 0.36) calc(var(--frame-unit) * 1.8) #aaa;
+    }
+
+    .in-room-hero__featured-print .mat--edge {
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      background: transparent;
+      border: 0;
+    }
+
+    .in-room-hero__featured-print .print--edge {
+      width: 100%;
+      height: 100%;
+      background: #fafafc;
+      border-top: calc(var(--frame-unit) * 0.72) solid #ccc;
+      border-left: calc(var(--frame-unit) * 0.72) solid #ccc;
+      border-bottom: calc(var(--frame-unit) * 0.36) solid #ddd;
+      border-right: calc(var(--frame-unit) * 0.36) solid #ddd;
+      position: relative;
+      padding: calc(var(--frame-unit) * 10);
+    }
+
+    .in-room-hero__featured-print .print--edge .media {
+      width: 100%;
+      height: 100%;
+      padding-bottom: 0;
+      position: relative;
+    }
+
+    .in-room-hero__featured-print .print--edge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .in-room-hero__featured-print .print--edge .print--signature {
+      position: absolute;
+      right: calc(var(--frame-unit) * 10);
+      bottom: 0;
+      pointer-events: none;
+      z-index: 2;
+      height: calc(var(--frame-unit) * 10);
+      opacity: 0.85;
+      display: flex;
+    }
+
+    .in-room-hero__featured-print .print--edge .print--signature img {
+      width: auto;
+      height: 100%;
+      display: block;
+    }
+
+    .in-room-hero__featured-print .frame.frame-style--sb {
+      padding: calc(var(--frame-unit) * 10.7);
+    }
+
+    .in-room-hero__featured-print .frame.frame-style--none,
+    .in-room-hero__featured-print .frame.frame-color--none {
+      padding: 0;
+      background: transparent;
+    }
+
+    .in-room-hero__featured-print .frame.frame-style--none .mat--edge,
+    .in-room-hero__featured-print .frame.frame-color--none .mat--edge,
+    .in-room-hero__featured-print .frame.frame-style--none .print--edge,
+    .in-room-hero__featured-print .frame.frame-color--none .print--edge {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .in-room-hero__featured-print .frame.frame-style--none .print--edge .print--signature,
+    .in-room-hero__featured-print .frame.frame-color--none .print--edge .print--signature {
+      display: none;
+    }
+
+    .in-room-hero__featured-print .frame.frame-style--none .mat,
+    .in-room-hero__featured-print .frame.frame-color--none .mat {
+      padding: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .in-room-hero__featured-print .frame.frame-color--black {
+      background-color: #1a1a1a;
+    }
+
+    .in-room-hero__featured-print .frame.frame-color--white {
+      background-color: #eff4f7;
+    }
+
+    .in-room-hero__featured-print .frame.frame-color--blue {
+      background-image: url("{{ 'frame-blue.jpg' | asset_url }}");
+    }
+
+    .in-room-hero__featured-print .frame.frame-color--natural {
+      background-image: url("{{ 'frame-natural.jpg' | asset_url }}");
     }
 
     .in-room-hero__featured-print.size-mini {
@@ -141,15 +268,6 @@
 
     .in-room-hero__featured-print.size-oversized {
       width: 38%;
-    }
-
-    .in-room-hero__featured-print img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-      /* Inner shadow for depth */
-      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
     }
 
     .in-room-hero__floater-image {
@@ -224,14 +342,27 @@
       }
     }
 
-    .in-room-hero__featured-print[data-has-frame='false'] {
-      background-image: none !important;
+    .in-room-hero__featured-print[data-has-frame='false'] .frame {
       padding: 0;
+      background: transparent;
       box-shadow: none;
+    }
+
+    .in-room-hero__featured-print[data-has-frame='false'] .frame .mat,
+    .in-room-hero__featured-print[data-has-frame='false'] .frame .mat--edge,
+    .in-room-hero__featured-print[data-has-frame='false'] .frame .print--edge {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .in-room-hero__featured-print[data-has-frame='false'] .frame .print--edge .print--signature {
+      display: none;
     }
   </style>
 
-  <div class="in-room-hero" data-section-id="{{ section.id }}">
+  <div class="in-room-hero {% if is_vertical %}in-room-hero--vertical{% endif %}" data-section-id="{{ section.id }}">
     <div class="in-room-hero__desktop">
       {%- for image in inroom_metaobject.desktop_images.value -%}
         {%- if image -%}
@@ -266,12 +397,25 @@
       {%- endfor -%}
     </div>
 
-    <div class="in-room-hero__featured-print">
-      {{
-        product.featured_image
-        | image_url: width: 1200
-        | image_tag: loading: 'eager', sizes: '(min-width: 768px) 40vw, 80vw'
-      }}
+    <div class="in-room-hero__featured-print" data-has-frame="true">
+      <div class="frame frame-style--pa frame-color--black">
+        <div class="mat">
+          <div class="mat--edge">
+            <div class="print--edge">
+              <div class="media media--transparent media--hover-effect">
+                {{
+                  product.featured_image
+                  | image_url: width: 1200
+                  | image_tag: loading: 'eager', sizes: '(min-width: 768px) 40vw, 80vw'
+                }}
+              </div>
+              <div class="print--signature" aria-hidden="true">
+                <img src="{{ 'gray-malin-signature.svg' | asset_url }}" alt="" loading="lazy" width="140" height="45">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="in-room-hero__floater">
@@ -400,13 +544,7 @@
         if (!featuredPrint) return;
 
         const optionsRoot = getProductOptionsContainer();
-        const checkedFrameInput = optionsRoot.querySelector('.option-framing input:checked');
         const checkedSizeInput = optionsRoot.querySelector('.option-print-size input:checked');
-
-        const frameUrl = checkedFrameInput?.getAttribute('data-url');
-        if (frameUrl) {
-          featuredPrint.style.backgroundImage = `url("${frameUrl}")`;
-        }
 
         const sizeClass = checkedSizeInput?.getAttribute('data-frame-size') || getFrameSizeClassFromVariant(variant);
         featuredPrint.classList.remove(
@@ -437,20 +575,19 @@
       function updateFeaturedPrintFrame() {
         if (!featuredPrint) return;
         const frameInput = getSelectedFrameInput();
-        if (!frameInput) return;
-
-        const frameUrl = frameInput.getAttribute('data-url');
-        const frameValue = (frameInput.value || '').toLowerCase();
+        const frameValue = (frameInput?.value || '').toLowerCase();
         const hasFrame = !frameValue.includes('no frame') && !frameValue.includes('print only');
 
         featuredPrint.dataset.hasFrame = hasFrame ? 'true' : 'false';
-        featuredPrint.style.backgroundImage = hasFrame && frameUrl ? `url("${frameUrl}")` : 'none';
       }
 
-      function updateFeaturedPrintSize() {
+      function updateFeaturedPrintSize(optionalVariant) {
         if (!featuredPrint) return;
         const printSizeInput = getSelectedPrintSizeInput();
-        const sizeClass = printSizeInput?.getAttribute('data-frame-size') || 'size-large';
+        const sizeClass =
+          printSizeInput?.getAttribute('data-frame-size') ||
+          (optionalVariant ? getFrameSizeClassFromVariant(optionalVariant) : '') ||
+          'size-large';
 
         const widthMap = {
           'size-mini': { desktop: '14%', mobile: '30%' },
@@ -465,11 +602,23 @@
         featuredPrint.dataset.frameSize = sizeClass;
         featuredPrint.style.setProperty('--in-room-featured-print-width-desktop', widths.desktop);
         featuredPrint.style.setProperty('--in-room-featured-print-width-mobile', widths.mobile);
+
+        featuredPrint.classList.remove(
+          'size-mini',
+          'size-small',
+          'size-medium',
+          'size-large',
+          'size-x-large',
+          'size-oversized'
+        );
+        if (sizeClass) {
+          featuredPrint.classList.add(sizeClass);
+        }
       }
 
-      function syncFeaturedPrintFromOptions() {
+      function syncFeaturedPrintFromOptions(optionalVariant) {
         updateFeaturedPrintFrame();
-        updateFeaturedPrintSize();
+        updateFeaturedPrintSize(optionalVariant);
       }
 
       // Initial Load Logic
@@ -492,22 +641,27 @@
         activateImage(0);
         updateFeaturedPrintFromSelectors(null);
       }
-      syncFeaturedPrintFromOptions();
+      syncFeaturedPrintFromOptions(currentVariant);
 
-      // Listen for changes
+      // Listen for variant/print size changes so image size updates with price
       if (typeof subscribe !== 'undefined' && typeof PUB_SUB_EVENTS !== 'undefined') {
         subscribe(PUB_SUB_EVENTS.variantChange, (event) => {
           if (event.data && event.data.variant) {
             currentVariant = event.data.variant;
             updateHero(event.data.variant);
+            syncFeaturedPrintFromOptions(event.data.variant);
           }
-          setTimeout(syncFeaturedPrintFromOptions, 50);
+          setTimeout(function () {
+            syncFeaturedPrintFromOptions(currentVariant);
+          }, 50);
         });
       }
 
       document.addEventListener('click', function (event) {
         if (event.target.closest('.option-framing label, .option-print-size label')) {
-          setTimeout(syncFeaturedPrintFromOptions, 50);
+          setTimeout(function () {
+            syncFeaturedPrintFromOptions(currentVariant);
+          }, 50);
         }
       });
 
