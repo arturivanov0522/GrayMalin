@@ -486,7 +486,6 @@
             ).attr("data-frame-size", frameSize);
           }
           updateSlideWallPreviewInroomBackground();
-          activateWallPreviewSlide();
         }, 50);
       });
     }
