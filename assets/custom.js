@@ -354,17 +354,16 @@
       $slidePreviews.each(function () {
         const $el = $(this);
         const desktopUrls = $el.data("inroom-desktop");
-        const mobileUrls = $el.data("inroom-mobile");
-        if (!desktopUrls || !mobileUrls) return;
+        if (!desktopUrls) return;
 
-        const urls = window.innerWidth >= 768 ? desktopUrls.split("|||") : mobileUrls.split("|||");
+        const urls = desktopUrls.split("|||");
         const index = getInroomImageIndexFromFrameSize(frameSize);
         const url = urls[index] || urls[0];
         if (url) {
           $el.css({
             "background-image": 'url("' + url + '")',
-            "background-size": "cover",
-            "background-position": "center",
+            // "background-size": "cover",
+            // "background-position": "center",
           });
         }
       });

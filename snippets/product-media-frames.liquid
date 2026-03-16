@@ -501,8 +501,8 @@
             -%}
             <div
               class="slide-wall-preview {{ main_view_type }} card card--standard card--media"
-              {% if inroom_desktop_urls != blank and inroom_mobile_urls != blank %}
-                data-inroom-desktop="{{ inroom_desktop_urls }}" data-inroom-mobile="{{ inroom_mobile_urls }}"
+              {% if inroom_desktop_urls != blank %}
+                data-inroom-desktop="{{ inroom_desktop_urls }}"
               {% endif %}
             >
               <div class="card card--standard card--media">
@@ -915,8 +915,8 @@
             {%- unless product.tags contains 'Product | Limited' -%}
               <div
                 class="slide-wall-preview {{ main_view_type }}"
-                {% if inroom_desktop_urls != blank and inroom_mobile_urls != blank %}
-                  data-inroom-desktop="{{ inroom_desktop_urls }}" data-inroom-mobile="{{ inroom_mobile_urls }}"
+                {% if inroom_desktop_urls != blank %}
+                  data-inroom-desktop="{{ inroom_desktop_urls }}"
                 {% endif %}
               >
                 <div class="wall-images">
