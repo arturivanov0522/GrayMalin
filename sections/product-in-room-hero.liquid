@@ -100,7 +100,7 @@
 
     .in-room-hero__featured-print {
       position: absolute;
-      top: 32%;
+      top: 36%;
       left: 50%;
       transform: translate(-50%, -50%);
       z-index: 2;
@@ -711,7 +711,7 @@
         updateFeaturedPrintSize(optionalVariant, preferVariantSize);
       }
 
-      // Initial Load Logic
+      // Initial Load Logic - Static Largest Variant
       const productJson = window.productJSON;
       let currentVariant = null;
 
@@ -725,13 +725,9 @@
       }
 
       const defaultInRoomVariant = getLargestAvailablePrintSizeVariant(productJson) || currentVariant;
-      let keepInitialLargestVisual = Boolean(defaultInRoomVariant);
-
-      function releaseInitialLargestVisual() {
-        keepInitialLargestVisual = false;
-      }
 
       if (defaultInRoomVariant) {
+        // Set statically on load to the largest variant size
         updateHero(defaultInRoomVariant, true);
         syncFeaturedPrintFromOptions(defaultInRoomVariant, true);
       } else {
@@ -739,38 +735,6 @@
         activateImage(0);
         updateFeaturedPrintFromSelectors(null);
       }
-
-      // Listen for variant/print size changes so image size updates with price
-      if (typeof subscribe !== 'undefined' && typeof PUB_SUB_EVENTS !== 'undefined') {
-        subscribe(PUB_SUB_EVENTS.variantChange, (event) => {
-          if (event.data && event.data.variant) {
-            currentVariant = event.data.variant;
-            if (keepInitialLargestVisual) {
-              return;
-            }
-            updateHero(event.data.variant);
-            syncFeaturedPrintFromOptions(event.data.variant);
-          }
-          setTimeout(function () {
-            if (keepInitialLargestVisual) {
-              return;
-            }
-            syncFeaturedPrintFromOptions(currentVariant);
-          }, 50);
-        });
-      }
-
-      document.addEventListener('click', function (event) {
-        if (event.target.closest('.option-framing label, .option-print-size label')) {
-          releaseInitialLargestVisual();
-          setTimeout(function () {
-            if (event.target.closest('.option-print-size label')) {
-              updateInRoomBackground(null);
-            }
-            syncFeaturedPrintFromOptions(currentVariant);
-          }, 50);
-        }
-      });
 
       // Dynamic Height adjustment
       function adjustHeight() {
