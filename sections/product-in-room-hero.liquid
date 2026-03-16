@@ -103,14 +103,14 @@
       top: 32%;
       left: 50%;
       transform: translate(-50%, -50%);
-      z-index: 5;
+      z-index: 2;
       display: flex;
       justify-content: center;
       align-items: center;
       /* Sizing - horizontal default */
       width: var(--in-room-featured-print-width-desktop, 24%);
       aspect-ratio: 1.33333; /* 4:3 horizontal */
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      box-shadow: 10px -2px 9px #ccc;
       container-type: inline-size;
     }
 
@@ -155,7 +155,7 @@
       background-position: center;
       background-repeat: no-repeat;
       background-size: cover;
-      box-shadow: 5px 5px 8px #ccc;
+      {% comment %} box-shadow: 5px 5px 8px #ccc; {% endcomment %}
       transition: 0.1s all;
     }
 
@@ -561,8 +561,7 @@
         const printSizeRank = getPrintSizeRank(printSizeValue);
 
         if (printSizeRank <= 3) return 0;
-        if (printSizeRank <= 5) return 1;
-        return 2;
+        return 1;
       }
 
       function getLargestAvailablePrintSizeVariant(productData) {
@@ -664,7 +663,9 @@
       }
 
       function updateInRoomBackground(optionalVariant) {
-        const printSizeValue = optionalVariant ? getPrintSizeValue(optionalVariant) : getSelectedPrintSizeInput()?.value;
+        const printSizeValue = optionalVariant
+          ? getPrintSizeValue(optionalVariant)
+          : getSelectedPrintSizeInput()?.value;
         activateImage(getImageIndexFromPrintSize(printSizeValue));
       }
 
@@ -674,8 +675,9 @@
         const variantSizeClass = optionalVariant ? getFrameSizeClassFromVariant(optionalVariant) : '';
         const selectedInputSizeClass = printSizeInput?.getAttribute('data-frame-size');
         const sizeClass =
-          (preferVariantSize ? variantSizeClass || selectedInputSizeClass : selectedInputSizeClass || variantSizeClass) ||
-          'size-large';
+          (preferVariantSize
+            ? variantSizeClass || selectedInputSizeClass
+            : selectedInputSizeClass || variantSizeClass) || 'size-large';
 
         const widthMap = {
           'size-mini': { desktop: '14%', mobile: '30%' },
