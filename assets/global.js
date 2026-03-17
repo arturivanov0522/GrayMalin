@@ -1690,7 +1690,7 @@ class VariantSelects extends HTMLElement {
     if (!this.currentVariant) {
       this.toggleAddButton(true, "", true);
       this.setUnavailable();
-      antiGlareInput.setAttribute("disabled", "true");
+      if (antiGlareInput) antiGlareInput.setAttribute("disabled", "true");
     } else {
       this.updateMedia();
       this.updateVariantInput();
@@ -2313,8 +2313,12 @@ class VariantSelects extends HTMLElement {
       ?.textContent?.trim()
       .replace(/\s+/g, " ");
 
+    const sizePart = selectedSize || "";
+    const framePart = selectedFrame || "";
+    if (!sizePart && !framePart) return;
+
     variantDisplay.setAttribute("name", "properties[__variant_display]");
-    variantDisplay.value = `${selectedSize}/${selectedFrame}`;
+    variantDisplay.value = framePart ? `${sizePart}/${framePart}` : sizePart;
   }
 
   updateLineItemProperties() {
@@ -2452,38 +2456,129 @@ class VariantSelects extends HTMLElement {
   }
 
   updateVariantStatuses() {
-    const selectedOptionOneVariants = this.variantData.filter(
-      (variant) => this.querySelector(":checked").value === variant.option1
-    );
-    const inputWrappers = [...this.querySelectorAll(".product-form__input")];
-    inputWrappers.forEach((option, index) => {
-      if (index === 0) return;
-      const optionInputs = [
-        ...option.querySelectorAll('input[type="radio"], option'),
-      ];
-      const previousOptionSelected =
-        inputWrappers[index - 1].querySelector(":checked").value;
-      const availableOptionInputsValue = selectedOptionOneVariants
-        .filter(
-          (variant) =>
-            variant.available &&
-            variant[`option${index}`] === previousOptionSelected
+    const variants = this.getVariantData();
+    if (!Array.isArray(variants) || !variants.length) return;
+
+    const optionWrappers = [...this.querySelectorAll(".product-form__input")];
+    if (!optionWrappers.length) return;
+
+    const getSelectedValueFromWrapper = (wrapper) => {
+      const checkedRadio = wrapper.querySelector('input[type="radio"]:checked');
+      if (checkedRadio) return checkedRadio.value;
+      const selectEl = wrapper.querySelector("select");
+      if (selectEl) return selectEl.value;
+      const selectedOption = wrapper.querySelector("option:checked");
+      if (selectedOption) return selectedOption.value;
+      return null;
+    };
+
+    const selectedValues = optionWrappers.map(getSelectedValueFromWrapper);
+
+    const matchesPrefix = (variant, endExclusive) => {
+      const opts = Array.isArray(variant.options) ? variant.options : [];
+      for (let i = 0; i < endExclusive; i++) {
+        const selected = selectedValues[i];
+        if (selected == null) return false;
+        if (opts[i] !== selected) return false;
+      }
+      return true;
+    };
+
+    let correctionTarget = null;
+
+    optionWrappers.forEach((wrapper, index) => {
+      const optionInputs = [...wrapper.querySelectorAll('input[type="radio"]')];
+      const optionEls = optionInputs.length
+        ? optionInputs
+        : [...wrapper.querySelectorAll("select option")];
+
+      if (!optionEls.length) return;
+
+      const availableValues = Array.from(
+        new Set(
+          variants
+            .filter((v) => v && v.available)
+            .filter((v) => (index === 0 ? true : matchesPrefix(v, index)))
+            .map((v) => (Array.isArray(v.options) ? v.options[index] : null))
+            .filter((v) => v != null)
         )
-        .map((variantOption) => variantOption[`option${index + 1}`]);
-      this.setInputAvailability(optionInputs, availableOptionInputsValue);
+      );
+
+      this.setInputAvailability(optionEls, availableValues);
+
+      // If the currently-selected value just became unavailable, auto-select the
+      // first available value so we never strand the user on a missing combination.
+      if (correctionTarget) return;
+
+      if (optionInputs.length) {
+        const checked = wrapper.querySelector('input[type="radio"]:checked');
+        const checkedIsUnavailable =
+          !checked ||
+          checked.disabled ||
+          checked.classList.contains("disabled") ||
+          checked.getAttribute("aria-disabled") === "true";
+
+        if (checkedIsUnavailable) {
+          const fallback = wrapper.querySelector(
+            'input[type="radio"]:not([disabled]):not(.disabled)'
+          );
+          if (fallback && fallback !== checked) {
+            fallback.checked = true;
+            correctionTarget = fallback;
+          }
+        }
+      } else {
+        const select = wrapper.querySelector("select");
+        if (select) {
+          const selectedOpt = select.selectedOptions?.[0] || null;
+          const selectedIsUnavailable =
+            !selectedOpt || selectedOpt.disabled || selectedOpt.hidden;
+
+          if (selectedIsUnavailable) {
+            const fallbackOpt = select.querySelector(
+              "option:not([disabled]):not([hidden])"
+            );
+            if (fallbackOpt) {
+              select.value = fallbackOpt.value;
+              correctionTarget = select;
+            }
+          }
+        }
+      }
     });
+
+    if (correctionTarget) {
+      correctionTarget.dispatchEvent(new Event("change", {bubbles: true}));
+    }
   }
 
   setInputAvailability(listOfOptions, listOfAvailableOptions) {
-    listOfOptions.forEach((input) => {
-      if (listOfAvailableOptions.includes(input.getAttribute("value"))) {
-        input.innerText = input.getAttribute("value");
-      } else {
-        input.innerText = window.variantStrings.unavailable_with_option.replace(
-          "[value]",
-          input.getAttribute("value")
-        );
+    listOfOptions.forEach((el) => {
+      const value = el.getAttribute("value");
+      if (value == null) return;
+
+      // Keep placeholder options (e.g. gift card "Select Amount") visible.
+      if (value === "") return;
+
+      const isAvailable = listOfAvailableOptions.includes(value);
+
+      // <option> (variant-selects) handling
+      if (el.tagName === "OPTION") {
+        el.disabled = !isAvailable;
+        el.hidden = !isAvailable;
+
+        if (!isAvailable && el.selected) {
+          const select = el.closest("select");
+          const fallback = select?.querySelector("option:not([disabled]):not([hidden])");
+          if (fallback) fallback.selected = true;
+        }
+        return;
       }
+
+      // <input type="radio"> (variant-radios base implementation)
+      el.classList.toggle("disabled", !isAvailable);
+      el.toggleAttribute("disabled", !isAvailable);
+      el.disabled = !isAvailable;
     });
   }
 
@@ -3140,20 +3235,25 @@ class VariantRadios extends VariantSelects {
 
   setInputAvailability(listOfOptions, listOfAvailableOptions) {
     listOfOptions.forEach((input) => {
-      const parentOption = input.closest(".input-label-wrap.option-input");
-      const isPrintSizeOption =
-        parentOption?.dataset?.valueType === "print-size";
+      const value = input.getAttribute("value");
+      if (value == null) return;
 
-      if (listOfAvailableOptions.includes(input.getAttribute("value"))) {
-        input.classList.remove("disabled");
-        if (isPrintSizeOption) {
-          parentOption.classList.remove("disabled");
-        }
-      } else {
-        input.classList.add("disabled");
-        if (isPrintSizeOption) {
-          parentOption.classList.add("disabled");
-        }
+      const isAvailable = listOfAvailableOptions.includes(value);
+
+      const wrapper =
+        input.closest(".input-label-wrap") ||
+        input.closest(".color-swatch") ||
+        input.closest(".js-cb-framing-swatch-container") ||
+        input.parentElement;
+
+      input.classList.toggle("disabled", !isAvailable);
+      input.toggleAttribute("disabled", !isAvailable);
+      input.disabled = !isAvailable;
+
+      if (wrapper) {
+        wrapper.classList.toggle("disabled", !isAvailable);
+        wrapper.style.display = isAvailable ? "" : "none";
+        wrapper.toggleAttribute("hidden", !isAvailable);
       }
     });
   }
