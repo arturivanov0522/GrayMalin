@@ -197,29 +197,29 @@
     $(document).on("click", ".option-framing label", function () {
       // Add a small delay to let the variant selection complete first
       setTimeout(() => {
-        if ($(this).closest(".drawer__upsell-mian-content").length) {
-          if ($(".drawer__upsell-mian-content div:not(.other) .card__media").length > 1) {
+        if ($(this).closest(".drawer__upsell-main-content").length) {
+          if ($(".drawer__upsell-main-content div:not(.other) .card__media").length > 1) {
             $(".size-and-more-detail-tab-item-card")
               .find(".size-and-more-img-wrap")
               .css("background-image", "url(" + $(".option-framing #" + $(this).attr("for")).attr("data-url") + ")");
-            $(".drawer__upsell-mian-content div:not(.other) .card__media.main_product_card_media").css(
+            $(".drawer__upsell-main-content div:not(.other) .card__media.main_product_card_media").css(
               "background-image",
               "url(" + $(".option-framing #" + $(this).attr("for")).attr("data-url-ns") + ")",
             );
-            $(".drawer__upsell-mian-content div:not(.other) .card__media.main_product_card_media:last-child").css(
+            $(".drawer__upsell-main-content div:not(.other) .card__media.main_product_card_media:last-child").css(
               "background-image",
               "url(" + $(".option-framing #" + $(this).attr("for")).attr("data-url") + ")",
             );
-            $(".drawer__upsell-mian-content div:not(.other) .card__media.wall_table_preview").css(
+            $(".drawer__upsell-main-content div:not(.other) .card__media.wall_table_preview").css(
               "background-image",
               "url(" + $(".option-framing #" + $(this).attr("for")).attr("data-url-ns") + ")",
             );
-            $(".drawer__upsell-mian-content div:not(.other) .card__media.wall_table_preview:last-child").css(
+            $(".drawer__upsell-main-content div:not(.other) .card__media.wall_table_preview:last-child").css(
               "background-image",
               "url(" + $(".option-framing #" + $(this).attr("for")).attr("data-url") + ")",
             );
           } else {
-            $(".drawer__upsell-mian-content div:not(.other) .card__media").css(
+            $(".drawer__upsell-main-content div:not(.other) .card__media").css(
               "background-image",
               "url(" + $(".option-framing #" + $(this).attr("for")).attr("data-url") + ")",
             );
@@ -233,29 +233,29 @@
     $(document).on("click", ".option-frame-style label", function () {
       // Add a small delay to let the variant selection complete first
       setTimeout(() => {
-        if ($(this).closest(".drawer__upsell-mian-content").length) {
-          if ($(".drawer__upsell-mian-content div:not(.other) .card__media").length > 1) {
+        if ($(this).closest(".drawer__upsell-main-content").length) {
+          if ($(".drawer__upsell-main-content div:not(.other) .card__media").length > 1) {
             $(".size-and-more-detail-tab-item-card")
               .find(".size-and-more-img-wrap")
               .css("background-image", "url(" + $(".option-framing #" + $(this).attr("for")).data("url") + ")");
-            $(".drawer__upsell-mian-content div:not(.other) .card__media.main_product_card_media").css(
+            $(".drawer__upsell-main-content div:not(.other) .card__media.main_product_card_media").css(
               "background-image",
               "url(" + $(".option-framing #" + $(this).attr("for")).data("url-ns") + ")",
             );
-            $(".drawer__upsell-mian-content div:not(.other) .card__media.main_product_card_media:last-child").css(
+            $(".drawer__upsell-main-content div:not(.other) .card__media.main_product_card_media:last-child").css(
               "background-image",
               "url(" + $(".option-framing #" + $(this).attr("for")).data("url") + ")",
             );
-            $(".drawer__upsell-mian-content div:not(.other) .card__media.wall_table_preview").css(
+            $(".drawer__upsell-main-content div:not(.other) .card__media.wall_table_preview").css(
               "background-image",
               "url(" + $(".option-framing #" + $(this).attr("for")).data("url-ns") + ")",
             );
-            $(".drawer__upsell-mian-content div:not(.other) .card__media.wall_table_preview:last-child").css(
+            $(".drawer__upsell-main-content div:not(.other) .card__media.wall_table_preview:last-child").css(
               "background-image",
               "url(" + $(".option-framing #" + $(this).attr("for")).data("url") + ")",
             );
           } else {
-            $(".drawer__upsell-mian-content div:not(.other) .card__media").css(
+            $(".drawer__upsell-main-content div:not(.other) .card__media").css(
               "background-image",
               "url(" + $(".option-framing #" + $(this).attr("for")).data("url") + ")",
             );
@@ -444,8 +444,8 @@
           ".main-product-gallery .card__media.wall_table_preview .frame, " +
           ".product-images-zoom-slider .card__media.main_product_card_media .frame, " +
           ".product-images-zoom-slider .card__media.wall_table_preview .frame, " +
-          ".drawer__upsell-mian-content .card__media.main_product_card_media .frame, " +
-          ".drawer__upsell-mian-content .card__media.wall_table_preview .frame, " +
+          ".drawer__upsell-main-content .card__media.main_product_card_media .frame, " +
+          ".drawer__upsell-main-content .card__media.wall_table_preview .frame, " +
           ".in-room-hero__featured-print .frame",
       ).each(function () {
         const classList = (this.className.match(/frame-style--[^\s]+|frame-color--[^\s]+/g) || []).join(" ");
