@@ -230,7 +230,19 @@ class PredictiveSearch extends SearchForm {
   }
 
   renderSearchResults(resultsMarkup) {
-    this.predictiveSearchResults.innerHTML = resultsMarkup;
+    const fragment = document.createElement('div');
+    fragment.innerHTML = resultsMarkup;
+    const resultsRoot = fragment.querySelector('#predictive-search-results');
+    const hasResultGroups = fragment.querySelector('#predictive-search-results-groups-wrapper');
+    const emptyMessage = this.getAttribute('data-empty-message');
+    if (resultsRoot && !hasResultGroups && emptyMessage) {
+      const emptyEl = document.createElement('p');
+      emptyEl.className = 'predictive-search__empty-message';
+      emptyEl.setAttribute('role', 'status');
+      emptyEl.textContent = emptyMessage;
+      resultsRoot.insertBefore(emptyEl, resultsRoot.firstChild);
+    }
+    this.predictiveSearchResults.innerHTML = fragment.innerHTML;
     this.setAttribute('results', true);
 
     this.setLiveRegionResults();
