@@ -180,7 +180,17 @@ class PredictiveSearch extends SearchForm {
       return;
     }
 
-    fetch(`${routes.predictive_search_url}?q=${encodeURIComponent(searchTerm)}&section_id=predictive-search`, {
+    const searchParams = new URLSearchParams({
+      q: searchTerm,
+      section_id: 'predictive-search',
+      'resources[type]': 'product,collection,page,article,query',
+      'resources[options][unavailable_products]': 'last',
+      'resources[options][prefix]': 'last',
+      // Include product tags so tag-only queries (e.g. "coucou") can return products
+      'resources[options][fields]': 'title,tag,product_type,variants.title,vendor',
+    });
+
+    fetch(`${routes.predictive_search_url}?${searchParams.toString()}`, {
       signal: this.abortController.signal,
     })
       .then((response) => {
