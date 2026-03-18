@@ -5937,6 +5937,19 @@ theme.SearchDrawer = (function() {
         setHeight();
         theme.MobileNav.closeMobileNav();
         lockBodyScroll();
+        var headerSearchInput = document.querySelector(selectors.headerSearchInput);
+        if (headerSearchInput) {
+          // Defer one tick so focus sticks after drawer open/layout.
+          setTimeout(function() {
+            headerSearchInput.focus();
+            if (headerSearchInput.value && headerSearchInput.setSelectionRange) {
+              headerSearchInput.setSelectionRange(
+                0,
+                headerSearchInput.value.length
+              );
+            }
+          }, 0);
+        }
       },
       onDrawerClose: function() {
         theme.SearchHeader.clearAndClose();
