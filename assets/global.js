@@ -1182,7 +1182,6 @@ class VariantSelects extends HTMLElement {
   }
 
   updateSizeOptions(selectedOption) {
-    console.log(`selectedOption >>> `, selectedOption);
     if (!selectedOption) return;
 
     const sizeOptions = this.querySelectorAll(
@@ -1204,27 +1203,58 @@ class VariantSelects extends HTMLElement {
       }
     };
 
-    // if Mini, show only Mini and select it
-    if (selectedOption === "Mini") {
-      sizeOptions.forEach((option) => {
-        option.style.display =
-          option.dataset.valueHandle === "Mini" ? "flex" : "none";
-      });
+    const showOnlyMiniSize = selectedOption === "Mini";
+    const hideMiniSize =
+      selectedOption === "Premium Archival" ||
+      selectedOption === "Shadow Box" ||
+      selectedOption === "No Frame";
 
+    sizeOptions.forEach((option) => {
+      const handle = option.dataset.valueHandle;
+      if (showOnlyMiniSize) {
+        option.style.display = handle === "Mini" ? "flex" : "none";
+        return;
+      }
+
+      if (hideMiniSize && handle === "Mini") {
+        option.style.display = "none";
+        return;
+      }
+
+      option.style.display = "flex";
+    });
+
+    if (showOnlyMiniSize) {
       selectSizeByHandle("Mini");
       return;
     }
 
-    sizeOptions.forEach((option) => {
-      option.style.display = "flex";
-    });
+    // If current size is Mini but it's not allowed for this frame style, move to Small (or fallback).
+    const currentSize = this.currentVariant?.option3 || null;
+    if (currentSize === "Mini" && hideMiniSize) {
+      const small = this.querySelector(
+        '#product-select-print-size .input-label-wrap.option-input[data-value-handle="Small"] input[type="radio"]:not(.disabled):not([disabled])'
+      );
+      if (small) {
+        small.checked = true;
+        small.dispatchEvent(new Event("change", {bubbles: true}));
+        small.closest(".input-label-wrap.option-input")?.click();
+        this.toggleSizeSelectorActive(true);
+        return;
+      }
 
-    // if user changes frame style and current size is Mini, select Small instead
-    if (
-      this.currentVariant?.option3 &&
-      this.currentVariant.option3 === "Mini"
-    ) {
-      selectSizeByHandle("Small");
+      const firstVisible = Array.from(sizeOptions).find(
+        (opt) =>
+          opt.style.display !== "none" &&
+          opt.querySelector('input[type="radio"]:not(.disabled):not([disabled])')
+      );
+      const fallbackInput = firstVisible?.querySelector('input[type="radio"]');
+      if (fallbackInput && !fallbackInput.checked) {
+        fallbackInput.checked = true;
+        fallbackInput.dispatchEvent(new Event("change", {bubbles: true}));
+        firstVisible.click();
+        this.toggleSizeSelectorActive(true);
+      }
     }
   }
 
@@ -1636,6 +1666,7 @@ class VariantSelects extends HTMLElement {
     if (this.currentVariant && antiGlareTitle && antiGlareDescription) {
       const isShadowBox =
         this.currentVariant.option1 === "Shadow Box" ||
+        this.currentVariant.option1 === "Mini" ||
         (this.currentVariant.title &&
           this.currentVariant.title.indexOf("Shadow Box") > -1);
 
@@ -1761,7 +1792,8 @@ class VariantSelects extends HTMLElement {
     };
 
     var frameStyle = this.currentVariant.option1;
-    setNoFrameAvailability(frameStyle === "Mini");
+    // "No Frame / Print Only" must remain selectable even on Mini
+    setNoFrameAvailability(false);
 
     if (this.currentVariant.option1 == "Mini") {
       if (!antiGlareInput.checked) {
@@ -1833,12 +1865,14 @@ class VariantSelects extends HTMLElement {
       sizeOptions.forEach((option) => {
         var input = option.querySelector("input");
         if (option.dataset.valueHandle == "Mini") {
+          option.style.display = "none";
           if (input && input.checked) {
             input.checked = false;
             input.classList.add("disabled");
           }
           input.parentElement.classList.add("disabled");
         } else if (option.dataset.valueHandle == "Small") {
+          option.style.display = "";
           if (input && !input.checked) {
             input.classList.remove("disabled");
             input.parentElement.classList.remove("disabled");
@@ -1866,6 +1900,7 @@ class VariantSelects extends HTMLElement {
             }
           }
         } else {
+          option.style.display = "";
           if (this.currentVariant.available && input) {
             input.classList.remove("disabled");
             input.parentElement.classList.remove("disabled");
@@ -1881,12 +1916,14 @@ class VariantSelects extends HTMLElement {
       sizeOptions.forEach((option) => {
         var input = option.querySelector("input");
         if (option.dataset.valueHandle == "Mini") {
+          option.style.display = "none";
           if (input && input.checked) {
             input.checked = false;
             input.classList.add("disabled");
           }
           input.parentElement.classList.add("disabled");
         } else if (option.dataset.valueHandle == "Small") {
+          option.style.display = "";
           if (input && !input.checked) {
             input.classList.remove("disabled");
             input.parentElement.classList.remove("disabled");
@@ -1914,6 +1951,7 @@ class VariantSelects extends HTMLElement {
             }
           }
         } else {
+          option.style.display = "";
           if (this.currentVariant.available && input) {
             input.classList.remove("disabled");
             input.parentElement.classList.remove("disabled");

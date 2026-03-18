@@ -1451,7 +1451,7 @@
             {% if option.selected_value == value %}
               checked
             {% endif %}
-            class="{% if option_disabled %}disabled{% endif %} {% if value contains 'No Frame' and option.selected_value == 'Mini' %}disabled{% endif %} {% if option_downcased == 'frame style' and value contains 'No Frame' %}noframe-input{% endif %}"
+            class="{% if option_disabled %}disabled{% endif %} {% if option_downcased == 'frame style' and value contains 'No Frame' %}noframe-input{% endif %}"
           >
           <label
             for="{{ section_id }}-{{ option.position }}-{{ forloop.index0 }}"
