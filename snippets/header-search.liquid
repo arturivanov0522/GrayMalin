@@ -52,7 +52,11 @@
         </div>
 
         {%- if settings.predictive_search_enabled -%}
-          <predictive-search class="search-modal__form" data-loading-text="{{ 'accessibility.loading' | t }}">
+          <predictive-search
+            class="search-modal__form"
+            data-loading-text="{{ 'accessibility.loading' | t }}"
+            data-empty-message="{{ 'search.empty_message' | t | escape }}"
+          >
         {%- else -%}
           <search-form class="search-modal__form">
         {%- endif -%}
