@@ -1666,7 +1666,7 @@ class VariantSelects extends HTMLElement {
     if (this.currentVariant && antiGlareTitle && antiGlareDescription) {
       const isShadowBox =
         this.currentVariant.option1 === "Shadow Box" ||
-        this.currentVariant.option1 === "Mini" ||
+        this.currentVariant.option1 === "Mini" || this.currentVariant.option1 === "No Frame" ||
         (this.currentVariant.title &&
           this.currentVariant.title.indexOf("Shadow Box") > -1);
 
