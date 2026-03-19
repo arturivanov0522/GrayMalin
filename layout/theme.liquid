@@ -1,6 +1,9 @@
 <!doctype html>
 <html class="no-js" lang="{{ request.locale.iso_code }}">
   <head>
+    {% comment %} Crazy Egg – installed here vs GTM for anti-flicker {% endcomment %}
+    <script type="text/javascript" src="//script.crazyegg.com/pages/scripts/0131/9820.js" async="async" ></script>
+
     {% if settings.enable_tracking and settings.tracking_id != blank %}
       <!-- Google Tag Manager -->
       <script>
