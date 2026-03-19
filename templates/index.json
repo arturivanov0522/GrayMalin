@@ -33,32 +33,12 @@
             "vertical_alignment": "up",
             "transparent_fill": false
           }
-        },
-        "slide_fFj6EL": {
-          "type": "slide",
-          "settings": {
-            "eyebrow": "",
-            "eyebrow_size": 14,
-            "heading": "",
-            "heading_size": 35,
-            "text_color": "#000000",
-            "mobile_text_color": "#000000",
-            "description": "",
-            "button_text": "",
-            "button_url": "",
-            "button_color": "#2e5c7c",
-            "button_color_hover": "#2e5c7c",
-            "display_mobile_image": false,
-            "alignment": "left",
-            "vertical_alignment": "middle",
-            "transparent_fill": false
-          }
         }
       },
       "block_order": [
-        "slide_HMJazL",
-        "slide_fFj6EL"
+        "slide_HMJazL"
       ],
+      "name": "Carousel - A/B Control",
       "settings": {
         "padding_top": 0,
         "padding_bottom": 0,
@@ -77,7 +57,62 @@
         "button_color_hover": "#2e5c7c",
         "alignment": "center",
         "vertical_alignment": "up",
-        "transparent_fill": false
+        "transparent_fill": false,
+        "hide_variant": false,
+        "custom_class": "carousel-control"
+      }
+    },
+    "carousel_xkw77t": {
+      "type": "carousel",
+      "blocks": {
+        "slide_YPbnri": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "THIS WEEK ONLY",
+            "eyebrow_size": 18,
+            "heading": "Free Framing",
+            "heading_size": 50,
+            "text_color": "#3e4856",
+            "mobile_text_color": "#3e4856",
+            "description": "",
+            "button_text": "SHOP NOW",
+            "button_url": "shopify://collections/most-popular",
+            "button_color": "#2e5c7c",
+            "button_color_hover": "#2e5c7c",
+            "image": "shopify://shop_images/desktop_1_64f7ee5e-020d-47a5-88f6-99eb3ebaf397.jpg",
+            "mobile_image": "shopify://shop_images/mobile_1_e188ce03-93a0-4d71-b827-6dc21bee1642.jpg",
+            "display_mobile_image": true,
+            "alignment": "center",
+            "vertical_alignment": "up",
+            "transparent_fill": false
+          }
+        }
+      },
+      "block_order": [
+        "slide_YPbnri"
+      ],
+      "name": "Carousel - A/B Variant 1",
+      "settings": {
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "autoplay": false,
+        "carousel_static_text": false,
+        "eyebrow": "",
+        "eyebrow_size": 20,
+        "heading": "",
+        "heading_size": 68,
+        "text_color": "#3e4856",
+        "mobile_text_color": "#3e4856",
+        "description": "",
+        "button_text": "Shop Now",
+        "button_url": "https://graymalin.com/collections/sun-valley",
+        "button_color": "#2e5c7c",
+        "button_color_hover": "#2e5c7c",
+        "alignment": "center",
+        "vertical_alignment": "up",
+        "transparent_fill": false,
+        "hide_variant": true,
+        "custom_class": "carousel-variant-1"
       }
     },
     "section_banner_Yj3hbt": {
@@ -438,6 +473,7 @@
   },
   "order": [
     "carousel_wE7icV",
+    "carousel_xkw77t",
     "section_banner_Yj3hbt",
     "callout_row_container_k68TJG",
     "callout_row_container_e6rM4q",
