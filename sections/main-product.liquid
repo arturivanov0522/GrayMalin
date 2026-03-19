@@ -556,10 +556,10 @@
                                     {%- assign size_slug = 'Small' -%}
                                   {%- elsif size_val contains '18" x 27"' or size_val contains '20" x 30"' or size_val contains 'Medium' -%}
                                     {%- assign size_slug = 'Medium' -%}
-                                  {%- elsif size_val contains '24" x 36"' or size_val contains '32" x 48"' or size_val contains 'Large' -%}
-                                    {%- assign size_slug = 'Large' -%}
                                   {%- elsif size_val contains '30" x 45"' or size_val contains 'X-Large' -%}
                                     {%- assign size_slug = 'X-Large' -%}
+                                  {%- elsif size_val contains '24" x 36"' or size_val contains '32" x 48"' or size_val contains 'Large' -%}
+                                    {%- assign size_slug = 'Large' -%}
                                   {%- elsif size_val contains '36" x 54"' or size_val contains 'Oversized' -%}
                                     {%- assign size_slug = 'Oversized' -%}
                                   {%- elsif size_val contains '48" x 72"' or size_val contains 'Grand' -%}
@@ -569,6 +569,7 @@
                                   {%- elsif size_val contains '42" x 63"' -%}
                                     {%- assign size_slug = 'Large' -%}
                                   {%- endif -%}
+
                                   {%- if size_slug != '' -%}
                                     {%- assign size_check = '|' | append: size_slug | append: '|' -%}
                                     {%- unless available_sizes_str contains size_check -%}
