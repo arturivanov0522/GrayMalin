@@ -139,6 +139,10 @@
       width: 28% !important;
     }
 
+    .in-room-hero--vertical .in-room-hero__featured-print.size-collector {
+      width: 30% !important;
+    }
+
     .in-room-hero--vertical .in-room-hero__featured-print .print--edge img {
       object-fit: contain;
     }
@@ -290,6 +294,11 @@
       width: 38%;
     }
 
+
+    .in-room-hero__featured-print.size-collector {
+      width: 42%;
+    }
+
     .in-room-hero__floater-image {
       width: 60px;
       height: 60px;
@@ -361,6 +370,10 @@
         width: 72%;
       }
 
+      .in-room-hero__featured-print.size-collector {
+        width: 76%;
+      }
+
       .in-room-hero--vertical .in-room-hero__featured-print {
         width: calc(var(--in-room-featured-print-width-mobile, 48%) * 0.82) !important;
       }
@@ -381,6 +394,9 @@
       }
       .in-room-hero--vertical .in-room-hero__featured-print.size-oversized {
         width: 59% !important;
+      }
+      .in-room-hero--vertical .in-room-hero__featured-print.size-collector {
+        width: 63% !important;
       }
     }
 
@@ -476,7 +492,8 @@
       const section = document.querySelector('[data-section-id="{{ section.id }}"]');
       if (!section) return;
 
-      const heroContainer = section.querySelector('.in-room-hero');
+      // `section` is the `.in-room-hero` element (it owns `data-section-id`)
+      const heroContainer = section;
       const floater = section.querySelector('.in-room-hero__floater');
       const featuredPrint = section.querySelector('.in-room-hero__featured-print');
 
@@ -531,9 +548,9 @@
         }
 
         // Fallback: Check if variant options contain one of the known sizes
-        const knownSizes = ['Mini', 'Small', 'Medium', 'Large', 'X-Large', 'Oversized', 'Grand', 'Collector'];
+        const knownSizes = ['Mini', 'Small', 'Medium', 'Large', 'X-Large', 'Oversized', 'Collector'];
         if (variant.options) {
-          return variant.options.find((opt) => knownSizes.includes(opt));
+          return variant.options.find((opt) => knownSizes.some((size) => String(opt).includes(size)));
         }
 
         return null;
@@ -543,18 +560,20 @@
         if (!printSizeValue) return -1;
 
         const normalizedValue = String(printSizeValue).toLowerCase().trim();
-        const rankMap = {
-          mini: 0,
-          small: 1,
-          medium: 2,
-          large: 3,
-          'x-large': 4,
-          oversized: 5,
-          grand: 6,
-          collector: 7,
-        };
 
-        return Object.prototype.hasOwnProperty.call(rankMap, normalizedValue) ? rankMap[normalizedValue] : -1;
+        // Support values like "Collector (x2)" and dimension-based values like `60" x 90"`.
+        if (normalizedValue.includes('collector') || normalizedValue.includes('60" x 90')) return 7;
+        if (normalizedValue.includes('oversized') || normalizedValue.includes('36" x 54')) return 5;
+        if (normalizedValue.includes('x-large') || normalizedValue.includes('30" x 45')) return 4;
+        if (normalizedValue.includes('large') || normalizedValue.includes('32" x 48') || normalizedValue.includes('24" x 36'))
+          return 3;
+        if (normalizedValue.includes('medium') || normalizedValue.includes('20" x 30') || normalizedValue.includes('18" x 27'))
+          return 2;
+        if (normalizedValue.includes('small') || normalizedValue.includes('13" x 19.5') || normalizedValue.includes('11.5" x 17'))
+          return 1;
+        if (normalizedValue.includes('mini') || normalizedValue.includes('10" x 13.5')) return 0;
+
+        return -1;
       }
 
       function getImageIndexFromPrintSize(printSizeValue) {
@@ -607,13 +626,9 @@
         if (printSizeValue.includes('Small')) return 'size-small';
         if (printSizeValue.includes('Medium')) return 'size-medium';
         if (printSizeValue.includes('Large') && !printSizeValue.includes('X-Large')) return 'size-large';
-        if (
-          printSizeValue.includes('X-Large') ||
-          printSizeValue.includes('Grand') ||
-          printSizeValue.includes('Collector')
-        )
-          return 'size-x-large';
         if (printSizeValue.includes('Oversized')) return 'size-oversized';
+        if (printSizeValue.includes('X-Large')) return 'size-x-large';
+        if (printSizeValue.includes('Collector')) return 'size-collector';
 
         return '';
       }
@@ -634,7 +649,8 @@
           'size-medium',
           'size-large',
           'size-x-large',
-          'size-oversized'
+          'size-oversized',
+          'size-collector'
         );
         if (sizeClass) {
           featuredPrint.classList.add(sizeClass);
@@ -686,6 +702,7 @@
           'size-large': { desktop: '24%', mobile: '48%' },
           'size-x-large': { desktop: '30%', mobile: '56%' },
           'size-oversized': { desktop: '36%', mobile: '64%' },
+          'size-collector': { desktop: '44%', mobile: '78%' },
         };
 
         const widths = widthMap[sizeClass] || widthMap['size-large'];
@@ -699,7 +716,8 @@
           'size-medium',
           'size-large',
           'size-x-large',
-          'size-oversized'
+          'size-oversized',
+          'size-collector'
         );
         if (sizeClass) {
           featuredPrint.classList.add(sizeClass);
@@ -725,16 +743,70 @@
       }
 
       const defaultInRoomVariant = getLargestAvailablePrintSizeVariant(productJson) || currentVariant;
+      let keepInitialLargestVisual = Boolean(defaultInRoomVariant);
 
       if (defaultInRoomVariant) {
         // Set statically on load to the largest variant size
+        currentVariant = defaultInRoomVariant;
         updateHero(defaultInRoomVariant, true);
         syncFeaturedPrintFromOptions(defaultInRoomVariant, true);
+
+        // Some PDP scripts publish variant updates during boot; keep the initial largest visual locked in
+        // until the shopper interacts.
+        requestAnimationFrame(() => {
+          if (!keepInitialLargestVisual) return;
+          updateHero(defaultInRoomVariant, true);
+          syncFeaturedPrintFromOptions(defaultInRoomVariant, true);
+        });
+        setTimeout(() => {
+          if (!keepInitialLargestVisual) return;
+          updateHero(defaultInRoomVariant, true);
+          syncFeaturedPrintFromOptions(defaultInRoomVariant, true);
+        }, 300);
       } else {
         // Fallback if no variant found
         activateImage(0);
         updateFeaturedPrintFromSelectors(null);
       }
+
+      // Keep the in-room hero in sync with variant + option changes (Print Size updates price).
+      if (typeof subscribe !== 'undefined' && typeof PUB_SUB_EVENTS !== 'undefined') {
+        subscribe(PUB_SUB_EVENTS.variantChange, (event) => {
+          if (event?.data?.variant) {
+            currentVariant = event.data.variant;
+            if (keepInitialLargestVisual) return;
+            updateHero(currentVariant, true);
+            syncFeaturedPrintFromOptions(currentVariant, true);
+          } else {
+            // Fallback: still try to sync from selected inputs
+            setTimeout(() => syncFeaturedPrintFromOptions(currentVariant), 0);
+          }
+        });
+      }
+
+      function handleOptionInteraction(event) {
+        if (keepInitialLargestVisual && event?.isTrusted !== true) return;
+        keepInitialLargestVisual = false;
+
+        const isRelevant =
+          event.target?.closest?.(
+            '.option-print-size, .option-framing, .option-frame-style, variant-radios, variant-selects, .variant-picker__container'
+          ) || false;
+
+        if (!isRelevant) return;
+
+        setTimeout(function () {
+          updateInRoomBackground(null);
+          syncFeaturedPrintFromOptions(currentVariant, true);
+        }, 50);
+      }
+
+      document.addEventListener('change', handleOptionInteraction);
+      document.addEventListener('click', function (event) {
+        if (event.target.closest('.option-framing label, .option-frame-style label, .option-print-size label')) {
+          handleOptionInteraction(event);
+        }
+      });
 
       // Dynamic Height adjustment
       function adjustHeight() {
