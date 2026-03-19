@@ -61,7 +61,7 @@ function cartDrawerQuickView(productHandle) {
             quickShopDrawer.classList.add('active');
             upsellMainContent.setAttribute('data-handle', productHandle);
 
-            var $drawer = $(upsellMainContent).find('.drawer__upsell-mian-content').first();
+            var $drawer = $(upsellMainContent).find('.drawer__upsell-main-content').first();
             if ($drawer.length) {
               var defaultVal = ($drawer.data('default-frame-color-value') || '').toString().trim();
               if (defaultVal) {
