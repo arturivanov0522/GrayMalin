@@ -140,7 +140,7 @@
     }
 
     .in-room-hero--vertical .in-room-hero__featured-print .print--edge img {
-      object-fit: contain;
+      object-fit: cover;
     }
 
     /* Coded frame (same structure as main-product) - match main-product frame styles */
@@ -150,7 +150,7 @@
       height: 100%;
       min-width: 0;
       min-height: 0;
-      padding: calc(var(--frame-unit) * 8.9);
+      padding: var(--gm-frame-pad, calc(var(--frame-unit) * 8.9));
       background-color: #eff4f7;
       background-position: center;
       background-repeat: no-repeat;
@@ -162,7 +162,7 @@
     .in-room-hero__featured-print .mat {
       width: 100%;
       height: 100%;
-      padding: calc(var(--frame-unit) * 8.6);
+      padding: var(--gm-mat-pad, calc(var(--frame-unit) * 8.6));
       background: #f7f6fd;
       box-shadow: inset calc(var(--frame-unit) * 0.36) calc(var(--frame-unit) * 0.36) calc(var(--frame-unit) * 1.8) #aaa;
     }
@@ -184,7 +184,7 @@
       border-bottom: calc(var(--frame-unit) * 0.36) solid #ddd;
       border-right: calc(var(--frame-unit) * 0.36) solid #ddd;
       position: relative;
-      padding: calc(var(--frame-unit) * 10);
+      padding: var(--gm-print-border-pad, calc(var(--frame-unit) * 10));
     }
 
     .in-room-hero__featured-print .print--edge .media {
@@ -197,17 +197,17 @@
     .in-room-hero__featured-print .print--edge img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
       display: block;
     }
 
     .in-room-hero__featured-print .print--edge .print--signature {
       position: absolute;
-      right: calc(var(--frame-unit) * 10);
+      right: var(--gm-print-border-pad, calc(var(--frame-unit) * 10));
       bottom: 0;
       pointer-events: none;
       z-index: 2;
-      height: calc(var(--frame-unit) * 10);
+      height: var(--gm-print-border-pad, calc(var(--frame-unit) * 10));
       opacity: 0.85;
       display: flex;
     }
@@ -219,7 +219,18 @@
     }
 
     .in-room-hero__featured-print .frame.frame-style--sb {
-      padding: calc(var(--frame-unit) * 10.7);
+      padding: var(--gm-frame-pad, calc(var(--frame-unit) * 10.7));
+      box-shadow: 5px 5px 8px #ccc;
+    }
+
+    .in-room-hero__featured-print .frame.frame-style--sb .mat {
+      background: #fafafc;
+      box-shadow: inset calc(var(--gm-frame-pad) * 0.2) calc(var(--gm-frame-pad) * 0.2) calc(var(--gm-frame-pad) * 0.5) #aaa !important;
+    }
+
+    .in-room-hero__featured-print .frame.frame-style--sb .print--edge {
+      background: #fafafc;
+      border-color: #fafafc;
     }
 
     .in-room-hero__featured-print .frame.frame-style--none,
@@ -452,8 +463,8 @@
                 }}
               </div>
               <div class="print--signature" aria-hidden="true">
-                <img src="{{ 'gray-malin-signature.svg' | asset_url }}" alt="" loading="lazy" width="140" height="45">
-              </div>
+                  <img src="{{ 'gray-malin-signature.svg' | asset_url }}" alt="" loading="lazy" width="140" height="45">
+                </div>
             </div>
           </div>
         </div>
