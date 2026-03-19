@@ -177,7 +177,9 @@ body:has(.section-header .drawer-menu) .announcement-bar-section .page-width {
   margin-top: 0;
 }
 
-.section.hidden + .section {
+.section.hidden + .section,
+.section:has(> :first-child[style*="display: none"]) + .section,
+.section:has(> :first-child[style*="display:none"]) + .section {
   margin-top: 0;
 }
 
@@ -185,7 +187,9 @@ body:has(.section-header .drawer-menu) .announcement-bar-section .page-width {
   margin-top: 0 !important;
 }
 
-.shopify-section[style*="display: none"] + .shopify-section {
+.shopify-section[style*="display: none"] + .shopify-section,
+.shopify-section:has(> :first-child[style*="display: none"]) + .shopify-section,
+.shopify-section:has(> :first-child[style*="display:none"]) + .shopify-section {
   margin-top: 0 !important;
 }
 
@@ -210,7 +214,9 @@ body:has(.section-header .drawer-menu) .announcement-bar-section .page-width {
     margin-top: 0;
   }
 
-  .section.hidden + .section {
+  .section.hidden + .section,
+  .section:has(> :first-child[style*="display: none"]) + .section,
+  .section:has(> :first-child[style*="display:none"]) + .section {
     margin-top: 0;
   }
 }
