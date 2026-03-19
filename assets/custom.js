@@ -197,29 +197,29 @@
     $(document).on("click", ".option-framing label", function () {
       // Add a small delay to let the variant selection complete first
       setTimeout(() => {
-        if ($(this).closest(".drawer__upsell-mian-content").length) {
-          if ($(".drawer__upsell-mian-content div:not(.other) .card__media").length > 1) {
+        if ($(this).closest(".drawer__upsell-main-content").length) {
+          if ($(".drawer__upsell-main-content div:not(.other) .card__media").length > 1) {
             $(".size-and-more-detail-tab-item-card")
               .find(".size-and-more-img-wrap")
               .css("background-image", "url(" + $(".option-framing #" + $(this).attr("for")).attr("data-url") + ")");
-            $(".drawer__upsell-mian-content div:not(.other) .card__media.main_product_card_media").css(
+            $(".drawer__upsell-main-content div:not(.other) .card__media.main_product_card_media").css(
               "background-image",
               "url(" + $(".option-framing #" + $(this).attr("for")).attr("data-url-ns") + ")",
             );
-            $(".drawer__upsell-mian-content div:not(.other) .card__media.main_product_card_media:last-child").css(
+            $(".drawer__upsell-main-content div:not(.other) .card__media.main_product_card_media:last-child").css(
               "background-image",
               "url(" + $(".option-framing #" + $(this).attr("for")).attr("data-url") + ")",
             );
-            $(".drawer__upsell-mian-content div:not(.other) .card__media.wall_table_preview").css(
+            $(".drawer__upsell-main-content div:not(.other) .card__media.wall_table_preview").css(
               "background-image",
               "url(" + $(".option-framing #" + $(this).attr("for")).attr("data-url-ns") + ")",
             );
-            $(".drawer__upsell-mian-content div:not(.other) .card__media.wall_table_preview:last-child").css(
+            $(".drawer__upsell-main-content div:not(.other) .card__media.wall_table_preview:last-child").css(
               "background-image",
               "url(" + $(".option-framing #" + $(this).attr("for")).attr("data-url") + ")",
             );
           } else {
-            $(".drawer__upsell-mian-content div:not(.other) .card__media").css(
+            $(".drawer__upsell-main-content div:not(.other) .card__media").css(
               "background-image",
               "url(" + $(".option-framing #" + $(this).attr("for")).attr("data-url") + ")",
             );
@@ -233,29 +233,29 @@
     $(document).on("click", ".option-frame-style label", function () {
       // Add a small delay to let the variant selection complete first
       setTimeout(() => {
-        if ($(this).closest(".drawer__upsell-mian-content").length) {
-          if ($(".drawer__upsell-mian-content div:not(.other) .card__media").length > 1) {
+        if ($(this).closest(".drawer__upsell-main-content").length) {
+          if ($(".drawer__upsell-main-content div:not(.other) .card__media").length > 1) {
             $(".size-and-more-detail-tab-item-card")
               .find(".size-and-more-img-wrap")
               .css("background-image", "url(" + $(".option-framing #" + $(this).attr("for")).data("url") + ")");
-            $(".drawer__upsell-mian-content div:not(.other) .card__media.main_product_card_media").css(
+            $(".drawer__upsell-main-content div:not(.other) .card__media.main_product_card_media").css(
               "background-image",
               "url(" + $(".option-framing #" + $(this).attr("for")).data("url-ns") + ")",
             );
-            $(".drawer__upsell-mian-content div:not(.other) .card__media.main_product_card_media:last-child").css(
+            $(".drawer__upsell-main-content div:not(.other) .card__media.main_product_card_media:last-child").css(
               "background-image",
               "url(" + $(".option-framing #" + $(this).attr("for")).data("url") + ")",
             );
-            $(".drawer__upsell-mian-content div:not(.other) .card__media.wall_table_preview").css(
+            $(".drawer__upsell-main-content div:not(.other) .card__media.wall_table_preview").css(
               "background-image",
               "url(" + $(".option-framing #" + $(this).attr("for")).data("url-ns") + ")",
             );
-            $(".drawer__upsell-mian-content div:not(.other) .card__media.wall_table_preview:last-child").css(
+            $(".drawer__upsell-main-content div:not(.other) .card__media.wall_table_preview:last-child").css(
               "background-image",
               "url(" + $(".option-framing #" + $(this).attr("for")).data("url") + ")",
             );
           } else {
-            $(".drawer__upsell-mian-content div:not(.other) .card__media").css(
+            $(".drawer__upsell-main-content div:not(.other) .card__media").css(
               "background-image",
               "url(" + $(".option-framing #" + $(this).attr("for")).data("url") + ")",
             );
@@ -340,34 +340,30 @@
       if (!frameSize) return 0;
       const size = String(frameSize).toLowerCase();
       if (["size-mini", "size-small", "size-medium", "size-large"].includes(size)) return 0;
-      if (["size-x-large", "size-oversized"].includes(size)) return 1;
-      if (["size-grand", "size-collector"].includes(size)) return 2;
+      if (["size-x-large", "size-oversized", "size-grand", "size-collector"].includes(size)) return 1;
       return 0;
     }
 
     function updateSlideWallPreviewInroomBackground() {
-      const $slidePreviews = $(
-        ".main-product-gallery .slide-wall-preview, .product-images-zoom-slider .slide-wall-preview"
-      );
+      const $slidePreviews = $(".main-product-gallery .slide-wall-preview, .product-images-zoom-slider .slide-wall-preview");
       const $checked = $(
-        ".product__info-wrapper .option-print-size input:checked, product-info .option-print-size input:checked"
+        ".product__info-wrapper .option-print-size input:checked, product-info .option-print-size input:checked",
       ).first();
       const frameSize = $checked.length ? $checked.data("frame-size") : "size-large";
 
       $slidePreviews.each(function () {
         const $el = $(this);
         const desktopUrls = $el.data("inroom-desktop");
-        const mobileUrls = $el.data("inroom-mobile");
-        if (!desktopUrls || !mobileUrls) return;
+        if (!desktopUrls) return;
 
-        const urls = window.innerWidth >= 768 ? desktopUrls.split("|||") : mobileUrls.split("|||");
+        const urls = desktopUrls.split("|||");
         const index = getInroomImageIndexFromFrameSize(frameSize);
         const url = urls[index] || urls[0];
         if (url) {
           $el.css({
             "background-image": 'url("' + url + '")',
             "background-size": "cover",
-            "background-position": "center"
+            "background-position": "center",
           });
         }
       });
@@ -394,7 +390,7 @@
       const frameSize = $(".product__info-wrapper .option-print-size #" + $(this).attr("for")).data("frame-size");
       $(".main-product-gallery .slide-wall-preview, .product-images-zoom-slider .slide-wall-preview").attr(
         "data-frame-size",
-        frameSize
+        frameSize,
       );
       updateSlideWallPreviewInroomBackground();
       activateWallPreviewSlide();
@@ -404,7 +400,7 @@
       const frameSize = $(".product__info-wrapper .option-print-size input:checked").data("frame-size");
       $(".main-product-gallery .slide-wall-preview, .product-images-zoom-slider .slide-wall-preview").attr(
         "data-frame-size",
-        frameSize
+        frameSize,
       );
       updateSlideWallPreviewInroomBackground();
     }
@@ -418,28 +414,23 @@
     function normalizeFrameStyleClass(frameStyleValue) {
       const value = (frameStyleValue || "").toLowerCase();
       if (value.includes("shadow")) return "frame-style--sb";
-      if (value.includes("no frame") || value.includes("print only"))
-        return "frame-style--none";
+      if (value.includes("no frame") || value.includes("print only")) return "frame-style--none";
       return "frame-style--pa";
     }
 
     function normalizeFrameColorClass(frameColorValue) {
-      const value = (frameColorValue || "")
-        .toLowerCase()
-        .replace(" anti-glare", "")
-        .trim();
-      if (!value || value.includes("no frame") || value.includes("print only"))
-        return "frame-color--none";
+      const value = (frameColorValue || "").toLowerCase().replace(" anti-glare", "").trim();
+      if (!value || value.includes("no frame") || value.includes("print only")) return "frame-color--none";
       return `frame-color--${value.replace(/[^a-z0-9]+/g, "-")}`;
     }
 
     function updateMainProductCardFrameClasses() {
       // Keep PDP behavior (global selectors) to avoid breaking the product page picker
       const $frameColorInput = $(
-        ".product__info-wrapper .option-framing input:checked, product-info .option-framing input:checked"
+        ".product__info-wrapper .option-framing input:checked, product-info .option-framing input:checked",
       ).first();
       const $frameStyleInput = $(
-        ".product__info-wrapper .option-frame-style input:checked, product-info .option-frame-style input:checked"
+        ".product__info-wrapper .option-frame-style input:checked, product-info .option-frame-style input:checked",
       ).first();
 
       if (!$frameColorInput.length && !$frameStyleInput.length) {
@@ -454,9 +445,9 @@
           ".main-product-gallery .card__media.wall_table_preview .frame, " +
           ".product-images-zoom-slider .card__media.main_product_card_media .frame, " +
           ".product-images-zoom-slider .card__media.wall_table_preview .frame, " +
-          ".drawer__upsell-mian-content .card__media.main_product_card_media .frame, " +
-          ".drawer__upsell-mian-content .card__media.wall_table_preview .frame, " +
-          ".in-room-hero__featured-print .frame"
+          ".drawer__upsell-main-content .card__media.main_product_card_media .frame, " +
+          ".drawer__upsell-main-content .card__media.wall_table_preview .frame, " +
+          ".in-room-hero__featured-print .frame",
       ).each(function () {
         const classList = (this.className.match(/frame-style--[^\s]+|frame-color--[^\s]+/g) || []).join(" ");
         if (classList) {
@@ -490,8 +481,8 @@
 
         $drawer
           .find(
-            ".drawer__upsell-mian-content .card__media.main_product_card_media .frame, " +
-              ".drawer__upsell-mian-content .card__media.wall_table_preview .frame"
+            ".drawer__upsell-main-content .card__media.main_product_card_media .frame, " +
+              ".drawer__upsell-main-content .card__media.wall_table_preview .frame"
           )
           .each(function () {
             let toRemove = [];
@@ -534,14 +525,15 @@
         }, 50);
         setTimeout(function () {
           const frameSize = $(
-            ".product__info-wrapper .option-print-size input:checked, product-info .option-print-size input:checked"
+            ".product__info-wrapper .option-print-size input:checked, product-info .option-print-size input:checked",
           )
             .first()
             .data("frame-size");
           if (frameSize) {
-            $(
-              ".main-product-gallery .slide-wall-preview, .product-images-zoom-slider .slide-wall-preview"
-            ).attr("data-frame-size", frameSize);
+            $(".main-product-gallery .slide-wall-preview, .product-images-zoom-slider .slide-wall-preview").attr(
+              "data-frame-size",
+              frameSize,
+            );
           }
           updateSlideWallPreviewInroomBackground();
         }, 50);

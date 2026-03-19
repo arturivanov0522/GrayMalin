@@ -100,17 +100,17 @@
 
     .in-room-hero__featured-print {
       position: absolute;
-      top: 32%;
+      top: 36%;
       left: 50%;
       transform: translate(-50%, -50%);
-      z-index: 5;
+      z-index: 2;
       display: flex;
       justify-content: center;
       align-items: center;
       /* Sizing - horizontal default */
       width: var(--in-room-featured-print-width-desktop, 24%);
       aspect-ratio: 1.33333; /* 4:3 horizontal */
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      box-shadow: 10px -2px 9px #ccc;
       container-type: inline-size;
     }
 
@@ -139,6 +139,10 @@
       width: 28% !important;
     }
 
+    .in-room-hero--vertical .in-room-hero__featured-print.size-collector {
+      width: 30% !important;
+    }
+
     .in-room-hero--vertical .in-room-hero__featured-print .print--edge img {
       object-fit: cover;
     }
@@ -155,7 +159,7 @@
       background-position: center;
       background-repeat: no-repeat;
       background-size: cover;
-      box-shadow: 5px 5px 8px #ccc;
+      {% comment %} box-shadow: 5px 5px 8px #ccc; {% endcomment %}
       transition: 0.1s all;
     }
 
@@ -301,6 +305,11 @@
       width: 38%;
     }
 
+
+    .in-room-hero__featured-print.size-collector {
+      width: 42%;
+    }
+
     .in-room-hero__floater-image {
       width: 60px;
       height: 60px;
@@ -372,6 +381,10 @@
         width: 72%;
       }
 
+      .in-room-hero__featured-print.size-collector {
+        width: 76%;
+      }
+
       .in-room-hero--vertical .in-room-hero__featured-print {
         width: calc(var(--in-room-featured-print-width-mobile, 48%) * 0.82) !important;
       }
@@ -392,6 +405,9 @@
       }
       .in-room-hero--vertical .in-room-hero__featured-print.size-oversized {
         width: 59% !important;
+      }
+      .in-room-hero--vertical .in-room-hero__featured-print.size-collector {
+        width: 63% !important;
       }
     }
 
@@ -440,7 +456,6 @@
             image
             | image_url: width: 1500
             | image_tag:
-              loading: 'eager',
               class: 'in-room-hero__image',
               sizes: '100vw',
               widths: '375, 550, 750, 1100, 1500',
@@ -487,7 +502,8 @@
       const section = document.querySelector('[data-section-id="{{ section.id }}"]');
       if (!section) return;
 
-      const heroContainer = section.querySelector('.in-room-hero');
+      // `section` is the `.in-room-hero` element (it owns `data-section-id`)
+      const heroContainer = section;
       const floater = section.querySelector('.in-room-hero__floater');
       const featuredPrint = section.querySelector('.in-room-hero__featured-print');
 
@@ -542,9 +558,9 @@
         }
 
         // Fallback: Check if variant options contain one of the known sizes
-        const knownSizes = ['Mini', 'Small', 'Medium', 'Large', 'X-Large', 'Oversized', 'Grand', 'Collector'];
+        const knownSizes = ['Mini', 'Small', 'Medium', 'Large', 'X-Large', 'Oversized', 'Collector'];
         if (variant.options) {
-          return variant.options.find((opt) => knownSizes.includes(opt));
+          return variant.options.find((opt) => knownSizes.some((size) => String(opt).includes(size)));
         }
 
         return null;
@@ -554,26 +570,27 @@
         if (!printSizeValue) return -1;
 
         const normalizedValue = String(printSizeValue).toLowerCase().trim();
-        const rankMap = {
-          mini: 0,
-          small: 1,
-          medium: 2,
-          large: 3,
-          'x-large': 4,
-          oversized: 5,
-          grand: 6,
-          collector: 7,
-        };
 
-        return Object.prototype.hasOwnProperty.call(rankMap, normalizedValue) ? rankMap[normalizedValue] : -1;
+        // Support values like "Collector (x2)" and dimension-based values like `60" x 90"`.
+        if (normalizedValue.includes('collector') || normalizedValue.includes('60" x 90')) return 7;
+        if (normalizedValue.includes('oversized') || normalizedValue.includes('36" x 54')) return 5;
+        if (normalizedValue.includes('x-large') || normalizedValue.includes('30" x 45')) return 4;
+        if (normalizedValue.includes('large') || normalizedValue.includes('32" x 48') || normalizedValue.includes('24" x 36'))
+          return 3;
+        if (normalizedValue.includes('medium') || normalizedValue.includes('20" x 30') || normalizedValue.includes('18" x 27'))
+          return 2;
+        if (normalizedValue.includes('small') || normalizedValue.includes('13" x 19.5') || normalizedValue.includes('11.5" x 17'))
+          return 1;
+        if (normalizedValue.includes('mini') || normalizedValue.includes('10" x 13.5')) return 0;
+
+        return -1;
       }
 
       function getImageIndexFromPrintSize(printSizeValue) {
         const printSizeRank = getPrintSizeRank(printSizeValue);
 
         if (printSizeRank <= 3) return 0;
-        if (printSizeRank <= 5) return 1;
-        return 2;
+        return 1;
       }
 
       function getLargestAvailablePrintSizeVariant(productData) {
@@ -619,13 +636,9 @@
         if (printSizeValue.includes('Small')) return 'size-small';
         if (printSizeValue.includes('Medium')) return 'size-medium';
         if (printSizeValue.includes('Large') && !printSizeValue.includes('X-Large')) return 'size-large';
-        if (
-          printSizeValue.includes('X-Large') ||
-          printSizeValue.includes('Grand') ||
-          printSizeValue.includes('Collector')
-        )
-          return 'size-x-large';
         if (printSizeValue.includes('Oversized')) return 'size-oversized';
+        if (printSizeValue.includes('X-Large')) return 'size-x-large';
+        if (printSizeValue.includes('Collector')) return 'size-collector';
 
         return '';
       }
@@ -646,7 +659,8 @@
           'size-medium',
           'size-large',
           'size-x-large',
-          'size-oversized'
+          'size-oversized',
+          'size-collector'
         );
         if (sizeClass) {
           featuredPrint.classList.add(sizeClass);
@@ -675,7 +689,9 @@
       }
 
       function updateInRoomBackground(optionalVariant) {
-        const printSizeValue = optionalVariant ? getPrintSizeValue(optionalVariant) : getSelectedPrintSizeInput()?.value;
+        const printSizeValue = optionalVariant
+          ? getPrintSizeValue(optionalVariant)
+          : getSelectedPrintSizeInput()?.value;
         activateImage(getImageIndexFromPrintSize(printSizeValue));
       }
 
@@ -685,8 +701,9 @@
         const variantSizeClass = optionalVariant ? getFrameSizeClassFromVariant(optionalVariant) : '';
         const selectedInputSizeClass = printSizeInput?.getAttribute('data-frame-size');
         const sizeClass =
-          (preferVariantSize ? variantSizeClass || selectedInputSizeClass : selectedInputSizeClass || variantSizeClass) ||
-          'size-large';
+          (preferVariantSize
+            ? variantSizeClass || selectedInputSizeClass
+            : selectedInputSizeClass || variantSizeClass) || 'size-large';
 
         const widthMap = {
           'size-mini': { desktop: '14%', mobile: '30%' },
@@ -695,6 +712,7 @@
           'size-large': { desktop: '24%', mobile: '48%' },
           'size-x-large': { desktop: '30%', mobile: '56%' },
           'size-oversized': { desktop: '36%', mobile: '64%' },
+          'size-collector': { desktop: '44%', mobile: '78%' },
         };
 
         const widths = widthMap[sizeClass] || widthMap['size-large'];
@@ -708,7 +726,8 @@
           'size-medium',
           'size-large',
           'size-x-large',
-          'size-oversized'
+          'size-oversized',
+          'size-collector'
         );
         if (sizeClass) {
           featuredPrint.classList.add(sizeClass);
@@ -720,7 +739,7 @@
         updateFeaturedPrintSize(optionalVariant, preferVariantSize);
       }
 
-      // Initial Load Logic
+      // Initial Load Logic - Static Largest Variant
       const productJson = window.productJSON;
       let currentVariant = null;
 
@@ -736,48 +755,66 @@
       const defaultInRoomVariant = getLargestAvailablePrintSizeVariant(productJson) || currentVariant;
       let keepInitialLargestVisual = Boolean(defaultInRoomVariant);
 
-      function releaseInitialLargestVisual() {
-        keepInitialLargestVisual = false;
-      }
-
       if (defaultInRoomVariant) {
+        // Set statically on load to the largest variant size
+        currentVariant = defaultInRoomVariant;
         updateHero(defaultInRoomVariant, true);
         syncFeaturedPrintFromOptions(defaultInRoomVariant, true);
+
+        // Some PDP scripts publish variant updates during boot; keep the initial largest visual locked in
+        // until the shopper interacts.
+        requestAnimationFrame(() => {
+          if (!keepInitialLargestVisual) return;
+          updateHero(defaultInRoomVariant, true);
+          syncFeaturedPrintFromOptions(defaultInRoomVariant, true);
+        });
+        setTimeout(() => {
+          if (!keepInitialLargestVisual) return;
+          updateHero(defaultInRoomVariant, true);
+          syncFeaturedPrintFromOptions(defaultInRoomVariant, true);
+        }, 300);
       } else {
         // Fallback if no variant found
         activateImage(0);
         updateFeaturedPrintFromSelectors(null);
       }
 
-      // Listen for variant/print size changes so image size updates with price
+      // Keep the in-room hero in sync with variant + option changes (Print Size updates price).
       if (typeof subscribe !== 'undefined' && typeof PUB_SUB_EVENTS !== 'undefined') {
         subscribe(PUB_SUB_EVENTS.variantChange, (event) => {
-          if (event.data && event.data.variant) {
+          if (event?.data?.variant) {
             currentVariant = event.data.variant;
-            if (keepInitialLargestVisual) {
-              return;
-            }
-            updateHero(event.data.variant);
-            syncFeaturedPrintFromOptions(event.data.variant);
+            if (keepInitialLargestVisual) return;
+            updateHero(currentVariant, true);
+            syncFeaturedPrintFromOptions(currentVariant, true);
+          } else {
+            // Fallback: still try to sync from selected inputs
+            setTimeout(() => syncFeaturedPrintFromOptions(currentVariant), 0);
           }
-          setTimeout(function () {
-            if (keepInitialLargestVisual) {
-              return;
-            }
-            syncFeaturedPrintFromOptions(currentVariant);
-          }, 50);
         });
       }
 
+      function handleOptionInteraction(event) {
+        if (keepInitialLargestVisual && event?.isTrusted !== true) return;
+        keepInitialLargestVisual = false;
+
+        const isRelevant =
+          event.target?.closest?.(
+            '.option-print-size, .option-framing, .option-frame-style, variant-radios, variant-selects, .variant-picker__container'
+          ) || false;
+
+        if (!isRelevant) return;
+
+        setTimeout(function () {
+          updateInRoomBackground(null);
+          syncFeaturedPrintFromOptions(currentVariant, true);
+        }, 50);
+      }
+
+      document.addEventListener('change', handleOptionInteraction);
       document.addEventListener('click', function (event) {
-        if (event.target.closest('.option-framing label, .option-print-size label')) {
-          releaseInitialLargestVisual();
-          setTimeout(function () {
-            if (event.target.closest('.option-print-size label')) {
-              updateInRoomBackground(null);
-            }
-            syncFeaturedPrintFromOptions(currentVariant);
-          }, 50);
+        if (event.target.closest('.option-framing label, .option-frame-style label, .option-print-size label')) {
+          handleOptionInteraction(event);
         }
       });
 
