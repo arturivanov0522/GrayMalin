@@ -1237,7 +1237,7 @@ class VariantSelects extends HTMLElement {
       this.closest(".quickshop-drawer") ||
       document.querySelector(".quickshop-drawer.active") ||
       null;
-    const upsellContainer = this.closest(".drawer__upsell-mian-content");
+    const upsellContainer = this.closest(".drawer__upsell-main-content");
 
     const resolveString = (value) =>
       typeof value === "string" ? value.trim() : "";
