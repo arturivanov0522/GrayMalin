@@ -183,6 +183,17 @@ body:has(.section-header .drawer-menu) .announcement-bar-section .page-width {
   margin-top: 0;
 }
 
+.section.is-hidden-by-experiment + .section,
+.shopify-section.is-hidden-by-experiment + .shopify-section {
+  margin-top: 0 !important;
+}
+.shopify-section.is-hidden-by-experiment {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
 [style*="display: none"] + .shopify-section {
   margin-top: 0 !important;
 }
