@@ -1303,13 +1303,13 @@ class VariantSelects extends HTMLElement {
         .filter((line) => line.trim());
 
       // Look for matching [type][selectedSize]:message format
-      const targetKey = `[${type}][${selectedSize}]`;
+      const targetKey = `[${type}][${selectedSize}]`.toLowerCase();
 
       for (const entry of leadTimeEntries) {
         const trimmedEntry = entry.trim();
 
         // Check if entry matches the pattern [type][selectedSize]:message
-        if (trimmedEntry.startsWith(targetKey + ":")) {
+        if (trimmedEntry.toLowerCase().startsWith(targetKey + ":")) {
           // Extract the message part after the colon
           const colonIndex = trimmedEntry.indexOf(":");
           if (colonIndex !== -1 && colonIndex < trimmedEntry.length - 1) {
@@ -2936,6 +2936,21 @@ class VariantSelects extends HTMLElement {
         const noFramePriceSource = html.getElementById(noFramePriceInput);
         if (noFramePriceDestination && noFramePriceSource) {
           noFramePriceDestination.value = noFramePriceSource.value;
+        }
+        // Override: anti-glare checked = use No Frame Anti-Glare price; unchecked = keep no-frame price
+        const agEl = document.getElementById(agId);
+        if (noFramePriceDestination && agEl && this.currentVariant) {
+          try {
+            const vs = this.getVariantData();
+            const cur = this.currentVariant;
+            const ok = (v) => String(v.option3 || "") === String(cur.option3 || "");
+            const noFrame = vs.find((v) => v.option1 === cur.option1 && v.option2 === "No Frame" && ok(v));
+            const noFrameAG = agEl.checked && cur.option1 === "Premium Archival"
+              ? vs.find((v) => v.option1 === "Premium Archival" && v.option2 === "No Frame Anti-Glare" && ok(v))
+              : null;
+            if (noFrameAG) noFramePriceDestination.value = noFrameAG.price;
+            else if (noFrame) noFramePriceDestination.value = noFrame.price;
+          } catch (e) {}
         }
 
         const cartUpdateBtnDestination = document.getElementsByClassName(

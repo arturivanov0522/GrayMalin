@@ -15,7 +15,47 @@
     {%- if first_column_results_size > 0 -%}
       <div class="predictive-search__result-group link-list">
     {%- endif -%}
-    {%- if predictive_search.resources.queries.size > 0 or predictive_search.resources.collections.size > 0 -%}
+    {%- capture collections_html -%}
+      {%- for query in predictive_search.resources.queries -%}
+        {%- if query.url contains '/collections/' -%}
+        <li
+          id="predictive-search-option-query-{{ forloop.index }}"
+          class="predictive-search__list-item"
+          role="option"
+          aria-selected="false"
+        >
+          <a href="{{ query.url }}" class="predictive-search__item link link--text" tabindex="-1">
+            <div class="predictive-search__item-content predictive-search__item-content--centered">
+              <p
+                class="predictive-search__item-heading predictive-search__item-query-result h5"
+                aria-label="{{ query.text }}"
+              >
+                {{ query.styled_text }}
+              </p>
+            </div>
+          </a>
+        </li>
+        {%- endif -%}
+      {%- endfor -%}
+      {%- for collection in predictive_search.resources.collections -%}
+        {%- if collection.url contains '/collections/' -%}
+        <li
+          id="predictive-search-option-collection-{{ forloop.index }}"
+          class="predictive-search__list-item"
+          role="option"
+          aria-selected="false"
+        >
+          <a href="{{ collection.url }}" class="predictive-search__item link link--text" tabindex="-1">
+            <div class="predictive-search__item-content predictive-search__item-content--centered">
+              <p class="predictive-search__item-heading h5">{{ collection.title }}</p>
+            </div>
+          </a>
+        </li>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- assign collections_html_stripped = collections_html | strip -%}
+    {%- if collections_html_stripped != blank -%}
       <div>
         <h2 id="predictive-search-queries" class="predictive-search__heading text-body caption-with-letter-spacing">
           {% comment %} {{- 'templates.search.suggestions' | t -}} {% endcomment %}
@@ -27,39 +67,7 @@
           role="group"
           aria-labelledby="predictive-search-queries"
         >
-          {%- for query in predictive_search.resources.queries -%}
-            <li
-              id="predictive-search-option-query-{{ forloop.index }}"
-              class="predictive-search__list-item"
-              role="option"
-              aria-selected="false"
-            >
-              <a href="{{ query.url }}" class="predictive-search__item link link--text" tabindex="-1">
-                <div class="predictive-search__item-content predictive-search__item-content--centered">
-                  <p
-                    class="predictive-search__item-heading predictive-search__item-query-result h5"
-                    aria-label="{{ query.text }}"
-                  >
-                    {{ query.styled_text }}
-                  </p>
-                </div>
-              </a>
-            </li>
-          {%- endfor -%}
-          {%- for collection in predictive_search.resources.collections -%}
-            <li
-              id="predictive-search-option-collection-{{ forloop.index }}"
-              class="predictive-search__list-item"
-              role="option"
-              aria-selected="false"
-            >
-              <a href="{{ collection.url }}" class="predictive-search__item link link--text" tabindex="-1">
-                <div class="predictive-search__item-content predictive-search__item-content--centered">
-                  <p class="predictive-search__item-heading h5">{{ collection.title }}</p>
-                </div>
-              </a>
-            </li>
-          {%- endfor -%}
+          {{ collections_html }}
         </ul>
       </div>
     {%- endif -%}

@@ -54,7 +54,6 @@
       -%}
 
       {%- for media in product.media -%}
-        {%- if media.alt contains '(hidden)' -%}{%- continue -%}{%- endif -%}
         {% include 'media',
           media: media,
           featured_media: featured_media,
@@ -116,7 +115,6 @@
               {% endif %}
 
               {% for media in product.media %}
-                {%- if media.alt contains '(hidden)' -%}{%- continue -%}{%- endif -%}
                 <li
                   class="product-single__thumbnails-item product-single__thumbnails-item--{{ section.settings.media_size }} {% if enable_thumbnail_slides == true %} product-single__thumbnails-item-slide{% endif %} js"
                   {% if enable_thumbnail_slides == true %}
