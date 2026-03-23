@@ -9,68 +9,25 @@
  */
 {
   "sections": {
-    "video_background_tyABRk": {
-      "type": "video-background",
-      "disabled": true,
-      "name": "Background Video",
-      "settings": {
-        "video": "shopify://files/videos/Holiday Home Tour Horizontal_2.mp4",
-        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
-        "eyebrow": "Cyber Monday Sale",
-        "eyebrow_size": 20,
-        "heading": "30% Off",
-        "heading_size": 68,
-        "text_color": "#ffffff",
-        "mobile_text_color": "#000000",
-        "description": "",
-        "button_text": "SHOP NOW",
-        "button_url": "https://graymalin.com/collections/most-popular",
-        "alignment": "left",
-        "vertical_alignment": "up"
-      }
-    },
     "carousel_wE7icV": {
       "type": "carousel",
       "blocks": {
-        "slide_jhLDW6": {
+        "slide_HMJazL": {
           "type": "slide",
           "settings": {
-            "eyebrow": "GRAY MALIN ON",
+            "eyebrow": "THIS WEEK ONLY",
             "eyebrow_size": 18,
-            "heading": "Safari",
-            "heading_size": 50,
-            "text_color": "#ffffff",
-            "mobile_text_color": "#3e4856",
-            "description": "",
-            "button_text": "SHOP NOW",
-            "button_url": "shopify://collections/gray-malin-on-safari",
-            "button_color": "#2e5c7c",
-            "button_color_hover": "#2e5c7c",
-            "image": "shopify://shop_images/Four_Zebra_South_Africa_1.jpg",
-            "mobile_image": "shopify://shop_images/Elephant.jpg",
-            "display_mobile_image": true,
-            "alignment": "left",
-            "vertical_alignment": "up",
-            "transparent_fill": false
-          }
-        },
-        "slide_CFERNW": {
-          "type": "slide",
-          "disabled": true,
-          "settings": {
-            "eyebrow": "Discover",
-            "eyebrow_size": 18,
-            "heading": "Après Moments",
+            "heading": "Free Framing",
             "heading_size": 50,
             "text_color": "#3e4856",
             "mobile_text_color": "#3e4856",
             "description": "",
             "button_text": "SHOP NOW",
-            "button_url": "shopify://collections/snow",
+            "button_url": "shopify://collections/most-popular",
             "button_color": "#2e5c7c",
             "button_color_hover": "#2e5c7c",
-            "image": "shopify://shop_images/Top-of-Aspen-Mountain-Sun-Loungers-Edit-Edit_copy2_copy_1.jpg",
-            "mobile_image": "shopify://shop_images/Mobile_d3cd6a11-a48f-4b5e-ab9c-a789081f8809.jpg",
+            "image": "shopify://shop_images/Nantucket_b8d7345b-4be0-45af-a05e-06c52f315679.jpg",
+            "mobile_image": "shopify://shop_images/Mobile_a036ea78-6c53-4458-abad-5b06c6924370.jpg",
             "display_mobile_image": true,
             "alignment": "center",
             "vertical_alignment": "up",
@@ -79,9 +36,9 @@
         }
       },
       "block_order": [
-        "slide_jhLDW6",
-        "slide_CFERNW"
+        "slide_HMJazL"
       ],
+      "name": "Carousel - A/B Control",
       "settings": {
         "padding_top": 0,
         "padding_bottom": 0,
@@ -100,16 +57,94 @@
         "button_color_hover": "#2e5c7c",
         "alignment": "center",
         "vertical_alignment": "up",
-        "transparent_fill": false
+        "transparent_fill": false,
+        "hide_variant": false,
+        "custom_class": "carousel-control"
+      }
+    },
+    "carousel_xkw77t": {
+      "type": "carousel",
+      "blocks": {
+        "slide_YPbnri": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "THIS WEEK ONLY",
+            "eyebrow_size": 18,
+            "heading": "Free Framing",
+            "heading_size": 50,
+            "text_color": "#ffffff",
+            "mobile_text_color": "#3e4856",
+            "description": "",
+            "button_text": "SHOP NOW",
+            "button_url": "shopify://collections/most-popular",
+            "button_color": "#2e5c7c",
+            "button_color_hover": "#2e5c7c",
+            "image": "shopify://shop_images/desktop_1_64f7ee5e-020d-47a5-88f6-99eb3ebaf397.jpg",
+            "mobile_image": "shopify://shop_images/mobile_1_e188ce03-93a0-4d71-b827-6dc21bee1642.jpg",
+            "display_mobile_image": true,
+            "alignment": "center",
+            "vertical_alignment": "up",
+            "transparent_fill": false
+          }
+        }
+      },
+      "block_order": [
+        "slide_YPbnri"
+      ],
+      "name": "Carousel - A/B Variant 1",
+      "settings": {
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "autoplay": false,
+        "carousel_static_text": false,
+        "eyebrow": "",
+        "eyebrow_size": 20,
+        "heading": "",
+        "heading_size": 68,
+        "text_color": "#3e4856",
+        "mobile_text_color": "#3e4856",
+        "description": "",
+        "button_text": "Shop Now",
+        "button_url": "https://graymalin.com/collections/sun-valley",
+        "button_color": "#2e5c7c",
+        "button_color_hover": "#2e5c7c",
+        "alignment": "center",
+        "vertical_alignment": "up",
+        "transparent_fill": false,
+        "hide_variant": true,
+        "custom_class": "carousel-variant-1"
+      }
+    },
+    "section_banner_Yj3hbt": {
+      "type": "section-banner",
+      "disabled": true,
+      "name": "Section Banner",
+      "settings": {
+        "eyebrow": "INTRODUCING",
+        "eyebrow_size": 15,
+        "heading": "<p>Dogs of <em>Wrigley Field™</em></p>",
+        "description": "",
+        "heading_color": "#ffffff",
+        "button_text": "SHOP NOW",
+        "button_url": "shopify://collections/dogs-of-wrigley-field",
+        "image": "shopify://shop_images/Desktop_10610085-04a3-498f-9152-31b7d5951f08.jpg",
+        "mobile_image": "shopify://shop_images/Mobile_6904119a-8afd-4d15-9d8c-0c98d5beec07.jpg",
+        "display_mobile_image": true,
+        "alignment": "center",
+        "vertical_alignment": "up",
+        "transparent_fill": false,
+        "box_overlay": false,
+        "padding_top": 36,
+        "padding_bottom": 36
       }
     },
     "callout_row_container_k68TJG": {
       "type": "callout-row-container",
       "blocks": {
-        "callout_pRNaJT": {
+        "callout_MhNkmE": {
           "type": "callout",
           "settings": {
-            "image": "shopify://shop_images/Frame_93.jpg",
+            "image": "shopify://shop_images/Mask_group_45bdc4dd-3216-46fe-8912-6a2a37c194e4.jpg",
             "display_mobile_image": true,
             "button_text": "SHOP MOST POPULAR",
             "cta_type": "text",
@@ -117,10 +152,10 @@
             "button_url": "shopify://collections/most-popular"
           }
         },
-        "callout_MhNkmE": {
+        "callout_pRNaJT": {
           "type": "callout",
           "settings": {
-            "image": "shopify://shop_images/Group_8492_99147642-9481-4d89-9f01-ea2abeb7b673.jpg",
+            "image": "shopify://shop_images/Group_8291_bd78129b-6472-4bcf-b7a3-6c90e1e660b8.jpg",
             "display_mobile_image": true,
             "button_text": "SHOP ALL",
             "cta_type": "text",
@@ -130,8 +165,8 @@
         }
       },
       "block_order": [
-        "callout_pRNaJT",
-        "callout_MhNkmE"
+        "callout_MhNkmE",
+        "callout_pRNaJT"
       ],
       "settings": {
         "padding_top": 36,
@@ -140,43 +175,24 @@
         "header": ""
       }
     },
-    "two_column_callout_7mAc48": {
-      "type": "two-column-callout",
-      "blocks": {
-        "image_column_with_text_R4Nt4j": {
-          "type": "image_column_with_text",
-          "settings": {
-            "eyebrow": "DISCOVER NEW",
-            "eyebrow_size": 14,
-            "header": "<p>Bon Voyage</p>",
-            "heading_size": 35,
-            "image": "shopify://shop_images/BV.jpg",
-            "enable_video_looping": false,
-            "video_url": "",
-            "picture_alignment": false,
-            "body": "<p>You’re invited back aboard a first-class journey. Introducing seven new Bon Voyage characters to our collection—each with their own personality and destination in mind. Discover your travel persona and tell us: which first-class flyer are you? Explore them all and find the one that speaks to your inner jet-setter.</p>",
-            "button_text": "Meet the jet-setters",
-            "button_url": "shopify://collections/bon-voyage",
-            "cta_type": "button"
-          }
-        }
-      },
-      "block_order": [
-        "image_column_with_text_R4Nt4j"
-      ],
-      "name": "Two Column Callout - Bon Voyage",
-      "settings": {
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
-    },
     "callout_row_container_e6rM4q": {
       "type": "callout-row-container",
       "blocks": {
+        "callout_P9FxD8": {
+          "type": "callout",
+          "settings": {
+            "image": "shopify://shop_images/Mask_group-1_9603b888-f12b-413f-8c24-b8d473e329c5.jpg",
+            "display_mobile_image": false,
+            "button_text": "SHOP SPRING",
+            "cta_type": "text",
+            "title": "",
+            "button_url": "shopify://collections/spring-shop"
+          }
+        },
         "callout_4jkdWj": {
           "type": "callout",
           "settings": {
-            "image": "shopify://shop_images/Mask_group-1_46b64100-2269-4860-9c0f-b2256db9d837.jpg",
+            "image": "shopify://shop_images/dogs_53b51dbd-114f-4c93-a26e-56a758fb7ee7.jpg",
             "display_mobile_image": false,
             "button_text": "SHOP DOGS",
             "cta_type": "text",
@@ -184,21 +200,10 @@
             "button_url": "shopify://collections/dogs-1"
           }
         },
-        "callout_P9FxD8": {
-          "type": "callout",
-          "settings": {
-            "image": "shopify://shop_images/snonw.jpg",
-            "display_mobile_image": false,
-            "button_text": "SHOP SNOW",
-            "cta_type": "text",
-            "title": "",
-            "button_url": "shopify://collections/snow"
-          }
-        },
         "callout_JN8Hgy": {
           "type": "callout",
           "settings": {
-            "image": "shopify://shop_images/Beaches_0e9fa2a4-d6e6-4824-b219-f57398ab0abf.jpg",
+            "image": "shopify://shop_images/Mask_group_70961364-bf3a-492e-9a2a-fc187d8dc1d4.jpg",
             "display_mobile_image": false,
             "button_text": "SHOP BEACHES",
             "cta_type": "text",
@@ -208,8 +213,8 @@
         }
       },
       "block_order": [
-        "callout_4jkdWj",
         "callout_P9FxD8",
+        "callout_4jkdWj",
         "callout_JN8Hgy"
       ],
       "settings": {
@@ -219,99 +224,66 @@
         "header": ""
       }
     },
-    "section_banner_Yj3hbt": {
-      "type": "section-banner",
-      "name": "Section Banner",
+    "video_background_tyABRk": {
+      "type": "video-background",
+      "name": "Background Video",
       "settings": {
-        "eyebrow": "SPOTLIGHT ON:",
-        "eyebrow_size": 15,
-        "heading": "<h1>Sun Valley</h1>",
+        "video": "shopify://files/videos/mfa_v1 (1080p).mp4",
+        "video_url": "",
+        "eyebrow": "",
+        "eyebrow_size": 20,
+        "heading": "The Art of Framing",
+        "heading_size": 68,
+        "text_color": "#ffffff",
+        "mobile_text_color": "#000000",
         "description": "",
-        "heading_color": "#3e4856",
         "button_text": "SHOP NOW",
-        "button_url": "shopify://collections/sun-valley",
-        "image": "shopify://shop_images/Homepage2.jpg",
-        "mobile_image": "shopify://shop_images/Homepage_dbe74f4c-77ee-4b9c-b6df-36ea47638ab7.jpg",
-        "display_mobile_image": false,
+        "button_url": "shopify://pages/framing",
         "alignment": "center",
-        "vertical_alignment": "middle",
-        "transparent_fill": false,
-        "box_overlay": false,
-        "padding_top": 36,
-        "padding_bottom": 36
+        "vertical_alignment": "middle"
       }
     },
-    "two_column_callout_MiXUDf": {
-      "type": "two-column-callout",
-      "blocks": {
-        "image_column_with_text_ax7LLG": {
-          "type": "image_column_with_text",
-          "settings": {
-            "eyebrow": "COMING SOON...",
-            "eyebrow_size": 14,
-            "header": "<p>SNOW Book</p>",
-            "heading_size": 35,
-            "image": "shopify://shop_images/SNOW.jpg",
-            "enable_video_looping": false,
-            "video_url": "",
-            "picture_alignment": false,
-            "body": "<p>The forecast for Fall 2026? 100% chance of <strong>SNOW</strong>. </p><p>15 years in the making, my latest book, <strong>SNOW</strong> is now available for pre-order at the link below. Take a sneak peek of the iconic winter locations shot around the world: Antarctica, Aspen, French Alps, Iceland, Jackson Hole, Lake Tahoe, Montana, New Zealand, Park City, St. Moritz, Sun Valley, Vail, Whistler, Yellowstone, Zermatt...& more! I can't wait for you to experience the magic. xx, Gray</p>",
-            "button_text": "PRE-ORDER NOW",
-            "button_url": "https://graymalin.com/products/snow-book-pre-order?_pos=2&_psq=SNOW&_ss=e&_v=1.0",
-            "cta_type": "button"
-          }
-        }
-      },
-      "block_order": [
-        "image_column_with_text_ax7LLG"
-      ],
-      "name": "Two Column Callout - SNOW",
-      "settings": {
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
-    },
-    "callout_row_container_aa67m9": {
+    "callout_row_container_pqJ8zd": {
       "type": "callout-row-container",
       "blocks": {
-        "callout_zRyLrK": {
+        "callout_UKU9Pn": {
           "type": "callout",
           "settings": {
-            "image": "shopify://shop_images/Puzzles_040852e3-43f7-4190-810b-fa4bea333195.jpg",
+            "image": "shopify://shop_images/Mask_group-1_94db9cc1-6a86-4784-a4c5-308170857134.jpg",
             "display_mobile_image": false,
-            "button_text": "SHOP BLUE & WHITE",
+            "button_text": "SHOP HAWAII",
             "cta_type": "text",
             "title": "",
-            "button_url": "shopify://collections/blue-white"
+            "button_url": "shopify://collections/hawaii"
           }
         },
-        "callout_QhzjxA": {
+        "callout_fG4fdg": {
           "type": "callout",
           "settings": {
-            "image": "shopify://shop_images/Candles_0e108c22-f192-46c0-b717-b4c758f8a263.jpg",
+            "image": "shopify://shop_images/Group_7482_31e39c4d-96f2-4b83-826f-f6ea505dc277.jpg",
             "display_mobile_image": false,
-            "button_text": "SHOP WHIMSICAL WONDERS",
+            "button_text": "SHOP CHICAGO",
             "cta_type": "text",
             "title": "",
-            "button_url": "shopify://collections/whimsical-wonders"
+            "button_url": "shopify://collections/chicago"
           }
         },
-        "callout_4mMcP9": {
+        "callout_xBWt3D": {
           "type": "callout",
           "settings": {
-            "image": "shopify://shop_images/Books_3bf4d45d-4157-4d73-a19a-4a8226c316b5.jpg",
+            "image": "shopify://shop_images/Mask_group_ec466c9a-9a7f-4ba7-8415-5dab289a1cce.jpg",
             "display_mobile_image": false,
-            "button_text": "SHOP LEGENDARY HOTELS",
+            "button_text": "SHOP NANTUCKET",
             "cta_type": "text",
             "title": "",
-            "button_url": "shopify://collections/legendary-hotels"
+            "button_url": "shopify://collections/nantucket"
           }
         }
       },
       "block_order": [
-        "callout_zRyLrK",
-        "callout_QhzjxA",
-        "callout_4mMcP9"
+        "callout_UKU9Pn",
+        "callout_fG4fdg",
+        "callout_xBWt3D"
       ],
       "settings": {
         "padding_top": 36,
@@ -320,32 +292,69 @@
         "header": ""
       }
     },
-    "two_column_callout_P66BUe": {
+    "callout_row_container_9TUNJn": {
+      "type": "callout-row-container",
+      "blocks": {
+        "callout_HqEGwH": {
+          "type": "callout",
+          "settings": {
+            "image": "shopify://shop_images/trays_ff801d43-9b83-4126-ad2c-2191c15e545e.jpg",
+            "display_mobile_image": true,
+            "button_text": "SHOP NEW PRODUCTS",
+            "cta_type": "text",
+            "title": "",
+            "button_url": "shopify://collections/trays-home-products"
+          }
+        },
+        "callout_QgtxCi": {
+          "type": "callout",
+          "settings": {
+            "image": "shopify://shop_images/blue_69feb0f9-437e-45f4-aa10-f014c5e3bc5e.jpg",
+            "display_mobile_image": true,
+            "button_text": "SHOP ALL",
+            "cta_type": "text",
+            "title": "",
+            "button_url": "shopify://collections/blue-white"
+          }
+        }
+      },
+      "block_order": [
+        "callout_HqEGwH",
+        "callout_QgtxCi"
+      ],
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 12,
+        "style": "two-callouts",
+        "header": ""
+      }
+    },
+    "two_column_callout_cR7NAC": {
       "type": "two-column-callout",
       "blocks": {
-        "image_column_with_text_q7bmzk": {
+        "image_column_with_text_CXQTJw": {
           "type": "image_column_with_text",
           "settings": {
-            "eyebrow": "#GRAYMALIN",
+            "eyebrow": "About",
             "eyebrow_size": 14,
-            "header": "<p>Styled By You</p>",
+            "header": "<p>Gray Malin</p>",
             "heading_size": 35,
-            "image": "shopify://shop_images/Group_8509.jpg",
-            "enable_video_looping": false,
+            "image": "shopify://shop_images/gray-photo-snap.jpg",
+            "enable_video_looping": true,
+            "video": "shopify://files/videos/Gray 6 second video.mp4",
             "video_url": "",
-            "picture_alignment": false,
-            "body": "<p>Discover inspiration from our #graymalin community. We love seeing how you style your timeless pieces at home. From gallery walls to cozy corners, every space tells a story. Share your unique perspective and tag us for a chance to be featured. Your creativity might just inspire someone else’s next great moment.</p>",
-            "button_text": "SEE HERE",
-            "button_url": "https://graymalin.com/pages/gallery",
+            "picture_alignment": true,
+            "body": "<p>Gray Malin is a fine art photographer and New York Times bestselling author celebrated for his distinctive aerial compositions and joyful aesthetic. Traveling the globe to capture whimsical scenes of beauty, leisure, and adventure, Malin’s work transforms ordinary moments into extraordinary visual escapes. His photographs invite viewers to experience the world through a lens of optimism, sophistication, and wanderlust.</p><p><em>\"My passion is capturing the timeless magic of iconic destinations around the world for collectors to bring into their home. Every time someone sees my work, they should feel transported to a joyful escape.\" - Gray</em></p>",
+            "button_text": "Learn More",
+            "button_url": "shopify://pages/meet-the-brand",
             "cta_type": "button"
           }
         }
       },
       "block_order": [
-        "image_column_with_text_q7bmzk"
+        "image_column_with_text_CXQTJw"
       ],
-      "disabled": true,
-      "name": "Two Column Callout - UGC",
+      "name": "Two Column Callout - About Gray",
       "settings": {
         "padding_top": 36,
         "padding_bottom": 36
@@ -358,66 +367,16 @@
         "include_margins": true
       }
     },
-    "image_banner_Qxt988": {
-      "type": "image-banner",
-      "blocks": {
-        "heading_9PkWXR": {
-          "type": "heading",
-          "settings": {
-            "heading": "Jetset Rewards",
-            "heading_size": "h1"
-          }
-        },
-        "text_yBGwGM": {
-          "type": "text",
-          "settings": {
-            "text": "As a member, earn points towards exclusive rewards.",
-            "text_style": "body"
-          }
-        },
-        "buttons_XYtDMf": {
-          "type": "buttons",
-          "settings": {
-            "button_label_1": "Join Now",
-            "button_link_1": "shopify://pages/jetset-rewards",
-            "button_style_secondary_1": false,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
-          }
-        }
-      },
-      "block_order": [
-        "heading_9PkWXR",
-        "text_yBGwGM",
-        "buttons_XYtDMf"
-      ],
-      "settings": {
-        "padding_top": 36,
-        "padding_bottom": 36,
-        "image": "shopify://shop_images/Striped_Umbrellas_Nice_1_2.jpg",
-        "image_overlay_opacity": 0,
-        "image_height": "medium",
-        "desktop_content_position": "middle-center",
-        "show_text_box": false,
-        "desktop_content_alignment": "center",
-        "color_scheme": "background-1",
-        "image_behavior": "none",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": true,
-        "show_text_below": true
-      }
-    },
     "featured_collection_aqPaVi": {
       "type": "featured-collection",
       "name": "t:sections.featured-collection.presets.name",
       "settings": {
-        "title": "Black & White Edit",
+        "title": "The Floral Edit",
         "heading_size": "h1",
-        "description": "<p>Forever classic. Black & white photography that never goes out of style.</p>",
+        "description": "<p>Discover March in bloom, where spring showers bring flowers. </p>",
         "show_description": false,
         "description_style": "body",
-        "collection": "black-white",
+        "collection": "florals",
         "products_to_show": 4,
         "columns_desktop": 4,
         "full_width": false,
@@ -433,6 +392,36 @@
         "enable_quick_add": false,
         "columns_mobile": "2",
         "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "two_column_callout_P66BUe": {
+      "type": "two-column-callout",
+      "blocks": {
+        "image_column_with_text_q7bmzk": {
+          "type": "image_column_with_text",
+          "settings": {
+            "eyebrow": "#GRAYMALIN",
+            "eyebrow_size": 14,
+            "header": "<p>Styled By You</p>",
+            "heading_size": 35,
+            "image": "shopify://shop_images/Group_8413.jpg",
+            "enable_video_looping": false,
+            "video_url": "",
+            "picture_alignment": false,
+            "body": "<p>Discover inspiration from our #graymalin community. We love seeing how you style your timeless pieces at home. From gallery walls to cozy corners, every space tells a story. Share your unique perspective and tag us for a chance to be featured. Your creativity might just inspire someone else’s next great moment.</p>",
+            "button_text": "SEE HERE",
+            "button_url": "https://graymalin.com/pages/gallery",
+            "cta_type": "button"
+          }
+        }
+      },
+      "block_order": [
+        "image_column_with_text_q7bmzk"
+      ],
+      "name": "Two Column Callout - UGC",
+      "settings": {
         "padding_top": 36,
         "padding_bottom": 36
       }
@@ -480,52 +469,71 @@
         "bg-color": ""
       }
     },
-    "two_column_callout_cR7NAC": {
-      "type": "two-column-callout",
+    "image_banner_Qxt988": {
+      "type": "image-banner",
       "blocks": {
-        "image_column_with_text_CXQTJw": {
-          "type": "image_column_with_text",
+        "heading_9PkWXR": {
+          "type": "heading",
           "settings": {
-            "eyebrow": "About",
-            "eyebrow_size": 14,
-            "header": "<p>Gray Malin</p>",
-            "heading_size": 35,
-            "image": "shopify://shop_images/gray-photo-snap.jpg",
-            "enable_video_looping": true,
-            "video": "shopify://files/videos/Gray 6 second video.mp4",
-            "video_url": "",
-            "picture_alignment": true,
-            "body": "<p>Gray Malin is a fine art photographer and New York Times bestselling author celebrated for his distinctive aerial compositions and joyful aesthetic. Traveling the globe to capture whimsical scenes of beauty, leisure, and adventure, Malin’s work transforms ordinary moments into extraordinary visual escapes. His photographs invite viewers to experience the world through a lens of optimism, sophistication, and wanderlust.</p><p><em>\"My passion is capturing the timeless magic of iconic destinations around the world for collectors to bring into their home. Every time someone sees my work, they should feel transported to a joyful escape.\" - Gray</em></p>",
-            "button_text": "Learn More",
-            "button_url": "shopify://pages/meet-the-brand",
-            "cta_type": "button"
+            "heading": "Jetset Rewards",
+            "heading_size": "h1"
+          }
+        },
+        "text_yBGwGM": {
+          "type": "text",
+          "settings": {
+            "text": "As a member, earn points towards exclusive rewards.",
+            "text_style": "body"
+          }
+        },
+        "buttons_XYtDMf": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Join Now",
+            "button_link_1": "shopify://pages/jetset-rewards",
+            "button_style_secondary_1": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
           }
         }
       },
       "block_order": [
-        "image_column_with_text_CXQTJw"
+        "heading_9PkWXR",
+        "text_yBGwGM",
+        "buttons_XYtDMf"
       ],
-      "name": "Two Column Callout - About Gray",
       "settings": {
         "padding_top": 36,
-        "padding_bottom": 36
+        "padding_bottom": 36,
+        "image": "shopify://shop_images/Grand-Saline-Beach_-St.-Barths_1.jpg",
+        "image_overlay_opacity": 0,
+        "image_height": "medium",
+        "desktop_content_position": "middle-center",
+        "show_text_box": false,
+        "desktop_content_alignment": "center",
+        "color_scheme": "background-1",
+        "image_behavior": "none",
+        "mobile_content_alignment": "center",
+        "stack_images_on_mobile": true,
+        "show_text_below": true
       }
     }
   },
   "order": [
-    "video_background_tyABRk",
     "carousel_wE7icV",
-    "callout_row_container_k68TJG",
-    "two_column_callout_7mAc48",
-    "callout_row_container_e6rM4q",
+    "carousel_xkw77t",
     "section_banner_Yj3hbt",
-    "two_column_callout_MiXUDf",
-    "callout_row_container_aa67m9",
-    "two_column_callout_P66BUe",
+    "callout_row_container_k68TJG",
+    "callout_row_container_e6rM4q",
+    "video_background_tyABRk",
+    "callout_row_container_pqJ8zd",
+    "callout_row_container_9TUNJn",
+    "two_column_callout_cR7NAC",
     "1733435607c7550bbb",
-    "image_banner_Qxt988",
     "featured_collection_aqPaVi",
+    "two_column_callout_P66BUe",
     "logo_bar_Md86Ca",
-    "two_column_callout_cR7NAC"
+    "image_banner_Qxt988"
   ]
 }

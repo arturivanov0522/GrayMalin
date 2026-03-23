@@ -9,13 +9,15 @@
     {% assign product_type_downcase = product.type | downcase %}
     {% if product_type_downcase == 'photography' %}
       <div class="breadcrumbs">
-        <div class="bread-item">
+        <div class="crumb">
           <a href="/collections/photography">Photography</a>
         </div>
         <span>|</span>
         {% if seriesName != blank %}
-          <div class="bread-item">
-            <a href="/collections/{{ seriesName[0] | handleize }}">{{ seriesName[0] }}</a>
+          <div class="crumb">
+            <a href="/collections/{{ seriesName[0] | replace: '&#8482;', '' | replace: '&#174;', '' | replace: '&trade;', '' | replace: '™', '' | replace: '&reg;', '' | replace: '®', '' | handleize }}">
+              {{- seriesName[0] -}}
+            </a>
           </div>
           <span>|</span>
         {% endif %}
@@ -25,11 +27,11 @@
       </div>
     {% elsif product_type_downcase == 'clothing' or product_type_downcase == 'apparel' %}
       <div class="breadcrumbs">
-        <div class="bread-item">
+        <div class="crumb">
           <a href="/collections/products">Products</a>
         </div>
         <span>|</span>
-        <div class="bread-item">
+        <div class="crumb">
           <a href="/collections/apparel-products">
             {%- if product_type_downcase == 'clothing' -%}
               Apparel
@@ -39,17 +41,17 @@
           </a>
         </div>
         <span>|</span>
-        <div class="bread-item">
+        <div class="crumb">
           {{ product.title | truncate: 55 }}
         </div>
       </div>
     {% elsif product_type_downcase == 'general' %}
       <div class="breadcrumbs">
-        <div class="bread-item">
+        <div class="crumb">
           <a href="/collections/products">Products</a>
         </div>
         <span>|</span>
-        <div class="bread-item">
+        <div class="crumb">
           {% assign collection_level_label = 'Home' %}
           {% assign collection_level_link = '/collections/products' %}
           {% if product.handle contains 'phone-case' %}
@@ -81,19 +83,19 @@
                               {%- if menu_item3.handle == prd_coll.handle -%}
                                   {%- if has_breadcrumbs == false -%}
                                       <div class="breadcrumbs">
-                                          <div class="bread-item">
+                                          <div class="crumb">
                                               <a href="{{ routes.root_url }}">Home</a>
                                           </div>
                                           <span>|</span>
-                                          <div class="bread-item">
+                                          <div class="crumb">
                                               <a href="{{ menu_item1.url }}">{{ menu_item1.title }}</a>
                                           </div>
                                           <span>|</span>
-                                          <div class="bread-item">
+                                          <div class="crumb">
                                               <a href="{{ menu_item2.url }}">{{ menu_item2.title }}</a>
                                           </div>
                                           <span>|</span>
-                                          <div class="bread-item">
+                                          <div class="crumb">
                                               <a href="{{ menu_item3.url }}">{{ menu_item3.title }}</a>
                                           </div>
                                           <span>|</span>
@@ -119,15 +121,15 @@
                           {%- if menu_item2.handle == prd_coll.handle -%}
                               {%- if has_breadcrumbs == false -%}
                                   <div class="breadcrumbs">
-                                      <div class="bread-item">
+                                      <div class="crumb">
                                           <a href="{{ routes.root_url }}">Home</a>
                                       </div>
                                       <span>|</span>
-                                      <div class="bread-item">
+                                      <div class="crumb">
                                           <a href="{{ menu_item1.url }}">{{ menu_item1.title }}</a>
                                       </div>
                                       <span>|</span>
-                                      <div class="bread-item">
+                                      <div class="crumb">
                                           <a href="{{ menu_item2.url }}">{{ menu_item2.title }}</a>
                                       </div>
                                       <span>|</span>
@@ -150,11 +152,11 @@
                   {%- if menu_item1.handle == prd_coll.handle -%}
                       {%- if has_breadcrumbs == false -%}
                           <div class="breadcrumbs">
-                              <div class="bread-item">
+                              <div class="crumb">
                                   <a href="{{ routes.root_url }}">Home</a>
                               </div>
                               <span>|</span>
-                              <div class="bread-item">
+                              <div class="crumb">
                                   <a href="{{ menu_item1.url }}">{{ menu_item1.title }}</a>
                               </div>
                               <span>|</span>
@@ -171,16 +173,16 @@
 
       {%- if has_breadcrumbs == false -%}
           <div class="breadcrumbs">
-              <div class="bread-item">
+              <div class="crumb">
                   <a href="{{ routes.root_url }}">Home</a>
               </div>
               <span>|</span>
               {%- if collection -%}
-                  <div class="bread-item">
+                  <div class="crumb">
                       <a href="{{ collection.url }}">{{ collection.title }}</a>
                   </div>
               {%- else -%}
-                  <div class="bread-item">
+                  <div class="crumb">
                       <a href="{{ routes.all_products_collection_url }}">Products</a>
                   </div>
               {%- endif -%}
@@ -204,19 +206,19 @@
               {%- if menu_item3.handle == collection.handle -%}
                 {%- if has_breadcrumbs == false -%}
                   <div class="breadcrumbs">
-                    <div class="bread-item">
+                    <div class="crumb">
                       <a href="{{ routes.root_url }}">Home</a>
                     </div>
                     <span>|</span>
-                    <div class="bread-item">
+                    <div class="crumb">
                       <a href="{{ menu_item1.url }}">{{ menu_item1.title }}</a>
                     </div>
                     <span>|</span>
-                    <div class="bread-item">
+                    <div class="crumb">
                       <a href="{{ menu_item2.url }}">{{ menu_item2.title }}</a>
                     </div>
                     <span>|</span>
-                    <div class="bread-item">
+                    <div class="crumb">
                       <a>
                         {%- if collection.handle == 'all' -%}
                           Products
@@ -242,15 +244,15 @@
             {%- if menu_item2.handle == collection.handle -%}
               {%- if has_breadcrumbs == false -%}
                 <div class="breadcrumbs">
-                  <div class="bread-item">
+                  <div class="crumb">
                     <a href="{{ routes.root_url }}">Home</a>
                   </div>
                   <span>|</span>
-                  <div class="bread-item">
+                  <div class="crumb">
                     <a href="{{ menu_item1.url }}">{{ menu_item1.title }}</a>
                   </div>
                   <span>|</span>
-                  <div class="bread-item">
+                  <div class="crumb">
                     <a>
                       {%- if collection.handle == 'all' -%}
                         Products
@@ -270,11 +272,11 @@
 
     {%- if has_breadcrumbs == false -%}
       <div class="breadcrumbs">
-        <div class="bread-item">
+        <div class="crumb">
           <a href="{{ routes.root_url }}">Home</a>
         </div>
         <span>|</span>
-        <div class="bread-item">
+        <div class="crumb">
           <a>
             {%- if collection.handle == 'all' -%}
               Products
@@ -289,11 +291,11 @@
 
   {%- when 'page' -%}
     <div class="breadcrumbs">
-      <div class="bread-item">
+      <div class="crumb">
         <a href="{{ routes.root_url }}">Home</a>
       </div>
       <span>|</span>
-      <div class="bread-item">
+      <div class="crumb">
         <a>{{- page.title -}}</a>
       </div>
     </div>

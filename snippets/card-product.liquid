@@ -293,9 +293,6 @@
           {%- when 'diptych' -%}
             {%- assign iterator = 1 -%}
             {%- for card_image in card_product.images -%}
-              {%- if card_image.alt contains '(hidden)' -%}
-                {%- continue -%}
-              {%- endif -%}
               {%- if iterator <= 2 -%}
                 <div class="card__media main_product_card_media{% if image_shape and image_shape != 'default' %} shape--{{ image_shape }} color-{{ settings.card_color_scheme }} gradient{% endif %}">
                   <div class="{% if is_framing %}frame{% else %}no__frame{% endif %} frame-style--pa {{ card_default_frame_color_class }}">
@@ -349,9 +346,6 @@
           {%- when 'triptych' -%}
             {%- assign iterator = 1 -%}
             {%- for card_image in card_product.images -%}
-              {%- if card_image.alt contains '(hidden)' -%}
-                {%- continue -%}
-              {%- endif -%}
               {%- if iterator <= 3 -%}
                 <div class="card__media main_product_card_media{% if image_shape and image_shape != 'default' %} shape--{{ image_shape }} color-{{ settings.card_color_scheme }} gradient{% endif %}">
                   <div class="{% if is_framing %}frame{% else %}no__frame{% endif %} frame-style--pa {{ card_default_frame_color_class }}">
