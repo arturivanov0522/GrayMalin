@@ -305,7 +305,6 @@
       width: 38%;
     }
 
-
     .in-room-hero__featured-print.size-collector {
       width: 42%;
     }
@@ -478,8 +477,8 @@
                 }}
               </div>
               <div class="print--signature" aria-hidden="true">
-                  <img src="{{ 'gray-malin-signature.svg' | asset_url }}" alt="" loading="lazy" width="140" height="45">
-                </div>
+                <img src="{{ 'gray-malin-signature.svg' | asset_url }}" alt="" loading="lazy" width="140" height="45">
+              </div>
             </div>
           </div>
         </div>
@@ -575,11 +574,23 @@
         if (normalizedValue.includes('collector') || normalizedValue.includes('60" x 90')) return 7;
         if (normalizedValue.includes('oversized') || normalizedValue.includes('36" x 54')) return 5;
         if (normalizedValue.includes('x-large') || normalizedValue.includes('30" x 45')) return 4;
-        if (normalizedValue.includes('large') || normalizedValue.includes('32" x 48') || normalizedValue.includes('24" x 36'))
+        if (
+          normalizedValue.includes('large') ||
+          normalizedValue.includes('32" x 48') ||
+          normalizedValue.includes('24" x 36')
+        )
           return 3;
-        if (normalizedValue.includes('medium') || normalizedValue.includes('20" x 30') || normalizedValue.includes('18" x 27'))
+        if (
+          normalizedValue.includes('medium') ||
+          normalizedValue.includes('20" x 30') ||
+          normalizedValue.includes('18" x 27')
+        )
           return 2;
-        if (normalizedValue.includes('small') || normalizedValue.includes('13" x 19.5') || normalizedValue.includes('11.5" x 17'))
+        if (
+          normalizedValue.includes('small') ||
+          normalizedValue.includes('13" x 19.5') ||
+          normalizedValue.includes('11.5" x 17')
+        )
           return 1;
         if (normalizedValue.includes('mini') || normalizedValue.includes('10" x 13.5')) return 0;
 
