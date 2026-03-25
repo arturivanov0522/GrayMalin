@@ -100,7 +100,7 @@
 
     .in-room-hero__featured-print {
       position: absolute;
-      top: 36%;
+      bottom: 29%;
       left: 50%;
       transform: translate(-50%, -50%);
       z-index: 2;
@@ -306,7 +306,7 @@
     }
 
     .in-room-hero__featured-print.size-collector {
-      width: 42%;
+      width: 24%;
     }
 
     .in-room-hero__floater-image {
@@ -828,26 +828,6 @@
           handleOptionInteraction(event);
         }
       });
-
-      // Dynamic Height adjustment
-      function adjustHeight() {
-        const header = document.querySelector('.custom-header');
-        const announcementBar = document.querySelector('#shopify-section-announcement-bar');
-
-        let totalHeaderHeight = 0;
-        if (header) totalHeaderHeight += header.offsetHeight;
-        if (announcementBar) totalHeaderHeight += announcementBar.offsetHeight;
-
-        // Use 70px as minimum fallback if header not found
-        const finalHeight = totalHeaderHeight > 0 ? totalHeaderHeight : 70;
-
-        heroContainer.style.height = `calc(100vh - ${finalHeight}px)`;
-      }
-
-      window.addEventListener('resize', adjustHeight);
-      // Run on load and slightly delayed to ensure elements are rendered
-      adjustHeight();
-      setTimeout(adjustHeight, 500);
     });
   </script>
 {%- endif -%}
