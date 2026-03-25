@@ -1563,10 +1563,6 @@ html {
 
 .slide-wall-preview,
 .size-guide-image {
-  /* background-image: url('bench-v1.webp'); */
-  background-image: url("Couch_new.jpg");
-  /* background-image: url('Couch_new_cropped.jpg'); */
-  /* background-image: url("Couch.jpg"); */
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center bottom;
@@ -1582,18 +1578,14 @@ html {
   top: 8px;
 }
 
-.main-product-gallery .slide-wall-preview {
-  background-size: contain;
-}
-
 .main-product-gallery .slide-wall-preview .card__inner,
 .main-thubnails .slide-wall-preview .card__inner {
   position: absolute;
   width: 50%;
   /* height: 100%; */
   aspect-ratio: unset;
-  top: 32%;
-  transform: translate(-50%, -50%);
+  bottom: 40%;
+  transform: translateX(-50%);
   left: 50%;
 }
 
@@ -1605,6 +1597,19 @@ html {
 /* .cb-product-card.vertical-type-diptych .main-product-gallery .card__media .media img {
   height:80%;
 } */
+
+.slide-wall-preview[data-frame-size="size-mini"] .card__inner,
+.slide-wall-preview[data-frame-size="size-small"] .card__inner,
+.slide-wall-preview[data-frame-size="size-medium"] .card__inner,
+.slide-wall-preview[data-frame-size="size-large"] .card__inner {
+  bottom: 52% !important;
+}
+
+.slide-wall-preview[data-frame-size="size-x-large"] .card__inner,
+.slide-wall-preview[data-frame-size="size-oversized"] .card__inner,
+.slide-wall-preview[data-frame-size="size-collector"] .card__inner {
+  bottom: 45% !important;
+}
 
 .main-product-gallery .slide-wall-preview[data-frame-size="size-oversized"] .card__inner {
   width: 61%;
@@ -1651,27 +1656,27 @@ html {
 }
 
 .horizontal-type-default .main-product-gallery .slide-wall-preview .card__inner {
-  transform: translate(-50%, -39%);
+  transform: translateX(-50%);
 }
 
 .horizontal-type-default .main-product-gallery .slide-wall-preview[data-frame-size="size-oversized"] .card__inner {
-  width: 44%;
+  width: 34%;
 }
 
 .horizontal-type-default .main-product-gallery .slide-wall-preview[data-frame-size="size-collector"] .card__inner {
-  width: 48%;
+  width: 38%;
 }
 
 .horizontal-type-default .main-product-gallery .slide-wall-preview[data-frame-size="size-x-large"] .card__inner {
-  width: 40.5%;
+  width: 30.5%;
 }
 
 .horizontal-type-default .main-product-gallery .slide-wall-preview[data-frame-size="size-large"] .card__inner {
-  width: 33%;
+  width: 25%;
 }
 
 .horizontal-type-default .main-product-gallery .slide-wall-preview[data-frame-size="size-medium"] .card__inner {
-  width: 25%;
+  width: 20%;
 }
 
 .horizontal-type-default .main-product-gallery .slide-wall-preview[data-frame-size="size-small"] .card__inner {
@@ -1680,7 +1685,7 @@ html {
 
 .vertical-type-diptych .main-product-gallery .slide-wall-preview .card__inner,
 .vertical-type-default .main-product-gallery .slide-wall-preview .card__inner {
-  transform: translate(-50%, -50%);
+  transform: translateX(-50%);
 }
 
 .vertical-type-default .main-product-gallery .slide-wall-preview[data-frame-size="size-oversized"] .card__inner {
@@ -1733,7 +1738,7 @@ html {
 
 .vertical-type-diptych .main-product-gallery .slide-wall-preview .card__inner,
 .vertical-type-default .main-product-gallery .slide-wall-preview .card__inner {
-  transform: translate(-50%, -50%);
+  transform: translateX(-50%);
 }
 
 .vertical-type-diptych .main-product-gallery .slide-wall-preview[data-frame-size="size-oversized"] .card__inner {
@@ -11284,8 +11289,8 @@ div.related-products-list-arrow-next::after {
 
 .product-images-zoom-slider .slide-wall-preview .card__inner.color-background-1 {
   width: 25%;
-  top: 32%;
-  transform: translate(-50%, -50%);
+  bottom: 40%;
+  transform: translateX(-50%);
   left: 50%;
   aspect-ratio: 3 / 2;
 }
@@ -11345,8 +11350,8 @@ div.related-products-list-arrow-next::after {
 
 .product-images-zoom-slider .gallery-thumbs .slide-wall-preview .card__inner.color-background-1 {
   width: 40%;
-  top: 32%;
-  transform: translate(-50%, -50%);
+  bottom: 40%;
+  transform: translateX(-50%);
   left: 50%;
   position: absolute;
   gap: 4px;
@@ -12325,7 +12330,6 @@ h1.slideshow__text .banner__text {
   position: relative;
   padding: var(--gm-print-border-pad, calc(var(--frame-unit) * 10));
 }
-
 
 .card__media:is(.main_product_card_media, .wall_table_preview) .print--edge .media {
   height: 100%;

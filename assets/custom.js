@@ -375,8 +375,6 @@
         if (url) {
           $el.css({
             "background-image": 'url("' + url + '")',
-            "background-size": "cover",
-            "background-position": "center",
           });
         }
       });
@@ -478,7 +476,7 @@
           .find(
             ".option-framing input:checked, " +
               'input[type="radio"][name="Framing"]:checked, ' +
-              'input[type="radio"][name="Frame Color"]:checked'
+              'input[type="radio"][name="Frame Color"]:checked',
           )
           .first();
         const $frameStyleInput = $drawer.find(".option-frame-style input:checked").first();
@@ -495,7 +493,7 @@
         $drawer
           .find(
             ".drawer__upsell-main-content .card__media.main_product_card_media .frame, " +
-              ".drawer__upsell-main-content .card__media.wall_table_preview .frame"
+              ".drawer__upsell-main-content .card__media.wall_table_preview .frame",
           )
           .each(function () {
             let toRemove = [];
@@ -527,7 +525,7 @@
           updateMainProductCardFrameClasses();
           updateDrawerUpsellFrameClasses();
         }, 50);
-      }
+      },
     );
 
     if (typeof subscribe !== "undefined" && typeof PUB_SUB_EVENTS !== "undefined") {
