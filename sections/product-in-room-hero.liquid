@@ -298,11 +298,13 @@
     }
 
     .in-room-hero__featured-print.size-x-large {
-      width: 34%;
+      width: 19%;
+      bottom: 33%;
     }
 
     .in-room-hero__featured-print.size-oversized {
-      width: 38%;
+      width: 22%;
+      bottom: 33%;
     }
 
     .in-room-hero__featured-print.size-collector {
@@ -439,6 +441,7 @@
             | image_url: width: 3000
             | image_tag:
               loading: 'eager',
+              preload: true,
               class: 'in-room-hero__image',
               sizes: '100vw',
               widths: '375, 550, 750, 1100, 1500, 1780, 2000, 3000',
@@ -455,6 +458,8 @@
             image
             | image_url: width: 1500
             | image_tag:
+              loading: 'eager',
+              preload: true,
               class: 'in-room-hero__image',
               sizes: '100vw',
               widths: '375, 550, 750, 1100, 1500',
