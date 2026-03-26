@@ -355,13 +355,13 @@
             assign size_value = '55" x 79" (x3)'
             assign size_value_print = '48" x 72" (x3)'
           when '60" x 90"', 'Collector'
-            assign size_value = '71" x 50"'
+            assign size_value = '50" x 71"'
             assign size_value_print = '50" x 71"'
           when '60" x 90" (x2)', 'Collector (x2)'
-            assign size_value = '71" x 50" (x2)'
+            assign size_value = '50" x 71" (x2)'
             assign size_value_print = '50" x 71" (x2)'
           when '60" x 90" (x3)', 'Collector (x3)'
-            assign size_value = '71" x 50" (x3)'
+            assign size_value = '50" x 71" (x3)'
             assign size_value_print = '50" x 71" (x3)'
         endcase
 
@@ -597,89 +597,94 @@
           endunless
         endunless
       -%}
-      <div class="input-label-wrap" {% if value contains 'Mini' %}style="order: 99;"{% endif %}>
-      <input
-        data-frame-size="{{ size_class }}"
-        type="radio"
-        id="cart-drawer-{{ option.position }}-{{ forloop.index0 }}"
-        name="{{ option.name }}-cart-drawer"
-        value="{{ value | escape }}"
-        form="{{ product_form_id }}"
-        {% if option.selected_value == value %}
-          checked
-        {% endif %}
-        {% if option_disabled %}
-          class="disabled"
+      <div
+        class="input-label-wrap"
+        {% if value contains 'Mini' %}
+          style="order: 99;"
         {% endif %}
       >
-      <label
-        for="cart-drawer-{{ option.position }}-{{ forloop.index0 }}"
-        class="frame-option"
-        id="size-{{ size_title | handleize }}-trigger"
-      >
-        <div class="first-row">
-          <div class="option-name">
-            <div class="name">
-              {{ size_title | capitalize }}
+        <input
+          data-frame-size="{{ size_class }}"
+          type="radio"
+          id="cart-drawer-{{ option.position }}-{{ forloop.index0 }}"
+          name="{{ option.name }}-cart-drawer"
+          value="{{ value | escape }}"
+          form="{{ product_form_id }}"
+          {% if option.selected_value == value %}
+            checked
+          {% endif %}
+          {% if option_disabled %}
+            class="disabled"
+          {% endif %}
+        >
+        <label
+          for="cart-drawer-{{ option.position }}-{{ forloop.index0 }}"
+          class="frame-option"
+          id="size-{{ size_title | handleize }}-trigger"
+        >
+          <div class="first-row">
+            <div class="option-name">
+              <div class="name">
+                {{ size_title | capitalize }}
+              </div>
             </div>
-          </div>
-          <div class="value">
-            <span
-              class="framed-size"
-              style="display:{% if current_variant.option1 == 'No Frame' %}none{% else %}inline{% endif %};"
-            >
-              {{- size_value -}}
-            </span>
-            <span
-              class="print-size"
-              style="display:{% if current_variant.option1 == 'No Frame' %}inline{% else %}none{% endif %};"
-            >
-              {{- size_value_print -}}
-            </span>
-          </div>
-          <div class="option-price">
-            {% unless current_variant_current_option == false %}
-              {% unless glare_variant == false %}
-                <div style="display:flex;flex-direction:column;align-items:flex-end;">
-                  {% if glare_variant.compare_at_price and glare_variant.compare_at_price > glare_variant.price -%}
-                    <s style="margin-bottom:10px;display:inline-block;">
-                      {{- glare_variant.compare_at_price | money_without_trailing_zeros -}}
-                    </s>
-                  {%- endif %}
-                  <span class="{% if glare_variant.compare_at_price and glare_variant.compare_at_price > glare_variant.price %}orange{% endif %}">
-                    {{- glare_variant.price | money -}}
-                  </span>
-                </div>
-              {% else %}
-                {{ current_variant_current_option.price | money }}
-              {% endunless %}
-            {% endunless %}
-          </div>
-        </div>
-        {% if print_only_variant and print_only_variant.metafields.editions.editionCount %}
-          <div class="second-row">
-            <div class="edition">
-              {% if print_only_variant.metafields.editions.editionCount %}
-                {% if print_only_variant.metafields.editions.editionType == 'Second' %}
-                  <span>Second Edition</span>
+            <div class="value">
+              <span
+                class="framed-size"
+                style="display:{% if current_variant.option1 == 'No Frame' %}none{% else %}inline{% endif %};"
+              >
+                {{- size_value -}}
+              </span>
+              <span
+                class="print-size"
+                style="display:{% if current_variant.option1 == 'No Frame' %}inline{% else %}none{% endif %};"
+              >
+                {{- size_value_print -}}
+              </span>
+            </div>
+            <div class="option-price">
+              {% unless current_variant_current_option == false %}
+                {% unless glare_variant == false %}
+                  <div style="display:flex;flex-direction:column;align-items:flex-end;">
+                    {% if glare_variant.compare_at_price and glare_variant.compare_at_price > glare_variant.price -%}
+                      <s style="margin-bottom:10px;display:inline-block;">
+                        {{- glare_variant.compare_at_price | money_without_trailing_zeros -}}
+                      </s>
+                    {%- endif %}
+                    <span class="{% if glare_variant.compare_at_price and glare_variant.compare_at_price > glare_variant.price %}orange{% endif %}">
+                      {{- glare_variant.price | money -}}
+                    </span>
+                  </div>
                 {% else %}
-                  {% render 'icon-star' %}
-
-                  <span>First Edition of </span><span>{{ print_only_variant.metafields.editions.editionCount }}</span>
-                {% endif %}
-
-              {% else %}
-                {% if print_only_variant.metafields.editions.editionType
-                  and print_only_variant.metafields.editions.editionType == 'Second'
-                %}
-                  <span>Second Edition</span>
-                {% endif %}
-              {% endif %}
+                  {{ current_variant_current_option.price | money }}
+                {% endunless %}
+              {% endunless %}
             </div>
           </div>
-        {% endif %}
-        <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
-      </label>
+          {% if print_only_variant and print_only_variant.metafields.editions.editionCount %}
+            <div class="second-row">
+              <div class="edition">
+                {% if print_only_variant.metafields.editions.editionCount %}
+                  {% if print_only_variant.metafields.editions.editionType == 'Second' %}
+                    <span>Second Edition</span>
+                  {% else %}
+                    {% render 'icon-star' %}
+
+                    <span>First Edition of </span><span>{{ print_only_variant.metafields.editions.editionCount }}</span>
+                  {% endif %}
+
+                {% else %}
+                  {% if print_only_variant.metafields.editions.editionType
+                    and print_only_variant.metafields.editions.editionType == 'Second'
+                  %}
+                    <span>Second Edition</span>
+                  {% endif %}
+                {% endif %}
+              </div>
+            </div>
+          {% endif %}
+          <span class="visually-hidden">{{ 'products.product.variant_sold_out_or_unavailable' | t }}</span>
+        </label>
       </div>
     {% elsif option_downcased == 'framing' or option_downcased == 'frame color' %}
       {%- assign is_anti_glare = false -%}
