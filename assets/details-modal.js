@@ -49,11 +49,15 @@ class DetailsModal extends HTMLElement {
     event.target.closest('details').setAttribute('open', true);
     document.body.addEventListener('click', this.onBodyClickEvent);
     document.body.classList.add('overflow-hidden');            
+    const focusContainer =
+      this.detailsContainer.querySelector('[tabindex="-1"]') || this.detailsContainer;
+    const focusTarget =
+      this.detailsContainer.querySelector('input[type="search"], input[type="text"], input:not([type="hidden"])');
 
-    trapFocus(
-      this.detailsContainer.querySelector('[tabindex="-1"]'),
-      this.detailsContainer.querySelector('input:not([type="hidden"])')
-    );
+    // Wait a frame so the browser has applied [open] + layout before focusing.
+    requestAnimationFrame(() => {
+      trapFocus(focusContainer, focusTarget || focusContainer);
+    });
   }
 
   close(focusToggle = true) {
