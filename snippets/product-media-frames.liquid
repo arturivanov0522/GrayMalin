@@ -478,35 +478,42 @@
               assign inroom_metaobject = product.metafields.custom.inroom_images.value | default: shop.metaobjects.product_inroom_images.default
               assign inroom_desktop_urls = ''
               assign inroom_mobile_urls = ''
-              if inroom_metaobject != blank and inroom_metaobject.desktop_images.value and inroom_metaobject.mobile_images.value
-                assign desktop_arr = inroom_metaobject.desktop_images.value
-                assign mobile_arr = inroom_metaobject.mobile_images.value
-                for img in desktop_arr limit: 2
-                  if img
-                    assign url = img | image_url: width: 2000
-                    if forloop.first
-                      assign inroom_desktop_urls = url
-                    else
-                      assign inroom_desktop_urls = inroom_desktop_urls | append: '|||' | append: url
+              if inroom_metaobject != blank
+                if inroom_metaobject.desktop_images.value
+                  assign desktop_arr = inroom_metaobject.desktop_images.value
+                  for img in desktop_arr limit: 2
+                    if img
+                      assign url = img | image_url: width: 2000
+                      if forloop.first
+                        assign inroom_desktop_urls = url
+                      else
+                        assign inroom_desktop_urls = inroom_desktop_urls | append: '|||' | append: url
+                      endif
                     endif
-                  endif
-                endfor
-                for img in mobile_arr limit: 2
-                  if img
-                    assign url = img | image_url: width: 1500
-                    if forloop.first
-                      assign inroom_mobile_urls = url
-                    else
-                      assign inroom_mobile_urls = inroom_mobile_urls | append: '|||' | append: url
+                  endfor
+                endif
+                if inroom_metaobject.mobile_images.value
+                  assign mobile_arr = inroom_metaobject.mobile_images.value
+                  for img in mobile_arr limit: 2
+                    if img
+                      assign url = img | image_url: width: 1500
+                      if forloop.first
+                        assign inroom_mobile_urls = url
+                      else
+                        assign inroom_mobile_urls = inroom_mobile_urls | append: '|||' | append: url
+                      endif
                     endif
-                  endif
-                endfor
+                  endfor
+                endif
               endif
             -%}
             <div
               class="slide-wall-preview {{ main_view_type }} card card--standard card--media"
               {% if inroom_desktop_urls != blank %}
                 data-inroom-desktop="{{ inroom_desktop_urls }}"
+              {% endif %}
+              {% if inroom_mobile_urls != blank %}
+                data-inroom-mobile="{{ inroom_mobile_urls }}"
               {% endif %}
             >
               <div class="card card--standard card--media">
@@ -915,6 +922,9 @@
                 class="slide-wall-preview {{ main_view_type }}"
                 {% if inroom_desktop_urls != blank %}
                   data-inroom-desktop="{{ inroom_desktop_urls }}"
+                {% endif %}
+                {% if inroom_mobile_urls != blank %}
+                  data-inroom-mobile="{{ inroom_mobile_urls }}"
                 {% endif %}
               >
                 <div class="wall-images">

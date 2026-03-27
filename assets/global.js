@@ -2345,6 +2345,13 @@ class VariantSelects extends HTMLElement {
     ];
 
     const applyToTarget = (target) => {
+      if (
+        target.classList?.contains("in-room-hero__featured-print") &&
+        target.dataset.heroVisualLock === "true"
+      ) {
+        return;
+      }
+
       const frameEl = target.querySelector(".frame");
       if (frameEl) {
         frameEl.classList.toggle("frame-style--sb", isShadowBox);
