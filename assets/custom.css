@@ -804,8 +804,13 @@
   padding: 5px;
 }
 
+
 .product-frame .cb-product-card .card .card__inner {
   aspect-ratio: 3 / 2;
+}
+
+.product-frame .cb-product-card .slide-wall-preview.card .card__inner {
+  aspect-ratio: auto;
 }
 
 .product-frame .cb-product-card .main-view .card .card__inner {
@@ -1621,21 +1626,7 @@ html {
 .slide-wall-preview.vertical[data-frame-size="size-x-large"] .card__inner,
 .slide-wall-preview.vertical[data-frame-size="size-oversized"] .card__inner,
 .slide-wall-preview.vertical[data-frame-size="size-collector"] .card__inner {
-  bottom: 38% !important;
-}
-
-
-.slide-wall-preview.triptych[data-frame-size="size-mini"] .card__inner,
-.slide-wall-preview.triptych[data-frame-size="size-small"] .card__inner,
-.slide-wall-preview.triptych[data-frame-size="size-medium"] .card__inner,
-.slide-wall-preview.triptych[data-frame-size="size-large"] .card__inner {
-  bottom: 46% !important;
-}
-
-.slide-wall-preview.triptych[data-frame-size="size-x-large"] .card__inner,
-.slide-wall-preview.triptych[data-frame-size="size-oversized"] .card__inner,
-.slide-wall-preview.triptych[data-frame-size="size-collector"] .card__inner {
-  bottom: 26% !important;
+  bottom: 45% !important;
 }
 
 .main-product-gallery .slide-wall-preview[data-frame-size="size-oversized"] .card__inner {
@@ -1712,31 +1703,31 @@ html {
 
 .vertical-type-diptych .main-product-gallery .slide-wall-preview .card__inner,
 .vertical-type-default .main-product-gallery .slide-wall-preview .card__inner {
-  transform: translateX(-50%);
+  transform: translate(-50%, 0);
 }
 
 .vertical-type-default .main-product-gallery .slide-wall-preview[data-frame-size="size-oversized"] .card__inner {
-  width: 61%;
+  width: 40%;
 }
 
 .vertical-type-default .main-product-gallery .slide-wall-preview[data-frame-size="size-collector"] .card__inner {
-  width: 81%;
+  width: 45%;
 }
 
 .vertical-type-default .main-product-gallery .slide-wall-preview[data-frame-size="size-x-large"] .card__inner {
-  width: 51%;
+  width: 36%;
 }
 
 .vertical-type-default .main-product-gallery .slide-wall-preview[data-frame-size="size-large"] .card__inner {
-  width: 41%;
+  width: 33%;
 }
 
 .vertical-type-default .main-product-gallery .slide-wall-preview[data-frame-size="size-medium"] .card__inner {
-  width: 31%;
+  width: 29%;
 }
 
 .vertical-type-default .main-product-gallery .slide-wall-preview[data-frame-size="size-small"] .card__inner {
-  width: 18%;
+  width: 25%;
 }
 
 .vertical-type-default.private .main-product-gallery .slide-wall-preview[data-frame-size="size-oversized"] .card__inner {
@@ -1765,23 +1756,23 @@ html {
 
 .vertical-type-diptych .main-product-gallery .slide-wall-preview .card__inner,
 .vertical-type-default .main-product-gallery .slide-wall-preview .card__inner {
-  transform: translateX(-50%);
-}
-
-.vertical-type-diptych .main-product-gallery .slide-wall-preview[data-frame-size="size-oversized"] .card__inner {
-  width: 57%;
+  transform: translate(-50%, 0);
 }
 
 .vertical-type-diptych .main-product-gallery .slide-wall-preview[data-frame-size="size-collector"] .card__inner {
-  width: 77%;
+  width: 45%;
+}
+
+.vertical-type-diptych .main-product-gallery .slide-wall-preview[data-frame-size="size-oversized"] .card__inner {
+  width: 41%;
 }
 
 .vertical-type-diptych .main-product-gallery .slide-wall-preview[data-frame-size="size-x-large"] .card__inner {
-  width: 48%;
+  width: 38%;
 }
 
 .vertical-type-diptych .main-product-gallery .slide-wall-preview[data-frame-size="size-large"] .card__inner {
-  width: 39%;
+  width: 35%;
 }
 
 .vertical-type-diptych .main-product-gallery .slide-wall-preview[data-frame-size="size-medium"] .card__inner {
@@ -1793,23 +1784,23 @@ html {
 }
 
 .vertical-type-triptych .main-product-gallery .slide-wall-preview[data-frame-size="size-oversized"] .card__inner {
-  width: 86%;
+  width: 58%;
 }
 
 .vertical-type-triptych .main-product-gallery .slide-wall-preview[data-frame-size="size-collector"] .card__inner {
-  width: 100%;
+  width: 64%;
 }
 
 .vertical-type-triptych .main-product-gallery .slide-wall-preview[data-frame-size="size-x-large"] .card__inner {
-  width: 77%;
+  width: 54%;
 }
 
 .vertical-type-triptych .main-product-gallery .slide-wall-preview[data-frame-size="size-large"] .card__inner {
-  width: 63%;
+  width: 45%;
 }
 
 .vertical-type-triptych .main-product-gallery .slide-wall-preview[data-frame-size="size-medium"] .card__inner {
-  width: 49%;
+  width: 32%;
 }
 
 .vertical-type-triptych .main-product-gallery .slide-wall-preview[data-frame-size="size-small"] .card__inner {
