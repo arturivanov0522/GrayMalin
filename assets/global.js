@@ -2341,17 +2341,9 @@ class VariantSelects extends HTMLElement {
       ...scopeRoot.querySelectorAll(
         ".card__media.main_product_card_media, .card__media.wall_table_preview"
       ),
-      ...document.querySelectorAll(".in-room-hero__featured-print"),
     ];
 
     const applyToTarget = (target) => {
-      if (
-        target.classList?.contains("in-room-hero__featured-print") &&
-        target.dataset.heroVisualLock === "true"
-      ) {
-        return;
-      }
-
       const frameEl = target.querySelector(".frame");
       if (frameEl) {
         frameEl.classList.toggle("frame-style--sb", isShadowBox);
