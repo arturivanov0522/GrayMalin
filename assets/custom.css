@@ -810,6 +810,7 @@
 }
 
 .product-frame .cb-product-card .slide-wall-preview.diptych .card__inner,
+.product-frame .cb-product-card .slide-wall-preview.vertical .card__inner,
 .product-frame .cb-product-card .slide-wall-preview.triptych .card__inner {
   aspect-ratio: auto;
 }
@@ -1587,10 +1588,10 @@ html {
 .main-product-gallery .slide-wall-preview .card__inner,
 .main-thubnails .slide-wall-preview .card__inner {
   position: absolute;
-  width: 50%;
+  width: 36%;
   /* height: 100%; */
   aspect-ratio: unset;
-  bottom: 40%;
+  bottom: 50%;
   transform: translateX(-50%);
   left: 50%;
 }
