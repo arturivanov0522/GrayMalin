@@ -77,6 +77,40 @@
   if product.title contains 'Frame'
     assign framed = true
   endif
+
+  assign inroom_desktop_urls = ''
+  assign inroom_mobile_urls = ''
+  unless product.tags contains 'Product | Limited'
+    assign inroom_metaobject_cart = product.metafields.custom.inroom_images.value | default: shop.metaobjects.product_inroom_images.default
+    if inroom_metaobject_cart != blank
+      if inroom_metaobject_cart.desktop_images.value
+        assign desktop_arr_cart = inroom_metaobject_cart.desktop_images.value
+        for img in desktop_arr_cart limit: 2
+          if img
+            assign url = img | image_url: width: 2000
+            if forloop.first
+              assign inroom_desktop_urls = url
+            else
+              assign inroom_desktop_urls = inroom_desktop_urls | append: '|||' | append: url
+            endif
+          endif
+        endfor
+      endif
+      if inroom_metaobject_cart.mobile_images.value
+        assign mobile_arr_cart = inroom_metaobject_cart.mobile_images.value
+        for img in mobile_arr_cart limit: 2
+          if img
+            assign url = img | image_url: width: 1500
+            if forloop.first
+              assign inroom_mobile_urls = url
+            else
+              assign inroom_mobile_urls = inroom_mobile_urls | append: '|||' | append: url
+            endif
+          endif
+        endfor
+      endif
+    endif
+  endunless
 -%}
 
 <media-gallery
@@ -213,7 +247,15 @@
         </div>
         <!-- wall/table preview  slide -->
         {%- unless product.tags contains 'Product | Limited' -%}
-          <div class="slide-wall-preview {{ main_view_type }} card card--standard card--media">
+          <div
+            class="slide-wall-preview {{ main_view_type }} card card--standard card--media"
+            {% if inroom_desktop_urls != blank %}
+              data-inroom-desktop="{{ inroom_desktop_urls }}"
+            {% endif %}
+            {% if inroom_mobile_urls != blank %}
+              data-inroom-mobile="{{ inroom_mobile_urls }}"
+            {% endif %}
+          >
             <div class="card card--standard card--media">
               <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
                 {%- for image in product.images limit: limit -%}
@@ -412,7 +454,15 @@
           </div>
           <!-- wall/table preview  thumbnail -->
           {%- unless product.tags contains 'Product | Limited' -%}
-            <div class="slide-wall-preview {{ main_view_type }}">
+            <div
+              class="slide-wall-preview {{ main_view_type }}"
+              {% if inroom_desktop_urls != blank %}
+                data-inroom-desktop="{{ inroom_desktop_urls }}"
+              {% endif %}
+              {% if inroom_mobile_urls != blank %}
+                data-inroom-mobile="{{ inroom_mobile_urls }}"
+              {% endif %}
+            >
               <div class="wall-images">
                 <div class="card card--standard card--media">
                   <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">

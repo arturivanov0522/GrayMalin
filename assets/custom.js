@@ -349,6 +349,13 @@
     }
 
     // Product page: in-room background image for slide-wall-preview (from metaobject)
+    const slideWallPreviewSelector =
+      ".main-product-gallery .slide-wall-preview, " +
+      ".product-images-zoom-slider .slide-wall-preview, " +
+      ".main-thubnails .slide-wall-preview, " +
+      ".custom-cart-gallery .slide-wall-preview, " +
+      ".custom-cart-thumbnails .slide-wall-preview";
+
     function getInroomImageIndexFromFrameSize(frameSize) {
       if (!frameSize) return 0;
       const size = String(frameSize).toLowerCase();
@@ -358,7 +365,7 @@
     }
 
     function updateSlideWallPreviewInroomBackground() {
-      const $slidePreviews = $(".main-product-gallery .slide-wall-preview, .product-images-zoom-slider .slide-wall-preview");
+      const $slidePreviews = $(slideWallPreviewSelector);
       const $checked = $(
         ".product__info-wrapper .option-print-size input:checked, product-info .option-print-size input:checked",
       ).first();
@@ -399,7 +406,7 @@
     //Product page option frames size wall preview
     $(".option-print-size label").on("click", function () {
       const frameSize = $(".product__info-wrapper .option-print-size #" + $(this).attr("for")).data("frame-size");
-      $(".main-product-gallery .slide-wall-preview, .product-images-zoom-slider .slide-wall-preview").attr(
+      $(slideWallPreviewSelector).attr(
         "data-frame-size",
         frameSize,
       );
@@ -409,7 +416,7 @@
 
     if ($(".option-print-size input:checked").length > 0) {
       const frameSize = $(".product__info-wrapper .option-print-size input:checked").data("frame-size");
-      $(".main-product-gallery .slide-wall-preview, .product-images-zoom-slider .slide-wall-preview").attr(
+      $(slideWallPreviewSelector).attr(
         "data-frame-size",
         frameSize,
       );
@@ -541,7 +548,7 @@
             .first()
             .data("frame-size");
           if (frameSize) {
-            $(".main-product-gallery .slide-wall-preview, .product-images-zoom-slider .slide-wall-preview").attr(
+            $(slideWallPreviewSelector).attr(
               "data-frame-size",
               frameSize,
             );
