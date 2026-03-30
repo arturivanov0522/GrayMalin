@@ -12302,6 +12302,17 @@ h1.slideshow__text .banner__text {
   container-type: inline-size;
 }
 
+.card__media .frame {
+  box-shadow: 5px 5px 5px #ccc;
+}
+.in-room-hero__featured-panel .frame {
+  box-shadow: 7px 0px 7px #ccc;
+}
+
+.card__media:is(.wall_table_preview) .frame {
+  box-shadow: 2px 0 2px #ccc;
+}
+
 .card__media:is(.main_product_card_media, .wall_table_preview) .frame {
   --frame-unit: 0.35cqw;
   width: fit-content;
@@ -12311,11 +12322,6 @@ h1.slideshow__text .banner__text {
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
-  box-shadow: 7px 0px 7px #ccc;
-}
-
-.card__media:is(.wall_table_preview) .frame {
-  box-shadow: 2px 0 2px #ccc;
 }
 
 .product-grid-container .card__media:is(.main_product_card_media, .wall_table_preview) .frame.frame-color--frame {
@@ -12400,7 +12406,6 @@ h1.slideshow__text .banner__text {
 
 .card__media:is(.main_product_card_media, .wall_table_preview) .frame.frame-style--sb {
   padding: var(--gm-frame-pad, calc(var(--frame-unit) * 10.7));
-  box-shadow: 5px 5px 8px #ccc;
 }
 
 .card__media:is(.main_product_card_media, .wall_table_preview) .frame.frame-style--sb .mat--edge {
