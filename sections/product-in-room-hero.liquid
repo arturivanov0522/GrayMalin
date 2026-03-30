@@ -188,9 +188,7 @@
       background-position: center;
       background-repeat: no-repeat;
       background-size: cover;
-      {% comment %} box-shadow: 5px 5px 8px #ccc; {% endcomment %}
       transition: 0.1s all;
-      box-shadow: 10px -2px 9px #ccc;
     }
 
     .in-room-hero__featured-print .mat {
@@ -254,7 +252,7 @@
 
     .in-room-hero__featured-print .frame.frame-style--sb {
       padding: var(--gm-frame-pad, calc(var(--frame-unit) * 10.7));
-      box-shadow: 5px 5px 8px #ccc;
+      {% comment %} box-shadow: 5px 5px 8px #ccc; {% endcomment %}
     }
 
     .in-room-hero__featured-print .frame.frame-style--sb .mat {
@@ -549,9 +547,15 @@
                         | image_tag: loading: 'eager', sizes: '(min-width: 768px) 40vw, 80vw'
                       }}
                     </div>
-                    {% if rendered_panels >= inroom_panel_limit %} 
+                    {% if rendered_panels >= inroom_panel_limit %}
                       <div class="print--signature" aria-hidden="true">
-                        <img src="{{ 'gray-malin-signature.svg' | asset_url }}" alt="" loading="lazy" width="140" height="45">
+                        <img
+                          src="{{ 'gray-malin-signature.svg' | asset_url }}"
+                          alt=""
+                          loading="lazy"
+                          width="140"
+                          height="45"
+                        >
                       </div>
                     {% endif %}
                   </div>
@@ -769,9 +773,7 @@
         const normalized = str.replace(/×/g, 'x');
         const matches = normalized.match(/(\d+(?:\.\d+)?)/g);
         if (!matches) return null;
-        const nums = matches
-          .map((n) => Number(n))
-          .filter((n) => Number.isFinite(n) && n > 0);
+        const nums = matches.map((n) => Number(n)).filter((n) => Number.isFinite(n) && n > 0);
         if (!nums.length) return null;
         return Math.max(...nums);
       }
@@ -872,7 +874,9 @@
 
       const productJson = window.productJSON;
       const largestInRoomVariant = getLargestAvailablePrintSizeVariant(productJson) || null;
-      const largestInRoomSizeClass = largestInRoomVariant ? getFrameSizeClassFromVariant(largestInRoomVariant) : 'size-large';
+      const largestInRoomSizeClass = largestInRoomVariant
+        ? getFrameSizeClassFromVariant(largestInRoomVariant)
+        : 'size-large';
 
       function getPrintSizeOptionIndex() {
         if (!productJson?.options?.length) return -1;
