@@ -351,6 +351,11 @@
     order: 2;
   }
 
+  .banner--mobile-bottom:not(.banner--stacked) .banner__content.mobile_text_overlay {
+    position: absolute;
+    bottom: 0;
+  }
+
   .banner:not(.banner--mobile-bottom) .field__input,
   .banner--mobile-bottom:not(.banner--stacked) .banner__box.color-background-1 {
     background: transparent;

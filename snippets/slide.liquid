@@ -131,7 +131,7 @@
   </style>
 
   {%- unless has_static_text -%}
-    <div class="full-width slideshow__text-wrapper banner__content banner__content--{{ vertical_alignment | append: '-' | append: alignment }} banner--desktop-transparent{% if settings.animations_reveal_on_scroll and index == 1 %} scroll-trigger animate--slide-in{% endif %}">
+    <div class="full-width slideshow__text-wrapper banner__content banner__content--{{ vertical_alignment | append: '-' | append: alignment }} banner--desktop-transparent{% if settings.animations_reveal_on_scroll and index == 1 %} scroll-trigger animate--slide-in{% endif %}{% if mobile_text_overlay == true %} mobile_text_overlay{% endif %}">
       <div class="slideshow__text banner__box content-container content-container--full-width-mobile color-background-1 gradient slideshow__text--{{ alignment }} slideshow__text-mobile--alignment">
         {%- if eyebrow != blank -%}
           <div class="banner__text rte caption-heading " style="font-size: {{ eyebrow_size | divided_by: 10.0  }}rem">
