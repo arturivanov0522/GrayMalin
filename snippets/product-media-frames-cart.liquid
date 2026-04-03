@@ -81,7 +81,17 @@
   assign inroom_desktop_urls = ''
   assign inroom_mobile_urls = ''
   unless product.tags contains 'Product | Limited'
-    assign inroom_metaobject_cart = product.metafields.custom.inroom_images.value | default: shop.metaobjects.product_inroom_images.default
+    assign inroom_is_vertical_cart = false
+    if product.metafields['Photography Data'].Orientation == 'vertical'
+      assign inroom_is_vertical_cart = true
+    endif
+    if product.metafields.custom.inroom_images.value
+      assign inroom_metaobject_cart = product.metafields.custom.inroom_images.value
+    elsif inroom_is_vertical_cart
+      assign inroom_metaobject_cart = shop.metaobjects.product_inroom_images.default-vertical
+    else
+      assign inroom_metaobject_cart = shop.metaobjects.product_inroom_images.default
+    endif
     if inroom_metaobject_cart != blank
       if inroom_metaobject_cart.desktop_images.value
         assign desktop_arr_cart = inroom_metaobject_cart.desktop_images.value

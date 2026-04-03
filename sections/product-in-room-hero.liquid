@@ -1,8 +1,15 @@
 {%- liquid
-  assign inroom_metaobject = product.metafields.custom.inroom_images.value | default: shop.metaobjects.product_inroom_images.default
   assign is_vertical = false
   if product.metafields['Photography Data'].Orientation == 'vertical'
     assign is_vertical = true
+  endif
+
+  if product.metafields.custom.inroom_images.value
+    assign inroom_metaobject = product.metafields.custom.inroom_images.value
+  elsif is_vertical
+    assign inroom_metaobject = shop.metaobjects.product_inroom_images.default-vertical
+  else
+    assign inroom_metaobject = shop.metaobjects.product_inroom_images.default
   endif
 
   assign arrangement = 'default'
