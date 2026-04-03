@@ -475,7 +475,17 @@
           <!-- wall/table preview  slide -->
           {%- unless product.tags contains 'Product | Limited' -%}
             {%- liquid
-              assign inroom_metaobject = product.metafields.custom.inroom_images.value | default: shop.metaobjects.product_inroom_images.default
+              assign inroom_is_vertical = false
+              if product.metafields['Photography Data'].Orientation == 'vertical'
+                assign inroom_is_vertical = true
+              endif
+              if product.metafields.custom.inroom_images.value
+                assign inroom_metaobject = product.metafields.custom.inroom_images.value
+              elsif inroom_is_vertical
+                assign inroom_metaobject = shop.metaobjects.product_inroom_images.default-vertical
+              else
+                assign inroom_metaobject = shop.metaobjects.product_inroom_images.default
+              endif
               assign inroom_desktop_urls = ''
               assign inroom_mobile_urls = ''
               if inroom_metaobject != blank
