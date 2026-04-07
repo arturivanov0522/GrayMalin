@@ -187,6 +187,24 @@
           {%- endif -%}
         </div>
       </div>
+      <div class="product__info-wrapper mobile-flag-sale">
+        {%- if product.metafields.graymalin.pdp_announcement_bar
+          and section.settings.enable_pdp_announcement
+        -%}
+          <div class="flag-sale">
+            {{ product.metafields.graymalin.pdp_announcement_bar.value.text_content }}
+          </div>
+        {%- endif -%}
+
+        {%- if product.selected_or_first_available_variant.price
+            < product.selected_or_first_available_variant.compare_at_price
+          and section.settings.enable_pdp_announcement
+        -%}
+          {% unless product.metafields.graymalin.pdp_announcement_bar.value %}
+            <div class="flag-sale">ON SALE</div>
+          {% endunless %}
+        {%- endif -%}
+      </div>
 
       <div class="grid__item product__media-wrapper {% if section.settings.media_position == 'right' %} medium-hide large-up-hide{% endif %}">
         {% render 'product-media-frames',
