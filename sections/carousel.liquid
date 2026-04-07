@@ -5,7 +5,7 @@
 <div
   class="{{ ss.custom_class }}"
   {% if ss.hide_variant and request.design_mode == false %}
-    style="display: none;"
+    style="display: none !important;"
   {% endif -%}
   {% if ss.hide_variant and request.design_mode %}
     style="opacity: 0.5; border: 2px dashed #ff0000;" title="A/B Test Variant (Hidden to users)"
