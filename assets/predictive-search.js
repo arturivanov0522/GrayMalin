@@ -180,7 +180,17 @@ class PredictiveSearch extends SearchForm {
       return;
     }
 
-    fetch(`${routes.predictive_search_url}?q=${encodeURIComponent(searchTerm)}&section_id=predictive-search`, {
+    const searchParams = new URLSearchParams({
+      q: searchTerm,
+      section_id: 'predictive-search',
+      'resources[type]': 'product,collection,page,article,query',
+      'resources[options][unavailable_products]': 'last',
+      'resources[options][prefix]': 'last',
+      // Include product tags so tag-only queries (e.g. "coucou") can return products
+      'resources[options][fields]': 'title,tag,product_type,variants.title,vendor',
+    });
+
+    fetch(`${routes.predictive_search_url}?${searchParams.toString()}`, {
       signal: this.abortController.signal,
     })
       .then((response) => {
@@ -230,7 +240,19 @@ class PredictiveSearch extends SearchForm {
   }
 
   renderSearchResults(resultsMarkup) {
-    this.predictiveSearchResults.innerHTML = resultsMarkup;
+    const fragment = document.createElement('div');
+    fragment.innerHTML = resultsMarkup;
+    const resultsRoot = fragment.querySelector('#predictive-search-results');
+    const hasResultGroups = fragment.querySelector('#predictive-search-results-groups-wrapper');
+    const emptyMessage = this.getAttribute('data-empty-message');
+    if (resultsRoot && !hasResultGroups && emptyMessage) {
+      const emptyEl = document.createElement('p');
+      emptyEl.className = 'predictive-search__empty-message';
+      emptyEl.setAttribute('role', 'status');
+      emptyEl.textContent = emptyMessage;
+      resultsRoot.insertBefore(emptyEl, resultsRoot.firstChild);
+    }
+    this.predictiveSearchResults.innerHTML = fragment.innerHTML;
     this.setAttribute('results', true);
 
     this.setLiveRegionResults();

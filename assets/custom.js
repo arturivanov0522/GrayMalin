@@ -1,5 +1,18 @@
 (function ($) {
   $(document).ready(function () {
+    // Utility: Watch for hidden Shopify sections (e.g. from A/B testing CSS) and remove ghost margins
+    const sectionObserver = new ResizeObserver((entries) => {
+      entries.forEach((entry) => {
+        // If a section is visually collapsed to 0 height (like when Crazy Egg hides its child)
+        if (entry.contentRect.height === 0) {
+          entry.target.classList.add("is-hidden-by-experiment");
+        } else {
+          entry.target.classList.remove("is-hidden-by-experiment");
+        }
+      });
+    });
+    document.querySelectorAll(".shopify-section").forEach((sec) => sectionObserver.observe(sec));
+
     // Default to Edition panel in Drawer when edition-print buttons are clicked.
     const editionPrintButton = document.querySelectorAll(".edition-print");
     editionPrintButton.forEach((btn) => {
