@@ -3278,10 +3278,13 @@ class VariantRadios extends VariantSelects {
 
       const isAvailable = listOfAvailableOptions.includes(value);
 
-      const wrapper =
-        input.closest(".input-label-wrap") ||
+      const colorSwatchWrapper =
         input.closest(".color-swatch") ||
-        input.closest(".js-cb-framing-swatch-container") ||
+        input.closest(".js-cb-framing-swatch-container");
+
+      const wrapper =
+        colorSwatchWrapper ||
+        input.closest(".input-label-wrap") ||
         input.parentElement;
 
       input.classList.toggle("disabled", !isAvailable);
@@ -3290,8 +3293,11 @@ class VariantRadios extends VariantSelects {
 
       if (wrapper) {
         wrapper.classList.toggle("disabled", !isAvailable);
-        wrapper.style.display = isAvailable ? "" : "none";
-        wrapper.toggleAttribute("hidden", !isAvailable);
+        // Keep color swatches visible but disabled; only hide non-swatch options
+        if (!colorSwatchWrapper) {
+          wrapper.style.display = isAvailable ? "" : "none";
+          wrapper.toggleAttribute("hidden", !isAvailable);
+        }
       }
     });
   }
