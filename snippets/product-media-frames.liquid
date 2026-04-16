@@ -90,7 +90,7 @@
   <!-- Main slider -->
   <div class="main-product-gallery pswp-gallery {% if is_phone_case %}phone-case{% endif %}" id="zoom-gallery">
     {% assign main_image = product.featured_image %}
-    {% if template.suffix == 'alternate' or template.suffix == 'tech' or template.suffix == 'apparel' %}
+    {% if template.suffix == 'alternate' or template.suffix == 'Tech' or template.suffix == 'Apparel' %}
       {% if is_clothing %}
           <div
             class="main-view slide-main {{product.type | handleize}}"
@@ -560,7 +560,7 @@
   <!-- thumbnails -->
   <div class="thumbnails-container">
     <div class="main-thubnails pswp-thumbnails {% if is_clothing %}clothing{% endif %}">
-      {% if template.suffix == 'alternate' or template.suffix == 'tech' or template.suffix == 'apparel' %}
+      {% if template.suffix == 'alternate' or template.suffix == 'Tech' or template.suffix == 'Apparel' %}
         {% if is_clothing %}
             <!-- Main  thumbnail -->
             <div class="slide-main">

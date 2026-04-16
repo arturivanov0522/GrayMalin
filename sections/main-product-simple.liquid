@@ -1,0 +1,369 @@
+{{ 'component-accordion.css' | asset_url | stylesheet_tag }}
+{% render 'breadcrumbs' %}
+
+{%- assign product_form_id = 'product-form-' | append: section.id -%}
+{%- assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' -%}
+
+<script>
+  window.productJSON = {{ product | json }};
+</script>
+
+<section
+  id="MainProduct-{{ section.id }}"
+  class="section color-{{ section.settings.color_scheme }} gradient"
+  data-section="{{ section.id }}"
+>
+  <div class="full-width">
+    <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
+
+      <div class="grid__item product__media-wrapper {% if section.settings.media_position == 'right' %} medium-hide large-up-hide{% endif %}">
+        {% render 'product-media-simple', variant_images: variant_images %}
+      </div>
+
+      <div class="product__info-wrapper grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+        <product-info
+          id="ProductInfo-{{ section.id }}"
+          data-section="{{ section.id }}"
+          data-url="{{ product.url }}"
+          class="product__info-container{% if section.settings.enable_sticky_info %} product__column-sticky{% endif %}"
+        >
+          {%- assign product_form_id = 'product-form-' | append: section.id -%}
+
+          {%- for block in section.blocks -%}
+            {%- case block.type -%}
+
+              {%- when 'title' -%}
+                <div class="product__title" {{ block.shopify_attributes }}>
+                  <h1>{{ product.title | escape }}</h1>
+                </div>
+
+              {%- when 'price' -%}
+                <div
+                  class="no-js-hidden price-{{ section.id }} product-main-price"
+                  id="price-{{ section.id }}"
+                  role="status"
+                  {{ block.shopify_attributes }}
+                >
+                  {%- render 'price', product: product, use_variant: true, show_badges: true, price_class: 'price--large' -%}
+                </div>
+
+              {%- when 'variant_picker' -%}
+                {%- unless product.has_only_default_variant -%}
+                  <div class="variant-picker__container" {{ block.shopify_attributes }}>
+                    {%- render 'product-variant-alternate',
+                      product: product,
+                      block: block,
+                      product_form_id: product_form_id
+                    -%}
+                  </div>
+                {%- endunless -%}
+
+              {%- when 'buy_buttons' -%}
+                {%- render 'buy-buttons',
+                  block: block,
+                  product: product,
+                  product_form_id: product_form_id,
+                  section_id: section.id,
+                  show_pickup_availability: false,
+                  product_type: product.type
+                -%}
+
+              {%- when 'description' -%}
+                {%- if product.description != blank -%}
+                  <div class="product__description-wrap" {{ block.shopify_attributes }}>
+                    <div class="product__description rte quick-add-hidden">
+                      {{ product.description }}
+                    </div>
+                  </div>
+                {%- endif -%}
+
+              {%- when 'pre-order' -%}
+                {%- if product.metafields.graymalin.preorder_amazon_link.value != blank
+                  or product.metafields.graymalin.preorder_indigo_link.value != blank
+                  or product.metafields.graymalin.preorder_booksoup_link.value != blank
+                  or product.metafields.graymaliln.preorder_barnesandnoble_link.value != blank
+                  or product.metafields.graymalin.preorder_waterstones_link.value != blank
+                  or product.metafields.graymalin.preorder_book_depository_link.value != blank
+                  or product.metafields.graymalin.preorder_booktopia_link.value != blank
+                  or product.metafields.graymalin.preorder_bam_link.value != blank
+                -%}
+                  <div class="pre-order-section">
+                    <div class="pre-order-section-heading">
+                      {{ block.settings['pre-order-text'] }}
+                    </div>
+                    <div class="pre-order-section-images">
+                      {%- if product.metafields.graymalin.preorder_amazon_link.value != blank -%}
+                        <div class="pre-order-inner">
+                          <a target="_blank" href="{{ product.metafields.graymalin.preorder_amazon_link.value }}">
+                            {%- if block.settings.pre_order_image1 != blank -%}
+                              <img src="{{ block.settings.pre_order_image1 | img_url: 'master' }}">
+                            {%- endif -%}
+                          </a>
+                        </div>
+                      {%- endif -%}
+                      {%- if product.metafields.graymaliln.preorder_barnesandnoble_link.value != blank -%}
+                        <div class="pre-order-inner">
+                          <a target="_blank" href="{{ product.metafields.graymaliln.preorder_barnesandnoble_link.value }}">
+                            {%- if block.settings.pre_order_image2 != blank -%}
+                              <img src="{{ block.settings.pre_order_image2 | img_url: 'master' }}">
+                            {%- endif -%}
+                          </a>
+                        </div>
+                      {%- endif -%}
+                      {%- if product.metafields.graymalin.preorder_indigo_link.value != blank -%}
+                        <div class="pre-order-inner">
+                          <a target="_blank" href="{{ product.metafields.graymalin.preorder_indigo_link.value }}">
+                            {%- if block.settings.pre_order_image3 != blank -%}
+                              <img src="{{ block.settings.pre_order_image3 | img_url: 'master' }}">
+                            {%- endif -%}
+                          </a>
+                        </div>
+                      {%- endif -%}
+                      {%- if product.metafields.graymalin.preorder_booksoup_link.value != blank -%}
+                        <div class="pre-order-inner">
+                          <a target="_blank" href="{{ product.metafields.graymalin.preorder_booksoup_link.value }}">
+                            {%- if block.settings.pre_order_image4 != blank -%}
+                              <img src="{{ block.settings.pre_order_image4 | img_url: 'master' }}">
+                            {%- endif -%}
+                          </a>
+                        </div>
+                      {%- endif -%}
+                      {%- if product.metafields.graymalin.preorder_booktopia_link.value != blank -%}
+                        <div class="pre-order-inner">
+                          <a target="_blank" href="{{ product.metafields.graymalin.preorder_booktopia_link.value }}">
+                            {%- if block.settings.pre_order_image5 != blank -%}
+                              <img src="{{ block.settings.pre_order_image5 | img_url: 'master' }}">
+                            {%- endif -%}
+                          </a>
+                        </div>
+                      {%- endif -%}
+                      {%- if product.metafields.graymalin.preorder_waterstones_link.value != blank -%}
+                        <div class="pre-order-inner">
+                          <a target="_blank" href="{{ product.metafields.graymalin.preorder_waterstones_link.value }}">
+                            {%- if block.settings.pre_order_image6 != blank -%}
+                              <img src="{{ block.settings.pre_order_image6 | img_url: 'master' }}">
+                            {%- endif -%}
+                          </a>
+                        </div>
+                      {%- endif -%}
+                      {%- if product.metafields.graymalin.preorder_bam_link.value != blank -%}
+                        <div class="pre-order-inner">
+                          <a target="_blank" href="{{ product.metafields.graymalin.preorder_bam_link.value }}">
+                            {%- if block.settings.pre_order_image7 != blank -%}
+                              <img src="{{ block.settings.pre_order_image7 | img_url: 'master' }}">
+                            {%- endif -%}
+                          </a>
+                        </div>
+                      {%- endif -%}
+                    </div>
+                  </div>
+                {%- endif -%}
+
+            {%- endcase -%}
+          {%- endfor -%}
+
+          <a href="{{ product.url }}" class="link product__view-details animate-arrow">
+            {{ 'products.product.view_full_details' | t }}
+          </a>
+        </product-info>
+      </div>
+
+      {%- if section.settings.media_position == 'right' -%}
+        <div class="grid__item product__media-wrapper small-hide">
+          {% render 'product-media-simple', variant_images: variant_images, is_duplicate: true %}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {% render 'product-media-modal', variant_images: variant_images %}
+
+    {%- if product.media.size > 0 -%}
+      <script src="{{ 'product-modal.js' | asset_url }}" defer="defer"></script>
+      <script src="{{ 'media-gallery.js' | asset_url }}" defer="defer"></script>
+    {%- endif -%}
+
+    {%- liquid
+      if product.selected_or_first_available_variant.featured_media
+        assign seo_media = product.selected_or_first_available_variant.featured_media
+      else
+        assign seo_media = product.featured_media
+      endif
+    -%}
+
+    <script type="application/ld+json">
+      {
+        "@context": "http://schema.org/",
+        "@type": "Product",
+        "name": {{ product.title | json }},
+        "url": {{ request.origin | append: product.url | json }},
+        {% if seo_media -%}
+          "image": [{{ seo_media | image_url: width: 1920 | prepend: "https:" | json }}],
+        {%- endif %}
+        "description": {{ product.description | strip_html | json }},
+        {% if product.selected_or_first_available_variant.sku != blank -%}
+          "sku": {{ product.selected_or_first_available_variant.sku | json }},
+        {%- endif %}
+        "brand": { "@type": "Brand", "name": {{ product.vendor | json }} },
+        "offers": [
+          {%- for variant in product.variants -%}
+            {
+              "@type": "Offer",
+              {%- if variant.sku != blank -%}"sku": {{ variant.sku | json }},{%- endif -%}
+              "availability": "http://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}",
+              "price": {{ variant.price | divided_by: 100.00 | json }},
+              "priceCurrency": {{ cart.currency.iso_code | json }},
+              "url": {{ request.origin | append: variant.url | json }}
+            }{% unless forloop.last %},{% endunless %}
+          {%- endfor -%}
+        ]
+      }
+    </script>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Simple Product",
+  "tag": "section",
+  "class": "section",
+  "blocks": [
+    {
+      "type": "title",
+      "name": "Title",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "price",
+      "name": "Price",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "variant_picker",
+      "name": "Variant picker",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "buy_buttons",
+      "name": "Buy buttons",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_dynamic_checkout",
+          "default": false,
+          "label": "Show dynamic checkout buttons"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_gift_card_recipient",
+          "default": false,
+          "label": "Show gift card recipient form"
+        }
+      ]
+    },
+    {
+      "type": "description",
+      "name": "Description",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "pre-order",
+      "name": "Pre-order",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "pre-order-text",
+          "label": "Text",
+          "default": "<p>Click to Pre-Order from one of the shops below:</p>"
+        },
+        { "type": "image_picker", "id": "pre_order_image1", "label": "Image 1" },
+        { "type": "image_picker", "id": "pre_order_image2", "label": "Image 2" },
+        { "type": "image_picker", "id": "pre_order_image3", "label": "Image 3" },
+        { "type": "image_picker", "id": "pre_order_image4", "label": "Image 4" },
+        { "type": "image_picker", "id": "pre_order_image5", "label": "Image 5" },
+        { "type": "image_picker", "id": "pre_order_image6", "label": "Image 6" },
+        { "type": "image_picker", "id": "pre_order_image7", "label": "Image 7" }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_sticky_info",
+      "default": true,
+      "label": "Enable sticky product information"
+    },
+    {
+      "type": "select",
+      "id": "media_size",
+      "options": [
+        { "value": "small", "label": "Small" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "large", "label": "Large" }
+      ],
+      "default": "large",
+      "label": "Media width"
+    },
+    {
+      "type": "select",
+      "id": "media_position",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left",
+      "label": "Media position"
+    },
+    {
+      "type": "select",
+      "id": "gallery_layout",
+      "options": [
+        { "value": "stacked", "label": "Stacked" },
+        { "value": "columns", "label": "2 columns" },
+        { "value": "thumbnail", "label": "Thumbnails" },
+        { "value": "thumbnail_slider", "label": "Thumbnails slider" }
+      ],
+      "default": "thumbnail_slider",
+      "label": "Desktop layout"
+    },
+    {
+      "type": "select",
+      "id": "mobile_thumbnails",
+      "options": [
+        { "value": "show", "label": "Show" },
+        { "value": "hide", "label": "Hide" }
+      ],
+      "default": "hide",
+      "label": "Mobile thumbnails"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_variants",
+      "default": true,
+      "label": "Hide other variant images"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0, "max": 100, "step": 4, "unit": "px",
+      "label": "Top padding",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0, "max": 100, "step": 4, "unit": "px",
+      "label": "Bottom padding",
+      "default": 12
+    }
+  ],
+  "presets": [
+    { "name": "Simple Product" }
+  ]
+}
+{% endschema %}

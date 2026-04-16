@@ -38,7 +38,7 @@
     {% endif %}
 {%- endif -%}
 
-{%- if product.variants.size == 1 or template contains 'alternate' or template.suffix == 'tech' or template.suffix == 'apparel' -%}
+{%- if product.variants.size == 1 or template contains 'alternate' or template.suffix == 'Tech' or template.suffix == 'Apparel' -%}
     {%- assign current_variant = product.selected_or_first_available_variant -%}
     {% if discount_meta != blank %}
         <div>

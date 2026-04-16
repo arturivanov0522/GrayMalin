@@ -20,6 +20,7 @@
       assign first_edition = true
     endif
   endfor
+
   assign is_clothing = false
   assign is_phone_case = false
   assign product_type_downcase = product.type | downcase
@@ -30,8 +31,6 @@
     assign is_phone_case = true
   endif
 
-  # If the product contains a tag that starts with "Metaobject Handle:"… # use the value after the colon as a handle to
-  # fetch a product information module metaobject.
   assign metaobjectHandleTag = product.tags | where: 'Metaobject Handle:' | first | split: ':' | last | strip
 -%}
 
@@ -519,9 +518,9 @@
                 {% assign is_alternate = false %}
                 {% if template.suffix == 'alternate' %}
                   {% assign is_alternate = true %}
-                {% elsif template.suffix == 'tech' %}
+                {% elsif template.suffix == 'Tech' %}
                   {% assign is_alternate = true %}
-                {% elsif template.suffix == 'apparel' %}
+                {% elsif template.suffix == 'Apparel' %}
                   {% assign is_alternate = true %}
                 {% endif %}
                 {%- unless product.type == 'general' and is_alternate == false -%}
@@ -1248,9 +1247,9 @@
                     {% assign is_alternate = false %}
                     {% if template.suffix == 'alternate' %}
                       {% assign is_alternate = true %}
-                    {% elsif template.suffix == 'tech' %}
+                    {% elsif template.suffix == 'Tech' %}
                       {% assign is_alternate = true %}
-                    {% elsif template.suffix == 'apparel' %}
+                    {% elsif template.suffix == 'Apparel' %}
                       {% assign is_alternate = true %}
                     {% endif %}
 

@@ -1,0 +1,177 @@
+{% comment %}
+  Renders a simple product media gallery (no photography framing, no clothing layout).
+  Extracted from the non-framing path of product-media-frames.liquid.
+
+  Accepts:
+  - variant_images: {Array} Product images associated with a variant
+  - is_duplicate: {Boolean} Prevents duplicate ids for secondary instances
+
+  Usage:
+  {% render 'product-media-simple', variant_images: variant_images %}
+{% endcomment %}
+
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+
+{%- assign id_append = '' -%}
+{%- if is_duplicate -%}
+  {%- assign id_append = '-duplicate' -%}
+{%- endif -%}
+
+<media-gallery
+  id="MediaGallery-{{ section.id }}{{ id_append }}"
+  role="region"
+  class="pdp-carousel-wrap loading cb-product-card{% if section.settings.enable_sticky_info %} product__column-sticky{% endif %}"
+  aria-label="{{ 'products.product.media.gallery_viewer' | t }}"
+  data-desktop-layout="{{ section.settings.gallery_layout }}"
+>
+  <!-- Main slider -->
+  <div class="main-product-gallery pswp-gallery" id="zoom-gallery">
+    {%- if product.images.size > 0 -%}
+
+      <!-- Featured image -->
+      <div
+        class="main-view slide-main {{ product.type | handleize }}"
+        id="Slider-Gallery-{{ section.id }}{{ id_append }}"
+      >
+        <div class="card card--standard card--media">
+          <div class="card__inner color-background-1 gradient" style="--ratio-percent: 100%;">
+            <div class="card__media">
+              <div class="media media--transparent media--hover-effect">
+                <img
+                  srcset="
+                    {%- if product.featured_image.width >= 165 -%}{{ product.featured_image | image_url: width: 165 }} 165w,{%- endif -%}
+                    {%- if product.featured_image.width >= 360 -%}{{ product.featured_image | image_url: width: 360 }} 360w,{%- endif -%}
+                    {%- if product.featured_image.width >= 533 -%}{{ product.featured_image | image_url: width: 533 }} 533w,{%- endif -%}
+                    {%- if product.featured_image.width >= 720 -%}{{ product.featured_image | image_url: width: 720 }} 720w,{%- endif -%}
+                    {%- if product.featured_image.width >= 940 -%}{{ product.featured_image | image_url: width: 940 }} 940w,{%- endif -%}
+                    {%- if product.featured_image.width >= 1066 -%}{{ product.featured_image | image_url: width: 1066 }} 1066w,{%- endif -%}
+                    {{ product.featured_image | image_url }} {{ product.featured_image.width }}w
+                  "
+                  src="{{ product.featured_image | image_url: width: product.featured_image.width }}"
+                  sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                  alt="{{ product.featured_image.alt | default: product.title | escape }}"
+                  class="motion-reduce{% if section.settings.image_zoom %} zoom--enabled{% endif %}"
+                  loading="eager"
+                  width="{{ product.featured_image.width }}"
+                  height="{{ product.featured_image.height }}"
+                  oncontextmenu="return false;"
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Additional images -->
+      {%- for image in product.images -%}
+        {%- unless image.position == 1 -%}
+          <div class="other">
+            <div class="card card--standard card--media">
+              <div class="card__inner color-background-1 gradient" style="--ratio-percent: 100%;">
+                <div class="card__media">
+                  <div class="media media--transparent">
+                    <img
+                      srcset="
+                        {%- if image.width >= 165 -%}{{ image | image_url: width: 165 }} 165w,{%- endif -%}
+                        {%- if image.width >= 360 -%}{{ image | image_url: width: 360 }} 360w,{%- endif -%}
+                        {%- if image.width >= 533 -%}{{ image | image_url: width: 533 }} 533w,{%- endif -%}
+                        {%- if image.width >= 720 -%}{{ image | image_url: width: 720 }} 720w,{%- endif -%}
+                        {%- if image.width >= 940 -%}{{ image | image_url: width: 940 }} 940w,{%- endif -%}
+                        {%- if image.width >= 1066 -%}{{ image | image_url: width: 1066 }} 1066w,{%- endif -%}
+                        {{ image | image_url }} {{ image.width }}w
+                      "
+                      src="{{ image | image_url: width: image.width }}"
+                      sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                      alt="{{ image.alt | default: product.title | escape }}"
+                      class="motion-reduce{% if section.settings.image_zoom %} zoom--enabled{% endif %}"
+                      loading="lazy"
+                      width="{{ image.width }}"
+                      height="{{ image.height }}"
+                      oncontextmenu="return false;"
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        {%- endunless -%}
+      {%- endfor -%}
+
+    {%- endif -%}
+  </div>
+
+  <!-- Thumbnails -->
+  <div class="thumbnails-container">
+    <div class="main-thubnails pswp-thumbnails">
+      {%- if product.images.size > 0 -%}
+
+        <!-- Featured thumbnail -->
+        <div class="slide-main">
+          <div class="card card--standard card--media">
+            <div class="card__inner color-background-1 gradient" style="--ratio-percent: 100%;">
+              <div class="card__media">
+                <div class="media media--transparent media--hover-effect">
+                  <img
+                    srcset="
+                      {%- if product.featured_image.width >= 165 -%}{{ product.featured_image | image_url: width: 165 }} 165w,{%- endif -%}
+                      {%- if product.featured_image.width >= 360 -%}{{ product.featured_image | image_url: width: 360 }} 360w,{%- endif -%}
+                      {%- if product.featured_image.width >= 533 -%}{{ product.featured_image | image_url: width: 533 }} 533w,{%- endif -%}
+                      {%- if product.featured_image.width >= 720 -%}{{ product.featured_image | image_url: width: 720 }} 720w,{%- endif -%}
+                      {%- if product.featured_image.width >= 940 -%}{{ product.featured_image | image_url: width: 940 }} 940w,{%- endif -%}
+                      {%- if product.featured_image.width >= 1066 -%}{{ product.featured_image | image_url: width: 1066 }} 1066w,{%- endif -%}
+                      {{ product.featured_image | image_url }} {{ product.featured_image.width }}w
+                    "
+                    src="{{ product.featured_image | image_url: width: 533 }}"
+                    sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                    alt="{{ product.featured_image.alt | default: product.title | escape }}"
+                    class="motion-reduce"
+                    loading="lazy"
+                    width="{{ product.featured_image.width }}"
+                    height="{{ product.featured_image.height }}"
+                    oncontextmenu="return false;"
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Additional thumbnails -->
+        {%- for image in product.images -%}
+          {%- unless image.position == 1 -%}
+            <div class="slides-other">
+              <div class="card card--standard card--media">
+                <div class="card__inner color-background-1 gradient" style="--ratio-percent: 100%;">
+                  <div class="card__media">
+                    <div class="media media--transparent">
+                      <img
+                        srcset="
+                          {%- if image.width >= 165 -%}{{ image | image_url: width: 165 }} 165w,{%- endif -%}
+                          {%- if image.width >= 360 -%}{{ image | image_url: width: 360 }} 360w,{%- endif -%}
+                          {%- if image.width >= 533 -%}{{ image | image_url: width: 533 }} 533w,{%- endif -%}
+                          {%- if image.width >= 720 -%}{{ image | image_url: width: 720 }} 720w,{%- endif -%}
+                          {%- if image.width >= 940 -%}{{ image | image_url: width: 940 }} 940w,{%- endif -%}
+                          {%- if image.width >= 1066 -%}{{ image | image_url: width: 1066 }} 1066w,{%- endif -%}
+                          {{ image | image_url }} {{ image.width }}w
+                        "
+                        src="{{ image | image_url: width: 533 }}"
+                        sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                        alt="{{ image.alt | default: product.title | escape }}"
+                        class="motion-reduce"
+                        loading="lazy"
+                        width="{{ image.width }}"
+                        height="{{ image.height }}"
+                        oncontextmenu="return false;"
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          {%- endunless -%}
+        {%- endfor -%}
+
+      {%- endif -%}
+    </div>
+  </div>
+</media-gallery>
