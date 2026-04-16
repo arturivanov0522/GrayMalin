@@ -71,7 +71,7 @@
 
     assign arrangement = 'default'
     if card_product.metafields['Photography Data']['Panel Arrangement']
-      assign arrangement = card_product.metafields['Photography Data']['Panel Arrangement']
+      assign arrangement = card_product.metafields['Photography Data']['Panel Arrangement'] | downcase
     endif
   -%}
 
@@ -183,11 +183,22 @@
           aria-label="Navigate to {{ card_product.url }}"
         ></a>
 
+        {%- comment -%} Hide hover image for Prints with final sale tag {%- endcomment -%}
+        {%- if card_product.category.name == 'Prints' or card_product.category.name == 'Uncategorized' -%}
+          {%- for tag in card_product.tags -%}
+            {%- assign tag_downcase = tag | downcase -%}
+            {%- if tag_downcase == 'final sale' -%}
+              {%- assign show_secondary_image = false -%}
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+
         {%- case arrangement -%}
           {%- when 'default' -%}
             {%- if card_product.images.size > 0 -%}
               <div class="card__media {% if image_shape and image_shape != 'default' %} shape--{{ image_shape }} color-{{ settings.card_color_scheme }} gradient{% endif %}">
-                <div class="media media--transparent media--hover-effect">
+                <div class="media media--transparent {% if show_secondary_image %}media--hover-effect{% endif %}">
                   {%- assign iterator = 1 -%}
                   {%- for card_image in card_product.images -%}
                     {%- if iterator <= 2 -%}
@@ -391,6 +402,16 @@
 
           <div class="card-footer">
             {%- unless card_product.tags contains 'Product | Limited' -%}
+              {%- liquid
+                assign raw_color = exposed_frame_color_setting.value | default: exposed_frame_color_setting
+              -%}
+              {%- capture exposed_frame_color -%}{{ raw_color }}{%- endcapture -%}
+              {%- assign exposed_frame_color = exposed_frame_color | downcase | strip -%}
+
+              {%- if exposed_frame_color == 'none' -%}
+                {%- assign exposed_frame_color = blank -%}
+              {%- endif -%}
+
               {%- if card_product.options contains 'Framing' or card_product.options contains 'Frame Color' -%}
                 {%- for option in card_product.options_with_values -%}
                   {%- assign option_downcase = option.name | downcase -%}
@@ -424,9 +445,14 @@
                               assign url = url | prepend: 'shadow-box-'
                               assign url_ns = url | prepend: 'shadow-box-'
                             endif
+
+                            assign is_default_frame = false
+                            if exposed_frame_color != blank and option_value_downcase contains exposed_frame_color
+                              assign is_default_frame = true
+                            endif
                           -%}
                           <button
-                            class="cb-swatch-item {{ option_value_downcase }}-frame"
+                            class="cb-swatch-item {{ option_value_downcase }}-frame {% if is_default_frame %}default-frame{% endif %}"
                             data-url="{{ url |  asset_url }}"
                             data-url-ns="{{ url_ns |  asset_url }}"
                             aria-label="{{ option_value_downcase }} frame"
@@ -461,10 +487,15 @@
                               assign url = url | prepend: 'shadow-box-'
                               assign url_ns = url | prepend: 'shadow-box-'
                             endif
+
+                            assign is_default_frame = false
+                            if exposed_frame_color != blank and option_value_downcase contains exposed_frame_color
+                              assign is_default_frame = true
+                            endif
                           -%}
 
                           <button
-                            class="cb-swatch-item {{ option_value_downcase }}-frame"
+                            class="cb-swatch-item {{ option_value_downcase }}-frame {% if is_default_frame %}default-frame{% endif %}"
                             data-url="{{ url |  asset_url }}"
                             data-url-ns="{{ url_ns |  asset_url }}"
                             aria-label="{{ option_value_downcase }} frame"

@@ -11,6 +11,96 @@
   "name": "t:sections.header.name",
   "type": "header",
   "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "announcement_PMr67k": {
+          "type": "announcement",
+          "settings": {
+            "text": "<p>SUBSCRIBE & RECEIVE 20% OFF FIRST ART PURCHASE</p>",
+            "link": "shopify://collections/most-popular"
+          }
+        }
+      },
+      "block_order": [
+        "announcement_PMr67k"
+      ],
+      "settings": {
+        "announcement_bar_enable": true,
+        "announcement_bar_type": "general",
+        "color_scheme": "scheme-b704a1b8-31b4-4e96-ab46-577aa0318c00",
+        "show_line_separator": true,
+        "show_social": false,
+        "auto_rotate": false,
+        "change_slides_speed": 5,
+        "enable_country_selector": false,
+        "enable_language_selector": false,
+        "target_datetime": "2026-04-06 06:59:59",
+        "countdown_text": "FLASH SALE: 30% OFF FOR"
+      }
+    },
+    "custom_header_ibxTHw": {
+      "type": "custom-header",
+      "blocks": {
+        "image_content_BGzEB8": {
+          "type": "image-content",
+          "settings": {
+            "menu_title": "PRE-ORDER SNOW BOOK",
+            "image": "shopify://shop_images/book.jpg",
+            "image_link": "shopify://products/snow-book-pre-order",
+            "caption": "",
+            "caption_link": ""
+          }
+        },
+        "image_content_eFNkCN": {
+          "type": "image-content",
+          "settings": {
+            "menu_title": "NEW TRAYS",
+            "image": "shopify://shop_images/Callout-3_f2d1c379-18b3-4414-b56a-4a3c3d78bd7b.jpg",
+            "image_link": "shopify://collections/trays-home-products",
+            "caption": "",
+            "caption_link": ""
+          }
+        },
+        "image_content_yYC7Az": {
+          "type": "image-content",
+          "settings": {
+            "menu_title": "About Gray",
+            "image": "shopify://shop_images/gray_015c8b23-406e-4a9d-a816-492a1bb228e6.jpg",
+            "image_link": "shopify://pages/meet-the-brand",
+            "caption": "<p>Meet Gray</p>",
+            "caption_link": "shopify://pages/meet-the-brand"
+          }
+        }
+      },
+      "block_order": [
+        "image_content_BGzEB8",
+        "image_content_eFNkCN",
+        "image_content_yYC7Az"
+      ],
+      "name": "Custom header",
+      "settings": {
+        "menu": "new-main-menu",
+        "sticky_header_type": "always",
+        "enable_country_selector": false,
+        "secondary_announcement_bar_checkbox": false,
+        "secondary_announcement_bar_color_scheme": "scheme-b704a1b8-31b4-4e96-ab46-577aa0318c00",
+        "secondary_announcement_bar_text": "ENDING SOON: GIFT WITH PURCHASE",
+        "secondary_announcement_bar_link": "shopify://collections/most-popular",
+        "mobile_nav_small_image_1": "shopify://shop_images/book.jpg",
+        "mobile_nav_small_image_1_link": "shopify://products/snow-book-pre-order",
+        "mobile_nav_small_image_1_text": "PRE-ORDER SNOW BOOK",
+        "mobile_nav_small_image_1_text_link": "shopify://products/snow-book-pre-order",
+        "mobile_nav_small_image_2": "shopify://shop_images/Screenshot_2025-10-20_at_9.11.33_AM_2.jpg",
+        "mobile_nav_small_image_2_link": "https://graymalin.com/collections/oversized-photography-formats",
+        "mobile_nav_small_image_2_text": "OVERSIZED ART",
+        "mobile_nav_small_image_2_text_link": "https://graymalin.com/collections/oversized-photography-formats",
+        "mobile_nav_image": "shopify://shop_images/Callout_1f8d6d4a-d55c-45d4-9c55-c352866f1ff7.jpg",
+        "mobile_nav_image_link": "shopify://collections/trays-home-products",
+        "mobile_nav_image_text": "NEW TRAYS",
+        "mobile_nav_image_text_link": "shopify://collections/trays-home-products"
+      }
+    },
     "header": {
       "type": "header",
       "blocks": {
@@ -49,116 +139,24 @@
         "menu_type_desktop": "mega",
         "sticky_header_type": "always",
         "show_line_separator": false,
-        "color_scheme": "background-1",
+        "color_scheme": "scheme-83f49eef-ed08-43cc-954f-39ff709c596b",
         "menu_color_scheme": "background-1",
         "enable_country_selector": false,
         "enable_language_selector": false,
         "mobile_logo_position": "center",
-        "secondary_announcement_bar_checkbox": false,
-        "secondary_announcement_bar_bg_color": "#e8eef0",
-        "secondary_announcement_bar_text": "GIFT WITH PURCHASE OVER $999",
+        "secondary_announcement_bar_checkbox": true,
+        "secondary_announcement_bar_color_scheme": "scheme-holiday",
+        "secondary_announcement_bar_text": "TODAY: 4 MINIS FOR THE PRICE OF THREE",
         "secondary_announcement_bar_link": "shopify://collections/most-popular",
         "margin_bottom": 0,
         "padding_top": 0,
         "padding_bottom": 0
       }
-    },
-    "announcement-bar": {
-      "type": "announcement-bar",
-      "blocks": {
-        "announcement-bar-0": {
-          "type": "announcement",
-          "settings": {
-            "text": "<p>30% OFF ALL PHOTOGRAPHY + FREE SHIPPING OVER $499</p>",
-            "link": "shopify://collections/most-popular"
-          }
-        }
-      },
-      "block_order": [
-        "announcement-bar-0"
-      ],
-      "settings": {
-        "announcement_bar_enable": true,
-        "announcement_bar_type": "general",
-        "announcement_bar_background": "color",
-        "color": "#e8eef0",
-        "color_scheme": "scheme-83f49eef-ed08-43cc-954f-39ff709c596b",
-        "show_line_separator": true,
-        "show_social": false,
-        "auto_rotate": false,
-        "change_slides_speed": 5,
-        "enable_country_selector": false,
-        "enable_language_selector": true,
-        "target_datetime": "2025-11-20 06:59:59",
-        "countdown_text": "EXTENDED: EXCLUSIVE GIFT WITH PURCHASE FOR"
-      }
-    },
-    "custom_header_ibxTHw": {
-      "type": "custom-header",
-      "blocks": {
-        "image_content_BGzEB8": {
-          "type": "image-content",
-          "settings": {
-            "menu_title": "SHOP",
-            "image": "shopify://shop_images/Feed4_54b24c9d-22c3-4872-ade4-c152d6dd5cca.jpg",
-            "image_link": "shopify://collections/most-popular",
-            "caption": "",
-            "caption_link": ""
-          }
-        },
-        "image_content_eFNkCN": {
-          "type": "image-content",
-          "settings": {
-            "menu_title": "SHOP ALL",
-            "image": "shopify://shop_images/Callout_2_1325698c-61d8-43fb-b266-240192f191bf.jpg",
-            "image_link": "shopify://collections/photography",
-            "caption": "",
-            "caption_link": ""
-          }
-        },
-        "image_content_yYC7Az": {
-          "type": "image-content",
-          "settings": {
-            "menu_title": "About Gray",
-            "image": "shopify://shop_images/gray_015c8b23-406e-4a9d-a816-492a1bb228e6.jpg",
-            "image_link": "shopify://pages/meet-the-brand",
-            "caption": "<p>Meet Gray</p>",
-            "caption_link": "shopify://pages/meet-the-brand"
-          }
-        }
-      },
-      "block_order": [
-        "image_content_BGzEB8",
-        "image_content_eFNkCN",
-        "image_content_yYC7Az"
-      ],
-      "name": "Custom header",
-      "settings": {
-        "menu": "new-main-menu",
-        "sticky_header_type": "always",
-        "enable_country_selector": false,
-        "secondary_announcement_bar_checkbox": true,
-        "secondary_announcement_bar_bg_color": "#e8eef0",
-        "secondary_announcement_bar_text": "30% OFF ALL PHOTOGRAPHY + FREE SHIPPING OVER $499",
-        "secondary_announcement_bar_link": "shopify://collections/most-popular",
-        "mobile_nav_small_image_1": "shopify://shop_images/Callout_2_72ee6635-53e2-46d4-a3b3-8cde255e2c29.jpg",
-        "mobile_nav_small_image_1_link": "shopify://collections/most-popular",
-        "mobile_nav_small_image_1_text": "FREE GIFT",
-        "mobile_nav_small_image_1_text_link": "shopify://collections/most-popular",
-        "mobile_nav_small_image_2": "shopify://shop_images/Screenshot_2025-10-20_at_9.11.33_AM_2.jpg",
-        "mobile_nav_small_image_2_link": "https://graymalin.com/collections/oversized-photography-formats",
-        "mobile_nav_small_image_2_text": "OVERSIZED ART",
-        "mobile_nav_small_image_2_text_link": "https://graymalin.com/collections/oversized-photography-formats",
-        "mobile_nav_image": "shopify://shop_images/Feed4_54b24c9d-22c3-4872-ade4-c152d6dd5cca.jpg",
-        "mobile_nav_image_link": "shopify://collections/most-popular",
-        "mobile_nav_image_text": "",
-        "mobile_nav_image_text_link": "shopify://collections/most-popular"
-      }
     }
   },
   "order": [
-    "header",
     "announcement-bar",
-    "custom_header_ibxTHw"
+    "custom_header_ibxTHw",
+    "header"
   ]
 }

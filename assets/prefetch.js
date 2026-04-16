@@ -1,1 +1,203 @@
-var _0x3ea2e7=_0x26bd;(function(_0x38b019,_0x45e363){var _0x399fcc=_0x26bd,_0x2dd538=_0x38b019();while(!![]){try{var _0x28f644=-parseInt(_0x399fcc(0x1bf))/0x1*(parseInt(_0x399fcc(0x1bc))/0x2)+parseInt(_0x399fcc(0x1b8))/0x3*(-parseInt(_0x399fcc(0x1be))/0x4)+parseInt(_0x399fcc(0x1b3))/0x5*(parseInt(_0x399fcc(0x1a1))/0x6)+-parseInt(_0x399fcc(0x1aa))/0x7+-parseInt(_0x399fcc(0x1ab))/0x8+parseInt(_0x399fcc(0x19d))/0x9+parseInt(_0x399fcc(0x1af))/0xa;if(_0x28f644===_0x45e363)break;else _0x2dd538['push'](_0x2dd538['shift']());}catch(_0x1cfa74){_0x2dd538['push'](_0x2dd538['shift']());}}}(_0x1348,0x6d62e));var lazy_css=[],lazy_js=[];function _debounce(_0x570122,_0x14a53a=0x12c){let _0x5d58ae;return(..._0xd0fa43)=>{clearTimeout(_0x5d58ae),_0x5d58ae=setTimeout(()=>_0x570122['apply'](this,_0xd0fa43),_0x14a53a);};}function _0x1348(){var _0x4ca9c5=['lazy','IFRAME','564HuEHnA','src','DOMContentLoaded','setAttribute','replaceAll','loadBarInjector','__isPSA','innerHTML','href','1653295PVhhCJ','3465464AIvqAD','LINK','IMG',',\x20function(){}','15474730WzFjya','CrOS','loading','x86_64','24595Qsgxcs','forEach','___mnag','type',',\x20asyncLoad','267xQDzyd','nodeType','length','SCRIPT','926tvKGpH','plat','40228jsDyvj','514Zxoqxq','observe','documentElement','asyncLoad','gent','replace','includes','PreviewBarInjector','removeAttribute','if(window.attachEvent)','data-href','___mnag1','___plt','data-src','indexOf','tagName','2165490uxopJg','text/lazyload'];_0x1348=function(){return _0x4ca9c5;};return _0x1348();}window[_0x3ea2e7(0x1b5)]='userA'+(window[_0x3ea2e7(0x198)]||'')+_0x3ea2e7(0x191),window[_0x3ea2e7(0x199)]=_0x3ea2e7(0x1bd)+(window['___mnag1']||'')+'form';try{var a=navigator[window[_0x3ea2e7(0x1b5)]],e=navigator[window[_0x3ea2e7(0x199)]];window[_0x3ea2e7(0x1a7)]=e[_0x3ea2e7(0x19b)](_0x3ea2e7(0x1b2))>-0x1&&a['indexOf'](_0x3ea2e7(0x1b0))<0x0,window[_0x3ea2e7(0x1b5)]='!1',c=null;}catch(_0xe359f4){window[_0x3ea2e7(0x1a7)]=!0x1;var c=null;window[_0x3ea2e7(0x1b5)]='!1';}function _0x26bd(_0x1c7924,_0x510c07){var _0x13488f=_0x1348();return _0x26bd=function(_0x26bddd,_0x14ea07){_0x26bddd=_0x26bddd-0x18e;var _0x4e698f=_0x13488f[_0x26bddd];return _0x4e698f;},_0x26bd(_0x1c7924,_0x510c07);}window[_0x3ea2e7(0x1a7)]=__isPSA;if(__isPSA)var uLTS=new MutationObserver(_0x247759=>{var _0x535b01=_0x3ea2e7;_0x247759[_0x535b01(0x1b4)](({addedNodes:_0x3e913e})=>{var _0xc9b94a=_0x535b01;_0x3e913e[_0xc9b94a(0x1b4)](_0x8ca162=>{var _0x1f13a2=_0xc9b94a;0x1===_0x8ca162[_0x1f13a2(0x1b9)]&&_0x1f13a2(0x1a0)===_0x8ca162[_0x1f13a2(0x19c)]&&(_0x8ca162[_0x1f13a2(0x1a4)]('loading',_0x1f13a2(0x19f)),_0x8ca162[_0x1f13a2(0x1a4)](_0x1f13a2(0x19a),_0x8ca162['src']),_0x8ca162[_0x1f13a2(0x195)](_0x1f13a2(0x1a2))),0x1===_0x8ca162[_0x1f13a2(0x1b9)]&&_0x1f13a2(0x1ad)===_0x8ca162[_0x1f13a2(0x19c)]&&++imageCount>lazyImages&&_0x8ca162[_0x1f13a2(0x1a4)]('loading',_0x1f13a2(0x19f)),0x1===_0x8ca162[_0x1f13a2(0x1b9)]&&_0x1f13a2(0x1ac)===_0x8ca162[_0x1f13a2(0x19c)]&&lazy_css[_0x1f13a2(0x1ba)]&&lazy_css[_0x1f13a2(0x1b4)](_0x3e9afd=>{var _0x34ab12=_0x1f13a2;_0x8ca162[_0x34ab12(0x1a9)][_0x34ab12(0x193)](_0x3e9afd)&&(_0x8ca162[_0x34ab12(0x1a4)](_0x34ab12(0x197),_0x8ca162[_0x34ab12(0x1a9)]),_0x8ca162[_0x34ab12(0x195)](_0x34ab12(0x1a9)));}),0x1===_0x8ca162[_0x1f13a2(0x1b9)]&&_0x1f13a2(0x1bb)===_0x8ca162[_0x1f13a2(0x19c)]&&(_0x8ca162[_0x1f13a2(0x1a4)](_0x1f13a2(0x19a),_0x8ca162[_0x1f13a2(0x1a2)]),_0x8ca162['removeAttribute'](_0x1f13a2(0x1a2)),_0x8ca162[_0x1f13a2(0x1b6)]=_0x1f13a2(0x19e));});});}),imageCount=0x0,lazyImages=0x14;else var uLTS=new MutationObserver(_0x413bef=>{_0x413bef['forEach'](({addedNodes:_0x455a96})=>{_0x455a96['forEach'](_0x1058ab=>{var _0x18f3dd=_0x26bd;0x1===_0x1058ab[_0x18f3dd(0x1b9)]&&_0x18f3dd(0x1a0)===_0x1058ab[_0x18f3dd(0x19c)]&&(_0x1058ab[_0x18f3dd(0x1a4)]('loading',_0x18f3dd(0x19f)),_0x1058ab[_0x18f3dd(0x1a4)]('data-src',_0x1058ab[_0x18f3dd(0x1a2)]),_0x1058ab['removeAttribute'](_0x18f3dd(0x1a2))),0x1===_0x1058ab[_0x18f3dd(0x1b9)]&&_0x18f3dd(0x1ad)===_0x1058ab[_0x18f3dd(0x19c)]&&++imageCount>lazyImages&&_0x1058ab[_0x18f3dd(0x1a4)](_0x18f3dd(0x1b1),'lazy'),0x1===_0x1058ab[_0x18f3dd(0x1b9)]&&_0x18f3dd(0x1ac)===_0x1058ab[_0x18f3dd(0x19c)]&&lazy_css[_0x18f3dd(0x1ba)]&&lazy_css[_0x18f3dd(0x1b4)](_0x191db1=>{var _0x478ed6=_0x18f3dd;_0x1058ab[_0x478ed6(0x1a9)][_0x478ed6(0x193)](_0x191db1)&&(_0x1058ab[_0x478ed6(0x1a4)](_0x478ed6(0x197),_0x1058ab['href']),_0x1058ab[_0x478ed6(0x195)](_0x478ed6(0x1a9)));}),0x1===_0x1058ab['nodeType']&&_0x18f3dd(0x1bb)===_0x1058ab['tagName']&&(lazy_js[_0x18f3dd(0x1ba)]&&lazy_js[_0x18f3dd(0x1b4)](_0x4b2ac9=>{var _0x240184=_0x18f3dd;_0x1058ab[_0x240184(0x1a2)][_0x240184(0x193)](_0x4b2ac9)&&(_0x1058ab[_0x240184(0x1a4)](_0x240184(0x19a),_0x1058ab[_0x240184(0x1a2)]),_0x1058ab[_0x240184(0x195)](_0x240184(0x1a2)));}),_0x1058ab['innerHTML'][_0x18f3dd(0x193)](_0x18f3dd(0x190))&&(_0x1058ab['innerHTML']=_0x1058ab[_0x18f3dd(0x1a8)][_0x18f3dd(0x192)](_0x18f3dd(0x196),'document.addEventListener(\x27asyncLazyLoad\x27,function(event){asyncLoad();});if(window.attachEvent)')[_0x18f3dd(0x1a5)](_0x18f3dd(0x1b7),_0x18f3dd(0x1ae))),(_0x1058ab[_0x18f3dd(0x1a8)][_0x18f3dd(0x193)](_0x18f3dd(0x194))||_0x1058ab[_0x18f3dd(0x1a8)][_0x18f3dd(0x193)]('adminBarInjector'))&&(_0x1058ab['innerHTML']=_0x1058ab[_0x18f3dd(0x1a8)][_0x18f3dd(0x192)](_0x18f3dd(0x1a3),_0x18f3dd(0x1a6))));});});}),imageCount=0x0,lazyImages=0x14;uLTS[_0x3ea2e7(0x18e)](document[_0x3ea2e7(0x18f)],{'childList':!0x0,'subtree':!0x0});
+/**
+ * Prefetch and Lazy Loading Script
+ * Handles lazy loading of images, scripts, and styles while allowing
+ * third-party scripts (Meta Business AI, etc.) to load normally
+ */
+
+(function () {
+  "use strict";
+
+  // Configuration
+  const config = {
+    imageCount: 0,
+    lazyImageThreshold: 20, // First 20 images load normally, rest are lazy
+    isPSA: window.__isPSA || false,
+  };
+
+  // List of external domains/scripts that should NOT be modified
+  const externalScriptPatterns = [
+    "facebook.com",
+    "meta.com",
+    "fbcdn.net",
+    "connect.facebook.net",
+    "acsbapp.com",
+    "googletagmanager.com",
+    "google-analytics.com",
+    "klaviyo.com",
+    "cdnjs.cloudflare.com",
+    "code.jquery.com",
+    "cdn.jsdelivr.net",
+  ];
+
+  // CSS files to lazy load
+  const lazy_css = [];
+  // JS files to lazy load
+  const lazy_js = [];
+
+  /**
+   * Check if a script src should be excluded from modification
+   */
+  function shouldExcludeScript(src) {
+    if (!src) return false;
+    return externalScriptPatterns.some((pattern) => src.includes(pattern));
+  }
+
+  /**
+   * Handle IFRAME elements - set data-src to src
+   */
+  function handleIframe(iframe) {
+    const dataSrc = iframe.getAttribute("data-src");
+    if (dataSrc) {
+      iframe.setAttribute("loading", "lazy");
+      iframe.setAttribute("data-src", iframe.src);
+      iframe.removeAttribute("src");
+    }
+  }
+
+  /**
+   * Handle IMG elements - lazy load after threshold
+   */
+  function handleImage(img) {
+    config.imageCount++;
+
+    if (config.isPSA) {
+      // For PSA mode, convert src to data-src
+      const src = img.getAttribute("src");
+      if (src) {
+        img.setAttribute("loading", "lazy");
+        img.setAttribute("data-src", src);
+        img.removeAttribute("src");
+      }
+    } else {
+      // Only lazy load images after the threshold
+      if (config.imageCount > config.lazyImageThreshold) {
+        img.setAttribute("loading", "lazy");
+      }
+    }
+  }
+
+  /**
+   * Handle LINK elements - lazy load matching CSS
+   */
+  function handleLink(link) {
+    if (link.tagName !== "LINK") return;
+
+    const href = link.getAttribute("href");
+    if (!href) return;
+
+    // Check if this CSS should be lazy loaded
+    if (lazy_css.length > 0) {
+      lazy_css.forEach((cssPattern) => {
+        if (href.includes(cssPattern)) {
+          link.setAttribute("data-href", href);
+          link.removeAttribute("href");
+        }
+      });
+    }
+  }
+
+  /**
+   * Handle SCRIPT elements - lazy load matching scripts
+   * IMPORTANT: Do NOT modify external third-party scripts
+   */
+  function handleScript(script) {
+    const src = script.getAttribute("src");
+
+    // NEVER modify external scripts (Meta Business AI, Facebook, etc.)
+    if (src && shouldExcludeScript(src)) {
+      return; // Let external scripts load normally
+    }
+
+    // Handle scripts with data-src attribute (internal scripts only)
+    const dataSrc = script.getAttribute("data-src");
+    if (dataSrc && !shouldExcludeScript(dataSrc)) {
+      script.setAttribute("data-src", src || dataSrc);
+      script.removeAttribute("src");
+      script.type = "text/lazyload";
+    }
+
+    // Check if script should be lazy loaded based on patterns
+    if (src && lazy_js.length > 0) {
+      lazy_js.forEach((jsPattern) => {
+        if (src.includes(jsPattern) && !shouldExcludeScript(src)) {
+          script.setAttribute("data-src", src);
+          script.removeAttribute("src");
+        }
+      });
+    }
+
+    // Handle inline scripts with specific patterns (but not external scripts)
+    const scriptContent = script.innerHTML;
+    if (scriptContent && !src) {
+      // Only modify if it contains PreviewBarInjector patterns
+      if (scriptContent.includes("if(window.attachEvent)")) {
+        script.innerHTML = scriptContent
+          .replace(
+            "if(window.attachEvent)",
+            "document.addEventListener('asyncLazyLoad',function(event){asyncLoad();});if(window.attachEvent)"
+          )
+          .replaceAll(", asyncLoad", ", function(){}");
+      }
+
+      // Handle PreviewBarInjector patterns
+      if (
+        scriptContent.includes("PreviewBarInjector") ||
+        scriptContent.includes("adminBarInjector")
+      ) {
+        script.innerHTML = scriptContent.replace(
+          "if(window.attachEvent)",
+          "asyncLoad"
+        );
+      }
+    }
+  }
+
+  /**
+   * MutationObserver callback to handle dynamically added elements
+   */
+  function handleMutations(mutations) {
+    mutations.forEach((mutation) => {
+      mutation.addedNodes.forEach((node) => {
+        // Only process element nodes
+        if (node.nodeType !== 1) return;
+
+        const tagName = node.tagName;
+
+        // Handle different element types
+        switch (tagName) {
+          case "IFRAME":
+            handleIframe(node);
+            break;
+
+          case "IMG":
+            handleImage(node);
+            break;
+
+          case "LINK":
+            handleLink(node);
+            break;
+
+          case "SCRIPT":
+            handleScript(node);
+            break;
+        }
+      });
+    });
+  }
+
+  // Create and start the MutationObserver
+  const observer = new MutationObserver(handleMutations);
+
+  // Observe the entire document
+  observer.observe(document.documentElement, {
+    childList: true,
+    subtree: true,
+  });
+
+  // Expose disconnect method globally if needed
+  if (typeof window.uLTS === "undefined") {
+    window.uLTS = {
+      disconnect: () => observer.disconnect(),
+    };
+  }
+})();

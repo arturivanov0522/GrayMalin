@@ -604,17 +604,17 @@
               {{ form | payment_button }}
             {%- endif -%}
           </div>
-          <input
-            {% if section_id == 'cart-drawer' %}
-              id="no_frame_price_drawer"
-            {% else %}
-              id="no_frame_price"
-            {% endif %}
-            class="no_frame_price"
-            type="hidden"
-            name="properties[__no_frame_price]"
-            value="{{ new_price }}"
-          >
+        <input
+          {% if section_id == 'cart-drawer' %}
+            id="no_frame_price_drawer"
+          {% else %}
+            id="no_frame_price"
+          {% endif %}
+          class="no_frame_price"
+          type="hidden"
+          name="properties[__no_frame_price]"
+          value="{% if no_frame_variant != blank %}{{ no_frame_variant.price }}{% else %}{{ first_variant.price }}{% endif %}"
+        >
         {%- endform -%}
       </product-form>
     {%- else -%}

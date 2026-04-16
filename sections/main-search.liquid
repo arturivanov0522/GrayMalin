@@ -255,23 +255,24 @@
           class="facets-vertical page-width"
         {% endif %}
       >
-        {%- if search.filters != empty -%}
-          {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
-            <aside
-              aria-labelledby="verticalTitle"
-              class="facets-wrapper{% unless section.settings.enable_filtering %} facets-wrapper--no-filters{% endunless %}{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
-              id="main-collection-filters"
-              data-id="{{ section.id }}"
-            >
-              {% render 'custom-facets',
-                results: search,
-                enable_filtering: section.settings.enable_filtering,
-                enable_sorting: section.settings.enable_sorting,
-                filter_type: section.settings.filter_type,
-                paginate: paginate
-              %}
-            </aside>
+        {%- if is_product_search and section.settings.enable_filtering -%}
+          <aside
+            aria-labelledby="verticalTitle"
+            class="facets-wrapper js-collection-modal-content page-width"
+            data-id="{{ section.id }}"
+          >
+            {% render 'alternate-facets',
+              results: search,
+              enable_filtering: section.settings.enable_filtering,
+              enable_sorting: section.settings.enable_sorting,
+              filter_type: section.settings.filter_type,
+              paginate: paginate
+            %}
+          </aside>
+        {%- endif -%}
 
+        {%- if is_product_search -%}
+          {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
             <filter-drawer class="collection-modal-block js-collection-modal-block modal-filter" style="display: flex;">
               <div class="filter-drawer-details" hidden>
                 <div
@@ -373,7 +374,10 @@
                             {%- endfor -%}
                           {% endcomment %}
 
-                          <facet-remove class="active-facets__button-wrapper active-list-js clear-all-filters" style="display:none;">
+                          <facet-remove
+                            class="active-facets__button-wrapper active-list-js clear-all-filters"
+                            style="display:none;"
+                          >
                             <a
                               href="{{ search_url }}"
                               class="active-facets__button-remove underlined-link active-facets__button active-facets__button--light"
@@ -484,7 +488,7 @@
               >
                 <div class="loading-overlay gradient"></div>
                 <ul
-                  class="grid-lines multicolumn-list contains-content-container grid grid--{{ section.settings.columns_mobile }}-col-tablet-down grid--{{ section.settings.columns_desktop }}-col-desktop"
+                  class="grid-lines multicolumn-list contains-content-container grid grid--{{ section.settings.columns_mobile }}-col-tablet-down grid--{{ section.settings.columns_desktop }}-col-desktop use-grid"
                   id="product-grid"
                   data-id="{{ section.id }}"
                   role="list"
@@ -527,7 +531,7 @@
 
                               assign arrangement = 'default'
                               if item.metafields['Photography Data']['Panel Arrangement']
-                                assign arrangement = item.metafields['Photography Data']['Panel Arrangement']
+                                assign arrangement = item.metafields['Photography Data']['Panel Arrangement'] | downcase
                               endif
                             -%}
                             {% render 'card-product',
@@ -541,7 +545,8 @@
                               show_quick_add: true,
                               section_id: section.id,
                               vertical_image: is_vertical,
-                              arrangement: arrangement
+                              arrangement: arrangement,
+                              exposed_frame_color_setting: shop.metafields.custom.exposed_frame_color
                             %}
                           {%- when 'article' -%}
                             {% render 'article-card',

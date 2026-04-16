@@ -369,7 +369,7 @@
 {% # theme-check-enable %}
 
 {% if section.settings.secondary_announcement_bar_checkbox %}
-  <div class="secondary-announcement-bar-section" style="background-color: {{ section.settings.secondary_announcement_bar_bg_color }};">
+  <div class="secondary-announcement-bar-section color-{{ section.settings.secondary_announcement_bar_color_scheme }}" style="background-color: rgb(var(--color-background)); color: rgb(var(--color-foreground));">
     <div class="announcement-bar" role="region" aria-label="Announcement" bis_skin_checked="1">
     {% if section.settings.secondary_announcement_bar_link != blank %}
       <a href="{{ section.settings.secondary_announcement_bar_link }}" class="announcement-bar__link link link--text focus-inset animate-arrow">
@@ -730,10 +730,10 @@
       "label": "Secondary Announcement Bar Enable/Disable"
     },
     {
-      "type": "color",
-      "id": "secondary_announcement_bar_bg_color",
-      "default": "#E8EEF0",
-      "label": "Secondary Announcement Bar Background Color"
+      "type": "color_scheme",
+      "id": "secondary_announcement_bar_color_scheme",
+      "default": "accent-1",
+      "label": "Secondary Announcement Bar Color Scheme"
     },    
     {
       "type": "text",

@@ -1303,13 +1303,13 @@ class VariantSelects extends HTMLElement {
         .filter((line) => line.trim());
 
       // Look for matching [type][selectedSize]:message format
-      const targetKey = `[${type}][${selectedSize}]`;
+      const targetKey = `[${type}][${selectedSize}]`.toLowerCase();
 
       for (const entry of leadTimeEntries) {
         const trimmedEntry = entry.trim();
 
         // Check if entry matches the pattern [type][selectedSize]:message
-        if (trimmedEntry.startsWith(targetKey + ":")) {
+        if (trimmedEntry.toLowerCase().startsWith(targetKey + ":")) {
           // Extract the message part after the colon
           const colonIndex = trimmedEntry.indexOf(":");
           if (colonIndex !== -1 && colonIndex < trimmedEntry.length - 1) {
@@ -1606,6 +1606,8 @@ class VariantSelects extends HTMLElement {
   onVariantChange() {
     const currentSection = this.dataset.section;
     const antiGlareInput = this.querySelector(".option-glare input");
+    const antiGlareTitle = this.querySelector(".anti-glare-title");
+    const antiGlareDescription = this.querySelector(".anti-glare-description");
     const noFrameInput = this.querySelector(".noframe-input");
     const sizeOptions = this.querySelectorAll(".input-label-wrap.print-size");
     const frameOptions = this.querySelectorAll(".input-label-wrap.frame-style");
@@ -1629,6 +1631,22 @@ class VariantSelects extends HTMLElement {
 
     this.setSelectedOptions();
     this.setSelectedVariant();
+
+    // Update Anti-Glare helper copy based on selected frame style
+    if (this.currentVariant && antiGlareTitle && antiGlareDescription) {
+      const isShadowBox =
+        this.currentVariant.option1 === "Shadow Box" ||
+        (this.currentVariant.title &&
+          this.currentVariant.title.indexOf("Shadow Box") > -1);
+
+      if (isShadowBox) {
+        antiGlareTitle.textContent = "Anti-glare";
+        antiGlareDescription.textContent = "Available only on Premium Archival";
+      } else {
+        antiGlareTitle.textContent = "Add Anti-Glare";
+        antiGlareDescription.textContent = "Ideal for bright rooms";
+      }
+    }
 
     // TODO: clean this up
     // Keep the Anti-Glare checkbox in sync with the selected variant
@@ -2173,16 +2191,19 @@ class VariantSelects extends HTMLElement {
       return;
     }
 
+    const isMiniSelected = this.currentVariant && this.currentVariant.option1 === "Mini";
+    const mainProductCardUrl = isMiniSelected && frameUrlMini ? frameUrlMini : frameUrlNs;
+
     if ($(".main-product-gallery div:not(.other) .card__media").length > 1) {
       $(".size-and-more-detail-tab-item-card")
         .find(".size-and-more-img-wrap")
         .css("background-image", `url(${frameUrl})`);
       $(
         ".main-product-gallery div:not(.other) .card__media.main_product_card_media"
-      ).css("background-image", `url(${frameUrlNs})`);
+      ).css("background-image", `url(${mainProductCardUrl})`);
       $(
         ".main-product-gallery div:not(.other) .card__media.main_product_card_media:last-child"
-      ).css("background-image", `url(${frameUrl})`);
+      ).css("background-image", `url(${isMiniSelected && frameUrlMini ? frameUrlMini : frameUrl})`);
       $(
         ".main-product-gallery div:not(.other) .card__media.wall_table_preview"
       ).css("background-image", `url(${frameUrlNs})`);
@@ -2191,11 +2212,11 @@ class VariantSelects extends HTMLElement {
       ).css("background-image", `url(${frameUrl})`);
       $(".product-images-zoom-slider .card__media.main_product_card_media").css(
         "background-image",
-        `url(${frameUrlNs})`
+        `url(${mainProductCardUrl})`
       );
       $(
         ".product-images-zoom-slider .card__media.main_product_card_media:last-child"
-      ).css("background-image", `url(${frameUrl})`);
+      ).css("background-image", `url(${isMiniSelected && frameUrlMini ? frameUrlMini : frameUrl})`);
       $(".product-images-zoom-slider .card__media.wall_table_preview").css(
         "background-image",
         `url(${frameUrlNs})`
@@ -2757,6 +2778,21 @@ class VariantSelects extends HTMLElement {
         const noFramePriceSource = html.getElementById(noFramePriceInput);
         if (noFramePriceDestination && noFramePriceSource) {
           noFramePriceDestination.value = noFramePriceSource.value;
+        }
+        // Override: anti-glare checked = use No Frame Anti-Glare price; unchecked = keep no-frame price
+        const agEl = document.getElementById(agId);
+        if (noFramePriceDestination && agEl && this.currentVariant) {
+          try {
+            const vs = this.getVariantData();
+            const cur = this.currentVariant;
+            const ok = (v) => String(v.option3 || "") === String(cur.option3 || "");
+            const noFrame = vs.find((v) => v.option1 === cur.option1 && v.option2 === "No Frame" && ok(v));
+            const noFrameAG = agEl.checked && cur.option1 === "Premium Archival"
+              ? vs.find((v) => v.option1 === "Premium Archival" && v.option2 === "No Frame Anti-Glare" && ok(v))
+              : null;
+            if (noFrameAG) noFramePriceDestination.value = noFrameAG.price;
+            else if (noFrame) noFramePriceDestination.value = noFrame.price;
+          } catch (e) {}
         }
 
         const cartUpdateBtnDestination = document.getElementsByClassName(

@@ -10,7 +10,7 @@
 {
   "parent": "header-group.json",
   "context": {
-    "b2b": true
+    "market": "all-b2b"
   },
   "sections": {
     "header": {
@@ -21,23 +21,21 @@
       "blocks": {}
     },
     "announcement-bar": {
-      "disabled": true,
+      "disabled": false,
       "settings": {
-        "announcement_bar_type": "wholesale",
-        "announcement_bar_background": "color"
+        "announcement_bar_type": "wholesale"
       },
-      "blocks": {
-        "announcement-bar-0": {
-          "settings": {
-            "text": "<p>Welome to the Gray Malin Wholesale Portal</p>"
-          }
-        }
-      }
+      "blocks": {}
     },
     "custom_header_ibxTHw": {
       "disabled": true,
       "settings": {},
       "blocks": {}
     }
-  }
+  },
+  "order": [
+    "announcement-bar",
+    "header",
+    "custom_header_ibxTHw"
+  ]
 }

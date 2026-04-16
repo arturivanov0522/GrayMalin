@@ -19,9 +19,9 @@
 {% endif %}
 
 <div
-  class="utility-bar color-{{ section.settings.color_scheme }} gradient{% if section.settings.show_line_separator and section.blocks.size > 0 %} utility-bar--bottom-border{% elsif section.settings.show_line_separator and section.settings.show_social and social_icons%} utility-bar--bottom-border-social-only{% endif %}{% if section.settings.enable_country_selector or section.settings.enable_language_selector %} header-localization{% endif %}"
+  class="utility-bar color-{{ section.settings.color_scheme }}{% if section.settings.show_line_separator and section.blocks.size > 0 %} utility-bar--bottom-border{% elsif section.settings.show_line_separator and section.settings.show_social and social_icons%} utility-bar--bottom-border-social-only{% endif %}{% if section.settings.enable_country_selector or section.settings.enable_language_selector %} header-localization{% endif %}"
   {{ block.shopify_attributes }}
-  style="background: {{ section.settings.color }};"
+  style="background-color: rgb(var(--color-background)); color: rgb(var(--color-foreground));"
 >
   <div class="page-width utility-bar__grid{% if announcement_bar and language_country_selector or section.settings.show_social and social_icons %} utility-bar__grid--3-col{% elsif language_country_selector or section.settings.show_social and social_icons %} utility-bar__grid--2-col{% endif %}">
     {%- if section.settings.show_social and social_icons -%}
@@ -255,31 +255,9 @@
       "default": "general"
     },
     {
-      "type": "select",
-      "id": "announcement_bar_background",
-      "label": "t:sections.announcement-bar.background_property",
-      "options": [
-        {
-          "label": "Color",
-          "value": "color"
-        },
-        {
-          "label": "Image",
-          "value": "image"
-        }
-      ],
-      "default": "color" 
-    },
-    {
       "type": "image_picker",
       "id": "announcement_bar_image",
       "label": "t:sections.announcement-bar.image"
-    },
-    {
-      "type": "color",
-      "id": "color",
-      "label": "Background Color",
-      "default": "#fff"
     },
     {
       "type": "color_scheme",
@@ -350,7 +328,8 @@
       "type": "text",
       "id": "target_datetime",
       "label": "Target Date and Time (YYYY-MM-DD HH:MM:SS)",
-      "default": "2024-12-31 23:59:59"
+      "default": "2024-12-31 23:59:59",
+      "info": "Use 24h time format in GMT timezone. Example: 2024-12-31 23:59:59"
     },
     {
       "type": "text",
@@ -397,13 +376,13 @@
     const originalText = announcementElement.innerHTML;
 
     // Get the target date and time from the section settings
-    const targetDatetime = "{{ section.settings.target_datetime }}";
-    const countDownText = "{{ section.settings.countdown_text }}";
+    const targetDatetime = '{{ section.settings.target_datetime }}';
+    const countDownText = '{{ section.settings.countdown_text }}';
     console.log('Target DateTime from Liquid:', targetDatetime);
 
     // Exit if the target datetime is not set
-    if (!targetDatetime || targetDatetime.trim() === "") {
-      console.error("Target datetime is empty or not set correctly.");
+    if (!targetDatetime || targetDatetime.trim() === '') {
+      console.error('Target datetime is empty or not set correctly.');
       return;
     }
 
@@ -414,22 +393,22 @@
     }
 
     function updateCountdown() {
-        const now = new Date().getTime();
-        const distance = countdownDate - now;
+      const now = new Date().getTime();
+      const distance = countdownDate - now;
 
-        if (distance < 0) {
-            // If the countdown is complete, revert to the originalText
-            announcementElement.innerHTML = originalText;
-            clearInterval(countdownInterval);
-        } else {
-            // Calculate days, hours, minutes, and seconds left
-            const totalHours = Math.floor(distance / (1000 * 60 * 60)); // Total hours, including days converted to hours
-            const minutes = padZero(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)));
-            const seconds = padZero(Math.floor((distance % (1000 * 60)) / 1000));
+      if (distance < 0) {
+        // If the countdown is complete, revert to the originalText
+        announcementElement.innerHTML = originalText;
+        clearInterval(countdownInterval);
+      } else {
+        // Calculate days, hours, minutes, and seconds left
+        const totalHours = Math.floor(distance / (1000 * 60 * 60)); // Total hours, including days converted to hours
+        const minutes = padZero(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)));
+        const seconds = padZero(Math.floor((distance % (1000 * 60)) / 1000));
 
-            // Update the announcement bar with the countdown in the desired format
-            announcementElement.innerHTML = `${countDownText} ${padZero(totalHours)}H:${minutes}M:${seconds}S`;
-        }
+        // Update the announcement bar with the countdown in the desired format
+        announcementElement.innerHTML = `${countDownText} ${padZero(totalHours)}H:${minutes}M:${seconds}S`;
+      }
     }
 
     // Update the countdown every second

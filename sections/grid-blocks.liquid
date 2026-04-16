@@ -197,7 +197,7 @@
 
                   assign arrangement = 'default'
                   if block.settings.product.metafields['Photography Data']['Panel Arrangement']
-                    assign arrangement = block.settings.product.metafields['Photography Data']['Panel Arrangement']
+                    assign arrangement = block.settings.product.metafields['Photography Data']['Panel Arrangement'] | downcase
                   endif
                 -%}
                 {% render 'card-product',

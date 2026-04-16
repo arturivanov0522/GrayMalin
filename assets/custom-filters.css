@@ -58,7 +58,6 @@
 .filter-sort-section {
   position: relative;
   width: 100%;
-  padding-bottom: 20px;
 }
 
 .filter-sort-section #ProductCount {
@@ -202,10 +201,7 @@ details-modal.collection-modal-block,
   transition: transform 0.3s ease;
 }
 
-.modal-filter
-  .mobile-facets__summary[aria-expanded="true"]
-  .mobile-facets__arrow
-  svg,
+.modal-filter .mobile-facets__summary[aria-expanded="true"] .mobile-facets__arrow svg,
 .sort-modal details[open="true"] .icon-arrow {
   transform: rotate(-90deg);
 }
@@ -470,7 +466,7 @@ details-modal.collection-modal-block,
   }
 
   .modal-filter .mobile-facets__summary {
-    border-bottom: 1px solid var(--dark-blue);
+    /* border-bottom: 1px solid var(--dark-blue); */
   }
 
   .modal-filter .collection-modal-content,
@@ -587,8 +583,7 @@ details-modal.collection-modal-block,
 
 .facets__wrapper--alternate label:has(input:checked),
 .facets__wrapper--alternate label.active,
-.facets__wrapper--alternate
-  .active-facets-alternate__button-remove.clear-all--active {
+.facets__wrapper--alternate .active-facets-alternate__button-remove.clear-all--active {
   border-color: currentColor;
   color: currentColor;
 }

@@ -1,11 +1,23 @@
 (function ($) {
   $(document).ready(function () {
+    // Utility: Watch for hidden Shopify sections (e.g. from A/B testing CSS) and remove ghost margins
+    const sectionObserver = new ResizeObserver((entries) => {
+      entries.forEach((entry) => {
+        // If a section is visually collapsed to 0 height (like when Crazy Egg hides its child)
+        if (entry.contentRect.height === 0) {
+          entry.target.classList.add("is-hidden-by-experiment");
+        } else {
+          entry.target.classList.remove("is-hidden-by-experiment");
+        }
+      });
+    });
+    document.querySelectorAll(".shopify-section").forEach((sec) => sectionObserver.observe(sec));
+
     // Default to Edition panel in Drawer when edition-print buttons are clicked.
     const editionPrintButton = document.querySelectorAll(".edition-print");
     editionPrintButton.forEach((btn) => {
       btn.addEventListener("click", function () {
-        const authenticityButton =
-          document.getElementById("authenticityButton");
+        const authenticityButton = document.getElementById("authenticityButton");
         const authenticityButtonAnchor = authenticityButton.querySelector("a");
         authenticityButtonAnchor.click();
       });
@@ -70,167 +82,111 @@
 
     /*Grid swatches oh hover changing*/
     $(".cb-product-card").each(function () {
-      // $(this).find('.cb-swatch-item').data('url')
-      $(this)
+      var $card = $(this);
+
+      function setCardImages(url, urlNs) {
+        if ($card.find(".card__media").length > 1) {
+          $card.find(".card__media").css("background-image", "url(" + urlNs + ")");
+          $card.find(".card__media:last-child").css("background-image", "url(" + url + ")");
+        } else {
+          $card.find(".card__media").css("background-image", "url(" + url + ")");
+        }
+      }
+
+      // Default to the selected frame on load if available
+      var $defaultFrame = $card.find(".cb-swatch-item.default-frame");
+      if ($defaultFrame.length > 0) {
+        // Use requestAnimationFrame to ensure the DOM is ready for style changes
+        requestAnimationFrame(function () {
+          setCardImages($defaultFrame.data("url"), $defaultFrame.data("url-ns"));
+        });
+      }
+
+      $card
         .find(".cb-swatch-item")
         .on("mouseenter", function () {
           const imgUrl = $(this).data("url"),
             imgUrlNoSign = $(this).data("url-ns");
-
-          if (
-            $(this).parents(".cb-product-card").find(".card__media").length > 1
-          ) {
-            $(this)
-              .parents(".cb-product-card")
-              .find(".card__media")
-              .css("background-image", "url(" + imgUrlNoSign + ")");
-            $(this)
-              .parents(".cb-product-card")
-              .find(".card__media:last-child")
-              .css("background-image", "url(" + imgUrl + ")");
-          } else {
-            $(this)
-              .parents(".cb-product-card")
-              .find(".card__media")
-              .css("background-image", "url(" + imgUrl + ")");
-          }
+          setCardImages(imgUrl, imgUrlNoSign);
         })
         .on("mouseout", function () {
-          $(this)
-            .parents(".cb-product-card")
-            .find(".card__media")
-            .css("background-image", "");
+          var $default = $card.find(".cb-swatch-item.default-frame");
+          if ($default.length > 0) {
+            setCardImages($default.data("url"), $default.data("url-ns"));
+          } else {
+            $card.find(".card__media").css("background-image", "");
+          }
         });
     });
 
     function changeTheFrameImages($this, option_class) {
       if ($this && !$this.hasClass("noframe")) {
-        if (
-          $(".main-product-gallery div:not(.other) .card__media").length > 1
-        ) {
+        if ($(".main-product-gallery div:not(.other) .card__media").length > 1) {
           $(".size-and-more-detail-tab-item-card")
             .find(".size-and-more-img-wrap")
-            .css(
-              "background-image",
-              "url(" +
-                $(`.${option_class} #` + $this.attr("for")).attr("data-url") +
-                ")"
-            );
-          $(
-            ".main-product-gallery div:not(.other) .card__media.main_product_card_media"
-          ).css(
+            .css("background-image", "url(" + $(`.${option_class} #` + $this.attr("for")).attr("data-url") + ")");
+          $(".main-product-gallery div:not(.other) .card__media.main_product_card_media").css(
             "background-image",
-            "url(" +
-              $(`.${option_class} #` + $this.attr("for")).attr("data-url-ns") +
-              ")"
+            "url(" + $(`.${option_class} #` + $this.attr("for")).attr("data-url-ns") + ")",
           );
-          $(
-            ".main-product-gallery div:not(.other) .card__media.main_product_card_media:last-child"
-          ).css(
+          $(".main-product-gallery div:not(.other) .card__media.main_product_card_media:last-child").css(
             "background-image",
-            "url(" +
-              $(`.${option_class} #` + $this.attr("for")).attr("data-url") +
-              ")"
+            "url(" + $(`.${option_class} #` + $this.attr("for")).attr("data-url") + ")",
           );
-          $(
-            ".main-product-gallery div:not(.other) .card__media.wall_table_preview"
-          ).css(
+          $(".main-product-gallery div:not(.other) .card__media.wall_table_preview").css(
             "background-image",
-            "url(" +
-              $(`.${option_class} #` + $this.attr("for")).attr("data-url-ns") +
-              ")"
+            "url(" + $(`.${option_class} #` + $this.attr("for")).attr("data-url-ns") + ")",
           );
-          $(
-            ".main-product-gallery div:not(.other) .card__media.wall_table_preview:last-child"
-          ).css(
+          $(".main-product-gallery div:not(.other) .card__media.wall_table_preview:last-child").css(
             "background-image",
-            "url(" +
-              $(`.${option_class} #` + $this.attr("for")).attr("data-url") +
-              ")"
+            "url(" + $(`.${option_class} #` + $this.attr("for")).attr("data-url") + ")",
           );
-          $(
-            ".product-images-zoom-slider .card__media.main_product_card_media"
-          ).css(
+          $(".product-images-zoom-slider .card__media.main_product_card_media").css(
             "background-image",
-            "url(" +
-              $(`.${option_class} #` + $this.attr("for")).attr("data-url-ns") +
-              ")"
+            "url(" + $(`.${option_class} #` + $this.attr("for")).attr("data-url-ns") + ")",
           );
-          $(
-            ".product-images-zoom-slider .card__media.main_product_card_media:last-child"
-          ).css(
+          $(".product-images-zoom-slider .card__media.main_product_card_media:last-child").css(
             "background-image",
-            "url(" +
-              $(`.${option_class} #` + $this.attr("for")).attr("data-url") +
-              ")"
+            "url(" + $(`.${option_class} #` + $this.attr("for")).attr("data-url") + ")",
           );
           $(".product-images-zoom-slider .card__media.wall_table_preview").css(
             "background-image",
-            "url(" +
-              $(`.${option_class} #` + $this.attr("for")).attr("data-url-ns") +
-              ")"
+            "url(" + $(`.${option_class} #` + $this.attr("for")).attr("data-url-ns") + ")",
           );
-          $(
-            ".product-images-zoom-slider .card__media.wall_table_preview:last-child"
-          ).css(
+          $(".product-images-zoom-slider .card__media.wall_table_preview:last-child").css(
             "background-image",
-            "url(" +
-              $(`.${option_class} #` + $this.attr("for")).attr("data-url") +
-              ")"
+            "url(" + $(`.${option_class} #` + $this.attr("for")).attr("data-url") + ")",
           );
         } else {
           $(".main-product-gallery div:not(.other) .card__media").css(
             "background-image",
-            "url(" +
-              $(`.${option_class} #` + $this.attr("for")).attr("data-url") +
-              ")"
+            "url(" + $(`.${option_class} #` + $this.attr("for")).attr("data-url") + ")",
           );
           $(".product-images-zoom-slider .card__media").css(
             "background-image",
-            "url(" +
-              $(`.${option_class} #` + $this.attr("for")).attr("data-url") +
-              ")"
+            "url(" + $(`.${option_class} #` + $this.attr("for")).attr("data-url") + ")",
           );
         }
       } else {
         if (!$this.hasClass("noframe")) {
-          $(".size-and-more-detail-tab-item-card")
-            .find(".size-and-more-img-wrap")
-            .css("background-image", "none");
-          $(
-            ".main-product-gallery div:not(.other) .card__media.main_product_card_media"
-          ).css("background-image", "none");
-          $(
-            ".main-product-gallery div:not(.other) .card__media.main_product_card_media:last-child"
-          ).css("background-image", "none");
-          $(
-            ".main-product-gallery div:not(.other) .card__media.wall_table_preview"
-          ).css("background-image", "none");
-          $(
-            ".main-product-gallery div:not(.other) .card__media.wall_table_preview:last-child"
-          ).css("background-image", "none");
-          $(
-            ".product-images-zoom-slider .card__media.main_product_card_media"
-          ).css("background-image", "none");
-          $(
-            ".product-images-zoom-slider .card__media.main_product_card_media:last-child"
-          ).css("background-image", "none");
-          $(".product-images-zoom-slider .card__media.wall_table_preview").css(
+          $(".size-and-more-detail-tab-item-card").find(".size-and-more-img-wrap").css("background-image", "none");
+          $(".main-product-gallery div:not(.other) .card__media.main_product_card_media").css("background-image", "none");
+          $(".main-product-gallery div:not(.other) .card__media.main_product_card_media:last-child").css(
             "background-image",
-            "none"
+            "none",
           );
-          $(
-            ".product-images-zoom-slider .card__media.wall_table_preview:last-child"
-          ).css("background-image", "none");
+          $(".main-product-gallery div:not(.other) .card__media.wall_table_preview").css("background-image", "none");
+          $(".main-product-gallery div:not(.other) .card__media.wall_table_preview:last-child").css(
+            "background-image",
+            "none",
+          );
+          $(".product-images-zoom-slider .card__media.main_product_card_media").css("background-image", "none");
+          $(".product-images-zoom-slider .card__media.main_product_card_media:last-child").css("background-image", "none");
+          $(".product-images-zoom-slider .card__media.wall_table_preview").css("background-image", "none");
+          $(".product-images-zoom-slider .card__media.wall_table_preview:last-child").css("background-image", "none");
 
-          $(".main-product-gallery div:not(.other) .card__media").css(
-            "background-image",
-            "none"
-          );
-          $(".product-images-zoom-slider .card__media").css(
-            "background-image",
-            "none"
-          );
+          $(".main-product-gallery div:not(.other) .card__media").css("background-image", "none");
+          $(".product-images-zoom-slider .card__media").css("background-image", "none");
         }
       }
     }
@@ -240,62 +196,30 @@
       // Add a small delay to let the variant selection complete first
       setTimeout(() => {
         if ($(this).closest(".drawer__upsell-mian-content").length) {
-          if (
-            $(".drawer__upsell-mian-content div:not(.other) .card__media")
-              .length > 1
-          ) {
+          if ($(".drawer__upsell-mian-content div:not(.other) .card__media").length > 1) {
             $(".size-and-more-detail-tab-item-card")
               .find(".size-and-more-img-wrap")
-              .css(
-                "background-image",
-                "url(" +
-                  $(".option-framing #" + $(this).attr("for")).attr(
-                    "data-url"
-                  ) +
-                  ")"
-              );
-            $(
-              ".drawer__upsell-mian-content div:not(.other) .card__media.main_product_card_media"
-            ).css(
+              .css("background-image", "url(" + $(".option-framing #" + $(this).attr("for")).attr("data-url") + ")");
+            $(".drawer__upsell-mian-content div:not(.other) .card__media.main_product_card_media").css(
               "background-image",
-              "url(" +
-                $(".option-framing #" + $(this).attr("for")).attr(
-                  "data-url-ns"
-                ) +
-                ")"
+              "url(" + $(".option-framing #" + $(this).attr("for")).attr("data-url-ns") + ")",
             );
-            $(
-              ".drawer__upsell-mian-content div:not(.other) .card__media.main_product_card_media:last-child"
-            ).css(
+            $(".drawer__upsell-mian-content div:not(.other) .card__media.main_product_card_media:last-child").css(
               "background-image",
-              "url(" +
-                $(".option-framing #" + $(this).attr("for")).attr("data-url") +
-                ")"
+              "url(" + $(".option-framing #" + $(this).attr("for")).attr("data-url") + ")",
             );
-            $(
-              ".drawer__upsell-mian-content div:not(.other) .card__media.wall_table_preview"
-            ).css(
+            $(".drawer__upsell-mian-content div:not(.other) .card__media.wall_table_preview").css(
               "background-image",
-              "url(" +
-                $(".option-framing #" + $(this).attr("for")).attr(
-                  "data-url-ns"
-                ) +
-                ")"
+              "url(" + $(".option-framing #" + $(this).attr("for")).attr("data-url-ns") + ")",
             );
-            $(
-              ".drawer__upsell-mian-content div:not(.other) .card__media.wall_table_preview:last-child"
-            ).css(
+            $(".drawer__upsell-mian-content div:not(.other) .card__media.wall_table_preview:last-child").css(
               "background-image",
-              "url(" +
-                $(".option-framing #" + $(this).attr("for")).attr("data-url") +
-                ")"
+              "url(" + $(".option-framing #" + $(this).attr("for")).attr("data-url") + ")",
             );
           } else {
             $(".drawer__upsell-mian-content div:not(.other) .card__media").css(
               "background-image",
-              "url(" +
-                $(".option-framing #" + $(this).attr("for")).attr("data-url") +
-                ")"
+              "url(" + $(".option-framing #" + $(this).attr("for")).attr("data-url") + ")",
             );
           }
         } else {
@@ -308,56 +232,30 @@
       // Add a small delay to let the variant selection complete first
       setTimeout(() => {
         if ($(this).closest(".drawer__upsell-mian-content").length) {
-          if (
-            $(".drawer__upsell-mian-content div:not(.other) .card__media")
-              .length > 1
-          ) {
+          if ($(".drawer__upsell-mian-content div:not(.other) .card__media").length > 1) {
             $(".size-and-more-detail-tab-item-card")
               .find(".size-and-more-img-wrap")
-              .css(
-                "background-image",
-                "url(" +
-                  $(".option-framing #" + $(this).attr("for")).data("url") +
-                  ")"
-              );
-            $(
-              ".drawer__upsell-mian-content div:not(.other) .card__media.main_product_card_media"
-            ).css(
+              .css("background-image", "url(" + $(".option-framing #" + $(this).attr("for")).data("url") + ")");
+            $(".drawer__upsell-mian-content div:not(.other) .card__media.main_product_card_media").css(
               "background-image",
-              "url(" +
-                $(".option-framing #" + $(this).attr("for")).data("url-ns") +
-                ")"
+              "url(" + $(".option-framing #" + $(this).attr("for")).data("url-ns") + ")",
             );
-            $(
-              ".drawer__upsell-mian-content div:not(.other) .card__media.main_product_card_media:last-child"
-            ).css(
+            $(".drawer__upsell-mian-content div:not(.other) .card__media.main_product_card_media:last-child").css(
               "background-image",
-              "url(" +
-                $(".option-framing #" + $(this).attr("for")).data("url") +
-                ")"
+              "url(" + $(".option-framing #" + $(this).attr("for")).data("url") + ")",
             );
-            $(
-              ".drawer__upsell-mian-content div:not(.other) .card__media.wall_table_preview"
-            ).css(
+            $(".drawer__upsell-mian-content div:not(.other) .card__media.wall_table_preview").css(
               "background-image",
-              "url(" +
-                $(".option-framing #" + $(this).attr("for")).data("url-ns") +
-                ")"
+              "url(" + $(".option-framing #" + $(this).attr("for")).data("url-ns") + ")",
             );
-            $(
-              ".drawer__upsell-mian-content div:not(.other) .card__media.wall_table_preview:last-child"
-            ).css(
+            $(".drawer__upsell-mian-content div:not(.other) .card__media.wall_table_preview:last-child").css(
               "background-image",
-              "url(" +
-                $(".option-framing #" + $(this).attr("for")).data("url") +
-                ")"
+              "url(" + $(".option-framing #" + $(this).attr("for")).data("url") + ")",
             );
           } else {
             $(".drawer__upsell-mian-content div:not(.other) .card__media").css(
               "background-image",
-              "url(" +
-                $(".option-framing #" + $(this).attr("for")).data("url") +
-                ")"
+              "url(" + $(".option-framing #" + $(this).attr("for")).data("url") + ")",
             );
           }
         } else {
@@ -386,97 +284,51 @@
         console.log(">1");
         $(".size-and-more-detail-tab-item-card")
           .find(".size-and-more-img-wrap")
-          .css(
-            "background-image",
-            "url(" +
-              $(".product-section .option-framing input:checked").data("url") +
-              ")"
-          );
-        $(
-          ".main-product-gallery div:not(.other) .card__media.main_product_card_media"
-        ).css(
+          .css("background-image", "url(" + $(".product-section .option-framing input:checked").data("url") + ")");
+        $(".main-product-gallery div:not(.other) .card__media.main_product_card_media").css(
           "background-image",
-          "url(" +
-            $(".product-section .option-framing input:checked").data("url-ns") +
-            ")"
+          "url(" + $(".product-section .option-framing input:checked").data("url-ns") + ")",
         );
-        $(
-          ".main-product-gallery div:not(.other) .card__media.main_product_card_media:last-child"
-        ).css(
+        $(".main-product-gallery div:not(.other) .card__media.main_product_card_media:last-child").css(
           "background-image",
-          "url(" +
-            $(".product-section .option-framing input:checked").data("url") +
-            ")"
+          "url(" + $(".product-section .option-framing input:checked").data("url") + ")",
         );
-        $(
-          ".main-product-gallery div:not(.other) .card__media.wall_table_preview"
-        ).css(
+        $(".main-product-gallery div:not(.other) .card__media.wall_table_preview").css(
           "background-image",
-          "url(" +
-            $(".product-section .option-framing input:checked").data("url-ns") +
-            ")"
+          "url(" + $(".product-section .option-framing input:checked").data("url-ns") + ")",
         );
-        $(
-          ".main-product-gallery div:not(.other) .card__media.wall_table_preview:last-child"
-        ).css(
+        $(".main-product-gallery div:not(.other) .card__media.wall_table_preview:last-child").css(
           "background-image",
-          "url(" +
-            $(".product-section .option-framing input:checked").data("url") +
-            ")"
+          "url(" + $(".product-section .option-framing input:checked").data("url") + ")",
         );
-        $(
-          ".product-images-zoom-slider div:not(.other) .card__media.main_product_card_media"
-        ).css(
+        $(".product-images-zoom-slider div:not(.other) .card__media.main_product_card_media").css(
           "background-image",
-          "url(" +
-            $(".product-section .option-framing input:checked").data("url-ns") +
-            ")"
+          "url(" + $(".product-section .option-framing input:checked").data("url-ns") + ")",
         );
-        $(
-          ".product-images-zoom-slider div:not(.other) .card__media.main_product_card_media:last-child"
-        ).css(
+        $(".product-images-zoom-slider div:not(.other) .card__media.main_product_card_media:last-child").css(
           "background-image",
-          "url(" +
-            $(".product-section .option-framing input:checked").data("url") +
-            ")"
+          "url(" + $(".product-section .option-framing input:checked").data("url") + ")",
         );
-        $(
-          ".product-images-zoom-slider div:not(.other) .card__media.wall_table_preview"
-        ).css(
+        $(".product-images-zoom-slider div:not(.other) .card__media.wall_table_preview").css(
           "background-image",
-          "url(" +
-            $(".product-section .option-framing input:checked").data("url-ns") +
-            ")"
+          "url(" + $(".product-section .option-framing input:checked").data("url-ns") + ")",
         );
-        $(
-          ".product-images-zoom-slider div:not(.other) .card__media.wall_table_preview:last-child"
-        ).css(
+        $(".product-images-zoom-slider div:not(.other) .card__media.wall_table_preview:last-child").css(
           "background-image",
-          "url(" +
-            $(".product-section .option-framing input:checked").data("url") +
-            ")"
+          "url(" + $(".product-section .option-framing input:checked").data("url") + ")",
         );
       } else {
         console.log("<1");
         $(".size-and-more-detail-tab-item-card")
           .find(".size-and-more-img-wrap")
-          .css(
-            "background-image",
-            "url(" +
-              $(".product-section .option-framing input:checked").data("url") +
-              ")"
-          );
+          .css("background-image", "url(" + $(".product-section .option-framing input:checked").data("url") + ")");
         $(".main-product-gallery div:not(.other) .card__media").css(
           "background-image",
-          "url(" +
-            $(".product-section .option-framing input:checked").data("url") +
-            ")"
+          "url(" + $(".product-section .option-framing input:checked").data("url") + ")",
         );
         $(".product-images-zoom-slider div:not(.other) .card__media").css(
           "background-image",
-          "url(" +
-            $(".product-section .option-framing input:checked").data("url") +
-            ")"
+          "url(" + $(".product-section .option-framing input:checked").data("url") + ")",
         );
       }
     }
@@ -485,18 +337,14 @@
     $(".option-print-size label").on("click", function () {
       $(".main-product-gallery .slide-wall-preview").attr(
         "data-frame-size",
-        $(
-          ".product__info-wrapper .option-print-size #" + $(this).attr("for")
-        ).data("frame-size")
+        $(".product__info-wrapper .option-print-size #" + $(this).attr("for")).data("frame-size"),
       );
     });
 
     if ($(".option-print-size input:checked").length > 0) {
       $(".main-product-gallery .slide-wall-preview").attr(
         "data-frame-size",
-        $(".product__info-wrapper .option-print-size input:checked").data(
-          "frame-size"
-        )
+        $(".product__info-wrapper .option-print-size input:checked").data("frame-size"),
       );
     }
 
@@ -505,23 +353,14 @@
       if (window.matchMedia("(max-width: 767px)").matches) {
         $(".product-tabs-container .tab-content").each(function () {
           var tabID = $(this).attr("id");
-          $(this).insertAfter(
-            $(
-              ".product-tabs-container .tab-button[aria-controls='" +
-                tabID +
-                "']"
-            )
-          );
+          $(this).insertAfter($(".product-tabs-container .tab-button[aria-controls='" + tabID + "']"));
         });
       }
 
       let target = $(".product-tabs-container .tab-button");
       target.on("click", function () {
         $(this).parents(".product-tabs-container").find(".tab-content").hide();
-        $(this)
-          .parents(".product-tabs-container")
-          .find(".tab-button div")
-          .html("+");
+        $(this).parents(".product-tabs-container").find(".tab-button div").html("+");
         const controls = $(this).attr("aria-controls");
         var that = this;
 
@@ -541,19 +380,14 @@
       if (window.matchMedia("(max-width: 767px)").matches) {
         $(".page-tabs-container .tab-content").each(function () {
           var tabID = $(this).attr("id");
-          $(this).insertAfter(
-            $(".page-tabs-container .tab-button[aria-controls='" + tabID + "']")
-          );
+          $(this).insertAfter($(".page-tabs-container .tab-button[aria-controls='" + tabID + "']"));
         });
       }
 
       let target = $(".page-tabs-container .tab-button");
       target.on("click", function () {
         $(this).parents(".page-tabs-container").find(".tab-content").hide();
-        $(this)
-          .parents(".page-tabs-container")
-          .find(".tab-button div")
-          .html("+");
+        $(this).parents(".page-tabs-container").find(".tab-button div").html("+");
         const controls = $(this).attr("aria-controls");
         var that = this;
 
@@ -596,25 +430,17 @@
       const hasMini = $(".pdp-carousel-wrap").hasClass("is-mini");
 
       function isMiniMarked(el) {
-        return (
-          el.classList.contains("mini-composite") ||
-          !!el.querySelector(".mini-composite")
-        );
+        return el.classList.contains("mini-composite") || !!el.querySelector(".mini-composite");
       }
       function isSlideMain(el) {
-        return (
-          el.classList.contains("slide-main") ||
-          !!el.querySelector(".slide-main")
-        );
+        return el.classList.contains("slide-main") || !!el.querySelector(".slide-main");
       }
 
       // Keep rule:
       // - Mini mode: keep slides that are mini-marked OR slide-main
       // - Non-mini:  keep slides that are NOT mini-marked OR slide-main (so slide-main is never filtered out)
       function keepFn(el) {
-        return hasMini
-          ? isMiniMarked(el) || isSlideMain(el)
-          : !isMiniMarked(el) || isSlideMain(el);
+        return hasMini ? isMiniMarked(el) || isSlideMain(el) : !isMiniMarked(el) || isSlideMain(el);
       }
 
       // Start the PDP with the correct images filtered in the carousels based on whether selected variant is Mini or not.
@@ -631,16 +457,13 @@
         $(".pswp-thumbnails").slick("unslick");
       }
 
-      $(".pswp-gallery").on(
-        "afterChange",
-        function (event, slick, currentSlide) {
-          if (currentSlide != 0) {
-            $("#zoom-button").addClass("disable");
-          } else {
-            $("#zoom-button").removeClass("disable");
-          }
+      $(".pswp-gallery").on("afterChange", function (event, slick, currentSlide) {
+        if (currentSlide != 0) {
+          $("#zoom-button").addClass("disable");
+        } else {
+          $("#zoom-button").removeClass("disable");
         }
-      );
+      });
     }
     if ($(".custom-cart-gallery")) {
       //Product page main slider
@@ -681,16 +504,13 @@
         $(".custom-cart-thumbnails").slick("unslick");
       }
 
-      $(".custom-cart-gallery").on(
-        "afterChange",
-        function (event, slick, currentSlide) {
-          if (currentSlide != 0) {
-            $("#zoom-button").addClass("disable");
-          } else {
-            $("#zoom-button").removeClass("disable");
-          }
+      $(".custom-cart-gallery").on("afterChange", function (event, slick, currentSlide) {
+        if (currentSlide != 0) {
+          $("#zoom-button").addClass("disable");
+        } else {
+          $("#zoom-button").removeClass("disable");
         }
-      );
+      });
     }
 
     $(document).ready(function () {
@@ -816,9 +636,7 @@
       });
     }
 
-    if (
-      $(".favorite-products:not(.best-potography) .cb-on-sale-slider").length
-    ) {
+    if ($(".favorite-products:not(.best-potography) .cb-on-sale-slider").length) {
       var onSaleCarouselTarget = $(".cb-on-sale-slider .collection-list");
       onSaleCarouselTarget.flickity({
         cellAlign: "left",
@@ -847,18 +665,12 @@
         pageDots: true,
         groupCells: false,
       });
-      $(".cb-two-column-callout-slider.init-slider .slider-button--prev").on(
-        "click",
-        function () {
-          calloutTarget.flickity("previous");
-        }
-      );
-      $(".cb-two-column-callout-slider.init-slider .slider-button--next").on(
-        "click",
-        function () {
-          calloutTarget.flickity("next");
-        }
-      );
+      $(".cb-two-column-callout-slider.init-slider .slider-button--prev").on("click", function () {
+        calloutTarget.flickity("previous");
+      });
+      $(".cb-two-column-callout-slider.init-slider .slider-button--next").on("click", function () {
+        calloutTarget.flickity("next");
+      });
       calloutTarget.on("change.flickity", function (event, index) {
         var button_index = index + 1;
         $("#slidertext-" + button_index)
@@ -898,11 +710,7 @@
         // $('[data-filter-item][data-filter-name*="' + searchVal.toLowerCase() + '"]').removeClass('hidden');
         filterListBlock.each(function () {
           let block = $(this);
-          let matchingItems = block.find(
-            '[data-filter-item][data-filter-name*="' +
-              searchVal.toLowerCase() +
-              '"]'
-          );
+          let matchingItems = block.find('[data-filter-item][data-filter-name*="' + searchVal.toLowerCase() + '"]');
 
           if (matchingItems.length > 0) {
             matchingItems.removeClass("hidden");
@@ -930,60 +738,39 @@
         let selectedFramingSwatch = $(this)
           .closest(".drawer__upsell-main")
           .find('input[type="radio"][name="Framing"]:checked').length
-          ? $(this)
-              .closest(".drawer__upsell-main")
-              .find('input[type="radio"][name="Framing"]:checked')
-          : $(this)
-              .closest(".drawer__upsell-main")
-              .find('input[type="radio"][name="Frame Color"]:checked');
+          ? $(this).closest(".drawer__upsell-main").find('input[type="radio"][name="Framing"]:checked')
+          : $(this).closest(".drawer__upsell-main").find('input[type="radio"][name="Frame Color"]:checked');
         console.log(selectedFramingSwatch);
         if (selectedFramingSwatch.length === 1) {
-          let framingContainer = $(selectedFramingSwatch).parents(
-            ".js-cb-framing-swatch-container"
-          );
+          let framingContainer = $(selectedFramingSwatch).parents(".js-cb-framing-swatch-container");
 
           if (framingContainer.length === 1) {
             let framingHandle = $(framingContainer).data("framing_swatch");
 
             let antiGlareFramingContainer = $(this)
               .closest(".drawer__upsell-main")
-              .find(
-                '.js-cb-framing-swatch-container[data-framing_swatch="' +
-                  framingHandle +
-                  " Anti-Glare" +
-                  '"]'
-              );
+              .find('.js-cb-framing-swatch-container[data-framing_swatch="' + framingHandle + " Anti-Glare" + '"]');
             if (antiGlareFramingContainer.length === 1) {
               $(selectedFramingSwatch).removeAttr("checked");
               $(selectedFramingSwatch).prop("checked", false);
 
               $(antiGlareFramingContainer).find("label").click();
-              $(framingContainer)
-                .find("label")
-                .addClass("pseudo-checked-swatch");
+              $(framingContainer).find("label").addClass("pseudo-checked-swatch");
             }
           }
         }
       } else {
-        document
-          .getElementById(`anti-glare-cart-drawer`)
-          .removeAttribute("checked");
+        document.getElementById(`anti-glare-cart-drawer`).removeAttribute("checked");
         $("#anti-glare-cart-drawer").removeAttr("checked");
         $("#anti-glare-cart-drawer").prop("checked", false);
 
         let selectedFramingSwatch = $(this)
           .closest(".drawer__upsell-main")
           .find('input[type="radio"][name="Framing"]:checked').length
-          ? $(this)
-              .closest(".drawer__upsell-main")
-              .find('input[type="radio"][name="Framing"]:checked')
-          : $(this)
-              .closest(".drawer__upsell-main")
-              .find('input[type="radio"][name="Frame Color"]:checked');
+          ? $(this).closest(".drawer__upsell-main").find('input[type="radio"][name="Framing"]:checked')
+          : $(this).closest(".drawer__upsell-main").find('input[type="radio"][name="Frame Color"]:checked');
         if (selectedFramingSwatch.length === 1) {
-          let framingContainer = $(selectedFramingSwatch).parents(
-            ".js-cb-framing-swatch-container"
-          );
+          let framingContainer = $(selectedFramingSwatch).parents(".js-cb-framing-swatch-container");
 
           if (framingContainer.length === 1) {
             let framingHandle = $(framingContainer).data("framing_swatch");
@@ -991,9 +778,7 @@
             let antiGlareFramingContainer = $(this)
               .closest(".drawer__upsell-main")
               .find(
-                '.js-cb-framing-swatch-container[data-framing_swatch="' +
-                  framingHandle.replace(" Anti-Glare", "") +
-                  '"]'
+                '.js-cb-framing-swatch-container[data-framing_swatch="' + framingHandle.replace(" Anti-Glare", "") + '"]',
               );
 
             if (antiGlareFramingContainer.length === 1) {
@@ -1008,29 +793,19 @@
     });
 
     $("#anti-glare").change(function () {
-      $(this)
-        .closest("product-info")
-        .find(".js-cb-framing-swatch-container label")
-        .removeClass("pseudo-checked-swatch");
+      $(this).closest("product-info").find(".js-cb-framing-swatch-container label").removeClass("pseudo-checked-swatch");
 
       if (this.checked) {
         $(this).attr("checked", "true");
         $(this).prop("checked", true);
 
-        let selectedFramingSwatch = $(this)
-          .closest("product-info")
-          .find('input[type="radio"][name="Framing"]:checked').length
-          ? $(this)
-              .closest("product-info")
-              .find('input[type="radio"][name="Framing"]:checked')
-          : $(this)
-              .closest("product-info")
-              .find('input[type="radio"][name="Frame Color"]:checked');
+        let selectedFramingSwatch = $(this).closest("product-info").find('input[type="radio"][name="Framing"]:checked')
+          .length
+          ? $(this).closest("product-info").find('input[type="radio"][name="Framing"]:checked')
+          : $(this).closest("product-info").find('input[type="radio"][name="Frame Color"]:checked');
 
         if (selectedFramingSwatch.length === 1) {
-          let framingContainer = $(selectedFramingSwatch).parents(
-            ".js-cb-framing-swatch-container"
-          );
+          let framingContainer = $(selectedFramingSwatch).parents(".js-cb-framing-swatch-container");
 
           console.log("cdebug framingContainer", framingContainer);
           console.log("cdebug selectedFramingSwatch", selectedFramingSwatch);
@@ -1040,21 +815,14 @@
 
             let antiGlareFramingContainer = $(this)
               .closest("product-info")
-              .find(
-                '.js-cb-framing-swatch-container[data-framing_swatch="' +
-                  framingHandle +
-                  " Anti-Glare" +
-                  '"]'
-              );
+              .find('.js-cb-framing-swatch-container[data-framing_swatch="' + framingHandle + " Anti-Glare" + '"]');
             if (antiGlareFramingContainer.length === 1) {
               $(selectedFramingSwatch).removeAttr("checked");
               $(selectedFramingSwatch).prop("checked", false);
 
               $(antiGlareFramingContainer).find("label").click();
               setTimeout(() => {
-                $(framingContainer)
-                  .find("label")
-                  .addClass("pseudo-checked-swatch");
+                $(framingContainer).find("label").addClass("pseudo-checked-swatch");
               }, 0);
             }
           }
@@ -1064,19 +832,12 @@
         $(this).removeAttr("checked");
         $(this).prop("checked", false);
 
-        let selectedFramingSwatch = $(this)
-          .closest("product-info")
-          .find('input[type="radio"][name="Framing"]:checked').length
-          ? $(this)
-              .closest("product-info")
-              .find('input[type="radio"][name="Framing"]:checked').length
-          : $(this)
-              .closest("product-info")
-              .find('input[type="radio"][name="Frame Color"]:checked');
+        let selectedFramingSwatch = $(this).closest("product-info").find('input[type="radio"][name="Framing"]:checked')
+          .length
+          ? $(this).closest("product-info").find('input[type="radio"][name="Framing"]:checked').length
+          : $(this).closest("product-info").find('input[type="radio"][name="Frame Color"]:checked');
         if (selectedFramingSwatch.length === 1) {
-          let framingContainer = $(selectedFramingSwatch).parents(
-            ".js-cb-framing-swatch-container"
-          );
+          let framingContainer = $(selectedFramingSwatch).parents(".js-cb-framing-swatch-container");
 
           if (framingContainer.length === 1) {
             let framingHandle = $(framingContainer).data("framing_swatch");
@@ -1084,9 +845,7 @@
             let antiGlareFramingContainer = $(this)
               .closest("product-info")
               .find(
-                '.js-cb-framing-swatch-container[data-framing_swatch="' +
-                  framingHandle.replace(" Anti-Glare", "") +
-                  '"]'
+                '.js-cb-framing-swatch-container[data-framing_swatch="' + framingHandle.replace(" Anti-Glare", "") + '"]',
               );
 
             if (antiGlareFramingContainer.length === 1) {
@@ -1154,35 +913,29 @@
     // });
 
     // page filters LIST
-    $(".page-filters-container .page-filters-list .page-filter-category").on(
-      "click",
-      function (e) {
-        e.preventDefault();
-        let searchVal = $(this).data("filter_val");
-        let filterItems = $("[data-page-filter-item]");
-        $(this).removeClass("active");
+    $(".page-filters-container .page-filters-list .page-filter-category").on("click", function (e) {
+      e.preventDefault();
+      let searchVal = $(this).data("filter_val");
+      let filterItems = $("[data-page-filter-item]");
+      $(this).removeClass("active");
 
-        $(this)
-          .parents(".page-filters-list")
-          .find(".page-filter-category")
-          .removeClass("active");
-        if (!$(this).hasClass("active")) {
-          $(this).addClass("active");
-        }
-        if (searchVal !== "" && searchVal.toLowerCase() !== "all") {
-          filterItems.addClass("hidden");
-          $(filterItems).each(function () {
-            let full_filter_val = $(this).data("page-filters");
-
-            if (full_filter_val.includes(searchVal.toLowerCase())) {
-              $(this).removeClass("hidden");
-            }
-          });
-        } else {
-          filterItems.removeClass("hidden");
-        }
+      $(this).parents(".page-filters-list").find(".page-filter-category").removeClass("active");
+      if (!$(this).hasClass("active")) {
+        $(this).addClass("active");
       }
-    );
+      if (searchVal !== "" && searchVal.toLowerCase() !== "all") {
+        filterItems.addClass("hidden");
+        $(filterItems).each(function () {
+          let full_filter_val = $(this).data("page-filters");
+
+          if (full_filter_val.includes(searchVal.toLowerCase())) {
+            $(this).removeClass("hidden");
+          }
+        });
+      } else {
+        filterItems.removeClass("hidden");
+      }
+    });
 
     // load more blogs
     var currentPage = 1;
@@ -1215,20 +968,18 @@
     }
 
     // gift card validation
-    $('.pdp-gift-card form[action="/cart/add"] button[type="submit"]').click(
-      function (e) {
-        $(".cb-gc-required").removeClass("error");
-        $(".cb-product-card.err-msg").addClass("hidden");
-        $(".cb-gc-required").each(function () {
-          let val = $(this).find("input").val();
-          if (val === "") {
-            e.preventDefault();
-            $(this).addClass("error");
-            $(".cb-product-card.err-msg").removeClass("hidden");
-          }
-        });
-      }
-    );
+    $('.pdp-gift-card form[action="/cart/add"] button[type="submit"]').click(function (e) {
+      $(".cb-gc-required").removeClass("error");
+      $(".cb-product-card.err-msg").addClass("hidden");
+      $(".cb-gc-required").each(function () {
+        let val = $(this).find("input").val();
+        if (val === "") {
+          e.preventDefault();
+          $(this).addClass("error");
+          $(".cb-product-card.err-msg").removeClass("hidden");
+        }
+      });
+    });
 
     $(".cb-gc-required input").each(function () {
       $(this).on("blur", function () {
@@ -1243,14 +994,10 @@
     });
 
     // footer newsletter subscribe validation
-    $('.footer-block form#email_signup button[type="submit"]').click(function (
-      e
-    ) {
+    $('.footer-block form#email_signup button[type="submit"]').click(function (e) {
       $(".newsletter-tips").addClass("hidden");
 
-      if (
-        $(".footer-block form#email_signup #confirm").prop("checked") === false
-      ) {
+      if ($(".footer-block form#email_signup #confirm").prop("checked") === false) {
         e.preventDefault();
         $(".newsletter-tips").removeClass("hidden");
       }
@@ -1266,11 +1013,7 @@
 
       Flickity.prototype.setPrevNextCells = function () {
         changeSlideClasses(this.previousSlide, "remove", "is-previous");
-        changeSlideClasses(
-          this.previousPrevSlide,
-          "remove",
-          "is-previous-previous"
-        );
+        changeSlideClasses(this.previousPrevSlide, "remove", "is-previous-previous");
         changeSlideClasses(this.nextSlide, "remove", "is-next");
         changeSlideClasses(this.nextNextSlide, "remove", "is-next-next");
 
@@ -1301,11 +1044,7 @@
         }
 
         changeSlideClasses(this.previousSlide, "add", "is-previous");
-        changeSlideClasses(
-          this.previousPrevSlide,
-          "add",
-          "is-previous-previous"
-        );
+        changeSlideClasses(this.previousPrevSlide, "add", "is-previous-previous");
         changeSlideClasses(this.nextSlide, "add", "is-next");
         changeSlideClasses(this.nextNextSlide, "add", "is-next-next");
       };
@@ -1370,13 +1109,8 @@
     //   }
     // })
 
-    if (
-      $(".announcement-bar-section").length &&
-      $(".shopify-section-header-sticky").length
-    ) {
-      $(".announcement-bar-section").prependTo(
-        ".shopify-section-header-sticky"
-      );
+    if ($(".announcement-bar-section").length && $(".shopify-section-header-sticky").length) {
+      $(".announcement-bar-section").prependTo(".shopify-section-header-sticky");
     }
 
     // Travel Guide Post sliders
@@ -1530,15 +1264,11 @@ new Swiper(".images-banner-item-wrapper", {
 
 // begin drawer filter search function
 document.addEventListener("DOMContentLoaded", function () {
-  var filterSearchInput = document.querySelectorAll(
-    ".gm-filter-search-container input"
-  );
+  var filterSearchInput = document.querySelectorAll(".gm-filter-search-container input");
 
   filterSearchInput.forEach((searchIn) => {
     searchIn.addEventListener("keyup", function (event) {
-      var filterItems = this.closest(
-        ".mobile-facets__submenu"
-      ).querySelectorAll(".mobile-facets__item");
+      var filterItems = this.closest(".mobile-facets__submenu").querySelectorAll(".mobile-facets__item");
       console.log("Enter Text", this.value);
       const in_txt = this.value.toLowerCase();
       filterItems.forEach((item) => {
@@ -1546,9 +1276,7 @@ document.addEventListener("DOMContentLoaded", function () {
       });
       if (in_txt != "") {
         filterItems.forEach((item) => {
-          const item_text = item
-            .querySelector(".facet-checkbox__text")
-            .innerText.toLowerCase();
+          const item_text = item.querySelector(".facet-checkbox__text").innerText.toLowerCase();
           if (item_text.indexOf(in_txt) == -1) {
             // console.log("search result", item_text.indexOf(in_txt));
             item.classList.add("is-hidden");
@@ -1571,10 +1299,7 @@ window.addEventListener("load", function () {
   // console.log("sort_type", sort_type);
 
   if (sort_type) {
-    document.querySelector(
-      ".gm-sort-accordion input.mobile-facets__checkbox[data-sort-type='" +
-        sort_type +
-        "']"
-    ).checked = true;
+    document.querySelector(".gm-sort-accordion input.mobile-facets__checkbox[data-sort-type='" + sort_type + "']").checked =
+      true;
   }
 });
