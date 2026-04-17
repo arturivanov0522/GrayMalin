@@ -9,6 +9,18 @@ function trackPreviousOption1(currentVariant) {
   return {wasNoFrame, previousValue};
 }
 
+function isMiniFrameStyle(option1) {
+  if (!option1) return false;
+  const raw = String(option1).trim();
+  if (raw === "Mini") return true;
+  const o = raw
+    .toLowerCase()
+    .replace(/[-_]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  return o === "mini frame";
+}
+
 function getFocusableElements(container) {
   return Array.from(
     container.querySelectorAll(
@@ -1203,7 +1215,7 @@ class VariantSelects extends HTMLElement {
       }
     };
 
-    const showOnlyMiniSize = selectedOption === "Mini";
+    const showOnlyMiniSize = isMiniFrameStyle(selectedOption);
     const hideMiniSize =
       selectedOption === "Premium Archival" ||
       selectedOption === "Shadow Box" ||
@@ -1213,7 +1225,19 @@ class VariantSelects extends HTMLElement {
       const handle = option.dataset.valueHandle;
       if (showOnlyMiniSize) {
         option.style.display = handle === "Mini" ? "flex" : "none";
+
+        if (handle === "Mini") {
+          setTimeout(() => {
+            option.click();
+          }, 100);
+        }
         return;
+      } else {
+        if (handle === "Small") {
+          setTimeout(() => {
+            option.click();
+          }, 100);
+        }
       }
 
       if (hideMiniSize && handle === "Mini") {
@@ -1666,7 +1690,8 @@ class VariantSelects extends HTMLElement {
     if (this.currentVariant && antiGlareTitle && antiGlareDescription) {
       const isShadowBox =
         this.currentVariant.option1 === "Shadow Box" ||
-        this.currentVariant.option1 === "Mini" || this.currentVariant.option1 === "No Frame" ||
+        isMiniFrameStyle(this.currentVariant.option1) ||
+        this.currentVariant.option1 === "No Frame" ||
         (this.currentVariant.title &&
           this.currentVariant.title.indexOf("Shadow Box") > -1);
 
@@ -1791,11 +1816,15 @@ class VariantSelects extends HTMLElement {
       }
     };
 
-    var frameStyle = this.currentVariant.option1;
-    // "No Frame / Print Only" must remain selectable even on Mini
+    var frameStyle = this.currentVariant?.option1;
     setNoFrameAvailability(false);
 
-    if (this.currentVariant.option1 == "Mini") {
+    const noFrameWrap = noFrameInput?.closest?.(".input-label-wrap");
+    if (noFrameWrap) {
+      noFrameWrap.style.display = isMiniFrameStyle(frameStyle) ? "none" : "";
+    }
+
+    if (this.currentVariant && isMiniFrameStyle(this.currentVariant.option1)) {
       if (!antiGlareInput.checked) {
         antiGlareInput.setAttribute("disabled", "true");
       }
@@ -1884,7 +1913,7 @@ class VariantSelects extends HTMLElement {
             const valueSize = option.getAttribute("data-value-size");
             const valueSizePrint = option.getAttribute("data-value-size-print");
 
-            if (window.oldFrameStyle == "Mini") {
+            if (isMiniFrameStyle(window.oldFrameStyle)) {
               input.checked = true;
               dropdown_header.forEach((header) => {
                 const selectHeaderText = header.querySelector(
@@ -1935,7 +1964,7 @@ class VariantSelects extends HTMLElement {
             const valueSize = option.getAttribute("data-value-size");
             const valueSizePrint = option.getAttribute("data-value-size-print");
 
-            if (window.oldFrameStyle == "Mini") {
+            if (isMiniFrameStyle(window.oldFrameStyle)) {
               input.checked = true;
               dropdown_header.forEach((header) => {
                 const selectHeaderText = header.querySelector(
@@ -2103,7 +2132,7 @@ class VariantSelects extends HTMLElement {
   }
 
   onUpdateGallery() {
-    var frameStyle = this.currentVariant.option1;
+    var frameStyle = this.currentVariant?.option1;
     var main_slider = $(".product__media-wrapper .main-product-gallery");
     var thumbnail_slider = $(".product__media-wrapper .main-thubnails");
 
@@ -2153,7 +2182,7 @@ class VariantSelects extends HTMLElement {
       unFilterSlick();
 
       // 2) Pick the correct predicate based on frame style
-      var keepFn = frameStyle === "Mini" ? keepMini : keepNonMini;
+      var keepFn = isMiniFrameStyle(frameStyle) ? keepMini : keepNonMini;
 
       // 3) Apply the chosen filter to BOTH sliders uniformly
       [main_slider, thumbnail_slider].forEach(function ($g) {
@@ -2229,7 +2258,8 @@ class VariantSelects extends HTMLElement {
       return;
     }
 
-    const isMiniSelected = this.currentVariant && this.currentVariant.option1 === "Mini";
+    const isMiniSelected =
+      this.currentVariant && isMiniFrameStyle(this.currentVariant.option1);
     const mainProductCardUrl = isMiniSelected && frameUrlMini ? frameUrlMini : frameUrlNs;
 
     if ($(".main-product-gallery div:not(.other) .card__media").length > 1) {
