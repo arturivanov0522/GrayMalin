@@ -12303,6 +12303,17 @@ media-gallery .hidden {
   pointer-events: none;
 }
 
+/* Block clicks on the whole framing swatch (incl. option title); :has covers swatches without .color-swatch (e.g. cart). */
+.option-framing.product-form__input .js-cb-framing-swatch-container:has(> input:is(:disabled, .disabled)) {
+  pointer-events: none;
+  opacity: 1;
+}
+
+.option-framing.product-form__input .js-cb-framing-swatch-container:has(> input:is(:disabled, .disabled)) input[type="radio"].disabled + label,
+.option-framing.product-form__input .js-cb-framing-swatch-container:has(> input:is(:disabled, .disabled)) input[type="radio"]:disabled + label {
+  opacity: 0.5;
+}
+
 .cb-product-card .card__media .mini-size-compare .mini-image .size-compare-frame {
   transform: none !important;
   width: 32.9% !important;

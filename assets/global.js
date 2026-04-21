@@ -1817,11 +1817,12 @@ class VariantSelects extends HTMLElement {
     };
 
     var frameStyle = this.currentVariant?.option1;
-    setNoFrameAvailability(false);
-
     const noFrameWrap = noFrameInput?.closest?.(".input-label-wrap");
+    const disableNoFrameForMini =
+      !!frameStyle && isMiniFrameStyle(frameStyle);
+    setNoFrameAvailability(disableNoFrameForMini);
     if (noFrameWrap) {
-      noFrameWrap.style.display = isMiniFrameStyle(frameStyle) ? "none" : "";
+      noFrameWrap.style.display = "";
     }
 
     if (this.currentVariant && isMiniFrameStyle(this.currentVariant.option1)) {
@@ -3322,7 +3323,11 @@ class VariantRadios extends VariantSelects {
       input.disabled = !isAvailable;
 
       if (wrapper) {
-        wrapper.classList.toggle("disabled", !isAvailable);
+        // Frame color swatches: toggle disabled only on the input so label opacity
+        // matches the rest of the site (avoid .disabled on the wrapper compounding dimming).
+        if (!colorSwatchWrapper) {
+          wrapper.classList.toggle("disabled", !isAvailable);
+        }
         // Keep color swatches visible but disabled; only hide non-swatch options
         if (!colorSwatchWrapper) {
           wrapper.style.display = isAvailable ? "" : "none";
