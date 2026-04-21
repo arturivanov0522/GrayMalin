@@ -10805,6 +10805,20 @@ fieldset input:not(.noframe-input) {
   margin-top: 4rem;
 }
 
+.frame-sizes-content .size-and-more-img-wrap {
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  display: flex;
+  position: absolute;
+  bottom: 30%;
+}
+
+.frame-sizes-content .size-and-more-img-wrap img {
+  margin-bottom: 0;
+  padding: 13%;
+  width: 100%;
+}
+
 .size-and-more-detail-tab-item-card {
   margin-bottom: 3rem;
 }
@@ -10814,6 +10828,7 @@ fieldset input:not(.noframe-input) {
 
 .size-and-more-detail-tab-item-card .card-item-image-wrapper img {
   width: 100%;
+  border: none;
 }
 
 .card-flex {
@@ -10828,58 +10843,76 @@ fieldset input:not(.noframe-input) {
   gap: 2px;
 }
 
+.frame-sizes-content .size-and-more-img-wrap.size-guide-small,
+.frame-sizes-content .size-and-more-img-wrap.size-guide-medium,
+.frame-sizes-content .size-and-more-img-wrap.size-guide-large {
+  bottom: 44%;
+}
+
+.frame-sizes-content .size-and-more-img-wrap.size-guide-x-large,
+.frame-sizes-content .size-and-more-img-wrap.size-guide-oversize,
+.frame-sizes-content .size-and-more-img-wrap.size-guide-collector {
+  bottom: 36%;
+}
+
+.frame-sizes-content .size-and-more-img-wrap.size-guide-small-vertical,
+.frame-sizes-content .size-and-more-img-wrap.size-guide-medium-vertical,
+.frame-sizes-content .size-and-more-img-wrap.size-guide-large-vertical {
+  bottom: 44%;
+}
+
+.frame-sizes-content .size-and-more-img-wrap.size-guide-x-large-vertical,
+.frame-sizes-content .size-and-more-img-wrap.size-guide-oversize-vertical,
+.frame-sizes-content .size-and-more-img-wrap.size-guide-collector-vertical {
+  bottom: 28%;
+}
+
 .size-guide-small {
-  width: 20%;
+  width: 18%;
 }
 
 .size-guide-medium {
-  width: 28%;
+  width: 24%;
 }
 
 .size-guide-large {
-  width: 33%;
+  width: 28%;
 }
 
 .size-guide-x-large {
-  width: 42%;
+  width: 31%;
 }
 
 .size-guide-oversize {
-  width: 50%;
+  width: 34%;
 }
 
 .size-guide-collector {
-  width: 66%;
+  width: 36%;
 }
 
 .size-guide-small-vertical {
-  width: 13%;
-  width: 26px;
+  width: 10%;
 }
 
 .size-guide-medium-vertical {
-  width: 17%;
-  width: 35px;
+  width: 12%;
 }
 
 .size-guide-large-vertical {
-  width: 20%;
-  width: 41px;
+  width: 16%;
 }
 
 .size-guide-x-large-vertical {
-  width: 25%;
-  width: 51px;
+  width: 19%;
 }
 
 .size-guide-oversize-vertical {
-  width: 29%;
-  width: 60px;
+  width: 22%;
 }
 
 .size-guide-collector-vertical {
-  width: 37%;
-  width: 80px;
+  width: 24%;
 }
 
 .card-item-info-size {

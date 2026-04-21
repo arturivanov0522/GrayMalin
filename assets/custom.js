@@ -364,6 +364,38 @@
       return 0;
     }
 
+    function getFrameSizeForSizeGuideCard(cardId) {
+      const map = {
+        "size-Small": "size-small",
+        "size-Medium": "size-medium",
+        "size-Large": "size-large",
+        "size-X-Large": "size-x-large",
+        "size-Oversized": "size-oversized",
+        "size-Grand": "size-grand",
+        "size-Collector": "size-collector",
+      };
+      return map[cardId || ""] || "size-large";
+    }
+
+    function updateSizeGuideInroomBackgrounds() {
+      const desktopRaw = $(".main-product-gallery .slide-wall-preview").first().attr("data-inroom-desktop");
+      if (!desktopRaw) return;
+
+      const urls = desktopRaw.split("|||");
+      if (!urls.length || !urls[0]) return;
+
+      $(".size-and-more-detail-tab-item-card .card-item-image-wrapper.size-guide-image").each(function () {
+        const $wrap = $(this);
+        const cardId = $wrap.closest(".size-and-more-detail-tab-item-card").attr("id");
+        const frameSize = getFrameSizeForSizeGuideCard(cardId);
+        const index = getInroomImageIndexFromFrameSize(frameSize);
+        const url = urls[index] || urls[0];
+        if (url) {
+          $wrap.css("background-image", 'url("' + url + '")');
+        }
+      });
+    }
+
     function updateSlideWallPreviewInroomBackground() {
       const $slidePreviews = $(slideWallPreviewSelector);
       const $checked = $(
@@ -411,6 +443,7 @@
         frameSize,
       );
       updateSlideWallPreviewInroomBackground();
+      updateSizeGuideInroomBackgrounds();
       activateWallPreviewSlide();
     });
 
@@ -423,9 +456,18 @@
       updateSlideWallPreviewInroomBackground();
     }
 
+    updateSizeGuideInroomBackgrounds();
+
+    if (typeof subscribe === "function" && typeof PUB_SUB_EVENTS !== "undefined") {
+      subscribe(PUB_SUB_EVENTS.variantChange, function () {
+        updateSizeGuideInroomBackgrounds();
+      });
+    }
+
     $(window).on("resize", function () {
       if ($(".slide-wall-preview[data-inroom-desktop]").length) {
         updateSlideWallPreviewInroomBackground();
+        updateSizeGuideInroomBackgrounds();
       }
     });
 
