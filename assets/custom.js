@@ -355,6 +355,7 @@
       ".main-thubnails .slide-wall-preview, " +
       ".custom-cart-gallery .slide-wall-preview, " +
       ".custom-cart-thumbnails .slide-wall-preview";
+    const slideMainProductCardMediaSelector =  ".main-product-gallery .main-view .card__inner"
 
     function getInroomImageIndexFromFrameSize(frameSize) {
       if (!frameSize) return 0;
@@ -442,6 +443,10 @@
         "data-frame-size",
         frameSize,
       );
+      $(slideMainProductCardMediaSelector).attr(
+        "data-frame-size",
+        frameSize,
+      );
       updateSlideWallPreviewInroomBackground();
       updateSizeGuideInroomBackgrounds();
       activateWallPreviewSlide();
@@ -450,6 +455,10 @@
     if ($(".option-print-size input:checked").length > 0) {
       const frameSize = $(".product__info-wrapper .option-print-size input:checked").data("frame-size");
       $(slideWallPreviewSelector).attr(
+        "data-frame-size",
+        frameSize,
+      );
+      $(slideMainProductCardMediaSelector).attr(
         "data-frame-size",
         frameSize,
       );
@@ -591,6 +600,10 @@
             .data("frame-size");
           if (frameSize) {
             $(slideWallPreviewSelector).attr(
+              "data-frame-size",
+              frameSize,
+            );
+            $(slideMainProductCardMediaSelector).attr(
               "data-frame-size",
               frameSize,
             );

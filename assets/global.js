@@ -1746,7 +1746,6 @@ class VariantSelects extends HTMLElement {
     //   antiGlareInput.removeAttribute('disabled');
     // }
     this.onUpdateGallery();
-    this.applyDynamicFramingDimensions();
 
     const setNoFrameAvailability = (shouldDisable) => {
       if (!noFrameInput) return;
@@ -2256,7 +2255,6 @@ class VariantSelects extends HTMLElement {
       );
     }
 
-    this.applyDynamicFramingDimensions();
   }
 
   getSelectedPrintSizeInfo() {
@@ -2321,96 +2319,6 @@ class VariantSelects extends HTMLElement {
     }
 
     return resolved;
-  }
-
-  applyDynamicFramingDimensions() {
-    const {sizeHandle, printWidthIn} = this.getSelectedPrintSizeInfo();
-    if (!printWidthIn) return;
-
-    const frameStyle =
-      this.currentVariant?.option1 ||
-      (this.currentVariant?.title ? this.currentVariant.title : "");
-    const isShadowBox = String(frameStyle).toLowerCase().includes("shadow box");
-    const inches = this.resolveFramingInches(sizeHandle, frameStyle);
-    const sectionId = this.dataset?.section;
-    const scopeRoot =
-      (sectionId && document.getElementById(`MainProduct-${sectionId}`)) ||
-      document;
-
-    const targets = [
-      ...scopeRoot.querySelectorAll(
-        ".card__media.main_product_card_media, .card__media.wall_table_preview"
-      ),
-    ];
-
-    const applyToTarget = (target) => {
-      const frameEl = target.querySelector(".frame");
-      if (frameEl) {
-        frameEl.classList.toggle("frame-style--sb", isShadowBox);
-      }
-
-      const img = target.querySelector(".print--edge img");
-      if (!img) return;
-
-      const applyFromWidth = (wPx) => {
-        if (!wPx || !Number.isFinite(wPx) || wPx <= 0) return;
-        const pxPerIn = wPx / printWidthIn;
-
-        // 2-pass convergence (padding affects available image size in some layouts)
-        const setVars = () => {
-          target.style.setProperty(
-            "--gm-print-border-pad",
-            `${pxPerIn * inches.printBorder}px`
-          );
-          target.style.setProperty("--gm-mat-pad", `${pxPerIn * inches.mat}px`);
-          target.style.setProperty(
-            "--gm-frame-pad",
-            `${pxPerIn * inches.frame}px`
-          );
-
-          const sigH = Math.max(10, Math.min(48, wPx * 0.065));
-          target.style.setProperty("--gm-signature-h", `${sigH}px`);
-        };
-
-        setVars();
-        requestAnimationFrame(() => {
-          const w2 = img.getBoundingClientRect().width;
-          if (w2 && Number.isFinite(w2) && w2 > 0) {
-            const pxPerIn2 = w2 / printWidthIn;
-            target.style.setProperty(
-              "--gm-print-border-pad",
-              `${pxPerIn2 * inches.printBorder}px`
-            );
-            target.style.setProperty(
-              "--gm-mat-pad",
-              `${pxPerIn2 * inches.mat}px`
-            );
-            target.style.setProperty(
-              "--gm-frame-pad",
-              `${pxPerIn2 * inches.frame}px`
-            );
-            const sigH2 = Math.max(10, Math.min(48, w2 * 0.065));
-            target.style.setProperty("--gm-signature-h", `${sigH2}px`);
-          }
-        });
-      };
-
-      const w = img.getBoundingClientRect().width;
-      if (w && Number.isFinite(w) && w > 0) {
-        applyFromWidth(w);
-      } else {
-        img.addEventListener(
-          "load",
-          () => {
-            const wl = img.getBoundingClientRect().width;
-            if (wl && Number.isFinite(wl) && wl > 0) applyFromWidth(wl);
-          },
-          {once: true}
-        );
-      }
-    };
-
-    targets.forEach(applyToTarget);
   }
 
   updateColorSwatchSelectionAbility() {
