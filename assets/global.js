@@ -1144,6 +1144,8 @@ class VariantSelects extends HTMLElement {
       ".custom-select-dropdown-header"
     );
 
+    this.isMiniSelected = false;
+
     this.addEventListener("change", this.onVariantChange);
     this.updateVariantDisplayProperty();
     this.clickOnSizeOption(
@@ -1221,6 +1223,7 @@ class VariantSelects extends HTMLElement {
       selectedOption === "Shadow Box" ||
       selectedOption === "No Frame";
 
+
     sizeOptions.forEach((option) => {
       const handle = option.dataset.valueHandle;
       if (showOnlyMiniSize) {
@@ -1230,14 +1233,9 @@ class VariantSelects extends HTMLElement {
           setTimeout(() => {
             option.click();
           }, 100);
+          this.isMiniSelected = true;
         }
         return;
-      } else {
-        if (handle === "Small") {
-          setTimeout(() => {
-            option.click();
-          }, 100);
-        }
       }
 
       if (hideMiniSize && handle === "Mini") {
@@ -1250,6 +1248,41 @@ class VariantSelects extends HTMLElement {
 
     if (showOnlyMiniSize) {
       selectSizeByHandle("Mini");
+      return;
+    }
+
+    console.log("isMiniSelected", this.isMiniSelected);
+    console.log("showOnlyMiniSize", showOnlyMiniSize);
+    console.log("hideMiniSize", hideMiniSize);
+
+    if (this.isMiniSelected && !showOnlyMiniSize) {
+      const printSizeRoot = this.querySelector("#product-select-print-size");
+      const dropdown = printSizeRoot?.closest(".custom-select-dropdown");
+      const headerEl = dropdown?.querySelector(".custom-select-dropdown-header");
+      if (headerEl) {
+        const paperAttr =
+          selectedOption === "No Frame" ? "" : ' style="display:none;"';
+        const promptHtml = `Select <span class="paper"${paperAttr}> Paper</span> Size`;
+        const desktop = headerEl.querySelector(".select-header-text");
+        const mobile = headerEl.querySelector(".select-header-text-mobile");
+        if (desktop) desktop.innerHTML = promptHtml;
+        if (mobile) mobile.innerHTML = promptHtml;
+      }
+      const firstPrintOption = this.querySelector(
+        '#product-select-print-size .input-label-wrap.option-input[data-value-type="print-size"]'
+      );
+      const formId = firstPrintOption?.getAttribute("data-add-to-cart-form");
+      const addBtn = formId ? document.getElementById(formId) : null;
+      if (addBtn) {
+        addBtn.classList.add("no-size-selected-yet");
+        addBtn.setAttribute("disabled", "disabled");
+        const btnText = addBtn.querySelector(".button-text");
+        if (btnText && window.variantStrings?.addToCart) {
+          btnText.textContent = window.variantStrings.addToCart;
+        }
+      }
+
+      this.isMiniSelected = false;
       return;
     }
 
