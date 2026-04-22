@@ -1663,7 +1663,7 @@ class VariantSelects extends HTMLElement {
     this.updateLineItemProperties();
     this.updateVariantDisplayProperty();
 
-    const {wasNoFrame} = trackPreviousOption1(this.currentVariant);
+    const {wasNoFrame, previousValue} = trackPreviousOption1(this.currentVariant);
 
     let selectedEditionType = null;
 
@@ -1713,7 +1713,7 @@ class VariantSelects extends HTMLElement {
       noFrameWrap.style.display = "";
     }
 
-    this.currentVariant && this.setSizeAndColorOptions(antiGlareInput, colorOptions, sizeOptions, onlyPA);
+    this.currentVariant && this.setSizeAndColorOptions(antiGlareInput, colorOptions, sizeOptions, onlyPA, previousValue);
 
     // End: Manage the Edition Type in the size select dropdown
     //If Shadow Box Frame is selected disable Anti Glare
@@ -1914,14 +1914,24 @@ class VariantSelects extends HTMLElement {
     window.oldFrameStyle = frameStyle;
   }
 
-  setSizeAndColorOptions(antiGlareInput, colorOptions, sizeOptions, onlyPA) {
+  setSizeAndColorOptions(antiGlareInput, colorOptions, sizeOptions, onlyPA, previousValue) {
     // If Mini is chosen as Frame Style (option1)
     const isMiniFrame = isMiniFrameStyle(this.currentVariant.option1);
-    const optionVal = isMiniFrame ? "Mini" : "Small";
-    const option = this.querySelector(
-      `#product-select-print-size .input-label-wrap.option-input[data-value-handle="${optionVal}"]`,
-    );
-    option.click();
+    const wasMiniFrameContext = isMiniFrameStyle(previousValue);
+
+    if (isMiniFrame) {
+      const optionVal = "Mini";
+      const option = this.querySelector(
+        `#product-select-print-size .input-label-wrap.option-input[data-value-handle="${optionVal}"]`,
+      );
+      if (option) option.click();
+    } else if (wasMiniFrameContext) {
+      const optionVal = "Small";
+      const option = this.querySelector(
+        `#product-select-print-size .input-label-wrap.option-input[data-value-handle="${optionVal}"]`,
+      );
+      if (option) option.click();
+    }
 
     if (isMiniFrame) {
       // hide anti-glare option
