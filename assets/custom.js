@@ -397,29 +397,6 @@
       });
     }
 
-    function updateSlideWallPreviewInroomBackground() {
-      const $slidePreviews = $(slideWallPreviewSelector);
-      const $checked = $(
-        ".product__info-wrapper .option-print-size input:checked, product-info .option-print-size input:checked",
-      ).first();
-      const frameSize = $checked.length ? $checked.data("frame-size") : "size-large";
-
-      $slidePreviews.each(function () {
-        const $el = $(this);
-        const desktopUrls = $el.data("inroom-desktop");
-        if (!desktopUrls) return;
-
-        const urls = desktopUrls.split("|||");
-        const index = getInroomImageIndexFromFrameSize(frameSize);
-        const url = urls[index] || urls[0];
-        if (url) {
-          $el.css({
-            "background-image": 'url("' + url + '")',
-          });
-        }
-      });
-    }
-
     function activateWallPreviewSlide() {
       const $gallery = $(".main-product-gallery.pswp-gallery");
       if (!$gallery.length || !$gallery.hasClass("slick-initialized")) return;
@@ -437,45 +414,42 @@
     }
 
     //Product page option frames size wall preview
-    $(".option-print-size label").on("click", function () {
-      const frameSize = $(".product__info-wrapper .option-print-size #" + $(this).attr("for")).data("frame-size");
-      $(slideWallPreviewSelector).attr(
-        "data-frame-size",
-        frameSize,
-      );
-      $(slideMainProductCardMediaSelector).attr(
-        "data-frame-size",
-        frameSize,
-      );
-      updateSlideWallPreviewInroomBackground();
+    function applyPrintSizeFrameSizeAndBackgrounds({ activateSlide = false } = {}) {
+      const $checked = $(
+        ".product__info-wrapper .option-print-size input:checked, product-info .option-print-size input:checked",
+      ).first();
+      const $selectedOpt = $(".product__info-wrapper .option-print-size select option:selected, product-info .option-print-size select option:selected").first();
+      const frameSize = $checked.data("frame-size") || $selectedOpt.data("frame-size") || "size-large";
+
+      $(slideWallPreviewSelector).attr("data-frame-size", frameSize);
+      $(slideMainProductCardMediaSelector).attr("data-frame-size", frameSize);
       updateSizeGuideInroomBackgrounds();
-      activateWallPreviewSlide();
+      if (activateSlide) activateWallPreviewSlide();
+    }
+
+    // Delegated so it survives section re-render (and works for radios + selects)
+    $(document).on("change click", ".option-print-size input, .option-print-size select, .option-print-size label", function () {
+      applyPrintSizeFrameSizeAndBackgrounds({ activateSlide: true });
     });
 
     if ($(".option-print-size input:checked").length > 0) {
-      const frameSize = $(".product__info-wrapper .option-print-size input:checked").data("frame-size");
-      $(slideWallPreviewSelector).attr(
-        "data-frame-size",
-        frameSize,
-      );
-      $(slideMainProductCardMediaSelector).attr(
-        "data-frame-size",
-        frameSize,
-      );
-      updateSlideWallPreviewInroomBackground();
+      applyPrintSizeFrameSizeAndBackgrounds();
     }
 
     updateSizeGuideInroomBackgrounds();
 
     if (typeof subscribe === "function" && typeof PUB_SUB_EVENTS !== "undefined") {
       subscribe(PUB_SUB_EVENTS.variantChange, function () {
-        updateSizeGuideInroomBackgrounds();
+        // Variant changes can re-render the picker/gallery; wait a tick then re-apply size attrs
+        setTimeout(() => {
+          applyPrintSizeFrameSizeAndBackgrounds();
+          updateSizeGuideInroomBackgrounds();
+        }, 0);
       });
     }
 
     $(window).on("resize", function () {
       if ($(".slide-wall-preview[data-inroom-desktop]").length) {
-        updateSlideWallPreviewInroomBackground();
         updateSizeGuideInroomBackgrounds();
       }
     });
@@ -608,7 +582,6 @@
               frameSize,
             );
           }
-          updateSlideWallPreviewInroomBackground();
         }, 50);
       });
     }

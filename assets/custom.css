@@ -1577,6 +1577,18 @@ html {
   height: 100%;
 }
 
+/* In-room background images are provided via CSS variables on the element.
+   JS only toggles data-frame-size; CSS swaps the correct preloaded image instantly. */
+.slide-wall-preview {
+  background-image: var(--inroom-0);
+}
+.slide-wall-preview[data-frame-size="size-x-large"],
+.slide-wall-preview[data-frame-size="size-oversized"],
+.slide-wall-preview[data-frame-size="size-grand"],
+.slide-wall-preview[data-frame-size="size-collector"] {
+  background-image: var(--inroom-1, var(--inroom-0));
+}
+
 .main-thubnails .slide-wall-preview {
   /* aspect-ratio: 1 / 1; */
   aspect-ratio: 1.25 / 1;
