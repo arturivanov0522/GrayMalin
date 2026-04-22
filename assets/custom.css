@@ -365,6 +365,7 @@
 
 .no-grid-lines.multicolumn-list {
   gap: 24px;
+  row-gap: 12px;
 }
 
 .full-width {
@@ -6987,7 +6988,7 @@ body:has(.variant-picker__container.active) .section-header.shopify-section-grou
 }
 
 .grid-block .grid.use-grid .grid__item {
-  width: 100%;
+  width: 100% !important;
   max-width: 100%;
   min-width: 0;
 }
@@ -7372,6 +7373,7 @@ body:has(.variant-picker__container.active) .section-header.shopify-section-grou
 
   .grid-block .grid--1-col-tablet-down {
     gap: 24px;
+    row-gap: 12px;
   }
 
   .grid-block .grid-lines.grid--1-col-tablet-down {
