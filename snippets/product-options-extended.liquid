@@ -165,27 +165,15 @@
     assign hide_mini_from_d2c = true
   endif
 
+  # set hide_mini_from_d2c to false to display minis
+  assign hide_mini_from_d2c = false
+
   assign is_a_final_sale_product = false
   if product.title contains 'Final Sale'
     assign is_a_final_sale_product = true
   endif
 -%}
 
-{% comment %}
-  {% if product.metafields.custom.hide_mini_variants_from_d2c %}
-    {% unless customer.tags contains 'wholesale' %}
-      <style>
-        .frame-style-mini {
-          display: none;
-        }
-
-        {% comment %} .product__info-container .flag {
-          display: none;
-        } {% endcomment %}
-      </style>
-    {% endunless %}
-  {% endif %}
-{% endcomment %}
 {%- unless framing_option_position == false -%}
   <div id="cb-framing_option_position" style="display: none;" data-opt_pos="{{ framing_option_position }}"></div>
 {%- endunless -%}
