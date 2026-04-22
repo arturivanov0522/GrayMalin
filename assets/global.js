@@ -13,38 +13,29 @@ function isMiniFrameStyle(option1) {
   if (!option1) return false;
   const raw = String(option1).trim();
   if (raw === "Mini") return true;
-  const o = raw
-    .toLowerCase()
-    .replace(/[-_]+/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-  return o === "mini frame";
+  let o = raw.toLowerCase().replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim();
+  o = o.replace(" anti glare", "").trim();
+  return o === "mini frame" || o === "mini";
 }
 
 function getFocusableElements(container) {
   return Array.from(
     container.querySelectorAll(
-      "summary, a[href], button:enabled, [tabindex]:not([tabindex^='-']), [draggable], area, input:not([type=hidden]):enabled, select:enabled, textarea:enabled, object, iframe"
-    )
+      "summary, a[href], button:enabled, [tabindex]:not([tabindex^='-']), [draggable], area, input:not([type=hidden]):enabled, select:enabled, textarea:enabled, object, iframe",
+    ),
   );
 }
 
 document.querySelectorAll('[id^="Details-"] summary').forEach((summary) => {
   summary.setAttribute("role", "button");
-  summary.setAttribute(
-    "aria-expanded",
-    summary.parentNode.hasAttribute("open")
-  );
+  summary.setAttribute("aria-expanded", summary.parentNode.hasAttribute("open"));
 
   if (summary.nextElementSibling.getAttribute("id")) {
     summary.setAttribute("aria-controls", summary.nextElementSibling.id);
   }
 
   summary.addEventListener("click", (event) => {
-    event.currentTarget.setAttribute(
-      "aria-expanded",
-      !event.currentTarget.closest("details").hasAttribute("open")
-    );
+    event.currentTarget.setAttribute("aria-expanded", !event.currentTarget.closest("details").hasAttribute("open"));
   });
 
   if (summary.closest("header-drawer, menu-drawer")) return;
@@ -61,12 +52,7 @@ function trapFocus(container, elementToFocus = container) {
   removeTrapFocus();
 
   trapFocusHandlers.focusin = (event) => {
-    if (
-      event.target !== container &&
-      event.target !== last &&
-      event.target !== first
-    )
-      return;
+    if (event.target !== container && event.target !== last && event.target !== first) return;
 
     document.addEventListener("keydown", trapFocusHandlers.keydown);
   };
@@ -84,10 +70,7 @@ function trapFocus(container, elementToFocus = container) {
     }
 
     //  On the first focusable element and tab backward, focus the last element.
-    if (
-      (event.target === container || event.target === first) &&
-      event.shiftKey
-    ) {
+    if ((event.target === container || event.target === first) && event.shiftKey) {
       event.preventDefault();
       last.focus();
     }
@@ -145,24 +128,20 @@ function focusVisiblePolyfill() {
   window.addEventListener(
     "focus",
     () => {
-      if (currentFocusedElement)
-        currentFocusedElement.classList.remove("focused");
+      if (currentFocusedElement) currentFocusedElement.classList.remove("focused");
 
       if (mouseClick) return;
 
       currentFocusedElement = document.activeElement;
       currentFocusedElement.classList.add("focused");
     },
-    true
+    true,
   );
 }
 
 function pauseAllMedia() {
   document.querySelectorAll(".js-youtube").forEach((video) => {
-    video.contentWindow.postMessage(
-      '{"event":"command","func":"' + "pauseVideo" + '","args":""}',
-      "*"
-    );
+    video.contentWindow.postMessage('{"event":"command","func":"' + "pauseVideo" + '","args":""}', "*");
   });
   document.querySelectorAll(".js-vimeo").forEach((video) => {
     video.contentWindow.postMessage('{"method":"pause"}', "*");
@@ -199,19 +178,14 @@ class QuantityInput extends HTMLElement {
     this.input = this.querySelector("input");
     this.changeEvent = new Event("change", {bubbles: true});
     this.input.addEventListener("change", this.onInputChange.bind(this));
-    this.querySelectorAll("button").forEach((button) =>
-      button.addEventListener("click", this.onButtonClick.bind(this))
-    );
+    this.querySelectorAll("button").forEach((button) => button.addEventListener("click", this.onButtonClick.bind(this)));
   }
 
   quantityUpdateUnsubscriber = undefined;
 
   connectedCallback() {
     this.validateQtyRules();
-    this.quantityUpdateUnsubscriber = subscribe(
-      PUB_SUB_EVENTS.quantityUpdate,
-      this.validateQtyRules.bind(this)
-    );
+    this.quantityUpdateUnsubscriber = subscribe(PUB_SUB_EVENTS.quantityUpdate, this.validateQtyRules.bind(this));
   }
 
   disconnectedCallback() {
@@ -229,8 +203,7 @@ class QuantityInput extends HTMLElement {
     const previousValue = this.input.value;
 
     event.target.name === "plus" ? this.input.stepUp() : this.input.stepDown();
-    if (previousValue !== this.input.value)
-      this.input.dispatchEvent(this.changeEvent);
+    if (previousValue !== this.input.value) this.input.dispatchEvent(this.changeEvent);
   }
 
   validateQtyRules() {
@@ -331,22 +304,12 @@ Shopify.postLink = function (path, options) {
   document.body.removeChild(form);
 };
 
-Shopify.CountryProvinceSelector = function (
-  country_domid,
-  province_domid,
-  options
-) {
+Shopify.CountryProvinceSelector = function (country_domid, province_domid, options) {
   this.countryEl = document.getElementById(country_domid);
   this.provinceEl = document.getElementById(province_domid);
-  this.provinceContainer = document.getElementById(
-    options["hideElement"] || province_domid
-  );
+  this.provinceContainer = document.getElementById(options["hideElement"] || province_domid);
 
-  Shopify.addListener(
-    this.countryEl,
-    "change",
-    Shopify.bind(this.countryHandler, this)
-  );
+  Shopify.addListener(this.countryEl, "change", Shopify.bind(this.countryHandler, this));
 
   this.initCountry();
   this.initProvince();
@@ -414,12 +377,9 @@ class MenuDrawer extends HTMLElement {
   }
 
   bindEvents() {
-    this.querySelectorAll("summary").forEach((summary) =>
-      summary.addEventListener("click", this.onSummaryClick.bind(this))
-    );
-    this.querySelectorAll("button:not(.localization-selector)").forEach(
-      (button) =>
-        button.addEventListener("click", this.onCloseButtonClick.bind(this))
+    this.querySelectorAll("summary").forEach((summary) => summary.addEventListener("click", this.onSummaryClick.bind(this)));
+    this.querySelectorAll("button:not(.localization-selector)").forEach((button) =>
+      button.addEventListener("click", this.onCloseButtonClick.bind(this)),
     );
   }
 
@@ -430,10 +390,7 @@ class MenuDrawer extends HTMLElement {
     if (!openDetailsElement) return;
 
     openDetailsElement === this.mainDetailsToggle
-      ? this.closeMenuDrawer(
-          event,
-          this.mainDetailsToggle.querySelector("summary")
-        )
+      ? this.closeMenuDrawer(event, this.mainDetailsToggle.querySelector("summary"))
       : this.closeSubmenu(openDetailsElement);
   }
 
@@ -445,27 +402,16 @@ class MenuDrawer extends HTMLElement {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     function addTrapFocus() {
-      trapFocus(
-        summaryElement.nextElementSibling,
-        detailsElement.querySelector("button")
-      );
-      summaryElement.nextElementSibling.removeEventListener(
-        "transitionend",
-        addTrapFocus
-      );
+      trapFocus(summaryElement.nextElementSibling, detailsElement.querySelector("button"));
+      summaryElement.nextElementSibling.removeEventListener("transitionend", addTrapFocus);
     }
 
     if (detailsElement === this.mainDetailsToggle) {
       if (isOpen) event.preventDefault();
-      isOpen
-        ? this.closeMenuDrawer(event, summaryElement)
-        : this.openMenuDrawer(summaryElement);
+      isOpen ? this.closeMenuDrawer(event, summaryElement) : this.openMenuDrawer(summaryElement);
 
       if (window.matchMedia("(max-width: 990px)")) {
-        document.documentElement.style.setProperty(
-          "--viewport-height",
-          `${window.innerHeight}px`
-        );
+        document.documentElement.style.setProperty("--viewport-height", `${window.innerHeight}px`);
       }
     } else {
       setTimeout(() => {
@@ -477,10 +423,7 @@ class MenuDrawer extends HTMLElement {
         parentMenuElement && parentMenuElement.classList.add("submenu-open");
         !reducedMotion || reducedMotion.matches
           ? addTrapFocus()
-          : summaryElement.nextElementSibling.addEventListener(
-              "transitionend",
-              addTrapFocus
-            );
+          : summaryElement.nextElementSibling.addEventListener("transitionend", addTrapFocus);
       }, 100);
     }
   }
@@ -502,27 +445,19 @@ class MenuDrawer extends HTMLElement {
       details.removeAttribute("open");
       details.classList.remove("menu-opening");
     });
-    this.mainDetailsToggle
-      .querySelectorAll(".submenu-open")
-      .forEach((submenu) => {
-        submenu.classList.remove("submenu-open");
-      });
-    document.body.classList.remove(
-      `overflow-hidden-${this.dataset.breakpoint}`
-    );
+    this.mainDetailsToggle.querySelectorAll(".submenu-open").forEach((submenu) => {
+      submenu.classList.remove("submenu-open");
+    });
+    document.body.classList.remove(`overflow-hidden-${this.dataset.breakpoint}`);
     removeTrapFocus(elementToFocus);
     this.closeAnimation(this.mainDetailsToggle);
 
-    if (event instanceof KeyboardEvent)
-      elementToFocus?.setAttribute("aria-expanded", false);
+    if (event instanceof KeyboardEvent) elementToFocus?.setAttribute("aria-expanded", false);
   }
 
   onFocusOut() {
     setTimeout(() => {
-      if (
-        this.mainDetailsToggle.hasAttribute("open") &&
-        !this.mainDetailsToggle.contains(document.activeElement)
-      )
+      if (this.mainDetailsToggle.hasAttribute("open") && !this.mainDetailsToggle.contains(document.activeElement))
         this.closeMenuDrawer();
     });
   }
@@ -537,9 +472,7 @@ class MenuDrawer extends HTMLElement {
     const parentMenuElement = detailsElement.closest(".submenu-open");
     parentMenuElement && parentMenuElement.classList.remove("submenu-open");
     detailsElement.classList.remove("menu-opening");
-    detailsElement
-      .querySelector("summary")
-      .setAttribute("aria-expanded", false);
+    detailsElement.querySelector("summary").setAttribute("aria-expanded", false);
     removeTrapFocus(detailsElement.querySelector("summary"));
     this.closeAnimation(detailsElement);
   }
@@ -559,10 +492,7 @@ class MenuDrawer extends HTMLElement {
       } else {
         detailsElement.removeAttribute("open");
         if (detailsElement.closest("details[open]")) {
-          trapFocus(
-            detailsElement.closest("details[open]"),
-            detailsElement.querySelector("summary")
-          );
+          trapFocus(detailsElement.closest("details[open]"), detailsElement.querySelector("summary"));
         }
       }
     };
@@ -581,17 +511,10 @@ class HeaderDrawer extends MenuDrawer {
   openMenuDrawer(summaryElement) {
     this.header = this.header || document.querySelector(".section-header");
     this.borderOffset =
-      this.borderOffset ||
-      this.closest(".header-wrapper").classList.contains(
-        "header-wrapper--border-bottom"
-      )
-        ? 1
-        : 0;
+      this.borderOffset || this.closest(".header-wrapper").classList.contains("header-wrapper--border-bottom") ? 1 : 0;
     document.documentElement.style.setProperty(
       "--header-bottom-position",
-      `${parseInt(
-        this.header.getBoundingClientRect().bottom - this.borderOffset
-      )}px`
+      `${parseInt(this.header.getBoundingClientRect().bottom - this.borderOffset)}px`,
     );
     this.header.classList.add("menu-open");
 
@@ -616,14 +539,9 @@ class HeaderDrawer extends MenuDrawer {
     this.header &&
       document.documentElement.style.setProperty(
         "--header-bottom-position",
-        `${parseInt(
-          this.header.getBoundingClientRect().bottom - this.borderOffset
-        )}px`
+        `${parseInt(this.header.getBoundingClientRect().bottom - this.borderOffset)}px`,
       );
-    document.documentElement.style.setProperty(
-      "--viewport-height",
-      `${window.innerHeight}px`
-    );
+    document.documentElement.style.setProperty("--viewport-height", `${window.innerHeight}px`);
   };
 }
 
@@ -632,20 +550,13 @@ customElements.define("header-drawer", HeaderDrawer);
 class ModalDialog extends HTMLElement {
   constructor() {
     super();
-    this.querySelector('[id^="ModalClose-"]').addEventListener(
-      "click",
-      this.hide.bind(this, false)
-    );
+    this.querySelector('[id^="ModalClose-"]').addEventListener("click", this.hide.bind(this, false));
     this.addEventListener("keyup", (event) => {
       if (event.code.toUpperCase() === "ESCAPE") this.hide();
     });
     if (this.classList.contains("media-modal")) {
       this.addEventListener("pointerup", (event) => {
-        if (
-          event.pointerType === "mouse" &&
-          !event.target.closest("deferred-media, product-model")
-        )
-          this.hide();
+        if (event.pointerType === "mouse" && !event.target.closest("deferred-media, product-model")) this.hide();
       });
     } else {
       this.addEventListener("click", (event) => {
@@ -721,19 +632,12 @@ class DeferredMedia extends HTMLElement {
     window.pauseAllMedia();
     if (!this.getAttribute("loaded")) {
       const content = document.createElement("div");
-      content.appendChild(
-        this.querySelector("template").content.firstElementChild.cloneNode(true)
-      );
+      content.appendChild(this.querySelector("template").content.firstElementChild.cloneNode(true));
 
       this.setAttribute("loaded", true);
-      const deferredElement = this.appendChild(
-        content.querySelector("video, model-viewer, iframe")
-      );
+      const deferredElement = this.appendChild(content.querySelector("video, model-viewer, iframe"));
       if (focus) deferredElement.focus();
-      if (
-        deferredElement.nodeName == "VIDEO" &&
-        deferredElement.getAttribute("autoplay")
-      ) {
+      if (deferredElement.nodeName == "VIDEO" && deferredElement.getAttribute("autoplay")) {
         // force autoplay for safari
         deferredElement.play();
       }
@@ -766,16 +670,11 @@ class SliderComponent extends HTMLElement {
   }
 
   initPages() {
-    this.sliderItemsToShow = Array.from(this.sliderItems).filter(
-      (element) => element.clientWidth > 0
-    );
+    this.sliderItemsToShow = Array.from(this.sliderItems).filter((element) => element.clientWidth > 0);
     if (this.sliderItemsToShow.length < 2) return;
-    this.sliderItemOffset =
-      this.sliderItemsToShow[1].offsetLeft -
-      this.sliderItemsToShow[0].offsetLeft;
+    this.sliderItemOffset = this.sliderItemsToShow[1].offsetLeft - this.sliderItemsToShow[0].offsetLeft;
     this.slidesPerPage = Math.floor(
-      (this.slider.clientWidth - this.sliderItemsToShow[0].offsetLeft) /
-        this.sliderItemOffset
+      (this.slider.clientWidth - this.sliderItemsToShow[0].offsetLeft) / this.sliderItemOffset,
     );
     this.totalPages = this.sliderItemsToShow.length - this.slidesPerPage + 1;
     this.update();
@@ -792,8 +691,7 @@ class SliderComponent extends HTMLElement {
     if (!this.slider || !this.nextButton) return;
 
     const previousPage = this.currentPage;
-    this.currentPage =
-      Math.round(this.slider.scrollLeft / this.sliderItemOffset) + 1;
+    this.currentPage = Math.round(this.slider.scrollLeft / this.sliderItemOffset) + 1;
 
     if (this.currentPageElement && this.pageTotalElement) {
       this.currentPageElement.textContent = this.currentPage;
@@ -807,26 +705,19 @@ class SliderComponent extends HTMLElement {
             currentPage: this.currentPage,
             currentElement: this.sliderItemsToShow[this.currentPage - 1],
           },
-        })
+        }),
       );
     }
 
     if (this.enableSliderLooping) return;
 
-    if (
-      this.isSlideVisible(this.sliderItemsToShow[0]) &&
-      this.slider.scrollLeft === 0
-    ) {
+    if (this.isSlideVisible(this.sliderItemsToShow[0]) && this.slider.scrollLeft === 0) {
       this.prevButton.setAttribute("disabled", "disabled");
     } else {
       this.prevButton.removeAttribute("disabled");
     }
 
-    if (
-      this.isSlideVisible(
-        this.sliderItemsToShow[this.sliderItemsToShow.length - 1]
-      )
-    ) {
+    if (this.isSlideVisible(this.sliderItemsToShow[this.sliderItemsToShow.length - 1])) {
       this.nextButton.setAttribute("disabled", "disabled");
     } else {
       this.nextButton.removeAttribute("disabled");
@@ -834,12 +725,8 @@ class SliderComponent extends HTMLElement {
   }
 
   isSlideVisible(element, offset = 0) {
-    const lastVisibleSlide =
-      this.slider.clientWidth + this.slider.scrollLeft - offset;
-    return (
-      element.offsetLeft + element.clientWidth <= lastVisibleSlide &&
-      element.offsetLeft >= this.slider.scrollLeft
-    );
+    const lastVisibleSlide = this.slider.clientWidth + this.slider.scrollLeft - offset;
+    return element.offsetLeft + element.clientWidth <= lastVisibleSlide && element.offsetLeft >= this.slider.scrollLeft;
   }
 
   onButtonClick(event) {
@@ -876,24 +763,17 @@ class SlideshowComponent extends SliderComponent {
     // Value below should match --duration-announcement-bar CSS value
     this.announcerBarAnimationDelay = this.announcementBarSlider ? 250 : 0;
 
-    this.sliderControlLinksArray = Array.from(
-      this.sliderControlWrapper.querySelectorAll(".slider-counter__link")
-    );
-    this.sliderControlLinksArray.forEach((link) =>
-      link.addEventListener("click", this.linkToSlide.bind(this))
-    );
+    this.sliderControlLinksArray = Array.from(this.sliderControlWrapper.querySelectorAll(".slider-counter__link"));
+    this.sliderControlLinksArray.forEach((link) => link.addEventListener("click", this.linkToSlide.bind(this)));
     this.slider.addEventListener("scroll", this.setSlideVisibility.bind(this));
     this.setSlideVisibility();
 
     if (this.announcementBarSlider) {
       this.announcementBarArrowButtonWasClicked = false;
 
-      this.reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      );
+      this.reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
       this.reducedMotion.addEventListener("change", () => {
-        if (this.slider.getAttribute("data-autoplay") === "true")
-          this.setAutoPlay();
+        if (this.slider.getAttribute("data-autoplay") === "true") this.setAutoPlay();
       });
 
       [this.prevButton, this.nextButton].forEach((button) => {
@@ -902,13 +782,12 @@ class SlideshowComponent extends SliderComponent {
           () => {
             this.announcementBarArrowButtonWasClicked = true;
           },
-          {once: true}
+          {once: true},
         );
       });
     }
 
-    if (this.slider.getAttribute("data-autoplay") === "true")
-      this.setAutoPlay();
+    if (this.slider.getAttribute("data-autoplay") === "true") this.setAutoPlay();
   }
 
   setAutoPlay() {
@@ -920,16 +799,11 @@ class SlideshowComponent extends SliderComponent {
 
     if (this.querySelector(".slideshow__autoplay")) {
       this.sliderAutoplayButton = this.querySelector(".slideshow__autoplay");
-      this.sliderAutoplayButton.addEventListener(
-        "click",
-        this.autoPlayToggle.bind(this)
-      );
+      this.sliderAutoplayButton.addEventListener("click", this.autoPlayToggle.bind(this));
       this.autoplayButtonIsSetToPlay = true;
       this.play();
     } else {
-      this.reducedMotion.matches || this.announcementBarArrowButtonWasClicked
-        ? this.pause()
-        : this.play();
+      this.reducedMotion.matches || this.announcementBarArrowButtonWasClicked ? this.pause() : this.play();
     }
   }
 
@@ -947,8 +821,7 @@ class SlideshowComponent extends SliderComponent {
 
     if (isFirstSlide && event.currentTarget.name === "previous") {
       this.slideScrollPosition =
-        this.slider.scrollLeft +
-        this.sliderFirstItemNode.clientWidth * this.sliderItemsToShow.length;
+        this.slider.scrollLeft + this.sliderFirstItemNode.clientWidth * this.sliderItemsToShow.length;
     } else if (isLastSlide && event.currentTarget.name === "next") {
       this.slideScrollPosition = 0;
     }
@@ -978,13 +851,8 @@ class SlideshowComponent extends SliderComponent {
       link.classList.remove("slider-counter__link--active");
       link.removeAttribute("aria-current");
     });
-    this.sliderControlButtons[this.currentPage - 1].classList.add(
-      "slider-counter__link--active"
-    );
-    this.sliderControlButtons[this.currentPage - 1].setAttribute(
-      "aria-current",
-      true
-    );
+    this.sliderControlButtons[this.currentPage - 1].classList.add("slider-counter__link--active");
+    this.sliderControlButtons[this.currentPage - 1].setAttribute("aria-current", true);
   }
 
   autoPlayToggle() {
@@ -996,14 +864,10 @@ class SlideshowComponent extends SliderComponent {
   focusOutHandling(event) {
     if (this.sliderAutoplayButton) {
       const focusedOnAutoplayButton =
-        event.target === this.sliderAutoplayButton ||
-        this.sliderAutoplayButton.contains(event.target);
+        event.target === this.sliderAutoplayButton || this.sliderAutoplayButton.contains(event.target);
       if (!this.autoplayButtonIsSetToPlay || focusedOnAutoplayButton) return;
       this.play();
-    } else if (
-      !this.reducedMotion.matches &&
-      !this.announcementBarArrowButtonWasClicked
-    ) {
+    } else if (!this.reducedMotion.matches && !this.announcementBarArrowButtonWasClicked) {
       this.play();
     }
   }
@@ -1011,8 +875,7 @@ class SlideshowComponent extends SliderComponent {
   focusInHandling(event) {
     if (this.sliderAutoplayButton) {
       const focusedOnAutoplayButton =
-        event.target === this.sliderAutoplayButton ||
-        this.sliderAutoplayButton.contains(event.target);
+        event.target === this.sliderAutoplayButton || this.sliderAutoplayButton.contains(event.target);
       if (focusedOnAutoplayButton && this.autoplayButtonIsSetToPlay) {
         this.play();
       } else if (this.autoplayButtonIsSetToPlay) {
@@ -1026,10 +889,7 @@ class SlideshowComponent extends SliderComponent {
   play() {
     this.slider.setAttribute("aria-live", "off");
     clearInterval(this.autoplay);
-    this.autoplay = setInterval(
-      this.autoRotateSlides.bind(this),
-      this.autoplaySpeed
-    );
+    this.autoplay = setInterval(this.autoRotateSlides.bind(this), this.autoplaySpeed);
   }
 
   pause() {
@@ -1040,24 +900,16 @@ class SlideshowComponent extends SliderComponent {
   togglePlayButtonState(pauseAutoplay) {
     if (pauseAutoplay) {
       this.sliderAutoplayButton.classList.add("slideshow__autoplay--paused");
-      this.sliderAutoplayButton.setAttribute(
-        "aria-label",
-        window.accessibilityStrings.playSlideshow
-      );
+      this.sliderAutoplayButton.setAttribute("aria-label", window.accessibilityStrings.playSlideshow);
     } else {
       this.sliderAutoplayButton.classList.remove("slideshow__autoplay--paused");
-      this.sliderAutoplayButton.setAttribute(
-        "aria-label",
-        window.accessibilityStrings.pauseSlideshow
-      );
+      this.sliderAutoplayButton.setAttribute("aria-label", window.accessibilityStrings.pauseSlideshow);
     }
   }
 
   autoRotateSlides() {
     const slideScrollPosition =
-      this.currentPage === this.sliderItems.length
-        ? 0
-        : this.slider.scrollLeft + this.sliderItemOffset;
+      this.currentPage === this.sliderItems.length ? 0 : this.slider.scrollLeft + this.sliderItemOffset;
 
     this.setSlidePosition(slideScrollPosition);
     this.applyAnimationToAnnouncementBar();
@@ -1104,9 +956,7 @@ class SlideshowComponent extends SliderComponent {
     const isFirstSlide = currentIndex === 0;
     const isLastSlide = currentIndex === itemsCount - 1;
 
-    const shouldMoveNext =
-      (button === "next" && !isLastSlide) ||
-      (button === "previous" && isFirstSlide);
+    const shouldMoveNext = (button === "next" && !isLastSlide) || (button === "previous" && isFirstSlide);
     const direction = shouldMoveNext ? "next" : "previous";
 
     currentSlide.classList.add(`${animationClassOut}-${direction}`);
@@ -1123,9 +973,7 @@ class SlideshowComponent extends SliderComponent {
     const slideScrollPosition =
       this.slider.scrollLeft +
       this.sliderFirstItemNode.clientWidth *
-        (this.sliderControlLinksArray.indexOf(event.currentTarget) +
-          1 -
-          this.currentPage);
+        (this.sliderControlLinksArray.indexOf(event.currentTarget) + 1 - this.currentPage);
     this.slider.scrollTo({
       left: slideScrollPosition,
     });
@@ -1140,17 +988,11 @@ class VariantSelects extends HTMLElement {
     const body = document.querySelector("body");
     const bodyOverlay = document.getElementById("body-overlay");
     const custom_dropdown = this.querySelector(".custom-select-dropdown");
-    const custom_dropdown_triggers = this.querySelectorAll(
-      ".custom-select-dropdown-header"
-    );
+    const custom_dropdown_triggers = this.querySelectorAll(".custom-select-dropdown-header");
 
     this.addEventListener("change", this.onVariantChange);
     this.updateVariantDisplayProperty();
-    this.clickOnSizeOption(
-      custom_dropdown,
-      custom_dropdown_triggers,
-      this.onVariantChange
-    );
+    this.clickOnSizeOption(custom_dropdown, custom_dropdown_triggers, this.onVariantChange);
 
     // TODO: why is this here?
     // FIXME: Remove this setTimeout and ensure proper initialization flow
@@ -1178,11 +1020,7 @@ class VariantSelects extends HTMLElement {
 
     // Add a one-time global click listener to close dropdown when clicking outside
     document.addEventListener("click", function (event) {
-      if (
-        custom_dropdown &&
-        !custom_dropdown.contains(event.target) &&
-        !custom_dropdown.matches(":hover")
-      ) {
+      if (custom_dropdown && !custom_dropdown.contains(event.target) && !custom_dropdown.matches(":hover")) {
         custom_dropdown.classList.remove("active");
         if (bodyOverlay != null) bodyOverlay.classList.remove("show");
         body.classList.remove("no-scroll");
@@ -1196,48 +1034,96 @@ class VariantSelects extends HTMLElement {
   updateSizeOptions(selectedOption) {
     if (!selectedOption) return;
 
-    const sizeOptions = this.querySelectorAll(
-      "#product-select-print-size .input-label-wrap.option-input"
-    );
+    const sizeOptions = this.querySelectorAll("#product-select-print-size .input-label-wrap.option-input");
 
     const selectSizeByHandle = (handle) => {
       const option = this.querySelector(
-        `#product-select-print-size .input-label-wrap.option-input[data-value-handle="${handle}"]`
+        `#product-select-print-size .input-label-wrap.option-input[data-value-handle="${handle}"]`,
       );
       if (!option) return;
 
       const input = option.querySelector('input[type="radio"]');
-      if (input && !input.checked) {
-        input.checked = true;
-        input.dispatchEvent(new Event("change", {bubbles: true}));
+      if (input) {
+        option.classList.remove("disabled");
+        input.classList.remove("disabled");
+        if (input.parentElement) {
+          input.parentElement.classList.remove("disabled");
+        }
+        input.removeAttribute("disabled");
+
+        if (!input.checked) {
+          option.click();
+          input.checked = true;
+          input.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        
+        // Always trigger click to ensure UI unlocks (like removing "no-size-selected-yet" and enabling Add To Cart)
+        // Since we may have pointerEvents='none' on the wrapper, we temporarily enable it on the option
+        const prevPointerEvents = option.style.pointerEvents;
+        option.style.pointerEvents = "auto";
         option.click();
+        option.style.pointerEvents = prevPointerEvents;
+        
+        // Explicitly unlock the Add To Cart button if the class exists just in case
+        const formId = option.getAttribute("data-add-to-cart-form");
+        const addToCartButton = formId ? document.getElementById(formId) : this.closest("product-info")?.querySelector(".product-form__submit") || document.querySelector(".product-form__submit");
+        if (addToCartButton) {
+          addToCartButton.classList.remove("no-size-selected-yet");
+          addToCartButton.disabled = false;
+          addToCartButton.removeAttribute("disabled");
+          const addToCartButtonText = addToCartButton.querySelector(".button-text") || addToCartButton.querySelector("span");
+          if (addToCartButtonText && window.variantStrings) {
+            addToCartButtonText.textContent = window.variantStrings.addToCart;
+          }
+        }
+        
+        // ALWAYS update the UI to ensure the dropdown header reflects the forced state
+        const dropdown_headers = this.querySelectorAll(".custom-select-dropdown-header");
+        const valueName = option.getAttribute("data-value-handle");
+        const valueSize = option.getAttribute("data-value-size");
+        const valueSizePrint = option.getAttribute("data-value-size-print");
+
+        if (valueName) {
+          dropdown_headers.forEach((header) => {
+            const selectHeaderText = header.querySelector(".select-header-text");
+            if (selectHeaderText) {
+              selectHeaderText.innerHTML = `${valueName}<span class="option-dimensions"><span class="frame-size">${valueSize || ""}</span><span class="print-size">${valueSizePrint || ""}</span></span>`;
+            }
+          });
+        }
+        
         this.toggleSizeSelectorActive(true);
       }
     };
 
     const showOnlyMiniSize = isMiniFrameStyle(selectedOption);
-    const hideMiniSize =
-      selectedOption === "Premium Archival" ||
-      selectedOption === "Shadow Box" ||
-      selectedOption === "No Frame";
+    const hideMiniSize = !showOnlyMiniSize; // any other frame style
+
+    const printSizeDropdownWrap = this.querySelector("#product-select-print-size");
+    const dropdownHeaders = this.querySelectorAll(".custom-select-dropdown-header");
+    if (printSizeDropdownWrap) {
+      if (showOnlyMiniSize) {
+        printSizeDropdownWrap.style.pointerEvents = "none";
+        printSizeDropdownWrap.style.opacity = "0.5";
+        dropdownHeaders.forEach((header) => {
+          header.style.pointerEvents = "none";
+          header.style.opacity = "0.5";
+        });
+      } else {
+        printSizeDropdownWrap.style.pointerEvents = "";
+        printSizeDropdownWrap.style.opacity = "";
+        dropdownHeaders.forEach((header) => {
+          header.style.pointerEvents = "";
+          header.style.opacity = "";
+        });
+      }
+    }
 
     sizeOptions.forEach((option) => {
       const handle = option.dataset.valueHandle;
       if (showOnlyMiniSize) {
         option.style.display = handle === "Mini" ? "flex" : "none";
-
-        if (handle === "Mini") {
-          setTimeout(() => {
-            option.click();
-          }, 100);
-        }
         return;
-      } else {
-        if (handle === "Small") {
-          setTimeout(() => {
-            option.click();
-          }, 100);
-        }
       }
 
       if (hideMiniSize && handle === "Mini") {
@@ -1253,31 +1139,44 @@ class VariantSelects extends HTMLElement {
       return;
     }
 
-    // If current size is Mini but it's not allowed for this frame style, move to Small (or fallback).
-    const currentSize = this.currentVariant?.option3 || null;
-    if (currentSize === "Mini" && hideMiniSize) {
-      const small = this.querySelector(
-        '#product-select-print-size .input-label-wrap.option-input[data-value-handle="Small"] input[type="radio"]:not(.disabled):not([disabled])'
-      );
-      if (small) {
-        small.checked = true;
-        small.dispatchEvent(new Event("change", {bubbles: true}));
-        small.closest(".input-label-wrap.option-input")?.click();
-        this.toggleSizeSelectorActive(true);
-        return;
-      }
+    // Determine currently checked size
+    let currentCheckedSize = null;
+    sizeOptions.forEach((opt) => {
+      const inp = opt.querySelector('input[type="radio"]');
+      if (inp && inp.checked) currentCheckedSize = opt.dataset.valueHandle;
+    });
 
-      const firstVisible = Array.from(sizeOptions).find(
-        (opt) =>
-          opt.style.display !== "none" &&
-          opt.querySelector('input[type="radio"]:not(.disabled):not([disabled])')
-      );
-      const fallbackInput = firstVisible?.querySelector('input[type="radio"]');
-      if (fallbackInput && !fallbackInput.checked) {
-        fallbackInput.checked = true;
-        fallbackInput.dispatchEvent(new Event("change", {bubbles: true}));
-        firstVisible.click();
+    // If current checked size is Mini but it's not allowed for this frame style, move to Small.
+    if (currentCheckedSize === "Mini" && hideMiniSize) {
+      const smallOption = Array.from(sizeOptions).find((opt) => opt.dataset.valueHandle === "Small");
+      const smallInput = smallOption?.querySelector('input[type="radio"]');
+
+      if (smallInput) {
+        smallOption.classList.remove("disabled");
+        smallInput.classList.remove("disabled");
+        smallInput.removeAttribute("disabled");
+
+        smallOption.click();
+        smallInput.checked = true;
+        smallInput.dispatchEvent(new Event('change', { bubbles: true }));
+
+        // ALWAYS update the UI to ensure the dropdown header reflects the fallback state
+        const dropdown_headers = this.querySelectorAll(".custom-select-dropdown-header");
+        const valueName = smallOption.getAttribute("data-value-handle");
+        const valueSize = smallOption.getAttribute("data-value-size");
+        const valueSizePrint = smallOption.getAttribute("data-value-size-print");
+
+        if (valueName) {
+          dropdown_headers.forEach((header) => {
+            const selectHeaderText = header.querySelector(".select-header-text");
+            if (selectHeaderText) {
+              selectHeaderText.innerHTML = `${valueName}<span class="option-dimensions"><span class="frame-size">${valueSize || ""}</span><span class="print-size">${valueSizePrint || ""}</span></span>`;
+            }
+          });
+        }
+        
         this.toggleSizeSelectorActive(true);
+        // do not return, continue to enable the rest of the sizes below
       }
     }
   }
@@ -1285,16 +1184,11 @@ class VariantSelects extends HTMLElement {
   handleLeadTimes(variant) {
     const activeVariant = variant || this.currentVariant;
     const sectionId = this.dataset?.section;
-    const productForm =
-      sectionId && document.getElementById(`product-form-${sectionId}`);
-    const quickshopDrawer =
-      this.closest(".quickshop-drawer") ||
-      document.querySelector(".quickshop-drawer.active") ||
-      null;
+    const productForm = sectionId && document.getElementById(`product-form-${sectionId}`);
+    const quickshopDrawer = this.closest(".quickshop-drawer") || document.querySelector(".quickshop-drawer.active") || null;
     const upsellContainer = this.closest(".drawer__upsell-mian-content");
 
-    const resolveString = (value) =>
-      typeof value === "string" ? value.trim() : "";
+    const resolveString = (value) => (typeof value === "string" ? value.trim() : "");
     const parseIndex = (value) => {
       if (value === undefined || value === null || value === "") return null;
       const parsed = Number(value);
@@ -1325,9 +1219,7 @@ class VariantSelects extends HTMLElement {
     }
 
     if (optionIndex === -1 && Array.isArray(window.productJSON?.options)) {
-      optionIndex = window.productJSON.options.findIndex(
-        (o) => String(o || "").toLowerCase() === "print size"
-      );
+      optionIndex = window.productJSON.options.findIndex((o) => String(o || "").toLowerCase() === "print size");
     }
 
     if (quickshopDrawer) {
@@ -1344,17 +1236,14 @@ class VariantSelects extends HTMLElement {
       }
     }
 
-    const selectedSize =
-      optionIndex > -1 ? activeVariant?.options?.[optionIndex] : null;
+    const selectedSize = optionIndex > -1 ? activeVariant?.options?.[optionIndex] : null;
     const leadTimesSettings = window.themeSettings?.productLeadTimes || "";
 
     let message = null;
 
     if (leadTimesSettings && type && selectedSize) {
       // Parse the line-separated list from theme settings
-      const leadTimeEntries = leadTimesSettings
-        .split("\n")
-        .filter((line) => line.trim());
+      const leadTimeEntries = leadTimesSettings.split("\n").filter((line) => line.trim());
 
       // Look for matching [type][selectedSize]:message format
       const targetKey = `[${type}][${selectedSize}]`.toLowerCase();
@@ -1376,13 +1265,10 @@ class VariantSelects extends HTMLElement {
     const messageClassName = "product-form__lead-time-message";
     const existingMessage = productForm?.querySelector(`.${messageClassName}`);
     const isCartDrawerSection = sectionId === "cart-drawer";
-    const isQuickshopActive =
-      !!quickshopDrawer && quickshopDrawer.classList.contains("active");
+    const isQuickshopActive = !!quickshopDrawer && quickshopDrawer.classList.contains("active");
 
     if (isCartDrawerSection) {
-      const submitButton = productForm?.querySelector(
-        ".ProductSubmitButton-cart-drawer, #ProductSubmitButton-cart-drawer"
-      );
+      const submitButton = productForm?.querySelector(".ProductSubmitButton-cart-drawer, #ProductSubmitButton-cart-drawer");
       if (message && productForm && submitButton && isQuickshopActive) {
         let messageElement = existingMessage;
         if (!messageElement) {
@@ -1397,8 +1283,7 @@ class VariantSelects extends HTMLElement {
         existingMessage.remove();
       }
     } else if (productForm) {
-      const buttonsWrapper =
-        productForm.querySelector(".product-form__buttons") || null;
+      const buttonsWrapper = productForm.querySelector(".product-form__buttons") || null;
       if (message && buttonsWrapper) {
         let messageElement = existingMessage;
         if (!messageElement) {
@@ -1415,11 +1300,8 @@ class VariantSelects extends HTMLElement {
     }
 
     const leadTimeInputClass = "product-form__lead-time-input";
-    let leadTimeInput = productForm?.querySelector(
-      `input.${leadTimeInputClass}`
-    );
-    const shouldAttachLeadTime =
-      !!message && productForm && (!isCartDrawerSection || isQuickshopActive);
+    let leadTimeInput = productForm?.querySelector(`input.${leadTimeInputClass}`);
+    const shouldAttachLeadTime = !!message && productForm && (!isCartDrawerSection || isQuickshopActive);
 
     if (shouldAttachLeadTime) {
       if (!leadTimeInput) {
@@ -1466,13 +1348,9 @@ class VariantSelects extends HTMLElement {
 
       // Add click handler to scroll to variant picker
       button.addEventListener("click", () => {
-        const variantPicker = document.querySelector(
-          ".variant-picker__container"
-        );
+        const variantPicker = document.querySelector(".variant-picker__container");
         if (variantPicker) {
-          const header =
-            document.querySelector("header") ||
-            document.querySelector(".header");
+          const header = document.querySelector("header") || document.querySelector(".header");
           const headerHeight = header ? header.offsetHeight : 60;
           const targetPosition = variantPicker.offsetTop - headerHeight - 100;
 
@@ -1492,9 +1370,7 @@ class VariantSelects extends HTMLElement {
 
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
-      const variantPicker = document.querySelector(
-        ".variant-picker__container"
-      );
+      const variantPicker = document.querySelector(".variant-picker__container");
 
       if (!variantPicker) return;
 
@@ -1530,9 +1406,7 @@ class VariantSelects extends HTMLElement {
 
         // Check if footer is in view
         const footer = document.querySelector(".footer");
-        const isFooterInView = footer
-          ? footer.getBoundingClientRect().top < window.innerHeight
-          : false;
+        const isFooterInView = footer ? footer.getBoundingClientRect().top < window.innerHeight : false;
 
         // Show button if scrolling down, variant picker is out of view, and footer is not in view
         const shouldShow = isScrollingDown && isOutOfView && !isFooterInView;
@@ -1579,21 +1453,14 @@ class VariantSelects extends HTMLElement {
   clickOnSizeOption(dropdown, dropdown_header, variantChange) {
     const bodyOverlay = document.getElementById("body-overlay");
     const sizeOptions = this.querySelectorAll(".input-label-wrap.option-input");
-    const selector_footer = this.querySelector(
-      ".selection-footer .edition-note"
-    );
-    const selector_footer_drawer = this.querySelector(
-      ".upsell-variant-options .selection-footer .edition-note"
-    );
-    const editionPrintWrap = this.querySelector(
-      ".selection-footer .edition-print"
-    );
-    const editionPrintWrapDrawer = this.querySelector(
-      ".upsell-variant-options .selection-footer .edition-print"
-    );
+    const selector_footer = this.querySelector(".selection-footer .edition-note");
+    const selector_footer_drawer = this.querySelector(".upsell-variant-options .selection-footer .edition-note");
+    const editionPrintWrap = this.querySelector(".selection-footer .edition-print");
+    const editionPrintWrapDrawer = this.querySelector(".upsell-variant-options .selection-footer .edition-print");
 
     sizeOptions.forEach((option) => {
       option.addEventListener("click", function (event) {
+        console.log("CLICK ON SIZE OPTION:", this.getAttribute("data-value-handle"), " Is disabled?", this.classList.contains("disabled"));
         if (this.classList.contains("disabled")) {
           event.preventDefault();
           event.stopPropagation();
@@ -1609,8 +1476,7 @@ class VariantSelects extends HTMLElement {
         const formId = this.getAttribute("data-add-to-cart-form");
         const addToCartButton = document.getElementById(formId);
         const currentSection = this.dataset.section;
-        const addToCartButtonText =
-          addToCartButton.querySelector(".button-text");
+        const addToCartButtonText = addToCartButton.querySelector(".button-text");
 
         // if(currentSection == 'cart-drawer'){
         //   selector_footer_drawer.innerHTML = '';
@@ -1621,6 +1487,7 @@ class VariantSelects extends HTMLElement {
         // }
 
         if (valueType == "print-size") {
+          console.log(`valueName >>> `, valueName);
           dropdown_header.forEach((header) => {
             header.querySelector(".select-header-text").innerHTML =
               `${valueName}` +
@@ -1642,9 +1509,7 @@ class VariantSelects extends HTMLElement {
           }
         } else if (valueType == "phone-size") {
           dropdown_header.forEach((header) => {
-            header.querySelector(
-              ".select-header-text"
-            ).innerHTML = `${valueSize}`;
+            header.querySelector(".select-header-text").innerHTML = `${valueSize}`;
           });
           dropdown.classList.remove("active");
           bodyOverlay?.classList.remove("show");
@@ -1667,19 +1532,11 @@ class VariantSelects extends HTMLElement {
     const frameOptions = this.querySelectorAll(".input-label-wrap.frame-style");
     const colorOptions = this.querySelectorAll(".color-swatch");
     const editionPrint = this.querySelector(".selection-footer .edition-note");
-    const editionPrintDrawer = this.querySelector(
-      ".upsell-variant-options .selection-footer .edition-note"
-    );
-    const editionPrintWrap = this.querySelector(
-      ".selection-footer .edition-print"
-    );
-    const editionPrintWrapDrawer = this.querySelector(
-      ".upsell-variant-options .selection-footer .edition-print"
-    );
+    const editionPrintDrawer = this.querySelector(".upsell-variant-options .selection-footer .edition-note");
+    const editionPrintWrap = this.querySelector(".selection-footer .edition-print");
+    const editionPrintWrapDrawer = this.querySelector(".upsell-variant-options .selection-footer .edition-print");
     const onlyPA = this.querySelector(".only-pa");
-    const whiteFrameOption = this.querySelector(
-      '.color-swatch label[data-value="White"].white-frame'
-    );
+    const whiteFrameOption = this.querySelector('.color-swatch label[data-value="White"].white-frame');
     const paperSizeLabel = this.querySelectorAll(".paper");
     const optionDimensions = this.querySelectorAll(".option-dimensions");
 
@@ -1692,8 +1549,7 @@ class VariantSelects extends HTMLElement {
         this.currentVariant.option1 === "Shadow Box" ||
         isMiniFrameStyle(this.currentVariant.option1) ||
         this.currentVariant.option1 === "No Frame" ||
-        (this.currentVariant.title &&
-          this.currentVariant.title.indexOf("Shadow Box") > -1);
+        (this.currentVariant.title && this.currentVariant.title.indexOf("Shadow Box") > -1);
 
       if (isShadowBox) {
         antiGlareTitle.textContent = "Anti-glare";
@@ -1708,12 +1564,9 @@ class VariantSelects extends HTMLElement {
     // Keep the Anti-Glare checkbox in sync with the selected variant
     if (antiGlareInput && this.currentVariant) {
       const isAntiGlare =
-        (this.currentVariant.option1 &&
-          this.currentVariant.option1.indexOf("Anti-Glare") > -1) ||
-        (this.currentVariant.option2 &&
-          this.currentVariant.option2.indexOf("Anti-Glare") > -1) ||
-        (this.currentVariant.option3 &&
-          this.currentVariant.option3.indexOf("Anti-Glare") > -1);
+        (this.currentVariant.option1 && this.currentVariant.option1.indexOf("Anti-Glare") > -1) ||
+        (this.currentVariant.option2 && this.currentVariant.option2.indexOf("Anti-Glare") > -1) ||
+        (this.currentVariant.option3 && this.currentVariant.option3.indexOf("Anti-Glare") > -1);
 
       antiGlareInput.checked = isAntiGlare;
       antiGlareInput.toggleAttribute("checked", isAntiGlare);
@@ -1725,13 +1578,38 @@ class VariantSelects extends HTMLElement {
 
     this.updateSelectedOptionValue();
 
-    const currentVariantName = this.currentVariant
-      ? this.currentVariant.option1
-      : null;
+    const currentVariantName = this.currentVariant ? this.currentVariant.option1 : this.options ? this.options[0] : null;
 
     if (currentVariantName) {
       // auto select Mini size if Mini frame is selected, or auto select Small size
       this.updateSizeOptions(currentVariantName);
+      
+      // Auto-select White color if Mini Frame is selected and the current color is not White or Black
+      if (isMiniFrameStyle(currentVariantName)) {
+        let currentColor = null;
+        colorOptions.forEach((option) => {
+          var input = option.querySelector("input");
+          if (input && input.checked) currentColor = input.value;
+        });
+        
+        if (currentColor !== "White" && currentColor !== "Black") {
+          const whiteOption = Array.from(colorOptions).find(opt => {
+            const inp = opt.querySelector("input");
+            return inp && inp.value === "White";
+          });
+          if (whiteOption) {
+            const whiteInput = whiteOption.querySelector("input");
+            if (whiteInput) {
+              whiteInput.checked = true;
+              whiteInput.dispatchEvent(new Event("change", { bubbles: true }));
+              whiteOption.click();
+            }
+          }
+        }
+      }
+
+      this.setSelectedOptions();
+      this.setSelectedVariant();
 
       // Begin: The following code is responsible for setting the scroll position of Frames & Sizes panel to the image that correlates to the size user currently has selected.
       // TODO: does this even work?
@@ -1744,6 +1622,8 @@ class VariantSelects extends HTMLElement {
     // End
 
     if (!this.currentVariant) {
+      console.log("CRITICAL: Variant matching failed using these exact options:", JSON.stringify(this.options));
+      console.log("Available variants dump:", this.getVariantData().map(v => v.options.join(" | ")).slice(0, 10)); // print first 10
       this.toggleAddButton(true, "", true);
       this.setUnavailable();
       if (antiGlareInput) antiGlareInput.setAttribute("disabled", "true");
@@ -1778,8 +1658,7 @@ class VariantSelects extends HTMLElement {
 
     if (selectedEditionType) {
       setTimeout(function () {
-        const editionTypeText =
-          selectedEditionType.querySelector(".edition-type-note")?.innerHTML;
+        const editionTypeText = selectedEditionType.querySelector(".edition-type-note")?.innerHTML;
         if (editionTypeText) {
           if (currentSection == "cart-drawer") {
             editionPrintWrapDrawer.style.display = "none";
@@ -1805,9 +1684,7 @@ class VariantSelects extends HTMLElement {
 
     const setNoFrameAvailability = (shouldDisable) => {
       if (!noFrameInput) return;
-      const targetInput = noFrameInput.matches("input")
-        ? noFrameInput
-        : noFrameInput.querySelector("input");
+      const targetInput = noFrameInput.matches("input") ? noFrameInput : noFrameInput.querySelector("input");
 
       noFrameInput.classList.toggle("disabled", shouldDisable);
       if (targetInput) {
@@ -1818,29 +1695,41 @@ class VariantSelects extends HTMLElement {
 
     var frameStyle = this.currentVariant?.option1;
     const noFrameWrap = noFrameInput?.closest?.(".input-label-wrap");
-    const disableNoFrameForMini =
-      !!frameStyle && isMiniFrameStyle(frameStyle);
+    const disableNoFrameForMini = !!frameStyle && isMiniFrameStyle(frameStyle);
     setNoFrameAvailability(disableNoFrameForMini);
     if (noFrameWrap) {
       noFrameWrap.style.display = "";
     }
 
+
     if (this.currentVariant && isMiniFrameStyle(this.currentVariant.option1)) {
-      if (!antiGlareInput.checked) {
+      if (antiGlareInput && !antiGlareInput.checked) {
         antiGlareInput.setAttribute("disabled", "true");
       }
 
       colorOptions.forEach((option) => {
         var input = option.querySelector("input");
-        if (input.value != "White" && input.value != "Black") {
-          input.classList.add("disabled");
+        if (input) {
+          if (input.value !== "White" && input.value !== "Black") {
+            input.classList.add("disabled");
+            input.setAttribute("disabled", "disabled"); // Make sure it's fully disabled
+          }
+        }
+      });
+    } else {
+      // Re-enable color options when leaving Mini Frame Style so users can pick Natural again
+      colorOptions.forEach((option) => {
+        var input = option.querySelector("input");
+        if (input) {
+          input.classList.remove("disabled");
+          input.removeAttribute("disabled");
         }
       });
 
       sizeOptions.forEach((option) => {
         var input = option.querySelector("input");
         if (option.dataset.valueHandle != "Mini") {
-          if (input) {
+          if (input && !input.checked) {
             if (input.checked) input.checked = false;
             input.classList.add("disabled");
           }
@@ -1851,19 +1740,15 @@ class VariantSelects extends HTMLElement {
             input.classList.remove("disabled");
             input.parentElement.classList.remove("disabled");
 
-            const dropdown_header = document.querySelectorAll(
-              ".custom-select-dropdown-header"
-            );
+            const dropdown_header = this.querySelectorAll(".custom-select-dropdown-header");
             const valueName = option.getAttribute("data-value-handle");
             const valueSize = option.getAttribute("data-value-size");
             const valueSizePrint = option.getAttribute("data-value-size-print");
 
             dropdown_header.forEach((header) => {
-              const selectHeaderText = header.querySelector(
-                ".select-header-text"
-              );
-              if (selectHeaderText && valueName && valueSize) {
-                selectHeaderText.innerHTML = `${valueName}<span class="option-dimensions">${valueSize}</span>`;
+              const selectHeaderText = header.querySelector(".select-header-text");
+              if (selectHeaderText && valueName) {
+                selectHeaderText.innerHTML = `${valueName}<span class="option-dimensions"><span class="frame-size">${valueSize || ""}</span><span class="print-size">${valueSizePrint || ""}</span></span>`;
               }
             });
 
@@ -1879,15 +1764,12 @@ class VariantSelects extends HTMLElement {
 
     // End: Manage the Edition Type in the size select dropdown
     //If Shadow Box Frame is selected disable Anti Glare
-    if (this.currentVariant.title.includes("Shadow Box")) {
+    if (this.currentVariant && this.currentVariant.title.includes("Shadow Box")) {
       if (!antiGlareInput.checked) {
         antiGlareInput.setAttribute("disabled", "true");
         //this.toggleAddButton(true, '', true);
       }
-      if (
-        this.currentVariant.option2.includes("Blue") ||
-        this.currentVariant.option2.includes("Natural")
-      ) {
+      if (this.currentVariant.option2.includes("Blue") || this.currentVariant.option2.includes("Natural")) {
         onlyPA.classList.add("show");
       } else {
         onlyPA.classList.remove("show");
@@ -1903,31 +1785,9 @@ class VariantSelects extends HTMLElement {
           input.parentElement.classList.add("disabled");
         } else if (option.dataset.valueHandle == "Small") {
           option.style.display = "";
-          if (input && !input.checked) {
+          if (input) {
             input.classList.remove("disabled");
             input.parentElement.classList.remove("disabled");
-
-            const dropdown_header = document.querySelectorAll(
-              ".custom-select-dropdown-header"
-            );
-            const valueName = option.getAttribute("data-value-handle");
-            const valueSize = option.getAttribute("data-value-size");
-            const valueSizePrint = option.getAttribute("data-value-size-print");
-
-            if (isMiniFrameStyle(window.oldFrameStyle)) {
-              input.checked = true;
-              dropdown_header.forEach((header) => {
-                const selectHeaderText = header.querySelector(
-                  ".select-header-text"
-                );
-                if (selectHeaderText && valueName && valueSize) {
-                  selectHeaderText.innerHTML = `${valueName}<span class="option-dimensions">${valueSize}</span>`;
-                }
-              });
-
-              input.dispatchEvent(new Event("change", {bubbles: true}));
-              option.click();
-            }
           }
         } else {
           option.style.display = "";
@@ -1937,7 +1797,7 @@ class VariantSelects extends HTMLElement {
           }
         }
       });
-    } else if (this.currentVariant.title.includes("Premium Archival")) {
+    } else if (this.currentVariant && this.currentVariant.title.includes("Premium Archival")) {
       colorOptions.forEach((option) => {
         var input = option.querySelector("input");
         option.classList.remove("disabled");
@@ -1954,31 +1814,9 @@ class VariantSelects extends HTMLElement {
           input.parentElement.classList.add("disabled");
         } else if (option.dataset.valueHandle == "Small") {
           option.style.display = "";
-          if (input && !input.checked) {
+          if (input) {
             input.classList.remove("disabled");
             input.parentElement.classList.remove("disabled");
-
-            const dropdown_header = document.querySelectorAll(
-              ".custom-select-dropdown-header"
-            );
-            const valueName = option.getAttribute("data-value-handle");
-            const valueSize = option.getAttribute("data-value-size");
-            const valueSizePrint = option.getAttribute("data-value-size-print");
-
-            if (isMiniFrameStyle(window.oldFrameStyle)) {
-              input.checked = true;
-              dropdown_header.forEach((header) => {
-                const selectHeaderText = header.querySelector(
-                  ".select-header-text"
-                );
-                if (selectHeaderText && valueName && valueSize) {
-                  selectHeaderText.innerHTML = `${valueName}<span class="option-dimensions">${valueSize}</span>`;
-                }
-              });
-
-              input.dispatchEvent(new Event("change", {bubbles: true}));
-              option.click();
-            }
           }
         } else {
           option.style.display = "";
@@ -2001,7 +1839,7 @@ class VariantSelects extends HTMLElement {
       label.classList.remove("show-print-size");
     });
 
-    if (this.currentVariant.option1 === "Shadow Box") {
+    if (this.currentVariant && this.currentVariant.option1 === "Shadow Box") {
       const rawColor = this.currentVariant.option2
         .toLowerCase()
         .replace(/anti-glare/gi, "")
@@ -2047,26 +1885,17 @@ class VariantSelects extends HTMLElement {
 
         // Normalize any existing color after 'shadow-box-' or anywhere in string
         url = url.replace(/(shadow-box-)([^-/]+)/i, `$1${handleizedColor}`);
-        url = url.replace(
-          /\b(white|black|blue|natural|no-frame)\b/gi,
-          handleizedColor
-        );
+        url = url.replace(/\b(white|black|blue|natural|no-frame)\b/gi, handleizedColor);
         url = url.replace("-frame", "");
 
-        url_ns = url_ns.replace(
-          /(shadow-box-)([^-/]+)/i,
-          `$1${handleizedColor}`
-        );
-        url_ns = url_ns.replace(
-          /\b(white|black|blue|natural|no-frame)\b/gi,
-          handleizedColor
-        );
+        url_ns = url_ns.replace(/(shadow-box-)([^-/]+)/i, `$1${handleizedColor}`);
+        url_ns = url_ns.replace(/\b(white|black|blue|natural|no-frame)\b/gi, handleizedColor);
         url_ns = url_ns.replace("-frame", "");
 
         frame_input.setAttribute("data-url", url);
         frame_input.setAttribute("data-url-ns", url_ns);
       });
-    } else if (this.currentVariant.option1 === "Premium Archival") {
+    } else if (this.currentVariant && this.currentVariant.option1 === "Premium Archival") {
       const rawColor = this.currentVariant.option2
         .toLowerCase()
         .replace(/anti-glare/gi, "")
@@ -2114,7 +1943,7 @@ class VariantSelects extends HTMLElement {
         frame_input.setAttribute("data-url", url);
         frame_input.setAttribute("data-url-ns", url_ns);
       });
-    } else if (this.currentVariant.option1 == "No Frame") {
+    } else if (this.currentVariant && this.currentVariant.option1 == "No Frame") {
       const noFrameColor = this.querySelector(".no-frame-frame");
       noFrameColor.click();
       paperSizeLabel.forEach((label) => {
@@ -2171,10 +2000,7 @@ class VariantSelects extends HTMLElement {
 
     // In non-Mini mode, KEEP slides that are NOT mini-marked (element or descendant)
     function keepNonMini(el) {
-      return (
-        !el.classList.contains("mini-composite") &&
-        !el.querySelector(".mini-composite")
-      );
+      return !el.classList.contains("mini-composite") && !el.querySelector(".mini-composite");
     }
 
     // --- Only proceed if the variant actually changed
@@ -2214,22 +2040,12 @@ class VariantSelects extends HTMLElement {
   }
 
   reapplyFrameStyling() {
-    const selectedFrameLabel = this.querySelector(
-      ".option-framing input:checked + label"
-    );
+    const selectedFrameLabel = this.querySelector(".option-framing input:checked + label");
 
     if (!selectedFrameLabel) {
-      $(".size-and-more-detail-tab-item-card")
-        .find(".size-and-more-img-wrap")
-        .css("background-image", "none");
-      $(".main-product-gallery div:not(.other) .card__media").css(
-        "background-image",
-        "none"
-      );
-      $(".product-images-zoom-slider .card__media").css(
-        "background-image",
-        "none"
-      );
+      $(".size-and-more-detail-tab-item-card").find(".size-and-more-img-wrap").css("background-image", "none");
+      $(".main-product-gallery div:not(.other) .card__media").css("background-image", "none");
+      $(".product-images-zoom-slider .card__media").css("background-image", "none");
       return;
     }
 
@@ -2245,83 +2061,55 @@ class VariantSelects extends HTMLElement {
     const frameUrlMini = frameInput.getAttribute("data-url-mini");
 
     if (!frameUrl) {
-      $(".size-and-more-detail-tab-item-card")
-        .find(".size-and-more-img-wrap")
-        .css("background-image", "none");
-      $(".main-product-gallery div:not(.other) .card__media").css(
-        "background-image",
-        "none"
-      );
-      $(".product-images-zoom-slider .card__media").css(
-        "background-image",
-        "none"
-      );
+      $(".size-and-more-detail-tab-item-card").find(".size-and-more-img-wrap").css("background-image", "none");
+      $(".main-product-gallery div:not(.other) .card__media").css("background-image", "none");
+      $(".product-images-zoom-slider .card__media").css("background-image", "none");
       return;
     }
 
-    const isMiniSelected =
-      this.currentVariant && isMiniFrameStyle(this.currentVariant.option1);
+    const isMiniSelected = this.currentVariant && isMiniFrameStyle(this.currentVariant.option1);
     const mainProductCardUrl = isMiniSelected && frameUrlMini ? frameUrlMini : frameUrlNs;
 
     if ($(".main-product-gallery div:not(.other) .card__media").length > 1) {
-      $(".size-and-more-detail-tab-item-card")
-        .find(".size-and-more-img-wrap")
-        .css("background-image", `url(${frameUrl})`);
-      $(
-        ".main-product-gallery div:not(.other) .card__media.main_product_card_media"
-      ).css("background-image", `url(${mainProductCardUrl})`);
-      $(
-        ".main-product-gallery div:not(.other) .card__media.main_product_card_media:last-child"
-      ).css("background-image", `url(${isMiniSelected && frameUrlMini ? frameUrlMini : frameUrl})`);
-      $(
-        ".main-product-gallery div:not(.other) .card__media.wall_table_preview"
-      ).css("background-image", `url(${frameUrlNs})`);
-      $(
-        ".main-product-gallery div:not(.other) .card__media.wall_table_preview:last-child"
-      ).css("background-image", `url(${frameUrl})`);
+      $(".size-and-more-detail-tab-item-card").find(".size-and-more-img-wrap").css("background-image", `url(${frameUrl})`);
+      $(".main-product-gallery div:not(.other) .card__media.main_product_card_media").css(
+        "background-image",
+        `url(${mainProductCardUrl})`,
+      );
+      $(".main-product-gallery div:not(.other) .card__media.main_product_card_media:last-child").css(
+        "background-image",
+        `url(${isMiniSelected && frameUrlMini ? frameUrlMini : frameUrl})`,
+      );
+      $(".main-product-gallery div:not(.other) .card__media.wall_table_preview").css(
+        "background-image",
+        `url(${frameUrlNs})`,
+      );
+      $(".main-product-gallery div:not(.other) .card__media.wall_table_preview:last-child").css(
+        "background-image",
+        `url(${frameUrl})`,
+      );
       $(".product-images-zoom-slider .card__media.main_product_card_media").css(
         "background-image",
-        `url(${mainProductCardUrl})`
+        `url(${mainProductCardUrl})`,
       );
-      $(
-        ".product-images-zoom-slider .card__media.main_product_card_media:last-child"
-      ).css("background-image", `url(${isMiniSelected && frameUrlMini ? frameUrlMini : frameUrl})`);
-      $(".product-images-zoom-slider .card__media.wall_table_preview").css(
+      $(".product-images-zoom-slider .card__media.main_product_card_media:last-child").css(
         "background-image",
-        `url(${frameUrlNs})`
+        `url(${isMiniSelected && frameUrlMini ? frameUrlMini : frameUrl})`,
       );
-      $(
-        ".product-images-zoom-slider .card__media.wall_table_preview:last-child"
-      ).css("background-image", `url(${frameUrl})`);
-      $(".mini-first-image .card__media.additional__card_media").css(
+      $(".product-images-zoom-slider .card__media.wall_table_preview").css("background-image", `url(${frameUrlNs})`);
+      $(".product-images-zoom-slider .card__media.wall_table_preview:last-child").css(
         "background-image",
-        `url(${frameUrl})`
+        `url(${frameUrl})`,
       );
+      $(".mini-first-image .card__media.additional__card_media").css("background-image", `url(${frameUrl})`);
 
-      $(".main-product-gallery .mini-first-image .card__media").css(
-        "background-image",
-        `url(${frameUrlMini})`
-      );
-      $(".mini-image .size-compare-frame").css(
-        "background-image",
-        `url(${frameUrlMini})`
-      );
-      $(".small-image .size-compare-frame").css(
-        "background-image",
-        `url(${frameUrl})`
-      );
+      $(".main-product-gallery .mini-first-image .card__media").css("background-image", `url(${frameUrlMini})`);
+      $(".mini-image .size-compare-frame").css("background-image", `url(${frameUrlMini})`);
+      $(".small-image .size-compare-frame").css("background-image", `url(${frameUrl})`);
     } else {
-      $(".size-and-more-detail-tab-item-card")
-        .find(".size-and-more-img-wrap")
-        .css("background-image", `url(${frameUrl})`);
-      $(".main-product-gallery div:not(.other) .card__media").css(
-        "background-image",
-        `url(${frameUrl})`
-      );
-      $(".product-images-zoom-slider .card__media").css(
-        "background-image",
-        `url(${frameUrl})`
-      );
+      $(".size-and-more-detail-tab-item-card").find(".size-and-more-img-wrap").css("background-image", `url(${frameUrl})`);
+      $(".main-product-gallery div:not(.other) .card__media").css("background-image", `url(${frameUrl})`);
+      $(".product-images-zoom-slider .card__media").css("background-image", `url(${frameUrl})`);
     }
   }
 
@@ -2335,9 +2123,7 @@ class VariantSelects extends HTMLElement {
       glareInput.setAttribute("disabled", "true");
     } else {
       if (this.querySelector(".product-form-flex.framing")) {
-        this.querySelector(".product-form-flex.framing").classList.remove(
-          "disable"
-        );
+        this.querySelector(".product-form-flex.framing").classList.remove("disable");
         glareInput.removeAttribute("disabled");
       }
     }
@@ -2350,14 +2136,11 @@ class VariantSelects extends HTMLElement {
 
   updateSelectedOptionValue() {
     const optionLabel = this.querySelector(".option-label .option-title");
-    const has3Options =
-      this.currentVariant && this.currentVariant.option3 ? true : false;
+    const has3Options = this.currentVariant && this.currentVariant.option3 ? true : false;
     if (this.currentVariant && optionLabel) {
       if (has3Options) {
         //const frameStyleLabel = this.querySelector('.frame-style .option-title');
-        const frameColorLabel = this.querySelector(
-          ".frame-color .option-title .option-title-text"
-        );
+        const frameColorLabel = this.querySelector(".frame-color .option-title .option-title-text");
         //frameStyleLabel.innerHTML = this.currentVariant.option1;
         frameColorLabel.innerHTML = this.currentVariant.option2;
       } else {
@@ -2370,15 +2153,11 @@ class VariantSelects extends HTMLElement {
     const variantDisplay = document.getElementById("variant-display");
     if (!variantDisplay) return;
 
-    const selectedSize = this.querySelector(
-      ".option-print-size input:checked + label .name"
-    )
+    const selectedSize = this.querySelector(".option-print-size input:checked + label .name")
       ?.textContent?.trim()
       .replace(/\s+/g, " ");
 
-    const selectedFrame = this.querySelector(
-      ".option-framing input:checked + label + .option-title"
-    )
+    const selectedFrame = this.querySelector(".option-framing input:checked + label + .option-title")
       ?.textContent?.trim()
       .replace(/\s+/g, " ");
 
@@ -2392,24 +2171,14 @@ class VariantSelects extends HTMLElement {
 
   updateLineItemProperties() {
     const printOnlyVariantId =
-      this.id === "variant-radios-cart-drawer"
-        ? "print_only_variant_id-cart-drawer"
-        : "print_only_variant_id";
+      this.id === "variant-radios-cart-drawer" ? "print_only_variant_id-cart-drawer" : "print_only_variant_id";
 
-    const printOnlyInput = printOnlyVariantId
-      ? document.getElementById(printOnlyVariantId)
-      : null;
+    const printOnlyInput = printOnlyVariantId ? document.getElementById(printOnlyVariantId) : null;
 
     if (!printOnlyInput || !document.getElementById("variant-display")) return;
 
-    if (
-      this.currentVariant.option1 === "No Frame" &&
-      this.currentVariant.option2 === "No Frame"
-    ) {
-      printOnlyInput.setAttribute(
-        "name",
-        "properties[__print_only_variant_id]"
-      );
+    if (this.currentVariant.option1 === "No Frame" && this.currentVariant.option2 === "No Frame") {
+      printOnlyInput.setAttribute("name", "properties[__print_only_variant_id]");
       printOnlyInput.value = this.currentVariant.id;
     } else {
       printOnlyInput.value = "";
@@ -2418,10 +2187,7 @@ class VariantSelects extends HTMLElement {
   }
 
   setSelectedOptions() {
-    this.options = Array.from(
-      this.querySelectorAll("select"),
-      (select) => select.value
-    );
+    this.options = Array.from(this.querySelectorAll("select"), (select) => select.value);
   }
 
   setSelectedVariant() {
@@ -2432,6 +2198,20 @@ class VariantSelects extends HTMLElement {
         })
         .includes(false);
     });
+    
+    // If strict match fails, try a slightly looser match (ignoring case & trimming)
+    if (!this.currentVariant && this.options.length) {
+      this.currentVariant = this.getVariantData().find((variant) => {
+        return !variant.options
+          .map((option, index) => {
+            const val1 = (this.options[index] || "").toLowerCase().trim();
+            const val2 = (option || "").toLowerCase().trim();
+            // Handle cases where Anti-Glare was appended incorrectly or missing
+            return val1 === val2 || val1.replace(" anti-glare", "") === val2.replace(" anti-glare", "");
+          })
+          .includes(false);
+      });
+    }
   }
 
   // checkMasterId() {
@@ -2468,48 +2248,31 @@ class VariantSelects extends HTMLElement {
     // );
     if (!this.currentVariant.featured_media) return;
 
-    const mediaGalleries = document.querySelectorAll(
-      `[id^="MediaGallery-${this.dataset.section}"]`
-    );
+    const mediaGalleries = document.querySelectorAll(`[id^="MediaGallery-${this.dataset.section}"]`);
     mediaGalleries.forEach((mediaGallery) =>
-      mediaGallery.setActiveMedia(
-        `${this.dataset.section}-${this.currentVariant.featured_media.id}`,
-        true
-      )
+      mediaGallery.setActiveMedia(`${this.dataset.section}-${this.currentVariant.featured_media.id}`, true),
     );
 
-    const modalContent = document.querySelector(
-      `#ProductModal-${this.dataset.section} .product-media-modal__content`
-    );
+    const modalContent = document.querySelector(`#ProductModal-${this.dataset.section} .product-media-modal__content`);
     if (!modalContent) return;
-    const newMediaModal = modalContent.querySelector(
-      `[data-media-id="${this.currentVariant.featured_media.id}"]`
-    );
+    const newMediaModal = modalContent.querySelector(`[data-media-id="${this.currentVariant.featured_media.id}"]`);
     modalContent.prepend(newMediaModal);
   }
 
   updateURL() {
     if (!this.currentVariant || this.dataset.updateUrl === "false") return;
-    window.history.replaceState(
-      {},
-      "",
-      `${this.dataset.url}?variant=${this.currentVariant.id}`
-    );
+    window.history.replaceState({}, "", `${this.dataset.url}?variant=${this.currentVariant.id}`);
   }
 
   updateShareUrl() {
-    const shareButton = document.getElementById(
-      `Share-${this.dataset.section}`
-    );
+    const shareButton = document.getElementById(`Share-${this.dataset.section}`);
     if (!shareButton || !shareButton.updateUrl) return;
-    shareButton.updateUrl(
-      `${window.shopUrl}${this.dataset.url}?variant=${this.currentVariant.id}`
-    );
+    shareButton.updateUrl(`${window.shopUrl}${this.dataset.url}?variant=${this.currentVariant.id}`);
   }
 
   updateVariantInput() {
     const productForms = document.querySelectorAll(
-      `#product-form-${this.dataset.section}, #product-form-installment-${this.dataset.section}`
+      `#product-form-${this.dataset.section}, #product-form-installment-${this.dataset.section}`,
     );
     productForms.forEach((productForm) => {
       const input = productForm.querySelector('input[name="id"]');
@@ -2557,9 +2320,7 @@ class VariantSelects extends HTMLElement {
 
     optionWrappers.forEach((wrapper, index) => {
       const optionInputs = [...wrapper.querySelectorAll('input[type="radio"]')];
-      const optionEls = optionInputs.length
-        ? optionInputs
-        : [...wrapper.querySelectorAll("select option")];
+      const optionEls = optionInputs.length ? optionInputs : [...wrapper.querySelectorAll("select option")];
 
       if (!optionEls.length) return;
 
@@ -2569,8 +2330,8 @@ class VariantSelects extends HTMLElement {
             .filter((v) => v && v.available)
             .filter((v) => (index === 0 ? true : matchesPrefix(v, index)))
             .map((v) => (Array.isArray(v.options) ? v.options[index] : null))
-            .filter((v) => v != null)
-        )
+            .filter((v) => v != null),
+        ),
       );
 
       this.setInputAvailability(optionEls, availableValues);
@@ -2588,9 +2349,7 @@ class VariantSelects extends HTMLElement {
           checked.getAttribute("aria-disabled") === "true";
 
         if (checkedIsUnavailable) {
-          const fallback = wrapper.querySelector(
-            'input[type="radio"]:not([disabled]):not(.disabled)'
-          );
+          const fallback = wrapper.querySelector('input[type="radio"]:not([disabled]):not(.disabled)');
           if (fallback && fallback !== checked) {
             fallback.checked = true;
             correctionTarget = fallback;
@@ -2600,13 +2359,10 @@ class VariantSelects extends HTMLElement {
         const select = wrapper.querySelector("select");
         if (select) {
           const selectedOpt = select.selectedOptions?.[0] || null;
-          const selectedIsUnavailable =
-            !selectedOpt || selectedOpt.disabled || selectedOpt.hidden;
+          const selectedIsUnavailable = !selectedOpt || selectedOpt.disabled || selectedOpt.hidden;
 
           if (selectedIsUnavailable) {
-            const fallbackOpt = select.querySelector(
-              "option:not([disabled]):not([hidden])"
-            );
+            const fallbackOpt = select.querySelector("option:not([disabled]):not([hidden])");
             if (fallbackOpt) {
               select.value = fallbackOpt.value;
               correctionTarget = select;
@@ -2673,19 +2429,14 @@ class VariantSelects extends HTMLElement {
 
   renderProductInfo() {
     const requestedVariantId = this.currentVariant.id;
-    const sectionId = this.dataset.originalSection
-      ? this.dataset.originalSection
-      : this.dataset.section;
+    const sectionId = this.dataset.originalSection ? this.dataset.originalSection : this.dataset.section;
 
     // document.querySelectorAll('.js-cb-framing-swatch-container label').forEach(function (el) {
     //   el.classList.remove('pseudo-checked-swatch');
     // });
 
     // Preserve the visible (non-AG) swatch highlight when Anti-Glare is ON.
-    const agId =
-      this.dataset.section === "cart-drawer"
-        ? "anti-glare-cart-drawer"
-        : "anti-glare";
+    const agId = this.dataset.section === "cart-drawer" ? "anti-glare-cart-drawer" : "anti-glare";
     const antiGlareOn = document.getElementById(agId)?.checked;
 
     // Always clear first
@@ -2695,24 +2446,20 @@ class VariantSelects extends HTMLElement {
 
     if (antiGlareOn) {
       // Determine which radio group name is present on this product
-      const group = this.querySelector(
-        'input[type="radio"][name="Frame Color"]'
-      )
+      const group = this.querySelector('input[type="radio"][name="Frame Color"]')
         ? "Frame Color"
         : this.querySelector('input[type="radio"][name="Framing"]')
-        ? "Framing"
-        : null;
+          ? "Framing"
+          : null;
 
       if (group) {
         // The checked input might be the hidden “Anti-Glare” twin; normalize to the base value
-        const checked = this.querySelector(
-          `input[type="radio"][name="${group}"]:checked`
-        );
+        const checked = this.querySelector(`input[type="radio"][name="${group}"]:checked`);
         const baseVal = checked?.value?.replace(/ Anti-Glare$/, "");
         if (baseVal) {
           // Find the visible non-AG swatch with the same base value and re-apply the pseudo class
           const visible = this.querySelector(
-            `.js-cb-framing-swatch-container input[type="radio"][name="${group}"][value="${baseVal}"]`
+            `.js-cb-framing-swatch-container input[type="radio"][name="${group}"][value="${baseVal}"]`,
           );
           if (visible && visible.nextElementSibling) {
             visible.nextElementSibling.classList.add("pseudo-checked-swatch");
@@ -2721,12 +2468,8 @@ class VariantSelects extends HTMLElement {
       }
     }
 
-    let fetchUrl = `${
-      this.dataset.url
-    }?variant=${requestedVariantId}&section_id=${
-      this.dataset.originalSection
-        ? this.dataset.originalSection
-        : this.dataset.section
+    let fetchUrl = `${this.dataset.url}?variant=${requestedVariantId}&section_id=${
+      this.dataset.originalSection ? this.dataset.originalSection : this.dataset.section
     }`;
 
     if (this.dataset.section === "cart-drawer") {
@@ -2741,72 +2484,37 @@ class VariantSelects extends HTMLElement {
 
         const html = new DOMParser().parseFromString(responseText, "text/html");
 
-        const destination = document.getElementsByClassName(
-          `price-${this.dataset.section}`
-        );
+        const destination = document.getElementsByClassName(`price-${this.dataset.section}`);
         // const source = html.getElementsByClassName(
         //   `price-${this.dataset.section}`
         // );
         const source = html.getElementById(
-          `price-${
-            this.dataset.originalSection
-              ? this.dataset.originalSection
-              : this.dataset.section
-          }`
+          `price-${this.dataset.originalSection ? this.dataset.originalSection : this.dataset.section}`,
         );
         const skuSource = html.getElementById(
-          `Sku-${
-            this.dataset.originalSection
-              ? this.dataset.originalSection
-              : this.dataset.section
-          }`
+          `Sku-${this.dataset.originalSection ? this.dataset.originalSection : this.dataset.section}`,
         );
-        const skuDestination = document.getElementById(
-          `Sku-${this.dataset.section}`
-        );
+        const skuDestination = document.getElementById(`Sku-${this.dataset.section}`);
         const inventorySource = html.getElementById(
-          `Inventory-${
-            this.dataset.originalSection
-              ? this.dataset.originalSection
-              : this.dataset.section
-          }`
+          `Inventory-${this.dataset.originalSection ? this.dataset.originalSection : this.dataset.section}`,
         );
-        const inventoryDestination = document.getElementById(
-          `Inventory-${this.dataset.section}`
-        );
+        const inventoryDestination = document.getElementById(`Inventory-${this.dataset.section}`);
 
         const volumePricingSource = html.getElementById(
-          `Volume-${
-            this.dataset.originalSection
-              ? this.dataset.originalSection
-              : this.dataset.section
-          }`
+          `Volume-${this.dataset.originalSection ? this.dataset.originalSection : this.dataset.section}`,
         );
 
-        const pricePerItemDestination = document.getElementById(
-          `Price-Per-Item-${this.dataset.section}`
-        );
+        const pricePerItemDestination = document.getElementById(`Price-Per-Item-${this.dataset.section}`);
         const pricePerItemSource = html.getElementById(
-          `Price-Per-Item-${
-            this.dataset.originalSection
-              ? this.dataset.originalSection
-              : this.dataset.section
-          }`
+          `Price-Per-Item-${this.dataset.originalSection ? this.dataset.originalSection : this.dataset.section}`,
         );
 
-        const volumePricingDestination = document.getElementById(
-          `Volume-${this.dataset.section}`
-        );
-        const qtyRules = document.getElementById(
-          `Quantity-Rules-${this.dataset.section}`
-        );
-        const volumeNote = document.getElementById(
-          `Volume-Note-${this.dataset.section}`
-        );
+        const volumePricingDestination = document.getElementById(`Volume-${this.dataset.section}`);
+        const qtyRules = document.getElementById(`Quantity-Rules-${this.dataset.section}`);
+        const volumeNote = document.getElementById(`Volume-Note-${this.dataset.section}`);
 
         if (volumeNote) volumeNote.classList.remove("hidden");
-        if (volumePricingDestination)
-          volumePricingDestination.classList.remove("hidden");
+        if (volumePricingDestination) volumePricingDestination.classList.remove("hidden");
         if (qtyRules) qtyRules.classList.remove("hidden");
 
         if (source && destination.length > 0) {
@@ -2815,14 +2523,10 @@ class VariantSelects extends HTMLElement {
           }
         }
 
-        if (inventorySource && inventoryDestination)
-          inventoryDestination.innerHTML = inventorySource.innerHTML;
+        if (inventorySource && inventoryDestination) inventoryDestination.innerHTML = inventorySource.innerHTML;
         if (skuSource && skuDestination) {
           skuDestination.innerHTML = skuSource.innerHTML;
-          skuDestination.classList.toggle(
-            "hidden",
-            skuSource.classList.contains("hidden")
-          );
+          skuDestination.classList.toggle("hidden", skuSource.classList.contains("hidden"));
         }
 
         if (volumePricingSource && volumePricingDestination) {
@@ -2831,62 +2535,38 @@ class VariantSelects extends HTMLElement {
 
         if (pricePerItemSource && pricePerItemDestination) {
           pricePerItemDestination.innerHTML = pricePerItemSource.innerHTML;
-          pricePerItemDestination.classList.toggle(
-            "hidden",
-            pricePerItemSource.classList.contains("hidden")
-          );
+          pricePerItemDestination.classList.toggle("hidden", pricePerItemSource.classList.contains("hidden"));
         }
 
         const price = document.getElementById(`price-${this.dataset.section}`);
         if (price) price.classList.remove("hidden");
 
-        const priceVal = html.querySelector(
-          ".product-form__submit .cb-current-price"
-        )?.innerHTML;
+        const priceVal = html.querySelector(".product-form__submit .cb-current-price")?.innerHTML;
         // console.log('cdebug priceval', priceVal);
         const priceValDestination = document
           .querySelector(`[data-section="${this.dataset.section}"]`)
           .querySelector(".cb-current-price");
-        if (priceVal && priceValDestination)
-          priceValDestination.innerHTML = priceVal;
+        if (priceVal && priceValDestination) priceValDestination.innerHTML = priceVal;
         // Updates wholesale price line item property
         if (priceVal && document.getElementById("wholesale_price"))
           document.getElementById("wholesale_price").value = priceVal;
 
-        const designTipDestination = document.getElementById(
-          `design-tip-${this.dataset.section}`
-        );
+        const designTipDestination = document.getElementById(`design-tip-${this.dataset.section}`);
         const designTipSource = html.getElementById(
-          `design-tip-${
-            this.dataset.originalSection
-              ? this.dataset.originalSection
-              : this.dataset.section
-          }`
+          `design-tip-${this.dataset.originalSection ? this.dataset.originalSection : this.dataset.section}`,
         );
         if (designTipSource && designTipDestination) {
           designTipDestination.innerHTML = designTipSource.innerHTML;
-          designTipDestination.classList.toggle(
-            "hidden",
-            designTipSource.classList.contains("hidden")
-          );
+          designTipDestination.classList.toggle("hidden", designTipSource.classList.contains("hidden"));
         }
 
-        const glarePriceDestination = document.getElementById(
-          `glare-price-${this.dataset.section}`
-        );
+        const glarePriceDestination = document.getElementById(`glare-price-${this.dataset.section}`);
         const glarePriceSource = html.getElementById(
-          `glare-price-${
-            this.dataset.originalSection
-              ? this.dataset.originalSection
-              : this.dataset.section
-          }`
+          `glare-price-${this.dataset.originalSection ? this.dataset.originalSection : this.dataset.section}`,
         );
         if (glarePriceSource && glarePriceDestination) {
           glarePriceDestination.innerHTML = glarePriceSource.innerHTML;
-          glarePriceDestination.classList.toggle(
-            "hidden",
-            glarePriceSource.classList.contains("hidden")
-          );
+          glarePriceDestination.classList.toggle("hidden", glarePriceSource.classList.contains("hidden"));
         }
 
         // const antiGlareDestination = document.getElementById(`anti-glare`);
@@ -2931,13 +2611,10 @@ class VariantSelects extends HTMLElement {
         //   }
         // }
 
-        const noFramePriceInput =
-          this.dataset.section == "cart-drawer"
-            ? "no_frame_price_drawer"
-            : "no_frame_price";
+        const noFramePriceInput = this.dataset.section == "cart-drawer" ? "no_frame_price_drawer" : "no_frame_price";
 
         const noFramePriceDestination = document.querySelector(
-          `[data-section="${this.dataset.section}"] #${noFramePriceInput}`
+          `[data-section="${this.dataset.section}"] #${noFramePriceInput}`,
         );
         const noFramePriceSource = html.getElementById(noFramePriceInput);
         if (noFramePriceDestination && noFramePriceSource) {
@@ -2951,33 +2628,28 @@ class VariantSelects extends HTMLElement {
             const cur = this.currentVariant;
             const ok = (v) => String(v.option3 || "") === String(cur.option3 || "");
             const noFrame = vs.find((v) => v.option1 === cur.option1 && v.option2 === "No Frame" && ok(v));
-            const noFrameAG = agEl.checked && cur.option1 === "Premium Archival"
-              ? vs.find((v) => v.option1 === "Premium Archival" && v.option2 === "No Frame Anti-Glare" && ok(v))
-              : null;
+            const noFrameAG =
+              agEl.checked && cur.option1 === "Premium Archival"
+                ? vs.find((v) => v.option1 === "Premium Archival" && v.option2 === "No Frame Anti-Glare" && ok(v))
+                : null;
             if (noFrameAG) noFramePriceDestination.value = noFrameAG.price;
             else if (noFrame) noFramePriceDestination.value = noFrame.price;
           } catch (e) {}
         }
 
-        const cartUpdateBtnDestination = document.getElementsByClassName(
-          `cart-update-product-btn`
-        );
-        const cartUpdateBtnSource = html.getElementsByClassName(
-          `cart-update-product-btn`
-        );
+        const cartUpdateBtnDestination = document.getElementsByClassName(`cart-update-product-btn`);
+        const cartUpdateBtnSource = html.getElementsByClassName(`cart-update-product-btn`);
         if (
           cartUpdateBtnSource.length > 0 &&
           cartUpdateBtnDestination.length > 0 &&
           cartUpdateBtnSource.length === cartUpdateBtnDestination.length
         ) {
           for (let i = 0; i < cartUpdateBtnDestination.length; i++) {
-            cartUpdateBtnDestination[i].dataset.current_var_id =
-              cartUpdateBtnSource[i].dataset.current_var_id;
+            cartUpdateBtnDestination[i].dataset.current_var_id = cartUpdateBtnSource[i].dataset.current_var_id;
           }
         }
 
-        const optionLabelsDestination =
-          document.querySelectorAll(`legend.form__label`);
+        const optionLabelsDestination = document.querySelectorAll(`legend.form__label`);
         const optionLabelsSource = html.querySelectorAll(`legend.form__label`);
         if (
           optionLabelsSource.length > 0 &&
@@ -2985,21 +2657,16 @@ class VariantSelects extends HTMLElement {
           optionLabelsSource.length === optionLabelsDestination.length
         ) {
           for (let i = 0; i < optionLabelsDestination.length; i++) {
-            optionLabelsDestination[i].innerHTML =
-              optionLabelsSource[i].innerHTML;
+            optionLabelsDestination[i].innerHTML = optionLabelsSource[i].innerHTML;
           }
         }
 
         let sizePricesDestination;
         if (this.dataset.section === "cart-drawer") {
-          sizePricesDestination = document
-            .querySelector(".drawer__upsell-main")
-            .getElementsByClassName(`frame-option`);
+          sizePricesDestination = document.querySelector(".drawer__upsell-main").getElementsByClassName(`frame-option`);
           console.log("cart drawer price update");
         } else {
-          sizePricesDestination = document
-            .querySelector("product-info")
-            .getElementsByClassName(`frame-option`);
+          sizePricesDestination = document.querySelector("product-info").getElementsByClassName(`frame-option`);
         }
         const sizePricesSource = html.getElementsByClassName(`frame-option`);
         if (
@@ -3009,47 +2676,31 @@ class VariantSelects extends HTMLElement {
         ) {
           for (let i = 0; i < sizePricesDestination.length; i++) {
             sizePricesDestination[i].innerHTML = sizePricesSource[i].innerHTML;
-            sizePricesDestination[i].classList.toggle(
-              "hidden",
-              sizePricesSource[i].classList.contains("hidden")
-            );
+            sizePricesDestination[i].classList.toggle("hidden", sizePricesSource[i].classList.contains("hidden"));
           }
           this.reinitHints();
         }
 
-        if (inventoryDestination)
-          inventoryDestination.classList.toggle(
-            "hidden",
-            inventorySource.innerText === ""
-          );
+        if (inventoryDestination) inventoryDestination.classList.toggle("hidden", inventorySource.innerText === "");
 
         const addButtonUpdated = html.querySelector(".product-form__submit");
         this.toggleAddButton(
           addButtonUpdated ? addButtonUpdated.hasAttribute("disabled") : true,
-          window.variantStrings.soldOut
+          window.variantStrings.soldOut,
         );
 
         // Update compare at price line item property
         if (document.getElementById("compare_price")) {
           const comparePriceProperty = document.getElementById("compare_price");
           const originalPrice = JSON.parse(
-            html
-              .querySelector("s.price-item--regular")
-              .textContent.replace("$", "")
-              .replace(",", "")
+            html.querySelector("s.price-item--regular").textContent.replace("$", "").replace(",", ""),
           );
           const finalPrice = JSON.parse(
-            html
-              .querySelector(".price__sale .price-item--sale")
-              .textContent.replace("NOW $", "")
-              .replace(",", "")
+            html.querySelector(".price__sale .price-item--sale").textContent.replace("NOW $", "").replace(",", ""),
           );
 
           if (originalPrice > finalPrice) {
-            comparePriceProperty.setAttribute(
-              "name",
-              "properties[Free Framing]"
-            );
+            comparePriceProperty.setAttribute("name", "properties[Free Framing]");
             comparePriceProperty.value = `Original Price $${originalPrice.toLocaleString()}`;
           } else {
             comparePriceProperty.value = "";
@@ -3058,10 +2709,7 @@ class VariantSelects extends HTMLElement {
         }
 
         // --- REPLACE GALLERIES & REINIT SLICK (defensive) ---
-        if (
-          document.body.classList.contains("template-alternate") &&
-          !document.body.classList.contains("clothing")
-        ) {
+        if (document.body.classList.contains("template-alternate") && !document.body.classList.contains("clothing")) {
           // Look up DEST (live page) nodes
           const destWrapper = document.querySelector(".product__media-wrapper");
           const destMain = destWrapper?.querySelector(".main-product-gallery");
@@ -3100,15 +2748,13 @@ class VariantSelects extends HTMLElement {
 
           // 1) Unslick existing instances (if present)
           try {
-            if ($(destMain).hasClass("slick-initialized"))
-              $(destMain).slick("unslick");
+            if ($(destMain).hasClass("slick-initialized")) $(destMain).slick("unslick");
           } catch (e) {
             console.debug("[gallery] main unslick skipped", e);
           }
           if (destThumbs) {
             try {
-              if ($(destThumbs).hasClass("slick-initialized"))
-                $(destThumbs).slick("unslick");
+              if ($(destThumbs).hasClass("slick-initialized")) $(destThumbs).slick("unslick");
             } catch (e) {
               console.debug("[gallery] thumbs unslick skipped", e);
             }
@@ -3164,18 +2810,8 @@ class VariantSelects extends HTMLElement {
           }
 
           // Optional: if you need them linked, do it here
-          $main.slick(
-            "slickSetOption",
-            "asNavFor",
-            ".product__media-wrapper .main-thubnails",
-            true
-          );
-          $thumbs.slick(
-            "slickSetOption",
-            "asNavFor",
-            ".product__media-wrapper .main-product-gallery",
-            true
-          );
+          $main.slick("slickSetOption", "asNavFor", ".product__media-wrapper .main-thubnails", true);
+          $thumbs.slick("slickSetOption", "asNavFor", ".product__media-wrapper .main-product-gallery", true);
         }
 
         publish(PUB_SUB_EVENTS.variantChange, {
@@ -3230,9 +2866,7 @@ class VariantSelects extends HTMLElement {
   }
 
   toggleAddButton(disable = true, text, modifyClass = true) {
-    const productForm = document.getElementById(
-      `product-form-${this.dataset.section}`
-    );
+    const productForm = document.getElementById(`product-form-${this.dataset.section}`);
 
     if (!productForm) return;
     const addButton = productForm.querySelector('[name="add"]');
@@ -3253,28 +2887,16 @@ class VariantSelects extends HTMLElement {
   }
 
   setUnavailable() {
-    const button = document.getElementById(
-      `product-form-${this.dataset.section}`
-    );
+    const button = document.getElementById(`product-form-${this.dataset.section}`);
     const addButton = button.querySelector('[name="add"]');
     const addButtonText = button.querySelector('[name="add"] > span');
     const price = document.getElementById(`price-${this.dataset.section}`);
-    const inventory = document.getElementById(
-      `Inventory-${this.dataset.section}`
-    );
+    const inventory = document.getElementById(`Inventory-${this.dataset.section}`);
     const sku = document.getElementById(`Sku-${this.dataset.section}`);
-    const pricePerItem = document.getElementById(
-      `Price-Per-Item-${this.dataset.section}`
-    );
-    const volumeNote = document.getElementById(
-      `Volume-Note-${this.dataset.section}`
-    );
-    const volumeTable = document.getElementById(
-      `Volume-${this.dataset.section}`
-    );
-    const qtyRules = document.getElementById(
-      `Quantity-Rules-${this.dataset.section}`
-    );
+    const pricePerItem = document.getElementById(`Price-Per-Item-${this.dataset.section}`);
+    const volumeNote = document.getElementById(`Volume-Note-${this.dataset.section}`);
+    const volumeTable = document.getElementById(`Volume-${this.dataset.section}`);
+    const qtyRules = document.getElementById(`Quantity-Rules-${this.dataset.section}`);
 
     if (!addButton) return;
     //addButtonText.textContent = window.variantStrings.unavailable;
@@ -3288,9 +2910,7 @@ class VariantSelects extends HTMLElement {
   }
 
   getVariantData() {
-    this.variantData =
-      this.variantData ||
-      JSON.parse(this.querySelector('[type="application/json"]').textContent);
+    this.variantData = this.variantData || JSON.parse(this.querySelector('[type="application/json"]').textContent);
     return this.variantData;
   }
 }
@@ -3309,14 +2929,9 @@ class VariantRadios extends VariantSelects {
 
       const isAvailable = listOfAvailableOptions.includes(value);
 
-      const colorSwatchWrapper =
-        input.closest(".color-swatch") ||
-        input.closest(".js-cb-framing-swatch-container");
+      const colorSwatchWrapper = input.closest(".color-swatch") || input.closest(".js-cb-framing-swatch-container");
 
-      const wrapper =
-        colorSwatchWrapper ||
-        input.closest(".input-label-wrap") ||
-        input.parentElement;
+      const wrapper = colorSwatchWrapper || input.closest(".input-label-wrap") || input.parentElement;
 
       input.classList.toggle("disabled", !isAvailable);
       input.toggleAttribute("disabled", !isAvailable);
@@ -3340,18 +2955,13 @@ class VariantRadios extends VariantSelects {
   setSelectedOptions() {
     const fieldsets = Array.from(this.querySelectorAll("fieldset"));
     this.options = fieldsets.map((fieldset) => {
-      const checkValRadio = Array.from(fieldset.querySelectorAll("input")).find(
-        (radio) => radio.checked
-      );
+      const checkValRadio = Array.from(fieldset.querySelectorAll("input")).find((radio) => radio.checked);
       const checkVal = checkValRadio ? checkValRadio.value : null;
       const antiGlareDestination = document.getElementById(`anti-glare`);
       if (antiGlareDestination) {
         if (antiGlareDestination.hasAttribute("checked")) {
           const checkValEl = document.querySelector(
-            'input[type="radio"][name="Framing"][value="' +
-              checkVal.replace(/"/g, '\\"') +
-              " Anti-Glare" +
-              '"]'
+            'input[type="radio"][name="Framing"][value="' + checkVal.replace(/"/g, '\\"') + " Anti-Glare" + '"]',
           );
 
           if (checkValEl !== null) {
@@ -3393,10 +3003,7 @@ class ProductRecommendations extends HTMLElement {
             this.innerHTML = recommendations.innerHTML;
           }
 
-          if (
-            !this.querySelector("slideshow-component") &&
-            this.classList.contains("complementary-products")
-          ) {
+          if (!this.querySelector("slideshow-component") && this.classList.contains("complementary-products")) {
             this.remove();
           }
 
