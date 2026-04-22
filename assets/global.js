@@ -1593,16 +1593,21 @@ class VariantSelects extends HTMLElement {
         });
         
         if (currentColor !== "White" && currentColor !== "Black") {
-          const whiteOption = Array.from(colorOptions).find(opt => {
+          // Find first allowed color option that actually exists
+          const validOption = Array.from(colorOptions).find(opt => {
             const inp = opt.querySelector("input");
-            return inp && inp.value === "White";
+            return inp && (inp.value === "White" || inp.value === "Black") && !inp.classList.contains("disabled");
+          }) || Array.from(colorOptions).find(opt => {
+            const inp = opt.querySelector("input");
+            return inp && (inp.value === "White" || inp.value === "Black");
           });
-          if (whiteOption) {
-            const whiteInput = whiteOption.querySelector("input");
-            if (whiteInput) {
-              whiteInput.checked = true;
-              whiteInput.dispatchEvent(new Event("change", { bubbles: true }));
-              whiteOption.click();
+          
+          if (validOption) {
+            const validInput = validOption.querySelector("input");
+            if (validInput) {
+              validInput.checked = true;
+              validInput.dispatchEvent(new Event("change", { bubbles: true }));
+              validOption.click();
             }
           }
         }
@@ -2207,7 +2212,11 @@ class VariantSelects extends HTMLElement {
             const val1 = (this.options[index] || "").toLowerCase().trim();
             const val2 = (option || "").toLowerCase().trim();
             // Handle cases where Anti-Glare was appended incorrectly or missing
-            return val1 === val2 || val1.replace(" anti-glare", "") === val2.replace(" anti-glare", "");
+            if (val1 === val2 || val1.replace(" anti-glare", "") === val2.replace(" anti-glare", "")) return true;
+            // Handle cases where option is Mini but JSON says "Mini (11x14)"
+            if (val1 === "mini" && val2.includes("mini")) return true;
+            if (val2 === "mini" && val1.includes("mini")) return true;
+            return false;
           })
           .includes(false);
       });
