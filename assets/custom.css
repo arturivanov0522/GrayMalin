@@ -540,7 +540,6 @@
 /*Vertical diptych*/
 .product .cb-product-card.product-vertical .card__media .media img {
   width: 100%;
-  object-fit: contain;
 }
 
 /*Vertical single private*/
@@ -1858,6 +1857,10 @@ html {
   object-fit: cover;
 }
 
+.product-frame .main-thubnails .slide-main .card__inner img {
+  object-fit: contain;
+}
+
 .product-frame .main-thubnails .slick-slide {
   margin: 0 8px;
 }
@@ -1884,6 +1887,7 @@ html {
 /*Wide single*/
 .product-frame .main-thubnails .slide-wall-preview .card__inner {
   width: 50%;
+  bottom: 40%;
 }
 
 .product-frame .main-thubnails .slide-wall-preview .card__inner img {
