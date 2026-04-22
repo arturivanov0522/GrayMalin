@@ -1032,6 +1032,7 @@ class VariantSelects extends HTMLElement {
   }
 
   updateSizeOptions(selectedOption) {
+    console.log(`selectedOption >>> `, selectedOption);
     if (!selectedOption) return;
 
     const sizeOptions = this.querySelectorAll("#product-select-print-size .input-label-wrap.option-input");
@@ -1054,19 +1055,22 @@ class VariantSelects extends HTMLElement {
         if (!input.checked) {
           option.click();
           input.checked = true;
-          input.dispatchEvent(new Event('change', { bubbles: true }));
+          input.dispatchEvent(new Event("change", {bubbles: true}));
         }
-        
+
         // Always trigger click to ensure UI unlocks (like removing "no-size-selected-yet" and enabling Add To Cart)
         // Since we may have pointerEvents='none' on the wrapper, we temporarily enable it on the option
         const prevPointerEvents = option.style.pointerEvents;
         option.style.pointerEvents = "auto";
         option.click();
         option.style.pointerEvents = prevPointerEvents;
-        
+
         // Explicitly unlock the Add To Cart button if the class exists just in case
         const formId = option.getAttribute("data-add-to-cart-form");
-        const addToCartButton = formId ? document.getElementById(formId) : this.closest("product-info")?.querySelector(".product-form__submit") || document.querySelector(".product-form__submit");
+        const addToCartButton = formId
+          ? document.getElementById(formId)
+          : this.closest("product-info")?.querySelector(".product-form__submit") ||
+            document.querySelector(".product-form__submit");
         if (addToCartButton) {
           addToCartButton.classList.remove("no-size-selected-yet");
           addToCartButton.disabled = false;
@@ -1076,7 +1080,7 @@ class VariantSelects extends HTMLElement {
             addToCartButtonText.textContent = window.variantStrings.addToCart;
           }
         }
-        
+
         // ALWAYS update the UI to ensure the dropdown header reflects the forced state
         const dropdown_headers = this.querySelectorAll(".custom-select-dropdown-header");
         const valueName = option.getAttribute("data-value-handle");
@@ -1091,7 +1095,7 @@ class VariantSelects extends HTMLElement {
             }
           });
         }
-        
+
         this.toggleSizeSelectorActive(true);
       }
     };
@@ -1158,7 +1162,7 @@ class VariantSelects extends HTMLElement {
 
         smallOption.click();
         smallInput.checked = true;
-        smallInput.dispatchEvent(new Event('change', { bubbles: true }));
+        smallInput.dispatchEvent(new Event("change", {bubbles: true}));
 
         // ALWAYS update the UI to ensure the dropdown header reflects the fallback state
         const dropdown_headers = this.querySelectorAll(".custom-select-dropdown-header");
@@ -1174,7 +1178,7 @@ class VariantSelects extends HTMLElement {
             }
           });
         }
-        
+
         this.toggleSizeSelectorActive(true);
         // do not return, continue to enable the rest of the sizes below
       }
@@ -1460,7 +1464,12 @@ class VariantSelects extends HTMLElement {
 
     sizeOptions.forEach((option) => {
       option.addEventListener("click", function (event) {
-        console.log("CLICK ON SIZE OPTION:", this.getAttribute("data-value-handle"), " Is disabled?", this.classList.contains("disabled"));
+        console.log(
+          "CLICK ON SIZE OPTION:",
+          this.getAttribute("data-value-handle"),
+          " Is disabled?",
+          this.classList.contains("disabled"),
+        );
         if (this.classList.contains("disabled")) {
           event.preventDefault();
           event.stopPropagation();
@@ -1487,7 +1496,6 @@ class VariantSelects extends HTMLElement {
         // }
 
         if (valueType == "print-size") {
-          console.log(`valueName >>> `, valueName);
           dropdown_header.forEach((header) => {
             header.querySelector(".select-header-text").innerHTML =
               `${valueName}` +
@@ -1543,6 +1551,8 @@ class VariantSelects extends HTMLElement {
     this.setSelectedOptions();
     this.setSelectedVariant();
 
+    console.log(`this.currentVariant >>> `, this.currentVariant);
+
     // Update Anti-Glare helper copy based on selected frame style
     if (this.currentVariant && antiGlareTitle && antiGlareDescription) {
       const isShadowBox =
@@ -1575,46 +1585,46 @@ class VariantSelects extends HTMLElement {
     this.toggleAddButton(true, "", false);
     this.removeErrorMessage();
     this.updateVariantStatuses();
-
     this.updateSelectedOptionValue();
 
     const currentVariantName = this.currentVariant ? this.currentVariant.option1 : this.options ? this.options[0] : null;
 
     if (currentVariantName) {
-      // auto select Mini size if Mini frame is selected, or auto select Small size
-      this.updateSizeOptions(currentVariantName);
-      
-      // Auto-select White color if Mini Frame is selected and the current color is not White or Black
-      if (isMiniFrameStyle(currentVariantName)) {
-        let currentColor = null;
-        colorOptions.forEach((option) => {
-          var input = option.querySelector("input");
-          if (input && input.checked) currentColor = input.value;
-        });
-        
-        if (currentColor !== "White" && currentColor !== "Black") {
-          // Find first allowed color option that actually exists
-          const validOption = Array.from(colorOptions).find(opt => {
-            const inp = opt.querySelector("input");
-            return inp && (inp.value === "White" || inp.value === "Black") && !inp.classList.contains("disabled");
-          }) || Array.from(colorOptions).find(opt => {
-            const inp = opt.querySelector("input");
-            return inp && (inp.value === "White" || inp.value === "Black");
-          });
-          
-          if (validOption) {
-            const validInput = validOption.querySelector("input");
-            if (validInput) {
-              validInput.checked = true;
-              validInput.dispatchEvent(new Event("change", { bubbles: true }));
-              validOption.click();
-            }
-          }
-        }
-      }
-
-      this.setSelectedOptions();
+      // this.updateSizeOptions(currentVariantName);
+      // this.setSelectedOptions();
       this.setSelectedVariant();
+
+      // Auto-select White color if Mini Frame is selected and the current color is not White or Black
+      // TODO: maybe move this?
+      // if (isMiniFrameStyle(currentVariantName)) {
+      //   let currentColor = null;
+      //   colorOptions.forEach((option) => {
+      //     var input = option.querySelector("input");
+      //     if (input && input.checked) currentColor = input.value;
+      //   });
+
+      //   if (currentColor !== "White" && currentColor !== "Black") {
+      //     // Find first allowed color option that actually exists
+      //     const validOption =
+      //       Array.from(colorOptions).find((opt) => {
+      //         const inp = opt.querySelector("input");
+      //         return inp && (inp.value === "White" || inp.value === "Black") && !inp.classList.contains("disabled");
+      //       }) ||
+      //       Array.from(colorOptions).find((opt) => {
+      //         const inp = opt.querySelector("input");
+      //         return inp && (inp.value === "White" || inp.value === "Black");
+      //       });
+
+      //     if (validOption) {
+      //       const validInput = validOption.querySelector("input");
+      //       if (validInput) {
+      //         validInput.checked = true;
+      //         validInput.dispatchEvent(new Event("change", {bubbles: true}));
+      //         validOption.click();
+      //       }
+      //     }
+      //   }
+      // }
 
       // Begin: The following code is responsible for setting the scroll position of Frames & Sizes panel to the image that correlates to the size user currently has selected.
       // TODO: does this even work?
@@ -1624,11 +1634,15 @@ class VariantSelects extends HTMLElement {
         targetElement.scrollIntoView({behavior: "smooth", block: "start"});
       }
     }
-    // End
 
     if (!this.currentVariant) {
       console.log("CRITICAL: Variant matching failed using these exact options:", JSON.stringify(this.options));
-      console.log("Available variants dump:", this.getVariantData().map(v => v.options.join(" | ")).slice(0, 10)); // print first 10
+      console.log(
+        "Available variants dump:",
+        this.getVariantData()
+          .map((v) => v.options.join(" | "))
+          .slice(0, 10),
+      ); // print first 10
       this.toggleAddButton(true, "", true);
       this.setUnavailable();
       if (antiGlareInput) antiGlareInput.setAttribute("disabled", "true");
@@ -1646,7 +1660,6 @@ class VariantSelects extends HTMLElement {
 
     // show lead times based on variant selection
     this.handleLeadTimes();
-
     this.updateLineItemProperties();
     this.updateVariantDisplayProperty();
 
@@ -1661,6 +1674,7 @@ class VariantSelects extends HTMLElement {
       }
     });
 
+    // TODO: Refactor timeout
     if (selectedEditionType) {
       setTimeout(function () {
         const editionTypeText = selectedEditionType.querySelector(".edition-type-note")?.innerHTML;
@@ -1677,14 +1691,7 @@ class VariantSelects extends HTMLElement {
         }
       }, 1000);
     }
-    // if (this.currentVariant.option1 == "Shadow Box" || this.currentVariant.option1 == "Premium Archival") {
-    //   if(noFrameInput){
-    //     noFrameInput.classList.remove('disabled');
-    //   }
-    // }
-    // if (this.currentVariant.title.includes('Premium Archival')) {
-    //   antiGlareInput.removeAttribute('disabled');
-    // }
+
     this.onUpdateGallery();
 
     const setNoFrameAvailability = (shouldDisable) => {
@@ -1706,66 +1713,7 @@ class VariantSelects extends HTMLElement {
       noFrameWrap.style.display = "";
     }
 
-
-    if (this.currentVariant && isMiniFrameStyle(this.currentVariant.option1)) {
-      if (antiGlareInput && !antiGlareInput.checked) {
-        antiGlareInput.setAttribute("disabled", "true");
-      }
-
-      colorOptions.forEach((option) => {
-        var input = option.querySelector("input");
-        if (input) {
-          if (input.value !== "White" && input.value !== "Black") {
-            input.classList.add("disabled");
-            input.setAttribute("disabled", "disabled"); // Make sure it's fully disabled
-          }
-        }
-      });
-    } else {
-      // Re-enable color options when leaving Mini Frame Style so users can pick Natural again
-      colorOptions.forEach((option) => {
-        var input = option.querySelector("input");
-        if (input) {
-          input.classList.remove("disabled");
-          input.removeAttribute("disabled");
-        }
-      });
-
-      sizeOptions.forEach((option) => {
-        var input = option.querySelector("input");
-        if (option.dataset.valueHandle != "Mini") {
-          if (input && !input.checked) {
-            if (input.checked) input.checked = false;
-            input.classList.add("disabled");
-          }
-          input.parentElement.classList.add("disabled");
-        } else {
-          if (input && !input.checked) {
-            input.checked = true;
-            input.classList.remove("disabled");
-            input.parentElement.classList.remove("disabled");
-
-            const dropdown_header = this.querySelectorAll(".custom-select-dropdown-header");
-            const valueName = option.getAttribute("data-value-handle");
-            const valueSize = option.getAttribute("data-value-size");
-            const valueSizePrint = option.getAttribute("data-value-size-print");
-
-            dropdown_header.forEach((header) => {
-              const selectHeaderText = header.querySelector(".select-header-text");
-              if (selectHeaderText && valueName) {
-                selectHeaderText.innerHTML = `${valueName}<span class="option-dimensions"><span class="frame-size">${valueSize || ""}</span><span class="print-size">${valueSizePrint || ""}</span></span>`;
-              }
-            });
-
-            input.dispatchEvent(new Event("change", {bubbles: true}));
-
-            option.click();
-          }
-        }
-      });
-
-      if (onlyPA) onlyPA.classList.remove("show");
-    }
+    this.currentVariant && this.setSizeAndColorOptions(antiGlareInput, colorOptions, sizeOptions, onlyPA);
 
     // End: Manage the Edition Type in the size select dropdown
     //If Shadow Box Frame is selected disable Anti Glare
@@ -1964,6 +1912,98 @@ class VariantSelects extends HTMLElement {
     }
 
     window.oldFrameStyle = frameStyle;
+  }
+
+  setSizeAndColorOptions(antiGlareInput, colorOptions, sizeOptions, onlyPA) {
+    // If Mini is chosen as Frame Style (option1)
+    const isMiniFrame = isMiniFrameStyle(this.currentVariant.option1);
+    const optionVal = isMiniFrame ? "Mini" : "Small";
+    const option = this.querySelector(
+      `#product-select-print-size .input-label-wrap.option-input[data-value-handle="${optionVal}"]`,
+    );
+    option.click();
+
+    if (isMiniFrame) {
+      // hide anti-glare option
+      if (antiGlareInput && !antiGlareInput.checked) {
+        antiGlareInput.setAttribute("disabled", "true");
+      }
+    }
+
+    // // If Mini is chosen as Frame Style (option1)
+    // if (isMiniFrameStyle(this.currentVariant.option1)) {
+    //   // set mini print size as the default
+    //   const option = this.querySelector(
+    //     `#product-select-print-size .input-label-wrap.option-input[data-value-handle="Mini"]`,
+    //   );
+    //   option.click();
+
+    //   // hide anti-glare option
+    //   if (antiGlareInput && !antiGlareInput.checked) {
+    //     antiGlareInput.setAttribute("disabled", "true");
+    //   }
+
+    //   // // disable all colors but white and black (only options available for minis)
+    //   // colorOptions.forEach((option) => {
+    //   //   var input = option.querySelector("input");
+    //   //   if (input) {
+    //   //     if (input.value !== "White" && input.value !== "Black") {
+    //   //       input.classList.add("disabled");
+    //   //       input.setAttribute("disabled", "disabled"); // Make sure it's fully disabled
+    //   //     }
+    //   //   }
+    //   // });
+    // } else {
+    //   // set small print size as the default
+    //   const option = this.querySelector(
+    //     `#product-select-print-size .input-label-wrap.option-input[data-value-handle="Small"]`,
+    //   );
+    //   option.click();
+
+    //   // // Re-enable color options when leaving Mini Frame Style so users can pick Natural again
+    //   // colorOptions.forEach((option) => {
+    //   //   var input = option.querySelector("input");
+    //   //   if (input) {
+    //   //     input.classList.remove("disabled");
+    //   //     input.removeAttribute("disabled");
+    //   //   }
+    //   // });
+
+    //   // sizeOptions.forEach((option) => {
+    //   //   var input = option.querySelector("input");
+    //   //   if (option.dataset.valueHandle != "Mini") {
+    //   //     if (input && !input.checked) {
+    //   //       if (input.checked) input.checked = false;
+    //   //       input.classList.add("disabled");
+    //   //     }
+    //   //     input.parentElement.classList.add("disabled");
+    //   //   } else {
+    //   //     if (input && !input.checked) {
+    //   //       input.checked = true;
+    //   //       input.classList.remove("disabled");
+    //   //       input.parentElement.classList.remove("disabled");
+
+    //   //       const dropdown_header = this.querySelectorAll(".custom-select-dropdown-header");
+    //   //       const valueName = option.getAttribute("data-value-handle");
+    //   //       const valueSize = option.getAttribute("data-value-size");
+    //   //       const valueSizePrint = option.getAttribute("data-value-size-print");
+
+    //   //       dropdown_header.forEach((header) => {
+    //   //         const selectHeaderText = header.querySelector(".select-header-text");
+    //   //         if (selectHeaderText && valueName) {
+    //   //           selectHeaderText.innerHTML = `${valueName}<span class="option-dimensions"><span class="frame-size">${valueSize || ""}</span><span class="print-size">${valueSizePrint || ""}</span></span>`;
+    //   //         }
+    //   //       });
+
+    //   //       input.dispatchEvent(new Event("change", {bubbles: true}));
+
+    //   //       option.click();
+    //   //     }
+    //   //   }
+    //   // });
+
+    //   if (onlyPA) onlyPA.classList.remove("show");
+    // }
   }
 
   onUpdateGallery() {
@@ -2203,7 +2243,7 @@ class VariantSelects extends HTMLElement {
         })
         .includes(false);
     });
-    
+
     // If strict match fails, try a slightly looser match (ignoring case & trimming)
     if (!this.currentVariant && this.options.length) {
       this.currentVariant = this.getVariantData().find((variant) => {
