@@ -15,28 +15,52 @@
         "slide_HMJazL": {
           "type": "slide",
           "settings": {
-            "eyebrow": "NEW RELEASE",
+            "eyebrow": "THIS WEEK ONLY",
             "eyebrow_size": 16,
-            "heading": "Dutch Tulips",
+            "heading": "Minis Are Back!",
             "heading_size": 68,
-            "text_color": "#ffffff",
+            "text_color": "#3e4856",
             "mobile_text_color": "#3e4856",
-            "description": "",
+            "description": "EVERY PRINT, AVAILABLE IN A MINI SIZE",
             "button_text": "SHOP NOW",
-            "button_url": "shopify://collections/dutch-tulip-fields",
+            "button_url": "shopify://collections/most-popular",
             "button_color": "#3e4856",
             "button_color_hover": "#3e4856",
-            "image": "shopify://shop_images/Desktop_A.jpg",
-            "mobile_image": "shopify://shop_images/Mask_group_c5410aa2-1747-4cef-8103-8c3741da360e.jpg",
+            "image": "shopify://shop_images/July-Minis-Rough-Edit-12_2_1.jpg",
+            "mobile_image": "shopify://shop_images/Frame_88_0a783985-22dd-4ded-b595-25405e561063.jpg",
             "display_mobile_image": true,
             "alignment": "left",
+            "vertical_alignment": "middle",
+            "transparent_fill": false
+          }
+        },
+        "slide_qUqrUw": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "eyebrow": "DISCOVER",
+            "eyebrow_size": 16,
+            "heading": "Dreamy Escapes",
+            "heading_size": 68,
+            "text_color": "#3e4856",
+            "mobile_text_color": "#3e4856",
+            "description": "",
+            "button_text": "SHOP BEST-SELLING",
+            "button_url": "shopify://collections/most-popular",
+            "button_color": "#3e4856",
+            "button_color_hover": "#3e4856",
+            "image": "shopify://shop_images/desktop_afbedaa6-a53d-4d40-8d99-f99a43d54b57.jpg",
+            "mobile_image": "shopify://shop_images/Mobile_65d0bae2-1726-486d-a7ca-3548ca1999d2.jpg",
+            "display_mobile_image": true,
+            "alignment": "center",
             "vertical_alignment": "up",
             "transparent_fill": false
           }
         }
       },
       "block_order": [
-        "slide_HMJazL"
+        "slide_HMJazL",
+        "slide_qUqrUw"
       ],
       "name": "Carousel - A/B Control",
       "settings": {
@@ -60,6 +84,36 @@
         "transparent_fill": false,
         "hide_variant": false,
         "custom_class": "carousel-control"
+      }
+    },
+    "two_column_callout_eytDpH": {
+      "type": "two-column-callout",
+      "blocks": {
+        "image_column_with_text_xxrNL8": {
+          "type": "image_column_with_text",
+          "settings": {
+            "eyebrow": "Introducing New",
+            "eyebrow_size": 14,
+            "header": "<p>Picture Frames</p>",
+            "heading_size": 35,
+            "image": "shopify://shop_images/Group_8413_5405cdc7-01a2-4c94-891f-51b887b5fbb6.jpg",
+            "enable_video_looping": false,
+            "video_url": "",
+            "picture_alignment": false,
+            "body": "<p><em>DISCOVER THE COASTAL COLLECTION</em></p><p>A study in watercolor, each pattern hand-painted with an intentional softness and whimsy. Designed to transport, and inspired by sun-washed coastlines, quiet verandas and a day spent at sea. These frames are perfect for mixing and matching. Available in both vertical and horizontal. Fits 5x7 photos. </p>",
+            "button_text": "SHOP NOW",
+            "button_url": "https://graymalin.com/collections/picture-frames",
+            "cta_type": "button"
+          }
+        }
+      },
+      "block_order": [
+        "image_column_with_text_xxrNL8"
+      ],
+      "name": "Two Column Callout - UGC",
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 36
       }
     },
     "carousel_jVGjCq": {
@@ -91,6 +145,7 @@
       "block_order": [
         "slide_meA34x"
       ],
+      "disabled": true,
       "name": "Carousel - Test",
       "settings": {
         "padding_top": 0,
@@ -115,13 +170,43 @@
         "custom_class": "carousel-test-dutch"
       }
     },
+    "featured_collection_aqPaVi": {
+      "type": "featured-collection",
+      "disabled": true,
+      "name": "t:sections.featured-collection.presets.name",
+      "settings": {
+        "title": "Bundle & Save",
+        "heading_size": "h1",
+        "description": "<p>This week only—A small framed print and matching decorative tray, perfectly paired—now 30% off.</p>",
+        "show_description": false,
+        "description_style": "body",
+        "collection": "bundles",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "full_width": true,
+        "show_view_all": true,
+        "view_all_style": "outline",
+        "enable_desktop_slider": false,
+        "color_scheme": "",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "enable_quick_add": false,
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
     "callout_row_container_k68TJG": {
       "type": "callout-row-container",
       "blocks": {
         "callout_MhNkmE": {
           "type": "callout",
           "settings": {
-            "image": "shopify://shop_images/popular_82bb987e-824d-4a3e-9145-6be2e46296bc.jpg",
+            "image": "shopify://shop_images/Group_8812_1e7f5ea8-769e-4290-9185-85391a610d0f.jpg",
             "display_mobile_image": true,
             "button_text": "SHOP MOST POPULAR",
             "cta_type": "text",
@@ -158,7 +243,7 @@
         "callout_4jkdWj": {
           "type": "callout",
           "settings": {
-            "image": "shopify://shop_images/Group_7482_596b41f0-ffb6-4bf5-b730-9fd8d74cd99c.jpg",
+            "image": "shopify://shop_images/Group_7482_84f1a9ec-3899-4681-9c69-b160ce4f2f5e.jpg",
             "display_mobile_image": false,
             "button_text": "SHOP DOGS",
             "cta_type": "text",
@@ -169,7 +254,7 @@
         "callout_JN8Hgy": {
           "type": "callout",
           "settings": {
-            "image": "shopify://shop_images/Beaches_27b46587-7b76-474b-a879-e7328aea83df.jpg",
+            "image": "shopify://shop_images/Mask_group_10a553df-68bb-4610-8280-83016ca06592.jpg",
             "display_mobile_image": false,
             "button_text": "SHOP BEACHES",
             "cta_type": "text",
@@ -377,7 +462,7 @@
         "include_margins": true
       }
     },
-    "featured_collection_aqPaVi": {
+    "featured_collection_RMqmye": {
       "type": "featured-collection",
       "name": "t:sections.featured-collection.presets.name",
       "settings": {
@@ -522,7 +607,9 @@
   },
   "order": [
     "carousel_wE7icV",
+    "two_column_callout_eytDpH",
     "carousel_jVGjCq",
+    "featured_collection_aqPaVi",
     "callout_row_container_k68TJG",
     "callout_row_container_e6rM4q",
     "section_banner_Yj3hbt",
@@ -531,7 +618,7 @@
     "callout_row_container_9TUNJn",
     "two_column_callout_cR7NAC",
     "1733435607c7550bbb",
-    "featured_collection_aqPaVi",
+    "featured_collection_RMqmye",
     "logo_bar_Md86Ca",
     "video_background_tyABRk",
     "image_banner_Qxt988"
