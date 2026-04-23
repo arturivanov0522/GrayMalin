@@ -1693,7 +1693,6 @@ class VariantSelects extends HTMLElement {
     }
 
     this.onUpdateGallery();
-    this.applyDynamicFramingDimensions();
 
     const setNoFrameAvailability = (shouldDisable) => {
       if (!noFrameInput) return;
@@ -2167,8 +2166,6 @@ class VariantSelects extends HTMLElement {
       $(".main-product-gallery div:not(.other) .card__media").css("background-image", `url(${frameUrl})`);
       $(".product-images-zoom-slider .card__media").css("background-image", `url(${frameUrl})`);
     }
-
-    this.applyDynamicFramingDimensions();
   }
 
   getSelectedPrintSizeInfo() {

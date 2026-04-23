@@ -355,6 +355,7 @@
       ".main-thubnails .slide-wall-preview, " +
       ".custom-cart-gallery .slide-wall-preview, " +
       ".custom-cart-thumbnails .slide-wall-preview";
+    const slideMainProductCardMediaSelector =  ".main-product-gallery .main-view .card__inner"
 
     function getInroomImageIndexFromFrameSize(frameSize) {
       if (!frameSize) return 0;
@@ -364,25 +365,34 @@
       return 0;
     }
 
-    function updateSlideWallPreviewInroomBackground() {
-      const $slidePreviews = $(slideWallPreviewSelector);
-      const $checked = $(
-        ".product__info-wrapper .option-print-size input:checked, product-info .option-print-size input:checked",
-      ).first();
-      const frameSize = $checked.length ? $checked.data("frame-size") : "size-large";
+    function getFrameSizeForSizeGuideCard(cardId) {
+      const map = {
+        "size-Small": "size-small",
+        "size-Medium": "size-medium",
+        "size-Large": "size-large",
+        "size-X-Large": "size-x-large",
+        "size-Oversized": "size-oversized",
+        "size-Grand": "size-grand",
+        "size-Collector": "size-collector",
+      };
+      return map[cardId || ""] || "size-large";
+    }
 
-      $slidePreviews.each(function () {
-        const $el = $(this);
-        const desktopUrls = $el.data("inroom-desktop");
-        if (!desktopUrls) return;
+    function updateSizeGuideInroomBackgrounds() {
+      const desktopRaw = $(".main-product-gallery .slide-wall-preview").first().attr("data-inroom-desktop");
+      if (!desktopRaw) return;
 
-        const urls = desktopUrls.split("|||");
+      const urls = desktopRaw.split("|||");
+      if (!urls.length || !urls[0]) return;
+
+      $(".size-and-more-detail-tab-item-card .card-item-image-wrapper.size-guide-image").each(function () {
+        const $wrap = $(this);
+        const cardId = $wrap.closest(".size-and-more-detail-tab-item-card").attr("id");
+        const frameSize = getFrameSizeForSizeGuideCard(cardId);
         const index = getInroomImageIndexFromFrameSize(frameSize);
         const url = urls[index] || urls[0];
         if (url) {
-          $el.css({
-            "background-image": 'url("' + url + '")',
-          });
+          $wrap.css("background-image", 'url("' + url + '")');
         }
       });
     }
@@ -404,28 +414,43 @@
     }
 
     //Product page option frames size wall preview
-    $(".option-print-size label").on("click", function () {
-      const frameSize = $(".product__info-wrapper .option-print-size #" + $(this).attr("for")).data("frame-size");
-      $(slideWallPreviewSelector).attr(
-        "data-frame-size",
-        frameSize,
-      );
-      updateSlideWallPreviewInroomBackground();
-      activateWallPreviewSlide();
+    function applyPrintSizeFrameSizeAndBackgrounds({ activateSlide = false } = {}) {
+      const $checked = $(
+        ".product__info-wrapper .option-print-size input:checked, product-info .option-print-size input:checked",
+      ).first();
+      const $selectedOpt = $(".product__info-wrapper .option-print-size select option:selected, product-info .option-print-size select option:selected").first();
+      const frameSize = $checked.data("frame-size") || $selectedOpt.data("frame-size") || "size-large";
+
+      $(slideWallPreviewSelector).attr("data-frame-size", frameSize);
+      $(slideMainProductCardMediaSelector).attr("data-frame-size", frameSize);
+      updateSizeGuideInroomBackgrounds();
+      if (activateSlide) activateWallPreviewSlide();
+    }
+
+    // Delegated so it survives section re-render (and works for radios + selects)
+    $(document).on("change click", ".option-print-size input, .option-print-size select, .option-print-size label", function () {
+      applyPrintSizeFrameSizeAndBackgrounds({ activateSlide: true });
     });
 
     if ($(".option-print-size input:checked").length > 0) {
-      const frameSize = $(".product__info-wrapper .option-print-size input:checked").data("frame-size");
-      $(slideWallPreviewSelector).attr(
-        "data-frame-size",
-        frameSize,
-      );
-      updateSlideWallPreviewInroomBackground();
+      applyPrintSizeFrameSizeAndBackgrounds();
+    }
+
+    updateSizeGuideInroomBackgrounds();
+
+    if (typeof subscribe === "function" && typeof PUB_SUB_EVENTS !== "undefined") {
+      subscribe(PUB_SUB_EVENTS.variantChange, function () {
+        // Variant changes can re-render the picker/gallery; wait a tick then re-apply size attrs
+        setTimeout(() => {
+          applyPrintSizeFrameSizeAndBackgrounds();
+          updateSizeGuideInroomBackgrounds();
+        }, 0);
+      });
     }
 
     $(window).on("resize", function () {
       if ($(".slide-wall-preview[data-inroom-desktop]").length) {
-        updateSlideWallPreviewInroomBackground();
+        updateSizeGuideInroomBackgrounds();
       }
     });
 
@@ -552,8 +577,11 @@
               "data-frame-size",
               frameSize,
             );
+            $(slideMainProductCardMediaSelector).attr(
+              "data-frame-size",
+              frameSize,
+            );
           }
-          updateSlideWallPreviewInroomBackground();
         }, 50);
       });
     }
