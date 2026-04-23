@@ -454,7 +454,7 @@
   margin-left: auto;
   margin-right: auto; */
   position: relative !important;
-  width: auto !important;
+  width: fit-content !important;
   height: 100% !important;
 }
 
@@ -508,7 +508,7 @@
 }
 
 .zoom-wrap-anchor {
-  width: 97% !important;
+  width: 100% !important;
   height: 97% !important;
   display: block;
 }
@@ -1577,6 +1577,18 @@ html {
   height: 100%;
 }
 
+/* In-room background images are provided via CSS variables on the element.
+   JS only toggles data-frame-size; CSS swaps the correct preloaded image instantly. */
+.slide-wall-preview {
+  background-image: var(--inroom-0);
+}
+.slide-wall-preview[data-frame-size="size-x-large"],
+.slide-wall-preview[data-frame-size="size-oversized"],
+.slide-wall-preview[data-frame-size="size-grand"],
+.slide-wall-preview[data-frame-size="size-collector"] {
+  background-image: var(--inroom-1, var(--inroom-0));
+}
+
 .main-thubnails .slide-wall-preview {
   /* aspect-ratio: 1 / 1; */
   aspect-ratio: 1.25 / 1;
@@ -1854,7 +1866,7 @@ html {
 }
 
 .product-frame .main-thubnails .card__inner img {
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .product-frame .main-thubnails .slick-slide {
@@ -1883,6 +1895,7 @@ html {
 /*Wide single*/
 .product-frame .main-thubnails .slide-wall-preview .card__inner {
   width: 50%;
+  bottom: 45% !important;
 }
 
 .product-frame .main-thubnails .slide-wall-preview .card__inner img {
@@ -1892,7 +1905,8 @@ html {
 
 /*Vertical Triptych*/
 .product-frame .vertical-type-triptych .main-thubnails .slide-wall-preview .card__inner {
-  width: 40%;
+  width: 45%;
+  gap: 7px;
 }
 
 .product-frame .vertical-type-triptych .main-thubnails .slide-wall-preview .card__inner img {
@@ -2204,10 +2218,10 @@ html {
 }
 
 .flag-sale {
-  background-color: #e8eef0;
+  background-color: #2d5c7c;
   position: relative;
   padding: 0.375rem 4.5rem 0.375rem 1.25rem;
-  color: #647691;
+  color: #ffffff;
   text-transform: uppercase;
   font-weight: 500;
   display: inline-block;
@@ -2222,8 +2236,43 @@ html {
   border-right: 20px solid #fff;
   display: block;
   position: absolute;
-  right: 0;
+  right: -1px;
   top: -3px;
+}
+
+.mobile-flag-sale {
+  display: none;
+}
+
+@media screen and (max-width: 768px) {
+  .mobile-flag-sale {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 0 !important;
+  }
+
+  .mobile-flag-sale .flag-sale {
+    display: inline-block;
+  }
+
+  .flag-sale {
+    padding: 0.375rem 4.5rem;
+    display: none;
+  }
+
+  .flag-sale:before {
+    content: "";
+    width: 0;
+    height: 0;
+    border-top: 20px solid transparent;
+    border-bottom: 20px solid transparent;
+    border-left: 20px solid #fff;
+    display: block;
+    position: absolute;
+    left: -1px;
+    top: -3px;
+  }
 }
 
 .product-form__buttons {
@@ -10774,8 +10823,13 @@ fieldset input:not(.noframe-input) {
   background-repeat: no-repeat;
   display: flex;
   position: absolute;
+<<<<<<< HEAD
   bottom: 34%;
 } 
+=======
+  bottom: 30%;
+}
+>>>>>>> b862c708dbbc565cdb8cbaad817cbd4a0d5573fd
 
 .frame-sizes-content .size-and-more-img-wrap img {
   margin-bottom: 0;
@@ -10792,6 +10846,7 @@ fieldset input:not(.noframe-input) {
 
 .size-and-more-detail-tab-item-card .card-item-image-wrapper img {
   width: 100%;
+  border: none;
 }
 
 .card-flex {
@@ -10806,11 +10861,36 @@ fieldset input:not(.noframe-input) {
   gap: 2px;
 }
 
+.frame-sizes-content .size-and-more-img-wrap.size-guide-small,
+.frame-sizes-content .size-and-more-img-wrap.size-guide-medium,
+.frame-sizes-content .size-and-more-img-wrap.size-guide-large {
+  bottom: 44%;
+}
+
+.frame-sizes-content .size-and-more-img-wrap.size-guide-x-large,
+.frame-sizes-content .size-and-more-img-wrap.size-guide-oversize,
+.frame-sizes-content .size-and-more-img-wrap.size-guide-collector {
+  bottom: 36%;
+}
+
+.frame-sizes-content .size-and-more-img-wrap.size-guide-small-vertical,
+.frame-sizes-content .size-and-more-img-wrap.size-guide-medium-vertical,
+.frame-sizes-content .size-and-more-img-wrap.size-guide-large-vertical {
+  bottom: 44%;
+}
+
+.frame-sizes-content .size-and-more-img-wrap.size-guide-x-large-vertical,
+.frame-sizes-content .size-and-more-img-wrap.size-guide-oversize-vertical,
+.frame-sizes-content .size-and-more-img-wrap.size-guide-collector-vertical {
+  bottom: 28%;
+}
+
 .size-guide-small {
-  width: 20%;
+  width: 18%;
 }
 
 .size-guide-medium {
+<<<<<<< HEAD
   width: 26%;
 }
 
@@ -10824,13 +10904,29 @@ fieldset input:not(.noframe-input) {
 
 .size-guide-oversize {
   width: 45%;
+=======
+  width: 24%;
+}
+
+.size-guide-large {
+  width: 28%;
+}
+
+.size-guide-x-large {
+  width: 31%;
+}
+
+.size-guide-oversize {
+  width: 34%;
+>>>>>>> b862c708dbbc565cdb8cbaad817cbd4a0d5573fd
 }
 
 .size-guide-collector {
-  width: 66%;
+  width: 36%;
 }
 
 .size-guide-small-vertical {
+<<<<<<< HEAD
   width: 13%;
 }
 
@@ -10848,11 +10944,29 @@ fieldset input:not(.noframe-input) {
 
 .size-guide-oversize-vertical {
   width: 29%;
+=======
+  width: 10%;
+}
+
+.size-guide-medium-vertical {
+  width: 12%;
+}
+
+.size-guide-large-vertical {
+  width: 16%;
+}
+
+.size-guide-x-large-vertical {
+  width: 19%;
+}
+
+.size-guide-oversize-vertical {
+  width: 22%;
+>>>>>>> b862c708dbbc565cdb8cbaad817cbd4a0d5573fd
 }
 
 .size-guide-collector-vertical {
-  width: 37%;
-  width: 80px;
+  width: 24%;
 }
 
 .card-item-info-size {
@@ -12309,6 +12423,75 @@ h1.slideshow__text .banner__text {
 .card__media:is(.main_product_card_media, .wall_table_preview) {
   background-image: none !important;
   container-type: inline-size;
+  /*
+    Framing sizing is CSS-driven (no JS measurement) to prevent the
+    "double resize / bounce" when variants change.
+    Ratios are based on physical inches divided by the print's largest dimension (inches).
+  */
+  --gm-print-w: 100cqw;
+  --gm-print-border-in: 0.5;
+  --gm-frame-in: 0.75;
+  --gm-mat-in: 1;
+  --gm-print-width-in: 36;
+
+  --gm-print-border-pad: calc(
+    var(--gm-print-w) * (var(--gm-print-border-in) / var(--gm-print-width-in))
+  );
+  --gm-frame-pad: calc(
+    var(--gm-print-w) * (var(--gm-frame-in) / var(--gm-print-width-in))
+  );
+  --gm-mat-pad: calc(
+    var(--gm-print-w) * (var(--gm-mat-in) / var(--gm-print-width-in))
+  );
+  --gm-signature-h: clamp(10px, calc(var(--gm-print-w) * 0.065), 48px);
+}
+
+/* Print size ratios (largest dimension in inches) */
+[data-frame-size="size-mini"] .card__media:is(.main_product_card_media, .wall_table_preview) {
+  --gm-print-width-in: 13.5;
+  --gm-mat-in: 0;
+  --gm-frame-in: 0.75;
+}
+[data-frame-size="size-small"] .card__media:is(.main_product_card_media, .wall_table_preview) {
+  --gm-print-width-in: 19.5;
+  --gm-mat-in: 1;
+  --gm-frame-in: 0.75;
+}
+[data-frame-size="size-medium"] .card__media:is(.main_product_card_media, .wall_table_preview) {
+  --gm-print-width-in: 30;
+  --gm-mat-in: 1;
+  --gm-frame-in: 0.75;
+}
+[data-frame-size="size-large"] .card__media:is(.main_product_card_media, .wall_table_preview) {
+  --gm-print-width-in: 36;
+  --gm-mat-in: 1.75;
+  --gm-frame-in: 0.75;
+}
+[data-frame-size="size-x-large"] .card__media:is(.main_product_card_media, .wall_table_preview) {
+  --gm-print-width-in: 48;
+  --gm-mat-in: 1.75;
+  --gm-frame-in: 1.625;
+}
+[data-frame-size="size-oversized"] .card__media:is(.main_product_card_media, .wall_table_preview) {
+  --gm-print-width-in: 54;
+  --gm-mat-in: 1.75;
+  --gm-frame-in: 1.625;
+}
+[data-frame-size="size-grand"] .card__media:is(.main_product_card_media, .wall_table_preview) {
+  --gm-print-width-in: 68;
+  --gm-mat-in: 1.75;
+  --gm-frame-in: 1.625;
+}
+[data-frame-size="size-collector"] .card__media:is(.main_product_card_media, .wall_table_preview) {
+  --gm-print-width-in: 71;
+  --gm-mat-in: 3.25;
+  --gm-frame-in: 1.625;
+}
+
+/* Shadow Box: no mat; model 1/4" separation using mat var */
+.card__media:is(.main_product_card_media, .wall_table_preview)
+  .frame.frame-style--sb {
+  --gm-mat-in: 0.25;
 }
 
 .card__media .frame {
@@ -12401,8 +12584,6 @@ h1.slideshow__text .banner__text {
 .card__media:is(.main_product_card_media, .wall_table_preview) .print--edge .zoom-wrap-anchor {
   display: block;
   position: relative !important;
-
-  width: fit-content !important;
   height: 100% !important;
 }
 
@@ -12798,10 +12979,6 @@ media-gallery .hidden {
 .main-view.slide-main.triptych .card__media .mat--edge {
   height: fit-content;
   width: 100%;
-}
-
-.main-view.slide-main.vertical .zoom-wrap-anchor {
-  max-height: 60vh;
 }
 
 .cb-product-card.horizontal-type-diptych .card__media.main_product_card_media .frame,

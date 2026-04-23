@@ -475,15 +475,32 @@
           <!-- wall/table preview  slide -->
           {%- unless product.tags contains 'Product | Limited' -%}
             {%- liquid
-              assign inroom_metaobject = product.metafields.custom.inroom_images.value | default: shop.metaobjects.product_inroom_images.default
+              assign inroom_is_vertical = false
+              if product.metafields['Photography Data'].Orientation == 'vertical'
+                assign inroom_is_vertical = true
+              endif
+              if product.metafields.custom.inroom_images.value
+                assign inroom_metaobject = product.metafields.custom.inroom_images.value
+              elsif inroom_is_vertical
+                assign inroom_metaobject = shop.metaobjects.product_inroom_images.default-vertical
+              else
+                assign inroom_metaobject = shop.metaobjects.product_inroom_images.default
+              endif
               assign inroom_desktop_urls = ''
               assign inroom_mobile_urls = ''
+              assign inroom_desktop_url_0 = blank
+              assign inroom_desktop_url_1 = blank
               if inroom_metaobject != blank
                 if inroom_metaobject.desktop_images.value
                   assign desktop_arr = inroom_metaobject.desktop_images.value
                   for img in desktop_arr limit: 2
                     if img
                       assign url = img | image_url: width: 2000
+                      if forloop.first
+                        assign inroom_desktop_url_0 = url
+                      elsif forloop.index == 2
+                        assign inroom_desktop_url_1 = url
+                      endif
                       if forloop.first
                         assign inroom_desktop_urls = url
                       else
@@ -514,6 +531,9 @@
               {% endif %}
               {% if inroom_mobile_urls != blank %}
                 data-inroom-mobile="{{ inroom_mobile_urls }}"
+              {% endif %}
+              {% if inroom_desktop_url_0 != blank %}
+                style="{% if inroom_desktop_url_0 != blank %}--inroom-0: url('{{ inroom_desktop_url_0 }}');{% endif %}{% if inroom_desktop_url_1 != blank %} --inroom-1: url('{{ inroom_desktop_url_1 }}');{% endif %}"
               {% endif %}
             >
               <div class="card card--standard card--media">
@@ -925,6 +945,9 @@
                 {% endif %}
                 {% if inroom_mobile_urls != blank %}
                   data-inroom-mobile="{{ inroom_mobile_urls }}"
+                {% endif %}
+                {% if inroom_desktop_url_0 != blank or inroom_mobile_url_0 != blank %}
+                  style="{% if inroom_desktop_url_0 != blank %}--inroom-0: url('{{ inroom_desktop_url_0 }}');{% endif %}{% if inroom_desktop_url_1 != blank %} --inroom-1: url('{{ inroom_desktop_url_1 }}');{% endif %}{% if inroom_mobile_url_0 != blank %} --inroom-m-0: url('{{ inroom_mobile_url_0 }}');{% endif %}{% if inroom_mobile_url_1 != blank %} --inroom-m-1: url('{{ inroom_mobile_url_1 }}');{% endif %}"
                 {% endif %}
               >
                 <div class="wall-images">
