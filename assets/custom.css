@@ -10769,6 +10769,20 @@ fieldset input:not(.noframe-input) {
   margin-top: 4rem;
 }
 
+.frame-sizes-content .size-and-more-img-wrap {
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  display: flex;
+  position: absolute;
+  bottom: 34%;
+} 
+
+.frame-sizes-content .size-and-more-img-wrap img {
+  margin-bottom: 0;
+  padding: 13%;
+  width: 100%;
+}
+
 .size-and-more-detail-tab-item-card {
   margin-bottom: 3rem;
 }
@@ -10797,19 +10811,19 @@ fieldset input:not(.noframe-input) {
 }
 
 .size-guide-medium {
-  width: 28%;
+  width: 26%;
 }
 
 .size-guide-large {
-  width: 33%;
+  width: 31%;
 }
 
 .size-guide-x-large {
-  width: 42%;
+  width: 40%;
 }
 
 .size-guide-oversize {
-  width: 50%;
+  width: 45%;
 }
 
 .size-guide-collector {
@@ -10818,27 +10832,22 @@ fieldset input:not(.noframe-input) {
 
 .size-guide-small-vertical {
   width: 13%;
-  width: 26px;
 }
 
 .size-guide-medium-vertical {
   width: 17%;
-  width: 35px;
 }
 
 .size-guide-large-vertical {
   width: 20%;
-  width: 41px;
 }
 
 .size-guide-x-large-vertical {
   width: 25%;
-  width: 51px;
 }
 
 .size-guide-oversize-vertical {
   width: 29%;
-  width: 60px;
 }
 
 .size-guide-collector-vertical {
@@ -12482,6 +12491,17 @@ media-gallery .hidden {
 
 .color-swatch.disabled {
   pointer-events: none;
+}
+
+/* Block clicks on the whole framing swatch (incl. option title); :has covers swatches without .color-swatch (e.g. cart). */
+.option-framing.product-form__input .js-cb-framing-swatch-container:has(> input:is(:disabled, .disabled)) {
+  pointer-events: none;
+  opacity: 1;
+}
+
+.option-framing.product-form__input .js-cb-framing-swatch-container:has(> input:is(:disabled, .disabled)) input[type="radio"].disabled + label,
+.option-framing.product-form__input .js-cb-framing-swatch-container:has(> input:is(:disabled, .disabled)) input[type="radio"]:disabled + label {
+  opacity: 0.5;
 }
 
 .cb-product-card .card__media .mini-size-compare .mini-image .size-compare-frame {

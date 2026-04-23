@@ -176,27 +176,15 @@
     assign hide_mini_from_d2c = true
   endif
 
+  # TESTING: set hide_mini_from_d2c to false to display minis (uncomment to show mini options)
+  assign hide_mini_from_d2c = false
+
   assign is_a_final_sale_product = false
   if product.title contains 'Final Sale'
     assign is_a_final_sale_product = true
   endif
 -%}
 
-{% comment %}
-  {% if product.metafields.custom.hide_mini_variants_from_d2c %}
-    {% unless customer.tags contains 'wholesale' %}
-      <style>
-        .frame-style-mini {
-          display: none;
-        }
-
-        {% comment %} .product__info-container .flag {
-          display: none;
-        } {% endcomment %}
-      </style>
-    {% endunless %}
-  {% endif %}
-{% endcomment %}
 {%- unless framing_option_position == false -%}
   <div id="cb-framing_option_position" style="display: none;" data-opt_pos="{{ framing_option_position }}"></div>
 {%- endunless -%}
@@ -1518,7 +1506,7 @@
             {% if option.selected_value == value %}
               checked
             {% endif %}
-            class="{% if option_disabled %}disabled{% endif %} {% if value contains 'No Frame' and option.selected_value == 'Mini' %}disabled{% endif %} {% if option_downcased == 'frame style' and value contains 'No Frame' %}noframe-input{% endif %}"
+            class="{% if option_disabled %}disabled{% endif %} {% if option_downcased == 'frame style' and value contains 'No Frame' %}noframe-input{% endif %}"
           >
           <label
             for="{{ section_id }}-{{ option.position }}-{{ forloop.index0 }}"
