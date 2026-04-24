@@ -10823,13 +10823,8 @@ fieldset input:not(.noframe-input) {
   background-repeat: no-repeat;
   display: flex;
   position: absolute;
-<<<<<<< HEAD
-  bottom: 34%;
-} 
-=======
   bottom: 30%;
 }
->>>>>>> b862c708dbbc565cdb8cbaad817cbd4a0d5573fd
 
 .frame-sizes-content .size-and-more-img-wrap img {
   margin-bottom: 0;
@@ -10847,6 +10842,7 @@ fieldset input:not(.noframe-input) {
 .size-and-more-detail-tab-item-card .card-item-image-wrapper img {
   width: 100%;
   border: none;
+  padding: 10%;
 }
 
 .card-flex {
@@ -10890,21 +10886,6 @@ fieldset input:not(.noframe-input) {
 }
 
 .size-guide-medium {
-<<<<<<< HEAD
-  width: 26%;
-}
-
-.size-guide-large {
-  width: 31%;
-}
-
-.size-guide-x-large {
-  width: 40%;
-}
-
-.size-guide-oversize {
-  width: 45%;
-=======
   width: 24%;
 }
 
@@ -10918,7 +10899,6 @@ fieldset input:not(.noframe-input) {
 
 .size-guide-oversize {
   width: 34%;
->>>>>>> b862c708dbbc565cdb8cbaad817cbd4a0d5573fd
 }
 
 .size-guide-collector {
@@ -10926,25 +10906,6 @@ fieldset input:not(.noframe-input) {
 }
 
 .size-guide-small-vertical {
-<<<<<<< HEAD
-  width: 13%;
-}
-
-.size-guide-medium-vertical {
-  width: 17%;
-}
-
-.size-guide-large-vertical {
-  width: 20%;
-}
-
-.size-guide-x-large-vertical {
-  width: 25%;
-}
-
-.size-guide-oversize-vertical {
-  width: 29%;
-=======
   width: 10%;
 }
 
@@ -10962,7 +10923,6 @@ fieldset input:not(.noframe-input) {
 
 .size-guide-oversize-vertical {
   width: 22%;
->>>>>>> b862c708dbbc565cdb8cbaad817cbd4a0d5573fd
 }
 
 .size-guide-collector-vertical {
@@ -12488,9 +12448,77 @@ h1.slideshow__text .banner__text {
   --gm-frame-in: 1.625;
 }
 
-/* Shadow Box: no mat; model 1/4" separation using mat var */
-.card__media:is(.main_product_card_media, .wall_table_preview)
-  .frame.frame-style--sb {
+/* In-room hero: same frame / mat / print border ratios as product gallery (100cqw on .in-room-hero__featured-print) */
+.in-room-hero__featured-print {
+  --gm-print-w: 100cqw;
+  --gm-print-border-in: 0.5;
+  --gm-frame-in: 0.75;
+  --gm-mat-in: 1;
+  --gm-print-width-in: 36;
+  --gm-print-border-pad: calc(
+    var(--gm-print-w) * (var(--gm-print-border-in) / var(--gm-print-width-in))
+  );
+  --gm-frame-pad: calc(
+    var(--gm-print-w) * (var(--gm-frame-in) / var(--gm-print-width-in))
+  );
+  --gm-mat-pad: calc(
+    var(--gm-print-w) * (var(--gm-mat-in) / var(--gm-print-width-in))
+  );
+  --gm-signature-h: clamp(10px, calc(var(--gm-print-w) * 0.065), 48px);
+}
+
+.in-room-hero__featured-print[data-frame-size="size-mini"],
+.in-room-hero__featured-print.size-mini {
+  --gm-print-width-in: 13.5;
+  --gm-mat-in: 0;
+  --gm-frame-in: 0.75;
+}
+.in-room-hero__featured-print[data-frame-size="size-small"],
+.in-room-hero__featured-print.size-small {
+  --gm-print-width-in: 19.5;
+  --gm-mat-in: 1;
+  --gm-frame-in: 0.75;
+}
+.in-room-hero__featured-print[data-frame-size="size-medium"],
+.in-room-hero__featured-print.size-medium {
+  --gm-print-width-in: 30;
+  --gm-mat-in: 1;
+  --gm-frame-in: 0.75;
+}
+.in-room-hero__featured-print[data-frame-size="size-large"],
+.in-room-hero__featured-print.size-large {
+  --gm-print-width-in: 36;
+  --gm-mat-in: 1.75;
+  --gm-frame-in: 0.75;
+}
+.in-room-hero__featured-print[data-frame-size="size-x-large"],
+.in-room-hero__featured-print.size-x-large {
+  --gm-print-width-in: 48;
+  --gm-mat-in: 1.75;
+  --gm-frame-in: 1.625;
+}
+.in-room-hero__featured-print[data-frame-size="size-oversized"],
+.in-room-hero__featured-print.size-oversized {
+  --gm-print-width-in: 54;
+  --gm-mat-in: 1.75;
+  --gm-frame-in: 1.625;
+}
+.in-room-hero__featured-print[data-frame-size="size-grand"],
+.in-room-hero__featured-print.size-grand {
+  --gm-print-width-in: 68;
+  --gm-mat-in: 1.75;
+  --gm-frame-in: 1.625;
+}
+.in-room-hero__featured-print[data-frame-size="size-collector"],
+.in-room-hero__featured-print.size-collector {
+  --gm-print-width-in: 71;
+  --gm-mat-in: 3.25;
+  --gm-frame-in: 1.625;
+}
+
+/* Shadow Box: no mat; model 1/4" separation using mat var (gallery + in-room hero) */
+.in-room-hero__featured-print .frame.frame-style--sb,
+.card__media:is(.main_product_card_media, .wall_table_preview) .frame.frame-style--sb {
   --gm-mat-in: 0.25;
 }
 
