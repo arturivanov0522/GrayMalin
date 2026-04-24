@@ -245,7 +245,7 @@
           {% assign base_price_cents = first_variant.price %}
 
           {% assign selected_option2 = product.selected_or_first_available_variant.option2 %}
-          {% if selected_option2 contains 'Anti Glare' %}
+          {% if selected_option2 contains 'Anti Glare' or selected_option2 contains 'Anti-Glare' %}
             {% assign target_option2 = 'No Frame Anti-Glare' %}
           {% else %}
             {% assign target_option2 = 'No Frame' %}
