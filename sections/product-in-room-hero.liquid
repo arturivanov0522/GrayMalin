@@ -534,6 +534,7 @@
       class="in-room-hero__featured-print"
       data-has-frame="true"
       data-arrangement="{{ arrangement }}"
+      data-frame-size="size-large"
     >
       <div class="in-room-hero__featured-panels">
         {%- assign rendered_panels = 0 -%}
@@ -714,10 +715,6 @@
         return largestVariant;
       }
 
-      function getProductOptionsContainer() {
-        return document.querySelector('product-info') || document.querySelector('.product__info-wrapper') || document;
-      }
-
       function getFrameSizeClassFromVariant(variant) {
         const printSizeValue = getPrintSizeValue(variant);
         if (!printSizeValue) return '';
@@ -728,6 +725,7 @@
         if (printSizeValue.includes('Large') && !printSizeValue.includes('X-Large')) return 'size-large';
         if (printSizeValue.includes('Oversized')) return 'size-oversized';
         if (printSizeValue.includes('X-Large')) return 'size-x-large';
+        if (printSizeValue.includes('Grand')) return 'size-grand';
         if (printSizeValue.includes('Collector')) return 'size-collector';
 
         return '';
@@ -746,6 +744,14 @@
         const hasFrame = !frameValue.includes('no frame') && !frameValue.includes('print only');
 
         featuredPrint.dataset.hasFrame = hasFrame ? 'true' : 'false';
+
+        if (hasFrame) {
+          const isShadowBox = frameValue.includes('shadow box');
+          featuredPrint.querySelectorAll('.frame').forEach((frameEl) => {
+            frameEl.classList.toggle('frame-style--sb', isShadowBox);
+            frameEl.classList.toggle('frame-style--pa', !isShadowBox);
+          });
+        }
       }
 
       function updateFeaturedPrintSize(optionalVariant, preferVariantSize, overrideSizeClass) {
@@ -758,6 +764,7 @@
             : selectedInputSizeClass || variantSizeClass) || 'size-large';
 
         featuredPrint.dataset.frameSize = sizeClass;
+        featuredPrint.setAttribute('data-frame-size', sizeClass);
         featuredPrint.classList.remove(
           'size-mini',
           'size-small',
@@ -765,6 +772,7 @@
           'size-large',
           'size-x-large',
           'size-oversized',
+          'size-grand',
           'size-collector'
         );
         featuredPrint.classList.add(sizeClass);
@@ -773,110 +781,6 @@
       function syncFeaturedPrintFromOptions(optionalVariant, preferVariantSize, overrideSizeClass) {
         updateFeaturedPrintFrame();
         updateFeaturedPrintSize(optionalVariant, preferVariantSize, overrideSizeClass);
-      }
-
-      function parseLargestDimensionInches(raw) {
-        const str = typeof raw === 'string' ? raw : '';
-        const normalized = str.replace(/×/g, 'x');
-        const matches = normalized.match(/(\d+(?:\.\d+)?)/g);
-        if (!matches) return null;
-        const nums = matches.map((n) => Number(n)).filter((n) => Number.isFinite(n) && n > 0);
-        if (!nums.length) return null;
-        return Math.max(...nums);
-      }
-
-      function resolveFramingInchesForInRoom(sizeHandle, frameStyle) {
-        const key = String(sizeHandle || '')
-          .toLowerCase()
-          .trim()
-          .replace(/\s+/g, '-');
-        const style = String(frameStyle || '').toLowerCase();
-        const isShadowBox = style.includes('shadow box');
-        const base = { printBorder: 0.5, frame: 0.75, mat: 1 };
-
-        let resolved = { ...base };
-        if (key === 'mini') resolved = { ...base, mat: 0, frame: 0.75 };
-        else if (key === 'small') resolved = { ...base, mat: 1, frame: 0.75 };
-        else if (key === 'medium') resolved = { ...base, mat: 1, frame: 0.75 };
-        else if (key === 'large') resolved = { ...base, mat: 1.75, frame: 0.75 };
-        else if (key === 'x-large' || key === 'xlarge') resolved = { ...base, mat: 1.75, frame: 1.625 };
-        else if (key === 'oversize' || key === 'oversized') resolved = { ...base, mat: 1.75, frame: 1.625 };
-        else if (key === 'collector') resolved = { ...base, mat: 3.25, frame: 1.625 };
-
-        if (isShadowBox) {
-          return { ...resolved, mat: 0.25 };
-        }
-        return resolved;
-      }
-
-      function syncInRoomGmFramingForSizeClass(sizeClass) {
-        if (!featuredPrint || !sizeClass) return;
-        const root = getProductOptionsContainer();
-        const input = root.querySelector('.option-print-size input[data-frame-size="' + sizeClass + '"]');
-        const wrap = input?.closest('.input-label-wrap.option-input[data-value-type="print-size"]');
-        if (!wrap) return;
-
-        const sizeHandle = wrap.getAttribute('data-value-handle') || '';
-        const printSize = wrap.getAttribute('data-value-size-print') || '';
-        let printWidthIn = parseLargestDimensionInches(printSize);
-        if (!printWidthIn) {
-          const framedSize = wrap.getAttribute('data-value-size') || '';
-          printWidthIn = parseLargestDimensionInches(framedSize);
-        }
-        if (!printWidthIn) return;
-
-        const frameInput = getSelectedFrameInput();
-        const frameStyle = frameInput?.value || '';
-        const inches = resolveFramingInchesForInRoom(sizeHandle, frameStyle);
-        const isShadowBox = String(frameStyle).toLowerCase().includes('shadow box');
-        const frameEl = featuredPrint.querySelector('.frame');
-        if (frameEl) {
-          frameEl.classList.toggle('frame-style--sb', isShadowBox);
-        }
-
-        const img = featuredPrint.querySelector('.print--edge img');
-        if (!img) return;
-
-        const applyFromWidth = (wPx) => {
-          if (!wPx || !Number.isFinite(wPx) || wPx <= 0) return;
-          const pxPerIn = wPx / printWidthIn;
-          const setVars = () => {
-            featuredPrint.style.setProperty('--gm-print-border-pad', `${pxPerIn * inches.printBorder}px`);
-            featuredPrint.style.setProperty('--gm-mat-pad', `${pxPerIn * inches.mat}px`);
-            featuredPrint.style.setProperty('--gm-frame-pad', `${pxPerIn * inches.frame}px`);
-          };
-          setVars();
-          requestAnimationFrame(() => {
-            const w2 = img.getBoundingClientRect().width;
-            if (w2 && Number.isFinite(w2) && w2 > 0) {
-              const pxPerIn2 = w2 / printWidthIn;
-              featuredPrint.style.setProperty('--gm-print-border-pad', `${pxPerIn2 * inches.printBorder}px`);
-              featuredPrint.style.setProperty('--gm-mat-pad', `${pxPerIn2 * inches.mat}px`);
-              featuredPrint.style.setProperty('--gm-frame-pad', `${pxPerIn2 * inches.frame}px`);
-            }
-          });
-        };
-
-        const w = img.getBoundingClientRect().width;
-        if (w && Number.isFinite(w) && w > 0) {
-          applyFromWidth(w);
-        } else {
-          img.addEventListener(
-            'load',
-            () => {
-              const wl = img.getBoundingClientRect().width;
-              if (wl && Number.isFinite(wl) && wl > 0) applyFromWidth(wl);
-            },
-            { once: true }
-          );
-        }
-      }
-
-      function triggerProductFormFramingRefresh() {
-        const el = document.querySelector('variant-radios, variant-selects');
-        if (el && typeof el.applyDynamicFramingDimensions === 'function') {
-          el.applyDynamicFramingDimensions();
-        }
       }
 
       const productJson = window.productJSON;
@@ -917,6 +821,7 @@
         if (!featuredPrint || !sizeClass) return;
 
         featuredPrint.dataset.frameSize = sizeClass;
+        featuredPrint.setAttribute('data-frame-size', sizeClass);
         featuredPrint.classList.remove(
           'size-mini',
           'size-small',
@@ -924,6 +829,7 @@
           'size-large',
           'size-x-large',
           'size-oversized',
+          'size-grand',
           'size-collector'
         );
         featuredPrint.classList.add(sizeClass);
@@ -942,8 +848,6 @@
         if (applyGmFraming) {
           applyFeaturedPrintSizeClass(largestInRoomSizeClass);
         }
-        if (!applyGmFraming || !featuredPrint) return;
-        syncInRoomGmFramingForSizeClass(largestInRoomSizeClass);
       }
 
       if (largestInRoomVariant) {
@@ -987,7 +891,6 @@
           if (!skipInRoomRefreshBecausePrintSizeOnly) {
             refreshInRoomHeroVisual(false);
           }
-          triggerProductFormFramingRefresh();
         }, 50);
       }
 
