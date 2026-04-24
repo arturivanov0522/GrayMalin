@@ -244,13 +244,20 @@
           {% assign no_frame_variant = blank %}
           {% assign base_price_cents = first_variant.price %}
 
+          {% assign selected_option2 = product.selected_or_first_available_variant.option2 %}
+          {% if selected_option2 contains 'Anti Glare' %}
+            {% assign target_option2 = 'No Frame Anti-Glare' %}
+          {% else %}
+            {% assign target_option2 = 'No Frame' %}
+          {% endif %}
+
           {% if settings.enable_pdp_ui_price_slash %}
             {% assign anti_glare_variant = false %}
             {%- comment -%} FIND THE 'NO FRAME' SIBLING THAT MATCHES SIZE (option3) {%- endcomment -%}
             {% for variant in product.variants %}
-              {% comment %} {% if variant.option1 == 'No Frame' and variant.option2 == 'No Frame' and variant.option3 == first_variant.option3 %} {% endcomment %}
-              {% if variant.option1 == product.selected_or_first_available_variant.option1
-                and variant.option2 == 'No Frame'
+              {% assign v_option1 = variant.option1 | downcase | strip %}
+              {% if v_option1 == 'no frame'
+                and variant.option2 == target_option2
                 and variant.option3 == product.selected_or_first_available_variant.option3
               %}
                 {% assign no_frame_variant = variant %}
@@ -275,12 +282,13 @@
 
           {% else %}
             {% for variant in product.variants %}
-              {% if variant.option1 == product.selected_or_first_available_variant.option1
-                and variant.option2 == 'No Frame'
+              {% assign v_option1 = variant.option1 | downcase | strip %}
+              {% if v_option1 == 'no frame'
+                and variant.option2 == target_option2
                 and variant.option3 == product.selected_or_first_available_variant.option3
               %}
-                {% comment %} {% if variant.option2 == 'No Frame' and variant.option1 == first_variant.option1 %} {% endcomment %}
                 {% assign no_frame_variant = variant %}
+                {% break %}
               {% endif %}
             {% endfor %}
           {% endif %}
