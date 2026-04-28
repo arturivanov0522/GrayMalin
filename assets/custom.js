@@ -355,7 +355,41 @@
       ".main-thubnails .slide-wall-preview, " +
       ".custom-cart-gallery .slide-wall-preview, " +
       ".custom-cart-thumbnails .slide-wall-preview";
-    const slideMainProductCardMediaSelector =  ".main-product-gallery .main-view .card__inner"
+    const slideMainProductCardMediaSelector = ".main-product-gallery .main-view .card__inner";
+    /** Upsell drawer (collection quick-shop / cart-upsell) uses .custom-cart-gallery, not .main-product-gallery only */
+    const drawerUpsellCardInnerSelector =
+      ".drawer__upsell-main-content .custom-cart-gallery .main-view .card__inner";
+
+    function getFrameSizeFromPrintSizeOption($trigger) {
+      let $checked = $();
+      let $selectedOpt = $();
+      if ($trigger && $trigger.length) {
+        const $drawerRoot = $trigger.closest(".drawer__upsell-main");
+        if ($drawerRoot.length) {
+          $checked = $drawerRoot.find(".option-print-size input:checked").first();
+          $selectedOpt = $drawerRoot.find(".option-print-size select option:selected").first();
+        }
+      }
+      if (!$checked.length && !$selectedOpt.length) {
+        $checked = $(
+          ".product__info-wrapper .option-print-size input:checked, product-info .option-print-size input:checked",
+        ).first();
+        $selectedOpt = $(
+          ".product__info-wrapper .option-print-size select option:selected, product-info .option-print-size select option:selected",
+        ).first();
+      }
+      if (!$checked.length && !$selectedOpt.length) {
+        $checked = $(".drawer__upsell-main .option-print-size input:checked").first();
+        $selectedOpt = $(".drawer__upsell-main .option-print-size select option:selected").first();
+      }
+      return $checked.data("frame-size") || $selectedOpt.data("frame-size") || "size-large";
+    }
+
+    function setDataFrameSizeOnPrintPreviews(frameSize) {
+      $(slideWallPreviewSelector).attr("data-frame-size", frameSize);
+      $(slideMainProductCardMediaSelector).attr("data-frame-size", frameSize);
+      $(drawerUpsellCardInnerSelector).attr("data-frame-size", frameSize);
+    }
 
     function getInroomImageIndexFromFrameSize(frameSize) {
       if (!frameSize) return 0;
@@ -413,23 +447,17 @@
       }
     }
 
-    //Product page option frames size wall preview
-    function applyPrintSizeFrameSizeAndBackgrounds({ activateSlide = false } = {}) {
-      const $checked = $(
-        ".product__info-wrapper .option-print-size input:checked, product-info .option-print-size input:checked",
-      ).first();
-      const $selectedOpt = $(".product__info-wrapper .option-print-size select option:selected, product-info .option-print-size select option:selected").first();
-      const frameSize = $checked.data("frame-size") || $selectedOpt.data("frame-size") || "size-large";
-
-      $(slideWallPreviewSelector).attr("data-frame-size", frameSize);
-      $(slideMainProductCardMediaSelector).attr("data-frame-size", frameSize);
+    //Product page option frames size wall preview (+ upsell drawer on collection PLP)
+    function applyPrintSizeFrameSizeAndBackgrounds({ activateSlide = false, $trigger = null } = {}) {
+      const frameSize = getFrameSizeFromPrintSizeOption($trigger);
+      setDataFrameSizeOnPrintPreviews(frameSize);
       updateSizeGuideInroomBackgrounds();
       if (activateSlide) activateWallPreviewSlide();
     }
 
     // Delegated so it survives section re-render (and works for radios + selects)
     $(document).on("change click", ".option-print-size input, .option-print-size select, .option-print-size label", function () {
-      applyPrintSizeFrameSizeAndBackgrounds({ activateSlide: true });
+      applyPrintSizeFrameSizeAndBackgrounds({ activateSlide: true, $trigger: $(this) });
     });
 
     if ($(".option-print-size input:checked").length > 0) {
@@ -567,20 +595,9 @@
           updateDrawerUpsellFrameClasses();
         }, 50);
         setTimeout(function () {
-          const frameSize = $(
-            ".product__info-wrapper .option-print-size input:checked, product-info .option-print-size input:checked",
-          )
-            .first()
-            .data("frame-size");
+          const frameSize = getFrameSizeFromPrintSizeOption(null);
           if (frameSize) {
-            $(slideWallPreviewSelector).attr(
-              "data-frame-size",
-              frameSize,
-            );
-            $(slideMainProductCardMediaSelector).attr(
-              "data-frame-size",
-              frameSize,
-            );
+            setDataFrameSizeOnPrintPreviews(frameSize);
           }
         }, 50);
       });

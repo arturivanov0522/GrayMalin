@@ -80,6 +80,10 @@
 
   assign inroom_desktop_urls = ''
   assign inroom_mobile_urls = ''
+  assign inroom_desktop_url_0 = blank
+  assign inroom_desktop_url_1 = blank
+  assign inroom_mobile_url_0 = blank
+  assign inroom_mobile_url_1 = blank
   unless product.tags contains 'Product | Limited'
     assign inroom_is_vertical_cart = false
     if product.metafields['Photography Data'].Orientation == 'vertical'
@@ -99,6 +103,11 @@
           if img
             assign url = img | image_url: width: 2000
             if forloop.first
+              assign inroom_desktop_url_0 = url
+            elsif forloop.index == 2
+              assign inroom_desktop_url_1 = url
+            endif
+            if forloop.first
               assign inroom_desktop_urls = url
             else
               assign inroom_desktop_urls = inroom_desktop_urls | append: '|||' | append: url
@@ -111,6 +120,11 @@
         for img in mobile_arr_cart limit: 2
           if img
             assign url = img | image_url: width: 1500
+            if forloop.first
+              assign inroom_mobile_url_0 = url
+            elsif forloop.index == 2
+              assign inroom_mobile_url_1 = url
+            endif
             if forloop.first
               assign inroom_mobile_urls = url
             else
@@ -129,6 +143,10 @@
   class="cb-product-card {% if is_framing %}{% if is_vertical %}product-vertical vertical-type-{{ arrangement }} {% else %}horizontal-type-{{ arrangement }} {% endif %}{% endif %}{% if section.settings.enable_sticky_info %} product__column-sticky {% endif %} {% if framed %} framed{% endif %}"
   aria-label="{{ 'products.product.media.gallery_viewer' | t }}"
   data-desktop-layout="{{ section.settings.gallery_layout }}"
+              
+  {% if inroom_desktop_url_0 != blank %}
+    style="{% if inroom_desktop_url_0 != blank %}--inroom-0: url('{{ inroom_desktop_url_0 }}');{% endif %}{% if inroom_desktop_url_1 != blank %} --inroom-1: url('{{ inroom_desktop_url_1 }}');{% endif %}"
+  {% endif %}
 >
   <!-- Main slider -->
   <div class="main-product-gallery custom-cart-gallery">
@@ -246,6 +264,9 @@
                       oncontextmenu="return false;"
                     >
                           </div>
+                              <div class="print--signature" aria-hidden="true">
+                                <img src="{{ 'gray-malin-signature.svg' | asset_url }}" alt="" loading="lazy" width="140" height="45">
+                              </div>
                         </div>
                       </div>
                     </div>
@@ -296,6 +317,9 @@
                         oncontextmenu="return false;"
                       >
                             </div>
+                              <div class="print--signature" aria-hidden="true">
+                                <img src="{{ 'gray-malin-signature.svg' | asset_url }}" alt="" loading="lazy" width="140" height="45">
+                              </div>
                           </div>
                         </div>
                       </div>
@@ -471,6 +495,9 @@
               {% endif %}
               {% if inroom_mobile_urls != blank %}
                 data-inroom-mobile="{{ inroom_mobile_urls }}"
+              {% endif %}
+              {% if inroom_desktop_url_0 != blank or inroom_mobile_url_0 != blank %}
+                style="{% if inroom_desktop_url_0 != blank %}--inroom-0: url('{{ inroom_desktop_url_0 }}');{% endif %}{% if inroom_desktop_url_1 != blank %} --inroom-1: url('{{ inroom_desktop_url_1 }}');{% endif %}{% if inroom_mobile_url_0 != blank %} --inroom-m-0: url('{{ inroom_mobile_url_0 }}');{% endif %}{% if inroom_mobile_url_1 != blank %} --inroom-m-1: url('{{ inroom_mobile_url_1 }}');{% endif %}"
               {% endif %}
             >
               <div class="wall-images">
