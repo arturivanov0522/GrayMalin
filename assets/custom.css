@@ -1573,7 +1573,7 @@ html {
   background-repeat: no-repeat;
   background-position: center bottom;
   position: relative;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 1.4;
   height: 100%;
 }
 
@@ -1712,6 +1712,10 @@ html {
 
 .horizontal-type-default .main-product-gallery .slide-wall-preview[data-frame-size="size-small"] .card__inner {
   width: 15.5%;
+}
+
+.horizontal-type-default .main-product-gallery .slide-wall-preview[data-frame-size="size-mini"] .card__inner {
+  width: 12.5%;
 }
 
 .vertical-type-diptych .main-product-gallery .slide-wall-preview .card__inner,
