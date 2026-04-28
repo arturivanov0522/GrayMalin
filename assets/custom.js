@@ -517,8 +517,7 @@
           ".product-images-zoom-slider .card__media.main_product_card_media .frame, " +
           ".product-images-zoom-slider .card__media.wall_table_preview .frame, " +
           ".drawer__upsell-main-content .card__media.main_product_card_media .frame, " +
-          ".drawer__upsell-main-content .card__media.wall_table_preview .frame, " +
-          ".in-room-hero__featured-print .frame",
+          ".drawer__upsell-main-content .card__media.wall_table_preview .frame",
       ).each(function () {
         const classList = (this.className.match(/frame-style--[^\s]+|frame-color--[^\s]+/g) || []).join(" ");
         if (classList) {
