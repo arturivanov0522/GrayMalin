@@ -12688,18 +12688,17 @@ h1.slideshow__text .banner__text {
 
 .card__media:is(.main_product_card_media, .wall_table_preview) .frame.frame-style--none,
 .card__media:is(.main_product_card_media, .wall_table_preview) .frame.frame-color--none {
-  padding: 0;
   background: transparent;
+  box-shadow: none;
 }
 
 .card__media:is(.main_product_card_media, .wall_table_preview) .frame.frame-style--none .mat--edge,
 .card__media:is(.main_product_card_media, .wall_table_preview) .frame.frame-color--none .mat--edge,
 .card__media:is(.main_product_card_media, .wall_table_preview) .frame.frame-style--none .print--edge,
 .card__media:is(.main_product_card_media, .wall_table_preview) .frame.frame-color--none .print--edge {
-  padding: 0;
-  border: 0;
   background: transparent;
   box-shadow: none;
+  border-color: transparent;
 }
 
 .card__media:is(.main_product_card_media, .wall_table_preview) .frame.frame-style--none .print--edge .print--signature,
@@ -12709,8 +12708,24 @@ h1.slideshow__text .banner__text {
 
 .card__media:is(.main_product_card_media, .wall_table_preview) .frame.frame-style--none .mat,
 .card__media:is(.main_product_card_media, .wall_table_preview) .frame.frame-color--none .mat {
-  padding: 0;
   background: transparent;
+  box-shadow: none;
+}
+
+.card__media:is(.main_product_card_media, .wall_table_preview) .frame.frame-style--print-only,
+.card__media:is(.main_product_card_media, .wall_table_preview) .frame.frame-color--print-only {
+  background: transparent;
+  box-shadow: none;
+}
+
+.card__media:is(.main_product_card_media, .wall_table_preview) .frame.frame-style--print-only .mat,
+.card__media:is(.main_product_card_media, .wall_table_preview) .frame.frame-color--print-only .mat,
+.card__media:is(.main_product_card_media, .wall_table_preview) .frame.frame-style--print-only .mat--edge,
+.card__media:is(.main_product_card_media, .wall_table_preview) .frame.frame-color--print-only .mat--edge,
+.card__media:is(.main_product_card_media, .wall_table_preview) .frame.frame-style--print-only .print--edge,
+.card__media:is(.main_product_card_media, .wall_table_preview) .frame.frame-color--print-only .print--edge {
+  background: transparent;
+  border-color: transparent;
   box-shadow: none;
 }
 
