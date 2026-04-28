@@ -565,7 +565,7 @@
           {%- assign rendered_panels = rendered_panels | plus: 1 -%}
 
           <div class="in-room-hero__featured-panel">
-            <div class="frame frame-style--pa frame-color--black">
+            <div class="frame frame-style--pa frame-color--white">
               <div class="mat">
                 <div class="mat--edge">
                   <div class="print--edge">
@@ -752,29 +752,6 @@
         return '';
       }
 
-      function getSelectedFrameInput() {
-        return document.querySelector(
-          '.product__info-wrapper .option-framing input:checked, product-info .option-framing input:checked'
-        );
-      }
-
-      function updateFeaturedPrintFrame() {
-        if (!featuredPrint) return;
-        const frameInput = getSelectedFrameInput();
-        const frameValue = (frameInput?.value || '').toLowerCase();
-        const hasFrame = !frameValue.includes('no frame') && !frameValue.includes('print only');
-
-        featuredPrint.dataset.hasFrame = hasFrame ? 'true' : 'false';
-
-        if (hasFrame) {
-          const isShadowBox = frameValue.includes('shadow box');
-          featuredPrint.querySelectorAll('.frame').forEach((frameEl) => {
-            frameEl.classList.toggle('frame-style--sb', isShadowBox);
-            frameEl.classList.toggle('frame-style--pa', !isShadowBox);
-          });
-        }
-      }
-
       function updateFeaturedPrintSize(optionalVariant, preferVariantSize, overrideSizeClass) {
         if (!featuredPrint) return;
         const variantSizeClass = optionalVariant ? getFrameSizeClassFromVariant(optionalVariant) : '';
@@ -797,11 +774,6 @@
           'size-collector'
         );
         featuredPrint.classList.add(sizeClass);
-      }
-
-      function syncFeaturedPrintFromOptions(optionalVariant, preferVariantSize, overrideSizeClass) {
-        updateFeaturedPrintFrame();
-        updateFeaturedPrintSize(optionalVariant, preferVariantSize, overrideSizeClass);
       }
 
       const productJson = window.productJSON;
@@ -859,13 +831,11 @@
       function refreshInRoomHeroVisual(applyGmFraming) {
         if (!largestInRoomVariant) {
           activateImage(0);
-          updateFeaturedPrintFrame();
           return;
         }
 
         const printSizeValue = getPrintSizeValue(largestInRoomVariant);
         activateImage(getImageIndexFromPrintSize(printSizeValue));
-        updateFeaturedPrintFrame();
         if (applyGmFraming) {
           applyFeaturedPrintSizeClass(largestInRoomSizeClass);
         }
@@ -877,7 +847,6 @@
         setTimeout(() => refreshInRoomHeroVisual(true), 300);
       } else {
         activateImage(0);
-        updateFeaturedPrintFrame();
       }
 
       if (typeof subscribe !== 'undefined' && typeof PUB_SUB_EVENTS !== 'undefined') {
@@ -909,6 +878,9 @@
         const skipInRoomRefreshBecausePrintSizeOnly = Boolean(fromPrintSize && !fromFraming);
 
         setTimeout(function () {
+          if (fromFraming) {
+            return;
+          }
           if (!skipInRoomRefreshBecausePrintSizeOnly) {
             refreshInRoomHeroVisual(false);
           }
