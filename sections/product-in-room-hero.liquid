@@ -110,8 +110,21 @@
       transition: transform 0.2s ease;
       max-width: 90%;
       width: max-content;
-      border-radius: 80px;
-      padding: 5px 25px 5px 5px;
+      border-radius: 14px;
+      padding: 15px 45px 15px 15px;
+      min-width: 330px;
+    }
+
+    .in-room-hero__floater::after {
+      content: '';
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-bottom: 1px solid#555;
+      border-right: 1px solid#555;
+      right: 15px;
+      transform: translateY(-50%) rotate(45deg);
+      top: 50%;
     }
 
     .in-room-hero__floater:hover {
@@ -392,9 +405,11 @@
     }
 
     .in-room-hero__floater-image {
-      width: 60px;
-      height: 60px;
+      width: auto;
+      height: 50px;
       flex-shrink: 0;
+      aspect-ratio: 1.4;
+      border: 3px solid #d3d3d37d;
     }
 
     .in-room-hero__floater-image img {
@@ -402,7 +417,6 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      border-radius: 40px;
     }
 
     .in-room-hero__floater-content {
@@ -413,17 +427,20 @@
 
     .in-room-hero__floater-title {
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 400;
       margin-bottom: 4px;
-      color: #000;
       line-height: 1.2;
+      letter-spacing: 0;
+      text-transform: uppercase;
+      color: #333;
     }
 
     .in-room-hero__floater-cta {
+      font-weight: 400;
       font-size: 12px;
-      text-transform: uppercase;
+      text-transform: capitalize;
       letter-spacing: 0.5px;
-      color: #2e5c7c;
+      color: gray;
     }
 
     @media screen and (max-width: 767px) {
