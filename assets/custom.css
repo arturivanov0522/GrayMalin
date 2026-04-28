@@ -805,7 +805,7 @@
 }
 
 .product-frame .cb-product-card .card .card__inner {
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 1.4;
 }
 
 .product-frame .cb-product-card .slide-wall-preview.diptych .card__inner,
@@ -12386,63 +12386,82 @@ h1.slideshow__text .banner__text {
   /*
     Framing sizing is CSS-driven (no JS measurement) to prevent the
     "double resize / bounce" when variants change.
-    Ratios are based on physical inches divided by the print's largest dimension (inches).
+    Values are aligned to approved frame/mat proportions per print size.
   */
   --gm-print-w: 100cqw;
   --gm-print-border-in: 0.5;
   --gm-frame-in: 0.75;
   --gm-mat-in: 1;
-  --gm-print-width-in: 36;
+  --gm-print-height-in: 28.5;
+  --gm-print-width-in: 40.5;
+  --gm-print-aspect: calc(var(--gm-print-width-in) / var(--gm-print-height-in));
+  --gm-print-h: calc(var(--gm-print-w) / var(--gm-print-aspect));
 
-  --gm-print-border-pad: calc(
-    var(--gm-print-w) * (var(--gm-print-border-in) / var(--gm-print-width-in))
-  );
-  --gm-frame-pad: calc(
-    var(--gm-print-w) * (var(--gm-frame-in) / var(--gm-print-width-in))
-  );
-  --gm-mat-pad: calc(
-    var(--gm-print-w) * (var(--gm-mat-in) / var(--gm-print-width-in))
-  );
+  --gm-print-border-pct-h: calc((var(--gm-print-border-in) / var(--gm-print-height-in)) * 100);
+  --gm-print-border-pct-w: calc((var(--gm-print-border-in) / var(--gm-print-width-in)) * 100);
+  --gm-frame-pct-h: calc((var(--gm-frame-in) / var(--gm-print-height-in)) * 100);
+  --gm-frame-pct-w: calc((var(--gm-frame-in) / var(--gm-print-width-in)) * 100);
+  --gm-mat-pct-h: calc((var(--gm-mat-in) / var(--gm-print-height-in)) * 100);
+  --gm-mat-pct-w: calc((var(--gm-mat-in) / var(--gm-print-width-in)) * 100);
+
+  --gm-print-border-pad-y: calc(var(--gm-print-h) * (var(--gm-print-border-pct-h) / 100));
+  --gm-print-border-pad-x: calc(var(--gm-print-w) * (var(--gm-print-border-pct-w) / 100));
+  --gm-frame-pad-y: calc(var(--gm-print-h) * (var(--gm-frame-pct-h) / 100));
+  --gm-frame-pad-x: calc(var(--gm-print-w) * (var(--gm-frame-pct-w) / 100));
+  --gm-mat-pad-y: calc(var(--gm-print-h) * (var(--gm-mat-pct-h) / 100));
+  --gm-mat-pad-x: calc(var(--gm-print-w) * (var(--gm-mat-pct-w) / 100));
+
+  --gm-print-border-pad: var(--gm-print-border-pad-y);
+  --gm-frame-pad: var(--gm-frame-pad-y);
+  --gm-mat-pad: var(--gm-mat-pad-y);
   --gm-signature-h: clamp(10px, calc(var(--gm-print-w) * 0.065), 48px);
 }
 
-/* Print size ratios (largest dimension in inches) */
+/* Print size ratios (approved print dimensions in inches) */
 [data-frame-size="size-mini"] .card__media:is(.main_product_card_media, .wall_table_preview) {
+  --gm-print-height-in: 10;
   --gm-print-width-in: 13.5;
   --gm-mat-in: 0;
   --gm-frame-in: 0.75;
 }
 [data-frame-size="size-small"] .card__media:is(.main_product_card_media, .wall_table_preview) {
-  --gm-print-width-in: 19.5;
+  --gm-print-height-in: 14.5;
+  --gm-print-width-in: 20;
   --gm-mat-in: 1;
   --gm-frame-in: 0.75;
 }
 [data-frame-size="size-medium"] .card__media:is(.main_product_card_media, .wall_table_preview) {
+  --gm-print-height-in: 21;
   --gm-print-width-in: 30;
   --gm-mat-in: 1;
   --gm-frame-in: 0.75;
 }
 [data-frame-size="size-large"] .card__media:is(.main_product_card_media, .wall_table_preview) {
-  --gm-print-width-in: 36;
+  --gm-print-height-in: 28.5;
+  --gm-print-width-in: 40.5;
   --gm-mat-in: 1.75;
   --gm-frame-in: 0.75;
 }
 [data-frame-size="size-x-large"] .card__media:is(.main_product_card_media, .wall_table_preview) {
-  --gm-print-width-in: 48;
+  --gm-print-height-in: 34.5;
+  --gm-print-width-in: 49.5;
   --gm-mat-in: 1.75;
   --gm-frame-in: 1.625;
 }
 [data-frame-size="size-oversized"] .card__media:is(.main_product_card_media, .wall_table_preview) {
-  --gm-print-width-in: 54;
-  --gm-mat-in: 1.75;
+  --gm-print-height-in: 40;
+  --gm-print-width-in: 58;
+  --gm-mat-in: 1.5;
   --gm-frame-in: 1.625;
 }
 [data-frame-size="size-grand"] .card__media:is(.main_product_card_media, .wall_table_preview) {
+  --gm-print-height-in: 48;
   --gm-print-width-in: 68;
   --gm-mat-in: 1.75;
   --gm-frame-in: 1.625;
 }
 [data-frame-size="size-collector"] .card__media:is(.main_product_card_media, .wall_table_preview) {
+  --gm-print-height-in: 50;
   --gm-print-width-in: 71;
   --gm-mat-in: 3.25;
   --gm-frame-in: 1.625;
@@ -12454,63 +12473,83 @@ h1.slideshow__text .banner__text {
   --gm-print-border-in: 0.5;
   --gm-frame-in: 0.75;
   --gm-mat-in: 1;
-  --gm-print-width-in: 36;
-  --gm-print-border-pad: calc(
-    var(--gm-print-w) * (var(--gm-print-border-in) / var(--gm-print-width-in))
-  );
-  --gm-frame-pad: calc(
-    var(--gm-print-w) * (var(--gm-frame-in) / var(--gm-print-width-in))
-  );
-  --gm-mat-pad: calc(
-    var(--gm-print-w) * (var(--gm-mat-in) / var(--gm-print-width-in))
-  );
+  --gm-print-height-in: 28.5;
+  --gm-print-width-in: 40.5;
+  --gm-print-aspect: calc(var(--gm-print-width-in) / var(--gm-print-height-in));
+  --gm-print-h: calc(var(--gm-print-w) / var(--gm-print-aspect));
+
+  --gm-print-border-pct-h: calc((var(--gm-print-border-in) / var(--gm-print-height-in)) * 100);
+  --gm-print-border-pct-w: calc((var(--gm-print-border-in) / var(--gm-print-width-in)) * 100);
+  --gm-frame-pct-h: calc((var(--gm-frame-in) / var(--gm-print-height-in)) * 100);
+  --gm-frame-pct-w: calc((var(--gm-frame-in) / var(--gm-print-width-in)) * 100);
+  --gm-mat-pct-h: calc((var(--gm-mat-in) / var(--gm-print-height-in)) * 100);
+  --gm-mat-pct-w: calc((var(--gm-mat-in) / var(--gm-print-width-in)) * 100);
+
+  --gm-print-border-pad-y: calc(var(--gm-print-h) * (var(--gm-print-border-pct-h) / 100));
+  --gm-print-border-pad-x: calc(var(--gm-print-w) * (var(--gm-print-border-pct-w) / 100));
+  --gm-frame-pad-y: calc(var(--gm-print-h) * (var(--gm-frame-pct-h) / 100));
+  --gm-frame-pad-x: calc(var(--gm-print-w) * (var(--gm-frame-pct-w) / 100));
+  --gm-mat-pad-y: calc(var(--gm-print-h) * (var(--gm-mat-pct-h) / 100));
+  --gm-mat-pad-x: calc(var(--gm-print-w) * (var(--gm-mat-pct-w) / 100));
+
+  --gm-print-border-pad: var(--gm-print-border-pad-y);
+  --gm-frame-pad: var(--gm-frame-pad-y);
+  --gm-mat-pad: var(--gm-mat-pad-y);
   --gm-signature-h: clamp(10px, calc(var(--gm-print-w) * 0.065), 48px);
 }
 
 .in-room-hero__featured-print[data-frame-size="size-mini"],
 .in-room-hero__featured-print.size-mini {
+  --gm-print-height-in: 10;
   --gm-print-width-in: 13.5;
   --gm-mat-in: 0;
   --gm-frame-in: 0.75;
 }
 .in-room-hero__featured-print[data-frame-size="size-small"],
 .in-room-hero__featured-print.size-small {
-  --gm-print-width-in: 19.5;
+  --gm-print-height-in: 14.5;
+  --gm-print-width-in: 20;
   --gm-mat-in: 1;
   --gm-frame-in: 0.75;
 }
 .in-room-hero__featured-print[data-frame-size="size-medium"],
 .in-room-hero__featured-print.size-medium {
+  --gm-print-height-in: 21;
   --gm-print-width-in: 30;
   --gm-mat-in: 1;
   --gm-frame-in: 0.75;
 }
 .in-room-hero__featured-print[data-frame-size="size-large"],
 .in-room-hero__featured-print.size-large {
-  --gm-print-width-in: 36;
+  --gm-print-height-in: 28.5;
+  --gm-print-width-in: 40.5;
   --gm-mat-in: 1.75;
   --gm-frame-in: 0.75;
 }
 .in-room-hero__featured-print[data-frame-size="size-x-large"],
 .in-room-hero__featured-print.size-x-large {
-  --gm-print-width-in: 48;
+  --gm-print-height-in: 34.5;
+  --gm-print-width-in: 49.5;
   --gm-mat-in: 1.75;
   --gm-frame-in: 1.625;
 }
 .in-room-hero__featured-print[data-frame-size="size-oversized"],
 .in-room-hero__featured-print.size-oversized {
-  --gm-print-width-in: 54;
-  --gm-mat-in: 1.75;
+  --gm-print-height-in: 40;
+  --gm-print-width-in: 58;
+  --gm-mat-in: 1.5;
   --gm-frame-in: 1.625;
 }
 .in-room-hero__featured-print[data-frame-size="size-grand"],
 .in-room-hero__featured-print.size-grand {
+  --gm-print-height-in: 48;
   --gm-print-width-in: 68;
   --gm-mat-in: 1.75;
   --gm-frame-in: 1.625;
 }
 .in-room-hero__featured-print[data-frame-size="size-collector"],
 .in-room-hero__featured-print.size-collector {
+  --gm-print-height-in: 50;
   --gm-print-width-in: 71;
   --gm-mat-in: 3.25;
   --gm-frame-in: 1.625;
@@ -12537,7 +12576,8 @@ h1.slideshow__text .banner__text {
   --frame-unit: 0.35cqw;
   width: fit-content;
   height: 100%;
-  padding: var(--gm-frame-pad, calc(var(--frame-unit) * 8.9));
+  padding: var(--gm-frame-pad-y, var(--gm-frame-pad, calc(var(--frame-unit) * 8.9)))
+    var(--gm-frame-pad-x, var(--gm-frame-pad, calc(var(--frame-unit) * 8.9)));
   background-color: #eff4f7;
   background-position: center;
   background-repeat: no-repeat;
@@ -12556,7 +12596,8 @@ h1.slideshow__text .banner__text {
 .card__media:is(.main_product_card_media, .wall_table_preview) .mat {
   width: fit-content;
   height: 100%;
-  padding: var(--gm-mat-pad, calc(var(--frame-unit) * 8.6));
+  padding: var(--gm-mat-pad-y, var(--gm-mat-pad, calc(var(--frame-unit) * 8.6)))
+    var(--gm-mat-pad-x, var(--gm-mat-pad, calc(var(--frame-unit) * 8.6)));
   background: #f7f6fd;
   box-shadow: inset calc(var(--frame-unit) * 0.36) calc(var(--frame-unit) * 0.36) calc(var(--frame-unit) * 1.8) #aaa;
 }
@@ -12578,7 +12619,8 @@ h1.slideshow__text .banner__text {
   border-bottom: calc(var(--frame-unit) * 0.36) solid #ddd;
   border-right: calc(var(--frame-unit) * 0.36) solid #ddd;
   position: relative;
-  padding: var(--gm-print-border-pad, calc(var(--frame-unit) * 10));
+  padding: var(--gm-print-border-pad-y, var(--gm-print-border-pad, calc(var(--frame-unit) * 10)))
+    var(--gm-print-border-pad-x, var(--gm-print-border-pad, calc(var(--frame-unit) * 10)));
 }
 
 .card__media:is(.main_product_card_media, .wall_table_preview) .print--edge .media {
@@ -12590,11 +12632,11 @@ h1.slideshow__text .banner__text {
 
 .card__media:is(.main_product_card_media, .wall_table_preview) .print--edge .print--signature {
   position: absolute;
-  right: var(--gm-print-border-pad, calc(var(--frame-unit) * 10));
+  right: var(--gm-print-border-pad-x, var(--gm-print-border-pad, calc(var(--frame-unit) * 10)));
   bottom: 0;
   pointer-events: none;
   z-index: 2;
-  height: var(--gm-print-border-pad, calc(var(--frame-unit) * 10));
+  height: var(--gm-print-border-pad-y, var(--gm-print-border-pad, calc(var(--frame-unit) * 10)));
   opacity: 0.85;
   display: none;
 }
