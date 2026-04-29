@@ -39,7 +39,7 @@
       endif
     -%}
 
-    <a href="#" class="drawer__upsell-back" onclick="this.closest('.drawer').classList.remove('active')">
+    <a href="#" class="drawer__upsell-back" onclick="this.closest('.drawer').classList.remove('active'); return false;">
         {% render 'icon-chevron-left' %}
         <span>BACK</span>
     </a>
