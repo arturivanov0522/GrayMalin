@@ -1593,7 +1593,6 @@ html {
   /* aspect-ratio: 1 / 1; */
   aspect-ratio: 1.25 / 1;
   position: relative;
-  top: 8px;
 }
 
 .main-product-gallery .slide-wall-preview .card__inner,
@@ -1879,6 +1878,11 @@ html {
 
 .thumbnails-container {
   position: relative;
+}
+
+.thumbnails-container .slick-track {
+  display: flex;
+  align-items: center;
 }
 
 .product-frame .thumbnails-container .custom-slider-nav {
