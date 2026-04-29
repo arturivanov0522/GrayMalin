@@ -7,7 +7,7 @@
   if product.metafields.custom.inroom_images.value
     assign inroom_metaobject = product.metafields.custom.inroom_images.value
   elsif is_vertical
-    assign inroom_metaobject = shop.metaobjects.product_inroom_images.default-vertical
+    assign inroom_metaobject = shop.metaobjects.product_inroom_images['default-vertical']
   else
     assign inroom_metaobject = shop.metaobjects.product_inroom_images.default
   endif
@@ -431,7 +431,6 @@
       margin-bottom: 4px;
       line-height: 1.2;
       letter-spacing: 0;
-      text-transform: uppercase;
       color: #333;
     }
 
