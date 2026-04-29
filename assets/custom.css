@@ -12475,6 +12475,16 @@ h1.slideshow__text .banner__text {
   --gm-frame-in: 1.625;
 }
 
+/*
+  Vertical orientation: the inch table above is landscape (long side = width).
+  For portrait art, swap width/height so --gm-print-aspect and mat/frame % padding
+  match the same physical mat-to-print relationship as horizontals (PDP, quick shop, PLP cards).
+*/
+.product-vertical [data-frame-size="size-small"] .card__media:is(.main_product_card_media, .wall_table_preview) {
+  --gm-mat-in: .8;
+  --gm-frame-in: 0.65;
+}
+
 /* In-room hero: same frame / mat / print border ratios as product gallery (100cqw on .in-room-hero__featured-print) */
 .in-room-hero__featured-print {
   --gm-print-w: 100cqw;
@@ -12561,6 +12571,12 @@ h1.slideshow__text .banner__text {
   --gm-print-width-in: 71;
   --gm-mat-in: 3.25;
   --gm-frame-in: 1.625;
+}
+
+.in-room-hero--vertical .in-room-hero__featured-print[data-frame-size="size-small"],
+.in-room-hero--vertical .in-room-hero__featured-print.size-small {
+  --gm-mat-in: .75;
+  --gm-frame-in: 0.55;
 }
 
 /*
