@@ -173,6 +173,7 @@
     },
     "featured_collection_RMqmye": {
       "type": "featured-collection",
+      "disabled": true,
       "name": "t:sections.featured-collection.presets.name",
       "settings": {
         "title": "Picture Frames",
@@ -196,6 +197,59 @@
         "enable_quick_add": false,
         "columns_mobile": "2",
         "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "featured_products_list_gRerFE": {
+      "type": "featured-products-list",
+      "blocks": {
+        "featured_collection_RHAL4D": {
+          "type": "featured_collection",
+          "settings": {
+            "product": "the-isla-palm-vertical-picture-frame-celadon-green",
+            "image": "shopify://shop_images/BTS-1.jpg",
+            "title": "SHOP NOW",
+            "link": "shopify://products/the-isla-palm-vertical-picture-frame-celadon-green"
+          }
+        },
+        "featured_collection_EQaEky": {
+          "type": "featured_collection",
+          "settings": {
+            "product": "the-beach-toile-vertical-picture-frame-indigo-blue",
+            "image": "shopify://shop_images/BTS_605d7d1c-c278-43f5-aa11-8a2ab1cdb15d.jpg",
+            "title": "SHOP NOW",
+            "link": "shopify://products/the-beach-toile-vertical-picture-frame-indigo-blue"
+          }
+        },
+        "featured_collection_Q6KEUK": {
+          "type": "featured_collection",
+          "settings": {
+            "product": "",
+            "image": "shopify://shop_images/BTS-3.jpg",
+            "title": "SHOP NOW",
+            "link": "shopify://products/the-cabana-stripe-horizontal-picture-frame-indigo-blue"
+          }
+        }
+      },
+      "block_order": [
+        "featured_collection_RHAL4D",
+        "featured_collection_EQaEky",
+        "featured_collection_Q6KEUK"
+      ],
+      "name": "Featured Products Slider",
+      "settings": {
+        "title": "Picture Frames",
+        "text": "",
+        "button_text": "SHOP ALL",
+        "button_url": "shopify://collections/picture-frames",
+        "heading_size": "h2",
+        "image_ratio": "square",
+        "columns_desktop": 4,
+        "color_scheme": "",
+        "show_view_all": false,
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
         "padding_top": 36,
         "padding_bottom": 36
       }
@@ -538,59 +592,6 @@
         "stack_images_on_mobile": true,
         "show_text_below": true
       }
-    },
-    "featured_products_list_gRerFE": {
-      "type": "featured-products-list",
-      "blocks": {
-        "featured_collection_RHAL4D": {
-          "type": "featured_collection",
-          "settings": {
-            "product": "the-isla-palm-vertical-picture-frame-celadon-green",
-            "image": "shopify://shop_images/BTS-1.jpg",
-            "title": "SHOP NOW",
-            "link": "shopify://products/the-isla-palm-vertical-picture-frame-celadon-green"
-          }
-        },
-        "featured_collection_EQaEky": {
-          "type": "featured_collection",
-          "settings": {
-            "product": "the-beach-toile-vertical-picture-frame-indigo-blue",
-            "image": "shopify://shop_images/BTS_605d7d1c-c278-43f5-aa11-8a2ab1cdb15d.jpg",
-            "title": "SHOP NOW",
-            "link": "shopify://products/the-beach-toile-vertical-picture-frame-indigo-blue"
-          }
-        },
-        "featured_collection_Q6KEUK": {
-          "type": "featured_collection",
-          "settings": {
-            "product": "",
-            "image": "shopify://shop_images/BTS-3.jpg",
-            "title": "SHOP NOW",
-            "link": "shopify://products/the-cabana-stripe-horizontal-picture-frame-indigo-blue"
-          }
-        }
-      },
-      "block_order": [
-        "featured_collection_RHAL4D",
-        "featured_collection_EQaEky",
-        "featured_collection_Q6KEUK"
-      ],
-      "name": "Featured Products Slider",
-      "settings": {
-        "title": "Picture Frames",
-        "text": "",
-        "button_text": "Shop Now",
-        "button_url": "shopify://collections/picture-frames",
-        "heading_size": "h2",
-        "image_ratio": "square",
-        "columns_desktop": 4,
-        "color_scheme": "",
-        "show_view_all": false,
-        "columns_mobile": "1",
-        "swipe_on_mobile": true,
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
     }
   },
   "order": [
@@ -598,6 +599,7 @@
     "callout_row_container_k68TJG",
     "callout_row_container_e6rM4q",
     "featured_collection_RMqmye",
+    "featured_products_list_gRerFE",
     "two_column_callout_eytDpH",
     "section_banner_Yj3hbt",
     "two_column_callout_P66BUe",
@@ -608,7 +610,6 @@
     "two_column_callout_cR7NAC",
     "1733435607c7550bbb",
     "video_background_tyABRk",
-    "image_banner_Qxt988",
-    "featured_products_list_gRerFE"
+    "image_banner_Qxt988"
   ]
 }
