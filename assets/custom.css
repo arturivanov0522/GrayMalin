@@ -12505,6 +12505,19 @@ h1.slideshow__text .banner__text {
   --gm-mat-pct-h: 4.07;
 }
 
+/* Collector + Print only: outer dimensions match the print (42×63). */
+[data-frame-size="size-collector"] .card__media:is(.main_product_card_media, .wall_table_preview):has(.frame.frame-style--print-only),
+[data-frame-size="size-collector"] .card__media:is(.main_product_card_media, .wall_table_preview):has(.frame.frame-color--print-only) {
+  --gm-print-height-in: 42;
+  --gm-print-width-in: 63;
+  --gm-print-border-pct-w: 1.42;
+  --gm-print-border-pct-h: 1.02;
+  --gm-frame-pct-w: 3.08;
+  --gm-frame-pct-h: 2.2;
+  --gm-mat-pct-w: 5.69;
+  --gm-mat-pct-h: 4.07;
+}
+
 
 /* In-room hero: mirror PDP .card__media framing (100cqw on .in-room-hero__featured-print) */
 .in-room-hero__featured-print {
@@ -12712,6 +12725,22 @@ h1.slideshow__text .banner__text {
   --gm-mat-pct-h: 5.69;
 }
 
+.in-room-hero__featured-print[data-frame-size="size-collector"]:has(.frame.frame-style--print-only),
+.in-room-hero__featured-print[data-frame-size="size-collector"]:has(.frame.frame-color--print-only),
+.in-room-hero__featured-print.size-collector:has(.frame.frame-style--print-only),
+.in-room-hero__featured-print.size-collector:has(.frame.frame-color--print-only) {
+  --gm-print-height-in: 42;
+  --gm-print-width-in: 63;
+}
+
+.in-room-hero--vertical .in-room-hero__featured-print[data-frame-size="size-collector"]:has(.frame.frame-style--print-only),
+.in-room-hero--vertical .in-room-hero__featured-print[data-frame-size="size-collector"]:has(.frame.frame-color--print-only),
+.in-room-hero--vertical .in-room-hero__featured-print.size-collector:has(.frame.frame-style--print-only),
+.in-room-hero--vertical .in-room-hero__featured-print.size-collector:has(.frame.frame-color--print-only) {
+  --gm-print-width-in: 42;
+  --gm-print-height-in: 63;
+}
+
 /*
   Diptych / triptych: each panel must be its own size container (matches main product gallery).
   Otherwise --gm-print-w / cqw resolve to the full multi-panel width and frame–mat ratios are wrong.
@@ -12729,7 +12758,7 @@ h1.slideshow__text .banner__text {
   --gm-mat-pad-y: calc(var(--gm-print-h) * (var(--gm-mat-pct-h) / 100));
   --gm-mat-pad-x: calc(var(--gm-print-w) * (var(--gm-mat-pct-w) / 100));
   --gm-print-border-pad: var(--gm-print-border-pad-y);
-  --gm-frame-pad: var(--gm-frame-pad-y);
+  --gm-frame-pad: calc(var(--gm-print-w) * (var(--gm-frame-pct-w) / 100));
   --gm-mat-pad: var(--gm-mat-pad-y);
   --gm-signature-h: clamp(10px, calc(var(--gm-print-w) * 0.065), 48px);
 }
