@@ -570,22 +570,20 @@
                                     {%- assign size_val = variant.option3 -%}
                                   {%- endif -%}
                                   {%- assign size_slug = '' -%}
-                                  {%- if size_val contains '11.5" x 17"' or size_val contains '13" x 19.5"' or size_val contains 'Small' -%}
+                                  {%- if size_val contains '11.5" x 17"' or size_val contains '17" x 11.5"' or size_val contains '13" x 19.5"' or size_val contains 'Small' -%}
                                     {%- assign size_slug = 'Small' -%}
-                                  {%- elsif size_val contains '18" x 27"' or size_val contains '20" x 30"' or size_val contains 'Medium' -%}
+                                  {%- elsif size_val contains '18" x 27"' or size_val contains '27" x 18"' or size_val contains '20" x 30"' or size_val contains 'Medium' -%}
                                     {%- assign size_slug = 'Medium' -%}
-                                  {%- elsif size_val contains '30" x 45"' or size_val contains 'X-Large' -%}
+                                  {%- elsif size_val contains '30" x 45"' or size_val contains '45" x 30"' or size_val contains 'X-Large' -%}
                                     {%- assign size_slug = 'X-Large' -%}
-                                  {%- elsif size_val contains '24" x 36"' or size_val contains '32" x 48"' or size_val contains 'Large' -%}
+                                  {%- elsif size_val contains '24" x 36"' or size_val contains '36" x 24"' or size_val contains '32" x 48"' or size_val contains 'Large' -%}
                                     {%- assign size_slug = 'Large' -%}
-                                  {%- elsif size_val contains '36" x 54"' or size_val contains 'Oversized' -%}
+                                  {%- elsif size_val contains '36" x 54"' or size_val contains '54" x 36"' or size_val contains 'Oversized' -%}
                                     {%- assign size_slug = 'Oversized' -%}
-                                  {%- elsif size_val contains '48" x 72"' or size_val contains 'Grand' -%}
+                                  {%- elsif size_val contains '48" x 72"' or size_val contains '58.5" x 39"' or size_val contains '39" x 58.5"' or size_val contains 'Grand' -%}
                                     {%- assign size_slug = 'Grand' -%}
-                                  {%- elsif size_val contains '60" x 90"' or size_val contains 'Collector' -%}
+                                  {%- elsif size_val contains '60" x 90"' or size_val contains '63" x 42"' or size_val contains '42" x 63"' or size_val contains 'Collector' -%}
                                     {%- assign size_slug = 'Collector' -%}
-                                  {%- elsif size_val contains '42" x 63"' -%}
-                                    {%- assign size_slug = 'Large' -%}
                                   {%- endif -%}
 
                                   {%- if size_slug != '' -%}
@@ -658,8 +656,13 @@
                                 <div class="card-item-info-wrapper">
                                   <div class="card-item-info-size">SMALL</div>
                                   <div class="card-item-info-size-group">
-                                    <div class="card-item-info-print-size">Print size: 20" x 14.5"</div>
-                                    <div class="card-item-info-final-size">Final Framed Size: 23.5" x 18"</div>
+                                    {%- if is_vertical -%}
+                                      <div class="card-item-info-print-size">Print size: 11.5" x 17"</div>
+                                      <div class="card-item-info-final-size">Final Framed Size: 15.5" x 21"</div>
+                                    {%- else -%}
+                                      <div class="card-item-info-print-size">Print size: 17" x 11.5"</div>
+                                      <div class="card-item-info-final-size">Final Framed Size: 21" x 15.5"</div>
+                                    {%- endif -%}
                                   </div>
                                   <div class="card-item-info-design-tip">
                                     Design Tip: Small is perfect for a bathroom or gallery wall
@@ -690,8 +693,13 @@
                                 <div class="card-item-info-wrapper">
                                   <div class="card-item-info-size">MEDIUM</div>
                                   <div class="card-item-info-size-group">
-                                    <div class="card-item-info-print-size">Print size: 30" x 21"</div>
-                                    <div class="card-item-info-final-size">Final Framed Size: 33.5" x 24.5"</div>
+                                    {%- if is_vertical -%}
+                                      <div class="card-item-info-print-size">Print size: 18" x 27"</div>
+                                      <div class="card-item-info-final-size">Final Framed Size: 22" x 31"</div>
+                                    {%- else -%}
+                                      <div class="card-item-info-print-size">Print size: 27" x 18"</div>
+                                      <div class="card-item-info-final-size">Final Framed Size: 31" x 22"</div>
+                                    {%- endif -%}
                                   </div>
                                   <div class="card-item-info-design-tip">
                                     Design Tip: Medium is perfect over a desk or bar cart
@@ -722,8 +730,13 @@
                                 <div class="card-item-info-wrapper">
                                   <div class="card-item-info-size">LARGE</div>
                                   <div class="card-item-info-size-group">
-                                    <div class="card-item-info-print-size">Print size: 40.5" x 28.5"</div>
-                                    <div class="card-item-info-final-size">Final Framed Size: 45.5" x 33.5"</div>
+                                    {%- if is_vertical -%}
+                                      <div class="card-item-info-print-size">Print size: 24" x 36"</div>
+                                      <div class="card-item-info-final-size">Final Framed Size: 29.5" x 41.5"</div>
+                                    {%- else -%}
+                                      <div class="card-item-info-print-size">Print size: 36" x 24"</div>
+                                      <div class="card-item-info-final-size">Final Framed Size: 41.5" x 29.5"</div>
+                                    {%- endif -%}
                                   </div>
                                   <div class="card-item-info-design-tip">
                                     Design Tip: Large is perfect above a dresser or crib
@@ -754,8 +767,13 @@
                                 <div class="card-item-info-wrapper">
                                   <div class="card-item-info-size">X-LARGE</div>
                                   <div class="card-item-info-size-group">
-                                    <div class="card-item-info-print-size">Print size: 49.5" x 34.5"</div>
-                                    <div class="card-item-info-final-size">Final Framed Size: 56.25" x 41.25"</div>
+                                    {%- if is_vertical -%}
+                                      <div class="card-item-info-print-size">Print size: 30" x 45"</div>
+                                      <div class="card-item-info-final-size">Final Framed Size: 37.25" x 52.25"</div>
+                                    {%- else -%}
+                                      <div class="card-item-info-print-size">Print size: 45" x 30"</div>
+                                      <div class="card-item-info-final-size">Final Framed Size: 52.25" x 37.25"</div>
+                                    {%- endif -%}
                                   </div>
                                   <div class="card-item-info-design-tip">
                                     Design Tip: X-Large is perfect above a dresser or crib
@@ -786,8 +804,13 @@
                                 <div class="card-item-info-wrapper">
                                   <div class="card-item-info-size">OVERSIZED</div>
                                   <div class="card-item-info-size-group">
-                                    <div class="card-item-info-print-size">Print size: 58" x 40"</div>
-                                    <div class="card-item-info-final-size">Final Framed Size: 64.25" x 46.25"</div>
+                                    {%- if is_vertical -%}
+                                      <div class="card-item-info-print-size">Print size: 36" x 54"</div>
+                                      <div class="card-item-info-final-size">Final Framed Size: 42.75" x 60.75"</div>
+                                    {%- else -%}
+                                      <div class="card-item-info-print-size">Print size: 54" x 36"</div>
+                                      <div class="card-item-info-final-size">Final Framed Size: 60.75" x 42.75"</div>
+                                    {%- endif -%}
                                   </div>
                                   <div class="card-item-info-design-tip">
                                     Design Tip: Oversized completes a dining or living room
@@ -818,8 +841,13 @@
                                 <div class="card-item-info-wrapper">
                                   <div class="card-item-info-size">GRAND</div>
                                   <div class="card-item-info-size-group">
-                                    <div class="card-item-info-print-size">Print size: 48" x 72"</div>
-                                    <div class="card-item-info-final-size">Final Framed Size: 54.75" x 78.75"</div>
+                                    {%- if is_vertical -%}
+                                      <div class="card-item-info-print-size">Print size: 39" x 58.5"</div>
+                                      <div class="card-item-info-final-size">Final Framed Size: 47.25" x 66.75"</div>
+                                    {%- else -%}
+                                      <div class="card-item-info-print-size">Print size: 58.5" x 39"</div>
+                                      <div class="card-item-info-final-size">Final Framed Size: 66.75" x 47.25"</div>
+                                    {%- endif -%}
                                   </div>
                                   <div class="card-item-info-design-tip">
                                     Design Tip: Grand makes a stunning statement in grand spaces
@@ -850,8 +878,13 @@
                                 <div class="card-item-info-wrapper">
                                   <div class="card-item-info-size">COLLECTOR</div>
                                   <div class="card-item-info-size-group">
-                                    <div class="card-item-info-print-size">Print size: 71" x 50"</div>
-                                    <div class="card-item-info-final-size">Final Framed Size: 80.75" x 59.75"</div>
+                                    {%- if is_vertical -%}
+                                      <div class="card-item-info-print-size">Print size: 42" x 63"</div>
+                                      <div class="card-item-info-final-size">Final Framed Size: 52.75" x 73.75"</div>
+                                    {%- else -%}
+                                      <div class="card-item-info-print-size">Print size: 63" x 42"</div>
+                                      <div class="card-item-info-final-size">Final Framed Size: 73.75" x 52.75"</div>
+                                    {%- endif -%}
                                   </div>
                                   <div class="card-item-info-design-tip">
                                     Design Tip: Collector transforms any room into a gallery
