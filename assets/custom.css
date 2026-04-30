@@ -1593,7 +1593,6 @@ html {
   /* aspect-ratio: 1 / 1; */
   aspect-ratio: 1.25 / 1;
   position: relative;
-  top: 8px;
 }
 
 .main-product-gallery .slide-wall-preview .card__inner,
@@ -1663,27 +1662,27 @@ html {
 }
 
 .horizontal-type-diptych .main-product-gallery .slide-wall-preview[data-frame-size="size-oversized"] .card__inner {
-  width: 42%;
+  width: 50%;
 }
 
 .horizontal-type-diptych .main-product-gallery .slide-wall-preview[data-frame-size="size-collector"] .card__inner {
-  width: 62%;
+  width: 55%;
 }
 
 .horizontal-type-diptych .main-product-gallery .slide-wall-preview[data-frame-size="size-x-large"] .card__inner {
-  width: 32%;
+  width: 45%;
 }
 
 .horizontal-type-diptych .main-product-gallery .slide-wall-preview[data-frame-size="size-large"] .card__inner {
-  width: 28%;
+  width: 32%;
 }
 
 .horizontal-type-diptych .main-product-gallery .slide-wall-preview[data-frame-size="size-medium"] .card__inner {
-  width: 23%;
+  width: 28%;
 }
 
 .horizontal-type-diptych .main-product-gallery .slide-wall-preview[data-frame-size="size-small"] .card__inner {
-  width: 18%;
+  width: 20%;
 }
 
 .horizontal-type-default .main-product-gallery .slide-wall-preview .card__inner {
@@ -1879,6 +1878,11 @@ html {
 
 .thumbnails-container {
   position: relative;
+}
+
+.thumbnails-container .slick-track {
+  display: flex;
+  align-items: center;
 }
 
 .product-frame .thumbnails-container .custom-slider-nav {
@@ -12393,20 +12397,18 @@ h1.slideshow__text .banner__text {
     Values are aligned to approved frame/mat proportions per print size.
   */
   --gm-print-w: 100cqw;
-  --gm-print-border-in: 0.5;
-  --gm-frame-in: 0.75;
-  --gm-mat-in: 1;
-  --gm-print-height-in: 28.5;
-  --gm-print-width-in: 40.5;
+  --gm-print-height-in: 24;
+  --gm-print-width-in: 36;
   --gm-print-aspect: calc(var(--gm-print-width-in) / var(--gm-print-height-in));
   --gm-print-h: calc(var(--gm-print-w) / var(--gm-print-aspect));
 
-  --gm-print-border-pct-h: calc((var(--gm-print-border-in) / var(--gm-print-height-in)) * 100);
-  --gm-print-border-pct-w: calc((var(--gm-print-border-in) / var(--gm-print-width-in)) * 100);
-  --gm-frame-pct-h: calc((var(--gm-frame-in) / var(--gm-print-height-in)) * 100);
-  --gm-frame-pct-w: calc((var(--gm-frame-in) / var(--gm-print-width-in)) * 100);
-  --gm-mat-pct-h: calc((var(--gm-mat-in) / var(--gm-print-height-in)) * 100);
-  --gm-mat-pct-w: calc((var(--gm-mat-in) / var(--gm-print-width-in)) * 100);
+  /* Large tier spec % (short edge h / long edge w) — literals, not derived from inches */
+  --gm-print-border-pct-h: 1.2;
+  --gm-print-border-pct-w: 1.69;
+  --gm-frame-pct-h: 1.81;
+  --gm-frame-pct-w: 2.54;
+  --gm-mat-pct-h: 3.61;
+  --gm-mat-pct-w: 5.08;
 
   --gm-print-border-pad-y: calc(var(--gm-print-h) * (var(--gm-print-border-pct-h) / 100));
   --gm-print-border-pad-x: calc(var(--gm-print-w) * (var(--gm-print-border-pct-w) / 100));
@@ -12421,79 +12423,117 @@ h1.slideshow__text .banner__text {
   --gm-signature-h: clamp(10px, calc(var(--gm-print-w) * 0.065), 48px);
 }
 
-/* Print size ratios (approved print dimensions in inches) */
+/* Print size ratios — print inches for aspect only; frame/mat/signature use fixed spec percents */
 [data-frame-size="size-mini"] .card__media:is(.main_product_card_media, .wall_table_preview) {
-  --gm-print-height-in: 10;
-  --gm-print-width-in: 13.5;
-  --gm-mat-in: 0;
-  --gm-frame-in: 0.75;
+  --gm-print-height-in: 12;
+  --gm-print-width-in: 17;
+  --gm-print-border-pct-w: 0;
+  --gm-print-border-pct-h: 0;
+  --gm-frame-pct-w: 3.57;
+  --gm-frame-pct-h: 4.84;
+  --gm-mat-pct-w: 3.57;
+  --gm-mat-pct-h: 4.84;
 }
 [data-frame-size="size-small"] .card__media:is(.main_product_card_media, .wall_table_preview) {
-  --gm-print-height-in: 14.5;
-  --gm-print-width-in: 20;
-  --gm-mat-in: 1;
-  --gm-frame-in: 0.75;
+  --gm-print-height-in: 15.5;
+  --gm-print-width-in: 21;
+  --gm-print-border-pct-w: 2.38;
+  --gm-print-border-pct-h: 3.23;
+  --gm-frame-pct-w: 3.57;
+  --gm-frame-pct-h: 4.84;
+  --gm-mat-pct-w: 3.57;
+  --gm-mat-pct-h: 4.84;
 }
 [data-frame-size="size-medium"] .card__media:is(.main_product_card_media, .wall_table_preview) {
-  --gm-print-height-in: 21;
-  --gm-print-width-in: 30;
-  --gm-mat-in: 1;
-  --gm-frame-in: 0.75;
+  --gm-print-height-in: 22;
+  --gm-print-width-in: 31;
+  --gm-print-border-pct-w: 1.61;
+  --gm-print-border-pct-h: 2.27;
+  --gm-frame-pct-w: 2.42;
+  --gm-frame-pct-h: 3.41;
+  --gm-mat-pct-w: 2.42;
+  --gm-mat-pct-h: 3.41;
 }
 [data-frame-size="size-large"] .card__media:is(.main_product_card_media, .wall_table_preview) {
-  --gm-print-height-in: 28.5;
-  --gm-print-width-in: 40.5;
-  --gm-mat-in: 1.75;
-  --gm-frame-in: 0.75;
+  --gm-print-height-in: 29.5;
+  --gm-print-width-in: 41.5;
+  --gm-print-border-pct-w: 1.2;
+  --gm-print-border-pct-h: 1.69;
+  --gm-frame-pct-h: 1.81;
+  --gm-frame-pct-w: 2.54;
+  --gm-mat-pct-w: 3.61;
+  --gm-mat-pct-h: 5.08;
 }
 [data-frame-size="size-x-large"] .card__media:is(.main_product_card_media, .wall_table_preview) {
-  --gm-print-height-in: 34.5;
-  --gm-print-width-in: 49.5;
-  --gm-mat-in: 1.75;
-  --gm-frame-in: 1.625;
+  --gm-print-height-in: 37.25;
+  --gm-print-width-in: 52.25;
+  --gm-print-border-pct-w: 0.96;
+  --gm-print-border-pct-h: 1.34;
+  --gm-frame-pct-w: 3.11;
+  --gm-frame-pct-h: 4.36;
+  --gm-mat-pct-w: 2.87;
+  --gm-mat-pct-h: 4.03;
 }
 [data-frame-size="size-oversized"] .card__media:is(.main_product_card_media, .wall_table_preview) {
-  --gm-print-height-in: 40;
-  --gm-print-width-in: 58;
-  --gm-mat-in: 1.5;
-  --gm-frame-in: 1.625;
+  --gm-print-height-in: 42.75;
+  --gm-print-width-in: 60.75;
+  --gm-print-border-pct-w: 0.82;
+  --gm-print-border-pct-h: 1.17;
+  --gm-frame-pct-w: 2.68;
+  --gm-frame-pct-h: 3.8;
+  --gm-mat-pct-w: 2.06;
+  --gm-mat-pct-h: 2.92;
 }
 [data-frame-size="size-grand"] .card__media:is(.main_product_card_media, .wall_table_preview) {
-  --gm-print-height-in: 48;
-  --gm-print-width-in: 68;
-  --gm-mat-in: 1.75;
-  --gm-frame-in: 1.625;
+  --gm-print-height-in: 39;
+  --gm-print-width-in: 58.5;
+  --gm-print-border-pct-w: 0.9;
+  --gm-print-border-pct-h: 1.26;
+  --gm-frame-pct-w: 2.44;
+  --gm-frame-pct-h: 3.44;
+  --gm-mat-pct-w: 3.07;
+  --gm-mat-pct-h: 4.31;
 }
 [data-frame-size="size-collector"] .card__media:is(.main_product_card_media, .wall_table_preview) {
-  --gm-print-height-in: 50;
-  --gm-print-width-in: 71;
-  --gm-mat-in: 3.25;
-  --gm-frame-in: 1.625;
+  --gm-print-height-in: 52.75;
+  --gm-print-width-in: 73.75;
+  --gm-print-border-pct-w: 1.02;
+  --gm-print-border-pct-h: 1.42;
+  --gm-frame-pct-w: 2.2;
+  --gm-frame-pct-h: 3.08;
+  --gm-mat-pct-w: 4.07;
+  --gm-mat-pct-h: 5.69;
 }
 
-/* In-room hero: same frame / mat / print border ratios as product gallery (100cqw on .in-room-hero__featured-print) */
+/* Collector + Print only: outer dimensions match the print (42×63). */
+[data-frame-size="size-collector"] .card__media:is(.main_product_card_media, .wall_table_preview):has(.frame.frame-style--none) {
+  --gm-print-height-in: 42;
+  --gm-print-width-in: 63;
+  --gm-mat-pct-w: 5.07;
+  --gm-mat-pct-h: 6.69;
+}
+
+
+/* In-room hero: mirror PDP .card__media framing (100cqw on .in-room-hero__featured-print) */
 .in-room-hero__featured-print {
   --gm-print-w: 100cqw;
-  --gm-print-border-in: 0.5;
-  --gm-frame-in: 0.75;
-  --gm-mat-in: 1;
-  --gm-print-height-in: 28.5;
-  --gm-print-width-in: 40.5;
+  --gm-print-height-in: 24;
+  --gm-print-width-in: 36;
   --gm-print-aspect: calc(var(--gm-print-width-in) / var(--gm-print-height-in));
   --gm-print-h: calc(var(--gm-print-w) / var(--gm-print-aspect));
 
-  --gm-print-border-pct-h: calc((var(--gm-print-border-in) / var(--gm-print-height-in)) * 100);
-  --gm-print-border-pct-w: calc((var(--gm-print-border-in) / var(--gm-print-width-in)) * 100);
-  --gm-frame-pct-h: calc((var(--gm-frame-in) / var(--gm-print-height-in)) * 100);
-  --gm-frame-pct-w: calc((var(--gm-frame-in) / var(--gm-print-width-in)) * 100);
-  --gm-mat-pct-h: calc((var(--gm-mat-in) / var(--gm-print-height-in)) * 100);
-  --gm-mat-pct-w: calc((var(--gm-mat-in) / var(--gm-print-width-in)) * 100);
+  --gm-print-border-pct-h: 1.2;
+  --gm-print-border-pct-w: 1.69;
+  --gm-frame-pct-h: 1.81;
+  --gm-frame-pct-w: 2.54;
+  --gm-mat-pct-h: 3.61;
+  --gm-mat-pct-w: 5.08;
 
   --gm-print-border-pad-y: calc(var(--gm-print-h) * (var(--gm-print-border-pct-h) / 100));
   --gm-print-border-pad-x: calc(var(--gm-print-w) * (var(--gm-print-border-pct-w) / 100));
   --gm-frame-pad-y: calc(var(--gm-print-h) * (var(--gm-frame-pct-h) / 100));
   --gm-frame-pad-x: calc(var(--gm-print-w) * (var(--gm-frame-pct-w) / 100));
-  --gm-mat-pad-y: calc(var(--gm-print-h) * (var(--gm-mat-pct-h) / 100));
+  --gm-mat-pad-y: calc(var(--gm-print-w) * (var(--gm-mat-pct-h) / 100));
   --gm-mat-pad-x: calc(var(--gm-print-w) * (var(--gm-mat-pct-w) / 100));
 
   --gm-print-border-pad: var(--gm-print-border-pad-y);
@@ -12504,65 +12544,144 @@ h1.slideshow__text .banner__text {
 
 .in-room-hero__featured-print[data-frame-size="size-mini"],
 .in-room-hero__featured-print.size-mini {
-  --gm-print-height-in: 10;
-  --gm-print-width-in: 13.5;
-  --gm-mat-in: 0;
-  --gm-frame-in: 0.75;
+  --gm-print-height-in: 8;
+  --gm-print-width-in: 11.5;
+  --gm-print-border-pct-w: 0;
+  --gm-print-border-pct-h: 0;
+  --gm-frame-pct-h: 3.57;
+  --gm-frame-pct-w: 4.84;
+  --gm-mat-pct-h: 3.57;
+  --gm-mat-pct-w: 4.84;
 }
 .in-room-hero__featured-print[data-frame-size="size-small"],
 .in-room-hero__featured-print.size-small {
-  --gm-print-height-in: 14.5;
-  --gm-print-width-in: 20;
-  --gm-mat-in: 1;
-  --gm-frame-in: 0.75;
+  --gm-print-height-in: 15.5;
+  --gm-print-width-in: 21;
+  --gm-print-border-pct-w: 2.38;
+  --gm-print-border-pct-h: 3.23;
+  --gm-frame-pct-w: 3.57;
+  --gm-frame-pct-h: 4.84;
+  --gm-mat-pct-w: 3.57;
+  --gm-mat-pct-h: 4.84;
 }
 .in-room-hero__featured-print[data-frame-size="size-medium"],
 .in-room-hero__featured-print.size-medium {
-  --gm-print-height-in: 21;
-  --gm-print-width-in: 30;
-  --gm-mat-in: 1;
-  --gm-frame-in: 0.75;
+  --gm-print-height-in: 22;
+  --gm-print-width-in: 31;
+  --gm-print-border-pct-w: 1.61;
+  --gm-print-border-pct-h: 2.27;
+  --gm-frame-pct-w: 2.42;
+  --gm-frame-pct-h: 3.41;
+  --gm-mat-pct-w: 2.42;
+  --gm-mat-pct-h: 3.41;
 }
 .in-room-hero__featured-print[data-frame-size="size-large"],
 .in-room-hero__featured-print.size-large {
-  --gm-print-height-in: 28.5;
-  --gm-print-width-in: 40.5;
-  --gm-mat-in: 1.75;
-  --gm-frame-in: 0.75;
+  --gm-print-height-in: 29.5;
+  --gm-print-width-in: 41.5;
+  --gm-print-border-pct-w: 1.2;
+  --gm-print-border-pct-h: 1.69;
+  --gm-frame-pct-h: 1.81;
+  --gm-frame-pct-w: 2.54;
+  --gm-mat-pct-w: 3.61;
+  --gm-mat-pct-h: 5.08;
 }
 .in-room-hero__featured-print[data-frame-size="size-x-large"],
 .in-room-hero__featured-print.size-x-large {
-  --gm-print-height-in: 34.5;
-  --gm-print-width-in: 49.5;
-  --gm-mat-in: 1.75;
-  --gm-frame-in: 1.625;
+  --gm-print-height-in: 37.25;
+  --gm-print-width-in: 52.25;
+  --gm-print-border-pct-w: 0.96;
+  --gm-print-border-pct-h: 1.34;
+  --gm-frame-pct-w: 3.11;
+  --gm-frame-pct-h: 4.36;
+  --gm-mat-pct-w: 2.87;
+  --gm-mat-pct-h: 4.03;
 }
 .in-room-hero__featured-print[data-frame-size="size-oversized"],
 .in-room-hero__featured-print.size-oversized {
-  --gm-print-height-in: 40;
-  --gm-print-width-in: 58;
-  --gm-mat-in: 1.5;
-  --gm-frame-in: 1.625;
+  --gm-print-height-in: 42.75;
+  --gm-print-width-in: 60.75;
+  --gm-print-border-pct-w: 0.82;
+  --gm-print-border-pct-h: 1.17;
+  --gm-frame-pct-w: 2.68;
+  --gm-frame-pct-h: 3.8;
+  --gm-mat-pct-w: 2.06;
+  --gm-mat-pct-h: 2.92;
 }
 .in-room-hero__featured-print[data-frame-size="size-grand"],
 .in-room-hero__featured-print.size-grand {
-  --gm-print-height-in: 48;
-  --gm-print-width-in: 68;
-  --gm-mat-in: 1.75;
-  --gm-frame-in: 1.625;
+  --gm-print-height-in: 39;
+  --gm-print-width-in: 58.5;
+  --gm-print-border-pct-w: 0.9;
+  --gm-print-border-pct-h: 1.26;
+  --gm-frame-pct-w: 2.44;
+  --gm-frame-pct-h: 3.44;
+  --gm-mat-pct-w: 3.07;
+  --gm-mat-pct-h: 4.31;
 }
 .in-room-hero__featured-print[data-frame-size="size-collector"],
 .in-room-hero__featured-print.size-collector {
-  --gm-print-height-in: 50;
-  --gm-print-width-in: 71;
-  --gm-mat-in: 3.25;
-  --gm-frame-in: 1.625;
+  --gm-print-height-in: 52.75;
+  --gm-print-width-in: 73.75;
+  --gm-print-border-pct-w: 1.02;
+  --gm-print-border-pct-h: 1.42;
+  --gm-frame-pct-w: 2.2;
+  --gm-frame-pct-h: 3.08;
+  --gm-mat-pct-w: 4.07;
+  --gm-mat-pct-h: 5.69;
 }
 
-/* Shadow Box: no mat; model 1/4" separation using mat var (gallery + in-room hero) */
+.in-room-hero__featured-print[data-frame-size="size-collector"]:has(.frame.frame-style--print-only),
+.in-room-hero__featured-print[data-frame-size="size-collector"]:has(.frame.frame-color--print-only),
+.in-room-hero__featured-print.size-collector:has(.frame.frame-style--print-only),
+.in-room-hero__featured-print.size-collector:has(.frame.frame-color--print-only) {
+  --gm-print-height-in: 42;
+  --gm-print-width-in: 63;
+  --gm-mat-pct-w: 5.07;
+  --gm-mat-pct-h: 6.69;
+}
+
+.in-room-hero--vertical .in-room-hero__featured-print[data-frame-size="size-collector"]:has(.frame.frame-style--print-only),
+.in-room-hero--vertical .in-room-hero__featured-print[data-frame-size="size-collector"]:has(.frame.frame-color--print-only),
+.in-room-hero--vertical .in-room-hero__featured-print.size-collector:has(.frame.frame-style--print-only),
+.in-room-hero--vertical .in-room-hero__featured-print.size-collector:has(.frame.frame-color--print-only) {
+  --gm-print-width-in: 42;
+  --gm-print-height-in: 63;
+}
+
+/*
+  Diptych / triptych: each panel must be its own size container (matches main product gallery).
+  Otherwise --gm-print-w / cqw resolve to the full multi-panel width and frame–mat ratios are wrong.
+*/
+.in-room-hero__featured-print[data-arrangement="diptych"] .in-room-hero__featured-panel,
+.in-room-hero__featured-print[data-arrangement="triptych"] .in-room-hero__featured-panel {
+  container-type: inline-size;
+  --gm-print-w: 100cqw;
+  --gm-print-aspect: calc(var(--gm-print-width-in) / var(--gm-print-height-in));
+  --gm-print-h: calc(var(--gm-print-w) / var(--gm-print-aspect));
+  --gm-print-border-pad-y: calc(var(--gm-print-h) * (var(--gm-print-border-pct-h) / 100));
+  --gm-print-border-pad-x: calc(var(--gm-print-w) * (var(--gm-print-border-pct-w) / 100));
+  --gm-frame-pad-y: calc(var(--gm-print-h) * (var(--gm-frame-pct-h) / 100));
+  --gm-frame-pad-x: calc(var(--gm-print-w) * (var(--gm-frame-pct-w) / 100));
+  --gm-mat-pad-y: calc(var(--gm-print-h) * (var(--gm-mat-pct-h) / 100));
+  --gm-mat-pad-x: calc(var(--gm-print-w) * (var(--gm-mat-pct-w) / 100));
+  --gm-print-border-pad: var(--gm-print-border-pad-y);
+  --gm-frame-pad: calc(var(--gm-print-w) * (var(--gm-frame-pct-w) / 100));
+  --gm-mat-pad: var(--gm-mat-pad-y);
+  --gm-signature-h: clamp(10px, calc(var(--gm-print-w) * 0.065), 48px);
+}
+
+/* Shadow Box: narrow mat channel — fixed percents (no inch-derived calc) */
 .in-room-hero__featured-print .frame.frame-style--sb,
 .card__media:is(.main_product_card_media, .wall_table_preview) .frame.frame-style--sb {
-  --gm-mat-in: 0.25;
+  --gm-mat-pct-h: 0.75;
+  --gm-mat-pct-w: 1.05;
+}
+
+.product-vertical .card__media:is(.main_product_card_media, .wall_table_preview) .frame.frame-style--sb,
+.in-room-hero--vertical .in-room-hero__featured-print .frame.frame-style--sb {
+  --gm-mat-pct-w: 0.75;
+  --gm-mat-pct-h: 1.05;
 }
 
 .card__media .frame {
@@ -12580,8 +12699,9 @@ h1.slideshow__text .banner__text {
   --frame-unit: 0.35cqw;
   width: fit-content;
   height: 100%;
-  padding: var(--gm-frame-pad-y, var(--gm-frame-pad, calc(var(--frame-unit) * 8.9)))
-    var(--gm-frame-pad-x, var(--gm-frame-pad, calc(var(--frame-unit) * 8.9)));
+  /* padding: var(--gm-frame-pad-y, var(--gm-frame-pad, calc(var(--frame-unit) * 8.9)))
+    var(--gm-frame-pad-x, var(--gm-frame-pad, calc(var(--frame-unit) * 8.9))); */
+  padding: var(--gm-frame-pad-x, var(--gm-frame-pad, calc(var(--frame-unit) * 8.9)));
   background-color: #eff4f7;
   background-position: center;
   background-repeat: no-repeat;
@@ -12600,8 +12720,10 @@ h1.slideshow__text .banner__text {
 .card__media:is(.main_product_card_media, .wall_table_preview) .mat {
   width: fit-content;
   height: 100%;
-  padding: var(--gm-mat-pad-y, var(--gm-mat-pad, calc(var(--frame-unit) * 8.6)))
-    var(--gm-mat-pad-x, var(--gm-mat-pad, calc(var(--frame-unit) * 8.6)));
+    /* padding: var(--gm-mat-pad-y, var(--gm-mat-pad, calc(var(--frame-unit) * 8.6)))
+      var(--gm-mat-pad-x, var(--gm-mat-pad, calc(var(--frame-unit) * 8.6))); */
+    padding: var(--gm-mat-pad-x, var(--gm-mat-pad, calc(var(--frame-unit) * 8.6)))
+      var(--gm-mat-pad-x, var(--gm-mat-pad, calc(var(--frame-unit) * 8.6)));
   background: #f7f6fd;
   box-shadow: inset calc(var(--frame-unit) * 0.36) calc(var(--frame-unit) * 0.36) calc(var(--frame-unit) * 1.8) #aaa;
 }
@@ -12623,7 +12745,9 @@ h1.slideshow__text .banner__text {
   border-bottom: calc(var(--frame-unit) * 0.36) solid #ddd;
   border-right: calc(var(--frame-unit) * 0.36) solid #ddd;
   position: relative;
-  padding: var(--gm-print-border-pad-y, var(--gm-print-border-pad, calc(var(--frame-unit) * 10)))
+  /* padding: var(--gm-print-border-pad-y, var(--gm-print-border-pad, calc(var(--frame-unit) * 10)))
+    var(--gm-print-border-pad-x, var(--gm-print-border-pad, calc(var(--frame-unit) * 10))); */
+  padding: var(--gm-print-border-pad-x, var(--gm-print-border-pad, calc(var(--frame-unit) * 10)))
     var(--gm-print-border-pad-x, var(--gm-print-border-pad, calc(var(--frame-unit) * 10)));
 }
 

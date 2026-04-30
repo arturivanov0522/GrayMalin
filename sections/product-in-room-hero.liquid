@@ -147,13 +147,13 @@
     }
 
     .in-room-hero--vertical .in-room-hero__featured-print {
-      --in-room-featured-art-aspect: 3 / 4;
+      --in-room-featured-art-aspect: 1.4;
       width: calc(var(--in-room-featured-print-width-desktop, 24%) * 0.82);
     }
 
     /* Multi-panel arrangements (match framed layout behavior on PDP) */
     .in-room-hero .in-room-hero__featured-print[data-arrangement='diptych'] {
-      --in-room-featured-art-aspect: 6 / 4;
+      --in-room-featured-art-aspect: auto;
       width: calc(var(--in-room-featured-print-width-desktop, 24%) * 1.5);
     }
 
@@ -177,7 +177,7 @@
 
     .in-room-hero__featured-panels {
       width: 100%;
-      height: 100%;
+      height: fit-content;
       display: flex;
       gap: 10px;
       align-items: stretch;
@@ -196,6 +196,38 @@
       height: 100%;
     }
 
+    /* Multi-panel: match main gallery — frame unit per panel; stack height from content */
+    .in-room-hero__featured-print[data-arrangement='diptych'] .in-room-hero__featured-panel .frame,
+    .in-room-hero__featured-print[data-arrangement='triptych'] .in-room-hero__featured-panel .frame {
+      --frame-unit: 0.58cqw;
+    }
+
+    .in-room-hero__featured-print[data-arrangement='diptych'] .in-room-hero__featured-panel .frame,
+    .in-room-hero__featured-print[data-arrangement='diptych'] .in-room-hero__featured-panel .mat,
+    .in-room-hero__featured-print[data-arrangement='diptych'] .in-room-hero__featured-panel .mat--edge,
+    .in-room-hero__featured-print[data-arrangement='diptych'] .in-room-hero__featured-panel .print--edge,
+    .in-room-hero__featured-print[data-arrangement='triptych'] .in-room-hero__featured-panel .frame,
+    .in-room-hero__featured-print[data-arrangement='triptych'] .in-room-hero__featured-panel .mat,
+    .in-room-hero__featured-print[data-arrangement='triptych'] .in-room-hero__featured-panel .mat--edge,
+    .in-room-hero__featured-print[data-arrangement='triptych'] .in-room-hero__featured-panel .print--edge {
+      height: fit-content;
+      width: 100%;
+    }
+
+    .in-room-hero__featured-print[data-arrangement='diptych'] .in-room-hero__featured-panel .print--edge .media,
+    .in-room-hero__featured-print[data-arrangement='triptych'] .in-room-hero__featured-panel .print--edge .media {
+      height: fit-content;
+      width: 100% !important;
+    }
+
+    .in-room-hero__featured-print[data-arrangement='diptych'] .in-room-hero__featured-panel .media img,
+    .in-room-hero__featured-print[data-arrangement='triptych'] .in-room-hero__featured-panel .media img {
+      width: 100%;
+      transform: none !important;
+      top: 0;
+      left: 0;
+    }
+
     /* Coded frame (same structure as main-product) - match main-product frame styles */
     .in-room-hero__featured-print .frame {
       --frame-unit: 0.35cqw;
@@ -203,8 +235,9 @@
       height: 100%;
       min-width: 0;
       min-height: 0;
-      padding: var(--gm-frame-pad-y, var(--gm-frame-pad, calc(var(--frame-unit) * 8.9)))
-        var(--gm-frame-pad-x, var(--gm-frame-pad, calc(var(--frame-unit) * 8.9)));
+      /* padding: var(--gm-frame-pad-y, var(--gm-frame-pad, calc(var(--frame-unit) * 8.9)))
+        var(--gm-frame-pad-x, var(--gm-frame-pad, calc(var(--frame-unit) * 8.9))); */
+        padding: var(--gm-frame-pad-x, var(--gm-frame-pad, calc(var(--frame-unit) * 8.9)));
       background-color: #eff4f7;
       background-position: center;
       background-repeat: no-repeat;
@@ -215,8 +248,9 @@
     .in-room-hero__featured-print .mat {
       width: 100%;
       height: 100%;
-      padding: var(--gm-mat-pad-y, var(--gm-mat-pad, calc(var(--frame-unit) * 8.6)))
-        var(--gm-mat-pad-x, var(--gm-mat-pad, calc(var(--frame-unit) * 8.6)));
+      /* padding: var(--gm-mat-pad-y, var(--gm-mat-pad, calc(var(--frame-unit) * 8.6)))
+        var(--gm-mat-pad-x, var(--gm-mat-pad, calc(var(--frame-unit) * 8.6))); */
+        padding: var(--gm-mat-pad-x, var(--gm-mat-pad, calc(var(--frame-unit) * 8.6)));
       background: #f7f6fd;
       box-shadow: inset calc(var(--frame-unit) * 0.36) calc(var(--frame-unit) * 0.36) calc(var(--frame-unit) * 1.8) #aaa;
     }
@@ -238,14 +272,19 @@
       border-bottom: calc(var(--frame-unit) * 0.36) solid #ddd;
       border-right: calc(var(--frame-unit) * 0.36) solid #ddd;
       position: relative;
-      padding: var(--gm-print-border-pad-y, var(--gm-print-border-pad, calc(var(--frame-unit) * 10)))
-        var(--gm-print-border-pad-x, var(--gm-print-border-pad, calc(var(--frame-unit) * 10)));
+      /* padding: var(--gm-print-border-pad-y, var(--gm-print-border-pad, calc(var(--frame-unit) * 10)))
+        var(--gm-print-border-pad-x, var(--gm-print-border-pad, calc(var(--frame-unit) * 10))); */
+      padding: var(--gm-print-border-pad-x, var(--gm-print-border-pad, calc(var(--frame-unit) * 10)));
     }
 
     .in-room-hero__featured-print .print--edge .media {
       width: 100%;
       height: 100%;
       padding-bottom: 0;
+      position: relative;
+    }
+
+    .in-room-hero__featured-print .print--edge .media img {
       position: relative;
     }
 
@@ -412,6 +451,10 @@
       border: 3px solid #d3d3d37d;
     }
 
+    .in-room-hero--vertical .in-room-hero__floater-image {
+      aspect-ratio: 3 / 4;
+    }
+
     .in-room-hero__floater-image img {
       width: 100%;
       height: 100%;
@@ -431,6 +474,7 @@
       margin-bottom: 4px;
       line-height: 1.2;
       letter-spacing: 0;
+      text-transform: capitalize;
       color: #333;
     }
 
