@@ -1536,7 +1536,7 @@ class VariantSelects extends HTMLElement {
     const antiGlareTitle = this.querySelector(".anti-glare-title");
     const antiGlareDescription = this.querySelector(".anti-glare-description");
     const noFrameInput = this.querySelector(".noframe-input");
-    const sizeOptions = this.querySelectorAll(".input-label-wrap.print-size");
+    const sizeOptions = this.querySelectorAll("#product-select-print-size .input-label-wrap.option-input");
     const frameOptions = this.querySelectorAll(".input-label-wrap.frame-style");
     const colorOptions = this.querySelectorAll(".color-swatch");
     const editionPrint = this.querySelector(".selection-footer .edition-note");
@@ -1727,9 +1727,25 @@ class VariantSelects extends HTMLElement {
       } else {
         onlyPA.classList.remove("show");
       }
+      const collectorRow = Array.from(sizeOptions).find((o) => o.dataset.valueHandle === "Collector");
+      if (collectorRow?.querySelector("input:checked")) {
+        sizeOptions.forEach((option) => {
+          console.log(`option.dataset.valueHandle >>> `, option );
+          if (option.dataset.valueHandle === "Oversized") {
+            option.querySelector("input").click();
+          }
+        });
+      }
       sizeOptions.forEach((option) => {
         var input = option.querySelector("input");
-        if (option.dataset.valueHandle == "Mini") {
+        if (option.dataset.valueHandle == "Collector") {
+          option.style.display = "none";
+          if (input && input.checked) {
+            input.checked = false;
+            input.classList.add("disabled");
+          }
+          input.parentElement.classList.add("disabled");
+        } else if (option.dataset.valueHandle == "Mini") {
           option.style.display = "none";
           if (input && input.checked) {
             input.checked = false;
@@ -1782,6 +1798,17 @@ class VariantSelects extends HTMLElement {
 
       //antiGlareInput.removeAttribute('disabled');
       if (onlyPA) onlyPA.classList.remove("show");
+    } else if (this.currentVariant) {
+      sizeOptions.forEach((option) => {
+        if (option.dataset.valueHandle !== "Collector") return;
+        const miniFrame = isMiniFrameStyle(this.currentVariant.option1);
+        option.style.display = miniFrame ? "none" : "";
+        const input = option.querySelector("input");
+        if (!miniFrame && input && this.currentVariant.available) {
+          input.classList.remove("disabled");
+          input.parentElement.classList.remove("disabled");
+        }
+      });
     }
 
     // Reset on each variant change. It will update below if applicable
