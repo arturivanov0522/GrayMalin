@@ -539,8 +539,45 @@
                   {% endif %}
                 {%- endif -%}
 
+                {% liquid
+                  assign calculated_price = base_price_cents | default: first_variant.price
+                  
+                  if settings.enable_pdp_ui_price_slash
+                    if discount_meta != blank
+                      if discount_percentage == 'true'
+                        assign discount_price = base_price_cents | times: discount_value
+                        assign calculated_price = base_price_cents | minus: discount_price
+                      else
+                        assign calculated_price = base_price_cents | minus: discount_value
+                      endif
+                    else
+                      if anti_glare_variant and product.selected_variant.option1 == 'Premium Archival' and product.selected_variant.option2 contains 'Anti-Glare'
+                        assign calculated_price = anti_glare_variant.price
+                      endif
+                    endif
+                  else
+                    if discount_meta != blank
+                      if discount_percentage == 'true'
+                        assign discount_price = first_variant.price | times: discount_value
+                        assign calculated_price = first_variant.price | minus: discount_price
+                      else
+                        assign calculated_price = first_variant.price | minus: discount_value
+                      endif
+                    else
+                      assign calculated_price = first_variant.price
+                    endif
+                  endif
+
+                  if customer.b2b?
+                    assign final_price = product.selected_or_first_available_variant.price
+                  else
+                    assign final_price = calculated_price
+                  endif
+                %}
+
                 <span
                   class="cb-current-price"
+                  itemprop="offers" itemscope itemtype="http://schema.org/Offer"
                   {% if settings.enable_pdp_ui_price_slash and section_id != 'cart-drawer' %}
                     id="no-frame-discount-price"
                   {% endif %}
@@ -552,47 +589,11 @@
                     {% endif %}
                   {% endif %}
                 >
-                  {% if settings.enable_pdp_ui_price_slash %}
-                    {%- if discount_meta != blank -%}
-                      {% if discount_percentage == 'true' %}
-                        {% assign discount_price = base_price_cents | times: discount_value %}
-                        {% assign new_price = base_price_cents | minus: discount_price %}
-                      {% else %}
-                        {% assign new_price = base_price_cents | minus: discount_value %}
-                      {% endif %}
-                    {%- else -%}
-                      {% assign new_price = base_price_cents %}
-                      {% if anti_glare_variant
-                        and product.selected_variant.option1 == 'Premium Archival'
-                        and product.selected_variant.option2 contains 'Anti-Glare'
-                      %}
-                        {% assign new_price = anti_glare_variant.price %}
-                      {% endif %}
-                    {%- endif -%}
-
-                    {% if customer.b2b? %}
-                      {{ product.selected_or_first_available_variant.price | money }}
-                    {% else %}
-                      {{- new_price | money -}}
-                    {% endif %}
-                  {% else %}
-                    {%- if discount_meta != blank -%}
-                      {% if discount_percentage == 'true' %}
-                        {% assign discount_price = first_variant.price | times: discount_value %}
-                        {% assign new_price = first_variant.price | minus: discount_price %}
-                      {% else %}
-                        {% assign new_price = first_variant.price | minus: discount_value %}
-                      {% endif %}
-                    {% else %}
-                      {% assign new_price = first_variant.price %}
-                    {%- endif -%}
-
-                    {% if customer.b2b? %}
-                      {{ product.selected_or_first_available_variant.price | money }}
-                    {% else %}
-                      {{- new_price | money -}}
-                    {% endif %}
-                  {% endif %}
+                  <meta itemprop="priceCurrency" content="{{ cart.currency.iso_code }}">
+                  <meta itemprop="price" content="{{ final_price | divided_by: 100.00 }}">
+                  <link itemprop="availability" href="http://schema.org/{% if first_variant.available %}InStock{% else %}OutOfStock{% endif %}">
+                  
+                  {{- final_price | money -}}
                 </span>
 
               {% else %}
