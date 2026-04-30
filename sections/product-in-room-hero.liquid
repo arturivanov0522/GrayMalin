@@ -662,15 +662,21 @@
 
       if (floater) {
         floater.addEventListener('click', function () {
-          const variantPicker =
+          // Scroll to the top of the main product section instead of the variant picker
+          const scrollTarget =
+            document.querySelector('.product-section') ||
+            document.querySelector('.product') ||
             document.querySelector('.variant-picker__container') ||
             document.querySelector('variant-radios') ||
             document.querySelector('variant-selects');
-          if (variantPicker) {
+
+          if (scrollTarget) {
             const header = document.querySelector('.custom-header');
             const headerOffset = header ? header.offsetHeight : 0;
-            const elementPosition = variantPicker.getBoundingClientRect().top;
-            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+            // Add a little extra padding so it breathes below the header
+            const extraPadding = 20;
+            const elementPosition = scrollTarget.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.pageYOffset - headerOffset - extraPadding;
 
             window.scrollTo({
               top: offsetPosition,
