@@ -12424,7 +12424,20 @@ h1.slideshow__text .banner__text {
 }
 
 /* Print size ratios — print inches for aspect only; frame/mat/signature use fixed spec percents */
-[data-frame-size="size-mini"] .card__media:is(.main_product_card_media, .wall_table_preview) {
+
+.triptych [data-frame-size="size-mini"] .card__media:is(.main_product_card_media, .wall_table_preview) {
+  --gm-print-height-in: 12;
+  --gm-print-width-in: 17;
+  --gm-print-border-pct-w: 0;
+  --gm-print-border-pct-h: 0;
+  --gm-frame-pct-w: 5.57;
+  --gm-frame-pct-h: 4.84;
+  --gm-mat-pct-w: 3.57;
+  --gm-mat-pct-h: 4.84;
+}
+
+.diptych [data-frame-size="size-mini"] .card__media:is(.main_product_card_media, .wall_table_preview),
+.triptych [data-frame-size="size-mini"] .card__media:is(.main_product_card_media, .wall_table_preview) {
   --gm-print-height-in: 12;
   --gm-print-width-in: 17;
   --gm-print-border-pct-w: 0;
@@ -12434,6 +12447,7 @@ h1.slideshow__text .banner__text {
   --gm-mat-pct-w: 6.57;
   --gm-mat-pct-h: 4.84;
 }
+
 [data-frame-size="size-small"] .card__media:is(.main_product_card_media, .wall_table_preview) {
   --gm-print-height-in: 15.5;
   --gm-print-width-in: 21;
