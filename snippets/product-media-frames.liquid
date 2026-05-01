@@ -402,12 +402,18 @@
                               {% if arrangement == 'default' %}</a>{% endif %}
                             </div>
 
-                              <div class="print--signature" aria-hidden="true">
-                                <img src="{{ 'gray-malin-signature.svg' | asset_url }}" alt="" loading="lazy" width="140" height="45">
-                              </div>
                             <div class="print--signature" aria-hidden="true">
                               <img
-                                src="{{ 'gray-malin-signature.svg' | asset_url }}"
+                                src="{{ 'signature-v1.svg' | asset_url }}"
+                                alt=""
+                                loading="lazy"
+                                width="140"
+                                height="45"
+                              >
+                            </div>
+                            <div class="print--signature" aria-hidden="true">
+                              <img
+                                src="{{ 'signature-v1.svg' | asset_url }}"
                                 alt=""
                                 loading="lazy"
                                 width="140"
@@ -482,7 +488,7 @@
               if product.metafields.custom.inroom_images.value
                 assign inroom_metaobject = product.metafields.custom.inroom_images.value
               elsif inroom_is_vertical
-                assign inroom_metaobject = shop.metaobjects.product_inroom_images.default-vertical
+                assign inroom_metaobject = shop.metaobjects.product_inroom_images['default-vertical']
               else
                 assign inroom_metaobject = shop.metaobjects.product_inroom_images.default
               endif
@@ -567,7 +573,13 @@
                                 >
                               </div>
                               <div class="print--signature" aria-hidden="true">
-                                <img src="{{ 'gray-malin-signature.svg' | asset_url }}" alt="" loading="lazy" width="140" height="45">
+                                <img
+                                  src="{{ 'signature-v1.svg' | asset_url }}"
+                                  alt=""
+                                  loading="lazy"
+                                  width="140"
+                                  height="45"
+                                >
                               </div>
                             </div>
                           </div>

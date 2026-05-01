@@ -276,7 +276,7 @@
                         {% if is_framing %}
                           <div class="print--signature" aria-hidden="true">
                             <img
-                              src="{{ 'gray-malin-signature.svg' | asset_url }}"
+                              src="{{ 'signature-v1.svg' | asset_url }}"
                               alt=""
                               loading="lazy"
                               width="140"
@@ -322,12 +322,11 @@
                               width="{{ card_image.width }}"
                               height="{{ card_image.height }}"
                             >
-
                           </div>
                           {% if is_framing %}
                             <div class="print--signature" aria-hidden="true">
                               <img
-                                src="{{ 'gray-malin-signature.svg' | asset_url }}"
+                                src="{{ 'signature-v1.svg' | asset_url }}"
                                 alt=""
                                 loading="lazy"
                                 width="140"
@@ -376,17 +375,17 @@
                               height="{{ card_image.height }}"
                             >
                           </div>
-                            {% if is_framing %}
-                              <div class="print--signature" aria-hidden="true">
-                                <img
-                                  src="{{ 'gray-malin-signature.svg' | asset_url }}"
-                                  alt=""
-                                  loading="lazy"
-                                  width="140"
-                                  height="45"
-                                >
-                              </div>
-                            {% endif %}
+                          {% if is_framing %}
+                            <div class="print--signature" aria-hidden="true">
+                              <img
+                                src="{{ 'signature-v1.svg' | asset_url }}"
+                                alt=""
+                                loading="lazy"
+                                width="140"
+                                height="45"
+                              >
+                            </div>
+                          {% endif %}
                         </div>
                       </div>
                     </div>
