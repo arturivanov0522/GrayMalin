@@ -12435,6 +12435,16 @@ h1.slideshow__text .banner__text {
   --gm-mat-pct-w: 3.57;
   --gm-mat-pct-h: 4.84;
 }
+[data-frame-size="size-mini"].card__media:is(.main_product_card_media, .wall_table_preview) {
+  --gm-print-height-in: 12;
+  --gm-print-width-in: 17;
+  --gm-print-border-pct-w: 0;
+  --gm-print-border-pct-h: 0;
+  --gm-frame-pct-w: 6.57;
+  --gm-frame-pct-h: 4.84;
+  --gm-mat-pct-w: 5.57;
+  --gm-mat-pct-h: 4.84;
+}
 
 .diptych [data-frame-size="size-mini"] .card__media:is(.main_product_card_media, .wall_table_preview),
 .triptych [data-frame-size="size-mini"] .card__media:is(.main_product_card_media, .wall_table_preview) {
@@ -12449,6 +12459,16 @@ h1.slideshow__text .banner__text {
 }
 
 [data-frame-size="size-small"] .card__media:is(.main_product_card_media, .wall_table_preview) {
+  --gm-print-height-in: 15.5;
+  --gm-print-width-in: 21;
+  --gm-print-border-pct-w: 2.38;
+  --gm-print-border-pct-h: 3.23;
+  --gm-frame-pct-w: 3.57;
+  --gm-frame-pct-h: 4.84;
+  --gm-mat-pct-w: 3.57;
+  --gm-mat-pct-h: 4.84;
+}
+[data-frame-size="size-small"].card__media:is(.main_product_card_media, .wall_table_preview) {
   --gm-print-height-in: 15.5;
   --gm-print-width-in: 21;
   --gm-print-border-pct-w: 2.38;
@@ -12921,10 +12941,10 @@ media-gallery .hidden {
 .cb-product-card .card__media .mini-size-compare .mini-image .size-compare-frame {
   transform: none !important;
   width: 32.9% !important;
-  height: auto !important;
+  height: fit-content !important;
   left: 3% !important;
   position: absolute;
-  top: 34.2%;
+  top: 35%;
   aspect-ratio: 1.43;
   object-fit: cover;
 }
@@ -12937,8 +12957,8 @@ media-gallery .hidden {
 }
 
 .cb-product-card .card__media .mini-size-compare .size-compare-frame img {
-  width: 84% !important;
-  height: 80% !important;
+  width: 100% !important;
+  height: 100% !important;
   transform: none !important;
   object-fit: cover;
 }
@@ -12946,7 +12966,7 @@ media-gallery .hidden {
 .cb-product-card .card__media .mini-size-compare.vertical .mini-image .size-compare-frame {
   transform: none !important;
   width: 23% !important;
-  height: auto !important;
+  height: fit-content !important;
   left: 12.5% !important;
   position: absolute;
   top: 25.8%;
@@ -12957,8 +12977,8 @@ media-gallery .hidden {
 .cb-product-card .card__media .mini-size-compare .small-image .size-compare-frame {
   transform: none !important;
   width: 47.9% !important;
-  height: auto !important;
-  left: 44% !important;
+  height: fit-content !important;
+  left: 45% !important;
   top: 25.5%;
   position: absolute;
   aspect-ratio: 1.35;
@@ -12974,8 +12994,8 @@ media-gallery .hidden {
 }
 
 .cb-product-card .card__media .mini-size-compare.vertical .size-compare-frame img {
-  width: 79% !important;
-  height: 85% !important;
+  width: 100% !important;
+  height: 100% !important;
 }
 
 .cb-product-card .card__media .mini-size-compare .mini-image_2 .size-compare-frame {
@@ -12984,23 +13004,23 @@ media-gallery .hidden {
 }
 
 .cb-product-card .card__media .mini-size-compare .mini-image_2 .size-compare-frame img {
-  width: 79% !important;
-  height: 85% !important;
+  width: 100% !important;
+  height: 100% !important;
 }
 
 .cb-product-card .card__media .mini-size-compare .mini-image_3 .size-compare-frame img {
-  width: 79% !important;
-  height: 85% !important;
+  width: 100% !important;
+  height: 100% !important;
 }
 
 .cb-product-card .card__media .mini-size-compare .small-image_2 .size-compare-frame img {
-  width: 79% !important;
-  height: 85% !important;
+  width: 100% !important;
+  height: 100% !important;
 }
 
 .cb-product-card .card__media .mini-size-compare .small-image_3 .size-compare-frame img {
-  width: 79% !important;
-  height: 85% !important;
+  width: 100% !important;
+  height: 100% !important;
 }
 
 .cb-product-card .card__media .mini-size-compare .mini-image_2 .image_1 {
@@ -13026,7 +13046,8 @@ media-gallery .hidden {
 
 .cb-product-card .card__media .mini-size-compare .mini-image_3 .size-compare-frame {
   width: 10.1% !important;
-  aspect-ratio: 0.48;
+  aspect-ratio: 0.7;
+  top: 43%;
 }
 
 .cb-product-card .card__media .mini-size-compare .mini-image_3 .image_1 {
@@ -13042,8 +13063,9 @@ media-gallery .hidden {
 }
 
 .cb-product-card .card__media .mini-size-compare .small-image_3 .size-compare-frame {
-  width: 15.4% !important;
-  aspect-ratio: 0.48;
+  width: 16.4% !important;
+  aspect-ratio: 0.7;
+  top: 35.5%;
 }
 
 .cb-product-card .card__media .mini-size-compare .small-image_3 .image_2 {
