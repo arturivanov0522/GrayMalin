@@ -2627,15 +2627,16 @@ class VariantSelects extends HTMLElement {
         const price = document.getElementById(`price-${this.dataset.section}`);
         if (price) price.classList.remove("hidden");
 
-        const priceVal = html.querySelector(".product-form__submit .cb-current-price")?.innerHTML;
-        // console.log('cdebug priceval', priceVal);
+        const priceValHtml = html.querySelector(".product-form__submit .cb-current-price")?.innerHTML;
+        const priceValText = html.querySelector(".product-form__submit .cb-current-price")?.innerText;
+        // console.log('cdebug priceval', priceValHtml);
         const priceValDestination = document
           .querySelector(`[data-section="${this.dataset.section}"]`)
           .querySelector(".cb-current-price");
-        if (priceVal && priceValDestination) priceValDestination.innerHTML = priceVal;
+        if (priceValHtml && priceValDestination) priceValDestination.innerHTML = priceValHtml;
         // Updates wholesale price line item property
-        if (priceVal && document.getElementById("wholesale_price"))
-          document.getElementById("wholesale_price").value = priceVal;
+        if (priceValText && document.getElementById("wholesale_price"))
+          document.getElementById("wholesale_price").value = priceValText.trim();
 
         const designTipDestination = document.getElementById(`design-tip-${this.dataset.section}`);
         const designTipSource = html.getElementById(
