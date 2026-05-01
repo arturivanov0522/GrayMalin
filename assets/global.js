@@ -1551,6 +1551,13 @@ class VariantSelects extends HTMLElement {
     this.setSelectedOptions();
     this.setSelectedVariant();
 
+    const collectorRow = Array.from(sizeOptions).find((o) => o.dataset.valueHandle === "Collector");
+
+    const isSelectedCollector = collectorRow?.querySelector("input:checked") ? true : false;
+    
+    var isHiddenCollector = false;
+
+
     console.log(`this.currentVariant >>> `, this.currentVariant);
 
     // Update Anti-Glare helper copy based on selected frame style
@@ -1727,15 +1734,7 @@ class VariantSelects extends HTMLElement {
       } else {
         onlyPA.classList.remove("show");
       }
-      const collectorRow = Array.from(sizeOptions).find((o) => o.dataset.valueHandle === "Collector");
-      if (collectorRow?.querySelector("input:checked")) {
-        sizeOptions.forEach((option) => {
-          console.log(`option.dataset.valueHandle >>> `, option );
-          if (option.dataset.valueHandle === "Oversized") {
-            option.querySelector("input").click();
-          }
-        });
-      }
+      
       sizeOptions.forEach((option) => {
         var input = option.querySelector("input");
         if (option.dataset.valueHandle == "Collector") {
@@ -1745,6 +1744,8 @@ class VariantSelects extends HTMLElement {
             input.classList.add("disabled");
           }
           input.parentElement.classList.add("disabled");
+
+          isHiddenCollector = true;
         } else if (option.dataset.valueHandle == "Mini") {
           option.style.display = "none";
           if (input && input.checked) {
@@ -1808,6 +1809,8 @@ class VariantSelects extends HTMLElement {
           input.classList.remove("disabled");
           input.parentElement.classList.remove("disabled");
         }
+        
+        isHiddenCollector = false;
       });
     }
 
@@ -1936,6 +1939,16 @@ class VariantSelects extends HTMLElement {
 
     if (wasNoFrame && this.currentVariant?.option1 !== "No Frame") {
       whiteFrameOption.click();
+    }
+
+    
+    if (isSelectedCollector && isHiddenCollector) {
+      sizeOptions.forEach((option) => {
+        if (option.dataset.valueHandle === "Oversized") {
+          console.log(`option.dataset.valueHandle >>> `, option );
+          option.querySelector("input").click();
+        }
+      });
     }
 
     window.oldFrameStyle = frameStyle;
