@@ -48,7 +48,7 @@
   <script type="application/json" data-product-metafields>
     {
       "custom": {
-        "hide_mini_variants_from_d2c": false
+        "hide_mini_variants_from_d2c": {{ shop.metafields.custom.d2c_hide_minis | json }}
       }
     }
   </script>
@@ -1629,7 +1629,7 @@
               "price" : {{ variant.price | divided_by: 100.00 | json }},
               "priceCurrency" : {{ cart.currency.iso_code | json }},
               "url" : {{ request.origin | append: variant.url | json }},
-              "priceValidUntil": {{ 'now' | date: "%s" | plus: 31536000 | date: "%Y-%m-%d" }}
+              "priceValidUntil": "{{ 'now' | date: "%s" | plus: 31536000 | date: "%Y-%m-%d" }}"
             }{% unless forloop.last %},{% endunless %}
           {%- endfor -%}
         ]
