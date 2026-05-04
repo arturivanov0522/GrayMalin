@@ -18,6 +18,11 @@ function isMiniFrameStyle(option1) {
   return o === "mini frame" || o === "mini";
 }
 
+function isMiniSizeHandle(handle) {
+  if (!handle) return false;
+  return String(handle).trim().toLowerCase() === "mini";
+}
+
 function getFocusableElements(container) {
   return Array.from(
     container.querySelectorAll(
@@ -1038,8 +1043,9 @@ class VariantSelects extends HTMLElement {
     const sizeOptions = this.querySelectorAll("#product-select-print-size .input-label-wrap.option-input");
 
     const selectSizeByHandle = (handle) => {
-      const option = this.querySelector(
-        `#product-select-print-size .input-label-wrap.option-input[data-value-handle="${handle}"]`,
+      const normalizedHandle = String(handle || "").trim().toLowerCase();
+      const option = Array.from(sizeOptions).find(
+        (opt) => String(opt.dataset.valueHandle || "").trim().toLowerCase() === normalizedHandle,
       );
       if (!option) return;
 
@@ -1126,11 +1132,11 @@ class VariantSelects extends HTMLElement {
     sizeOptions.forEach((option) => {
       const handle = option.dataset.valueHandle;
       if (showOnlyMiniSize) {
-        option.style.display = handle === "Mini" ? "flex" : "none";
+        option.style.display = isMiniSizeHandle(handle) ? "flex" : "none";
         return;
       }
 
-      if (hideMiniSize && handle === "Mini") {
+      if (hideMiniSize && isMiniSizeHandle(handle)) {
         option.style.display = "none";
         return;
       }
@@ -1151,7 +1157,7 @@ class VariantSelects extends HTMLElement {
     });
 
     // If current checked size is Mini but it's not allowed for this frame style, move to Small.
-    if (currentCheckedSize === "Mini" && hideMiniSize) {
+    if (isMiniSizeHandle(currentCheckedSize) && hideMiniSize) {
       const smallOption = Array.from(sizeOptions).find((opt) => opt.dataset.valueHandle === "Small");
       const smallInput = smallOption?.querySelector('input[type="radio"]');
 
@@ -1597,7 +1603,6 @@ class VariantSelects extends HTMLElement {
     const currentVariantName = this.currentVariant ? this.currentVariant.option1 : this.options ? this.options[0] : null;
 
     if (currentVariantName) {
-      // this.updateSizeOptions(currentVariantName);
       // this.setSelectedOptions();
       this.setSelectedVariant();
 
@@ -1720,6 +1725,41 @@ class VariantSelects extends HTMLElement {
       noFrameWrap.style.display = "";
     }
 
+    // Keep mini print size visible only for mini frame style.
+    // For all non-mini frame styles (including No Frame), hide mini and move selection to Small if needed.
+    const isMiniFrameSelected = !!frameStyle && isMiniFrameStyle(frameStyle);
+    let hadCheckedMiniSize = false;
+    sizeOptions.forEach((option) => {
+      const input = option.querySelector("input");
+      const isMiniSize = isMiniSizeHandle(option.dataset.valueHandle);
+
+      if (isMiniFrameSelected) {
+        option.style.display = isMiniSize ? "flex" : "none";
+        if (isMiniSize && input) {
+          input.classList.remove("disabled");
+          input.parentElement?.classList.remove("disabled");
+        }
+        return;
+      }
+
+      if (isMiniSize) {
+        option.style.display = "none";
+        if (input?.checked) hadCheckedMiniSize = true;
+        if (input) {
+          input.checked = false;
+          input.classList.add("disabled");
+          input.parentElement?.classList.add("disabled");
+        }
+      }
+    });
+
+    if (!isMiniFrameSelected && hadCheckedMiniSize) {
+      const smallOption = Array.from(sizeOptions).find(
+        (option) => String(option.dataset.valueHandle || "").trim().toLowerCase() === "small",
+      );
+      smallOption?.querySelector("input")?.click();
+    }
+
     this.currentVariant && this.setSizeAndColorOptions(antiGlareInput, colorOptions, sizeOptions, onlyPA, previousValue);
 
     // End: Manage the Edition Type in the size select dropdown
@@ -1746,7 +1786,7 @@ class VariantSelects extends HTMLElement {
           input.parentElement.classList.add("disabled");
 
           isHiddenCollector = true;
-        } else if (option.dataset.valueHandle == "Mini") {
+        } else if (isMiniSizeHandle(option.dataset.valueHandle)) {
           option.style.display = "none";
           if (input && input.checked) {
             input.checked = false;
@@ -1775,7 +1815,7 @@ class VariantSelects extends HTMLElement {
       });
       sizeOptions.forEach((option) => {
         var input = option.querySelector("input");
-        if (option.dataset.valueHandle == "Mini") {
+        if (isMiniSizeHandle(option.dataset.valueHandle)) {
           option.style.display = "none";
           if (input && input.checked) {
             input.checked = false;
@@ -1960,15 +2000,12 @@ class VariantSelects extends HTMLElement {
     const wasMiniFrameContext = isMiniFrameStyle(previousValue);
 
     if (isMiniFrame) {
-      const optionVal = "Mini";
-      const option = this.querySelector(
-        `#product-select-print-size .input-label-wrap.option-input[data-value-handle="${optionVal}"]`,
-      );
-      if (option) option.click();
+      const option = Array.from(sizeOptions).find((opt) => isMiniSizeHandle(opt.dataset.valueHandle));
+
+      if (option) option.querySelector("input").click();
     } else if (wasMiniFrameContext) {
-      const optionVal = "Small";
-      const option = this.querySelector(
-        `#product-select-print-size .input-label-wrap.option-input[data-value-handle="${optionVal}"]`,
+      const option = Array.from(sizeOptions).find(
+        (opt) => String(opt.dataset.valueHandle || "").trim().toLowerCase() === "small",
       );
       if (option) option.click();
     }
