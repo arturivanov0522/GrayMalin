@@ -458,8 +458,23 @@
                       {% for image in product.images limit: limit %}
                         {%- if image.alt contains '(hidden)' -%}{%- continue -%}{%- endif -%}
                         {% assign main_image = image %}
-                        <div class="size-compare-frame image_{{ forloop.index }}">
-                          <img src="{{ main_image | image_url : width: 400 }}">
+                        <div
+                          class="size-compare-frame image_{{ forloop.index }} card__media main_product_card_media"
+                          data-frame-size="size-mini"
+                        >
+                          <div class="frame frame-style--pa frame-color--white">
+                            <div class="mat">
+                              <div class="mat--edge">
+                                <div class="print--edge">
+                                  <img
+                                    src="{{ main_image | image_url: width: 400 }}"
+                                    width="{{ main_image.width }}"
+                                    height="{{ main_image.height }}"
+                                  >
+                                </div>
+                              </div>
+                            </div>
+                          </div>
                         </div>
                       {% endfor %}
                     </div>
@@ -467,8 +482,23 @@
                       {% for image in product.images limit: limit %}
                         {%- if image.alt contains '(hidden)' -%}{%- continue -%}{%- endif -%}
                         {% assign main_image = image %}
-                        <div class="size-compare-frame image_{{ forloop.index }}">
-                          <img src="{{ main_image | image_url : width: 400 }}">
+                        <div
+                          class="size-compare-frame image_{{ forloop.index }} card__media main_product_card_media"
+                          data-frame-size="size-small"
+                        >
+                          <div class="frame frame-style--pa frame-color--white">
+                            <div class="mat">
+                              <div class="mat--edge">
+                                <div class="print--edge">
+                                  <img
+                                    src="{{ main_image | image_url: width: 400 }}"
+                                    width="{{ main_image.width }}"
+                                    height="{{ main_image.height }}"
+                                  >
+                                </div>
+                              </div>
+                            </div>
+                          </div>
                         </div>
                       {% endfor %}
                     </div>
@@ -926,8 +956,23 @@
                           {% for image in product.images limit: limit %}
                             {%- if image.alt contains '(hidden)' -%}{%- continue -%}{%- endif -%}
                             {% assign main_image = image %}
-                            <div class="size-compare-frame image_{{ forloop.index }}">
-                              <img src="{{ main_image | image_url : width: 400 }}">
+                            <div
+                              class="size-compare-frame image_{{ forloop.index }} card__media main_product_card_media"
+                              data-frame-size="size-mini"
+                            >
+                              <div class="frame frame-style--pa frame-color--white">
+                                <div class="mat">
+                                  <div class="mat--edge">
+                                    <div class="print--edge">
+                                      <img
+                                        src="{{ main_image | image_url: width: 400 }}"
+                                        width="{{ main_image.width }}"
+                                        height="{{ main_image.height }}"
+                                      >
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
                             </div>
                           {% endfor %}
                         </div>
@@ -936,8 +981,23 @@
                           {% for image in product.images limit: limit %}
                             {%- if image.alt contains '(hidden)' -%}{%- continue -%}{%- endif -%}
                             {% assign main_image = image %}
-                            <div class="size-compare-frame image_{{ forloop.index }}">
-                              <img src="{{ main_image | image_url : width: 400 }}">
+                            <div
+                              class="size-compare-frame image_{{ forloop.index }} card__media main_product_card_media"
+                              data-frame-size="size-small"
+                            >
+                              <div class="frame frame-style--pa frame-color--white">
+                                <div class="mat">
+                                  <div class="mat--edge">
+                                    <div class="print--edge">
+                                      <img
+                                        src="{{ main_image | image_url: width: 400 }}"
+                                        width="{{ main_image.width }}"
+                                        height="{{ main_image.height }}"
+                                      >
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
                             </div>
                           {% endfor %}
                         </div>
