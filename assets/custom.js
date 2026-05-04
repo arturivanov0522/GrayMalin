@@ -458,10 +458,11 @@
       }
 
       $(".pswp-gallery").on("afterChange", function (event, slick, currentSlide) {
-        if (currentSlide != 0) {
-          $("#zoom-button").addClass("disable");
-        } else {
+        var $slide = $(slick.$slides[currentSlide]);
+        if ($slide.find(".zoom-wrap-anchor").length) {
           $("#zoom-button").removeClass("disable");
+        } else {
+          $("#zoom-button").addClass("disable");
         }
       });
     }
@@ -505,10 +506,11 @@
       }
 
       $(".custom-cart-gallery").on("afterChange", function (event, slick, currentSlide) {
-        if (currentSlide != 0) {
-          $("#zoom-button").addClass("disable");
-        } else {
+        var $slide = $(slick.$slides[currentSlide]);
+        if ($slide.find(".zoom-wrap-anchor").length) {
           $("#zoom-button").removeClass("disable");
+        } else {
+          $("#zoom-button").addClass("disable");
         }
       });
     }
