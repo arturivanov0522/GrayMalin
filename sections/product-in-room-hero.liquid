@@ -464,6 +464,21 @@
       --in-room-preview-double-width: 30%;
     }
 
+    @media screen and (max-width: 767px) {
+      .in-room-hero--vertical .in-room-hero__featured-print.size-x-large {
+        --in-room-preview-single-width: 34%;
+      }
+
+      .in-room-hero--vertical .in-room-hero__featured-print.size-oversized,
+      .in-room-hero--vertical .in-room-hero__featured-print.size-grand {
+        --in-room-preview-single-width: 37%;
+      }
+
+      .in-room-hero--vertical .in-room-hero__featured-print.size-collector {
+        --in-room-preview-single-width: 40%;
+      }
+    }
+
     .in-room-hero__floater-image {
       width: auto;
       height: 50px;
