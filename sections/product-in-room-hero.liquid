@@ -131,48 +131,70 @@
       transform: translateY(-2px);
     }
 
+    .in-room-hero__featured-print-container {
+      width: 48%;
+      height: 35%;
+      position: absolute;
+      top: 30%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .in-room-hero__featured-print-container:has(.in-room-hero__featured-print.size-oversized),
+    .in-room-hero__featured-print-container:has(.in-room-hero__featured-print.size-x-large),
+    .in-room-hero__featured-print-container:has(.in-room-hero__featured-print.size-collector) {
+      height: 40%;
+      top: 35%;
+    }
+
     .in-room-hero__featured-print {
       position: absolute;
-      bottom: 29%;
-      left: 50%;
-      transform: translateX(-50%);
+      bottom: auto !important;
+      left: auto;
+      top: auto;
+      transform: none;
       z-index: 2;
       display: flex;
       justify-content: center;
       align-items: center;
-      /* One source of truth: --in-room-featured-print-width-* set per .size-* class */
-      width: var(--in-room-featured-print-width-desktop, 24%);
+      /* Match main preview card__inner percentage logic */
+      --in-room-preview-panels: 1;
+      --in-room-preview-single-width: 25%;
+      width: calc(var(--in-room-preview-single-width) * var(--in-room-preview-panels));
       aspect-ratio: var(--in-room-featured-art-aspect, 4 / 3);
       container-type: inline-size;
     }
 
     .in-room-hero--vertical .in-room-hero__featured-print {
       --in-room-featured-art-aspect: 1.4;
-      width: calc(var(--in-room-featured-print-width-desktop, 24%) * 0.82);
     }
 
     /* Multi-panel arrangements (match framed layout behavior on PDP) */
     .in-room-hero .in-room-hero__featured-print[data-arrangement='diptych'] {
       --in-room-featured-art-aspect: auto;
-      width: calc(var(--in-room-featured-print-width-desktop, 24%) * 1.5);
+      --in-room-preview-panels: 2;
     }
 
     .in-room-hero__featured-print.size-min,
     .in-room-hero__featured-print.size-small,
     .in-room-hero__featured-print.size-medium,
     .in-room-hero__featured-print.size-large {
-      bottom: 52%;
+      bottom: 0;
     }
 
     .in-room-hero__featured-print.size-collector,
     .in-room-hero__featured-print.size-oversized,
     .in-room-hero__featured-print.size-x-large {
-      bottom: 46%;
+      bottom: 0;
     }
 
     .in-room-hero .in-room-hero__featured-print[data-arrangement='triptych'] {
       --in-room-featured-art-aspect: 9 / 4;
-      width: calc(var(--in-room-featured-print-width-desktop, 24%) * 2);
+      --in-room-preview-panels: 3;
     }
 
     .in-room-hero__featured-panels {
@@ -188,7 +210,6 @@
       min-width: 0;
       min-height: 0;
       display: flex;
-      padding: 5px;
     }
 
     .in-room-hero__featured-panel .frame {
@@ -372,75 +393,64 @@
       background-image: url("{{ 'frame-natural.jpg' | asset_url }}");
     }
 
-    /* Print-size tiers: only custom properties — outer width is always var(--in-room-featured-print-width-desktop) */
+    /* Horizontal single width percentages (same as main preview card__inner) */
     .in-room-hero__featured-print.size-mini {
-      --in-room-featured-print-width-desktop: 6%;
-      --in-room-featured-print-width-mobile: 30%;
+      --in-room-preview-single-width: 20%;
     }
 
     .in-room-hero__featured-print.size-small {
-      --in-room-featured-print-width-desktop: 10%;
-      --in-room-featured-print-width-mobile: 20%;
+      --in-room-preview-single-width: 25%;
     }
 
     .in-room-hero__featured-print.size-medium {
-      --in-room-featured-print-width-desktop: 13%;
-      --in-room-featured-print-width-mobile: 28%;
+      --in-room-preview-single-width: 30%;
     }
 
     .in-room-hero__featured-print.size-large {
-      --in-room-featured-print-width-desktop: 16%;
-      --in-room-featured-print-width-mobile: 35%;
+      --in-room-preview-single-width: 35%;
     }
 
     .in-room-hero__featured-print.size-x-large {
-      --in-room-featured-print-width-desktop: 21%;
-      --in-room-featured-print-width-mobile: 50%;
+      --in-room-preview-single-width: 40%;
     }
 
-    .in-room-hero__featured-print.size-oversized {
-      --in-room-featured-print-width-desktop: 23%;
-      --in-room-featured-print-width-mobile: 52%;
+    .in-room-hero__featured-print.size-oversized,
+    .in-room-hero__featured-print.size-grand {
+      --in-room-preview-single-width: 45%;
     }
 
     .in-room-hero__featured-print.size-collector {
-      --in-room-featured-print-width-desktop: 25%;
-      --in-room-featured-print-width-mobile: 60%;
+      --in-room-preview-single-width: 48%;
     }
 
+    /* Vertical single width percentages (same as main preview card__inner) */
     .in-room-hero--vertical .in-room-hero__featured-print.size-mini {
-      --in-room-featured-print-width-desktop: 8%;
-      --in-room-featured-print-width-mobile: 30%;
+      --in-room-preview-single-width: 17%;
     }
 
     .in-room-hero--vertical .in-room-hero__featured-print.size-small {
-      --in-room-featured-print-width-desktop: 9%;
-      --in-room-featured-print-width-mobile: 36%;
+      --in-room-preview-single-width: 19%;
     }
 
     .in-room-hero--vertical .in-room-hero__featured-print.size-medium {
-      --in-room-featured-print-width-desktop: 12%;
-      --in-room-featured-print-width-mobile: 42%;
+      --in-room-preview-single-width: 21%;
     }
 
     .in-room-hero--vertical .in-room-hero__featured-print.size-large {
-      --in-room-featured-print-width-desktop: 13%;
-      --in-room-featured-print-width-mobile: 48%;
+      --in-room-preview-single-width: 23%;
     }
 
     .in-room-hero--vertical .in-room-hero__featured-print.size-x-large {
-      --in-room-featured-print-width-desktop: 14%;
-      --in-room-featured-print-width-mobile: 56%;
+      --in-room-preview-single-width: 25%;
     }
 
-    .in-room-hero--vertical .in-room-hero__featured-print.size-oversized {
-      --in-room-featured-print-width-desktop: 16%;
-      --in-room-featured-print-width-mobile: 64%;
+    .in-room-hero--vertical .in-room-hero__featured-print.size-oversized,
+    .in-room-hero--vertical .in-room-hero__featured-print.size-grand {
+      --in-room-preview-single-width: 27%;
     }
 
     .in-room-hero--vertical .in-room-hero__featured-print.size-collector {
-      --in-room-featured-print-width-desktop: 20%;
-      --in-room-featured-print-width-mobile: 78%;
+      --in-room-preview-single-width: 30%;
     }
 
     .in-room-hero__floater-image {
@@ -494,33 +504,17 @@
         max-width: 350px;
       }
 
-      .in-room-hero__featured-print {
-        width: var(--in-room-featured-print-width-mobile, 48%);
-      }
-
-      .in-room-hero  .in-room-hero__featured-print[data-arrangement='diptych'] {
-        width: calc(var(--in-room-featured-print-width-mobile, 48%) * .9);
-      }
-
-      .in-room-hero .in-room-hero__featured-print[data-arrangement='triptych'] {
-        width: calc(var(--in-room-featured-print-width-mobile, 48%) * 1.35);
-      }
-
-      .in-room-hero--vertical .in-room-hero__featured-print {
-        width: calc(var(--in-room-featured-print-width-mobile, 48%) * 0.82);
-      }
-
       .in-room-hero__featured-print.size-min,
       .in-room-hero__featured-print.size-small,
       .in-room-hero__featured-print.size-medium,
       .in-room-hero__featured-print.size-large {
-        bottom: 40%;
+        bottom: 0;
       }
 
       .in-room-hero__featured-print.size-collector,
       .in-room-hero__featured-print.size-oversized,
       .in-room-hero__featured-print.size-x-large {
-        bottom: 38%;
+        bottom: 0;
       }
 
       .in-room-hero .in-room-hero__featured-print[data-arrangement='triptych'].size-mini,
@@ -533,7 +527,7 @@
       .in-room-hero .in-room-hero__featured-print[data-arrangement='triptych'].size-oversized,
       .in-room-hero .in-room-hero__featured-print[data-arrangement='triptych'].size-x-large,
       .in-room-hero .in-room-hero__featured-print[data-arrangement='triptych'].size-collector {
-        bottom: 30%;
+        bottom: 0;
       }
     }
 
@@ -594,48 +588,50 @@
       {%- endfor -%}
     </div>
 
-    <div
-      class="in-room-hero__featured-print"
-      data-has-frame="true"
-      data-arrangement="{{ arrangement }}"
-      data-frame-size="size-large"
-    >
-      <div class="in-room-hero__featured-panels">
-        {%- assign rendered_panels = 0 -%}
-        {%- for image in product.images -%}
-          {%- if image.alt contains '(hidden)' -%}{%- continue -%}{%- endif -%}
-          {%- if rendered_panels >= inroom_panel_limit -%}{%- break -%}{%- endif -%}
-          {%- assign rendered_panels = rendered_panels | plus: 1 -%}
+    <div class="in-room-hero__featured-print-container">
+      <div
+        class="in-room-hero__featured-print"
+        data-has-frame="true"
+        data-arrangement="{{ arrangement }}"
+        data-frame-size="size-large"
+      >
+        <div class="in-room-hero__featured-panels">
+          {%- assign rendered_panels = 0 -%}
+          {%- for image in product.images -%}
+            {%- if image.alt contains '(hidden)' -%}{%- continue -%}{%- endif -%}
+            {%- if rendered_panels >= inroom_panel_limit -%}{%- break -%}{%- endif -%}
+            {%- assign rendered_panels = rendered_panels | plus: 1 -%}
 
-          <div class="in-room-hero__featured-panel">
-            <div class="frame frame-style--pa frame-color--white">
-              <div class="mat">
-                <div class="mat--edge">
-                  <div class="print--edge">
-                    <div class="media media--transparent media--hover-effect">
-                      {{
-                        image
-                        | image_url: width: 1200
-                        | image_tag: loading: 'eager', sizes: '(min-width: 768px) 40vw, 80vw'
-                      }}
-                    </div>
-                    {% if rendered_panels >= inroom_panel_limit %}
-                      <div class="print--signature" aria-hidden="true">
-                        <img
-                          src="{{ 'signature-v1.svg' | asset_url }}"
-                          alt=""
-                          loading="lazy"
-                          width="140"
-                          height="45"
-                        >
+            <div class="in-room-hero__featured-panel">
+              <div class="frame frame-style--pa frame-color--white">
+                <div class="mat">
+                  <div class="mat--edge">
+                    <div class="print--edge">
+                      <div class="media media--transparent media--hover-effect">
+                        {{
+                          image
+                          | image_url: width: 1200
+                          | image_tag: loading: 'eager', sizes: '(min-width: 768px) 40vw, 80vw'
+                        }}
                       </div>
-                    {% endif %}
+                      {% if rendered_panels >= inroom_panel_limit %}
+                        <div class="print--signature" aria-hidden="true">
+                          <img
+                            src="{{ 'signature-v1.svg' | asset_url }}"
+                            alt=""
+                            loading="lazy"
+                            width="140"
+                            height="45"
+                          >
+                        </div>
+                      {% endif %}
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
-        {%- endfor -%}
+          {%- endfor -%}
+        </div>
       </div>
     </div>
 
