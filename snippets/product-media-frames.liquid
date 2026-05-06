@@ -107,8 +107,8 @@
                 <div class="media media--transparent media--hover-effect">
                   <a
                     class="zoom-wrap-anchor clothing"
-                    data-pswp-width="3663"
-                    data-pswp-height="2948"
+                    data-pswp-width="{{ product.featured_image.width }}"
+                    data-pswp-height="{{ product.featured_image.height }}"
                     target="_blank"
                     href="{{ product.featured_image | image_url: width: product.featured_image.width  }}"
                     data-size="2048x2048"
@@ -150,8 +150,8 @@
                     <div class="media media--transparent">
                       <a
                         class="zoom-wrap-anchor clothing"
-                        data-pswp-width="3663"
-                        data-pswp-height="2948"
+                        data-pswp-width="{{ image.width }}"
+                        data-pswp-height="{{ image.height }}"
                         target="_blank"
                         href="{{ image | image_url: width: image.width  }}"
                         data-size="2048x2048"
@@ -195,8 +195,8 @@
                     <div class="media media--transparent media--hover-effect">
                       <a
                         class="zoom-wrap-anchor clothing"
-                        data-pswp-width="5000"
-                        data-pswp-height="4000"
+                        data-pswp-width="{{ image.width }}"
+                        data-pswp-height="{{ image.height }}"
                         target="_blank"
                         href="{{ image | image_url: width: image.width  }}"
                         data-size="2048x2048"
@@ -237,8 +237,8 @@
                   <div class="media media--transparent media--hover-effect">
                     <a
                       class="zoom-wrap-anchor clothing"
-                      data-pswp-width="1000"
-                      data-pswp-height="667"
+                      data-pswp-width="{{ image.width }}"
+                      data-pswp-height="{{ image.height }}"
                       target="_blank"
                       href="{{ image | image_url: width: image.width  }}"
                       data-size="2048x2048"
@@ -285,8 +285,8 @@
                   <div class="media media--transparent media--hover-effect">
                     <a
                       class="zoom-wrap-anchor clothing"
-                      data-pswp-width="3663"
-                      data-pswp-height="2948"
+                      data-pswp-width="{{ product.featured_image.width }}"
+                      data-pswp-height="{{ product.featured_image.height }}"
                       target="_blank"
                       href="{{ product.featured_image | image_url: width: product.featured_image.width  }}"
                       data-size="2048x2048"
@@ -327,8 +327,8 @@
                       <div class="media media--transparent">
                         <a
                           class="zoom-wrap-anchor clothing"
-                          data-pswp-width="3663"
-                          data-pswp-height="2948"
+                          data-pswp-width="{{ image.width }}"
+                          data-pswp-height="{{ image.height }}"
                           target="_blank"
                           href="{{ image | image_url: width: image.width  }}"
                           data-size="2048x2048"
@@ -1039,9 +1039,15 @@
                   data-inroom-mobile="{{ inroom_mobile_urls }}"
                 {% endif %}
                 {% if inroom_desktop_url_0 != blank or inroom_mobile_url_0 != blank %}
-                  style="{% if inroom_desktop_url_0 != blank %}--inroom-0: url('{{ inroom_desktop_url_0 }}');{% endif %}{% if inroom_desktop_url_1 != blank %} --inroom-1: url('{{ inroom_desktop_url_1 }}');{% endif %}{% if inroom_mobile_url_0 != blank %} --inroom-m-0: url('{{ inroom_mobile_url_0 }}');{% endif %}{% if inroom_mobile_url_1 != blank %} --inroom-m-1: url('{{ inroom_mobile_url_1 }}');{% endif %}"
+                  style=""
                 {% endif %}
               >
+                <style>
+                  media-gallery .slide-wall-preview {
+                    {% if inroom_desktop_url_0 != blank %}--inroom-0: url('{{ inroom_desktop_url_0 }}');{% endif %}{% if inroom_desktop_url_1 != blank %} --inroom-1: url('{{ inroom_desktop_url_1 }}');{% endif %}{% if inroom_mobile_url_0 != blank %} --inroom-m-0: url('{{ inroom_mobile_url_0 }}');{% endif %}{% if inroom_mobile_url_1 != blank %} --inroom-m-1: url('{{ inroom_mobile_url_1 }}');{% endif %}
+                  }
+                </style>
+                
                 <div class="wall-images">
                   <div class="card card--standard card--media">
                     <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">

@@ -656,28 +656,43 @@
       });
     }
 
-    if ($(".pswp-gallery")) {
-      //Product page main slider
-      var main_gallery = $(".pswp-gallery").slick({
+    var $pdpMain = $(".product__media-wrapper .pswp-gallery");
+    var $pdpThumbs = $(".product__media-wrapper .pswp-thumbnails");
+    var pdpThumbsNavSel = ".product__media-wrapper .pswp-thumbnails";
+    var pdpMainNavSel = ".product__media-wrapper .pswp-gallery";
+    if (!$pdpMain.length || !$pdpThumbs.length) {
+      $pdpMain = $(".pswp-gallery").first();
+      $pdpThumbs = $(".pswp-thumbnails").first();
+      pdpThumbsNavSel = ".pswp-thumbnails";
+      pdpMainNavSel = ".pswp-gallery";
+    }
+    if ($pdpMain.length && $pdpThumbs.length) {
+      var thumbVisibleCount = 7;
+      var shouldLoopPdp = $pdpThumbs.children().length > thumbVisibleCount;
+      //Product page main slider (linked to thumbnails via asNavFor; infinite must match thumbs or clones break sync)
+      var main_gallery = $pdpMain.slick({
         slidesToShow: 1,
         slidesToScroll: 1,
         arrows: true,
         fade: false,
         dots: true,
-        infinite: false,
+        infinite: shouldLoopPdp,
+        asNavFor: pdpThumbsNavSel,
       });
       window.oldFrameStyle = "";
-      //Product page main slider thumbnails
-      var thumbnail_gallery = $(".pswp-thumbnails").slick({
+      //Product page thumbnail strip: infinite loop; sync with main is handled by asNavFor + focusOnSelect (not manual index handlers)
+      var thumbnail_gallery = $pdpThumbs.slick({
         slidesToShow: 7,
         slidesToScroll: 1,
         dots: false,
         arrows: false,
         centerMode: true,
-        //infinite: false,
+        infinite: shouldLoopPdp,
         prevArrow: $(".custom-slider-nav.slider-button--prev"),
         nextArrow: $(".custom-slider-nav.slider-button--next"),
         focusOnSelect: true,
+        swipeToSlide: true,
+        asNavFor: pdpMainNavSel,
       });
 
       // When the PDP loads initially is the Mini option already selected?
@@ -704,14 +719,27 @@
           return keepFn(el);
         });
       });
+      var filteredSlideCount = main_gallery.slick("getSlick")?.slideCount || 0;
+      var shouldLoopFiltered = filteredSlideCount > thumbVisibleCount;
+      main_gallery.slick("slickSetOption", "infinite", shouldLoopFiltered, true);
+      thumbnail_gallery.slick("slickSetOption", "infinite", shouldLoopFiltered, true);
 
       $(".pdp-carousel-wrap").removeClass("loading");
 
       if (window.matchMedia("(max-width: 767px)").matches) {
-        $(".pswp-thumbnails").slick("unslick");
+        try {
+          $pdpMain.slick("slickSetOption", "asNavFor", "", true);
+        } catch (e) {
+          /* noop */
+        }
+        try {
+          $pdpThumbs.slick("unslick");
+        } catch (e) {
+          /* noop */
+        }
       }
 
-      $(".pswp-gallery").on("afterChange", function (event, slick, currentSlide) {
+      $pdpMain.on("afterChange", function (event, slick, currentSlide) {
         if (currentSlide != 0) {
           $("#zoom-button").addClass("disable");
         } else {
@@ -720,6 +748,8 @@
       });
     }
     if ($(".custom-cart-gallery")) {
+      var cartThumbVisibleCount = 7;
+      var shouldLoopCart = $(".custom-cart-thumbnails").children().length > cartThumbVisibleCount;
       //Product page main slider
       $(".custom-cart-gallery").slick({
         slidesToShow: 1,
@@ -728,7 +758,7 @@
         fade: false,
         asNavFor: ".custom-cart-thumbnails",
         dots: true,
-        infinite: false,
+        infinite: shouldLoopCart,
         responsive: [
           {
             breakpoint: 767,
@@ -748,14 +778,24 @@
         dots: false,
         arrows: false,
         centerMode: true,
-        //infinite: false,
+        infinite: shouldLoopCart,
         prevArrow: $(".custom-slider-nav.slider-button--prev"),
         nextArrow: $(".custom-slider-nav.slider-button--next"),
         focusOnSelect: true,
+        swipeToSlide: true,
       });
 
       if (window.matchMedia("(max-width: 767px)").matches) {
-        $(".custom-cart-thumbnails").slick("unslick");
+        try {
+          $(".custom-cart-gallery").slick("slickSetOption", "asNavFor", "", true);
+        } catch (e) {
+          /* noop */
+        }
+        try {
+          $(".custom-cart-thumbnails").slick("unslick");
+        } catch (e) {
+          /* noop */
+        }
       }
 
       $(".custom-cart-gallery").on("afterChange", function (event, slick, currentSlide) {
