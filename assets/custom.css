@@ -13450,9 +13450,20 @@ media-gallery .hidden {
   align-items: center !important;
 }
 
+/* Hide the frame styling components until the print image is loaded on the product cards */
+.main_product_card_media:not(.image-loaded) .frame {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.main_product_card_media .frame {
+  transition: opacity 0.5s ease;
+}
+
 .product-card-wrapper.vertical-type-default.cb-product-card.product-vertical .print--edge img,
 .product-card-wrapper.vertical-type-diptych.cb-product-card.product-vertical .print--edge img,
 .product-card-wrapper.vertical-type-triptych.cb-product-card.product-vertical .print--edge img {
   width: 100%;
   height: 100%;
 }
+
