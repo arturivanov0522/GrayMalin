@@ -574,6 +574,8 @@
 
     {% render 'klaviyo-custom-metrics' %}
 
+    {% render 'ga4-datalayer' %}
+
     {{ 'modern-lazy-load.js' | asset_url | script_tag | replace: 'src', 'defer src' }}
   </body>
 </html>
