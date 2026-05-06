@@ -280,28 +280,38 @@
             id="Slider-Gallery-{{ section.id }}{{ id_append }}"
           >
             <div class="card card--standard card--media">
-              <div class="card__inner color-background-1 gradient " style="--ratio-percent: 100%;">
+              <div class="card__inner  color-background-1 gradient " style="--ratio-percent: 100%;">
                 <div class="card__media">
                   <div class="media media--transparent media--hover-effect">
-                    <img
-                      srcset="
-                        {%- if product.featured_image.width >= 165 -%}{{ product.featured_image | image_url: width: 165 }} 165w,{%- endif -%}
-                        {%- if product.featured_image.width >= 360 -%}{{ product.featured_image | image_url: width: 360 }} 360w,{%- endif -%}
-                        {%- if product.featured_image.width >= 533 -%}{{ product.featured_image | image_url: width: 533 }} 533w,{%- endif -%}
-                        {%- if product.featured_image.width >= 720 -%}{{ product.featured_image | image_url: width: 720 }} 720w,{%- endif -%}
-                        {%- if product.featured_image.width >= 940 -%}{{ product.featured_image | image_url: width: 940 }} 940w,{%- endif -%}
-                        {%- if product.featured_image.width >= 1066 -%}{{ product.featured_image | image_url: width: 1066 }} 1066w,{%- endif -%}
-                        {{ product.featured_image | image_url }} {{ product.featured_image.width }}w
-                      "
-                      src="{{ product.featured_image | image_url: width: product.featured_image.width }}"
-                      sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
-                      alt="{% if product.featured_image.alt == product.title %}{% if handleizedProductType == 'photography' %}Photography by Gray Malin of {{ product.title }}{% else %}{{ product.title }} by Gray Malin{% endif %}{% elsif product.featured_image.alt %}{{ product.featured_image.alt | escape }}{% endif %}"
-                      class="motion-reduce{% if section.settings.image_zoom %} zoom--enabled{% endif %}"
-                      loading="lazy"
-                      width="{{ product.featured_image.width }}"
-                      height="{{ product.featured_image.height }}"
-                      oncontextmenu="return false;"
+                    <a
+                      class="zoom-wrap-anchor clothing"
+                      data-pswp-width="3663"
+                      data-pswp-height="2948"
+                      target="_blank"
+                      href="{{ product.featured_image | image_url: width: product.featured_image.width  }}"
+                      data-size="2048x2048"
+                      data-caption="{{ product.title }}"
                     >
+                      <img
+                        srcset="
+                          {%- if product.featured_image.width >= 165 -%}{{ product.featured_image | image_url: width: 165 }} 165w,{%- endif -%}
+                          {%- if product.featured_image.width >= 360 -%}{{ product.featured_image | image_url: width: 360 }} 360w,{%- endif -%}
+                          {%- if product.featured_image.width >= 533 -%}{{ product.featured_image | image_url: width: 533 }} 533w,{%- endif -%}
+                          {%- if product.featured_image.width >= 720 -%}{{ product.featured_image | image_url: width: 720 }} 720w,{%- endif -%}
+                          {%- if product.featured_image.width >= 940 -%}{{ product.featured_image | image_url: width: 940 }} 940w,{%- endif -%}
+                          {%- if product.featured_image.width >= 1066 -%}{{ product.featured_image | image_url: width: 1066 }} 1066w,{%- endif -%}
+                          {{ product.featured_image | image_url }} {{ product.featured_image.width }}w
+                        "
+                        src="{{ product.featured_image | image_url: width: product.featured_image.width }}"
+                        sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                        alt="{% if product.featured_image.alt == product.title %}{% if handleizedProductType == 'photography' %}Photography by Gray Malin of {{ product.title }}{% else %}{{ product.title }} by Gray Malin{% endif %}{% elsif product.featured_image.alt %}{{ product.featured_image.alt | escape }}{% endif %}"
+                        class="motion-reduce{% if section.settings.image_zoom %} zoom--enabled{% endif %}"
+                        loading="lazy"
+                        width="{{ product.featured_image.width }}"
+                        height="{{ product.featured_image.height }}"
+                        oncontextmenu="return false;"
+                      >
+                    </a>
                   </div>
                 </div>
               </div>
@@ -372,8 +382,8 @@
                               {% if arrangement == 'default' %}
                                 <a
                                   class="zoom-wrap-anchor {% if is_vertical %}vertical-image{% endif %}"
-                                  data-pswp-width="{% if is_vertical %}1000{% else %}2000{% endif%}"
-                                  data-pswp-height="{% if is_vertical %}1500{% else %}1333{% endif%}"
+                                  data-pswp-width="{% if is_vertical %}1000{% else %}2000{% endif %}"
+                                  data-pswp-height="{% if is_vertical %}1500{% else %}1333{% endif %}"
                                   target="_blank"
                                   href="{{ main_image | image_url: width: main_image.width  }}"
                                   data-size="2048x2048"
