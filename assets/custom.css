@@ -2256,11 +2256,20 @@ html {
   letter-spacing: 1.5px;
 }
 
+.product-section .product-form__submit.button {
+  background-color: var(--orange);
+}
+
 .product-form__submit.button:hover {
   border: none;
   background-color: rgba(var(--color-button), 0.24);
   color: rgb(var(--color-button));
   font-weight: 500;
+}
+
+.product-section .product-form__submit.button:hover {
+  background-color: var(--orange);
+  color: #fff;
 }
 
 .button:not([disabled]):hover:after,
