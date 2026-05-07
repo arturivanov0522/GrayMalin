@@ -700,7 +700,8 @@
             const header = document.querySelector('.custom-header');
             const headerOffset = header ? header.offsetHeight : 0;
             // Add a little extra padding so it breathes below the header
-            const extraPadding = 20;
+            // Scroll a little less further down on mobile so "First Edition Available" isn't cut off by the sticky header
+            const extraPadding = window.matchMedia('(max-width: 767px)').matches ? 40 : 20;
             const elementPosition = scrollTarget.getBoundingClientRect().top;
             const offsetPosition = elementPosition + window.pageYOffset - headerOffset - extraPadding;
 
