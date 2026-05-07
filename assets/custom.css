@@ -824,7 +824,21 @@
   aspect-ratio: var(--gm-print-aspect);
   min-width: 0;
   position: relative;
-  width: fit-content;
+  /*
+    Definite inline size is required so container query units (cqw) resolve for --gm-print-w / --frame-unit.
+    width: fit-content creates a cycle with padding that depends on cqw; WebKit treats cqw as 0, so frame,
+    mat, and signature border padding disappear. Thumbnails and in-room hero use percentage widths instead.
+  */
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Multi-panel main view: share row width so each panel gets a real cqw base (same idea as flex panels in-room). */
+.product-frame .cb-product-card .main-product-gallery .main-view.slide-main.diptych .card__media:is(.main_product_card_media, .wall_table_preview),
+.product-frame .cb-product-card .main-product-gallery .main-view.slide-main.triptych .card__media:is(.main_product_card_media, .wall_table_preview) {
+  flex: 1 1 0;
+  width: auto;
 }
 
 quick-add-modal .cb-product-card .card .card__inner {
