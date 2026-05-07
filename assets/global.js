@@ -2095,76 +2095,111 @@ class VariantSelects extends HTMLElement {
 
   onUpdateGallery() {
     var frameStyle = this.currentVariant?.option1;
-    var main_slider = $(".product__media-wrapper .main-product-gallery");
-    var thumbnail_slider = $(".product__media-wrapper .main-thubnails");
+    var mainSelector = ".product__media-wrapper .main-product-gallery";
+    var thumbSelector = ".product__media-wrapper .main-thubnails";
+    var thumbVisibleCount = 7;
+    var isMobileGallery = window.matchMedia("(max-width: 767px)").matches;
 
-    if (!main_slider.length) {
-      return;
+    var main_slider = $(mainSelector);
+    var thumbnail_slider = $(thumbSelector);
+
+    if (!main_slider.length) return;
+
+    // --- Helper predicates (aligned with custom.js PDP slickFilter rules)
+
+    function isMiniMarked(el) {
+      return el.classList.contains("mini-composite") || !!el.querySelector(".mini-composite");
+    }
+    function isSlideMainEl(el) {
+      return el.classList.contains("slide-main") || !!el.querySelector(".slide-main");
     }
 
-    if (!main_slider.hasClass("slick-initialized")) {
-      return;
-    }
-
-    var main_slick = main_slider.slick("getSlick");
-
-    if (!main_slick) {
-      return;
-    }
-
-    // --- Helper: remove all Slick filtering from PDP main gallery and thumbs
-    function unFilterSlick() {
-      main_slider.slick("slickUnfilter");
-      thumbnail_slider.slick("slickUnfilter");
-    }
-
-    // --- Helper predicates (same logic as your originals)
-
-    // In "Mini" mode, KEEP slides that are mini-marked OR slide-main (element or descendant)
+    // In "Mini" mode, KEEP slides that are mini-marked OR slide-main
     function keepMini(el) {
-      return (
-        el.classList.contains("mini-composite") ||
-        el.classList.contains("slide-main") ||
-        el.querySelector(".mini-composite") ||
-        el.querySelector(".slide-main")
-      );
+      return isMiniMarked(el) || isSlideMainEl(el);
     }
 
-    // In non-Mini mode, KEEP slides that are NOT mini-marked (element or descendant)
+    // In non-Mini mode, KEEP slides that are NOT mini-marked OR slide-main (slide-main is never filtered out)
     function keepNonMini(el) {
-      return !el.classList.contains("mini-composite") && !el.querySelector(".mini-composite");
+      return !isMiniMarked(el) || isSlideMainEl(el);
     }
 
     // --- Only proceed if the variant actually changed
     if (window.oldFrameStyle != frameStyle) {
-      // 1) Reset any existing Slick filters so we start from the full slide set
-      unFilterSlick();
+      // Rebuild both carousels when Mini/non-Mini changes so add/remove slide behavior
+      // stays stable (Slick filter alone can leave stale clone/index state).
+      try {
+        if (main_slider.hasClass("slick-initialized")) main_slider.slick("unslick");
+      } catch (e) {
+        /* noop */
+      }
+      try {
+        if (thumbnail_slider.hasClass("slick-initialized")) thumbnail_slider.slick("unslick");
+      } catch (e) {
+        /* noop */
+      }
 
-      // 2) Pick the correct predicate based on frame style
+      main_slider = $(mainSelector);
+      thumbnail_slider = $(thumbSelector);
+
+      var canUseThumbs = thumbnail_slider.length && !isMobileGallery;
+      var shouldLoopBase = canUseThumbs && thumbnail_slider.children().length > thumbVisibleCount;
+
+      var mainGalleryOpts = {
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        arrows: true,
+        fade: false,
+        dots: true,
+        infinite: shouldLoopBase,
+      };
+      if (canUseThumbs) {
+        mainGalleryOpts.asNavFor = thumbSelector;
+      }
+      main_slider.slick(mainGalleryOpts);
+
+      if (canUseThumbs) {
+        thumbnail_slider.slick({
+          slidesToShow: thumbVisibleCount,
+          slidesToScroll: 1,
+          dots: false,
+          arrows: false,
+          centerMode: true,
+          infinite: shouldLoopBase,
+          prevArrow: $(".custom-slider-nav.slider-button--prev"),
+          nextArrow: $(".custom-slider-nav.slider-button--next"),
+          focusOnSelect: true,
+          swipeToSlide: true,
+          asNavFor: mainSelector,
+        });
+      }
+
+      // Pick the correct predicate based on frame style
       var keepFn = isMiniFrameStyle(frameStyle) ? keepMini : keepNonMini;
 
-      // 3) Apply the chosen filter to BOTH sliders uniformly
       [main_slider, thumbnail_slider].forEach(function ($g) {
+        if (!$g.hasClass("slick-initialized")) return;
+        $g.slick("slickUnfilter");
         $g.slick("slickFilter", function (i, el) {
           return keepFn(el);
         });
       });
 
-      // 4) Reset both sliders to the first slide after filtering
+      var filteredSlideCount = main_slider.slick("getSlick")?.slideCount || 0;
+      var shouldLoopFiltered = canUseThumbs && filteredSlideCount > thumbVisibleCount;
+      main_slider.slick("slickSetOption", "infinite", shouldLoopFiltered, true);
+      if (thumbnail_slider.hasClass("slick-initialized")) {
+        thumbnail_slider.slick("slickSetOption", "infinite", shouldLoopFiltered, true);
+      }
+
       main_slider.slick("slickGoTo", 0);
-      thumbnail_slider.slick("slickGoTo", 0);
+      if (thumbnail_slider.hasClass("slick-initialized")) {
+        thumbnail_slider.slick("slickGoTo", 0);
+      }
     }
 
-    // Custom thumbnail nav. Maintains correct indexing after filtering
-    thumbnail_slider.on("click", ".slick-slide", function () {
-      const me = $(this);
-      const me_indx = me.index();
-      main_slider.slick("slickGoTo", me_indx);
-    });
-
-    main_slider.on("afterChange", function (event, slick, currentSlide) {
-      thumbnail_slider.slick("slickGoTo", currentSlide);
-    });
+    // Main ↔ thumbnail sync is handled by Slick asNavFor + focusOnSelect (see custom.js). Avoid binding
+    // duplicate click/afterChange handlers here — they stacked on every variant change and fought asNavFor.
 
     setTimeout(() => {
       this.reapplyFrameStyling();
@@ -2911,44 +2946,46 @@ class VariantSelects extends HTMLElement {
           // 4) Re-init Slick (idempotent)
           const $main = $(".product__media-wrapper .main-product-gallery");
           const $thumbs = $(".product__media-wrapper .main-thubnails");
+          const isMobileGallery = window.matchMedia("(max-width: 767px)").matches;
+          const thumbVisibleCount = 7;
+          const shouldLoopGallery = $thumbs.length && $thumbs.children().length > thumbVisibleCount;
 
           if ($main.length) {
-            $main.slick({
+            var mainGalleryOpts = {
               slidesToShow: 1,
               slidesToScroll: 1,
               arrows: true,
               fade: false,
               dots: true,
+              infinite: shouldLoopGallery,
               responsive: [
                 {
                   breakpoint: 767,
                   settings: {slidesToShow: 1, dots: true, arrows: false},
                 },
               ],
-            });
+            };
+            if (!isMobileGallery && $thumbs.length) {
+              mainGalleryOpts.asNavFor = ".product__media-wrapper .main-thubnails";
+            }
+            $main.slick(mainGalleryOpts);
           }
 
-          if ($thumbs.length) {
+          if ($thumbs.length && !isMobileGallery) {
             $thumbs.slick({
               slidesToShow: 7,
               slidesToScroll: 1,
               dots: false,
               arrows: false,
               centerMode: true,
+              infinite: shouldLoopGallery,
               prevArrow: $(".custom-slider-nav.slider-button--prev"),
               nextArrow: $(".custom-slider-nav.slider-button--next"),
               focusOnSelect: true,
+              swipeToSlide: true,
+              asNavFor: ".product__media-wrapper .main-product-gallery",
             });
-
-            // Mobile behavior: disable thumbs carousel under 768px
-            if (window.matchMedia("(max-width: 767px)").matches) {
-              $thumbs.slick("unslick");
-            }
           }
-
-          // Optional: if you need them linked, do it here
-          $main.slick("slickSetOption", "asNavFor", ".product__media-wrapper .main-thubnails", true);
-          $thumbs.slick("slickSetOption", "asNavFor", ".product__media-wrapper .main-product-gallery", true);
         }
 
         publish(PUB_SUB_EVENTS.variantChange, {
