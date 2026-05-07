@@ -833,8 +833,9 @@
     width: fit-content creates a cycle with padding that depends on cqw; WebKit treats cqw as 0, so frame,
     mat, and signature border padding disappear. Thumbnails and in-room hero use percentage widths instead.
   */
-  width: 100%;
-  max-width: 100%;
+  width: auto;
+  height: 100% !important;
+  max-width: fit-content !important;
   box-sizing: border-box;
 }
 
@@ -13097,9 +13098,9 @@ h1.slideshow__text .banner__text {
 }
 
 .card__media:is(.main_product_card_media, .wall_table_preview) .print--edge img {
-  width: 100%;
+  width: fit-content;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
 }
 
