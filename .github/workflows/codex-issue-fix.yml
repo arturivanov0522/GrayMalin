@@ -1,0 +1,107 @@
+name: Codex Issue Automation
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  codex-fix:
+    # Ignore issues created by bots
+    if: github.event.issue.user.type != 'Bot'
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Git identity
+        run: |
+          git config --global user.name "codex-bot"
+          git config --global user.email "codex-bot@users.noreply.github.com"
+
+      - name: Create working branch
+        run: |
+          BRANCH="codex/issue-${{ github.event.issue.number }}"
+          git checkout -b "$BRANCH"
+          echo "BRANCH_NAME=$BRANCH" >> $GITHUB_ENV
+
+      - name: Run Codex
+        uses: openai/codex-action@v1
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+
+          prompt: |
+            You are working inside a GitHub repository.
+
+            Implement the requested issue.
+
+            Requirements:
+            - Make the minimum clean change necessary
+            - Preserve existing architecture and style
+            - Update tests if needed
+            - Ensure the project builds successfully
+            - Do not introduce breaking changes
+            - Keep commits focused and production-ready
+
+            GitHub Issue:
+            #${{ github.event.issue.number }}
+
+            Title:
+            ${{ github.event.issue.title }}
+
+            Description:
+            ${{ github.event.issue.body }}
+
+      - name: Run tests
+        run: |
+          if [ -f package.json ]; then
+            npm install
+            npm test || true
+          fi
+
+          if [ -f requirements.txt ]; then
+            pip install -r requirements.txt
+            pytest || true
+          fi
+
+      - name: Commit changes
+        run: |
+          git add .
+
+          if git diff --cached --quiet; then
+            echo "No changes made"
+            exit 0
+          fi
+
+          git commit -m "Fix issue #${{ github.event.issue.number }} via Codex"
+
+      - name: Push branch
+        run: |
+          git push origin "$BRANCH_NAME"
+
+      - name: Create Pull Request
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: ${{ env.BRANCH_NAME }}
+          title: "Codex Fix: #${{ github.event.issue.number }} - ${{ github.event.issue.title }}"
+          body: |
+            Automated Codex-generated implementation for:
+
+            Fixes #${{ github.event.issue.number }}
+
+            ## Summary
+            - Generated automatically using OpenAI Codex
+            - Please review before merging
+
+            ## Original Issue
+            ${{ github.event.issue.body }}
+
+          commit-message: "Codex automated fix for #${{ github.event.issue.number }}"
