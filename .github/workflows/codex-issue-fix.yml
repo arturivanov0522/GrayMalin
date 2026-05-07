@@ -1,0 +1,51 @@
+name: Codex Issue Automation
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  codex-fix:
+    if: github.event.issue.user.type != 'Bot'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Codex
+        uses: openai/codex-action@v1
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          prompt: |
+            Implement the requested GitHub issue.
+
+            Requirements:
+            - Make the minimum clean change necessary
+            - Preserve existing architecture and style
+            - Update tests if needed
+            - Do not introduce breaking changes
+
+            Issue #${{ github.event.issue.number }}
+            Title: ${{ github.event.issue.title }}
+
+            Body:
+            ${{ github.event.issue.body }}
+
+      - name: Create Pull Request
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: codex/issue-${{ github.event.issue.number }}
+          title: "Codex Fix: #${{ github.event.issue.number }} - ${{ github.event.issue.title }}"
+          body: |
+            Automated Codex-generated implementation.
+
+            Fixes #${{ github.event.issue.number }}
+
+            Please review before merging.
+          commit-message: "Codex automated fix for #${{ github.event.issue.number }}"
