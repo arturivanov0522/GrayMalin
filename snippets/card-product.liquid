@@ -322,6 +322,7 @@
                               {% endunless %}
                               width="{{ card_image.width }}"
                               height="{{ card_image.height }}"
+                              onload="this.closest('.main_product_card_media').classList.add('image-loaded')"
                             >
                           </div>
                           {% if is_framing %}
@@ -374,6 +375,7 @@
                               {% endunless %}
                               width="{{ card_image.width }}"
                               height="{{ card_image.height }}"
+                              onload="this.closest('.main_product_card_media').classList.add('image-loaded')"
                             >
                           </div>
                           {% if is_framing %}
