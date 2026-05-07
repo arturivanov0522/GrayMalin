@@ -81,6 +81,7 @@
       .in-room-hero__mobile {
         display: grid;
       }
+
     }
 
     /* Desktop styles */
@@ -149,6 +150,16 @@
     .in-room-hero__featured-print-container:has(.in-room-hero__featured-print.size-collector) {
       height: 40%;
       top: 35%;
+    }
+
+    /* Mobile styles */
+    @media screen and (max-width: 767px) {
+      .in-room-hero__featured-print-container:has(.in-room-hero__featured-print.size-oversized),
+      .in-room-hero__featured-print-container:has(.in-room-hero__featured-print.size-x-large),
+      .in-room-hero__featured-print-container:has(.in-room-hero__featured-print.size-collector) {
+        height: 40%;
+        top: 44%;
+      }
     }
 
     .in-room-hero__featured-print {
@@ -416,19 +427,18 @@
     }
 
     .in-room-hero__featured-print.size-x-large {
-      --in-room-preview-single-width: 45%;
-      --in-room-preview-double-width: 40%;
-    }
-
-    .in-room-hero__featured-print.size-oversized,
-    .in-room-hero__featured-print.size-grand {
-      --in-room-preview-single-width: 51%;
+      --in-room-preview-single-width: 50%;
       --in-room-preview-double-width: 45%;
     }
 
+    .in-room-hero__featured-print.size-oversized {
+      --in-room-preview-single-width: 56%;
+      --in-room-preview-double-width: 50%;
+    }
+
     .in-room-hero__featured-print.size-collector {
-      --in-room-preview-single-width: 57%;
-      --in-room-preview-double-width: 48%;
+      --in-room-preview-single-width: 63%;
+      --in-room-preview-double-width: 54%;
     }
 
     /* Vertical single width percentages (same as main preview card__inner) */
