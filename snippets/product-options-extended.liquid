@@ -1197,12 +1197,27 @@
         endfor
 
         for variant in product.variants
+
+          assign option_1 = variant.option1
+          assign option_2 = variant.option2
+          assign option_3 = variant.option3
+
+          if option_1 contains 'Anti-Glare'
+            assign option_1 = ''
+          endif
+          if option_2 contains 'Anti-Glare'
+            assign option_2 = ''
+          endif
+          if option_3 contains 'Anti-Glare'
+            assign option_3 = ''
+          endif
+
           if has_3_options
-            if variant.option1 contains 'No Frame' and variant.option2 contains 'No Frame' and variant.option3 == current_variant_current_option.option3
+            if option_1 contains 'No Frame' and option_2 contains 'No Frame' and option_3 == current_variant_current_option.option3
               assign print_only_variant = variant
             endif
           else
-            if variant.option1 contains 'No Frame' and variant.option2 contains 'No Frame' or variant.option3 contains 'No Frame'
+            if option_1 contains 'No Frame' and option_2 contains 'No Frame' or option_3 contains 'No Frame'
               assign print_only_variant = variant
             endif
           endif
