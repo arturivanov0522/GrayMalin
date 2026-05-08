@@ -18,24 +18,43 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Run Codex
-        uses: openai/codex-action@v1
-        with:
-          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
-          prompt: |
-            Implement the requested GitHub issue.
+      - name: Run Codex with retry
+        shell: bash
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          cat > prompt.txt <<'EOF'
+          Implement the requested GitHub issue.
 
-            Requirements:
-            - Make the minimum clean change necessary
-            - Preserve existing architecture and style
-            - Update tests if needed
-            - Do not introduce breaking changes
+          Requirements:
+          - Make the minimum clean change necessary
+          - Preserve existing architecture and style
+          - Update tests if needed
+          - Do not introduce breaking changes
 
-            Issue #${{ github.event.issue.number }}
-            Title: ${{ github.event.issue.title }}
+          Issue #${ISSUE_NUMBER}
+          Title: ${ISSUE_TITLE}
 
-            Body:
-            ${{ github.event.issue.body }}
+          Body:
+          ${ISSUE_BODY}
+          EOF
+
+          for attempt in 1 2 3; do
+            npx @openai/codex \
+              --prompt-file prompt.txt \
+              && exit 0
+
+            echo "Codex attempt ${attempt} failed."
+            if [ "$attempt" -lt 3 ]; then
+              sleep $((attempt * 30))
+            fi
+          done
+
+          echo "Codex failed after 3 attempts."
+          exit 1
 
       - name: Create Pull Request
         uses: peter-evans/create-pull-request@v6
