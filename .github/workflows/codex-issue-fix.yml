@@ -14,7 +14,7 @@ jobs:
   copilot-fix:
     if: >
       github.event.issue.user.type != 'Bot' &&
-      contains(github.event.issue.labels.*.name, 'copilot')
+      github.event.label.name == 'copilot'
     runs-on: ubuntu-latest
 
     steps:
@@ -27,6 +27,13 @@ jobs:
             const owner = context.repo.owner;
             const repo = context.repo.repo;
 
+            const assignees = context.payload.issue.assignees.map(a => a.login);
+
+            if (assignees.includes('copilot-swe-agent')) {
+              core.info('Issue already assigned to Copilot SWE Agent.');
+              return;
+            }
+
             try {
               await github.request(
                 'POST /repos/{owner}/{repo}/issues/{issue_number}/assignees',
@@ -34,7 +41,7 @@ jobs:
                   owner,
                   repo,
                   issue_number,
-                  assignees: ['copilot-swe-agent[bot]'],
+                  assignees: ['copilot-swe-agent'],
                   agent_assignment: {
                     target_repo: `${owner}/${repo}`,
                     base_branch: 'main',
@@ -44,9 +51,7 @@ jobs:
                       '- implement the requested fix or feature',
                       '- run any relevant tests',
                       '- open a pull request with a concise summary'
-                    ].join('\n'),
-                    custom_agent: '',
-                    model: ''
+                    ].join('\n')
                   }
                 }
               );
@@ -56,7 +61,7 @@ jobs:
                 repo,
                 issue_number,
                 body: [
-                  '🤖 Assigning this issue to Copilot SWE Agent because it has the `copilot` label.',
+                  '🤖 Assigned this issue to Copilot SWE Agent because it has the `copilot` label.',
                   '',
                   'Copilot will attempt to:',
                   '- create a branch',
