@@ -35,23 +35,70 @@ jobs:
             }
 
             try {
-              await github.request(
-                'POST /repos/{owner}/{repo}/issues/{issue_number}/assignees',
+              const lookup = await github.graphql(
+                `
+                query($owner: String!, $repo: String!, $issueNumber: Int!) {
+                  repository(owner: $owner, name: $repo) {
+                    issue(number: $issueNumber) {
+                      id
+                    }
+                    suggestedActors(capabilities: [CAN_BE_ASSIGNED], first: 100) {
+                      nodes {
+                        login
+                        __typename
+                        ... on Bot {
+                          id
+                        }
+                        ... on User {
+                          id
+                        }
+                      }
+                    }
+                  }
+                }
+                `,
                 {
                   owner,
                   repo,
-                  issue_number,
-                  assignees: ['copilot-swe-agent'],
-                  agent_assignment: {
-                    target_repo: `${owner}/${repo}`,
-                    base_branch: 'main',
-                    custom_instructions: [
-                      'Please:',
-                      '- create a new branch',
-                      '- implement the requested fix or feature',
-                      '- run any relevant tests',
-                      '- open a pull request with a concise summary'
-                    ].join('\n')
+                  issueNumber: issue_number,
+                  headers: {
+                    "GraphQL-Features": "issues_copilot_assignment_api_support"
+                  }
+                }
+              );
+
+              const issueId = lookup.repository.issue.id;
+
+              const copilot = lookup.repository.suggestedActors.nodes.find(
+                actor => actor.login === 'copilot-swe-agent'
+              );
+
+              if (!copilot) {
+                throw new Error(
+                  'Copilot SWE Agent is not assignable in this repo. Check that Copilot coding agent is enabled for the org/repo and that this PAT user has access.'
+                );
+              }
+
+              await github.graphql(
+                `
+                mutation($assignableId: ID!, $assigneeIds: [ID!]!) {
+                  addAssigneesToAssignable(input: {
+                    assignableId: $assignableId,
+                    assigneeIds: $assigneeIds
+                  }) {
+                    assignable {
+                      ... on Issue {
+                        number
+                      }
+                    }
+                  }
+                }
+                `,
+                {
+                  assignableId: issueId,
+                  assigneeIds: [copilot.id],
+                  headers: {
+                    "GraphQL-Features": "issues_copilot_assignment_api_support"
                   }
                 }
               );
