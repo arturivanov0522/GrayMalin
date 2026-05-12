@@ -13,7 +13,7 @@ jobs:
   copilot-fix:
     if: >-
       github.event.issue.user.type != 'Bot' &&
-      contains(github.event.issue.labels.*.name, 'codex')
+      contains(github.event.issue.labels.*.name, 'copilot')
     runs-on: ubuntu-latest
 
     steps:
