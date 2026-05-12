@@ -2,7 +2,9 @@ name: Copilot Issue Automation
 
 on:
   issues:
-    types: [opened, labeled]
+    types:
+      - opened
+      - labeled
 
 permissions:
   contents: write
@@ -11,13 +13,13 @@ permissions:
 
 jobs:
   copilot-fix:
-    if: >-
+    if: >
       github.event.issue.user.type != 'Bot' &&
       contains(github.event.issue.labels.*.name, 'copilot')
     runs-on: ubuntu-latest
 
     steps:
-      - name: Assign issue to Copilot
+      - name: Assign issue to Copilot SWE Agent
         uses: actions/github-script@v7
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -26,20 +28,45 @@ jobs:
             const owner = context.repo.owner;
             const repo = context.repo.repo;
 
-            await github.rest.issues.addAssignees({
-              owner,
-              repo,
-              issue_number,
-              assignees: ['copilot']
-            });
+            try {
+              await github.request(
+                'POST /repos/{owner}/{repo}/issues/{issue_number}/assignees',
+                {
+                  owner,
+                  repo,
+                  issue_number,
+                  assignees: ['copilot-swe-agent[bot]'],
+                  agent_assignment: {
+                    target_repo: `${owner}/${repo}`,
+                    base_branch: 'main',
+                    custom_instructions: [
+                      'Please:',
+                      '- create a new branch',
+                      '- implement the requested fix or feature',
+                      '- run any relevant tests',
+                      '- open a pull request with a concise summary'
+                    ].join('\n'),
+                    custom_agent: '',
+                    model: ''
+                  }
+                }
+              );
 
-            await github.rest.issues.createComment({
-              owner,
-              repo,
-              issue_number,
-              body: [
-                'Assigning this issue to @copilot because it has the `codex` label.',
-                '',
-                'Please create a branch, implement the requested change, and open a pull request.'
-              ].join('\n')
-            });
+              await github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number,
+                body: [
+                  '🤖 Assigning this issue to Copilot SWE Agent because it has the `copilot` label.',
+                  '',
+                  'Copilot will attempt to:',
+                  '- create a branch',
+                  '- implement the requested change',
+                  '- run tests',
+                  '- open a pull request'
+                ].join('\n')
+              });
+
+            } catch (error) {
+              core.setFailed(`Failed to assign Copilot agent: ${error.message}`);
+            }
