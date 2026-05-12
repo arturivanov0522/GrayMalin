@@ -182,19 +182,6 @@
           {%- endif -%}
         </div>
   
-        {%- liquid
-          assign search_ds_products = ''
-          assign search_ds_collections = ''
-          for block in section.blocks
-            if block.type == 'search_ds_products'
-              assign search_ds_products = block.settings.search_ds_products
-            elsif block.type == 'search_ds_collections'
-              assign search_ds_collections = block.settings.search_ds_collections
-            endif
-          endfor
-        -%}
-        {% render 'header-search', input_id: 'Search-In-Modal', search_ds_products: search_ds_products, search_ds_collections: search_ds_collections %}
-  
         {%- if shop.customer_accounts_enabled -%}
           <span class="header-account header__icon header__icon--account  focus-inset{% if section.settings.menu != blank %} small-hide{% endif %}" aria-haspopup="dialog">
             {% render 'icon-account' %}
