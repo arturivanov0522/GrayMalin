@@ -15,7 +15,7 @@ jobs:
   copilot-fix:
     if: >
       github.event.issue.user.type != 'Bot' &&
-      contains(github.event.issue.labels.*.name, 'copilot')
+      contains(github.event.issue.labels.*.name, 'codex')
     runs-on: ubuntu-latest
 
     steps:
@@ -57,7 +57,7 @@ jobs:
                 repo,
                 issue_number,
                 body: [
-                  '🤖 Assigning this issue to Copilot SWE Agent because it has the `copilot` label.',
+                  '🤖 Assigning this issue to Copilot SWE Agent because it has the `codex` label.',
                   '',
                   'Copilot will attempt to:',
                   '- create a branch',
