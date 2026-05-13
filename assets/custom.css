@@ -365,6 +365,7 @@
 
 .no-grid-lines.multicolumn-list {
   gap: 24px;
+  row-gap: 12px;
 }
 
 .full-width {
@@ -580,13 +581,13 @@
 }
 
 @media screen and (max-width: 768px) {
-  .grid-block .banner {
+  .collection .grid-block .banner {
     aspect-ratio: 1 / 1;
     padding: 24px;
     padding-top: 15px;
   }
 
-  .grid-block .banner .banner__media {
+  .collection .grid-block .banner .banner__media {
     position: relative;
   }
 }
@@ -7018,7 +7019,7 @@ body:has(.variant-picker__container.active) .section-header.shopify-section-grou
 }
 
 .grid-block .grid.use-grid .grid__item {
-  width: 100%;
+  width: 100% !important;
   max-width: 100%;
   min-width: 0;
   border: none;
@@ -7404,6 +7405,7 @@ body:has(.variant-picker__container.active) .section-header.shopify-section-grou
 
   .grid-block .grid--1-col-tablet-down {
     gap: 24px;
+    row-gap: 12px;
   }
 
   .grid-block .grid-lines.grid--1-col-tablet-down {
