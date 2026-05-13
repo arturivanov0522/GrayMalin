@@ -60,8 +60,23 @@ function cartDrawerQuickView(productHandle) {
             upsellMainContent.innerHTML = responseHTML.querySelector('.drawer__upsell-main').innerHTML;
             quickShopDrawer.classList.add('active');
             upsellMainContent.setAttribute('data-handle', productHandle);
-            
-            $('.option-frame-color').find('input:checked+label').trigger('click');
+
+            var $drawer = $(upsellMainContent).find('.drawer__upsell-main-content').first();
+            if ($drawer.length) {
+              var defaultVal = ($drawer.data('default-frame-color-value') || '').toString().trim();
+              if (defaultVal) {
+                var $frameInputs = $drawer.find('.option-framing input[type="radio"], .js-cb-framing-swatch-container input[type="radio"]');
+                $frameInputs.each(function() {
+                  var v = ($(this).val() || '').toString().replace(/\s+anti-glare$/i, '').trim();
+                  if (v === defaultVal || v.toLowerCase() === defaultVal.toLowerCase()) {
+                    var id = $(this).attr('id');
+                    var $label = id ? $drawer.find('label[for="' + id + '"]') : $(this).closest('.js-cb-framing-swatch-container').find('label');
+                    if ($label.length) $label[0].click();
+                    return false;
+                  }
+                });
+              }
+            }
 
             })
             .finally(() => {
