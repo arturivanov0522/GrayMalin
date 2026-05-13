@@ -13588,3 +13588,21 @@ media-gallery .hidden {
   object-fit: contain;
   aspect-ratio: 1.4;
 }
+
+@media (max-width: 768px) {
+  .yotpo-widget-instance .yotpo-seo-page-layout {
+    max-width: 100%;
+    margin: 0 20px;
+  }
+
+    
+  .yotpo-widget-instance .yotpo-display-s .yotpo-review .yotpo-review-center-panel {
+    max-width: 100%;
+  }
+
+}
+
+button.pswp__button.pswp__button--close svg {
+  width: 100% !important;
+  height: 100% !important;
+}
