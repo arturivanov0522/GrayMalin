@@ -16,7 +16,7 @@
     class="recipient-form"
     data-section-id="{{ section.id }}"
     data-product-variant-id="{{ product.selected_or_first_available_variant.id }}"
-  >    
+  >
     <input
       id="Recipient-checkbox-{{ section.id }}"
       type="checkbox"
@@ -81,9 +81,11 @@
       role="status"
     ></p>
     <div class="recipient-fields">
-
       <div class="recipient-fields__field">
-        <div class="field {% if form.errors contains 'name' %} error {% endif %} cb-gc-required" id="RecipientForm-cb-name-error-{{ section.id }}">
+        <div
+          class="field {% if form.errors contains 'name' %} error {% endif %} cb-gc-required"
+          id="RecipientForm-cb-name-error-{{ section.id }}"
+        >
           <input
             class="field__input"
             autocomplete="name"
@@ -101,18 +103,23 @@
           <label class="field__label" for="Recipient-sender-name-{{ section.id }}">
             {{- 'recipient.form.sender_name_label' | t -}}
           </label>
-          <div class="error">
-            {{ 'recipient.form.sender_name_label' | t }} Required
-          </div>
+          <div class="error">{{ 'recipient.form.sender_name_label' | t }} Required</div>
         </div>
-
       </div>
 
       <div class="recipient-fields__field">
-        <div class="field {% if form.errors contains 'name' %} error {% endif %} cb-gc-required" id="RecipientForm-cb-name-error-{{ section.id }}">
+        <div
+          class="field {% if form.errors contains 'name' %} error {% endif %} cb-gc-required"
+          id="RecipientForm-cb-name-error-{{ section.id }}"
+        >
           {% comment %} Gift Card send to Recipient on. Just storing the term 'on' {% endcomment %}
-          <input id="shopify_send_gift_card_to_recipient" type="hidden" name="properties[__shopify_send_gift_card_to_recipient]" value="on">
-          
+          <input
+            id="shopify_send_gift_card_to_recipient"
+            type="hidden"
+            name="properties[__shopify_send_gift_card_to_recipient]"
+            value="on"
+          >
+
           <input
             class="field__input"
             autocomplete="name"
@@ -127,18 +134,16 @@
               aria-describedby="RecipientForm-name-error-{{ section.id }}"
             {% endif %}
           >
-          <label class="field__label" for="Recipient-name-{{ section.id }}">
-              RECIPIENT NAME
-          </label>
-          <div class="error">
-            {{ 'recipient.form.name' | t }} Required
-          </div>
+          <label class="field__label" for="Recipient-name-{{ section.id }}"> RECIPIENT NAME </label>
+          <div class="error">{{ 'recipient.form.name' | t }} Required</div>
         </div>
-
       </div>
 
       <div class="recipient-fields__field">
-        <div class="field {% if form.errors contains 'email' %} error {% endif %} cb-gc-required" id="RecipientForm-cb-email-error-{{ section.id }}">
+        <div
+          class="field {% if form.errors contains 'email' %} error {% endif %} cb-gc-required"
+          id="RecipientForm-cb-email-error-{{ section.id }}"
+        >
           <input
             class="field__input"
             id="Recipient-email-{{ section.id }}"
@@ -158,25 +163,24 @@
               {{- 'recipient.form.email_label_optional_for_no_js_behavior' | t -}}
             </span>
           </label>
-          <div class="error">
-            {{ 'recipient.form.email_label' | t }} Required
-          </div>
+          <div class="error">{{ 'recipient.form.email_label' | t }} Required</div>
         </div>
-
       </div>
 
       <div class="recipient-fields__field">
         {%- assign max_chars_message = 200 -%}
         {%- assign max_chars_message_rendered = 'recipient.form.max_characters' | t: max_chars: max_chars_message -%}
         {%- assign message_label_rendered = 'Message' -%}
-        <div class="field {% if form.errors contains 'message' %} error {% endif %}" id="RecipientForm-cb-message-error-{{ section.id }}">
+        <div
+          class="field {% if form.errors contains 'message' %} error {% endif %}"
+          id="RecipientForm-cb-message-error-{{ section.id }}"
+        >
           <input
             type="text"
             rows="10"
             id="Recipient-message-{{ section.id }}"
             class="text-area field__input"
             name="properties[Message]"
-
 
             aria-label="{{ message_label_rendered }} {{ max_chars_message_rendered }}"
             {% if form.errors contains 'message' %}
@@ -187,15 +191,15 @@
           <label class="form__label field__label" for="Recipient-message-{{ section.id }}">
             {{ message_label_rendered }}
           </label>
-          <div class="error">
-            {{ message_label_rendered }} Required
-          </div>
+          <div class="error">{{ message_label_rendered }} Required</div>
         </div>
-
       </div>
 
       <div class="recipient-fields__field">
-        <div class="field {% if form.errors contains 'send_on' %} error {% endif %}" id="RecipientForm-cb-send_on-error-{{ section.id }}">
+        <div
+          class="field {% if form.errors contains 'send_on' %} error {% endif %}"
+          id="RecipientForm-cb-send_on-error-{{ section.id }}"
+        >
           <input
             class="field__input text-body"
             autocomplete="send_on"
@@ -210,14 +214,9 @@
               aria-describedby="RecipientForm-send_on-error-{{ section.id }}"
             {% endif %}
           >
-          <label class="form__label field__label" for="Recipient-send-on-{{ section.id }}">
-            Delivery Date
-          </label>
-          <div class="error">
-            Delivery Date Required
-          </div>
+          <label class="form__label field__label" for="Recipient-send-on-{{ section.id }}"> Delivery Date </label>
+          <div class="error">Delivery Date Required</div>
         </div>
-
       </div>
     </div>
     <input
@@ -231,12 +230,9 @@
       name="properties[__shopify_offset]"
       value=""
       id="Recipient-timezone-offset-{{ section.id }}"
-      
     >
     <div class="cb-product-card err-msg hidden">
-      <p class="suggestion-message vendor-block">
-        Please fill out all fields.
-      </p>
+      <p class="suggestion-message card__subheading">Please fill out all fields.</p>
     </div>
   </recipient-form>
 </div>
