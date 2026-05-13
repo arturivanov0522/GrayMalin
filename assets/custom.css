@@ -459,10 +459,16 @@
   height: 100% !important;
 }
 
+.product .cb-product-card .main-product-gallery .card__media .media .zoom-wrap-anchor.clothing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .product .cb-product-card .main-product-gallery .card__media .media .zoom-wrap-anchor.clothing img {
-  height: 100% !;
-  width: 100% !important;
   object-fit: contain;
+  max-width: 100%;
+  height: fit-content !important;
 }
 
 .product .cb-product-card.product-vertical .main-product-gallery .card__media .media .zoom-wrap-anchor img {
