@@ -6,6 +6,9 @@
   - option: {Object} current product_option object.
   - block: {Object} block object.
 {% endcomment %}
+
+{% comment %} TODO: get size_tip for GR and CL {% endcomment %}
+
 {%- liquid
   assign variants_available_arr = product.variants | map: 'available'
   assign variants_option1_arr = product.variants | map: 'option1'
@@ -60,16 +63,22 @@
     PRINT_SIZE_NAMES
   endcomment
 
-  if option.selected_value contains '11.5" x 17"' or option.selected_value contains '13" x 19.5"' or option.selected_value contains 'Small'
+  if option.selected_value contains 'Mini' or option.selected_value contains '10" x 13.5"'
+    assign size_tip = 'size-mini'
+  elsif option.selected_value contains '11.5" x 17"' or option.selected_value contains '17" x 11.5"' or option.selected_value contains '13" x 19.5"' or option.selected_value contains 'Small'
     assign size_tip = 'size-small'
-  elsif option.selected_value contains '18" x 27"' or option.selected_value contains '20" x 30"' or option.selected_value contains 'Medium'
+  elsif option.selected_value contains '18" x 27"' or option.selected_value contains '27" x 18"' or option.selected_value contains '20" x 30"' or option.selected_value contains 'Medium'
     assign size_tip = 'size-medium'
-  elsif option.selected_value contains '30" x 45"' or option.selected_value contains 'X-Large'
+  elsif option.selected_value contains '30" x 45"' or option.selected_value contains '45" x 30"' or option.selected_value contains 'X-Large'
     assign size_tip = 'size-x-large'
-  elsif option.selected_value contains '24" x 36"' or option.selected_value contains '32" x 48"' or option.selected_value contains 'Large'
+  elsif option.selected_value contains '24" x 36"' or option.selected_value contains '36" x 24"' or option.selected_value contains '32" x 48"' or option.selected_value contains 'Large'
     assign size_tip = 'size-large'
-  elsif option.selected_value contains '36" x 54"' or option.selected_value contains 'Oversized'
+  elsif option.selected_value contains '36" x 54"' or option.selected_value contains '54" x 36"' or option.selected_value contains 'Oversized'
     assign size_tip = 'size-oversized'
+  elsif option.selected_value contains 'Grand' or option.selected_value contains '58.5" x 39"' or option.selected_value contains '39" x 58.5"'
+    assign size_tip = 'size-grand'
+  elsif option.selected_value contains 'Collector' or option.selected_value contains '63" x 42"' or option.selected_value contains '42" x 63"'
+    assign size_tip = 'size-collector'
   endif
 
   if is_private
@@ -112,6 +121,10 @@
       assign size_tip_text = 'Design Tip: X-Large is perfect above a bed or sofa'
     when 'size-oversized'
       assign size_tip_text = 'Design Tip: Oversized completes a dining or living room'
+    when 'size-grand'
+      assign size_tip_text = 'Design Tip: Grand is perfect for a large wall or open space'
+    when 'size-collector'
+      assign size_tip_text = 'Design Tip: Collector is perfect for a great wall'
   endcase
 
   if is_private
@@ -171,45 +184,65 @@
   endif
 -%}
 
-{% comment %}
-  {% if product.metafields.custom.hide_mini_variants_from_d2c %}
-    {% unless customer.tags contains 'wholesale' %}
-      <style>
-        .frame-style-mini {
-          display: none;
-        }
-
-        {% comment %} .product__info-container .flag {
-          display: none;
-        } {% endcomment %}
-      </style>
-    {% endunless %}
-  {% endif %}
-{% endcomment %}
 {%- unless framing_option_position == false -%}
   <div id="cb-framing_option_position" style="display: none;" data-opt_pos="{{ framing_option_position }}"></div>
 {%- endunless -%}
+
+{% comment %} TODO: look for any products with a variant as a dimension {% endcomment %}
 
 {% capture select_trigger %}
   {%- liquid
     assign size_value = option.selected_value
 
     case option.selected_value
+      when '10" x 13.5"' or 'Mini'
+        if is_vertical
+          assign size_value = '12.5" x 15.5"'
+          assign size_value_print = '8" x 11.5"'
+        else
+          assign size_value = '15.5" x 12.5"'
+          assign size_value_print = '11.5" x 8"'
+        endif
       when 'Mini (x2)'
-        assign size_value = '10" x 13.5" (x2)'
-        assign size_value_print = '10" x 13.5" (x2)'
+        if is_vertical
+          assign size_value = '12.5" x 15.5" (x2)'
+          assign size_value_print = '8" x 11.5" (x2)'
+        else
+          assign size_value = '15.5" x 12.5" (x2)'
+          assign size_value_print = '11.5" x 8" (x2)'
+        endif
       when 'Mini (x3)'
-        assign size_value = '10" x 13.5" (x3)'
-        assign size_value_print = '10" x 13.5" (x3)'
-      when '11.5" x 17"' or 'Small'
-        assign size_value = '15.5" x 21"'
-        assign size_value_print = '14.5” x 20”'
+        if is_vertical
+          assign size_value = '12.5" x 15.5" (x3)'
+          assign size_value_print = '8" x 11.5" (x3)'
+        else
+          assign size_value = '15.5" x 12.5" (x3)'
+          assign size_value_print = '11.5" x 8" (x3)'
+        endif
+      when '11.5" x 17"' or '17" x 11.5"' or 'Small'
+        if is_vertical
+          assign size_value = '15.5" x 21"'
+          assign size_value_print = '11.5" x 17"'
+        else
+          assign size_value = '21" x 15.5"'
+          assign size_value_print = '17" x 11.5"'
+        endif
       when '11.5" x 17" (x2)' or 'Small (x2)'
-        assign size_value = '15.5" x 21" (x2)'
-        assign size_value_print = '14.5” x 20" (x2)'
+        if is_vertical
+          assign size_value = '15.5" x 21" (x2)'
+          assign size_value_print = '11.5" x 17" (x2)'
+        else
+          assign size_value = '21" x 15.5" (x2)'
+          assign size_value_print = '17" x 11.5" (x2)'
+        endif
       when '11.5" x 17" (x3)' or 'Small (x3)'
-        assign size_value = '15.5" x 21" (x3)'
-        assign size_value_print = '14.5” x 20" (x3)'
+        if is_vertical
+          assign size_value = '15.5" x 21" (x3)'
+          assign size_value_print = '11.5" x 17" (x3)'
+        else
+          assign size_value = '21" x 15.5" (x3)'
+          assign size_value_print = '17" x 11.5" (x3)'
+        endif
       when '12" x 15.2"'
         assign size_value = '15.5" x 21"'
         assign size_value_print = '15.5" x 21.5"'
@@ -222,75 +255,199 @@
       when '13" x 19.5" (x3)'
         assign size_value = '21.5" x 28" (x3)'
         assign size_value = '16” x 22.5” (x3)'
-      when '18" x 27"' or 'Medium'
-        assign size_value = '22" X 31"'
-        assign size_value_print = '21” x 30”'
+      when '18" x 27"' or '27" x 18"' or 'Medium'
+        if is_vertical
+          assign size_value = '22" x 31"'
+          assign size_value_print = '18" x 27"'
+        else
+          assign size_value = '31" x 22"'
+          assign size_value_print = '27" x 18"'
+        endif
       when '18" x 27" (x2)' or 'Medium (x2)'
-        assign size_value = '22" x 31" (x2)'
-        assign size_value_print = '21” x 30” (x2)'
+        if is_vertical
+          assign size_value = '22" x 31" (x2)'
+          assign size_value_print = '18" x 27" (x2)'
+        else
+          assign size_value = '31" x 22" (x2)'
+          assign size_value_print = '27" x 18" (x2)'
+        endif
       when '18" x 27" (x3)' or 'Medium (x3)'
-        assign size_value = '22” x 31” (x3)'
-        assign size_value = '21” x 30” (x3)'
+        if is_vertical
+          assign size_value = '22" x 31" (x3)'
+          assign size_value_print = '18" x 27" (x3)'
+        else
+          assign size_value = '31" x 22" (x3)'
+          assign size_value_print = '27" x 18" (x3)'
+        endif
       when '20" x 30"'
-        assign size_value = '30.75" x 40.75"'
-        assign size_value_print = '29” x 39”'
+        if is_vertical
+          assign size_value = '22" x 31"'
+          assign size_value_print = '18" x 27"'
+        else
+          assign size_value = '31" x 22"'
+          assign size_value_print = '27" x 18"'
+        endif
       when '20" x 30" (x2)'
-        assign size_value = '30.75" x 40.75" (x2)'
-        assign size_value_print = '24” x 34” (x2)'
+        if is_vertical
+          assign size_value = '22" x 31" (x2)'
+          assign size_value_print = '18" x 27" (x2)'
+        else
+          assign size_value = '31" x 22" (x2)'
+          assign size_value_print = '27" x 18" (x2)'
+        endif
       when '20" x 30" (x3)'
-        assign size_value = '30.75" x 40.75" (x3)'
-        assign size_value_print = '24” x 34” (x3)'
-      when '24" x 36"' or 'Large'
-        assign size_value = '29.5" x 41.5"'
-        assign size_value_print = '28.5” x 40.5”'
+        if is_vertical
+          assign size_value = '22" x 31" (x3)'
+          assign size_value_print = '18" x 27" (x3)'
+        else
+          assign size_value = '31" x 22" (x3)'
+          assign size_value_print = '27" x 18" (x3)'
+        endif
+      when '24" x 36"' or '36" x 24"' or 'Large'
+        if is_vertical
+          assign size_value = '29.5" x 41.5"'
+          assign size_value_print = '24" x 36"'
+        else
+          assign size_value = '41.5" x 29.5"'
+          assign size_value_print = '36" x 24"'
+        endif
       when '24" x 36" (x2)' or 'Large (x2)'
-        assign size_value = '29.5" x 41.5" (x2)'
-        assign size_value_print = '28.5” x 40.5” (x2)'
+        if is_vertical
+          assign size_value = '29.5" x 41.5" (x2)'
+          assign size_value_print = '24" x 36" (x2)'
+        else
+          assign size_value = '41.5" x 29.5" (x2)'
+          assign size_value_print = '36" x 24" (x2)'
+        endif
       when '24" x 36" (x3)' or 'Large (x3)'
-        assign size_value = '29.5" x 41.5" (x3)'
-        assign size_value_print = '28.5” x 40.5” (x3)'
-      when '30" x 45"' or 'X-Large'
-        assign size_value = '36" x 51"'
-        assign size_value_print = '34.5”x 49.5”'
+        if is_vertical
+          assign size_value = '29.5" x 41.5" (x3)'
+          assign size_value_print = '24" x 36" (x3)'
+        else
+          assign size_value = '41.5" x 29.5" (x3)'
+          assign size_value_print = '36" x 24" (x3)'
+        endif
+      when '30" x 45"' or '45" x 30"' or 'X-Large'
+        if is_vertical
+          assign size_value = '37.25" x 52.25"'
+          assign size_value_print = '30" x 45"'
+        else
+          assign size_value = '52.25" x 37.25"'
+          assign size_value_print = '45" x 30"'
+        endif
       when '30" x 45" (x2)' or 'X-Large (x2)' or 'X-Large(x2)'
-        assign size_value = '36" x 51" (x2)'
-        assign size_value_print = '34.5”x 49.5” (x2)'
+        if is_vertical
+          assign size_value = '37.25" x 52.25" (x2)'
+          assign size_value_print = '30" x 45" (x2)'
+        else
+          assign size_value = '52.25" x 37.25" (x2)'
+          assign size_value_print = '45" x 30" (x2)'
+        endif
       when '30" x 45" (x3)' or 'X-Large (x3)'
-        assign size_value = '36" x 51" (x3)'
-        assign size_value_print = '34.5”x 49.5” (x3)'
+        if is_vertical
+          assign size_value = '37.25" x 52.25" (x3)'
+          assign size_value_print = '30" x 45" (x3)'
+        else
+          assign size_value = '52.25" x 37.25" (x3)'
+          assign size_value_print = '45" x 30" (x3)'
+        endif
       when '32" x 48"'
-        assign size_value = '42" x 58.5"'
-        assign size_value_print = '40” x 56”'
+        if is_vertical
+          assign size_value = '29.5" x 41.5"'
+          assign size_value_print = '24" x 36"'
+        else
+          assign size_value = '41.5" x 29.5"'
+          assign size_value_print = '36" x 24"'
+        endif
       when '32" x 48" (x2)'
-        assign size_value = '42" x 58.5" (x2)'
-        assign size_value_print = '36” x 52” (x2)'
+        if is_vertical
+          assign size_value = '29.5" x 41.5" (x2)'
+          assign size_value_print = '24" x 36" (x2)'
+        else
+          assign size_value = '41.5" x 29.5" (x2)'
+          assign size_value_print = '36" x 24" (x2)'
+        endif
       when '32" x 48" (x3)'
-        assign size_value = '42" x 58.5" (x3)'
-        assign size_value_print = '36” x 52” (x3)'
-      when '36" x 54"' or 'Oversized'
-        assign size_value = '43" x 61"'
-        assign size_value_print = '40” x 58”'
+        if is_vertical
+          assign size_value = '29.5" x 41.5" (x3)'
+          assign size_value_print = '24" x 36" (x3)'
+        else
+          assign size_value = '41.5" x 29.5" (x3)'
+          assign size_value_print = '36" x 24" (x3)'
+        endif
+      when '36" x 54"' or '54" x 36"' or 'Oversized'
+        if is_vertical
+          assign size_value = '42.75" x 60.75"'
+          assign size_value_print = '36" x 54"'
+        else
+          assign size_value = '60.75" x 42.75"'
+          assign size_value_print = '54" x 36"'
+        endif
       when '36" x 54" (x2)' or 'Oversized (x2)'
-        assign size_value = '43" x 61" (x2)'
-        assign size_value_print = '40” x 58” (x2)'
+        if is_vertical
+          assign size_value = '42.75" x 60.75" (x2)'
+          assign size_value_print = '36" x 54" (x2)'
+        else
+          assign size_value = '60.75" x 42.75" (x2)'
+          assign size_value_print = '54" x 36" (x2)'
+        endif
       when '36" x 54" (x3)' or 'Oversized (x3)'
-        assign size_value = '43" x 61" (x3)'
-        assign size_value_print = '40” x 58” (x3)'
-      when '42" x 63"'
-        assign size_value = '42" x 58.5"'
-        assign size_value_print = '42" x 58.5"'
+        if is_vertical
+          assign size_value = '42.75" x 60.75" (x3)'
+          assign size_value_print = '36" x 54" (x3)'
+        else
+          assign size_value = '60.75" x 42.75" (x3)'
+          assign size_value_print = '54" x 36" (x3)'
+        endif
+      when '42" x 63"' or '63" x 42"'
+        if is_vertical
+          assign size_value = '52.75" x 73.75"'
+          assign size_value_print = '42" x 63"'
+        else
+          assign size_value = '73.75" x 52.75"'
+          assign size_value_print = '63" x 42"'
+        endif
       when '48" x 72"'
-        assign size_value = '42" x 58.5"'
-        assign size_value_print = '42" x 58.5"'
+        if is_vertical
+          assign size_value = '47.25" x 66.75"'
+          assign size_value_print = '39" x 58.5"'
+        else
+          assign size_value = '66.75" x 47.25"'
+          assign size_value_print = '58.5" x 39"'
+        endif
       when '48" x 72" (x2)'
-        assign size_value = '42" x 58.5" (x2)'
-        assign size_value_print = '42" x 58.5" (x2)'
+        if is_vertical
+          assign size_value = '47.25" x 66.75" (x2)'
+          assign size_value_print = '39" x 58.5" (x2)'
+        else
+          assign size_value = '66.75" x 47.25" (x2)'
+          assign size_value_print = '58.5" x 39" (x2)'
+        endif
       when '48" x 72" (x3)'
-        assign size_value = '42" x 58.5" (x3)'
-        assign size_value_print = '42" x 58.5" (x3)'
-      when '10" x 13.5"' or 'Mini'
-        assign size_value = '10" x 13.5"'
-        assign size_value_print = '10" x 13.5"'
+        if is_vertical
+          assign size_value = '47.25" x 66.75" (x3)'
+          assign size_value_print = '39" x 58.5" (x3)'
+        else
+          assign size_value = '66.75" x 47.25" (x3)'
+          assign size_value_print = '58.5" x 39" (x3)'
+        endif
+      when 'Grand'
+        if is_vertical
+          assign size_value = '47.25" x 66.75"'
+          assign size_value_print = '39" x 58.5"'
+        else
+          assign size_value = '66.75" x 47.25"'
+          assign size_value_print = '58.5" x 39"'
+        endif
+      when 'Collector'
+        if is_vertical
+          assign size_value = '52.75" x 73.75"'
+          assign size_value_print = '42" x 63"'
+        else
+          assign size_value = '73.75" x 52.75"'
+          assign size_value_print = '63" x 42"'
+        endif
+        
     endcase
 
     comment
@@ -496,19 +653,54 @@
         assign size_value = value
 
         case value
+          when '10" x 13.5"', 'Mini'
+            if is_vertical
+              assign size_value = '12.5" x 15.5"'
+              assign size_value_print = '8" x 11.5"'
+            else
+              assign size_value = '15.5" x 12.5"'
+              assign size_value_print = '11.5" x 8"'
+            endif
           when 'Mini (x2)'
-            assign size_value = '10" x 13.5" (x2)'
+            if is_vertical
+              assign size_value = '12.5" x 15.5" (x2)'
+              assign size_value_print = '8" x 11.5" (x2)'
+            else
+              assign size_value = '15.5" x 12.5" (x2)'
+              assign size_value_print = '11.5" x 8" (x2)'
+            endif
           when 'Mini (x3)'
-            assign size_value = '10" x 13.5" (x3)'
-          when '11.5" x 17"', 'Small'
-            assign size_value = '15.5" x 21"'
-            assign size_value_print = '14.5” x 20”'
+            if is_vertical
+              assign size_value = '12.5" x 15.5" (x3)'
+              assign size_value_print = '8" x 11.5" (x3)'
+            else
+              assign size_value = '15.5" x 12.5" (x3)'
+              assign size_value_print = '11.5" x 8" (x3)'
+            endif
+          when '11.5" x 17"', '17" x 11.5"', 'Small'
+            if is_vertical
+              assign size_value = '15.5" x 21"'
+              assign size_value_print = '11.5" x 17"'
+            else
+              assign size_value = '21" x 15.5"'
+              assign size_value_print = '17" x 11.5"'
+            endif
           when '11.5" x 17" (x2)', 'Small (x2)'
-            assign size_value = '15.5" x 21" (x2)'
-            assign size_value_print = '14.5” x 20" (x2)'
+            if is_vertical
+              assign size_value = '15.5" x 21" (x2)'
+              assign size_value_print = '11.5" x 17" (x2)'
+            else
+              assign size_value = '21" x 15.5" (x2)'
+              assign size_value_print = '17" x 11.5" (x2)'
+            endif
           when '11.5" x 17" (x3)', 'Small (x3)'
-            assign size_value = '15.5" x 21" (x3)'
-            assign size_value_print = '14.5” x 20" (x3)'
+            if is_vertical
+              assign size_value = '15.5" x 21" (x3)'
+              assign size_value_print = '11.5" x 17" (x3)'
+            else
+              assign size_value = '21" x 15.5" (x3)'
+              assign size_value_print = '17" x 11.5" (x3)'
+            endif
           when '12" x 15.2"'
             assign size_value = '15.5" x 21"'
             assign size_value_print = '15.5" x 21.5"'
@@ -520,76 +712,223 @@
             assign size_value_print = '16” x 22.5” (x2)'
           when '13" x 19.5" (x3)'
             assign size_value = '21.5" x 28" (x3)'
-            assign size_value = '16” x 22.5” (x3)'
-          when '18" x 27"', 'Medium'
-            assign size_value = '22" X 31"'
-            assign size_value_print = '21” x 30”'
+            assign size_value_print = '16” x 22.5” (x3)'
+          when '18" x 27"', '27" x 18"', 'Medium'
+            if is_vertical
+              assign size_value = '22" x 31"'
+              assign size_value_print = '18" x 27"'
+            else
+              assign size_value = '31" x 22"'
+              assign size_value_print = '27" x 18"'
+            endif
           when '18" x 27" (x2)', 'Medium (x2)'
-            assign size_value = '22" x 31" (x2)'
-            assign size_value_print = '21” x 30” (x2)'
+            if is_vertical
+              assign size_value = '22" x 31" (x2)'
+              assign size_value_print = '18" x 27" (x2)'
+            else
+              assign size_value = '31" x 22" (x2)'
+              assign size_value_print = '27" x 18" (x2)'
+            endif
           when '18" x 27" (x3)', 'Medium (x3)'
-            assign size_value = '22” x 31” (x3)'
-            assign size_value = '21” x 30” (x3)'
+            if is_vertical
+              assign size_value = '22" x 31" (x3)'
+              assign size_value_print = '18" x 27" (x3)'
+            else
+              assign size_value = '31" x 22" (x3)'
+              assign size_value_print = '27" x 18" (x3)'
+            endif
           when '20" x 30"'
-            assign size_value = '30.75" x 40.75"'
-            assign size_value_print = '29” x 39”'
+            if is_vertical
+              assign size_value = '22" x 31"'
+              assign size_value_print = '18" x 27"'
+            else
+              assign size_value = '31" x 22"'
+              assign size_value_print = '27" x 18"'
+            endif
           when '20" x 30" (x2)'
-            assign size_value = '30.75" x 40.75" (x2)'
-            assign size_value_print = '24” x 34” (x2)'
+            if is_vertical
+              assign size_value = '22" x 31" (x2)'
+              assign size_value_print = '18" x 27" (x2)'
+            else
+              assign size_value = '31" x 22" (x2)'
+              assign size_value_print = '27" x 18" (x2)'
+            endif
           when '20" x 30" (x3)'
-            assign size_value = '30.75" x 40.75" (x3)'
-            assign size_value_print = '24” x 34” (x3)'
-          when '24" x 36"', 'Large'
-            assign size_value = '29.5" x 41.5"'
-            assign size_value_print = '28.5” x 40.5”'
+            if is_vertical
+              assign size_value = '22" x 31" (x3)'
+              assign size_value_print = '18" x 27" (x3)'
+            else
+              assign size_value = '31" x 22" (x3)'
+              assign size_value_print = '27" x 18" (x3)'
+            endif
+          when '24" x 36"', '36" x 24"', 'Large'
+            if is_vertical
+              assign size_value = '29.5" x 41.5"'
+              assign size_value_print = '24" x 36"'
+            else
+              assign size_value = '41.5" x 29.5"'
+              assign size_value_print = '36" x 24"'
+            endif
           when '24" x 36" (x2)', 'Large (x2)'
-            assign size_value = '29.5" x 41.5" (x2)'
-            assign size_value_print = '28.5” x 40.5” (x2)'
+            if is_vertical
+              assign size_value = '29.5" x 41.5" (x2)'
+              assign size_value_print = '24" x 36" (x2)'
+            else
+              assign size_value = '41.5" x 29.5" (x2)'
+              assign size_value_print = '36" x 24" (x2)'
+            endif
           when '24" x 36" (x3)', 'Large (x3)'
-            assign size_value = '29.5" x 41.5" (x3)'
-            assign size_value_print = '28.5” x 40.5” (x3)'
-          when '30" x 45"', 'X-Large'
-            assign size_value = '36" x 51"'
-            assign size_value_print = '34.5”x 49.5”'
+            if is_vertical
+              assign size_value = '29.5" x 41.5" (x3)'
+              assign size_value_print = '24" x 36" (x3)'
+            else
+              assign size_value = '41.5" x 29.5" (x3)'
+              assign size_value_print = '36" x 24" (x3)'
+            endif
+          when '30" x 45"', '45" x 30"', 'X-Large'
+            if is_vertical
+              assign size_value = '37.25" x 52.25"'
+              assign size_value_print = '30" x 45"'
+            else
+              assign size_value = '52.25" x 37.25"'
+              assign size_value_print = '45" x 30"'
+            endif
           when '30" x 45" (x2)', 'X-Large (x2)', 'X-Large(x2)'
-            assign size_value = '36" x 51" (x2)'
-            assign size_value_print = '34.5”x 49.5” (x2)'
+            if is_vertical
+              assign size_value = '37.25" x 52.25" (x2)'
+              assign size_value_print = '30" x 45" (x2)'
+            else
+              assign size_value = '52.25" x 37.25" (x2)'
+              assign size_value_print = '45" x 30" (x2)'
+            endif
           when '30" x 45" (x3)', 'X-Large (x3)'
-            assign size_value = '36" x 51" (x3)'
-            assign size_value_print = '34.5”x 49.5” (x3)'
+            if is_vertical
+              assign size_value = '37.25" x 52.25" (x3)'
+              assign size_value_print = '30" x 45" (x3)'
+            else
+              assign size_value = '52.25" x 37.25" (x3)'
+              assign size_value_print = '45" x 30" (x3)'
+            endif
           when '32" x 48"'
-            assign size_value = '42" x 58.5"'
-            assign size_value_print = '40” x 56”'
+            if is_vertical
+              assign size_value = '29.5" x 41.5"'
+              assign size_value_print = '24" x 36"'
+            else
+              assign size_value = '41.5" x 29.5"'
+              assign size_value_print = '36" x 24"'
+            endif
           when '32" x 48" (x2)'
-            assign size_value = '42" x 58.5" (x2)'
-            assign size_value_print = '36” x 52” (x2)'
+            if is_vertical
+              assign size_value = '29.5" x 41.5" (x2)'
+              assign size_value_print = '24" x 36" (x2)'
+            else
+              assign size_value = '41.5" x 29.5" (x2)'
+              assign size_value_print = '36" x 24" (x2)'
+            endif
           when '32" x 48" (x3)'
-            assign size_value = '42" x 58.5" (x3)'
-            assign size_value_print = '36” x 52” (x3)'
-          when '36" x 54"', 'Oversized'
-            assign size_value = '43" x 61"'
-            assign size_value_print = '40” x 58”'
+            if is_vertical
+              assign size_value = '29.5" x 41.5" (x3)'
+              assign size_value_print = '24" x 36" (x3)'
+            else
+              assign size_value = '41.5" x 29.5" (x3)'
+              assign size_value_print = '36" x 24" (x3)'
+            endif
+          when '36" x 54"', '54" x 36"', 'Oversized'
+            if is_vertical
+              assign size_value = '42.75" x 60.75"'
+              assign size_value_print = '36" x 54"'
+            else
+              assign size_value = '60.75" x 42.75"'
+              assign size_value_print = '54" x 36"'
+            endif
           when '36" x 54" (x2)', 'Oversized (x2)'
-            assign size_value = '43" x 61" (x2)'
-            assign size_value_print = '40” x 58” (x2)'
+            if is_vertical
+              assign size_value = '42.75" x 60.75" (x2)'
+              assign size_value_print = '36" x 54" (x2)'
+            else
+              assign size_value = '60.75" x 42.75" (x2)'
+              assign size_value_print = '54" x 36" (x2)'
+            endif
           when '36" x 54" (x3)', 'Oversized (x3)'
-            assign size_value = '43" x 61" (x3)'
-            assign size_value_print = '40” x 58” (x3)'
-          when '42" x 63"'
-            assign size_value = '42" x 58.5"'
-            assign size_value_print = '42" x 58.5"'
+            if is_vertical
+              assign size_value = '42.75" x 60.75" (x3)'
+              assign size_value_print = '36" x 54" (x3)'
+            else
+              assign size_value = '60.75" x 42.75" (x3)'
+              assign size_value_print = '54" x 36" (x3)'
+            endif
+          when '42" x 63"', '63" x 42"'
+            if is_vertical
+              assign size_value = '52.75" x 73.75"'
+              assign size_value_print = '42" x 63"'
+            else
+              assign size_value = '73.75" x 52.75"'
+              assign size_value_print = '63" x 42"'
+            endif
           when '48" x 72"'
-            assign size_value = '42" x 58.5"'
-            assign size_value_print = '42" x 58.5"'
+            if is_vertical
+              assign size_value = '47.25" x 66.75"'
+              assign size_value_print = '39" x 58.5"'
+            else
+              assign size_value = '66.75" x 47.25"'
+              assign size_value_print = '58.5" x 39"'
+            endif
           when '48" x 72" (x2)'
-            assign size_value = '42" x 58.5" (x2)'
-            assign size_value_print = '42" x 58.5" (x2)'
+            if is_vertical
+              assign size_value = '47.25" x 66.75" (x2)'
+              assign size_value_print = '39" x 58.5" (x2)'
+            else
+              assign size_value = '66.75" x 47.25" (x2)'
+              assign size_value_print = '58.5" x 39" (x2)'
+            endif
           when '48" x 72" (x3)'
-            assign size_value = '42" x 58.5" (x3)'
-            assign size_value_print = '42" x 58.5" (x3)'
-          when '10" x 13.5"', 'Mini'
-            assign size_value = '10" x 13.5"'
-            assign size_value_print = '10" x 13.5"'
+            if is_vertical
+              assign size_value = '47.25" x 66.75" (x3)'
+              assign size_value_print = '39" x 58.5" (x3)'
+            else
+              assign size_value = '66.75" x 47.25" (x3)'
+              assign size_value_print = '58.5" x 39" (x3)'
+            endif
+          when 'Grand'
+            if is_vertical
+              assign size_value = '47.25" x 66.75"'
+              assign size_value_print = '39" x 58.5"'
+            else
+              assign size_value = '66.75" x 47.25"'
+              assign size_value_print = '58.5" x 39"'
+            endif
+          when 'Collector'
+            if is_vertical
+              assign size_value = '52.75" x 73.75"'
+              assign size_value_print = '42" x 63"'
+            else
+              assign size_value = '73.75" x 52.75"'
+              assign size_value_print = '63" x 42"'
+            endif
+          when '60" x 90"'
+            if is_vertical
+              assign size_value = '52.75" x 73.75"'
+              assign size_value_print = '42" x 63"'
+            else
+              assign size_value = '73.75" x 52.75"'
+              assign size_value_print = '63" x 42"'
+            endif
+          when '60" x 90" (x2)', 'Collector (x2)'
+            if is_vertical
+              assign size_value = '52.75" x 73.75" (x2)'
+              assign size_value_print = '42" x 63" (x2)'
+            else
+              assign size_value = '73.75" x 52.75" (x2)'
+              assign size_value_print = '63" x 42" (x2)'
+            endif
+          when '60" x 90" (x3)', 'Collector (x3)'
+            if is_vertical
+              assign size_value = '52.75" x 73.75" (x3)'
+              assign size_value_print = '42" x 63" (x3)'
+            else
+              assign size_value = '73.75" x 52.75" (x3)'
+              assign size_value_print = '63" x 42" (x3)'
+            endif
         endcase
 
         comment
@@ -669,27 +1008,49 @@
               assign size_class = 'size-large'
               assign size_title = 'Large'
               assign size_value = '36” x 52” (x3)'
+            when 'Grand'
+              assign size_class = 'size-grand'
+              assign size_title = 'Grand'
+              if is_vertical
+                assign size_value = '47.25" x 66.75"'
+              else
+                assign size_value = '66.75" x 47.25"'
+              endif
+            when 'Collector'
+              assign size_class = 'size-collector'
+              assign size_title = 'Collector'
+              if is_vertical
+                assign size_value = '52.75" x 73.75"'
+              else
+                assign size_value = '73.75" x 52.75"'
+              endif
           endcase
         endif
 
         comment
           PRINT_SIZE_NAMES
         endcomment
-        if value contains '11.5" x 17"' or value contains '13" x 19.5"' or value contains 'Small'
+        if value contains '11.5" x 17"' or value contains '17" x 11.5"' or value contains '13" x 19.5"' or value contains 'Small'
           assign size_class = 'size-small'
           assign size_title = 'Small'
-        elsif value contains '18" x 27"' or value contains '20" x 30"' or value contains 'Medium'
+        elsif value contains '18" x 27"' or value contains '27" x 18"' or value contains '20" x 30"' or value contains 'Medium'
           assign size_class = 'size-medium'
           assign size_title = 'Medium'
-        elsif value contains '30" x 45"' or value contains '32" x 48"' or value contains 'X-Large'
+        elsif value contains '30" x 45"' or value contains '45" x 30"' or value contains '32" x 48"' or value contains 'X-Large'
           assign size_class = 'size-x-large'
           assign size_title = 'X-Large'
-        elsif value contains '24" x 36"' or value contains 'Large'
+        elsif value contains '24" x 36"' or value contains '36" x 24"' or value contains 'Large'
           assign size_class = 'size-large'
           assign size_title = 'Large'
-        elsif value contains '36" x 54"' or value contains 'Oversized'
+        elsif value contains '36" x 54"' or value contains '54" x 36"' or value contains 'Oversized'
           assign size_class = 'size-oversized'
           assign size_title = 'Oversized'
+        elsif value contains 'Grand' or value contains '48" x 72"' or value contains '58.5" x 39"' or value contains '39" x 58.5"'
+          assign size_class = 'size-grand'
+          assign size_title = 'Grand'
+        elsif value contains 'Collector' or value contains '60" x 90"' or value contains '63" x 42"' or value contains '42" x 63"'
+          assign size_class = 'size-collector'
+          assign size_title = 'Collector'
         elsif value contains '10" x 13.5"' or value contains 'Mini'
           assign size_class = 'size-mini'
           assign size_title = 'Mini'
@@ -836,12 +1197,27 @@
         endfor
 
         for variant in product.variants
+
+          assign option_1 = variant.option1
+          assign option_2 = variant.option2
+          assign option_3 = variant.option3
+
+          if option_1 contains 'Anti-Glare'
+            assign option_1 = ''
+          endif
+          if option_2 contains 'Anti-Glare'
+            assign option_2 = ''
+          endif
+          if option_3 contains 'Anti-Glare'
+            assign option_3 = ''
+          endif
+
           if has_3_options
-            if variant.option1 contains 'No Frame' and variant.option2 contains 'No Frame' and variant.option3 == current_variant_current_option.option3
+            if option_1 contains 'No Frame' and option_2 contains 'No Frame' and option_3 == current_variant_current_option.option3
               assign print_only_variant = variant
             endif
           else
-            if variant.option1 contains 'No Frame' and variant.option2 contains 'No Frame' or variant.option3 contains 'No Frame'
+            if option_1 contains 'No Frame' and option_2 contains 'No Frame' or option_3 contains 'No Frame'
               assign print_only_variant = variant
             endif
           endif
@@ -919,6 +1295,9 @@
           data-value-edition-count="{{ current_variant_current_option.metafields.editions.editionCount }}"
           data-value-edition-type="{{ current_variant_current_option.metafields.editions.editionType }}"
           data-add-to-cart-form="ProductSubmitButton-{{ section_id }}"
+          {% if value contains 'Mini' %}
+            style="order: 99;"
+          {% endif %}
         >
           {% comment %}
             Original Code
@@ -1451,7 +1830,7 @@
             {% if option.selected_value == value %}
               checked
             {% endif %}
-            class="{% if option_disabled %}disabled{% endif %} {% if value contains 'No Frame' and option.selected_value == 'Mini' %}disabled{% endif %} {% if option_downcased == 'frame style' and value contains 'No Frame' %}noframe-input{% endif %}"
+            class="{% if option_disabled %}disabled{% endif %} {% if option_downcased == 'frame style' and value contains 'No Frame' %}noframe-input{% endif %}"
           >
           <label
             for="{{ section_id }}-{{ option.position }}-{{ forloop.index0 }}"
@@ -1522,13 +1901,13 @@
     -%}
 
     {% unless is_a_final_sale_product %}
-      <div class="input-label-wrap selection-footer">
+      <div class="input-label-wrap selection-footer" style="order: 101;">
         <div class="flex">
           <div class="size-more-button-wrap">
             {% if product.type != 'general' and option.name == 'Print Size' and section_id != 'cart-drawer' %}
               <a
                 href="javascript:"
-                onclick="this.closest('.variant-picker__container').classList.add('active')"
+                onclick="event.stopPropagation(); this.closest('.variant-picker__container').classList.add('active')"
                 class="size-and-more"
                 >Sizing & More</a
               >
@@ -1537,7 +1916,7 @@
 
           <a
             href="javascript:"
-            onclick="this.closest('.variant-picker__container').classList.add('active')"
+            onclick="event.stopPropagation(); this.closest('.variant-picker__container').classList.add('active')"
             class="edition-print"
             {% unless first_variant_with_an_edition %}
               style="display:none;"

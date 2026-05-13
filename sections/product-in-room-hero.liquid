@@ -1,0 +1,998 @@
+{%- liquid
+  assign is_vertical = false
+  if product.metafields['Photography Data'].Orientation == 'vertical'
+    assign is_vertical = true
+  endif
+
+  if product.metafields.custom.inroom_images.value
+    assign inroom_metaobject = product.metafields.custom.inroom_images.value
+  elsif is_vertical
+    assign inroom_metaobject = shop.metaobjects.product_inroom_images['default-vertical']
+  else
+    assign inroom_metaobject = shop.metaobjects.product_inroom_images.default
+  endif
+
+  assign arrangement = 'default'
+  if product.metafields['Photography Data']['Panel Arrangement']
+    assign arrangement = product.metafields['Photography Data']['Panel Arrangement'] | downcase
+  endif
+
+  assign inroom_panel_limit = 1
+  case arrangement
+    when 'diptych'
+      assign inroom_panel_limit = 2
+    when 'triptych'
+      assign inroom_panel_limit = 3
+  endcase
+-%}
+
+{%- if inroom_metaobject != blank -%}
+  <style>
+    .in-room-hero-section {
+      width: 100%;
+      padding: 0;
+      margin: 0;
+    }
+
+    .in-room-hero {
+      position: relative;
+      width: 100%;
+      /* Remove fixed height, let children drive the aspect ratio or set an aspect ratio if needed, but we can do display: grid trick */
+      height: auto;
+      display: grid;
+    }
+
+    .in-room-hero > * {
+      grid-area: 1 / 1;
+    }
+
+    .in-room-hero__desktop,
+    .in-room-hero__mobile {
+      width: 100%;
+      height: auto;
+      position: relative;
+      display: grid;
+    }
+
+    .in-room-hero__image {
+      grid-area: 1 / 1;
+      width: 100%;
+      height: auto;
+      object-fit: contain; /* or just width 100%, height auto since object-fit contain on an absolute element can leave whitespace */
+      opacity: 0;
+      transition: opacity 0.5s ease-in-out;
+      pointer-events: none;
+      z-index: 1;
+      display: block;
+    }
+
+    /* Deleted the weird first-child comment block */
+
+    .in-room-hero__image.active {
+      opacity: 1;
+      z-index: 2;
+    }
+
+    /* Mobile styles */
+    @media screen and (max-width: 767px) {
+      .in-room-hero__desktop {
+        display: none;
+      }
+      .in-room-hero__mobile {
+        display: grid;
+      }
+
+    }
+
+    /* Desktop styles */
+    @media screen and (min-width: 768px) {
+      .in-room-hero__desktop {
+        display: grid;
+      }
+      .in-room-hero__mobile {
+        display: none;
+      }
+    }
+
+    .in-room-hero__floater {
+      align-self: end;
+      justify-self: center;
+      position: sticky;
+      bottom: 40px; /* Viewport threshold - keeping this explicit is safer cross-browser if margin-bottom is used for placement */
+      margin-bottom: 40px;
+      background: #ffffff;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      z-index: 2;
+      box-shadow: 0px 0px 14px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s ease;
+      max-width: 90%;
+      width: max-content;
+      border-radius: 14px;
+      padding: 15px 45px 15px 15px;
+      min-width: 330px;
+    }
+
+    .in-room-hero__floater::after {
+      content: '';
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-bottom: 1px solid#555;
+      border-right: 1px solid#555;
+      right: 15px;
+      transform: translateY(-50%) rotate(45deg);
+      top: 50%;
+    }
+
+    .in-room-hero__floater:hover {
+      transform: translateY(-2px);
+    }
+
+    .in-room-hero__featured-print-container {
+      width: 48%;
+      height: 35%;
+      position: absolute;
+      top: 30%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .in-room-hero__featured-print-container:has(.in-room-hero__featured-print.size-oversized),
+    .in-room-hero__featured-print-container:has(.in-room-hero__featured-print.size-x-large),
+    .in-room-hero__featured-print-container:has(.in-room-hero__featured-print.size-collector) {
+      height: 40%;
+      top: 35%;
+    }
+
+    /* Mobile styles */
+    @media screen and (max-width: 767px) {
+      .in-room-hero__featured-print-container:has(.in-room-hero__featured-print.size-oversized),
+      .in-room-hero__featured-print-container:has(.in-room-hero__featured-print.size-x-large),
+      .in-room-hero__featured-print-container:has(.in-room-hero__featured-print.size-collector) {
+        height: 40%;
+        top: 44%;
+      }
+    }
+
+    .in-room-hero__featured-print {
+      position: absolute;
+      bottom: auto !important;
+      left: auto;
+      top: auto;
+      transform: none;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      /* Match main preview card__inner percentage logic */
+      --in-room-preview-panels: 1;
+      --in-room-preview-single-width: 25%;
+      width: calc(var(--in-room-preview-single-width) * var(--in-room-preview-panels));
+      aspect-ratio: var(--in-room-featured-art-aspect, 4 / 3);
+      container-type: inline-size;
+    }
+
+    .in-room-hero__featured-print[data-arrangement='diptych']
+    .in-room-hero__featured-print[data-arrangement='triptych']  {
+      width: calc(var(--in-room-preview-double-width) * var(--in-room-preview-panels), var(--in-room-preview-triple-width) * var(--in-room-preview-panels));
+    }
+
+    .in-room-hero--vertical .in-room-hero__featured-print {
+      --in-room-featured-art-aspect: 1.4;
+    }
+
+    /* Multi-panel arrangements (match framed layout behavior on PDP) */
+    .in-room-hero .in-room-hero__featured-print[data-arrangement='diptych'] {
+      --in-room-featured-art-aspect: auto;
+      --in-room-preview-panels: 2;
+    }
+
+    .in-room-hero__featured-print.size-min,
+    .in-room-hero__featured-print.size-small,
+    .in-room-hero__featured-print.size-medium,
+    .in-room-hero__featured-print.size-large {
+      bottom: 0;
+    }
+
+    .in-room-hero__featured-print.size-collector,
+    .in-room-hero__featured-print.size-oversized,
+    .in-room-hero__featured-print.size-x-large {
+      bottom: 0;
+    }
+
+    .in-room-hero .in-room-hero__featured-print[data-arrangement='triptych'] {
+      --in-room-featured-art-aspect: 9 / 4;
+      --in-room-preview-panels: 3;
+    }
+
+    .in-room-hero__featured-panels {
+      width: 100%;
+      height: fit-content;
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .in-room-hero__featured-panel {
+      flex: 1 1 0;
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+    }
+
+    .in-room-hero__featured-panel .frame {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Multi-panel: match main gallery — frame unit per panel; stack height from content */
+    .in-room-hero__featured-print[data-arrangement='diptych'] .in-room-hero__featured-panel .frame,
+    .in-room-hero__featured-print[data-arrangement='triptych'] .in-room-hero__featured-panel .frame {
+      --frame-unit: 0.58cqw;
+    }
+
+    .in-room-hero__featured-print[data-arrangement='diptych'] .in-room-hero__featured-panel .frame,
+    .in-room-hero__featured-print[data-arrangement='diptych'] .in-room-hero__featured-panel .mat,
+    .in-room-hero__featured-print[data-arrangement='diptych'] .in-room-hero__featured-panel .mat--edge,
+    .in-room-hero__featured-print[data-arrangement='diptych'] .in-room-hero__featured-panel .print--edge,
+    .in-room-hero__featured-print[data-arrangement='triptych'] .in-room-hero__featured-panel .frame,
+    .in-room-hero__featured-print[data-arrangement='triptych'] .in-room-hero__featured-panel .mat,
+    .in-room-hero__featured-print[data-arrangement='triptych'] .in-room-hero__featured-panel .mat--edge,
+    .in-room-hero__featured-print[data-arrangement='triptych'] .in-room-hero__featured-panel .print--edge {
+      height: fit-content;
+      width: 100%;
+    }
+
+    .in-room-hero__featured-print[data-arrangement='diptych'] .in-room-hero__featured-panel .print--edge .media,
+    .in-room-hero__featured-print[data-arrangement='triptych'] .in-room-hero__featured-panel .print--edge .media {
+      height: fit-content;
+      width: 100% !important;
+    }
+
+    .in-room-hero__featured-print[data-arrangement='diptych'] .in-room-hero__featured-panel .media img,
+    .in-room-hero__featured-print[data-arrangement='triptych'] .in-room-hero__featured-panel .media img {
+      width: 100%;
+      transform: none !important;
+      top: 0;
+      left: 0;
+    }
+
+    /* Coded frame (same structure as main-product) - match main-product frame styles */
+    .in-room-hero__featured-print .frame {
+      --frame-unit: 0.35cqw;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      min-height: 0;
+      /* padding: var(--gm-frame-pad-y, var(--gm-frame-pad, calc(var(--frame-unit) * 8.9)))
+        var(--gm-frame-pad-x, var(--gm-frame-pad, calc(var(--frame-unit) * 8.9))); */
+        padding: var(--gm-frame-pad-x, var(--gm-frame-pad, calc(var(--frame-unit) * 8.9)));
+      background-color: #eff4f7;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      transition: 0.1s all;
+    }
+
+    .in-room-hero__featured-print .mat {
+      width: 100%;
+      height: 100%;
+      /* padding: var(--gm-mat-pad-y, var(--gm-mat-pad, calc(var(--frame-unit) * 8.6)))
+        var(--gm-mat-pad-x, var(--gm-mat-pad, calc(var(--frame-unit) * 8.6))); */
+        padding: var(--gm-mat-pad-x, var(--gm-mat-pad, calc(var(--frame-unit) * 8.6)));
+      background: #f7f6fd;
+      box-shadow: inset calc(var(--frame-unit) * 0.36) calc(var(--frame-unit) * 0.36) calc(var(--frame-unit) * 1.8) #aaa;
+    }
+
+    .in-room-hero__featured-print .mat--edge {
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      background: transparent;
+      border: 0;
+    }
+
+    .in-room-hero__featured-print .print--edge {
+      width: 100%;
+      height: 100%;
+      background: #fafafc;
+      border-top: calc(var(--frame-unit) * 0.72) solid #ccc;
+      border-left: calc(var(--frame-unit) * 0.72) solid #ccc;
+      border-bottom: calc(var(--frame-unit) * 0.36) solid #ddd;
+      border-right: calc(var(--frame-unit) * 0.36) solid #ddd;
+      position: relative;
+      /* padding: var(--gm-print-border-pad-y, var(--gm-print-border-pad, calc(var(--frame-unit) * 10)))
+        var(--gm-print-border-pad-x, var(--gm-print-border-pad, calc(var(--frame-unit) * 10))); */
+      padding: var(--gm-print-border-pad-x, var(--gm-print-border-pad, calc(var(--frame-unit) * 10)));
+    }
+
+    .in-room-hero__featured-print .print--edge .media {
+      width: 100%;
+      height: 100%;
+      padding-bottom: 0;
+      position: relative;
+    }
+
+    .in-room-hero__featured-print .print--edge .media img {
+      position: relative;
+    }
+
+    .in-room-hero__featured-print .print--edge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .in-room-hero__featured-print .print--edge .print--signature {
+      position: absolute;
+      right: var(--gm-print-border-pad-x, var(--gm-print-border-pad, calc(var(--frame-unit) * 10)));
+      bottom: 0;
+      pointer-events: none;
+      z-index: 2;
+      height: var(--gm-print-border-pad-y, var(--gm-print-border-pad, calc(var(--frame-unit) * 10)));
+      opacity: 0.85;
+      display: flex;
+    }
+
+    .in-room-hero__featured-print .print--edge .print--signature img {
+      width: auto;
+      height: 80%;
+      display: block;
+    }
+
+    .in-room-hero__featured-print .frame.frame-style--sb {
+      padding: var(--gm-frame-pad-y, var(--gm-frame-pad, calc(var(--frame-unit) * 10.7)))
+        var(--gm-frame-pad-x, var(--gm-frame-pad, calc(var(--frame-unit) * 10.7)));
+      {% comment %} box-shadow: 5px 5px 8px #ccc; {% endcomment %}
+    }
+
+    .in-room-hero__featured-print .frame.frame-style--sb .mat {
+      background: #fafafc;
+      box-shadow: inset calc(var(--gm-frame-pad) * 0.2) calc(var(--gm-frame-pad) * 0.2) calc(var(--gm-frame-pad) * 0.5) #aaa !important;
+    }
+
+    .in-room-hero__featured-print .frame.frame-style--sb .print--edge {
+      background: #fafafc;
+      border-color: #fafafc;
+    }
+
+    .in-room-hero__featured-print .frame.frame-style--none,
+    .in-room-hero__featured-print .frame.frame-color--none {
+      padding: 0;
+      background: transparent;
+    }
+
+    .in-room-hero__featured-print .frame.frame-style--none .mat--edge,
+    .in-room-hero__featured-print .frame.frame-color--none .mat--edge,
+    .in-room-hero__featured-print .frame.frame-style--none .print--edge,
+    .in-room-hero__featured-print .frame.frame-color--none .print--edge {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .in-room-hero__featured-print .frame.frame-style--none .print--edge .print--signature,
+    .in-room-hero__featured-print .frame.frame-color--none .print--edge .print--signature {
+      display: none;
+    }
+
+    .in-room-hero__featured-print .frame.frame-style--none .mat,
+    .in-room-hero__featured-print .frame.frame-color--none .mat {
+      padding: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .in-room-hero__featured-print .frame.frame-color--black {
+      background-color: #1a1a1a;
+    }
+
+    .in-room-hero__featured-print .frame.frame-color--white {
+      background-color: #eff4f7;
+    }
+
+    .in-room-hero__featured-print .frame.frame-color--blue {
+      background-image: url("{{ 'frame-blue.jpg' | asset_url }}");
+    }
+
+    .in-room-hero__featured-print .frame.frame-color--natural {
+      background-image: url("{{ 'frame-natural.jpg' | asset_url }}");
+    }
+
+    /* Horizontal single width percentages (same as main preview card__inner) */
+    .in-room-hero__featured-print.size-mini {
+      --in-room-preview-single-width: 20%;
+    }
+
+    .in-room-hero__featured-print.size-small {
+      --in-room-preview-single-width: 25%;
+    }
+
+    .in-room-hero__featured-print.size-medium {
+      --in-room-preview-single-width: 30%;
+    }
+
+    .in-room-hero__featured-print.size-large {
+      --in-room-preview-single-width: 35%;
+    }
+
+    .in-room-hero__featured-print.size-x-large {
+      --in-room-preview-single-width: 50%;
+      --in-room-preview-double-width: 45%;
+    }
+
+    .in-room-hero__featured-print.size-oversized {
+      --in-room-preview-single-width: 56%;
+      --in-room-preview-double-width: 50%;
+    }
+
+    .in-room-hero__featured-print.size-collector {
+      --in-room-preview-single-width: 60%;
+      --in-room-preview-double-width: 52%;
+    }
+
+    /* Vertical single width percentages (same as main preview card__inner) */
+    .in-room-hero--vertical .in-room-hero__featured-print.size-mini {
+      --in-room-preview-single-width: 17%;
+    }
+
+    .in-room-hero--vertical .in-room-hero__featured-print.size-small {
+      --in-room-preview-single-width: 19%;
+    }
+
+    .in-room-hero--vertical .in-room-hero__featured-print.size-medium {
+      --in-room-preview-single-width: 21%;
+    }
+
+    .in-room-hero--vertical .in-room-hero__featured-print.size-large {
+      --in-room-preview-single-width: 23%;
+    }
+
+    .in-room-hero--vertical .in-room-hero__featured-print.size-x-large {
+      --in-room-preview-single-width: 25%;
+      --in-room-preview-double-width: 25%;
+    }
+
+    .in-room-hero--vertical .in-room-hero__featured-print.size-oversized,
+    .in-room-hero--vertical .in-room-hero__featured-print.size-grand {
+      --in-room-preview-single-width: 27%;
+      --in-room-preview-double-width: 27%;
+    }
+
+    .in-room-hero--vertical .in-room-hero__featured-print.size-collector {
+      --in-room-preview-single-width: 30%;
+      --in-room-preview-double-width: 30%;
+    }
+
+    @media screen and (max-width: 767px) {
+      .in-room-hero--vertical .in-room-hero__featured-print.size-x-large {
+        --in-room-preview-single-width: 34%;
+      }
+
+      .in-room-hero--vertical .in-room-hero__featured-print.size-oversized,
+      .in-room-hero--vertical .in-room-hero__featured-print.size-grand {
+        --in-room-preview-single-width: 37%;
+      }
+
+      .in-room-hero--vertical .in-room-hero__featured-print.size-collector {
+        --in-room-preview-single-width: 40%;
+      }
+    }
+
+    .in-room-hero__floater-image {
+      width: auto;
+      height: 50px;
+      flex-shrink: 0;
+      aspect-ratio: 1.4;
+      border: 3px solid #d3d3d37d;
+    }
+
+    .in-room-hero--vertical .in-room-hero__floater-image {
+      aspect-ratio: 3 / 4;
+    }
+
+    .in-room-hero__floater-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .in-room-hero__floater-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .in-room-hero__floater-title {
+      font-size: 14px;
+      font-weight: 400;
+      margin-bottom: 4px;
+      line-height: 1.2;
+      letter-spacing: 0;
+      text-transform: capitalize;
+      color: #333;
+    }
+
+    .in-room-hero__floater-cta {
+      font-weight: 400;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: gray;
+    }
+
+    @media screen and (max-width: 767px) {
+
+      .in-room-hero__featured-print-container {
+        width: 100%;
+      }
+      .in-room-hero__floater {
+        bottom: 40px;
+        margin-bottom: 40px;
+        width: 90%;
+        max-width: 350px;
+      }
+
+      .in-room-hero__featured-print.size-min,
+      .in-room-hero__featured-print.size-small,
+      .in-room-hero__featured-print.size-medium,
+      .in-room-hero__featured-print.size-large {
+        bottom: 0;
+      }
+
+      .in-room-hero__featured-print.size-collector,
+      .in-room-hero__featured-print.size-oversized,
+      .in-room-hero__featured-print.size-x-large {
+        bottom: 0;
+      }
+
+      .in-room-hero .in-room-hero__featured-print[data-arrangement='triptych'].size-mini,
+      .in-room-hero .in-room-hero__featured-print[data-arrangement='triptych'].size-small,
+      .in-room-hero .in-room-hero__featured-print[data-arrangement='triptych'].size-medium,
+      .in-room-hero .in-room-hero__featured-print[data-arrangement='triptych'].size-large {
+        bottom: 40%;
+      }
+
+      .in-room-hero .in-room-hero__featured-print[data-arrangement='triptych'].size-oversized,
+      .in-room-hero .in-room-hero__featured-print[data-arrangement='triptych'].size-x-large,
+      .in-room-hero .in-room-hero__featured-print[data-arrangement='triptych'].size-collector {
+        bottom: 0;
+      }
+    }
+
+    .in-room-hero__featured-print[data-has-frame='false'] .frame {
+      padding: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .in-room-hero__featured-print[data-has-frame='false'] .frame .mat,
+    .in-room-hero__featured-print[data-has-frame='false'] .frame .mat--edge,
+    .in-room-hero__featured-print[data-has-frame='false'] .frame .print--edge {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .in-room-hero__featured-print[data-has-frame='false'] .frame .print--edge .print--signature {
+      display: none;
+    }
+  </style>
+
+  <div class="in-room-hero {% if is_vertical %}in-room-hero--vertical{% endif %}" data-section-id="{{ section.id }}">
+    <div class="in-room-hero__desktop">
+      {%- for image in inroom_metaobject.desktop_images.value -%}
+        {%- if image -%}
+          {{
+            image
+            | image_url: width: 3000
+            | image_tag:
+              loading: 'eager',
+              preload: true,
+              class: 'in-room-hero__image',
+              sizes: '100vw',
+              widths: '375, 550, 750, 1100, 1500, 1780, 2000, 3000',
+              data-index: forloop.index0
+          }}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <div class="in-room-hero__mobile">
+      {%- for image in inroom_metaobject.mobile_images.value -%}
+        {%- if image -%}
+          {{
+            image
+            | image_url: width: 1500
+            | image_tag:
+              loading: 'eager',
+              preload: true,
+              class: 'in-room-hero__image',
+              sizes: '100vw',
+              widths: '375, 550, 750, 1100, 1500',
+              data-index: forloop.index0
+          }}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <div class="in-room-hero__featured-print-container">
+      <div
+        class="in-room-hero__featured-print"
+        data-has-frame="true"
+        data-arrangement="{{ arrangement }}"
+        data-frame-size="size-large"
+      >
+        <div class="in-room-hero__featured-panels">
+          {%- assign rendered_panels = 0 -%}
+          {%- for image in product.images -%}
+            {%- if image.alt contains '(hidden)' -%}{%- continue -%}{%- endif -%}
+            {%- if rendered_panels >= inroom_panel_limit -%}{%- break -%}{%- endif -%}
+            {%- assign rendered_panels = rendered_panels | plus: 1 -%}
+
+            <div class="in-room-hero__featured-panel">
+              <div class="frame frame-style--pa frame-color--white">
+                <div class="mat">
+                  <div class="mat--edge">
+                    <div class="print--edge">
+                      <div class="media media--transparent media--hover-effect">
+                        {{
+                          image
+                          | image_url: width: 1200
+                          | image_tag: loading: 'eager', sizes: '(min-width: 768px) 40vw, 80vw'
+                        }}
+                      </div>
+                      {% if rendered_panels >= inroom_panel_limit %}
+                        <div class="print--signature" aria-hidden="true">
+                          <img
+                            src="{{ 'signature-v1.svg' | asset_url }}"
+                            alt=""
+                            loading="lazy"
+                            width="140"
+                            height="45"
+                          >
+                        </div>
+                      {% endif %}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+
+    <div class="in-room-hero__floater">
+      <div class="in-room-hero__floater-image">
+        {{ product.featured_image | image_url: width: 120 | image_tag: loading: 'lazy' }}
+      </div>
+      <div class="in-room-hero__floater-content">
+        <span class="in-room-hero__floater-title">{{ product.title }}</span>
+        <span class="in-room-hero__floater-cta cta--primary">Shop Now</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const section = document.querySelector('[data-section-id="{{ section.id }}"]');
+      if (!section) return;
+
+      // `section` is the `.in-room-hero` element (it owns `data-section-id`)
+      const heroContainer = section;
+      const floater = section.querySelector('.in-room-hero__floater');
+      const featuredPrint = section.querySelector('.in-room-hero__featured-print');
+
+      if (floater) {
+        floater.addEventListener('click', function () {
+          // Scroll to the top of the main product section instead of the variant picker
+          const scrollTarget =
+            document.querySelector('.product-section') ||
+            document.querySelector('.product') ||
+            document.querySelector('.variant-picker__container') ||
+            document.querySelector('variant-radios') ||
+            document.querySelector('variant-selects');
+
+          if (scrollTarget) {
+            const header = document.querySelector('.custom-header');
+            const headerOffset = header ? header.offsetHeight : 0;
+            // Add a little extra padding so it breathes below the header
+            // Scroll a little less further down on mobile so "First Edition Available" isn't cut off by the sticky header
+            const extraPadding = window.matchMedia('(max-width: 767px)').matches ? 40 : 20;
+            const elementPosition = scrollTarget.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.pageYOffset - headerOffset - extraPadding;
+
+            window.scrollTo({
+              top: offsetPosition,
+              behavior: 'smooth',
+            });
+          }
+        });
+      }
+
+      const desktopImages = section.querySelectorAll('.in-room-hero__desktop .in-room-hero__image');
+      const mobileImages = section.querySelectorAll('.in-room-hero__mobile .in-room-hero__image');
+
+      function activateImage(index) {
+        // Safe check for index bounds
+        const desktopIndex = Math.min(index, desktopImages.length - 1);
+        const mobileIndex = Math.min(index, mobileImages.length - 1);
+
+        // Desktop
+        desktopImages.forEach((img) => img.classList.remove('active'));
+        if (desktopImages[desktopIndex]) desktopImages[desktopIndex].classList.add('active');
+
+        // Mobile
+        mobileImages.forEach((img) => img.classList.remove('active'));
+        if (mobileImages[mobileIndex]) mobileImages[mobileIndex].classList.add('active');
+      }
+
+      function getPrintSizeValue(variant) {
+        if (!variant) return null;
+
+        // Try to access window.productJSON for option names
+        if (window.productJSON && window.productJSON.options) {
+          const options = window.productJSON.options;
+          // Find index of 'Print Size'
+          const printSizeIndex = options.indexOf('Print Size');
+          if (printSizeIndex !== -1 && variant.options && variant.options.length > printSizeIndex) {
+            return variant.options[printSizeIndex];
+          }
+        }
+
+        // Fallback: Check if variant options contain one of the known sizes
+        const knownSizes = ['Mini', 'Small', 'Medium', 'Large', 'X-Large', 'Oversized', 'Collector'];
+        if (variant.options) {
+          return variant.options.find((opt) => knownSizes.some((size) => String(opt).includes(size)));
+        }
+
+        return null;
+      }
+
+      function getPrintSizeRank(printSizeValue) {
+        if (!printSizeValue) return -1;
+
+        const normalizedValue = String(printSizeValue).toLowerCase().trim();
+
+        // Support values like "Collector (x2)" and dimension-based values like `60" x 90"`.
+        if (normalizedValue.includes('collector') || normalizedValue.includes('60" x 90')) return 7;
+        if (normalizedValue.includes('oversized') || normalizedValue.includes('36" x 54')) return 5;
+        if (normalizedValue.includes('x-large') || normalizedValue.includes('30" x 45')) return 4;
+        if (
+          normalizedValue.includes('large') ||
+          normalizedValue.includes('32" x 48') ||
+          normalizedValue.includes('24" x 36')
+        )
+          return 3;
+        if (
+          normalizedValue.includes('medium') ||
+          normalizedValue.includes('20" x 30') ||
+          normalizedValue.includes('18" x 27')
+        )
+          return 2;
+        if (
+          normalizedValue.includes('small') ||
+          normalizedValue.includes('13" x 19.5') ||
+          normalizedValue.includes('11.5" x 17')
+        )
+          return 1;
+        if (normalizedValue.includes('mini') || normalizedValue.includes('10" x 13.5')) return 0;
+
+        return -1;
+      }
+
+      function getImageIndexFromPrintSize(printSizeValue) {
+        const printSizeRank = getPrintSizeRank(printSizeValue);
+
+        if (printSizeRank <= 3) return 0;
+        return 1;
+      }
+
+      function getLargestAvailablePrintSizeVariant(productData) {
+        if (!productData || !productData.variants) return null;
+
+        let largestVariant = null;
+        let largestRank = -1;
+
+        productData.variants.forEach((variant) => {
+          if (!variant || !variant.available) return;
+
+          const printSizeValue = getPrintSizeValue(variant);
+          const printSizeRank = getPrintSizeRank(printSizeValue);
+
+          if (printSizeRank > largestRank) {
+            largestVariant = variant;
+            largestRank = printSizeRank;
+          }
+        });
+
+        return largestVariant;
+      }
+
+      function getFrameSizeClassFromVariant(variant) {
+        const printSizeValue = getPrintSizeValue(variant);
+        if (!printSizeValue) return '';
+
+        if (printSizeValue.includes('Mini')) return 'size-mini';
+        if (printSizeValue.includes('Small')) return 'size-small';
+        if (printSizeValue.includes('Medium')) return 'size-medium';
+        if (printSizeValue.includes('Large') && !printSizeValue.includes('X-Large')) return 'size-large';
+        if (printSizeValue.includes('Oversized')) return 'size-oversized';
+        if (printSizeValue.includes('X-Large')) return 'size-x-large';
+        if (printSizeValue.includes('Grand')) return 'size-grand';
+        if (printSizeValue.includes('Collector')) return 'size-collector';
+
+        return '';
+      }
+
+      function updateFeaturedPrintSize(optionalVariant, preferVariantSize, overrideSizeClass) {
+        if (!featuredPrint) return;
+        const variantSizeClass = optionalVariant ? getFrameSizeClassFromVariant(optionalVariant) : '';
+        const selectedInputSizeClass = overrideSizeClass || '';
+        const sizeClass =
+          (preferVariantSize
+            ? variantSizeClass || selectedInputSizeClass
+            : selectedInputSizeClass || variantSizeClass) || 'size-large';
+
+        featuredPrint.dataset.frameSize = sizeClass;
+        featuredPrint.setAttribute('data-frame-size', sizeClass);
+        featuredPrint.classList.remove(
+          'size-mini',
+          'size-small',
+          'size-medium',
+          'size-large',
+          'size-x-large',
+          'size-oversized',
+          'size-grand',
+          'size-collector'
+        );
+        featuredPrint.classList.add(sizeClass);
+      }
+
+      const productJson = window.productJSON;
+      const largestInRoomVariant = getLargestAvailablePrintSizeVariant(productJson) || null;
+      const largestInRoomSizeClass = largestInRoomVariant
+        ? getFrameSizeClassFromVariant(largestInRoomVariant)
+        : 'size-large';
+
+      function getPrintSizeOptionIndex() {
+        if (!productJson?.options?.length) return -1;
+        const i = productJson.options.indexOf('Print Size');
+        return i >= 0 ? i : -1;
+      }
+
+      function variantsDifferOnlyInPrintSize(prev, next) {
+        if (!prev || !next || !prev.options || !next.options) return false;
+        if (prev.options.length !== next.options.length) return false;
+        const psi = getPrintSizeOptionIndex();
+        if (psi < 0) return false;
+        for (let i = 0; i < prev.options.length; i++) {
+          if (i === psi) continue;
+          if (prev.options[i] !== next.options[i]) return false;
+        }
+        return prev.options[psi] !== next.options[psi];
+      }
+
+      let lastPublishedVariantForInRoom = null;
+      (function initLastPublishedVariantForInRoom() {
+        if (!productJson?.variants?.length) return;
+        const params = new URLSearchParams(window.location.search);
+        const vid = params.get('variant');
+        let v = vid ? productJson.variants.find((x) => String(x.id) === String(vid)) : null;
+        if (!v) v = productJson.variants[0];
+        lastPublishedVariantForInRoom = v || null;
+      })();
+
+      function applyFeaturedPrintSizeClass(sizeClass) {
+        if (!featuredPrint || !sizeClass) return;
+
+        featuredPrint.dataset.frameSize = sizeClass;
+        featuredPrint.setAttribute('data-frame-size', sizeClass);
+        featuredPrint.classList.remove(
+          'size-mini',
+          'size-small',
+          'size-medium',
+          'size-large',
+          'size-x-large',
+          'size-oversized',
+          'size-grand',
+          'size-collector'
+        );
+        featuredPrint.classList.add(sizeClass);
+      }
+
+      function refreshInRoomHeroVisual(applyGmFraming) {
+        if (!largestInRoomVariant) {
+          activateImage(0);
+          return;
+        }
+
+        const printSizeValue = getPrintSizeValue(largestInRoomVariant);
+        activateImage(getImageIndexFromPrintSize(printSizeValue));
+        if (applyGmFraming) {
+          applyFeaturedPrintSizeClass(largestInRoomSizeClass);
+        }
+      }
+
+      if (largestInRoomVariant) {
+        refreshInRoomHeroVisual(true);
+        requestAnimationFrame(() => refreshInRoomHeroVisual(true));
+        setTimeout(() => refreshInRoomHeroVisual(true), 300);
+      } else {
+        activateImage(0);
+      }
+
+      if (typeof subscribe !== 'undefined' && typeof PUB_SUB_EVENTS !== 'undefined') {
+        subscribe(PUB_SUB_EVENTS.variantChange, (event) => {
+          const variant = event?.data?.variant;
+          if (!variant) {
+            setTimeout(() => refreshInRoomHeroVisual(false), 0);
+            return;
+          }
+          const prev = lastPublishedVariantForInRoom;
+          lastPublishedVariantForInRoom = variant;
+          if (prev && variantsDifferOnlyInPrintSize(prev, variant)) {
+            return;
+          }
+          setTimeout(() => refreshInRoomHeroVisual(false), 0);
+        });
+      }
+
+      function handleOptionInteraction(event) {
+        const isRelevant =
+          event.target?.closest?.(
+            '.option-print-size, .option-framing, .option-frame-style, variant-radios, variant-selects, .variant-picker__container'
+          ) || false;
+
+        if (!isRelevant) return;
+
+        const fromPrintSize = event.target?.closest?.('.option-print-size');
+        const fromFraming = event.target?.closest?.('.option-framing, .option-frame-style');
+        const skipInRoomRefreshBecausePrintSizeOnly = Boolean(fromPrintSize && !fromFraming);
+
+        setTimeout(function () {
+          if (fromFraming) {
+            return;
+          }
+          if (!skipInRoomRefreshBecausePrintSizeOnly) {
+            refreshInRoomHeroVisual(false);
+          }
+        }, 50);
+      }
+
+      document.addEventListener('change', handleOptionInteraction);
+      document.addEventListener('click', function (event) {
+        if (event.target.closest('.option-framing label, .option-frame-style label, .option-print-size label')) {
+          handleOptionInteraction(event);
+        }
+      });
+    });
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "In-Room Hero",
+  "tag": "section",
+  "class": "section in-room-hero-section",
+  "settings": [],
+  "presets": [
+    {
+      "name": "In-Room Hero"
+    }
+  ]
+}
+{% endschema %}
