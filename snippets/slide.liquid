@@ -2,10 +2,11 @@
   {% if button_color %}
     #Slide-{{ section.id }}-{{ index }} .button {
       background-color: {{ button_color }};
+      color: {{ button_text_color }}
     }
 
     #Slide-{{ section.id }}-{{ index }} .button:hover {
-      color: #fff;
+      color: {{ button_text_color_hover }};
       background-color: {{ button_color_hover }};
     }
 
