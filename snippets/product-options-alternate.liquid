@@ -61,16 +61,22 @@
     PRINT_SIZE_NAMES
   endcomment
 
-  if option.selected_value contains '11.5" x 17"' or option.selected_value contains '13" x 19.5"' or option.selected_value contains 'Small'
+  if option.selected_value contains 'Mini' or option.selected_value contains '10" x 13.5"'
+    assign size_tip = 'size-mini'
+  elsif option.selected_value contains '11.5" x 17"' or option.selected_value contains '17" x 11.5"' or option.selected_value contains '13" x 19.5"' or option.selected_value contains 'Small'
     assign size_tip = 'size-small'
-  elsif option.selected_value contains '18" x 27"' or option.selected_value contains '20" x 30"' or option.selected_value contains 'Medium'
+  elsif option.selected_value contains '18" x 27"' or option.selected_value contains '27" x 18"' or option.selected_value contains '20" x 30"' or option.selected_value contains 'Medium'
     assign size_tip = 'size-medium'
-  elsif option.selected_value contains '30" x 45"' or option.selected_value contains 'X-Large'
+  elsif option.selected_value contains '30" x 45"' or option.selected_value contains '45" x 30"' or option.selected_value contains 'X-Large'
     assign size_tip = 'size-x-large'
-  elsif option.selected_value contains '24" x 36"' or option.selected_value contains '32" x 48"' or option.selected_value contains 'Large'
+  elsif option.selected_value contains '24" x 36"' or option.selected_value contains '36" x 24"' or option.selected_value contains '32" x 48"' or option.selected_value contains 'Large'
     assign size_tip = 'size-large'    
-  elsif option.selected_value contains '36" x 54"' or option.selected_value contains 'Oversized'
+  elsif option.selected_value contains '36" x 54"' or option.selected_value contains '54" x 36"' or option.selected_value contains 'Oversized'
     assign size_tip = 'size-oversized'
+  elsif option.selected_value contains '48" x 72"' or option.selected_value contains 'Grand' or option.selected_value contains '58.5" x 39"' or option.selected_value contains '39" x 58.5"'
+    assign size_tip = 'size-grand'
+  elsif option.selected_value contains '60" x 90"' or option.selected_value contains 'Collector' or option.selected_value contains '63" x 42"' or option.selected_value contains '42" x 63"'
+    assign size_tip = 'size-collector'
   endif
 
   if is_private
@@ -113,6 +119,10 @@
       assign size_tip_text = 'Design Tip: X-Large is perfect above a bed or sofa'
     when 'size-oversized'
       assign size_tip_text = 'Design Tip: Oversized completes a dining or living room'
+    when 'size-grand'
+      assign size_tip_text = 'Design Tip: Grand makes a stunning statement in grand spaces'
+    when 'size-collector'
+      assign size_tip_text = 'Design Tip: Collector transforms any room into a gallery'
   endcase
 
   if is_private
