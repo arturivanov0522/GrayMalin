@@ -1,0 +1,34 @@
+{%- if product.description != blank and product.type == 'general' and template.suffix != 'alternate' -%}
+  {% assign paragraphs = product.description | split: '</p>' %}
+  {% assign short_description = paragraphs[0] %}
+
+  {%- if short_description != blank -%}
+    <div class="product__description-wrap product__description-wrap--general">
+      {% if short_description == product.description or paragraphs.size < 2 %}
+        <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
+          {{ product.description }}
+        </div>
+      {% else %}
+        <div
+          class="product__description product__description__short rte quick-add-hidden"
+          {{ block.shopify_attributes }}
+        >
+          <span>
+            {{ short_description | replace: '<div', '<span' | replace: '</div>', '</span>' }}
+          </span>
+          <span data-read-more>Read More</span>
+        </div>
+        <div
+          class="product__description product__description__long rte quick-add-hidden"
+          style="display: none;"
+          {{ block.shopify_attributes }}
+        >
+          <span>
+            {{ product.description }}
+          </span>
+          <span data-read-less>Read Less</span>
+        </div>
+      {% endif %}
+    </div>
+  {%- endif -%}
+{%- endif -%}

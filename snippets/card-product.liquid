@@ -40,6 +40,13 @@
 
 {%- if card_product and card_product != empty -%}
   {%- liquid
+    assign is_framing = false
+    if card_product.metafields['Photography Data'].Orientation
+      unless card_product.tags contains 'Product | Limited'
+        assign is_framing = true
+      endunless
+    endif
+
     assign ratio = 1
     if card_product.featured_media and media_aspect_ratio == 'portrait'
       assign ratio = 0.8
@@ -73,6 +80,15 @@
     if card_product.metafields['Photography Data']['Panel Arrangement']
       assign arrangement = card_product.metafields['Photography Data']['Panel Arrangement'] | downcase
     endif
+
+    assign raw_exposed_frame_color = exposed_frame_color_setting.value | default: exposed_frame_color_setting
+    assign normalized_exposed_frame_color = raw_exposed_frame_color | downcase | strip | remove: ' anti-glare'
+    assign card_default_frame_color_class = 'frame-color--black'
+    if normalized_exposed_frame_color == 'none' or normalized_exposed_frame_color == 'no frame' or normalized_exposed_frame_color == 'print only'
+      assign card_default_frame_color_class = 'frame-color--none'
+    elsif normalized_exposed_frame_color != blank
+      assign card_default_frame_color_class = 'frame-color--' | append: normalized_exposed_frame_color | handleize
+    endif
   -%}
 
   {% assign isWholesaleCustomer = false %}
@@ -101,7 +117,10 @@
     }
   </script>
 
-  <div class="{% if is_a_shadow_box_default %}shadow-box-default{% endif %} card-wrapper cb-product-card product-card-wrapper underline-links-hover {% if is_private %} private {% endif %} {% if vertical_image %}product-vertical vertical-type-{{ arrangement }} {% else %}horizontal-type-{{ arrangement }} {% endif %} ">
+  <div
+    class="{% if is_a_shadow_box_default %}shadow-box-default{% endif %} card-wrapper cb-product-card product-card-wrapper underline-links-hover {% if is_private %} private {% endif %} {% if vertical_image %}product-vertical vertical-type-{{ arrangement }} {% else %}horizontal-type-{{ arrangement }} {% endif %} "
+    data-default-frame-color-class="{{ card_default_frame_color_class }}"
+  >
     {% comment %}
       Product Card flags feature:
         - Flags live in metaobjects
@@ -176,6 +195,7 @@
       <div
         class="card__inner {% if settings.card_style == 'standard' %}color-{{ settings.card_color_scheme }} gradient{% endif %}{% if card_product.featured_media or settings.card_style == 'standard' %} sratio{% endif %}"
         style="--ratio-percent: {{ 1 | divided_by: ratio | times: 100 }}%;"
+        data-frame-size="size-medium"
       >
         <a
           class="hidden_url"
@@ -197,54 +217,77 @@
         {%- case arrangement -%}
           {%- when 'default' -%}
             {%- if card_product.images.size > 0 -%}
-              <div class="card__media {% if image_shape and image_shape != 'default' %} shape--{{ image_shape }} color-{{ settings.card_color_scheme }} gradient{% endif %}">
-                <div class="media media--transparent {% if show_secondary_image %}media--hover-effect{% endif %}">
-                  {%- assign iterator = 1 -%}
-                  {%- for card_image in card_product.images -%}
-                    {%- if iterator <= 2 -%}
-                      {%- liquid
-                        assign insert = false
-                        if iterator == 1
-                          assign insert = true
-                        elsif iterator == 2 and show_secondary_image
-                          assign insert = true
-                        endif
-                      -%}
+              <div class="card__media main_product_card_media {% if image_shape and image_shape != 'default' %} shape--{{ image_shape }} color-{{ settings.card_color_scheme }} gradient{% endif %}">
+                <div class="{% if is_framing %}frame{% else %}no__frame{% endif %} frame-style--pa {{ card_default_frame_color_class }}">
+                  <div class="mat">
+                    <div class="mat--edge">
+                      <div class="print--edge">
+                        <div class="media media--transparent {% if show_secondary_image %}media--hover-effect{% endif %}">
+                          {%- assign iterator = 1 -%}
+                          {%- for card_image in card_product.images -%}
+                            {%- if card_image.alt contains '(hidden)' -%}
+                              {%- continue -%}
+                            {%- endif -%}
+                            {%- if iterator <= 2 -%}
+                              {%- liquid
+                                assign insert = false
+                                if iterator == 1
+                                  assign insert = true
+                                elsif iterator == 2 and show_secondary_image
+                                  assign insert = true
+                                endif
+                              -%}
 
-                      {%- unless card_product.tags contains 'Product | Limited' -%}
-                        {%- if card_product.type == 'photography' -%}
-                          {%- assign show_secondary_image = false -%}
-                        {%- endif -%}
-                      {%- endunless -%}
+                              {%- unless card_product.tags contains 'Product | Limited' -%}
+                                {%- if card_product.type == 'photography' -%}
+                                  {%- assign show_secondary_image = false -%}
+                                {%- endif -%}
+                              {%- endunless -%}
 
-                      {%- if insert -%}
-                        <img
-                          srcset="
-                            {%- if card_image.width >= 165 -%}{{ card_image | image_url: width: 365 }} 165w,{%- endif -%}
-                            {%- if card_image.width >= 360 -%}{{ card_image | image_url: width: 560 }} 360w,{%- endif -%}
-                            {%- if card_image.width >= 533 -%}{{ card_image | image_url: width: 1066 }} 533w,{%- endif -%}
-                            {%- if card_image.width >= 720 -%}{{ card_image | image_url: width: 1066 }} 720w,{%- endif -%}
-                            {%- if card_image.width >= 940 -%}{{ card_image | image_url: width: 1066 }} 940w,{%- endif -%}
-                            {%- if card_image.width >= 1066 -%}{{ card_image | image_url: width: 1066 }} 1066w,{%- endif -%}
-                            {%- if card_image.width >= 2048 -%}{{ card_image | image_url: width: 2048 }} 2048w,{%- endif -%}
-                            {{ card_image | image_url }} {{ card_image.width }}w
-                          "
-                          src="{{ card_image | image_url: width: 1066 }}"
-                          sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
-                          alt="{% if card_image.alt == card_product.title %}{% if card_product.type == 'photography' %}Photography by Gray Malin of {{ card_product.title }}{% else %}{{ card_product.title }} by Gray Malin{% endif %}{% elsif card_image.alt %}{{ card_image.alt | escape }}{% endif %}"
-                          class="motion-reduce"
-                          {% unless lazy_load == false %}
-                            loading="lazy"
-                          {% endunless %}
-                          width="{{ card_image.width }}"
-                          height="{{ card_image.height }}"
-                        >
-                      {%- endif -%}
-                    {%- else -%}
-                      {%- break -%}
-                    {%- endif -%}
-                    {%- assign iterator = iterator | plus: 1 -%}
-                  {%- endfor -%}
+                              {%- if insert -%}
+                                <img
+                                  srcset="
+                                    {%- if card_image.width >= 165 -%}{{ card_image | image_url: width: 365 }} 165w,{%- endif -%}
+                                    {%- if card_image.width >= 360 -%}{{ card_image | image_url: width: 560 }} 360w,{%- endif -%}
+                                    {%- if card_image.width >= 533 -%}{{ card_image | image_url: width: 1066 }} 533w,{%- endif -%}
+                                    {%- if card_image.width >= 720 -%}{{ card_image | image_url: width: 1066 }} 720w,{%- endif -%}
+                                    {%- if card_image.width >= 940 -%}{{ card_image | image_url: width: 1066 }} 940w,{%- endif -%}
+                                    {%- if card_image.width >= 1066 -%}{{ card_image | image_url: width: 1066 }} 1066w,{%- endif -%}
+                                    {%- if card_image.width >= 2048 -%}{{ card_image | image_url: width: 2048 }} 2048w,{%- endif -%}
+                                    {{ card_image | image_url }} {{ card_image.width }}w
+                                  "
+                                  src="{{ card_image | image_url: width: 1066 }}"
+                                  sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                                  alt="{% if card_image.alt == card_product.title %}{% if card_product.type == 'photography' %}Photography by Gray Malin of {{ card_product.title }}{% else %}{{ card_product.title }} by Gray Malin{% endif %}{% elsif card_image.alt %}{{ card_image.alt | escape }}{% endif %}"
+                                  class="motion-reduce"
+                                  onload="this.closest('.main_product_card_media').classList.add('image-loaded')"
+                                  {% unless lazy_load == false %}
+                                    loading="lazy"
+                                  {% endunless %}
+                                  width="{{ card_image.width }}"
+                                  height="{{ card_image.height }}"
+                                >
+                              {%- endif -%}
+                            {%- else -%}
+                              {%- break -%}
+                            {%- endif -%}
+                            {%- assign iterator = iterator | plus: 1 -%}
+                          {%- endfor -%}
+                        </div>
+                        {% if is_framing %}
+                          <div class="print--signature" aria-hidden="true">
+                            <img
+                              src="{{ 'signature-v1.svg' | asset_url }}"
+                              alt=""
+                              loading="lazy"
+                              width="140"
+                              height="45"
+                            >
+                          </div>
+                        {% endif %}
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             {%- endif -%}
@@ -253,29 +296,49 @@
             {%- assign iterator = 1 -%}
             {%- for card_image in card_product.images -%}
               {%- if iterator <= 2 -%}
-                <div class="card__media{% if image_shape and image_shape != 'default' %} shape--{{ image_shape }} color-{{ settings.card_color_scheme }} gradient{% endif %}">
-                  <div class="media media--transparent media--hover-effect">
-                    <img
-                      srcset="
-                        {%- if card_image.width >= 165 -%}{{ card_image | image_url: width: 165 }} 165w,{%- endif -%}
-                        {%- if card_image.width >= 360 -%}{{ card_image | image_url: width: 360 }} 360w,{%- endif -%}
-                        {%- if card_image.width >= 533 -%}{{ card_image | image_url: width: 1066 }} 533w,{%- endif -%}
-                        {%- if card_image.width >= 720 -%}{{ card_image | image_url: width: 1066 }} 720w,{%- endif -%}
-                        {%- if card_image.width >= 940 -%}{{ card_image | image_url: width: 1066 }} 940w,{%- endif -%}
-                        {%- if card_image.width >= 1066 -%}{{ card_image | image_url: width: 1066 }} 1066w,{%- endif -%}
-                        {%- if card_image.width >= 2048 -%}{{ card_image | image_url: width: 2048 }} 2048w,{%- endif -%}
-                        {{ card_image | image_url }} {{ card_image.width }}w
-                      "
-                      src="{{ card_image | image_url: width: 1066 }}"
-                      sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
-                      alt="{% if card_image.alt == card_product.title %}{% if card_product.type == 'photography' %}Photography by Gray Malin of {{ card_product.title }}{% else %}{{ card_product.title }} by Gray Malin{% endif %}{% elsif card_image.alt %}{{ card_image.alt | escape }}{% endif %}"
-                      class="motion-reduce"
-                      {% unless lazy_load == false %}
-                        loading="lazy"
-                      {% endunless %}
-                      width="{{ card_image.width }}"
-                      height="{{ card_image.height }}"
-                    >
+                <div class="card__media main_product_card_media{% if image_shape and image_shape != 'default' %} shape--{{ image_shape }} color-{{ settings.card_color_scheme }} gradient{% endif %}">
+                  <div class="{% if is_framing %}frame{% else %}no__frame{% endif %} frame-style--pa {{ card_default_frame_color_class }}">
+                    <div class="mat">
+                      <div class="mat--edge">
+                        <div class="print--edge">
+                          <div class="media media--transparent media--hover-effect">
+                            <img
+                              srcset="
+                                {%- if card_image.width >= 165 -%}{{ card_image | image_url: width: 165 }} 165w,{%- endif -%}
+                                {%- if card_image.width >= 360 -%}{{ card_image | image_url: width: 360 }} 360w,{%- endif -%}
+                                {%- if card_image.width >= 533 -%}{{ card_image | image_url: width: 1066 }} 533w,{%- endif -%}
+                                {%- if card_image.width >= 720 -%}{{ card_image | image_url: width: 1066 }} 720w,{%- endif -%}
+                                {%- if card_image.width >= 940 -%}{{ card_image | image_url: width: 1066 }} 940w,{%- endif -%}
+                                {%- if card_image.width >= 1066 -%}{{ card_image | image_url: width: 1066 }} 1066w,{%- endif -%}
+                                {%- if card_image.width >= 2048 -%}{{ card_image | image_url: width: 2048 }} 2048w,{%- endif -%}
+                                {{ card_image | image_url }} {{ card_image.width }}w
+                              "
+                              src="{{ card_image | image_url: width: 1066 }}"
+                              sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                              alt="{% if card_image.alt == card_product.title %}{% if card_product.type == 'photography' %}Photography by Gray Malin of {{ card_product.title }}{% else %}{{ card_product.title }} by Gray Malin{% endif %}{% elsif card_image.alt %}{{ card_image.alt | escape }}{% endif %}"
+                              class="motion-reduce"
+                              {% unless lazy_load == false %}
+                                loading="lazy"
+                              {% endunless %}
+                              width="{{ card_image.width }}"
+                              height="{{ card_image.height }}"
+                              onload="this.closest('.main_product_card_media').classList.add('image-loaded')"
+                            >
+                          </div>
+                          {% if is_framing %}
+                            <div class="print--signature" aria-hidden="true">
+                              <img
+                                src="{{ 'signature-v1.svg' | asset_url }}"
+                                alt=""
+                                loading="lazy"
+                                width="140"
+                                height="45"
+                              >
+                            </div>
+                          {% endif %}
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
               {%- endif -%}
@@ -286,29 +349,49 @@
             {%- assign iterator = 1 -%}
             {%- for card_image in card_product.images -%}
               {%- if iterator <= 3 -%}
-                <div class="card__media{% if image_shape and image_shape != 'default' %} shape--{{ image_shape }} color-{{ settings.card_color_scheme }} gradient{% endif %}">
-                  <div class="media media--transparent media--hover-effect">
-                    <img
-                      srcset="
-                        {%- if card_image.width >= 165 -%}{{ card_image | image_url: width: 165 }} 165w,{%- endif -%}
-                        {%- if card_image.width >= 360 -%}{{ card_image | image_url: width: 360 }} 360w,{%- endif -%}
-                        {%- if card_image.width >= 533 -%}{{ card_image | image_url: width: 1066 }} 533w,{%- endif -%}
-                        {%- if card_image.width >= 720 -%}{{ card_image | image_url: width: 1066 }} 720w,{%- endif -%}
-                        {%- if card_image.width >= 940 -%}{{ card_image | image_url: width: 1066 }} 940w,{%- endif -%}
-                        {%- if card_image.width >= 1066 -%}{{ card_image | image_url: width: 1066 }} 1066w,{%- endif -%}
-                        {%- if card_image.width >= 2048 -%}{{ card_image | image_url: width: 2048 }} 2048w,{%- endif -%}
-                        {{ card_image | image_url }} {{ card_image.width }}w
-                      "
-                      src="{{ card_image | image_url: width: 1066 }}"
-                      sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
-                      alt="{% if card_image.alt == card_product.title %}{% if card_product.type == 'photography' %}Photography by Gray Malin of {{ card_product.title }}{% else %}{{ card_product.title }} by Gray Malin{% endif %}{% elsif card_image.alt %}{{ card_image.alt | escape }}{% endif %}"
-                      class="motion-reduce"
-                      {% unless lazy_load == false %}
-                        loading="lazy"
-                      {% endunless %}
-                      width="{{ card_image.width }}"
-                      height="{{ card_image.height }}"
-                    >
+                <div class="card__media main_product_card_media{% if image_shape and image_shape != 'default' %} shape--{{ image_shape }} color-{{ settings.card_color_scheme }} gradient{% endif %}">
+                  <div class="{% if is_framing %}frame{% else %}no__frame{% endif %} frame-style--pa {{ card_default_frame_color_class }}">
+                    <div class="mat">
+                      <div class="mat--edge">
+                        <div class="print--edge">
+                          <div class="media media--transparent media--hover-effect">
+                            <img
+                              srcset="
+                                {%- if card_image.width >= 165 -%}{{ card_image | image_url: width: 165 }} 165w,{%- endif -%}
+                                {%- if card_image.width >= 360 -%}{{ card_image | image_url: width: 360 }} 360w,{%- endif -%}
+                                {%- if card_image.width >= 533 -%}{{ card_image | image_url: width: 1066 }} 533w,{%- endif -%}
+                                {%- if card_image.width >= 720 -%}{{ card_image | image_url: width: 1066 }} 720w,{%- endif -%}
+                                {%- if card_image.width >= 940 -%}{{ card_image | image_url: width: 1066 }} 940w,{%- endif -%}
+                                {%- if card_image.width >= 1066 -%}{{ card_image | image_url: width: 1066 }} 1066w,{%- endif -%}
+                                {%- if card_image.width >= 2048 -%}{{ card_image | image_url: width: 2048 }} 2048w,{%- endif -%}
+                                {{ card_image | image_url }} {{ card_image.width }}w
+                              "
+                              src="{{ card_image | image_url: width: 1066 }}"
+                              sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                              alt="{% if card_image.alt == card_product.title %}{% if card_product.type == 'photography' %}Photography by Gray Malin of {{ card_product.title }}{% else %}{{ card_product.title }} by Gray Malin{% endif %}{% elsif card_image.alt %}{{ card_image.alt | escape }}{% endif %}"
+                              class="motion-reduce"
+                              {% unless lazy_load == false %}
+                                loading="lazy"
+                              {% endunless %}
+                              width="{{ card_image.width }}"
+                              height="{{ card_image.height }}"
+                              onload="this.closest('.main_product_card_media').classList.add('image-loaded')"
+                            >
+                          </div>
+                          {% if is_framing %}
+                            <div class="print--signature" aria-hidden="true">
+                              <img
+                                src="{{ 'signature-v1.svg' | asset_url }}"
+                                alt=""
+                                loading="lazy"
+                                width="140"
+                                height="45"
+                              >
+                            </div>
+                          {% endif %}
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
               {%- endif -%}
@@ -353,7 +436,7 @@
             </a>
           </div>
 
-          <div class="vendor-block">
+          <div class="card__subheading">
             {% assign series_name = card_product.metafields['Series Data']['Series Name'] %}
             {% if series_name contains '|' %}
               {{ series_name | split: '|' | first | strip }}
@@ -702,7 +785,7 @@
               {{ 'onboarding.product_title' | t }}
             </a>
           </h3>
-          <div class="vendor-block">
+          <div class="card__subheading">
             {%- if show_vendor -%}
               <span class="visually-hidden">{{ 'accessibility.vendor' | t }}</span>
               <div class="caption-with-letter-spacing light">{{ 'products.product.vendor' | t }}</div>
