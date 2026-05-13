@@ -6,11 +6,29 @@
   {% endif %}
 {% endfor %}
 
+{%- liquid
+  assign exposed_frame_color_setting = shop.metafields.custom.exposed_frame_color
+  assign raw_exposed = exposed_frame_color_setting.value | default: exposed_frame_color_setting
+  assign normalized_exposed = raw_exposed | downcase | strip | remove: ' anti-glare'
+  assign quickshop_default_frame_color_class = 'frame-color--black'
+  if normalized_exposed == 'none' or normalized_exposed == 'no frame' or normalized_exposed == 'print only'
+    assign quickshop_default_frame_color_class = 'frame-color--none'
+  elsif normalized_exposed != blank
+    assign quickshop_default_frame_color_class = 'frame-color--' | append: normalized_exposed | handleize
+  endif
+  assign quickshop_default_frame_value = raw_exposed | strip
+  if quickshop_default_frame_value == blank
+    assign quickshop_default_frame_value = 'Black'
+  endif
+-%}
+
 <div
-  class="drawer__upsell-mian-content product-frame"
+  class="drawer__upsell-main-content product-frame"
   data-section="cart-drawer"
   data-product-type="{{ product.type | escape }}"
   data-print-size-index="{{ quickshop_print_size_index }}"
+  data-default-frame-color-class="{{ quickshop_default_frame_color_class }}"
+  data-default-frame-color-value="{{ quickshop_default_frame_value | escape }}"
 >
 
     {%- liquid
@@ -21,7 +39,7 @@
       endif
     -%}
 
-    <a href="#" class="drawer__upsell-back" onclick="this.closest('.drawer').classList.remove('active')">
+    <a href="#" class="drawer__upsell-back" onclick="this.closest('.drawer').classList.remove('active'); return false;">
         {% render 'icon-chevron-left' %}
         <span>BACK</span>
     </a>
@@ -54,7 +72,7 @@
       </div>
     <div class="upsell-item-images">
         {% assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' %}
-        {% render 'product-media-frames-cart', variant_images: variant_images %}
+        {% render 'product-media-frames-cart', variant_images: variant_images, default_frame_color_class: quickshop_default_frame_color_class %}
     </div>
     <div class="upsell-variant-options">
       {% if is_clothing %}

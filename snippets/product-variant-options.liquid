@@ -111,13 +111,15 @@
       {%- assign fifth_part = val_split[4] -%}
       {%- assign combined = first_part | append: ' ' | append: second_part -%}
       
-      {% unless list_of_material contains combined %}
-        {%- assign list_of_material = list_of_material | append: combined | append: '|' -%}
-      {% endunless %}    
+      {% unless option_disabled %}
+        {% unless list_of_material contains combined %}
+          {%- assign list_of_material = list_of_material | append: combined | append: '|' -%}
+        {% endunless %}
 
-      {% unless list_of_size contains third_part %}
-        {%- assign list_of_size = list_of_size | append: third_part | append: '|' -%}
-      {% endunless %}       
+        {% unless list_of_size contains third_part %}
+          {%- assign list_of_size = list_of_size | append: third_part | append: '|' -%}
+        {% endunless %}
+      {% endunless %}
 
     {%- elsif block.settings.picker_type == 'dropdown' -%}
       {%- assign product_type = product.type | handleize -%}
@@ -141,7 +143,9 @@
     {% assign list_of_material_split = list_of_material | split: '|' %}
     <div class="custom-options-flex">
       {% for material in list_of_material_split %}
-        <button data-fabric="{{ material | remove: 'Indoor' | remove: 'Polyester' | handleize }}" class="custom-option__trigger--fabric{% if forloop.first %} selected{% endif %}">{{ material | remove: 'Indoor' | remove: 'Polyester' }}</button>
+        {% if material != blank %}
+          <button data-fabric="{{ material | remove: 'Indoor' | remove: 'Polyester' | handleize }}" class="custom-option__trigger--fabric{% if forloop.first %} selected{% endif %}">{{ material | remove: 'Indoor' | remove: 'Polyester' }}</button>
+        {% endif %}
       {% endfor %}
     </div>
   </div>
@@ -151,7 +155,9 @@
     {% assign list_of_size_split = list_of_size | split: '|' %}
     <div class="custom-options-flex">
       {% for size in list_of_size_split %}                        
-        <button data-size="{{ size | handleize }}" class="custom-option__trigger--size{% if forloop.first %} selected{% endif %}">{{ size }}</button>
+        {% if size != blank %}
+          <button data-size="{{ size | handleize }}" class="custom-option__trigger--size{% if forloop.first %} selected{% endif %}">{{ size }}</button>
+        {% endif %}
       {% endfor %}
     </div>
   </div>  
