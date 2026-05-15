@@ -27,7 +27,7 @@
       {%- paginate collection.products by 50 -%}
         {%- for product in collection.products -%}
           itemList.push({
-            item_id: {{ product.first_available_variant.sku | default: product.id | json }},
+            item_id: "shopify_ZZ_{{ product.id }}_{{ product.first_available_variant.id | default: product.variants.first.id }}",
             item_name: {{ product.title | json }},
             item_brand: {{ product.vendor | json }},
             item_category: {{ product.type | json }},
@@ -57,7 +57,7 @@
       var cartItems = [];
       {%- for item in cart.items -%}
         cartItems.push({
-          item_id: {{ item.sku | default: item.product_id | json }},
+          item_id: "shopify_ZZ_{{ item.product_id }}_{{ item.variant_id }}",
           item_name: {{ item.product.title | json }},
           item_brand: {{ item.vendor | json }},
           item_category: {{ item.product.type | json }},
@@ -109,6 +109,7 @@
     wishlistButtons.forEach(function(btn) {
       btn.addEventListener('click', function() {
         const productId = this.getAttribute('data-product-id') || {{ product.id | default: 'null' | json }};
+        const variantId = this.getAttribute('data-variant-id') || {{ product.first_available_variant.id | default: product.variants.first.id | default: 'null' | json }};
         const title = this.getAttribute('data-product-title') || {{ product.title | default: 'null' | json }};
         const price = parseFloat(this.getAttribute('data-product-price')) || parseFloat({{ product.price | divided_by: 100.0 | default: 0 | json }});
 
@@ -116,7 +117,7 @@
           currency: {{ cart.currency.iso_code | default: shop.currency | json }},
           value: price,
           items: [{
-            item_id: productId,
+            item_id: `shopify_ZZ_${productId}_${variantId}`,
             item_name: title,
             price: price,
             quantity: 1
