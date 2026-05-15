@@ -1,0 +1,175 @@
+{% comment %}
+  GA4 Custom DataLayer Events
+  Events: view_item_list, select_item, view_cart, remove_from_cart, add_to_wishlist
+{% endcomment %}
+
+<script>
+  window.dataLayer = window.dataLayer || [];
+
+  // Helper function to push GA4 ecommerce events safely
+  function pushGA4Event(eventName, ecommerceData) {
+    window.dataLayer.push({ ecommerce: null }); // clear previous ecommerce object
+    window.dataLayer.push({
+      event: eventName,
+      ecommerce: ecommerceData
+    });
+  }
+
+  {%- if template.name == 'collection' or template.name == 'search' -%}
+    // -------------------------------------------------------------
+    // view_item_list
+    // -------------------------------------------------------------
+    (function(){
+      var itemList = [];
+      var listName = {{ collection.title | default: 'Search Results' | json }};
+      var listId = {{ collection.id | default: 'search' | json }};
+
+      {%- paginate collection.products by 50 -%}
+        {%- for product in collection.products -%}
+          itemList.push({
+            item_id: "shopify_ZZ_{{ product.id }}_{{ product.first_available_variant.id | default: product.variants.first.id }}",
+            item_name: {{ product.title | json }},
+            item_brand: {{ product.vendor | json }},
+            item_category: {{ product.type | json }},
+            price: parseFloat({{ product.price | divided_by: 100.0 | json }}),
+            item_list_name: listName,
+            item_list_id: listId,
+            index: {{ forloop.index }} - 1
+          });
+        {%- endfor -%}
+      {%- endpaginate -%}
+
+      if (itemList.length > 0) {
+        pushGA4Event("view_item_list", {
+          item_list_id: listId,
+          item_list_name: listName,
+          items: itemList
+        });
+      }
+    })();
+  {%- endif -%}
+
+  {%- if template.name == 'cart' -%}
+    // -------------------------------------------------------------
+    // view_cart
+    // -------------------------------------------------------------
+    (function(){
+      var cartItems = [];
+      {%- for item in cart.items -%}
+        cartItems.push({
+          item_id: "shopify_ZZ_{{ item.product_id }}_{{ item.variant_id }}",
+          item_name: {{ item.product.title | json }},
+          item_brand: {{ item.vendor | json }},
+          item_category: {{ item.product.type | json }},
+          item_variant: {{ item.variant.title | json }},
+          price: parseFloat({{ item.price | divided_by: 100.0 | json }}),
+          quantity: {{ item.quantity | json }},
+          index: {{ forloop.index }} - 1
+        });
+      {%- endfor -%}
+
+      pushGA4Event("view_cart", {
+        currency: {{ cart.currency.iso_code | json }},
+        value: parseFloat({{ cart.total_price | divided_by: 100.0 | json }}),
+        items: cartItems
+      });
+    })();
+  {%- endif -%}
+
+  document.addEventListener('DOMContentLoaded', function() {
+    // -------------------------------------------------------------
+    // select_item
+    // -------------------------------------------------------------
+    // Attach to product links in collections
+    const productLinks = document.querySelectorAll('a[href*="/products/"]');
+    
+    {% if template.name == 'collection' %}
+    const collectionProductMap = {
+      {%- paginate collection.products by 50 -%}
+        {%- for product in collection.products -%}
+          {{ product.handle | json }}: "shopify_ZZ_{{ product.id }}_{{ product.first_available_variant.id | default: product.variants.first.id }}"{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      {%- endpaginate -%}
+    };
+    {% endif %}
+
+    productLinks.forEach(function(link) {
+      link.addEventListener('click', function() {
+        const handle = this.href.split('/products/').pop().split('?')[0].split('#')[0];
+        const titleElement = this.closest('.grid__item') ? this.closest('.grid__item').querySelector('.card__heading') : null;
+        let title = titleElement ? titleElement.innerText.trim() : handle.replace(/-/g, ' ');
+
+        let itemId = handle; // fallback
+        {% if template.name == 'collection' %}
+        if (collectionProductMap[handle]) {
+          itemId = collectionProductMap[handle];
+        }
+        {% endif %}
+
+        pushGA4Event("select_item", {
+          {% if template.name == 'collection' %}
+          item_list_name: {{ collection.title | json }},
+          item_list_id: {{ collection.id | json }},
+          {% endif %}
+          items: [{
+            item_id: itemId,
+            item_name: title,
+            item_list_name: {{ collection.title | default: 'Search Results' | json }}
+          }]
+        });
+      });
+    });
+
+    // -------------------------------------------------------------
+    // add_to_wishlist
+    // -------------------------------------------------------------
+    // Attach to standard/Swym wishlist toggles
+    const wishlistButtons = document.querySelectorAll('[data-action="add-to-wishlist"], .swym-add-to-wishlist, a[href*="wishlist"]');
+    wishlistButtons.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        const productId = this.getAttribute('data-product-id') || {{ product.id | default: 'null' | json }};
+        const variantId = this.getAttribute('data-variant-id') || {{ product.first_available_variant.id | default: product.variants.first.id | default: 'null' | json }};
+        const title = this.getAttribute('data-product-title') || {{ product.title | default: 'null' | json }};
+        const price = parseFloat(this.getAttribute('data-product-price')) || parseFloat({{ product.price | divided_by: 100.0 | default: 0 | json }});
+
+        pushGA4Event("add_to_wishlist", {
+          currency: {{ cart.currency.iso_code | default: shop.currency | json }},
+          value: price,
+          items: [{
+            item_id: `shopify_ZZ_${productId}_${variantId}`,
+            item_name: title,
+            price: price,
+            quantity: 1
+          }]
+        });
+      });
+    });
+
+    // -------------------------------------------------------------
+    // remove_from_cart (Hooks into ajax cart removes)
+    // -------------------------------------------------------------
+    const removeButtons = document.querySelectorAll('cart-remove-button, a[href*="/cart/change?line="], .cart__remove');
+    removeButtons.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        // Try to identify the product from the DOM context
+        const row = this.closest('.cart-item') || this.closest('.drawer__cart-item') || this.closest('tr');
+        if(row) {
+          const itemName = row.querySelector('.cart-item__name, .product-title')?.innerText.trim() || window.location.pathname;
+          const itemPriceRaw = row.querySelector('.price, .cart-item__price')?.innerText.trim().replace(/[^0-9.]/g, '') || 0;
+          const itemVariant = row.querySelector('.product-option')?.innerText.trim() || '';
+
+          pushGA4Event("remove_from_cart", {
+            currency: {{ cart.currency.iso_code | default: shop.currency | json }},
+            value: parseFloat(itemPriceRaw),
+            items: [{
+              item_name: itemName,
+              item_variant: itemVariant,
+              price: parseFloat(itemPriceRaw),
+              quantity: 1
+            }]
+          });
+        }
+      });
+    });
+  });
+</script>
