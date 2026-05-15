@@ -27,7 +27,7 @@
       {%- paginate collection.products by 50 -%}
         {%- for product in collection.products -%}
           itemList.push({
-            item_id: {{ product.first_available_variant.sku | default: product.id | json }},
+          item_id: {{ product.selected_or_first_available_variant.sku | default: product.variants.first.sku | json }},
             item_name: {{ product.title | json }},
             item_brand: {{ product.vendor | json }},
             item_category: {{ product.type | json }},
@@ -57,7 +57,7 @@
       var cartItems = [];
       {%- for item in cart.items -%}
         cartItems.push({
-          item_id: {{ item.sku | default: item.product_id | json }},
+          item_id: {{ item.sku | json }},
           item_name: {{ item.product.title | json }},
           item_brand: {{ item.vendor | json }},
           item_category: {{ item.product.type | json }},
@@ -116,7 +116,7 @@
           currency: {{ cart.currency.iso_code | default: shop.currency | json }},
           value: price,
           items: [{
-            item_id: productId,
+            item_id: {{ product.selected_or_first_available_variant.sku | default: product.variants.first.sku | json }},
             item_name: title,
             price: price,
             quantity: 1
@@ -142,6 +142,7 @@
             currency: {{ cart.currency.iso_code | default: shop.currency | json }},
             value: parseFloat(itemPriceRaw),
             items: [{
+              item_id: row.getAttribute('data-sku') || '',
               item_name: itemName,
               item_variant: itemVariant,
               price: parseFloat(itemPriceRaw),
