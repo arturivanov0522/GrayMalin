@@ -495,7 +495,6 @@
               %}
                 disabled
               {% endif %}
-              onClick="gaAddToCartEvent(this);"
             >
               <svg
                 class="w-5 h-5 mb-1 stroke-1 current-color"
@@ -541,7 +540,7 @@
 
                 {% liquid
                   assign calculated_price = base_price_cents | default: first_variant.price
-                  
+
                   if settings.enable_pdp_ui_price_slash
                     if discount_meta != blank
                       if discount_percentage == 'true'
@@ -577,7 +576,9 @@
 
                 <span
                   class="cb-current-price"
-                  itemprop="offers" itemscope itemtype="http://schema.org/Offer"
+                  itemprop="offers"
+                  itemscope
+                  itemtype="http://schema.org/Offer"
                   {% if settings.enable_pdp_ui_price_slash and section_id != 'cart-drawer' %}
                     id="no-frame-discount-price"
                   {% endif %}
@@ -591,8 +592,11 @@
                 >
                   <meta itemprop="priceCurrency" content="{{ cart.currency.iso_code }}">
                   <meta itemprop="price" content="{{ final_price | divided_by: 100.00 }}">
-                  <link itemprop="availability" href="http://schema.org/{% if first_variant.available %}InStock{% else %}OutOfStock{% endif %}">
-                  
+                  <link
+                    itemprop="availability"
+                    href="http://schema.org/{% if first_variant.available %}InStock{% else %}OutOfStock{% endif %}"
+                  >
+
                   {{- final_price | money -}}
                 </span>
 
@@ -605,17 +609,17 @@
               {{ form | payment_button }}
             {%- endif -%}
           </div>
-        <input
-          {% if section_id == 'cart-drawer' %}
-            id="no_frame_price_drawer"
-          {% else %}
-            id="no_frame_price"
-          {% endif %}
-          class="no_frame_price"
-          type="hidden"
-          name="properties[__no_frame_price]"
-          value="{% if no_frame_variant != blank %}{{ no_frame_variant.price }}{% else %}{{ first_variant.price }}{% endif %}"
-        >
+          <input
+            {% if section_id == 'cart-drawer' %}
+              id="no_frame_price_drawer"
+            {% else %}
+              id="no_frame_price"
+            {% endif %}
+            class="no_frame_price"
+            type="hidden"
+            name="properties[__no_frame_price]"
+            value="{% if no_frame_variant != blank %}{{ no_frame_variant.price }}{% else %}{{ first_variant.price }}{% endif %}"
+          >
         {%- endform -%}
       </product-form>
     {%- else -%}
@@ -681,51 +685,3 @@
     {%- endif -%}
   </div>
 </div>
-
-{% comment %} GA add_to_cart event {% endcomment %}
-<script>
-  function gaAddToCartEvent($this) {
-    function getShopifyClientId() {
-      const match = document.cookie.match(/(?:^|; )_shopify_y=([^;]*)/);
-      return match ? decodeURIComponent(match[1]) : null;
-    }
-
-    const shopifyClientId = getShopifyClientId();
-    const form = $this.closest('form');
-    const quantityInput = form.querySelector('input[name="quantity"]');
-    const variantInput = form.querySelector('input[name="id"]');
-    const variantSku = form.querySelector('input[name="sku"]');
-    const variantTitle = form.querySelector('input[name="variant_name"]');
-    const variantPrice = form.querySelector('input[name="price"]');
-    const timestamp = new Date().toISOString(); // ISO format for clarity
-    const currentUrl = window.location.href;
-    const cleanedPrice = variantPrice.value.replace(/00+$/, ''); // Remove trailing '00', '0000', etc.
-    const priceNumber = Number(cleanedPrice);
-
-    // Push to dataLayer
-    window.dataLayer = window.dataLayer || [];
-
-    window.dataLayer.push({
-      event: 'add_to_cart',
-      ecommerce: {
-        currency: '{{ shop.currency }}',
-        value: priceNumber ? priceNumber : "{{ first_variant.price | remove: '.00' }}",
-        items: [
-          {
-            item_id: variantSku ? variantSku.value : '{{ first_variant.sku }}',
-            item_name: '{{ product.title | escape }}',
-            item_brand: '{{ product.vendor | escape }}',
-            item_variant: variantTitle.value,
-            price: priceNumber ? priceNumber : "{{ first_variant.price | remove: '.00' }}",
-            quantity: quantityInput ? parseInt(quantityInput.value, 10) : 1,
-          },
-        ],
-        timestamp: timestamp,
-        client_id: shopifyClientId,
-        url: currentUrl,
-        price: priceNumber ? priceNumber : "{{ first_variant.price | remove: '.00' }}",
-        product_title: '{{ product.title | escape }}',
-      },
-    });
-  }
-</script>

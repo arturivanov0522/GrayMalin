@@ -46,7 +46,7 @@
 	
 					window.ht_hga_collection_data.push(
 					  {
-						item_id: "{{product.id}}",
+						item_id: "shopify_ZZ_{{product.id}}_{{product.selected_or_first_available_variant.id | default: product.variants.first.id}}",
 						item_name: "{{product.title | strip_newlines}}",
 						currency: Shopify.currency.active || ShopifyAnalytics.meta.currency,
 						item_brand: "{{product.vendor}}",
@@ -141,7 +141,7 @@
 			gtag('event', 'view_item', {
 			  "items": [
 				{
-				  item_id: "{{product.id}}",
+				  item_id: "shopify_ZZ_{{product.id}}_{{product.selected_or_first_available_variant.id | default: product.variants.first.id}}",
 				  item_name: "{{product.title}}",
 				  currency: Shopify.currency.active || ShopifyAnalytics.meta.currency,
 				  item_brand: "{{product.vendor}}",
@@ -221,7 +221,7 @@
 		  const dataLayerItems = cartData.map((singleCartData, i) => {
 			
 			return {
-			  item_id: singleCartData.id,
+			  item_id: "shopify_ZZ_" + singleCartData.product_id + "_" + singleCartData.variant_id,
 			  item_name: singleCartData.product_title,
 			  currency: Shopify.currency.active || ShopifyAnalytics.meta.currency,
 			  item_brand: singleCartData.vendor,
@@ -239,7 +239,7 @@
 		const removeFromCartFire = (cartData) => {
 		  const dataLayerItems = cartData.map((singleCartData, i) => {
 			return {
-			  item_id: singleCartData.id,
+			  item_id: "shopify_ZZ_" + singleCartData.product_id + "_" + singleCartData.variant_id,
 			  item_name: singleCartData.product_title,
 			  currency: Shopify.currency.active || ShopifyAnalytics.meta.currency,
 			  item_brand: singleCartData.vendor,
@@ -290,7 +290,7 @@
 			currency: catData.currency,
 			value: catData.total_price / 100,
 			items: catData.items.map((item, index) => ({
-			item_id: item.variant_id,
+			item_id: "shopify_ZZ_" + item.product_id + "_" + (item.variant_id || item.id),
 			item_name: item.title,
 			currency: catData.currency,
 			index: index,
