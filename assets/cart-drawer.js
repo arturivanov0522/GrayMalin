@@ -29,12 +29,12 @@ class CartDrawer extends HTMLElement {
     fetch(window.Shopify?.routes?.root ? window.Shopify.routes.root + 'cart.js' : '/cart.js')
       .then(response => response.json())
       .then(cart => {
-        if (window.dataLayer && cart.items) {
+        if (window.dataLayer && cart.items && cart.items.length > 0) {
           const cartItems = cart.items.map((item, index) => ({
             item_id: "shopify_ZZ_" + item.product_id + "_" + item.variant_id,
             item_name: item.product_title || item.title,
-            item_brand: item.vendor,
-            price: (item.discounted_price !== undefined ? item.discounted_price : item.price) / 100,
+            item_brand: item.vendor || '',
+            price: (item.final_price !== undefined ? item.final_price : (item.discounted_price !== undefined ? item.discounted_price : item.price)) / 100,
             quantity: item.quantity,
             index: index
           }));
@@ -48,6 +48,7 @@ class CartDrawer extends HTMLElement {
               items: cartItems
             }
           });
+          console.log("GA4 view_cart fired for cart drawer", { items: cartItems });
         }
       })
       .catch(e => console.error("GA4 view_cart Error:", e));
