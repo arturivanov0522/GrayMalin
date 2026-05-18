@@ -27,7 +27,7 @@
       {%- paginate collection.products by 50 -%}
         {%- for product in collection.products -%}
           itemList.push({
-            item_id: "shopify_ZZ_{{ product.id }}_{{ product.first_available_variant.id | default: product.variants.first.id }}",
+            item_id: "shopify_US_{{ product.id }}_{{ product.first_available_variant.id | default: product.variants.first.id }}",
             item_name: {{ product.title | json }},
             item_brand: {{ product.vendor | json }},
             item_category: {{ product.type | json }},
@@ -57,7 +57,7 @@
       var cartItems = [];
       {%- for item in cart.items -%}
         cartItems.push({
-          item_id: "shopify_ZZ_{{ item.product_id }}_{{ item.variant_id }}",
+          item_id: "shopify_US_{{ item.product_id }}_{{ item.variant_id }}",
           item_name: {{ item.product.title | json }},
           item_brand: {{ item.vendor | json }},
           item_category: {{ item.product.type | json }},
@@ -87,7 +87,7 @@
     const collectionProductMap = {
       {%- paginate collection.products by 50 -%}
         {%- for product in collection.products -%}
-          {{ product.handle | json }}: "shopify_ZZ_{{ product.id }}_{{ product.first_available_variant.id | default: product.variants.first.id }}"{% unless forloop.last %},{% endunless %}
+          {{ product.handle | json }}: "shopify_US_{{ product.id }}_{{ product.first_available_variant.id | default: product.variants.first.id }}"{% unless forloop.last %},{% endunless %}
         {%- endfor -%}
       {%- endpaginate -%}
     };
@@ -136,7 +136,7 @@
           currency: {{ cart.currency.iso_code | default: shop.currency | json }},
           value: price,
           items: [{
-            item_id: `shopify_ZZ_${productId}_${variantId}`,
+            item_id: `shopify_US_${productId}_${variantId}`,
             item_name: title,
             price: price,
             quantity: 1
