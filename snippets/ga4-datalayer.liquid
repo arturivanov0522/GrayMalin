@@ -15,6 +15,34 @@
     });
   }
 
+  function mapCartItem(item, index) {
+    var price = item.final_price !== undefined ? item.final_price
+      : item.discounted_price !== undefined ? item.discounted_price : item.price;
+    return {
+      item_id: 'shopify_US_' + item.product_id + '_' + item.variant_id,
+      item_name: item.product_title || item.title,
+      item_brand: item.vendor || '',
+      item_category: item.product_type || '',
+      item_variant: item.variant_title || '',
+      price: price / 100,
+      quantity: item.quantity,
+      index: index
+    };
+  }
+
+  function pushViewCartFromCart(cart) {
+    pushGA4Event('view_cart', {
+      currency: cart.currency || {{ cart.currency.iso_code | default: shop.currency | json }},
+      value: (cart.total_price || 0) / 100,
+      items: (cart.items || []).map(mapCartItem)
+    });
+  }
+
+  function fetchCart() {
+    var root = window.Shopify && window.Shopify.routes && window.Shopify.routes.root;
+    return fetch((root || '/') + 'cart.js').then(function(r) { return r.json(); });
+  }
+
   {%- if template.name == 'collection' or template.name == 'search' -%}
     // -------------------------------------------------------------
     // view_item_list
@@ -146,30 +174,45 @@
     });
 
     // -------------------------------------------------------------
-    // remove_from_cart (Hooks into ajax cart removes)
+    // view_cart (cart drawer open)
     // -------------------------------------------------------------
-    const removeButtons = document.querySelectorAll('cart-remove-button, a[href*="/cart/change?line="], .cart__remove');
-    removeButtons.forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        // Try to identify the product from the DOM context
-        const row = this.closest('.cart-item') || this.closest('.drawer__cart-item') || this.closest('tr');
-        if(row) {
-          const itemName = row.querySelector('.cart-item__name, .product-title')?.innerText.trim() || window.location.pathname;
-          const itemPriceRaw = row.querySelector('.price, .cart-item__price')?.innerText.trim().replace(/[^0-9.]/g, '') || 0;
-          const itemVariant = row.querySelector('.product-option')?.innerText.trim() || '';
-
-          pushGA4Event("remove_from_cart", {
-            currency: {{ cart.currency.iso_code | default: shop.currency | json }},
-            value: parseFloat(itemPriceRaw),
-            items: [{
-              item_name: itemName,
-              item_variant: itemVariant,
-              price: parseFloat(itemPriceRaw),
-              quantity: 1
-            }]
-          });
+    var cartDrawer = document.querySelector('cart-drawer');
+    if (cartDrawer) {
+      var cartDrawerOpen = cartDrawer.classList.contains('active');
+      new MutationObserver(function() {
+        var isOpen = cartDrawer.classList.contains('active');
+        if (isOpen && !cartDrawerOpen) {
+          fetchCart().then(pushViewCartFromCart).catch(function() {});
         }
-      });
+        cartDrawerOpen = isOpen;
+      }).observe(cartDrawer, { attributes: true, attributeFilter: ['class'] });
+    }
+
+    // -------------------------------------------------------------
+    // remove_from_cart
+    // -------------------------------------------------------------
+    document.addEventListener('click', function(e) {
+      var btn = e.target.closest('cart-remove-button, [data-cart-remove]');
+      if (!btn) return;
+
+      var lineIndex = parseInt(btn.dataset.index, 10);
+      if (!lineIndex) {
+        var href = btn.getAttribute('href') || btn.querySelector('a[href*="line="]')?.getAttribute('href');
+        var match = href && href.match(/[?&]line=(\d+)/);
+        if (match) lineIndex = parseInt(match[1], 10);
+      }
+      if (!lineIndex) return;
+
+      fetchCart().then(function(cart) {
+        var item = cart.items[lineIndex - 1];
+        if (!item) return;
+        var mapped = mapCartItem(item, lineIndex - 1);
+        pushGA4Event('remove_from_cart', {
+          currency: cart.currency || {{ cart.currency.iso_code | default: shop.currency | json }},
+          value: mapped.price * mapped.quantity,
+          items: [mapped]
+        });
+      }).catch(function() {});
     });
   });
 </script>
