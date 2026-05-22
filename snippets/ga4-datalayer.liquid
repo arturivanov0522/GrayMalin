@@ -8,40 +8,59 @@
 
   // Helper function to push GA4 ecommerce events safely
   function pushGA4Event(eventName, ecommerceData) {
-    window.dataLayer.push({ ecommerce: null }); // clear previous ecommerce object
     window.dataLayer.push({
       event: eventName,
       ecommerce: ecommerceData
     });
   }
 
+  var GA4_AFFILIATION = {{ shop.name | default: 'Online Store' | json }};
+
   function mapCartItem(item, index) {
-    var price = item.final_price !== undefined ? item.final_price
-      : item.discounted_price !== undefined ? item.discounted_price : item.price;
+    var unitCents = item.final_price != null ? item.final_price
+      : item.discounted_price != null ? item.discounted_price : item.price;
+    var originalCents = item.original_price != null ? item.original_price : item.price;
+    var unitPrice = unitCents / 100;
+    var discount = Math.max(0, Math.round((originalCents - unitCents) / 100) / 100);
+    var categories = (item.product_type || '').split(/\s*\/\s*/);
+
     return {
-      item_id: 'shopify_US_' + item.product_id + '_' + item.variant_id,
+      item_id: item.sku || ('shopify_US_' + item.product_id + '_' + item.variant_id),
       item_name: item.product_title || item.title,
+      affiliation: GA4_AFFILIATION,
+      discount: discount,
+      index: index + 1,
       item_brand: item.vendor || '',
-      item_category: item.product_type || '',
+      item_category: categories[0] || item.product_type || '',
+      item_category2: categories[1] || '',
+      item_category3: categories[2] || '',
       item_variant: item.variant_title || '',
-      price: price / 100,
-      quantity: item.quantity,
-      index: index
+      price: unitPrice,
+      quantity: item.quantity
     };
   }
 
   function pushViewCartFromCart(cart) {
+    var items = (cart.items || []).map(mapCartItem);
     pushGA4Event('view_cart', {
       currency: cart.currency || {{ cart.currency.iso_code | default: shop.currency | json }},
       value: (cart.total_price || 0) / 100,
-      items: (cart.items || []).map(mapCartItem)
+      items: items
     });
   }
 
   function fetchCart() {
     var root = window.Shopify && window.Shopify.routes && window.Shopify.routes.root;
-    return fetch((root || '/') + 'cart.js').then(function(r) { return r.json(); });
+    return fetch((root || '/') + 'cart.js?t=' + Date.now()).then(function(r) { return r.json(); });
   }
+
+  var ga4ViewCartTimer;
+  window.pushGA4ViewCartOnOpen = function() {
+    clearTimeout(ga4ViewCartTimer);
+    ga4ViewCartTimer = setTimeout(function() {
+      fetchCart().then(pushViewCartFromCart).catch(function() {});
+    }, 250);
+  };
 
   {%- if template.name == 'collection' or template.name == 'search' -%}
     // -------------------------------------------------------------
@@ -84,15 +103,21 @@
     (function(){
       var cartItems = [];
       {%- for item in cart.items -%}
+        {%- assign unit_discount = item.original_price | minus: item.final_price | divided_by: 100.0 -%}
+        {%- assign type_parts = item.product.type | split: '/' -%}
         cartItems.push({
-          item_id: "shopify_US_{{ item.product_id }}_{{ item.variant_id }}",
+          item_id: {% if item.sku != blank %}{{ item.sku | json }}{% else %}"shopify_US_{{ item.product_id }}_{{ item.variant_id }}"{% endif %},
           item_name: {{ item.product.title | json }},
+          affiliation: GA4_AFFILIATION,
+          discount: Math.max(0, parseFloat({{ unit_discount | json }})),
+          index: {{ forloop.index }},
           item_brand: {{ item.vendor | json }},
-          item_category: {{ item.product.type | json }},
+          item_category: {{ type_parts[0] | default: item.product.type | json }},
+          item_category2: {{ type_parts[1] | default: '' | json }},
+          item_category3: {{ type_parts[2] | default: '' | json }},
           item_variant: {{ item.variant.title | json }},
-          price: parseFloat({{ item.price | divided_by: 100.0 | json }}),
-          quantity: {{ item.quantity | json }},
-          index: {{ forloop.index }} - 1
+          price: parseFloat({{ item.final_price | divided_by: 100.0 | json }}),
+          quantity: {{ item.quantity | json }}
         });
       {%- endfor -%}
 
@@ -173,20 +198,7 @@
       });
     });
 
-    // -------------------------------------------------------------
-    // view_cart (cart drawer open)
-    // -------------------------------------------------------------
-    var cartDrawer = document.querySelector('cart-drawer');
-    if (cartDrawer) {
-      var cartDrawerOpen = cartDrawer.classList.contains('active');
-      new MutationObserver(function() {
-        var isOpen = cartDrawer.classList.contains('active');
-        if (isOpen && !cartDrawerOpen) {
-          fetchCart().then(pushViewCartFromCart).catch(function() {});
-        }
-        cartDrawerOpen = isOpen;
-      }).observe(cartDrawer, { attributes: true, attributeFilter: ['class'] });
-    }
+    // view_cart fires from cart-drawer open() via pushGA4ViewCartOnOpen
 
     // -------------------------------------------------------------
     // remove_from_cart
