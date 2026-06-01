@@ -1480,6 +1480,8 @@
       {%- endif -%}
     </div>
 
+    {% render 'product-media-print-corner', product_image: product.featured_image %}
+
     {% render 'product-media-modal', variant_images: variant_images %}
 
     {% assign popups = section.blocks | where: 'type', 'popup' %}

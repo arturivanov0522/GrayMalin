@@ -1,0 +1,56 @@
+{%- style -%}
+  #product__angle-frame {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    aspect-ratio: 1080 / 1084;
+    background-image: url({{'sample-frame.jpg'|asset_url}});
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    margin: 3rem auto;
+    overflow: hidden;
+  }
+
+  .product__angle-frame-mask {
+    position: absolute;
+    bottom: 30.6%;
+    right: 39.5%;
+    width: 190%;
+    height: 100%;
+    max-width: none;
+    display: block;
+    transform-origin: bottom right;
+    transform: rotate(-5.1deg) skewX(-5.2deg);
+    filter: brightness(80%);
+  }
+  .product__angle-frame-mask img {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    right: 0;
+  }
+
+  .product__angle-frame-mask::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    box-shadow: inset -5px -5px 33px rgba(0, 0, 0, 0.4);
+    pointer-events: none; /* ensure clicks go through to the image */
+    border-radius: inherit; /* matches image rounding if any */
+    z-index: 1;
+  }
+{%- endstyle -%}
+
+<div id="product__angle-frame">
+  <div class="product__angle-frame-mask">
+    <img
+      src="{{ product_image | image_url: width: 2400 }}"
+      alt="{{ product_image.alt | escape }}"
+      loading="lazy"
+      height="auto"
+      width="auto"
+    >
+  </div>
+</div>
