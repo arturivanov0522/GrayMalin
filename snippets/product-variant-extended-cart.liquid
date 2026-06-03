@@ -211,15 +211,28 @@
                 endif
               endfor
             endunless
+
+            assign is_collector_size = false
+            if current_variant.option1 contains 'Collector' or current_variant.option2 contains 'Collector' or current_variant.option3 contains 'Collector'
+              assign is_collector_size = true
+            elsif current_variant.option1 contains '63" x 42"' or current_variant.option2 contains '63" x 42"' or current_variant.option3 contains '63" x 42"'
+              assign is_collector_size = true
+            elsif current_variant.option1 contains '42" x 63"' or current_variant.option2 contains '42" x 63"' or current_variant.option3 contains '42" x 63"'
+              assign is_collector_size = true
+            elsif current_variant.option1 contains '60" x 90"' or current_variant.option2 contains '60" x 90"' or current_variant.option3 contains '60" x 90"'
+              assign is_collector_size = true
+            endif
           -%}
           {% unless product_has_3_options %}
-            <div class="option-glare {% unless product_has_3_options %}push-up{% endunless %}">
+            <div class="option-glare {% unless product_has_3_options %}push-up{% endunless %}{% if is_collector_size %} hide{% endif %}">
               <div class="input-block">
                 <input
                   type="checkbox"
                   id="anti-glare-cart-drawer"
                   name="anti-glare"
-                  {% if current_is_anti_glare %}
+                  {% if is_collector_size %}
+                    disabled
+                  {% elsif current_is_anti_glare %}
                     checked
                   {% else %}
                     {%- unless anti_glare_variant %}disabled{% endunless -%}
