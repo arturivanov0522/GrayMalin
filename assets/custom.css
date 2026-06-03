@@ -2026,6 +2026,25 @@ html {
   display: none;
 }
 
+.option-glare:not(.is-collector-acrylic) .premium-acrylic-message {
+  display: none !important;
+}
+
+.option-glare.is-collector-acrylic .glare-checkbox-block {
+  display: none !important;
+}
+
+.option-glare.is-collector-acrylic .premium-acrylic-message {
+  display: block;
+  flex: 1;
+}
+
+.option-glare .premium-acrylic-title {
+  color: #3e4856;
+  font-weight: 450;
+  -webkit-font-smoothing: antialiased;
+}
+
 .option-glare-footer {
   display: flex;
   align-items: center;

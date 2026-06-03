@@ -213,26 +213,30 @@
             endunless
 
             assign is_collector_size = false
-            if current_variant.option1 contains 'Collector' or current_variant.option2 contains 'Collector' or current_variant.option3 contains 'Collector'
-              assign is_collector_size = true
-            elsif current_variant.option1 contains '63" x 42"' or current_variant.option2 contains '63" x 42"' or current_variant.option3 contains '63" x 42"'
-              assign is_collector_size = true
-            elsif current_variant.option1 contains '42" x 63"' or current_variant.option2 contains '42" x 63"' or current_variant.option3 contains '42" x 63"'
-              assign is_collector_size = true
-            elsif current_variant.option1 contains '60" x 90"' or current_variant.option2 contains '60" x 90"' or current_variant.option3 contains '60" x 90"'
+            assign print_size_value = ''
+            case print_size_index
+              when 0
+                assign print_size_value = current_variant.option1
+              when 1
+                assign print_size_value = current_variant.option2
+              when 2
+                assign print_size_value = current_variant.option3
+            endcase
+            if print_size_value contains 'Collector' or print_size_value contains '60" x 90"' or print_size_value contains '63" x 42"' or print_size_value contains '42" x 63"'
               assign is_collector_size = true
             endif
           -%}
           {% unless product_has_3_options %}
-            <div class="option-glare {% unless product_has_3_options %}push-up{% endunless %}{% if is_collector_size %} hide{% endif %}">
-              <div class="input-block">
+            <div class="option-glare {% unless product_has_3_options %}push-up{% endunless %} {% if is_collector_size %}is-collector-acrylic{% endif %}">
+              <div class="premium-acrylic-message" {% unless is_collector_size %}hidden{% endunless %}>
+                <span class="premium-acrylic-title">Premium Acrylic</span>
+              </div>
+              <div class="input-block glare-checkbox-block" {% if is_collector_size %}hidden{% endif %}>
                 <input
                   type="checkbox"
                   id="anti-glare-cart-drawer"
                   name="anti-glare"
-                  {% if is_collector_size %}
-                    disabled
-                  {% elsif current_is_anti_glare %}
+                  {% if current_is_anti_glare %}
                     checked
                   {% else %}
                     {%- unless anti_glare_variant %}disabled{% endunless -%}
@@ -256,7 +260,7 @@
                   </span>
                 </label>
               </div>
-              <div id="glare-price-cart-drawer" class="glare-price">
+              <div id="glare-price-cart-drawer" class="glare-price" {% if is_collector_size %}hidden{% endif %}>
                 {% unless glare_variant == false %}
                   {% if anti_glare_variant.price > glare_variant.price %}
                     {% assign diff_price = anti_glare_variant.price | minus: glare_variant.price %}
