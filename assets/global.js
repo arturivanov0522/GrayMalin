@@ -23,6 +23,51 @@ function isMiniSizeHandle(handle) {
   return String(handle).trim().toLowerCase() === "mini";
 }
 
+function isCollectorSizeValue(value) {
+  if (!value) return false;
+  const v = String(value);
+  return (
+    v === "Collector" ||
+    v.includes("Collector") ||
+    v.includes('60" x 90"') ||
+    v.includes('63" x 42"') ||
+    v.includes('42" x 63"')
+  );
+}
+
+function isCollectorSizeHandle(handle) {
+  return String(handle || "").trim() === "Collector";
+}
+
+function isCollectorSizeSelected(container, variant) {
+  const sizeOptions =
+    container?.querySelectorAll?.("#product-select-print-size .input-label-wrap.option-input") || [];
+  const collectorRow = Array.from(sizeOptions).find((option) => isCollectorSizeHandle(option.dataset.valueHandle));
+  if (collectorRow?.querySelector("input:checked")) return true;
+
+  if (!variant) return false;
+  return [variant.option1, variant.option2, variant.option3].some(isCollectorSizeValue);
+}
+
+function clearAntiGlareFramingSelection(container) {
+  if (!container) return;
+  const group = container.querySelector('input[type="radio"][name="Frame Color"]')
+    ? "Frame Color"
+    : container.querySelector('input[type="radio"][name="Framing"]')
+      ? "Framing"
+      : null;
+  if (!group) return;
+
+  const selectedFraming = container.querySelector(`input[type="radio"][name="${group}"]:checked`);
+  if (!selectedFraming?.value?.includes(" Anti-Glare")) return;
+
+  const baseVal = selectedFraming.value.replace(/ Anti-Glare$/, "");
+  const baseSwatch = container.querySelector(
+    `.js-cb-framing-swatch-container input[type="radio"][name="${group}"][value="${baseVal.replace(/"/g, '\\"')}"]`,
+  );
+  baseSwatch?.click();
+}
+
 function getFocusableElements(container) {
   return Array.from(
     container.querySelectorAll(
@@ -1554,17 +1599,35 @@ class VariantSelects extends HTMLElement {
     const paperSizeLabel = this.querySelectorAll(".paper");
     const optionDimensions = this.querySelectorAll(".option-dimensions");
 
+    const collectorRow = Array.from(sizeOptions).find((option) => isCollectorSizeHandle(option.dataset.valueHandle));
+    const isSelectedCollector = !!collectorRow?.querySelector("input:checked");
+    let isHiddenCollector = false;
+
+    if (isSelectedCollector && antiGlareInput?.checked) {
+      antiGlareInput.checked = false;
+      antiGlareInput.removeAttribute("checked");
+      clearAntiGlareFramingSelection(this);
+    }
+
     this.setSelectedOptions();
     this.setSelectedVariant();
 
-    const collectorRow = Array.from(sizeOptions).find((o) => o.dataset.valueHandle === "Collector");
+    const isCollectorSize = isCollectorSizeSelected(this, this.currentVariant);
+    const antiGlareWrap = this.querySelector(".option-glare");
 
-    const isSelectedCollector = collectorRow?.querySelector("input:checked") ? true : false;
-    
-    var isHiddenCollector = false;
-
-
-    console.log(`this.currentVariant >>> `, this.currentVariant);
+    if (isCollectorSize) {
+      antiGlareWrap?.classList.add("hide");
+      if (antiGlareInput?.checked) {
+        antiGlareInput.checked = false;
+        antiGlareInput.removeAttribute("checked");
+        clearAntiGlareFramingSelection(this);
+        this.setSelectedOptions();
+        this.setSelectedVariant();
+      }
+      antiGlareInput?.setAttribute("disabled", "true");
+    } else {
+      antiGlareWrap?.classList.remove("hide");
+    }
 
     // Update Anti-Glare helper copy based on selected frame style
     if (this.currentVariant && antiGlareTitle && antiGlareDescription) {
@@ -1583,9 +1646,8 @@ class VariantSelects extends HTMLElement {
       }
     }
 
-    // TODO: clean this up
     // Keep the Anti-Glare checkbox in sync with the selected variant
-    if (antiGlareInput && this.currentVariant) {
+    if (antiGlareInput && this.currentVariant && !isCollectorSize) {
       const isAntiGlare =
         (this.currentVariant.option1 && this.currentVariant.option1.indexOf("Anti-Glare") > -1) ||
         (this.currentVariant.option2 && this.currentVariant.option2.indexOf("Anti-Glare") > -1) ||
@@ -1985,7 +2047,6 @@ class VariantSelects extends HTMLElement {
     if (isSelectedCollector && isHiddenCollector) {
       sizeOptions.forEach((option) => {
         if (option.dataset.valueHandle === "Oversized") {
-          console.log(`option.dataset.valueHandle >>> `, option );
           option.querySelector("input").click();
         }
       });
@@ -2282,6 +2343,7 @@ class VariantSelects extends HTMLElement {
 
   updateColorSwatchSelectionAbility() {
     const glareInput = this.querySelector(".option-glare input");
+    const antiGlareWrap = this.querySelector(".option-glare");
     if (this.currentVariant.option1 == "No Frame") {
       this.querySelector(".product-form-flex.framing").classList.add("disable");
       if (glareInput && glareInput.checked) {
@@ -2298,6 +2360,15 @@ class VariantSelects extends HTMLElement {
       if (glareInput && glareInput.checked) {
         glareInput.click();
       }
+    }
+    if (isCollectorSizeSelected(this, this.currentVariant)) {
+      antiGlareWrap?.classList.add("hide");
+      if (glareInput?.checked) {
+        glareInput.checked = false;
+        glareInput.removeAttribute("checked");
+        clearAntiGlareFramingSelection(this);
+      }
+      glareInput?.setAttribute("disabled", "true");
     }
   }
 
@@ -3128,28 +3199,36 @@ class VariantRadios extends VariantSelects {
 
   setSelectedOptions() {
     const fieldsets = Array.from(this.querySelectorAll("fieldset"));
+    const antiGlareDestination =
+      document.getElementById("anti-glare") || document.getElementById("anti-glare-cart-drawer");
+    const isCollector = isCollectorSizeSelected(this, null);
+
     this.options = fieldsets.map((fieldset) => {
       const checkValRadio = Array.from(fieldset.querySelectorAll("input")).find((radio) => radio.checked);
       const checkVal = checkValRadio ? checkValRadio.value : null;
-      const antiGlareDestination = document.getElementById(`anti-glare`);
-      if (antiGlareDestination) {
-        if (antiGlareDestination.hasAttribute("checked")) {
-          const checkValEl = document.querySelector(
-            'input[type="radio"][name="Framing"][value="' + checkVal.replace(/"/g, '\\"') + " Anti-Glare" + '"]',
-          );
 
-          if (checkValEl !== null) {
-            return checkVal + " Anti-Glare";
-          } else {
-            return checkVal;
-          }
-        } else {
-          return checkVal;
-        }
-      } else {
+      if (!antiGlareDestination || isCollector) {
         return checkVal;
       }
-      // return Array.from(fieldset.querySelectorAll('input')).find((radio) => radio.checked).value;
+
+      if (antiGlareDestination.checked || antiGlareDestination.hasAttribute("checked")) {
+        const group = document.querySelector('input[type="radio"][name="Frame Color"]')
+          ? "Frame Color"
+          : "Framing";
+        const checkValEl = document.querySelector(
+          'input[type="radio"][name="' +
+            group +
+            '"][value="' +
+            checkVal.replace(/"/g, '\\"') +
+            ' Anti-Glare"]',
+        );
+
+        if (checkValEl !== null) {
+          return checkVal + " Anti-Glare";
+        }
+      }
+
+      return checkVal;
     });
   }
 }

@@ -303,15 +303,28 @@
                 endif
               endfor
             endif
+
+            assign is_collector_size = false
+            if current_variant.option1 contains 'Collector' or current_variant.option2 contains 'Collector' or current_variant.option3 contains 'Collector'
+              assign is_collector_size = true
+            elsif current_variant.option1 contains '63" x 42"' or current_variant.option2 contains '63" x 42"' or current_variant.option3 contains '63" x 42"'
+              assign is_collector_size = true
+            elsif current_variant.option1 contains '42" x 63"' or current_variant.option2 contains '42" x 63"' or current_variant.option3 contains '42" x 63"'
+              assign is_collector_size = true
+            elsif current_variant.option1 contains '60" x 90"' or current_variant.option2 contains '60" x 90"' or current_variant.option3 contains '60" x 90"'
+              assign is_collector_size = true
+            endif
           -%}
 
-          <div class="option-glare {% if product_has_3_options %}has-3{% endif %} {% if is_a_final_sale_product%}{%- unless anti_glare_variant %}hide{% endunless -%}{% endif %}">
+          <div class="option-glare {% if product_has_3_options %}has-3{% endif %}{% if is_collector_size %} hide{% endif %} {% if is_a_final_sale_product%}{%- unless anti_glare_variant %}hide{% endunless -%}{% endif %}">
             <div class="input-block" {{ option.selected_value }}>
               <input
                 type="checkbox"
                 id="{% if section_id == 'cart-drawer' %}anti-glare-cart-drawer{% else %}anti-glare{% endif %}"
                 name="anti-glare"
-                {% if current_is_anti_glare %}
+                {% if is_collector_size %}
+                  disabled
+                {% elsif current_is_anti_glare %}
                   checked
                 {% else %}
                   {% if current_variant.title contains 'No Frame' or current_variant.option1 contains 'Mini' -%}
