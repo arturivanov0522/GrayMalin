@@ -41,7 +41,7 @@
 
 <section
   id="MainProduct-{{ section.id }}"
-  class="{% if is_framing == true %} product-frame{% endif%} product-section section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }} {% if product.gift_card? %}pdp-gift-card{% endif %}"
+  class="{% if is_framing == true %} product-frame{% endif %} product-section section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }} {% if product.gift_card? %}pdp-gift-card{% endif %}"
   data-section="{{ section.id }}"
 >
   <!-- Product metafields data for javascript access -->
@@ -91,7 +91,8 @@
 
     document.addEventListener('DOMContentLoaded', function () {
       const lightbox = new PhotoSwipeLightbox({
-        gallery: '#zoom-gallery .zoom-wrap-anchor',
+        gallery: '#zoom-gallery',
+        children: '.zoom-wrap-anchor',
         bgOpacity: 1,
         paddingFn: (viewportSize) => ({ top: 0, right: 0, bottom: 0, left: 0 }),
         initialZoomLevel: 'fit',
@@ -106,27 +107,16 @@
       if (btn) {
         btn.onclick = (e) => {
           e.preventDefault();
-          const currentAnchor = document.querySelector('#zoom-gallery .slick-current .zoom-wrap-anchor');
+          const gallery = document.getElementById('zoom-gallery');
+          const anchors = Array.from(gallery.querySelectorAll('.zoom-wrap-anchor'));
+          const currentAnchor =
+            gallery.querySelector('.slick-current .zoom-wrap-anchor') || gallery.querySelector('.zoom-wrap-anchor');
           if (currentAnchor) {
-            lightbox.loadAndOpen(0, { gallery: currentAnchor });
+            const currentIndex = anchors.indexOf(currentAnchor);
+            lightbox.loadAndOpen(currentIndex > -1 ? currentIndex : 0);
           }
         };
       }
-
-      // 🔥 Event delegation: any click on .zoom-wrap-anchor triggers #zoom-button
-      document.addEventListener('click', (e) => {
-        const anchor = e.target.closest('.zoom-wrap-anchor');
-        if (!anchor) return;
-
-        e.preventDefault(); // stop normal link behavior
-
-        const dynamicBtn = document.querySelector('#zoom-button');
-        if (dynamicBtn) {
-          dynamicBtn.click();
-        } else {
-          console.warn('⚠️ #zoom-button not found when .zoom-wrap-anchor was clicked');
-        }
-      });
     });
   </script>
 
