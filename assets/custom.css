@@ -459,6 +459,10 @@
   height: 100% !important;
 }
 
+.product .cb-product-card .main-product-gallery .card__media .media .zoom-wrap-anchor.zoom-wrap-multiple img {
+  width: 100% !important;
+}
+
 .product .cb-product-card .main-product-gallery .card__media .media .zoom-wrap-anchor.clothing {
   display: flex;
   align-items: center;
@@ -13119,6 +13123,10 @@ h1.slideshow__text .banner__text {
   display: block;
   position: relative !important;
   height: 100% !important;
+}
+
+.card__media:is(.main_product_card_media, .wall_table_preview) .print--edge .zoom-wrap-anchor.zoom-wrap-multiple {
+  display: contents !important;
 }
 
 .card__media:is(.main_product_card_media, .wall_table_preview) .print--edge img {

@@ -389,17 +389,15 @@
                         <div class="mat--edge">
                           <div class="print--edge">
                             <div class="media media--transparent media--hover-effect">
-                              {% if arrangement == 'default' %}
-                                <a
-                                  class="zoom-wrap-anchor {% if is_vertical %}vertical-image{% endif %}"
-                                  data-pswp-width="{% if is_vertical %}1000{% else %}2000{% endif %}"
-                                  data-pswp-height="{% if is_vertical %}1500{% else %}1333{% endif %}"
-                                  target="_blank"
-                                  href="{{ main_image | image_url: width: main_image.width  }}"
-                                  data-size="2048x2048"
-                                  data-caption="{{ product.title }}"
-                                >
-                              {% endif %}
+                              <a
+                                class="zoom-wrap-anchor {% unless arrangement == 'default' %}zoom-wrap-multiple{% endunless %} {% if is_vertical %}vertical-image{% endif %}"
+                                data-pswp-width="{% if arrangement == 'default' %}{% if is_vertical %}1000{% else %}2000{% endif %}{% else %}{{ main_image.width }}{% endif %}"
+                                data-pswp-height="{% if arrangement == 'default' %}{% if is_vertical %}1500{% else %}1333{% endif %}{% else %}{{ main_image.height }}{% endif %}"
+                                target="_blank"
+                                href="{{ main_image | image_url: width: main_image.width  }}"
+                                data-size="2048x2048"
+                                data-caption="{{ product.title }}"
+                              >
                               <img
                                 srcset="
                                   {%- if main_image.width >= 165 -%}{{ main_image | image_url: width: 165 }} 165w,{%- endif -%}
@@ -419,7 +417,7 @@
                                 height="{{ main_image.height }}"
                                 oncontextmenu="return false;"
                               >
-                              {% if arrangement == 'default' %}</a>{% endif %}
+                              </a>
                             </div>
 
                             <div class="print--signature" aria-hidden="true">
