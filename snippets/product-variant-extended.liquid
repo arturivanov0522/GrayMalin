@@ -319,14 +319,17 @@
             endif
 
             assign show_collector_premium_acrylic = false
+            assign hide_collector_glare = false
             if is_collector_size
-              unless current_variant.option1 == 'No Frame' or current_variant.option2 == 'No Frame'
+              if current_variant.option1 == 'No Frame' or current_variant.option2 == 'No Frame'
+                assign hide_collector_glare = true
+              else
                 assign show_collector_premium_acrylic = true
-              endunless
+              endif
             endif
           -%}
 
-          <div class="option-glare {% if product_has_3_options %}has-3{% endif %} {% if show_collector_premium_acrylic %}is-collector-acrylic{% endif %} {% if is_a_final_sale_product%}{%- unless anti_glare_variant %}hide{% endunless -%}{% endif %}">
+          <div class="option-glare {% if product_has_3_options %}has-3{% endif %} {% if show_collector_premium_acrylic %}is-collector-acrylic{% endif %} {% if hide_collector_glare %}hide{% endif %} {% if is_a_final_sale_product%}{%- unless anti_glare_variant %}hide{% endunless -%}{% endif %}">
             <div class="premium-acrylic-message" {% unless show_collector_premium_acrylic %}hidden{% endunless %}>
               <span class="premium-acrylic-title">Premium Acrylic</span>
             </div>
