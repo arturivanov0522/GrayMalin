@@ -317,13 +317,20 @@
             if print_size_value contains 'Collector' or print_size_value contains '60" x 90"' or print_size_value contains '63" x 42"' or print_size_value contains '42" x 63"'
               assign is_collector_size = true
             endif
+
+            assign show_collector_premium_acrylic = false
+            if is_collector_size
+              unless current_variant.option1 == 'No Frame' or current_variant.option2 == 'No Frame'
+                assign show_collector_premium_acrylic = true
+              endunless
+            endif
           -%}
 
-          <div class="option-glare {% if product_has_3_options %}has-3{% endif %} {% if is_collector_size %}is-collector-acrylic{% endif %} {% if is_a_final_sale_product%}{%- unless anti_glare_variant %}hide{% endunless -%}{% endif %}">
-            <div class="premium-acrylic-message" {% unless is_collector_size %}hidden{% endunless %}>
+          <div class="option-glare {% if product_has_3_options %}has-3{% endif %} {% if show_collector_premium_acrylic %}is-collector-acrylic{% endif %} {% if is_a_final_sale_product%}{%- unless anti_glare_variant %}hide{% endunless -%}{% endif %}">
+            <div class="premium-acrylic-message" {% unless show_collector_premium_acrylic %}hidden{% endunless %}>
               <span class="premium-acrylic-title">Premium Acrylic</span>
             </div>
-            <div class="input-block glare-checkbox-block" {% if is_collector_size %}hidden{% endif %} {{ option.selected_value }}>
+            <div class="input-block glare-checkbox-block" {% if show_collector_premium_acrylic %}hidden{% endif %} {{ option.selected_value }}>
               <input
                 type="checkbox"
                 id="{% if section_id == 'cart-drawer' %}anti-glare-cart-drawer{% else %}anti-glare{% endif %}"
@@ -356,7 +363,7 @@
               </label>
             </div>
 
-            <div id="glare-price-{{ section_id }}" class="glare-price" {% if is_collector_size %}hidden{% endif %}>
+            <div id="glare-price-{{ section_id }}" class="glare-price" {% if show_collector_premium_acrylic %}hidden{% endif %}>
               {% assign cur_o1 = current_variant.option1 %}
               {% assign cur_o2_base = current_variant.option2 | replace: ' Anti-Glare', '' %}
               {% assign cur_o3 = current_variant.option3 %}

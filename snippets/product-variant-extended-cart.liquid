@@ -225,13 +225,20 @@
             if print_size_value contains 'Collector' or print_size_value contains '60" x 90"' or print_size_value contains '63" x 42"' or print_size_value contains '42" x 63"'
               assign is_collector_size = true
             endif
+
+            assign show_collector_premium_acrylic = false
+            if is_collector_size
+              unless current_variant.option1 == 'No Frame' or current_variant.option2 == 'No Frame'
+                assign show_collector_premium_acrylic = true
+              endunless
+            endif
           -%}
           {% unless product_has_3_options %}
-            <div class="option-glare {% unless product_has_3_options %}push-up{% endunless %} {% if is_collector_size %}is-collector-acrylic{% endif %}">
-              <div class="premium-acrylic-message" {% unless is_collector_size %}hidden{% endunless %}>
+            <div class="option-glare {% unless product_has_3_options %}push-up{% endunless %} {% if show_collector_premium_acrylic %}is-collector-acrylic{% endif %}">
+              <div class="premium-acrylic-message" {% unless show_collector_premium_acrylic %}hidden{% endunless %}>
                 <span class="premium-acrylic-title">Premium Acrylic</span>
               </div>
-              <div class="input-block glare-checkbox-block" {% if is_collector_size %}hidden{% endif %}>
+              <div class="input-block glare-checkbox-block" {% if show_collector_premium_acrylic %}hidden{% endif %}>
                 <input
                   type="checkbox"
                   id="anti-glare-cart-drawer"
@@ -260,7 +267,7 @@
                   </span>
                 </label>
               </div>
-              <div id="glare-price-cart-drawer" class="glare-price" {% if is_collector_size %}hidden{% endif %}>
+              <div id="glare-price-cart-drawer" class="glare-price" {% if show_collector_premium_acrylic %}hidden{% endif %}>
                 {% unless glare_variant == false %}
                   {% if anti_glare_variant.price > glare_variant.price %}
                     {% assign diff_price = anti_glare_variant.price | minus: glare_variant.price %}

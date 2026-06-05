@@ -50,6 +50,19 @@ function isCollectorSizeSelected(variantRadios, sizeOptions) {
   return false;
 }
 
+function isNoFrameVariant(variant) {
+  if (!variant) return false;
+  return (
+    variant.option1 === "No Frame" ||
+    variant.option2 === "No Frame" ||
+    (variant.title && variant.title.includes("No Frame"))
+  );
+}
+
+function shouldShowCollectorPremiumAcrylic(variantRadios, sizeOptions, variant) {
+  return isCollectorSizeSelected(variantRadios, sizeOptions) && !isNoFrameVariant(variant);
+}
+
 function ensureNonAntiGlareFraming(variantRadios) {
   const group = variantRadios.querySelector('input[type="radio"][name="Frame Color"]')
     ? "Frame Color"
@@ -1632,13 +1645,14 @@ class VariantSelects extends HTMLElement {
     const collectorRow = Array.from(sizeOptions).find((o) => o.dataset.valueHandle === "Collector");
 
     const isSelectedCollector = isCollectorSizeSelected(this, sizeOptions);
+    const showCollectorPremiumAcrylic = shouldShowCollectorPremiumAcrylic(this, sizeOptions, this.currentVariant);
 
     var isHiddenCollector = false;
 
-    updateGlareUiForCollector(this, isSelectedCollector);
+    updateGlareUiForCollector(this, showCollectorPremiumAcrylic);
 
     // Update Anti-Glare helper copy based on selected frame style
-    if (!isSelectedCollector && this.currentVariant && antiGlareTitle && antiGlareDescription) {
+    if (!showCollectorPremiumAcrylic && this.currentVariant && antiGlareTitle && antiGlareDescription) {
       const isShadowBox =
         this.currentVariant.option1 === "Shadow Box" ||
         this.currentVariant.option1 === "No Frame" ||
@@ -1656,7 +1670,7 @@ class VariantSelects extends HTMLElement {
 
     // TODO: clean this up
     // Keep the Anti-Glare checkbox in sync with the selected variant
-    if (!isSelectedCollector && antiGlareInput && this.currentVariant) {
+    if (!showCollectorPremiumAcrylic && antiGlareInput && this.currentVariant) {
       const isAntiGlare =
         (this.currentVariant.option1 && this.currentVariant.option1.indexOf("Anti-Glare") > -1) ||
         (this.currentVariant.option2 && this.currentVariant.option2.indexOf("Anti-Glare") > -1) ||
@@ -2352,8 +2366,8 @@ class VariantSelects extends HTMLElement {
 
   updateColorSwatchSelectionAbility() {
     const glareInput = this.querySelector(".option-glare input");
-    if (isCollectorSizeSelected(this, this.querySelectorAll("#product-select-print-size .input-label-wrap.option-input")))
-      return;
+    const sizeOptions = this.querySelectorAll("#product-select-print-size .input-label-wrap.option-input");
+    if (shouldShowCollectorPremiumAcrylic(this, sizeOptions, this.currentVariant)) return;
     if (this.currentVariant.option1 == "No Frame") {
       this.querySelector(".product-form-flex.framing").classList.add("disable");
       if (glareInput && glareInput.checked) {
