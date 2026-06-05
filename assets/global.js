@@ -59,8 +59,30 @@ function isNoFrameVariant(variant) {
   );
 }
 
+function isNoFrameSelected(variantRadios, variant) {
+  if (isNoFrameVariant(variant)) return true;
+
+  if (variantRadios?.querySelector(".noframe-input:checked")) return true;
+
+  const checkedFrameStyle = variantRadios.querySelector('input[type="radio"][name="Frame Style"]:checked');
+  if (checkedFrameStyle?.value?.includes("No Frame")) return true;
+
+  const checkedFrameColor = variantRadios.querySelector(
+    'input[type="radio"][name="Frame Color"]:checked, input[type="radio"][name="Framing"]:checked',
+  );
+  if (checkedFrameColor?.value === "No Frame") return true;
+
+  return false;
+}
+
 function shouldShowCollectorPremiumAcrylic(variantRadios, sizeOptions, variant) {
-  return isCollectorSizeSelected(variantRadios, sizeOptions) && !isNoFrameVariant(variant);
+  return (
+    isCollectorSizeSelected(variantRadios, sizeOptions) && !isNoFrameSelected(variantRadios, variant)
+  );
+}
+
+function shouldHideGlareForCollectorNoFrame(variantRadios, sizeOptions, variant) {
+  return isCollectorSizeSelected(variantRadios, sizeOptions) && isNoFrameSelected(variantRadios, variant);
 }
 
 function ensureNonAntiGlareFraming(variantRadios) {
@@ -81,7 +103,7 @@ function ensureNonAntiGlareFraming(variantRadios) {
   baseInput?.closest(".js-cb-framing-swatch-container")?.querySelector("label")?.click();
 }
 
-function updateGlareUiForCollector(variantRadios, isCollector) {
+function updateGlareUiForCollector(variantRadios, showPremiumAcrylic, hideEntireSection = false) {
   const optionGlare = variantRadios?.querySelector(".option-glare");
   if (!optionGlare) return;
 
@@ -90,13 +112,28 @@ function updateGlareUiForCollector(variantRadios, isCollector) {
   const glarePrice = optionGlare.querySelector(".glare-price");
   const antiGlareInput = optionGlare.querySelector('input[name="anti-glare"]');
 
-  optionGlare.classList.toggle("is-collector-acrylic", isCollector);
+  if (hideEntireSection) {
+    optionGlare.classList.add("hide");
+    optionGlare.classList.remove("is-collector-acrylic");
+    if (premiumMessage) premiumMessage.hidden = true;
+    if (checkboxBlock) checkboxBlock.hidden = true;
+    if (glarePrice) glarePrice.hidden = true;
+    if (antiGlareInput) {
+      antiGlareInput.checked = false;
+      antiGlareInput.removeAttribute("checked");
+      antiGlareInput.setAttribute("disabled", "true");
+    }
+    return;
+  }
 
-  if (checkboxBlock) checkboxBlock.hidden = isCollector;
-  if (premiumMessage) premiumMessage.hidden = !isCollector;
-  if (glarePrice) glarePrice.hidden = isCollector;
+  optionGlare.classList.remove("hide");
+  optionGlare.classList.toggle("is-collector-acrylic", showPremiumAcrylic);
 
-  if (isCollector) {
+  if (checkboxBlock) checkboxBlock.hidden = showPremiumAcrylic;
+  if (premiumMessage) premiumMessage.hidden = !showPremiumAcrylic;
+  if (glarePrice) glarePrice.hidden = showPremiumAcrylic;
+
+  if (showPremiumAcrylic) {
     if (antiGlareInput) {
       antiGlareInput.checked = false;
       antiGlareInput.removeAttribute("checked");
@@ -1645,14 +1682,25 @@ class VariantSelects extends HTMLElement {
     const collectorRow = Array.from(sizeOptions).find((o) => o.dataset.valueHandle === "Collector");
 
     const isSelectedCollector = isCollectorSizeSelected(this, sizeOptions);
+    const hideGlareForCollectorNoFrame = shouldHideGlareForCollectorNoFrame(
+      this,
+      sizeOptions,
+      this.currentVariant,
+    );
     const showCollectorPremiumAcrylic = shouldShowCollectorPremiumAcrylic(this, sizeOptions, this.currentVariant);
 
     var isHiddenCollector = false;
 
-    updateGlareUiForCollector(this, showCollectorPremiumAcrylic);
+    updateGlareUiForCollector(this, showCollectorPremiumAcrylic, hideGlareForCollectorNoFrame);
 
     // Update Anti-Glare helper copy based on selected frame style
-    if (!showCollectorPremiumAcrylic && this.currentVariant && antiGlareTitle && antiGlareDescription) {
+    if (
+      !showCollectorPremiumAcrylic &&
+      !hideGlareForCollectorNoFrame &&
+      this.currentVariant &&
+      antiGlareTitle &&
+      antiGlareDescription
+    ) {
       const isShadowBox =
         this.currentVariant.option1 === "Shadow Box" ||
         this.currentVariant.option1 === "No Frame" ||
@@ -1670,7 +1718,7 @@ class VariantSelects extends HTMLElement {
 
     // TODO: clean this up
     // Keep the Anti-Glare checkbox in sync with the selected variant
-    if (!showCollectorPremiumAcrylic && antiGlareInput && this.currentVariant) {
+    if (!showCollectorPremiumAcrylic && !hideGlareForCollectorNoFrame && antiGlareInput && this.currentVariant) {
       const isAntiGlare =
         (this.currentVariant.option1 && this.currentVariant.option1.indexOf("Anti-Glare") > -1) ||
         (this.currentVariant.option2 && this.currentVariant.option2.indexOf("Anti-Glare") > -1) ||
